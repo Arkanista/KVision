@@ -96,7 +96,7 @@ It is designed for Linux users who need a robust, lightweight, and smooth altern
   * `M`: Mute/unmute active viewport audio.
   * `Alt + Left` / `Alt + Right`: Switch layouts.
   * `Alt + 1` to `Alt + 9`: Instant preset switching.
-* **Multilingual UI**: Live translation switching across 22 languages.
+* **Multilingual UI**: Live language switching with 23 available UI languages (English plus 22 translations).
 * **Cross-Platform Settings Import / Export**: Dedicated **Import / Export** tab in the side panel (below Settings) allowing one-click backup and migration of configuration files (`*.conf` / `*.ini`) between Linux (`~/.config/KVision/KVision.conf`) and Windows (`%APPDATA%\KVision\KVision.ini`), with automatic OS path adaptation for snapshot and video directories.
 
 ### 🗂️ How Layout Grouping Works (`Settings → Layout Groups`)

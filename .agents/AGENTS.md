@@ -2,12 +2,12 @@
 
 ## Core Workspace Rules
 * **GitHub Descriptions, Changelogs & Commits**: All GitHub release descriptions, tags, commit messages, PRs, and changelog files (`CHANGELOG.md`, `packaging/arch/changelog`, `debian/changelog`) must be in **English only**. Do not mix Polish and English in GitHub-facing or changelog descriptions.
-* **GitHub Release & Automated Tag Workflow (`vX.Y.Z`)**: Releases are automated via [release-tag.yml](file:///home/robert/cctv/kvision/.github/workflows/release-tag.yml) and [tools/generate_release_notes.py](file:///home/robert/cctv/kvision/tools/generate_release_notes.py). To publish a new version `X.Y.Z`, follow these steps:
-  1. Write English release notes in [CHANGELOG.md](file:///home/robert/cctv/kvision/CHANGELOG.md) under the exact heading format `## [X.Y.Z] - YYYY-MM-DD` (plus matching English entries in `debian/changelog`, `packaging/arch/changelog`, and localized in-app changelog entries in [src/OptionsPanel.qml](file:///home/robert/cctv/kvision/src/OptionsPanel.qml) via [tools/translate_ts.py](file:///home/robert/cctv/kvision/tools/translate_ts.py)).
+* **GitHub Release & Automated Tag Workflow (`vX.Y.Z`)**: Releases are automated via [release-tag.yml](../.github/workflows/release-tag.yml) and [tools/generate_release_notes.py](../tools/generate_release_notes.py). To publish a new version `X.Y.Z`, follow these steps:
+  1. Write English release notes in [CHANGELOG.md](../CHANGELOG.md) under the exact heading format `## [X.Y.Z] - YYYY-MM-DD` (plus matching English entries in `debian/changelog`, `packaging/arch/changelog`, and localized in-app changelog entries in [src/OptionsPanel.qml](../src/OptionsPanel.qml) via [tools/translate_ts.py](../tools/translate_ts.py)).
   2. Bump version references with `./tools/bump_version.sh <X.Y.Z>`.
   3. Commit, create annotated tag `vX.Y.Z` (`git tag -a vX.Y.Z -m "KVision VMS vX.Y.Z"`), and push (`git push origin master vX.Y.Z`).
   4. CI automatically builds and attaches all packages (Windows `.exe`/`.zip`, `.AppImage`/`.zsync`, `.flatpak`, Arch `.pkg.tar.zst`, Debian/Ubuntu `.deb`, Fedora/EL `.rpm`, and `version.json`), sets title `KVision VMS vX.Y.Z`, extracts the `## [X.Y.Z]` section from `CHANGELOG.md`, and generates all download links + NixOS Flakes (`#5-nixos--nix-flakes-x86_64-linux`). Wait for CI to finish cleanly and verify the published release/assets without manually rewriting CI-generated notes unless fixing an error.
-* **Localization & Translations (`LNG_XXXXX` / `.ts`) — Token-Saving Rule**: **NEVER** translate UI strings or in-app changelog entries into the 20+ target languages manually inside your LLM context/response. Always use Google Translate API via the reusable script [`tools/translate_ts.py`](file:///home/robert/cctv/kvision/tools/translate_ts.py) (e.g., `python3 tools/translate_ts.py --id LNG_XXXXX --en "..." --pl "..." --compile` or `--json ... --compile`) to populate all 23 `.ts` language files and compile `.qm` binaries.
+* **Localization & Translations (`LNG_XXXXX` / `.ts`) — Token-Saving Rule**: **NEVER** translate UI strings or in-app changelog entries into the 20+ target languages manually inside your LLM context/response. Always use Google Translate API via the reusable script [`tools/translate_ts.py`](../tools/translate_ts.py) (e.g., `python3 tools/translate_ts.py --id LNG_XXXXX --en "..." --pl "..." --compile` or `--json ... --compile`) to populate all 23 `.ts` language files and compile `.qm` binaries.
 * **Version Bumping — Token-Saving Rule**: Whenever bumping the application version for a release commit, **always** run `./tools/bump_version.sh <X.Y.Z>` first to automatically update `CMakeLists.txt`, `packaging/arch/PKGBUILD`, `packaging/rpm/kvision.spec`, `README.md`, and `kvision.rc` instead of editing version strings and download links manually.
 * **CI Monitoring — Token-Saving Rule**: **NEVER** stream raw `gh run watch` tables into tool output (polling every 3s dumps tens of KB of redundant logs). Whenever waiting for a CI run (e.g., before finalizing a tag release or when verifying a CI fix), always silence the watch output and print only a compact per-job summary at the end: `gh run watch <id> -R Arkanista/KVision --exit-status >/dev/null 2>&1; gh run view <id> -R Arkanista/KVision --json jobs --jq '.jobs[] | "\(.name): \(.conclusion)"'`. Do not auto-watch CI on every push unless verifying CI changes or preparing a release tag.
 * **Code Style & Structure**: Follow modern Qt/C++ (C++17) idioms. Keep QML code declarative and separate business logic into C++ classes where appropriate.
@@ -17,9 +17,9 @@
   * **Cross-Platform Paths & `QSettings`**: Always use `QSettings::IniFormat` on both Linux and Windows. Never strip `"file://"` using fixed string offsets like `.substring(7)` (which leaves a leading `/` before drive letters like `/C:/...` on Windows) or concatenate `"file://" + path` directly; always use `Context.urlToLocalFile()`, `Context.pathToUrl()`, and `Context.sanitizePlatformPath()`.
   * **CMake Changes**: Any changes to `CMakeLists.txt` or `src/qmlav/CMakeLists.txt` must preserve the `if(WIN32)` / `else()` branches and Windows SDK/FFmpeg linking rules.
 * **Mandatory Pre-Commit Cross-Platform, Visual & Packaging Checklist**: **Before every `git commit` or `git push` to GitHub**, agents **MUST** audit the full diff against these three checks and fix any issues (or flag unverified platform runtime assumptions):
-  * **Windows Safety**: Verify C++ changes compile cleanly under MSVC C++17 without Linux-only headers/APIs, verify all new QML/JS/SVG/translation files are registered in `kvision.qrc`, and verify any QML imports or Qt modules used exist in [build-windows.yml](file:///home/robert/cctv/kvision/.github/workflows/build-windows.yml) (`qtbase`, `qtdeclarative`, `qtmultimedia`, `qttools`, `qttranslations`, `qtsvg`, `qtquickcontrols2`, `qtquickcontrols`, `qtgraphicaleffects`).
-  * **Visual Parity (Windows vs Linux)**: Verify UI changes look consistent on both Windows and Linux: keep `Style=Compact` in [qtquickcontrols2.conf](file:///home/robert/cctv/kvision/qtquickcontrols2.conf), use `Compact` theme controls or explicit dark `background:`/`contentItem:` overrides (avoid platform-native chrome), prefer vector `.svg` / inline SVG icons over OS-dependent emojis, verify any special Unicode symbols render cleanly with Windows font fallback (`DejaVu Sans Condensed` is Linux-only; Windows falls back to `Segoe UI`), and anchor modal dialogs cleanly (e.g. `parent: Overlay.overlay`) so scrolling does not shift popups.
-  * **Package Integrity & No Conflicts**: Verify `CMakeLists.txt` `install()` destinations, [kvision.qrc](file:///home/robert/cctv/kvision/kvision.qrc), [packaging/arch/PKGBUILD](file:///home/robert/cctv/kvision/packaging/arch/PKGBUILD), [debian/control](file:///home/robert/cctv/kvision/debian/control), and [tools/build_appimage.sh](file:///home/robert/cctv/kvision/tools/build_appimage.sh) do not introduce unpackaged assets, missing runtime dependencies, or filesystem path collisions with system libraries or other packages (`.pkg.tar.zst`, `.deb`, `AppImage`, Windows `.zip`).
+  * **Windows Safety**: Verify C++ changes compile cleanly under MSVC C++17 without Linux-only headers/APIs, verify all new QML/JS/SVG/translation files are registered in `kvision.qrc`, and verify any QML imports or Qt modules used exist in [build-windows.yml](../.github/workflows/build-windows.yml) (`qtbase`, `qtdeclarative`, `qtmultimedia`, `qttools`, `qttranslations`, `qtsvg`, `qtquickcontrols2`, `qtquickcontrols`, `qtgraphicaleffects`).
+  * **Visual Parity (Windows vs Linux)**: Verify UI changes look consistent on both Windows and Linux: keep `Style=Compact` in [qtquickcontrols2.conf](../qtquickcontrols2.conf), use `Compact` theme controls or explicit dark `background:`/`contentItem:` overrides (avoid platform-native chrome), prefer vector `.svg` / inline SVG icons over OS-dependent emojis, verify any special Unicode symbols render cleanly with Windows font fallback (`DejaVu Sans Condensed` is Linux-only; Windows falls back to `Segoe UI`), and anchor modal dialogs cleanly (e.g. `parent: Overlay.overlay`) so scrolling does not shift popups.
+  * **Package Integrity & No Conflicts**: Verify `CMakeLists.txt` `install()` destinations, [kvision.qrc](../kvision.qrc), [packaging/arch/PKGBUILD](../packaging/arch/PKGBUILD), [debian/control](../debian/control), and [tools/build_appimage.sh](../tools/build_appimage.sh) do not introduce unpackaged assets, missing runtime dependencies, or filesystem path collisions with system libraries or other packages (`.pkg.tar.zst`, `.deb`, `AppImage`, Windows `.zip`).
 
 ---
 
@@ -27,29 +27,29 @@
 
 To understand the architecture and locate relevant files quickly, refer to the following documentation in the `.agents/` directory:
 
-1. [**Architecture Overview**](file:///home/robert/cctv/kvision/.agents/ARCHITECTURE.md)
+1. [**Architecture Overview**](../.agents/ARCHITECTURE.md)
    * High-level system overview (C++ Core + Qt/QML UI).
    * Process model: Main process vs Auxiliary multi-monitor processes (`--auxiliary`).
    * Multimedia architecture: `QmlAV` (FFmpeg-based) and `Hikvision SDK / ISAPI`.
    * Configuration, state management, and multi-process hot-reloading (`QSettings` / `QFileSystemWatcher`).
    * Memory management and background cleanup (`trimMemory()`).
 
-2. [**Codebase Map & API Reference**](file:///home/robert/cctv/kvision/.agents/CODEBASE_MAP.md)
+2. [**Codebase Map & API Reference**](../.agents/CODEBASE_MAP.md)
    * Detailed breakdown of all C++ classes, QML components, and project directories.
    * File-by-file responsibilities and key methods/properties.
 
-3. [**Data Flows & Lifecycles**](file:///home/robert/cctv/kvision/.agents/DATA_FLOWS.md)
+3. [**Data Flows & Lifecycles**](../.agents/DATA_FLOWS.md)
    * Live streaming pipeline (RTSP / SDK / FFmpeg).
    * Archive search, playback, and timeline synchronization.
    * Video export / download pipeline (ISAPI / SDK -> FFmpeg MP4 remuxing).
    * NVR status & health monitoring background loop.
    * Multi-window configuration sync.
 
-4. [**Configuration Schema & Dictionary**](file:///home/robert/cctv/kvision/.agents/CONFIG_SCHEMA.md)
+4. [**Configuration Schema & Dictionary**](../.agents/CONFIG_SCHEMA.md)
    * Exhaustive dictionary of all `QSettings` keys, sections, types, and defaults.
    * JSON schemas for dynamic configurations (`recordersJson`, `models`).
 
-5. [**Development Guide & SDK Gotchas**](file:///home/robert/cctv/kvision/.agents/DEVELOPMENT_GUIDE.md)
+5. [**Development Guide & SDK Gotchas**](../.agents/DEVELOPMENT_GUIDE.md)
    * Domain rules: Hikvision NVR logical vs physical channel calculation (`byStartDChan`).
    * Thread safety and callback guidelines for `libhcnetsdk.so`.
    * Audio PCM format adaptation and memory management (`malloc_trim`).

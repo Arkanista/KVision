@@ -10,7 +10,9 @@
 
 **KVision** to zaawansowana aplikacja klasy VMS (Video Management System) przeznaczona do jednoczesnego podglądu strumieni wideo na żywo (RTSP/ONVIF) oraz integracji z rejestratorami NVR/DVR firmy Hikvision (zarówno w trybie Live, jak i odtwarzania archiwum Playback).
 
-Program został zoptymalizowany pod kątem stabilności, płynności działania (60 FPS) oraz minimalnego obciążenia zasobów systemo## Spis Treści
+Program został zoptymalizowany pod kątem stabilności, płynności działania (60 FPS) oraz minimalnego obciążenia zasobów systemowych.
+
+## Spis Treści
 1. [Opis Działania Przycisków](#1-opis-działania-przycisków)
 2. [Instalacja i Uruchamianie](#2-instalacja-i-uruchamianie)
 3. [Zarządzanie Rejestratorami NVR/DVR](#3-zarządzanie-rejestratorami-nvrdvr)
@@ -93,7 +95,7 @@ W tej sekcji opisano znaczenie wszystkich ikon i przycisków używanych w aplika
 ### Instalacja pakietu Arch Linux (Pacman)
 Aby zainstalować program z przygotowanej paczki binarnej, przejdź do katalogu `packaging/arch/` i wykonaj:
 ```bash
-sudo pacman -U kvision-2.7.6-2-x86_64.pkg.tar.zst
+sudo pacman -U kvision-2.8.5-1-x86_64.pkg.tar.zst
 ```
 Pakiet automatycznie zainstaluje program, plik aktywacyjny `.desktop` oraz wymagane biblioteki Hikvision SDK w systemowej ścieżce `/usr/lib/kvision`.
 

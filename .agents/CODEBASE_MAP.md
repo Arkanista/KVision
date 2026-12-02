@@ -8,27 +8,27 @@ This document contains a complete technical index of all C++ classes, QML compon
 
 | QML Type Name | Registered Module | C++ Type | Kind | Header / Impl |
 | :--- | :--- | :--- | :--- | :--- |
-| `Context` | `CCTV_Viewer.Core 1.0` | [`Context`](file:///home/robert/cctv/kvision/src/context.h) | Singleton | [`src/context.h`](file:///home/robert/cctv/kvision/src/context.h) / [`src/context.cpp`](file:///home/robert/cctv/kvision/src/context.cpp) |
-| `SystemStats` | `CCTV_Viewer.Core 1.0` | [`SystemStats`](file:///home/robert/cctv/kvision/src/systemstats.h) | Singleton | [`src/systemstats.h`](file:///home/robert/cctv/kvision/src/systemstats.h) / [`src/systemstats.cpp`](file:///home/robert/cctv/kvision/src/systemstats.cpp) |
-| `Clipboard` | `CCTV_Viewer.Utils 1.0` | [`Clipboard`](file:///home/robert/cctv/kvision/src/clipboard.h) | Singleton | [`src/clipboard.h`](file:///home/robert/cctv/kvision/src/clipboard.h) |
-| `EventFilter` | `CCTV_Viewer.Utils 1.0` | [`EventFilter`](file:///home/robert/cctv/kvision/src/eventfilter.h) | Instantiable | [`src/eventfilter.h`](file:///home/robert/cctv/kvision/src/eventfilter.h) / [`src/eventfilter.cpp`](file:///home/robert/cctv/kvision/src/eventfilter.cpp) |
-| `HikvisionManager` | `CCTV_Viewer.Hikvision 1.0` | [`HikvisionManager`](file:///home/robert/cctv/kvision/src/hikvisionmanager.h) | Singleton | [`src/hikvisionmanager.h`](file:///home/robert/cctv/kvision/src/hikvisionmanager.h) / [`src/hikvisionmanager.cpp`](file:///home/robert/cctv/kvision/src/hikvisionmanager.cpp) |
-| `HikvisionISAPI` | `CCTV_Viewer.Hikvision 1.0` | [`HikvisionISAPI`](file:///home/robert/cctv/kvision/src/hikvisionisapi.h) | Singleton | [`src/hikvisionisapi.h`](file:///home/robert/cctv/kvision/src/hikvisionisapi.h) / [`src/hikvisionisapi.cpp`](file:///home/robert/cctv/kvision/src/hikvisionisapi.cpp) |
-| `HikvisionPlayer` | `CCTV_Viewer.Hikvision 1.0` | [`HikvisionPlayer`](file:///home/robert/cctv/kvision/src/hikvisionplayer.h) | QuickPaintedItem | [`src/hikvisionplayer.h`](file:///home/robert/cctv/kvision/src/hikvisionplayer.h) / [`src/hikvisionplayer.cpp`](file:///home/robert/cctv/kvision/src/hikvisionplayer.cpp) |
-| `HikvisionArchivePlayer` | `CCTV_Viewer.Hikvision 1.0` | [`HikvisionArchivePlayer`](file:///home/robert/cctv/kvision/src/hikvisionarchiveplayer.h) | QuickPaintedItem | [`src/hikvisionarchiveplayer.h`](file:///home/robert/cctv/kvision/src/hikvisionarchiveplayer.h) / [`src/hikvisionarchiveplayer.cpp`](file:///home/robert/cctv/kvision/src/hikvisionarchiveplayer.cpp) |
-| `HikvisionDownloader` | `CCTV_Viewer.Hikvision 1.0` | [`HikvisionDownloader`](file:///home/robert/cctv/kvision/src/hikvisiondownloader.h) | Instantiable | [`src/hikvisiondownloader.h`](file:///home/robert/cctv/kvision/src/hikvisiondownloader.h) / [`src/hikvisiondownloader.cpp`](file:///home/robert/cctv/kvision/src/hikvisiondownloader.cpp) |
-| `QmlAVPlayer` | `CCTV_Viewer.Multimedia 1.0`| [`QmlAVPlayer`](file:///home/robert/cctv/kvision/src/qmlav/src/qmlavplayer.h) | Instantiable | [`src/qmlav/src/qmlavplayer.h`](file:///home/robert/cctv/kvision/src/qmlav/src/qmlavplayer.h) / [`src/qmlav/src/qmlavplayer.cpp`](file:///home/robert/cctv/kvision/src/qmlav/src/qmlavplayer.cpp) |
-| `ViewportsLayoutItem` | `CCTV_Viewer.Models 1.0` | [`ViewportsLayoutItem`](file:///home/robert/cctv/kvision/src/viewportslayoutmodel.h#L13) | Instantiable | [`src/viewportslayoutmodel.h`](file:///home/robert/cctv/kvision/src/viewportslayoutmodel.h) / [`src/viewportslayoutmodel.cpp`](file:///home/robert/cctv/kvision/src/viewportslayoutmodel.cpp) |
-| `ViewportsLayoutModel` | `CCTV_Viewer.Models 1.0` | [`ViewportsLayoutModel`](file:///home/robert/cctv/kvision/src/viewportslayoutmodel.h#L43) | ListModel | [`src/viewportslayoutmodel.h`](file:///home/robert/cctv/kvision/src/viewportslayoutmodel.h) / [`src/viewportslayoutmodel.cpp`](file:///home/robert/cctv/kvision/src/viewportslayoutmodel.cpp) |
-| `ViewportsLayoutsCollectionModel` | `CCTV_Viewer.Models 1.0` | [`ViewportsLayoutsCollectionModel`](file:///home/robert/cctv/kvision/src/viewportslayoutscollectionmodel.h) | ListModel | [`src/viewportslayoutscollectionmodel.h`](file:///home/robert/cctv/kvision/src/viewportslayoutscollectionmodel.h) / [`src/viewportslayoutscollectionmodel.cpp`](file:///home/robert/cctv/kvision/src/viewportslayoutscollectionmodel.cpp) |
-| `NvrStatusManager` | Context Property | [`NvrStatusManager`](file:///home/robert/cctv/kvision/src/nvrstatusmanager.h) | Singleton | [`src/nvrstatusmanager.h`](file:///home/robert/cctv/kvision/src/nvrstatusmanager.h) / [`src/nvrstatusmanager.cpp`](file:///home/robert/cctv/kvision/src/nvrstatusmanager.cpp) |
-| `image://cctv/...` | Image Provider | [`ThumbnailProvider`](file:///home/robert/cctv/kvision/src/thumbnailprovider.h) | ImageProvider | [`src/thumbnailprovider.h`](file:///home/robert/cctv/kvision/src/thumbnailprovider.h) / [`src/thumbnailprovider.cpp`](file:///home/robert/cctv/kvision/src/thumbnailprovider.cpp) |
+| `Context` | `CCTV_Viewer.Core 1.0` | [`Context`](../src/context.h) | Singleton | [`src/context.h`](../src/context.h) / [`src/context.cpp`](../src/context.cpp) |
+| `SystemStats` | `CCTV_Viewer.Core 1.0` | [`SystemStats`](../src/systemstats.h) | Singleton | [`src/systemstats.h`](../src/systemstats.h) / [`src/systemstats.cpp`](../src/systemstats.cpp) |
+| `Clipboard` | `CCTV_Viewer.Utils 1.0` | [`Clipboard`](../src/clipboard.h) | Singleton | [`src/clipboard.h`](../src/clipboard.h) |
+| `EventFilter` | `CCTV_Viewer.Utils 1.0` | [`EventFilter`](../src/eventfilter.h) | Instantiable | [`src/eventfilter.h`](../src/eventfilter.h) / [`src/eventfilter.cpp`](../src/eventfilter.cpp) |
+| `HikvisionManager` | `CCTV_Viewer.Hikvision 1.0` | [`HikvisionManager`](../src/hikvisionmanager.h) | Singleton | [`src/hikvisionmanager.h`](../src/hikvisionmanager.h) / [`src/hikvisionmanager.cpp`](../src/hikvisionmanager.cpp) |
+| `HikvisionISAPI` | `CCTV_Viewer.Hikvision 1.0` | [`HikvisionISAPI`](../src/hikvisionisapi.h) | Singleton | [`src/hikvisionisapi.h`](../src/hikvisionisapi.h) / [`src/hikvisionisapi.cpp`](../src/hikvisionisapi.cpp) |
+| `HikvisionPlayer` | `CCTV_Viewer.Hikvision 1.0` | [`HikvisionPlayer`](../src/hikvisionplayer.h) | QuickPaintedItem | [`src/hikvisionplayer.h`](../src/hikvisionplayer.h) / [`src/hikvisionplayer.cpp`](../src/hikvisionplayer.cpp) |
+| `HikvisionArchivePlayer` | `CCTV_Viewer.Hikvision 1.0` | [`HikvisionArchivePlayer`](../src/hikvisionarchiveplayer.h) | QuickPaintedItem | [`src/hikvisionarchiveplayer.h`](../src/hikvisionarchiveplayer.h) / [`src/hikvisionarchiveplayer.cpp`](../src/hikvisionarchiveplayer.cpp) |
+| `HikvisionDownloader` | `CCTV_Viewer.Hikvision 1.0` | [`HikvisionDownloader`](../src/hikvisiondownloader.h) | Instantiable | [`src/hikvisiondownloader.h`](../src/hikvisiondownloader.h) / [`src/hikvisiondownloader.cpp`](../src/hikvisiondownloader.cpp) |
+| `QmlAVPlayer` | `CCTV_Viewer.Multimedia 1.0`| [`QmlAVPlayer`](../src/qmlav/src/qmlavplayer.h) | Instantiable | [`src/qmlav/src/qmlavplayer.h`](../src/qmlav/src/qmlavplayer.h) / [`src/qmlav/src/qmlavplayer.cpp`](../src/qmlav/src/qmlavplayer.cpp) |
+| `ViewportsLayoutItem` | `CCTV_Viewer.Models 1.0` | [`ViewportsLayoutItem`](../src/viewportslayoutmodel.h#L13) | Instantiable | [`src/viewportslayoutmodel.h`](../src/viewportslayoutmodel.h) / [`src/viewportslayoutmodel.cpp`](../src/viewportslayoutmodel.cpp) |
+| `ViewportsLayoutModel` | `CCTV_Viewer.Models 1.0` | [`ViewportsLayoutModel`](../src/viewportslayoutmodel.h#L43) | ListModel | [`src/viewportslayoutmodel.h`](../src/viewportslayoutmodel.h) / [`src/viewportslayoutmodel.cpp`](../src/viewportslayoutmodel.cpp) |
+| `ViewportsLayoutsCollectionModel` | `CCTV_Viewer.Models 1.0` | [`ViewportsLayoutsCollectionModel`](../src/viewportslayoutscollectionmodel.h) | ListModel | [`src/viewportslayoutscollectionmodel.h`](../src/viewportslayoutscollectionmodel.h) / [`src/viewportslayoutscollectionmodel.cpp`](../src/viewportslayoutscollectionmodel.cpp) |
+| `NvrStatusManager` | Context Property | [`NvrStatusManager`](../src/nvrstatusmanager.h) | Singleton | [`src/nvrstatusmanager.h`](../src/nvrstatusmanager.h) / [`src/nvrstatusmanager.cpp`](../src/nvrstatusmanager.cpp) |
+| `image://cctv/...` | Image Provider | [`ThumbnailProvider`](../src/thumbnailprovider.h) | ImageProvider | [`src/thumbnailprovider.h`](../src/thumbnailprovider.h) / [`src/thumbnailprovider.cpp`](../src/thumbnailprovider.cpp) |
 
 ---
 
 ## 2. Exhaustive C++ Class API Reference
 
-### [`Context`](file:///home/robert/cctv/kvision/src/context.h) (`CCTV_Viewer.Core`)
+### [`Context`](../src/context.h) (`CCTV_Viewer.Core`)
 * **Thread affinity**: Main GUI Thread.
 * **Responsibilities**: Application orchestration, configuration bridging, runtime localization, memory trimming, and inter-process auxiliary spawning.
 * **Q_PROPERTY**:
@@ -50,7 +50,7 @@ This document contains a complete technical index of all C++ classes, QML compon
 
 ---
 
-### [`HikvisionManager`](file:///home/robert/cctv/kvision/src/hikvisionmanager.h) (`CCTV_Viewer.Hikvision`)
+### [`HikvisionManager`](../src/hikvisionmanager.h) (`CCTV_Viewer.Hikvision`)
 * **Thread affinity**: Main GUI Thread + Background `ptzWorkerLoop` thread.
 * **Responsibilities**: Session pooling (`NET_DVR_Login_V40`), PTZ zoom command queue, async device discovery, and channel I-Frame force injection.
 * **Invokables & Methods**:
@@ -64,7 +64,7 @@ This document contains a complete technical index of all C++ classes, QML compon
 
 ---
 
-### [`HikvisionArchivePlayer`](file:///home/robert/cctv/kvision/src/hikvisionarchiveplayer.h) (`CCTV_Viewer.Hikvision`)
+### [`HikvisionArchivePlayer`](../src/hikvisionarchiveplayer.h) (`CCTV_Viewer.Hikvision`)
 * **Inherits**: `QQuickPaintedItem`.
 * **Responsibilities**: High-performance archive video/audio playback from Hikvision NVRs via `NET_DVR_PlayBackByTime_V40`.
 * **Q_PROPERTY**:
@@ -86,7 +86,7 @@ This document contains a complete technical index of all C++ classes, QML compon
 
 ---
 
-### [`HikvisionISAPI`](file:///home/robert/cctv/kvision/src/hikvisionisapi.h) (`CCTV_Viewer.Hikvision`)
+### [`HikvisionISAPI`](../src/hikvisionisapi.h) (`CCTV_Viewer.Hikvision`)
 * **Thread affinity**: Main GUI Thread (`QNetworkAccessManager`).
 * **Responsibilities**: HTTP REST queries for archive metadata, recording spans, and monthly calendar availability.
 * **Invokables**:
@@ -100,7 +100,7 @@ This document contains a complete technical index of all C++ classes, QML compon
 
 ---
 
-### [`HikvisionDownloader`](file:///home/robert/cctv/kvision/src/hikvisiondownloader.h) (`CCTV_Viewer.Hikvision`)
+### [`HikvisionDownloader`](../src/hikvisiondownloader.h) (`CCTV_Viewer.Hikvision`)
 * **Thread affinity**: Main GUI Thread + Background `QProcess` (FFmpeg).
 * **Responsibilities**: Segmented archive clip downloading via `NET_DVR_GetFileByTime_V40` and remuxing to `.mp4`.
 * **Q_PROPERTY**:
@@ -115,7 +115,7 @@ This document contains a complete technical index of all C++ classes, QML compon
 
 ---
 
-### [`NvrStatusManager`](file:///home/robert/cctv/kvision/src/nvrstatusmanager.h) (Context Property)
+### [`NvrStatusManager`](../src/nvrstatusmanager.h) (Context Property)
 * **Thread affinity**: Main GUI Thread + Background `NvrStatusWorker` on `QThread`.
 * **Responsibilities**: Background health polling (every 60s) for offline channels, high CPU, S.M.A.R.T. disk errors, and unformatted drives.
 * **Q_PROPERTY**:
@@ -130,7 +130,7 @@ This document contains a complete technical index of all C++ classes, QML compon
 
 ---
 
-### [`QmlAVPlayer`](file:///home/robert/cctv/kvision/src/qmlav/src/qmlavplayer.h) (`CCTV_Viewer.Multimedia`)
+### [`QmlAVPlayer`](../src/qmlav/src/qmlavplayer.h) (`CCTV_Viewer.Multimedia`)
 * **Thread affinity**: Main GUI Thread + `QmlAVThread` (Demuxer loop) + `QmlAVDecoder` worker tasks.
 * **Responsibilities**: Zero-latency RTSP streaming and local media playback via FFmpeg.
 * **Q_PROPERTY**:

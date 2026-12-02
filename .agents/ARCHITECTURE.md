@@ -77,7 +77,7 @@ KVision employs a multi-process architecture to support multi-monitor installati
 
 ### Process Roles:
 1. **Primary Instance**:
-   * Initializes [`SingleApplication`](file:///home/robert/cctv/kvision/src/singleapplication.h), binding to a Unix domain socket `kvision-kvision-socket-<UID>`.
+   * Initializes [`SingleApplication`](../src/singleapplication.h), binding to a Unix domain socket `kvision-kvision-socket-<UID>`.
    * Hosts main controls, NVR camera tree (`OptionsPanel.qml`), and primary video viewport matrix.
    * On shutdown or crash, cleans stale socket descriptors.
 2. **Auxiliary Windows (`--auxiliary <id>`)**:
@@ -86,7 +86,7 @@ KVision employs a multi-process architecture to support multi-monitor installati
    * Spawns independent QML engine and OpenGL context, allowing dedicated GPU scheduling across separate physical displays.
    * Monitored via `/proc` in `main.cpp::countAuxiliaryProcesses()` against `auxiliaryLimit` (max 3).
 3. **Cross-Process Hot-Reloading**:
-   * Both primary and auxiliary processes register `~/.config/KVision/KVision.conf` with [`QFileSystemWatcher`](file:///home/robert/cctv/kvision/src/context.cpp#L25).
+   * Both primary and auxiliary processes register `~/.config/KVision/KVision.conf` with [`QFileSystemWatcher`](../src/context.cpp#L25).
    * File writes trigger debounced signal `Context::configFileChanged()`. All active processes reload models and camera matrices dynamically without dropped frames.
 
 ---
@@ -160,11 +160,11 @@ For native Hikvision archive search, playback, PTZ, and diagnostic telemetry, KV
 - Digest Auth session management       - Speed control (-8x..+8x)  - Offline channel alerts
 ```
 
-#### Shared Session Pool ([`HikvisionManager`](file:///home/robert/cctv/kvision/src/hikvisionmanager.h)):
+#### Shared Session Pool ([`HikvisionManager`](../src/hikvisionmanager.h)):
 * NVR hardware limits concurrent user logins (typically max 128 connections).
 * `HikvisionManager::loginShared()` caches `lUserID` sessions by `IP:Port:User:Pass`. Multiple archive players and status monitors querying the same NVR share a single authenticated socket.
 
-#### Zero-Copy Frame Buffering ([`HikvisionArchivePlayer`](file:///home/robert/cctv/kvision/src/hikvisionarchiveplayer.h)):
+#### Zero-Copy Frame Buffering ([`HikvisionArchivePlayer`](../src/hikvisionarchiveplayer.h)):
 * `DecCallBack` outputs decoded frames in `YV12` pixel format.
 * A custom `FrameBufferPool` allocates reusable memory blocks.
 * `YV12ToRGBTask` converts pixels to `QImage::Format_RGB32` in a background worker thread, scheduling a lightweight `QQuickPaintedItem::update()` call on the GUI thread.
@@ -176,7 +176,7 @@ For native Hikvision archive search, playback, PTZ, and diagnostic telemetry, KV
 CCTV applications streaming multiple high-resolution video feeds are prone to heap fragmentation:
 
 1. **Explicit glibc Memory Purging (`trimMemory()`)**:
-   * When closing windows, changing grid layouts, or leaving fullscreen, [`Context::trimMemory()`](file:///home/robert/cctv/kvision/src/context.cpp#L46) executes:
+   * When closing windows, changing grid layouts, or leaving fullscreen, [`Context::trimMemory()`](../src/context.cpp#L46) executes:
      ```cpp
      #if defined(Q_OS_LINUX) && defined(__GLIBC__)
          malloc_trim(0);
@@ -186,4 +186,4 @@ CCTV applications streaming multiple high-resolution video feeds are prone to he
 2. **Deferred QML Garbage Collection**:
    * Modal dialogs (`NvrCamerasWindow.qml`, `DownloadDialog.qml`) trigger `gc()` and `rootWindow.triggerGcDeferred()` upon closure, reclaiming JavaScript heap objects.
 3. **Thumbnail Cleanup**:
-   * [`ThumbnailProvider`](file:///home/robert/cctv/kvision/src/thumbnailprovider.h) limits cached camera thumbnails to active channels and evicts expired snapshots from RAM.
+   * [`ThumbnailProvider`](../src/thumbnailprovider.h) limits cached camera thumbnails to active channels and evicts expired snapshots from RAM.
