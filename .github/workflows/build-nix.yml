@@ -42,14 +42,20 @@ jobs:
       - name: Restore / save Nix store cache
         uses: DeterminateSystems/magic-nix-cache-action@main
 
+      - name: Verify the flake lockfile is tracked
+        run: |
+          test -f flake.lock
+          git ls-files --error-unmatch flake.lock >/dev/null
+
       - name: Validate Nix flake outputs
-        run: nix flake show --no-write-lock-file
+        run: nix flake show
 
       - name: Build KVision with Nix
-        run: nix build --no-write-lock-file .#default --print-build-logs
+        run: nix build .#default --print-build-logs
 
       - name: Verify wrapped binary, RPATH, and bundled SDK libraries
         run: |
+          git diff --exit-code -- flake.lock
           test -x ./result/bin/kvision
           test -x ./result/bin/.kvision-wrapped
           QT_QPA_PLATFORM=offscreen ./result/bin/kvision --version
@@ -84,3 +90,7 @@ jobs:
           echo "$WRAPPER_STRINGS" | grep -q "QML2_IMPORT_PATH"
           echo "$WRAPPER_STRINGS" | grep -q "ffmpeg"
           echo "[+] All Nix package verification checks passed."
+
+      - name: Test the documented remote flake command
+        if: github.ref == 'refs/heads/master'
+        run: QT_QPA_PLATFORM=offscreen nix run github:Arkanista/KVision -- --version
