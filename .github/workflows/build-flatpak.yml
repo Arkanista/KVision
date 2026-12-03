@@ -46,7 +46,7 @@ jobs:
       - name: Install Flatpak, KDE 5.15-25.08 SDK & Builder Lint
         run: |
           sudo apt-get update
-          sudo apt-get install -y flatpak flatpak-builder appstream ostree
+          sudo apt-get install -y flatpak flatpak-builder appstream
           flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
           flatpak install --user -y flathub org.kde.Platform//5.15-25.08 org.kde.Sdk//5.15-25.08 org.flatpak.Builder
 
