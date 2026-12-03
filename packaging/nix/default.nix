@@ -16,7 +16,7 @@
 , ffmpeg
 , libva
 , libGL
-, xorg
+, libx11
 , gtest
 , bzip2
 , freetype
@@ -75,7 +75,7 @@ stdenv.mkDerivation {
     ffmpeg
     libva
     libGL
-    xorg.libX11
+    libx11
     gtest
     stdenv.cc.cc.lib
     bzip2
@@ -86,7 +86,7 @@ stdenv.mkDerivation {
 
   NIX_LDFLAGS = toString [
     "--allow-shlib-undefined"
-    "-rpath-link ${lib.makeLibraryPath [ freetype xorg.libX11 libGL libuuid bzip2 zlib ]}"
+    "-rpath-link ${lib.makeLibraryPath [ freetype libx11 libGL libuuid bzip2 zlib ]}"
   ];
 
   cmakeFlags = [
