@@ -14,13 +14,31 @@ PKG_VERSION="${RAW_VER%%-*}"
 PKG_VERSION="${PKG_VERSION:-2.7.12}"
 ARCH="$(uname -m)"
 
-BUILD_DIR="/tmp/kvision-flatpak-build"
-REPO_DIR="/tmp/kvision-flatpak-repo"
+BUILD_DIR="${HOME}/.cache/kvision-flatpak-build"
+REPO_DIR="${HOME}/.cache/kvision-flatpak-repo"
 rm -rf "$BUILD_DIR" "$REPO_DIR"
+mkdir -p "${HOME}/.cache"
+
+BUILDER_EXTRA_ARGS=(--mirror-screenshots-url=https://dl.flathub.org/media)
+if flatpak-builder --help 2>&1 | grep -q -- '--compose-url-policy'; then
+    BUILDER_EXTRA_ARGS+=(--compose-url-policy=full)
+fi
 
 echo "[*] Building Flatpak for io.github.arkanista.KVision (${PKG_VERSION}, ${ARCH})..."
-flatpak-builder --user --force-clean --repo="$REPO_DIR" "$BUILD_DIR" \
+flatpak-builder --user --force-clean --repo="$REPO_DIR" \
+    "${BUILDER_EXTRA_ARGS[@]}" \
+    "$BUILD_DIR" \
     packaging/flatpak/io.github.arkanista.KVision.yml
+
+if command -v ostree >/dev/null 2>&1 && ! ostree refs --repo="$REPO_DIR" | grep -qx "screenshots/${ARCH}"; then
+    if [ -d "$BUILD_DIR/files/share/app-info/media" ]; then
+        echo "[*] Committing mirrored screenshots to OSTree ref screenshots/${ARCH}..."
+        ostree commit --repo="$REPO_DIR" --canonical-permissions --branch="screenshots/${ARCH}" "$BUILD_DIR/files/share/app-info/media"
+    elif [ -d "$BUILD_DIR/screenshots" ]; then
+        echo "[*] Committing mirrored screenshots to OSTree ref screenshots/${ARCH}..."
+        ostree commit --repo="$REPO_DIR" --canonical-permissions --branch="screenshots/${ARCH}" "$BUILD_DIR/screenshots"
+    fi
+fi
 
 echo "[*] Verifying Flatpak RPATH, Hikvision SDK, and bundled FFmpeg 9.1..."
 readelf -d "$BUILD_DIR/files/bin/kvision" | grep -F '[$ORIGIN/../lib/kvision]'
@@ -48,7 +66,7 @@ fi
 
 if flatpak info --user org.flatpak.Builder >/dev/null 2>&1 || flatpak info --system org.flatpak.Builder >/dev/null 2>&1; then
     echo "[*] Running Flathub flatpak-builder-lint on OSTree repo..."
-    flatpak run --command=flatpak-builder-lint org.flatpak.Builder repo "$REPO_DIR"
+    flatpak run --filesystem="$REPO_DIR":ro --command=flatpak-builder-lint org.flatpak.Builder repo "$REPO_DIR"
 fi
 
 mkdir -p dist
