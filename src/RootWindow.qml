@@ -320,7 +320,7 @@ ApplicationWindow {
             isCheckingUpdates = false;
             return;
         }
-        if (!isManual && !Context.mockCurrentVersion && (Context.isAuxiliary || !generalSettings.checkForUpdatesEnabled)) {
+        if (!isManual && !Context.mockCurrentVersion && (Context.isAuxiliary || Context.isFlatpak || !generalSettings.checkForUpdatesEnabled)) {
             return;
         }
         if (isCheckingUpdates) {
@@ -356,7 +356,7 @@ ApplicationWindow {
         id: updateCheckStartupTimer
         interval: 2000
         repeat: false
-        running: !Context.mockNewVersion && (!Context.isAuxiliary || Context.mockCurrentVersion !== "")
+        running: !Context.mockNewVersion && !Context.isFlatpak && (!Context.isAuxiliary || Context.mockCurrentVersion !== "")
         onTriggered: rootWindow.checkForUpdates(false)
     }
 
@@ -364,7 +364,7 @@ ApplicationWindow {
         id: updateCheckPeriodicTimer
         interval: 12 * 60 * 60 * 1000 // 12 hours
         repeat: true
-        running: !Context.isAuxiliary && generalSettings.checkForUpdatesEnabled
+        running: !Context.isAuxiliary && !Context.isFlatpak && generalSettings.checkForUpdatesEnabled
         onTriggered: rootWindow.checkForUpdates(false)
     }
 

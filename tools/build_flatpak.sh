@@ -40,6 +40,17 @@ echo "$LDD_OUT" | grep -Eq "libavcodec\.so\.63 => /app/lib/libavcodec\.so\.63"
 flatpak-builder --run "$BUILD_DIR" packaging/flatpak/io.github.arkanista.KVision.yml /app/bin/ffmpeg -hide_banner -decoders | grep -Eq '\bhevc\b'
 strings "$BUILD_DIR/files/lib/libavformat.so.63" | grep -q "SHA-256-sess"
 
+echo "[*] Verifying AppStream metainfo..."
+test -f "$BUILD_DIR/files/share/metainfo/io.github.arkanista.KVision.metainfo.xml"
+if command -v appstreamcli >/dev/null 2>&1; then
+    appstreamcli validate --no-net "$BUILD_DIR/files/share/metainfo/io.github.arkanista.KVision.metainfo.xml"
+fi
+
+if flatpak info --user org.flatpak.Builder >/dev/null 2>&1 || flatpak info --system org.flatpak.Builder >/dev/null 2>&1; then
+    echo "[*] Running Flathub flatpak-builder-lint on OSTree repo..."
+    flatpak run --command=flatpak-builder-lint org.flatpak.Builder repo "$REPO_DIR"
+fi
+
 mkdir -p dist
 OUT_FLATPAK="dist/KVision-${PKG_VERSION}-${ARCH}.flatpak"
 echo "[*] Exporting single-file Flatpak bundle: ${OUT_FLATPAK}..."

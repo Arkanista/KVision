@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.14)
 
 set(VER_MAJ 2)
 set(VER_MIN 8)
-set(VER_PAT 5)
+set(VER_PAT 6)
 if(NOT DEFINED VER_REL)
     set(VER_REL 0)
 endif()
@@ -193,6 +193,7 @@ set(PROJ_FILES
     src/singleapplication.h
     src/config.cpp src/config.h
     src/context.cpp src/context.h
+    src/demomode.cpp src/demomode.h
     src/eventfilter.h src/eventfilter.cpp
     src/viewportslayoutmodel.cpp src/viewportslayoutmodel.h
     src/viewportslayoutscollectionmodel.cpp src/viewportslayoutscollectionmodel.h

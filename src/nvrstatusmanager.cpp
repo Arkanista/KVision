@@ -24,7 +24,7 @@ NvrStatusManager::NvrStatusManager(QObject *parent)
     }
 
     // Run first check after a short delay (e.g., 5 seconds) to allow initial sessions to settle
-    QTimer::singleShot(5000, this, [this]() {
+    QTimer::singleShot(Context::isDemoMode() ? 300 : 5000, this, [this]() {
         if (m_monitoringEnabled && hasConfiguredRecorders()) {
             startCheck();
         }
@@ -266,6 +266,27 @@ void NvrStatusManager::startCheck()
     }
     QJsonDocument doc = QJsonDocument::fromJson(jsonStr.toUtf8());
     QJsonArray recorders = doc.array();
+
+    if (Context::isDemoMode()) {
+        const QString lastCheckTime = QDateTime::currentDateTime().toString("dd.MM.yyyy hh:mm:ss");
+        QVariantList demoChecked;
+        for (int i = 0; i < recorders.size(); ++i) {
+            const QJsonObject recorder = recorders[i].toObject();
+            const QString ip = recorder.value("ip").toString();
+            QString name = recorder.value("name").toString();
+            if (name.isEmpty()) name = ip;
+
+            QVariantMap rec;
+            rec["name"] = name;
+            rec["ip"] = ip;
+            rec["lastCheck"] = lastCheckTime;
+            rec["hasError"] = false;
+            rec["errors"] = QVariantList();
+            demoChecked.append(rec);
+        }
+        onCheckFinished(QVariantList(), demoChecked);
+        return;
+    }
 
     QVariantMap configs;
     configs["checkOffline"] = m_checkOffline;

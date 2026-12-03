@@ -18,6 +18,7 @@ extern "C" {
 #include "hcnetsdk_compat.h"
 #include "context.h"
 #include "config.h"
+#include "demomode.h"
 #include <thread>
 #include <chrono>
 
@@ -252,6 +253,12 @@ ThumbnailProvider::ThumbnailProvider(QObject *parent)
 
     // Cache thumbnails directory on the GUI thread so QQuickPixmapReader never touches Context::config()
     thumbnailsDir();
+
+    if (Context::isDemoMode()) {
+        connect(DemoMode::instance(), &DemoMode::mediaUpdated, this, [this](const QString &cacheKey) {
+            emit thumbnailReady(cacheKey);
+        });
+    }
 }
 
 ThumbnailProvider::~ThumbnailProvider()
@@ -401,6 +408,10 @@ void ThumbnailProvider::processQueue()
 void ThumbnailProvider::generateSingleThumbnail(const QVariantMap &recorderInfo, int channelId)
 {
     QString ip = recorderInfo["ip"].toString();
+    if (Context::isDemoMode()) {
+        emit thumbnailReady(QString("%1_%2").arg(ip).arg(channelId));
+        return;
+    }
     m_deletedIps.remove(ip);
     QString username = recorderInfo["username"].toString();
     QString password = recorderInfo["password"].toString();
@@ -453,9 +464,7 @@ QString ThumbnailProvider::thumbnailsDir() const
     }
 
     QString configPath;
-    if (Context::isAuxiliary()) {
-        configPath = QSettings().fileName();
-    } else if (Context::config()) {
+    if (Context::config()) {
         configPath = Context::config()->fileName();
     } else {
         configPath = QSettings().fileName();
@@ -472,6 +481,10 @@ QString ThumbnailProvider::thumbnailsDir() const
 void ThumbnailProvider::generateThumbnails(const QVariantMap &recorderInfo)
 {
     QString ip = recorderInfo["ip"].toString();
+    if (Context::isDemoMode()) {
+        emit thumbnailFinished(ip);
+        return;
+    }
     m_deletedIps.remove(ip);
     QString username = recorderInfo["username"].toString();
     QString password = recorderInfo["password"].toString();

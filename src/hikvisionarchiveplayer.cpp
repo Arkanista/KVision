@@ -3,6 +3,8 @@
 #include <malloc.h>
 #endif
 #include "hikvisionmanager.h"
+#include "context.h"
+#include "demomode.h"
 #include "qmlav/src/qmlavdemuxer.h"
 #include <QPainter>
 #include <QDebug>
@@ -228,6 +230,28 @@ HikvisionArchivePlayer::HikvisionArchivePlayer(QQuickItem *parent)
     m_worker = new QObject();
     m_worker->moveToThread(m_workerThread);
     m_workerThread->start();
+
+    m_demoPlayTimer = new QTimer(this);
+    m_demoPlayTimer->setInterval(250);
+    connect(m_demoPlayTimer, &QTimer::timeout, this, [this]() {
+        if (Context::isDemoMode() && m_demoActive && m_isPlaying.load()) {
+            const int spd = m_currentSpeedMultiplier.load();
+            m_currentPlayheadMs += static_cast<qint64>(250) * static_cast<qint64>(spd == 0 ? 1 : spd);
+            emit playheadChanged();
+        }
+    });
+
+    if (Context::isDemoMode()) {
+        connect(DemoMode::instance(), &DemoMode::mediaUpdated, this, [this](const QString &cacheKey) {
+            const QString expectedKey = QStringLiteral("%1_%2").arg(m_recorderIp).arg(m_channelId);
+            if (m_demoActive && cacheKey == expectedKey) {
+                QImage img(DemoMode::demoMediaFilePath(m_recorderIp, m_channelId));
+                if (!img.isNull()) {
+                    updateImage(img);
+                }
+            }
+        });
+    }
 
     // The Hikvision SDK (HCNetSDK) requires NET_DVR_Init(). 
     // HikvisionManager already calls it.
@@ -552,6 +576,30 @@ bool HikvisionArchivePlayer::ensureLogin(const QString &ip, int port, const QStr
 
 void HikvisionArchivePlayer::playAtTime(const QDateTime &dateTime)
 {
+    if (Context::isDemoMode()) {
+        if (m_demoPlayTimer) {
+            m_demoPlayTimer->stop();
+        }
+        m_demoActive = true;
+        m_currentPlayheadMs = dateTime.toMSecsSinceEpoch();
+        m_isPlaying.store(true);
+        m_fps.store(25);
+
+        QImage img(DemoMode::demoMediaFilePath(m_recorderIp, m_channelId));
+        if (!img.isNull()) {
+            updateImage(img);
+        } else {
+            update();
+        }
+        emit fpsChanged();
+        emit playingChanged();
+        emit playheadChanged();
+        if (m_demoPlayTimer) {
+            m_demoPlayTimer->start();
+        }
+        return;
+    }
+
     qDebug() << "[HikArchive] playAtTime called with:" << dateTime
              << "recorderIp=" << m_recorderIp
              << "logical channelId=" << m_channelId
@@ -692,6 +740,9 @@ void HikvisionArchivePlayer::playAtTime(const QDateTime &dateTime)
 void HikvisionArchivePlayer::setPlaybackSpeed(int speedMultiplier)
 {
     m_currentSpeedMultiplier.store(speedMultiplier);
+    if (Context::isDemoMode()) {
+        return;
+    }
     if (m_lPlayHandle < 0) return;
 
     if (std::abs(speedMultiplier) == 8) {
@@ -762,6 +813,17 @@ void HikvisionArchivePlayer::setPlaybackSpeed(int speedMultiplier)
 
 void HikvisionArchivePlayer::pause()
 {
+    if (Context::isDemoMode()) {
+        if (m_demoActive) {
+            if (m_demoPlayTimer) m_demoPlayTimer->stop();
+            m_isPlaying.store(false);
+            if (m_fps.exchange(0) != 0) {
+                emit fpsChanged();
+            }
+            emit playingChanged();
+        }
+        return;
+    }
     if (m_lPlayHandle >= 0) {
         QMetaObject::invokeMethod(m_worker, [this]() {
             LONG handle = m_lPlayHandle;
@@ -785,6 +847,17 @@ void HikvisionArchivePlayer::pause()
 
 void HikvisionArchivePlayer::resume()
 {
+    if (Context::isDemoMode()) {
+        if (m_demoActive) {
+            m_isPlaying.store(true);
+            if (m_fps.exchange(25) != 25) {
+                emit fpsChanged();
+            }
+            if (m_demoPlayTimer) m_demoPlayTimer->start();
+            emit playingChanged();
+        }
+        return;
+    }
     if (m_lPlayHandle >= 0) {
         QMetaObject::invokeMethod(m_worker, [this]() {
             LONG handle = m_lPlayHandle;
@@ -804,6 +877,17 @@ void HikvisionArchivePlayer::resume()
 
 void HikvisionArchivePlayer::stop()
 {
+    if (Context::isDemoMode()) {
+        m_currentSpeedMultiplier.store(1);
+        m_demoActive = false;
+        if (m_demoPlayTimer) m_demoPlayTimer->stop();
+        m_isPlaying.store(false);
+        if (m_fps.exchange(0) != 0) {
+            emit fpsChanged();
+        }
+        emit playingChanged();
+        return;
+    }
     qDebug() << "[HikArchive] stop() called from QML!";
     m_currentSpeedMultiplier.store(1);
     QMetaObject::invokeMethod(m_worker, [this]() {
@@ -842,7 +926,7 @@ void HikvisionArchivePlayer::setMuted(bool muted)
 
 bool HikvisionArchivePlayer::hasActiveStream() const
 {
-    return m_lPlayHandle >= 0;
+    return m_demoActive || (m_lPlayHandle >= 0);
 }
 
 bool HikvisionArchivePlayer::hasReceivedFrames() const

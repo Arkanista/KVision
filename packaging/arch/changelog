@@ -1,3 +1,8 @@
+2.8.6
+  * Isolated Demo Mode (--demo): Added a self-contained --demo launch flag using a temporary config and media cache without touching the user's real settings, preloading 2 demo NVRs, 23 unique sample internet camera scenes, 4 layouts (including merged 1+5 and groups), thumbnails, and archive timeline playback.
+  * Flatpak & Flathub Readiness: Updated KDE Qt5 runtime to 5.15-25.08, added AppStream metainfo and Flathub manifest files, switched to fallback-x11, honored -DBUILD_TESTING=OFF in src/qmlav/CMakeLists.txt, cleaned desktop categories, and integrated flatpak-builder-lint in CI.
+  * Auxiliary Thumbnail Consistency: Resolved thumbnail paths from the active configuration directory (-c / --demo) in auxiliary windows.
+
 2.8.5
   * Update Notifications & Version Manifest: Switched update checks to a static version.json release asset (with legacy GitHub API fallback), 12-hour periodic checks, auto-check/manual-check/mute-glow settings, and --test-update / --mock-current-version CLI flags.
   * Top-Bar Visual Polish: Added green pulsing Options & top-edge update indicators, enlarged the flat SVG warning triangle on the NVR error siren, and redesigned the Archive icon.

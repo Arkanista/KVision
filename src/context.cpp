@@ -13,6 +13,7 @@
 #include <QWidget>
 #include <QTimer>
 #include "context.h"
+#include "demomode.h"
 
 Context::Context(QObject *parent) : QObject(parent)
 {
@@ -54,6 +55,7 @@ void Context::init()
     QCommandLineOption simulateErrorOption("simulate-error", "Simulate an error for testing purposes.");
     QCommandLineOption mockNewVersionOption(QStringList{"mock-new-version", "test-update"}, "Simulate an available new version notification (offline UI test).");
     QCommandLineOption mockCurrentVersionOption("mock-current-version", "Override current app version to test real online update checking (e.g. 2.8.0).", "version");
+    QCommandLineOption demoOption("demo", "Launch in isolated demo mode with sample internet camera feeds (never touches local config).");
 
     parseCommandLineOptions({configOption,
                              presetOption,
@@ -67,9 +69,11 @@ void Context::init()
                              firstRunOption,
                              simulateErrorOption,
                              mockNewVersionOption,
-                             mockCurrentVersionOption});
+                             mockCurrentVersionOption,
+                             demoOption});
 
     m_isAuxiliary = m_commandLineParser.isSet(auxiliaryOption);
+    m_isDemoMode = m_commandLineParser.isSet(demoOption);
     m_enableLogs = m_commandLineParser.isSet(verboseOption);
     m_mockNewVersion = m_commandLineParser.isSet(mockNewVersionOption);
     m_mockCurrentVersion = m_commandLineParser.isSet(mockCurrentVersionOption)
@@ -83,7 +87,9 @@ void Context::init()
     }
 
     bool firstRunDetected = false;
-    if (m_commandLineParser.isSet(firstRunOption)) {
+    if (m_isDemoMode) {
+        firstRunDetected = false;
+    } else if (m_commandLineParser.isSet(firstRunOption)) {
         firstRunDetected = true;
     } else {
         QString configPathToCheck;
@@ -106,7 +112,25 @@ void Context::init()
     }
     m_isFirstRun = firstRunDetected;
 
-    if (m_commandLineParser.isSet(configOption)) {
+    if (m_isDemoMode) {
+        DemoMode::prepareDemoConfig(!m_isAuxiliary);
+        m_config = new Config(DemoMode::demoConfigPath());
+
+        static bool s_demoConnected = false;
+        if (!s_demoConnected) {
+            s_demoConnected = true;
+            QObject::connect(DemoMode::instance(), &DemoMode::mediaUpdated, qApp, [](const QString &) {
+                ++m_demoMediaRevision;
+                const QList<Context *> instances = m_instances;
+                for (Context *instance : instances) {
+                    if (m_instances.contains(instance)) {
+                        emit instance->demoMediaRevisionChanged();
+                    }
+                }
+            });
+        }
+        DemoMode::instance()->startMediaDownloads();
+    } else if (m_commandLineParser.isSet(configOption)) {
         m_config = new Config(m_commandLineParser.value(configOption));
     } else {
         // Auto-migration logic from old "CCTV Viewer" settings to "KVision" settings
@@ -232,6 +256,9 @@ void Context::startAuxiliaryProcess()
 
     QProcess *process = new QProcess();
     QStringList arguments;
+    if (m_isDemoMode) {
+        arguments << "--demo";
+    }
     arguments << "-c" << mainConfigPath << "--auxiliary" << "--auxiliary-id" << QString::number(nextId);
 
     connect(process, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished), 
@@ -419,6 +446,16 @@ void Context::setLanguage(const QString &lang)
 QString Context::getLanguage() const
 {
     return m_language.isEmpty() ? "system" : m_language;
+}
+
+QUrl Context::demoMediaUrl(const QString &recorderIp, int channelId) const
+{
+    return DemoMode::demoMediaUrl(recorderIp, channelId);
+}
+
+QString Context::demoMediaPath(const QString &recorderIp, int channelId) const
+{
+    return DemoMode::demoMediaFilePath(recorderIp, channelId);
 }
 
 bool Context::mkpath(const QString &dirPath) const

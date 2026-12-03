@@ -21,6 +21,9 @@ class Context : public QObject
     Q_PROPERTY(bool isAuxiliary READ isAuxiliary CONSTANT)
     Q_PROPERTY(int auxiliaryId READ auxiliaryId CONSTANT)
     Q_PROPERTY(bool isFirstRun READ isFirstRun CONSTANT)
+    Q_PROPERTY(bool isFlatpak READ isFlatpak CONSTANT)
+    Q_PROPERTY(bool isDemoMode READ isDemoMode CONSTANT)
+    Q_PROPERTY(int demoMediaRevision READ demoMediaRevision NOTIFY demoMediaRevisionChanged)
     Q_PROPERTY(bool mockNewVersion READ mockNewVersion CONSTANT)
     Q_PROPERTY(QString mockCurrentVersion READ mockCurrentVersion CONSTANT)
 
@@ -37,8 +40,14 @@ public:
     static int auxiliaryId() { return m_auxiliaryId; }
     static bool enableLogs() { return m_enableLogs; }
     static bool isFirstRun() { return m_isFirstRun; }
+    static bool isFlatpak() { return qEnvironmentVariableIsSet("FLATPAK_ID"); }
+    static bool isDemoMode() { return m_isDemoMode; }
+    static int demoMediaRevision() { return m_demoMediaRevision; }
     static bool mockNewVersion() { return m_mockNewVersion; }
     static QString mockCurrentVersion() { return m_mockCurrentVersion; }
+
+    Q_INVOKABLE QUrl demoMediaUrl(const QString &recorderIp, int channelId) const;
+    Q_INVOKABLE QString demoMediaPath(const QString &recorderIp, int channelId) const;
 
     Q_INVOKABLE void setLanguage(const QString &lang);
     Q_INVOKABLE QString getLanguage() const;
@@ -74,6 +83,7 @@ public:
 signals:
     void languageChanged();
     void configFileChanged();
+    void demoMediaRevisionChanged();
 
 private:
     static void parseCommandLineOptions(const QList<QCommandLineOption> &options);
@@ -86,6 +96,8 @@ private:
     inline static int m_auxiliaryId = 0;
     inline static bool m_enableLogs = false;
     inline static bool m_isFirstRun = false;
+    inline static bool m_isDemoMode = false;
+    inline static int m_demoMediaRevision = 0;
     inline static bool m_mockNewVersion = false;
     inline static QString m_mockCurrentVersion;
     inline static bool m_configNotifyPending = false;

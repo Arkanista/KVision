@@ -1,5 +1,6 @@
 #include "hikvisionisapi.h"
 #include "hikvisionmanager.h"
+#include "context.h"
 #include <QNetworkProxy>
 #include <QNetworkRequest>
 #include <QPointer>
@@ -46,6 +47,45 @@ HikvisionISAPI::~HikvisionISAPI()
 
 void HikvisionISAPI::searchRecordings(const QVariantMap &recorderInfo, int channelId, const QDateTime &start, const QDateTime &end)
 {
+    if (Context::isDemoMode()) {
+        const QString ip = HikvisionManager::sanitizeHost(recorderInfo.value(QStringLiteral("ip")).toString());
+        const QDate today = QDate::currentDate();
+        const QDateTime now = QDateTime::currentDateTime();
+        const qint64 reqStartMs = start.toMSecsSinceEpoch();
+        const qint64 reqEndMs = end.toMSecsSinceEpoch();
+
+        QVariantList segments;
+        const int gaps[][4] = {
+            { 0, 0, 5, 45 },
+            { 6, 15, 11, 50 },
+            { 12, 10, 17, 35 },
+            { 18, 0, 23, 59 }
+        };
+        for (QDate day = start.date(); day <= end.date() && day <= today; day = day.addDays(1)) {
+            const qint64 limitMs = (day == today)
+                                       ? now.toMSecsSinceEpoch()
+                                       : QDateTime(day, QTime(23, 59, 59), Qt::LocalTime).toMSecsSinceEpoch();
+            for (const auto &g : gaps) {
+                QDateTime segStart(day, QTime(g[0], g[1], 0), Qt::LocalTime);
+                QDateTime segEnd(day, QTime(g[2], g[3], 59), Qt::LocalTime);
+                const qint64 tzOffsetMs = static_cast<qint64>(segStart.offsetFromUtc()) * 1000LL;
+                qint64 sMs = qMax(segStart.toMSecsSinceEpoch(), reqStartMs);
+                qint64 eMs = qMin(segEnd.toMSecsSinceEpoch(), qMin(reqEndMs, limitMs));
+                if (eMs > sMs) {
+                    QVariantMap seg;
+                    // Cancel out JS getTimezoneOffset() * 60000 added by PlaybackWindow/Player
+                    seg.insert(QStringLiteral("startTime"), sMs + tzOffsetMs);
+                    seg.insert(QStringLiteral("endTime"), eMs + tzOffsetMs);
+                    segments.append(seg);
+                }
+            }
+        }
+        QTimer::singleShot(60, this, [this, ip, channelId, start, segments]() {
+            emit searchFinished(ip, channelId, start, segments);
+        });
+        return;
+    }
+
     QString sessionId = QUuid::createUuid().toString();
     HikvisionSearchSession session;
     session.recorderInfo = recorderInfo;
@@ -63,6 +103,25 @@ void HikvisionISAPI::searchRecordings(const QVariantMap &recorderInfo, int chann
 
 void HikvisionISAPI::searchMonthAvailability(const QVariantMap &recorderInfo, int channelId, int year, int month)
 {
+    if (Context::isDemoMode()) {
+        const QString ip = HikvisionManager::sanitizeHost(recorderInfo.value(QStringLiteral("ip")).toString());
+        const QDate today = QDate::currentDate();
+        const QDate firstDay(year, month, 1);
+        QVariantList days;
+        if (firstDay.isValid() && firstDay <= today) {
+            const int maxDay = (year == today.year() && month == today.month())
+                                   ? today.day()
+                                   : firstDay.daysInMonth();
+            for (int d = 1; d <= maxDay; ++d) {
+                days.append(d);
+            }
+        }
+        QTimer::singleShot(40, this, [this, ip, channelId, year, month, days]() {
+            emit monthAvailabilityFinished(ip, channelId, year, month, days, true);
+        });
+        return;
+    }
+
     QString sessionId = QUuid::createUuid().toString();
     HikvisionSearchSession session;
     session.recorderInfo = recorderInfo;

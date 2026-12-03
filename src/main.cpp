@@ -33,6 +33,7 @@ extern "C" {
 #include "qmlavplayer.h"
 #include "thumbnailprovider.h"
 #include "context.h"
+#include "demomode.h"
 #include "eventfilter.h"
 #include "clipboard.h"
 #include "singleapplication.h"
@@ -222,6 +223,9 @@ void registerQmlTypes()
 
 QString resolveConfigPathFromArgs(const QStringList &args)
 {
+    if (args.contains(QLatin1String("--demo"))) {
+        return DemoMode::demoConfigPath();
+    }
     for (int i = 1; i < args.size(); ++i) {
         const QString &arg = args.at(i);
         if ((arg == QLatin1String("-c") || arg == QLatin1String("--config")) && i + 1 < args.size()) {
@@ -293,13 +297,15 @@ int main(int argc, char *argv[])
 #ifdef _WIN32
     QSettings::setDefaultFormat(QSettings::IniFormat);
 #endif
-    QApplication::setDesktopFileName(QStringLiteral("kvision"));
+    const QString flatpakId = qEnvironmentVariable("FLATPAK_ID");
+    const QString resolvedDesktopName = flatpakId.isEmpty() ? QStringLiteral("kvision") : flatpakId;
+    QApplication::setDesktopFileName(resolvedDesktopName);
 
     registerQmlTypes();
 
     QApplication app(argc, argv);
     app.setFont(QFont("DejaVu Sans Condensed"));
-    app.setDesktopFileName(QStringLiteral("kvision"));
+    app.setDesktopFileName(resolvedDesktopName);
 
     QIcon appIcon;
     appIcon.addFile(QStringLiteral(":/images/kvision.ico"));

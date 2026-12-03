@@ -40,6 +40,9 @@ FocusScope {
             if (isQuickPlayback && quickPlaybackPlayerLoader.item) {
                 videoW = quickPlaybackPlayerLoader.item.videoWidth > 0 ? quickPlaybackPlayerLoader.item.videoWidth : 1280;
                 videoH = quickPlaybackPlayerLoader.item.videoHeight > 0 ? quickPlaybackPlayerLoader.item.videoHeight : 720;
+            } else if (isDemoViewport) {
+                videoW = demoImage.sourceSize.width > 0 ? demoImage.sourceSize.width : 1280;
+                videoH = demoImage.sourceSize.height > 0 ? demoImage.sourceSize.height : 720;
             } else {
                 var activeOutput = activePlayerIndex === 1 ? videoOutput1 : videoOutput2;
                 videoW = activeOutput.sourceRect.width > 0 ? activeOutput.sourceRect.width : 1280;
@@ -71,10 +74,12 @@ FocusScope {
     
     readonly property var playbackState: activePlayerIndex === 1 ? qmlAvPlayer1.playbackState : qmlAvPlayer2.playbackState
     readonly property var status: activePlayerIndex === 1 ? qmlAvPlayer1.status : qmlAvPlayer2.status
-    readonly property bool activeIsSubStream: activePlayerIndex === 1 ? qmlAvPlayer1.isSubStreamOfPlayer : qmlAvPlayer2.isSubStreamOfPlayer
+    readonly property bool activeIsSubStream: isDemoViewport ? isSubStream : (activePlayerIndex === 1 ? qmlAvPlayer1.isSubStreamOfPlayer : qmlAvPlayer2.isSubStreamOfPlayer)
     property string source: ""
     
     readonly property bool isHikvision: String(source).indexOf("hikvision://") !== -1
+    readonly property bool isDemoViewport: Context.isDemoMode && isHikvision && recorderIp !== ""
+    readonly property url demoImageUrl: (isDemoViewport && Context.demoMediaRevision >= 0) ? Context.demoMediaUrl(recorderIp, channelId) : ""
     property string recorderIp: ""
     property int recorderPort: 8000
     property int sdkPort: 8000
@@ -353,6 +358,7 @@ FocusScope {
     }
     
     onSourceChanged: {
+        parseUri(source);
         Qt.callLater(updateSource);
     }
 
@@ -390,6 +396,20 @@ FocusScope {
         var newCameraId = "";
 
         parseUri(source);
+
+        if (root.isDemoViewport) {
+            staggerStartTimer.stop();
+            staggerStartTimer.pendingUrl = "";
+            autoReconnectTimer.stop();
+            seamlessSwitchTimer.stop();
+            qmlAvPlayer1.source = "";
+            qmlAvPlayer1.isSubStreamOfPlayer = false;
+            qmlAvPlayer2.source = "";
+            qmlAvPlayer2.isSubStreamOfPlayer = false;
+            activeStreamUrl = "";
+            activeCameraId = "";
+            return;
+        }
 
         if (root.isQuickPlayback) {
             newUrl = "";
@@ -730,7 +750,11 @@ FocusScope {
             return;
         }
 
-        if (root.isHikvision && !hikPlayerSettings.useRealStreams) {
+        if (root.isDemoViewport) {
+            activeOutput = demoImage;
+            nativeWidth = demoImage.sourceSize.width > 0 ? demoImage.sourceSize.width : 1280;
+            nativeHeight = demoImage.sourceSize.height > 0 ? demoImage.sourceSize.height : 720;
+        } else if (root.isHikvision && !hikPlayerSettings.useRealStreams) {
             activeOutput = hikPlayer;
         } else if (activePlayerIndex === 1) {
             activeOutput = videoOutput1;
@@ -820,7 +844,7 @@ FocusScope {
                 width: root.isOneToOne ? (sourceRect.width > 0 ? sourceRect.width : parent.width) : (parent.width / Math.max(0.001, root.zoomWidth))
                 height: root.isOneToOne ? (sourceRect.height > 0 ? sourceRect.height : parent.height) : (parent.height / Math.max(0.001, root.zoomHeight))
                 fillMode: VideoOutput.Stretch
-                visible: (!root.isHikvision || hikPlayerSettings.useRealStreams)
+                visible: (!root.isHikvision || hikPlayerSettings.useRealStreams) && !root.isDemoViewport
                 opacity: activePlayerIndex === 1 ? 1.0 : 0.0
                 z: activePlayerIndex === 1 ? 2 : 1
 
@@ -843,7 +867,7 @@ FocusScope {
                 width: root.isOneToOne ? (sourceRect.width > 0 ? sourceRect.width : parent.width) : (parent.width / Math.max(0.001, root.zoomWidth))
                 height: root.isOneToOne ? (sourceRect.height > 0 ? sourceRect.height : parent.height) : (parent.height / Math.max(0.001, root.zoomHeight))
                 fillMode: VideoOutput.Stretch
-                visible: (!root.isHikvision || hikPlayerSettings.useRealStreams)
+                visible: (!root.isHikvision || hikPlayerSettings.useRealStreams) && !root.isDemoViewport
                 opacity: activePlayerIndex === 2 ? 1.0 : 0.0
                 z: activePlayerIndex === 2 ? 2 : 1
 
@@ -856,6 +880,21 @@ FocusScope {
                         checkSeamlessSwitch(2);
                     }
                 }
+            }
+
+            // Demo mode static/sample camera feed renderer
+            Image {
+                id: demoImage
+                visible: root.isDemoViewport && !root.isQuickPlayback
+                source: root.demoImageUrl
+                cache: false
+                asynchronous: true
+                fillMode: Image.PreserveAspectCrop
+                x: root.isOneToOne ? root.oneToOneX : -root.zoomX * width
+                y: root.isOneToOne ? root.oneToOneY : -root.zoomY * height
+                width: root.isOneToOne ? (sourceSize.width > 0 ? sourceSize.width : parent.width) : (parent.width / Math.max(0.001, root.zoomWidth))
+                height: root.isOneToOne ? (sourceSize.height > 0 ? sourceSize.height : parent.height) : (parent.height / Math.max(0.001, root.zoomHeight))
+                z: 2
             }
 
             // Hikvision C++ Painted Player renders mock layout only when real streams are disabled
@@ -938,7 +977,7 @@ FocusScope {
             border.color: themeColor
             border.width: 1
             radius: 8
-            visible: root.activeStreamUrl !== "" && !root.isQuickPlayback && (!root.isHikvision || hikPlayerSettings.useRealStreams) && activeStatus !== MediaPlayer.Buffered
+            visible: root.activeStreamUrl !== "" && !root.isDemoViewport && !root.isQuickPlayback && (!root.isHikvision || hikPlayerSettings.useRealStreams) && activeStatus !== MediaPlayer.Buffered
             z: 3
 
             Row {
@@ -1119,7 +1158,7 @@ FocusScope {
         Timer {
             id: bitrateTimer
             interval: 1000
-            running: (!root.isHikvision || hikPlayerSettings.useRealStreams) && root.visible && (playbackState === MediaPlayer.PlayingState)
+            running: (!root.isHikvision || hikPlayerSettings.useRealStreams) && !root.isDemoViewport && root.visible && (playbackState === MediaPlayer.PlayingState)
             repeat: true
             
             property var lastBytes: 0
@@ -1226,6 +1265,8 @@ FocusScope {
                         var fpsVal = 0;
                         if (root.isQuickPlayback && quickPlaybackPlayerLoader.item) {
                             fpsVal = quickPlaybackPlayerLoader.item.fps;
+                        } else if (root.isDemoViewport) {
+                            fpsVal = 25;
                         } else if (root.isHikvision) {
                             if (hikPlayerSettings.useRealStreams) {
                                 fpsVal = (root.activePlayerIndex === 1 ? qmlAvPlayer1.fps : qmlAvPlayer2.fps);
@@ -1253,7 +1294,7 @@ FocusScope {
                 }
                 
                 Text {
-                    text: bitrateTimer.bitrateText
+                    text: root.isDemoViewport ? (root.activeIsSubStream ? "420 kbps" : "1.85 Mbps") : bitrateTimer.bitrateText
                     color: "#eeeeee"
                     font {
                         pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
@@ -1414,6 +1455,9 @@ FocusScope {
                         if (root.isQuickPlayback) {
                             videoW = quickPlaybackPlayerLoader.width;
                             videoH = quickPlaybackPlayerLoader.height;
+                        } else if (root.isDemoViewport) {
+                            videoW = demoImage.width;
+                            videoH = demoImage.height;
                         } else {
                             var activeOutput = root.activePlayerIndex === 1 ? videoOutput1 : videoOutput2;
                             videoW = activeOutput.width;

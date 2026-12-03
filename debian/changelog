@@ -1,3 +1,11 @@
+kvision (2.8.6-1) unstable; urgency=medium
+
+  * Add isolated --demo mode (temporary config/media cache, 2 demo NVRs, 23 unique sample internet camera feeds, 4 layouts, archive timeline, and NVR status) without modifying user configuration.
+  * Prepare Flatpak/Flathub packaging (org.kde.Platform//5.15-25.08, fallback-x11, AppStream metainfo.xml, flathub.json, -DBUILD_TESTING=OFF in src/qmlav/CMakeLists.txt, clean kvision.desktop categories, and flatpak-builder-lint CI integration).
+  * Resolve camera thumbnails consistently from the active configuration path (-c / --demo) in auxiliary windows.
+
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Thu, 03 Dec 2026 12:40:00 +0100
+
 kvision (2.8.5-1) unstable; urgency=medium
 
   * Improve update checking via static version.json release asset (keeping GitHub API legacy fallback), 12-hour periodic checks in the main window, auto-check / manual-check / mute-glow settings synced across windows, and --test-update / --mock-current-version CLI switches.

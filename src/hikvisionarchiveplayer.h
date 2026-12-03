@@ -6,6 +6,7 @@
 #include <QDateTime>
 #include <QPointer>
 #include <QThread>
+#include <QTimer>
 #include <mutex>
 #include <atomic>
 #include <memory>
@@ -168,6 +169,8 @@ private:
 
     QThread* m_workerThread = nullptr;
     QObject* m_worker = nullptr;
+    QTimer* m_demoPlayTimer = nullptr;
+    bool m_demoActive = false;
 
     Q_INVOKABLE void initAudioOutput(int sampleRate, int channels, uint64_t sessionId);
     static void AudioCallBack(long nPort, char * pAudioBuf, long nSize, long nStamp, long nType, long nUser);

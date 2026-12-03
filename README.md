@@ -125,21 +125,21 @@ When managing multiple NVRs, locations, or custom camera grids, **Layout Groups*
 
 ## Screenshots
 
-| Main Window Grid (5x5) | Main Window (Obfuscated Feeds) |
+| Live View Grid (3x3) & Layout Groups | Synchronized Archive Playback & Timeline |
 | :---: | :---: |
-| <a href="images/screenshot_main_grid.png"><img src="images/screenshot_main_grid.png" width="350" alt="Main Window Grid"/></a> | <a href="images/screenshot_main_obfuscated.png"><img src="images/screenshot_main_obfuscated.png" width="350" alt="Main Window Obfuscated"/></a> |
+| <a href="images/screenshot_main_grid.png"><img src="images/screenshot_main_grid.png" width="350" alt="Live View Grid (3x3) & Layout Groups"/></a> | <a href="images/screenshot_archive_playback.png"><img src="images/screenshot_archive_playback.png" width="350" alt="Synchronized Archive Playback & Timeline"/></a> |
 
-| Playback Archive Timeline | System Statistics Panel (Slide-out) |
+| NVR Camera List & Thumbnails | Hikvision NVR Recorders Manager |
 | :---: | :---: |
-| <a href="images/screenshot_archive_playback.png"><img src="images/screenshot_archive_playback.png" width="350" alt="Playback Archive"/></a> | <a href="images/screenshot_stats_overlay.png"><img src="images/screenshot_stats_overlay.png" width="350" alt="System Statistics"/></a> |
+| <a href="images/screenshot_nvr_cameras.png"><img src="images/screenshot_nvr_cameras.png" width="350" alt="NVR Camera List & Thumbnails"/></a> | <a href="images/screenshot_nvr_settings.png"><img src="images/screenshot_nvr_settings.png" width="350" alt="Hikvision NVR Recorders Manager"/></a> |
 
-| NVR Settings & Recorders | NVR Cameras List |
+| Presets & Custom Badge Colors | Layout Groups & Top-Bar Ordering |
 | :---: | :---: |
-| <a href="images/screenshot_nvr_settings.png"><img src="images/screenshot_nvr_settings.png" width="350" alt="NVR Settings"/></a> | <a href="images/screenshot_nvr_cameras.png"><img src="images/screenshot_nvr_cameras.png" width="350" alt="NVR Cameras"/></a> |
+| <a href="images/screenshot_presets.png"><img src="images/screenshot_presets.png" width="350" alt="Presets & Custom Badge Colors"/></a> | <a href="images/screenshot_layout_groups.png"><img src="images/screenshot_layout_groups.png" width="350" alt="Layout Groups & Top-Bar Ordering"/></a> |
 
-| Archive Timeframe Selection | General Application Settings |
+| System & Monitoring Settings | User Interface & Context Menu Settings |
 | :---: | :---: |
-| <a href="images/screenshot_archive_setup.png"><img src="images/screenshot_archive_setup.png" width="350" alt="Archive Setup"/></a> | <a href="images/screenshot_app_settings.png"><img src="images/screenshot_app_settings.png" width="350" alt="App Settings"/></a> |
+| <a href="images/screenshot_app_settings.png"><img src="images/screenshot_app_settings.png" width="350" alt="System & Monitoring Settings"/></a> | <a href="images/screenshot_ui_settings.png"><img src="images/screenshot_ui_settings.png" width="350" alt="User Interface & Context Menu Settings"/></a> |
 
 ---
 
@@ -205,66 +205,66 @@ To clone this repository, make sure you include the submodules:
 git clone --recurse-submodules https://github.com/arkanista/kvision.git
 ```
 
-### Pre-compiled Packages (`v2.8.5` & Automated Rolling Builds)
+### Pre-compiled Packages (`v2.8.6` & Automated Rolling Builds)
 
-Pre-built binary packages for **Windows x64**, **Arch Linux / CachyOS**, **Debian / Ubuntu / Linux Mint (`.deb`)**, and **Universal Linux (`AppImage`)** are attached directly to the [v2.8.5 Release](https://github.com/Arkanista/KVision/releases/tag/v2.8.5) (latest automated builds from `master` are also published under [`linux-latest`](https://github.com/Arkanista/KVision/releases/tag/linux-latest) and [`windows-latest`](https://github.com/Arkanista/KVision/releases/tag/windows-latest)).
+Pre-built binary packages for **Windows x64**, **Arch Linux / CachyOS**, **Debian / Ubuntu / Linux Mint (`.deb`)**, and **Universal Linux (`AppImage`)** are attached directly to the [v2.8.6 Release](https://github.com/Arkanista/KVision/releases/tag/v2.8.6) (latest automated builds from `master` are also published under [`linux-latest`](https://github.com/Arkanista/KVision/releases/tag/linux-latest) and [`windows-latest`](https://github.com/Arkanista/KVision/releases/tag/windows-latest)).
 
 #### 1. Universal Linux (`AppImage`) — Works on Any Modern Distribution
 Best if you want a zero-dependency single-file executable that works across Debian, Ubuntu, Linux Mint, Fedora, Arch, etc. (`glibc >= 2.35`, i.e., Ubuntu 22.04+, Debian 12+, Linux Mint 21+):
-* **[Download KVision-2.8.5-x86_64.AppImage](https://github.com/Arkanista/KVision/releases/download/v2.8.5/KVision-2.8.5-x86_64.AppImage)**
+* **[Download KVision-2.8.6-x86_64.AppImage](https://github.com/Arkanista/KVision/releases/download/v2.8.6/KVision-2.8.6-x86_64.AppImage)**
 ```bash
-chmod +x KVision-2.8.5-x86_64.AppImage
-./KVision-2.8.5-x86_64.AppImage
+chmod +x KVision-2.8.6-x86_64.AppImage
+./KVision-2.8.6-x86_64.AppImage
 ```
 
 > [!NOTE]
 > **AppImage runtime notes:**
-> * **Ubuntu 22.04 / 24.04+ (missing FUSE 2):** Fresh Ubuntu installations do not ship `libfuse2` by default. If launching the AppImage fails with a FUSE error, either install FUSE 2 (`sudo apt install libfuse2` on Ubuntu 22.04 or `sudo apt install libfuse2t64` on Ubuntu 24.04+) or run it directly without FUSE via `./KVision-2.8.5-x86_64.AppImage --appimage-extract-and-run`.
+> * **Ubuntu 22.04 / 24.04+ (missing FUSE 2):** Fresh Ubuntu installations do not ship `libfuse2` by default. If launching the AppImage fails with a FUSE error, either install FUSE 2 (`sudo apt install libfuse2` on Ubuntu 22.04 or `sudo apt install libfuse2t64` on Ubuntu 24.04+) or run it directly without FUSE via `./KVision-2.8.6-x86_64.AppImage --appimage-extract-and-run`.
 > * **Display server:** The AppImage bundles Qt platform plugins for both **X11 / XWayland (`xcb`)** and **native Wayland (`wayland`)**.
 
 #### 2. Flatpak (`x86_64`)
-* **[Download KVision-2.8.5-x86_64.flatpak](https://github.com/Arkanista/KVision/releases/download/v2.8.5/KVision-2.8.5-x86_64.flatpak)**
+* **[Download KVision-2.8.6-x86_64.flatpak](https://github.com/Arkanista/KVision/releases/download/v2.8.6/KVision-2.8.6-x86_64.flatpak)**
 ```bash
-flatpak install --user KVision-2.8.5-x86_64.flatpak
+flatpak install --user KVision-2.8.6-x86_64.flatpak
 flatpak run io.github.arkanista.KVision
 ```
 
 #### 3. Fedora, RHEL & Rocky Linux (`.rpm`)
-| Package File (`v2.8.5`) | Compatible Distributions |
+| Package File (`v2.8.6`) | Compatible Distributions |
 | :--- | :--- |
-| [`kvision-2.8.5-1.fc44.x86_64.rpm`](https://github.com/Arkanista/KVision/releases/download/v2.8.5/kvision-2.8.5-1.fc44.x86_64.rpm) | **Fedora 44** |
-| [`kvision-2.8.5-1.fc45.x86_64.rpm`](https://github.com/Arkanista/KVision/releases/download/v2.8.5/kvision-2.8.5-1.fc45.x86_64.rpm) | **Fedora 45** |
-| [`kvision-2.8.5-1.el9.x86_64.rpm`](https://github.com/Arkanista/KVision/releases/download/v2.8.5/kvision-2.8.5-1.el9.x86_64.rpm) | **RHEL 9 / Rocky Linux 9 / AlmaLinux 9** |
+| [`kvision-2.8.6-1.fc44.x86_64.rpm`](https://github.com/Arkanista/KVision/releases/download/v2.8.6/kvision-2.8.6-1.fc44.x86_64.rpm) | **Fedora 44** |
+| [`kvision-2.8.6-1.fc45.x86_64.rpm`](https://github.com/Arkanista/KVision/releases/download/v2.8.6/kvision-2.8.6-1.fc45.x86_64.rpm) | **Fedora 45** |
+| [`kvision-2.8.6-1.el9.x86_64.rpm`](https://github.com/Arkanista/KVision/releases/download/v2.8.6/kvision-2.8.6-1.el9.x86_64.rpm) | **RHEL 9 / Rocky Linux 9 / AlmaLinux 9** |
 
 ```bash
-sudo dnf install ./kvision-2.8.5-1.<distro>.x86_64.rpm
+sudo dnf install ./kvision-2.8.6-1.<distro>.x86_64.rpm
 ```
 
 #### 4. Debian, Ubuntu & Linux Mint (`.deb` Compatibility Table)
 Native `.deb` packages link dynamically against your distribution's system FFmpeg ABI, so **choose the `.deb` file matching your base distribution**:
 
-| Package File (`v2.8.5`) | Compatible Distributions |
+| Package File (`v2.8.6`) | Compatible Distributions |
 | :--- | :--- |
-| [`kvision_2.8.5-1_debian12_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v2.8.5/kvision_2.8.5-1_debian12_amd64.deb) | **Debian 12 (`bookworm`)**, **LMDE 6 (`Faye`)** |
-| [`kvision_2.8.5-1_debian13_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v2.8.5/kvision_2.8.5-1_debian13_amd64.deb) | **Debian 13 (`trixie`)**, **LMDE 7 (`Gigi`)** |
-| [`kvision_2.8.5-1_ubuntu22.04_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v2.8.5/kvision_2.8.5-1_ubuntu22.04_amd64.deb) | **Ubuntu 22.04 LTS (`jammy`)**, **Linux Mint 21.x** (`Vanessa` / `Vera` / `Victoria` / `Virginia`) |
-| [`kvision_2.8.5-1_ubuntu24.04_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v2.8.5/kvision_2.8.5-1_ubuntu24.04_amd64.deb) | **Ubuntu 24.04 LTS (`noble`)**, **Linux Mint 22.x** (`Wilma` / `Xia` / `Zena`) |
-| [`kvision_2.8.5-1_ubuntu26.04_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v2.8.5/kvision_2.8.5-1_ubuntu26.04_amd64.deb) | **Ubuntu 26.04 LTS (`resolute`)**, **Linux Mint 23.x** |
-| [`kvision_2.8.5-1_ubuntu26.10_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v2.8.5/kvision_2.8.5-1_ubuntu26.10_amd64.deb) | **Ubuntu 26.10** |
+| [`kvision_2.8.6-1_debian12_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v2.8.6/kvision_2.8.6-1_debian12_amd64.deb) | **Debian 12 (`bookworm`)**, **LMDE 6 (`Faye`)** |
+| [`kvision_2.8.6-1_debian13_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v2.8.6/kvision_2.8.6-1_debian13_amd64.deb) | **Debian 13 (`trixie`)**, **LMDE 7 (`Gigi`)** |
+| [`kvision_2.8.6-1_ubuntu22.04_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v2.8.6/kvision_2.8.6-1_ubuntu22.04_amd64.deb) | **Ubuntu 22.04 LTS (`jammy`)**, **Linux Mint 21.x** (`Vanessa` / `Vera` / `Victoria` / `Virginia`) |
+| [`kvision_2.8.6-1_ubuntu24.04_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v2.8.6/kvision_2.8.6-1_ubuntu24.04_amd64.deb) | **Ubuntu 24.04 LTS (`noble`)**, **Linux Mint 22.x** (`Wilma` / `Xia` / `Zena`) |
+| [`kvision_2.8.6-1_ubuntu26.04_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v2.8.6/kvision_2.8.6-1_ubuntu26.04_amd64.deb) | **Ubuntu 26.04 LTS (`resolute`)**, **Linux Mint 23.x** |
+| [`kvision_2.8.6-1_ubuntu26.10_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v2.8.6/kvision_2.8.6-1_ubuntu26.10_amd64.deb) | **Ubuntu 26.10** |
 
 To install the matching `.deb` package (use `apt install ./file.deb` rather than `dpkg -i` so all Qt5/QML and FFmpeg runtime dependencies are pulled automatically; on Ubuntu make sure the `universe` repository is enabled):
 ```bash
 sudo apt update
-sudo apt install ./kvision_2.8.5-1_<distro>_amd64.deb
+sudo apt install ./kvision_2.8.6-1_<distro>_amd64.deb
 ```
 *(You can also build `.deb` or `AppImage` packages locally with `./tools/build_deb.sh` and `./tools/build_appimage.sh`.)*
 
 #### 3. Arch Linux / CachyOS / Manjaro (`Pacman`)
-* **[Download kvision-2.8.5-1-x86_64.pkg.tar.zst](https://github.com/Arkanista/KVision/releases/download/v2.8.5/kvision-2.8.5-1-x86_64.pkg.tar.zst)**
+* **[Download kvision-2.8.6-1-x86_64.pkg.tar.zst](https://github.com/Arkanista/KVision/releases/download/v2.8.6/kvision-2.8.6-1-x86_64.pkg.tar.zst)**
 
 To install the downloaded package:
 ```bash
-sudo pacman -U kvision-2.8.5-1-x86_64.pkg.tar.zst
+sudo pacman -U kvision-2.8.6-1-x86_64.pkg.tar.zst
 ```
 
 > [!NOTE]
@@ -298,8 +298,8 @@ Or add to your NixOS configuration `flake.nix`:
 ```
 
 #### 6. Windows 10 / 11 (x64 Installer & Portable ZIP)
-* **Installer (`.exe`):** **[Download KVision-windows-x64-setup.exe (v2.8.5)](https://github.com/Arkanista/KVision/releases/download/v2.8.5/KVision-windows-x64-setup.exe)** — Inno Setup wizard with Start Menu / Desktop shortcuts, per-user or system-wide install, and an uninstaller.
-* **Portable (`.zip`):** **[Download KVision-windows-x64.zip (v2.8.5)](https://github.com/Arkanista/KVision/releases/download/v2.8.5/KVision-windows-x64.zip)** — compiled with MSVC 2022, Qt 5.15.2, FFmpeg 8.1 shared, and Hikvision SDK. Extract anywhere and run `kvision.exe`.
+* **Installer (`.exe`):** **[Download KVision-windows-x64-setup.exe (v2.8.6)](https://github.com/Arkanista/KVision/releases/download/v2.8.6/KVision-windows-x64-setup.exe)** — Inno Setup wizard with Start Menu / Desktop shortcuts, per-user or system-wide install, and an uninstaller.
+* **Portable (`.zip`):** **[Download KVision-windows-x64.zip (v2.8.6)](https://github.com/Arkanista/KVision/releases/download/v2.8.6/KVision-windows-x64.zip)** — compiled with MSVC 2022, Qt 5.15.2, FFmpeg 8.1 shared, and Hikvision SDK. Extract anywhere and run `kvision.exe`.
 
 > [!NOTE]
 > The Windows builds are currently unsigned; on first launch Windows SmartScreen may show an *"Unknown publisher"* warning (*More info → Run anyway*).

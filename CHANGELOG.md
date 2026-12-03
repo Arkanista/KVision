@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.8.6] - 2026-12-03
+
+### New Features & Packaging
+* **Isolated Demo Mode (`--demo`):**
+  * Added a `--demo` launch flag that creates a completely isolated temporary configuration (`KVision-demo.conf`) and media cache under the OS temporary directory, leaving your existing settings and thumbnails untouched.
+  * Preloads 2 sample NVRs and 23 unique public-domain/CC0 camera scenes arranged across 4 mixed layouts (including a merged `1+5` view and layout groups), along with live camera thumbnails, simulated archive recording timelines and playback controls, and healthy NVR status monitoring.
+* **Flatpak & Flathub Readiness:**
+  * Upgraded the Flatpak KDE Qt5 runtime from EOL `org.kde.Platform//5.15-24.08` to the supported `org.kde.Platform//5.15-25.08` branch and replaced `--socket=x11` with `--socket=fallback-x11`.
+  * Added AppStream metadata (`packaging/flatpak/io.github.arkanista.KVision.metainfo.xml`) with contrasting brand colors and updated screenshots, `flathub.json` (`x86_64`), and Flathub submission manifests (`packaging/flatpak/flathub/`).
+  * Fixed Wayland taskbar/dock icon resolution inside Flatpak (`FLATPAK_ID`), suppressed background GitHub update nags inside Flatpak, honored `-DBUILD_TESTING=OFF` in `src/qmlav/CMakeLists.txt`, cleaned `kvision.desktop` categories, and added `flatpak-builder-lint` verification in CI.
+* **Refreshed UI Screenshots & Thumbnail Path Fix:**
+  * Replaced legacy README gallery screenshots with 8 up-to-date `v2.8.6` UI captures covering Live View, Archive Playback, NVR Management, Presets, Layout Groups, and Settings.
+  * Fixed `ThumbnailProvider::thumbnailsDir()` so auxiliary windows consistently load thumbnails from the active configuration directory (`-c`/`--config` or `--demo`).
+
 ## [2.8.5] - 2026-11-27
 
 ### Enhancements & Refactoring

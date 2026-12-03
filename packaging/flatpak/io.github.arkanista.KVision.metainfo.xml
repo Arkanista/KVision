@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.arkanista.KVision</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>KVision VMS</name>
+  <summary>IP camera and Hikvision NVR viewer</summary>
+
+  <description>
+    <p>
+      KVision VMS is a cross-platform desktop Video Management System built with Qt5, QML,
+      and FFmpeg for simultaneous multi-camera live viewing and deep integration with
+      Hikvision NVR and DVR recorders.
+    </p>
+    <p>Key features:</p>
+    <ul>
+      <li>Customizable multi-camera grid layouts with cell merging, drag-and-drop swapping, and custom layout badge colors</li>
+      <li>Low-latency RTSP/ONVIF live streaming with VAAPI hardware acceleration and automatic Main/Sub stream switching</li>
+      <li>Native Hikvision NVR/DVR integration with ISAPI and SDK auto-discovery, health monitoring, and WAN/NAT mode</li>
+      <li>Synchronized multi-camera archive playback timeline with speed controls and direct MP4 clip export</li>
+      <li>Multi-monitor auxiliary windows with real-time configuration sync, quick camera search, ROI digital zoom, and instant snapshots</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">io.github.arkanista.KVision.desktop</launchable>
+
+  <developer id="io.github.arkanista">
+    <name>Arkanista</name>
+  </developer>
+
+  <url type="homepage">https://github.com/Arkanista/KVision</url>
+  <url type="bugtracker">https://github.com/Arkanista/KVision/issues</url>
+  <url type="vcs-browser">https://github.com/Arkanista/KVision</url>
+  <url type="donation">https://buymeacoffee.com/arkanis</url>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#cde8f7</color>
+    <color type="primary" scheme_preference="dark">#1b4965</color>
+  </branding>
+
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+  </categories>
+
+  <keywords>
+    <keyword>cctv</keyword>
+    <keyword>vms</keyword>
+    <keyword>nvr</keyword>
+    <keyword>dvr</keyword>
+    <keyword>hikvision</keyword>
+    <keyword>rtsp</keyword>
+    <keyword>onvif</keyword>
+    <keyword>surveillance</keyword>
+  </keywords>
+
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Multi-camera live view grid with layout groups</caption>
+      <image>https://raw.githubusercontent.com/Arkanista/KVision/v2.8.6/images/screenshot_main_grid.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Synchronized Hikvision NVR archive playback timeline</caption>
+      <image>https://raw.githubusercontent.com/Arkanista/KVision/v2.8.6/images/screenshot_archive_playback.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>NVR camera list with live thumbnails</caption>
+      <image>https://raw.githubusercontent.com/Arkanista/KVision/v2.8.6/images/screenshot_nvr_cameras.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Presets and custom layout badge colors</caption>
+      <image>https://raw.githubusercontent.com/Arkanista/KVision/v2.8.6/images/screenshot_presets.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Layout groups and top-bar sequence manager</caption>
+      <image>https://raw.githubusercontent.com/Arkanista/KVision/v2.8.6/images/screenshot_layout_groups.png</image>
+    </screenshot>
+  </screenshots>
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="2.8.6" date="2026-12-03">
+      <description>
+        <p>Added isolated --demo mode with sample internet camera scenes, updated Flatpak runtime to KDE 5.15-25.08 with AppStream metadata and Flathub linter support, and fixed auxiliary thumbnail directory resolution.</p>
+      </description>
+    </release>
+    <release version="2.8.5" date="2026-11-27">
+      <description>
+        <p>Improved update notifications via static CI version manifest, top-bar visual polish, storage path confirmation dialog on config import, and OptionsPanel refactoring.</p>
+      </description>
+    </release>
+    <release version="2.8.4" date="2026-11-26">
+      <description>
+        <p>Archive playback frame safety, serialized multi-camera NVR sessions, immediate credential updates, download error detection, and bundled FFmpeg 9.1 with HEVC/SHA-256 Digest in Flatpak.</p>
+      </description>
+    </release>
+    <release version="2.8.3" date="2026-11-25">
+      <description>
+        <p>Fixed memory alignment and thread safety in camera thumbnail generation and prevented empty panel window opening at startup.</p>
+      </description>
+    </release>
+    <release version="2.8.2" date="2026-11-24">
+      <description>
+        <p>Improved settings persistence and multi-window configuration synchronization.</p>
+      </description>
+    </release>
+    <release version="2.8.1" date="2026-11-24">
+      <description>
+        <p>Added camera renaming directly from Live View context menu and improved layout menu organization.</p>
+      </description>
+    </release>
+    <release version="2.8.0" date="2026-11-23">
+      <description>
+        <p>Added Quick Camera Search (Ctrl+F / Ctrl+S), custom layout badge colors, and configurable viewport info badge font size.</p>
+      </description>
+    </release>
+  </releases>
+</component>
