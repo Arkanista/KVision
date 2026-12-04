@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.8.7] - 2026-12-04
+
+### Bug Fixes
+* **Prevent Accidental Multi-Camera Selection When Exiting Full-Screen:**
+  * *Before:* Double-clicking a full-screen camera to return to the grid view could unintentionally highlight a rectangular range of cameras (just like `Shift+Click`), because the shrinking viewport moved out from under the cursor while the second click was still held down, and cached keyboard modifier state could occasionally remain stuck on `Shift` after focus changes.
+  * *Now:* Drag-based range selection and drag-and-drop viewport swapping are suppressed during double-click gestures, full-screen transitions, right-clicks, and swap confirmations; selection resets cleanly whenever full-screen state changes; and `Shift` modifier checks read live mouse/key event modifiers directly. Intentional range selection via `Shift+Click`, `Shift+Arrow` keys, and grid drag selection remains fully preserved.
+
 ## [2.8.6] - 2026-12-03
 
 ### New Features & Packaging

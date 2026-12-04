@@ -1,3 +1,10 @@
+kvision (2.8.7-1) unstable; urgency=medium
+
+  * Fix accidental multi-camera range selection when exiting full-screen camera view via double-click by suppressing drag selection and viewport drag-swap during full-screen/double-click transitions and resetting selection on full-screen state changes.
+  * Read live Shift modifier state directly from mouse and keyboard events in ViewportsLayout.qml to prevent stuck Shift selection after focus changes, while keeping Shift+Click, Shift+Arrow, and normal grid drag range selection intact.
+
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Fri, 04 Dec 2026 12:55:00 +0100
+
 kvision (2.8.6-1) unstable; urgency=medium
 
   * Add isolated --demo mode (temporary config/media cache, 2 demo NVRs, 23 unique sample internet camera feeds, 4 layouts, archive timeline, and NVR status) without modifying user configuration.

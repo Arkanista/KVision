@@ -513,6 +513,7 @@ FocusScope {
 
                     onFullScreenChanged: {
                         d2.setCurrentIndex("fullScreenIndex", fullScreen)
+                        d.selectionReset();
                         var vItem = root.model.get(model.index);
                         if (vItem) {
                             if (fullScreen) {
@@ -566,7 +567,7 @@ FocusScope {
 
                         function keyNavigationHandler(keyNavigationCallback) {
                             if (!fullScreen) {
-                                if (d.activeFocusIndex >= 0 && d.keyModifiers & Qt.ShiftModifier) {
+                                if (d.activeFocusIndex >= 0 && (event.modifiers & Qt.ShiftModifier)) {
                                     d.selectionIndex2 = keyNavigationCallback(d.selectionIndex2);
                                 } else {
                                     root.get(keyNavigationCallback(model.index)).forceActiveFocus();
@@ -857,14 +858,16 @@ FocusScope {
                         id: viewportMouseArea
                         z: -1
                         anchors.fill: parent
+                        property bool suppressSelectionDrag: false
                         
                         // Enable wheel events for zooming
                         acceptedButtons: Qt.LeftButton | Qt.RightButton
-                        drag.target: dragDummyViewport
+                        drag.target: (viewport.fullScreen || d.fullScreenIndex >= 0 || suppressSelectionDrag) ? null : dragDummyViewport
                         drag.threshold: 15
                         cursorShape: root.pendingSwapSourceIndex >= 0 ? Qt.DragMoveCursor : Qt.ArrowCursor
 
                         onPressed: {
+                            suppressSelectionDrag = viewport.fullScreen || d.fullScreenIndex >= 0 || mouse.button !== Qt.LeftButton;
                             if (mouse.button === Qt.RightButton) {
                                 if (generalSettings.enableContextMenu) {
                                     root.pendingSwapSourceIndex = -1;
@@ -878,6 +881,7 @@ FocusScope {
                             }
                             console.log("[CCTV Viewer Debug] Pressed viewport. index =", model.index, "pendingSwapSourceIndex =", root.pendingSwapSourceIndex);
                             if (root.pendingSwapSourceIndex >= 0 && generalSettings.allowSwappingViewports) {
+                                suppressSelectionDrag = true;
                                 var sourceIndex = root.pendingSwapSourceIndex;
                                 var targetIndex = model.index;
                                 if (sourceIndex !== targetIndex) {
@@ -907,7 +911,7 @@ FocusScope {
                                 }
                                 root.pendingSwapSourceIndex = -1;
                             } else {
-                                if (d.activeFocusIndex >= 0 && d.keyModifiers & Qt.ShiftModifier) {
+                                if (!viewport.fullScreen && d.fullScreenIndex < 0 && d.activeFocusIndex >= 0 && (mouse.modifiers & Qt.ShiftModifier)) {
                                     d.selectionIndex2 = model.index;
                                 } else {
                                     viewport.forceActiveFocus();
@@ -916,17 +920,26 @@ FocusScope {
                             }
                         }
                         onReleased: {
+                            suppressSelectionDrag = false;
+                            dragDummyViewport.x = 0;
+                            dragDummyViewport.y = 0;
+                        }
+                        onCanceled: {
+                            suppressSelectionDrag = false;
                             dragDummyViewport.x = 0;
                             dragDummyViewport.y = 0;
                         }
                         onPressAndHold: d2.setCurrentIndex("pressAndHoldIndex", true)
                         onDoubleClicked: {
+                            if (mouse.button !== Qt.LeftButton) {
+                                return;
+                            }
+                            suppressSelectionDrag = true;
                             viewport.fullScreen = (root.size.width > 1 || root.size.height > 1) ? !viewport.fullScreen : false;
                             d.selectionReset();
                         }
 
-                        onMouseXChanged: mouseMoveHandler()
-                        onMouseYChanged: mouseMoveHandler()
+                        onPositionChanged: mouseMoveHandler(mouse)
                         
                         // Handle mousewheel zoom when in fullscreen (requires CTRL modifier)
                         onWheel: {
@@ -970,15 +983,18 @@ FocusScope {
                             }
                         }
 
-                        function mouseMoveHandler() {
+                        function mouseMoveHandler(mouse) {
+                            if (suppressSelectionDrag || viewport.fullScreen || d.fullScreenIndex >= 0 || !(mouse.buttons & Qt.LeftButton)) {
+                                return;
+                            }
                             if (!containsMouse) {
-                                var selectionIndex2 = viewport.indexAt(mouseX, mouseY);
+                                var selectionIndex2 = viewport.indexAt(mouse.x, mouse.y);
 
                                 if (selectionIndex2 >= 0) {
                                     d.selectionIndex2 = selectionIndex2;
                                 }
                             } else {
-                                if (!(d.keyModifiers & Qt.ShiftModifier)) {
+                                if (!(mouse.modifiers & Qt.ShiftModifier)) {
                                     d.selectionReset();
                                 }
                             }

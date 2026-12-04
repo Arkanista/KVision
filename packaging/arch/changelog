@@ -1,3 +1,6 @@
+2.8.7
+  * Full-Screen Exit Selection Fix: Prevented accidental multi-camera range selection (and accidental drag-swap triggers) when exiting a full-screen camera view via double-click, reset selection cleanly on full-screen state changes, and switched Shift modifier checks to live mouse/key event modifiers while preserving Shift+Click, Shift+Arrow, and grid drag range selection.
+
 2.8.6
   * Isolated Demo Mode (--demo): Added a self-contained --demo launch flag using a temporary config and media cache without touching the user's real settings, preloading 2 demo NVRs, 23 unique sample internet camera scenes, 4 layouts (including merged 1+5 and groups), thumbnails, and archive timeline playback.
   * Flatpak & Flathub Readiness: Updated KDE Qt5 runtime to 5.15-25.08, added AppStream metainfo and Flathub manifest files, switched to fallback-x11, honored -DBUILD_TESTING=OFF in src/qmlav/CMakeLists.txt, cleaned desktop categories, and integrated flatpak-builder-lint in CI.
