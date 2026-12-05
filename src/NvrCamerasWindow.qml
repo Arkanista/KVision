@@ -397,17 +397,6 @@ Window {
                                 Behavior on color { ColorAnimation { duration: 120 } }
                                 Behavior on border.color { ColorAnimation { duration: 120 } }
 
-                                // Drag source — Drag.Automatic starts a platform-level drag
-                                Drag.active: tileMouseArea.drag.active
-                                Drag.dragType: Drag.Automatic
-                                Drag.supportedActions: Qt.CopyAction
-                                Drag.mimeData: {
-                                    "text/plain": tileWrapper.cameraUrl,
-                                    "application/x-cctv-camera-url": tileWrapper.cameraUrl,
-                                    "application/x-cctv-channel-id": tileWrapper.channelId,
-                                    "application/x-cctv-camera-name": tileWrapper.cameraName
-                                }
-
                                 ColumnLayout {
                                     anchors.fill: parent
                                     spacing: 0
@@ -525,35 +514,41 @@ Window {
 
 
 
-                                Item {
-                                    id: dragDummy
-                                    width: 1; height: 1
-                                    visible: false
-                                }
-
                                 MouseArea {
                                     id: tileMouseArea
                                     anchors.fill: parent
                                     hoverEnabled: true
-                                    drag.target: dragDummy
-                                    drag.threshold: 8
+                                    acceptedButtons: Qt.LeftButton
+                                    preventStealing: true
+                                    cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
 
-                                    property int pressX
-                                    property int pressY
+                                    property real pressX: 0
+                                    property real pressY: 0
+                                    property bool dragStarted: false
 
                                     onPressed: {
-                                        pressX = mouse.x
-                                        pressY = mouse.y
+                                        pressX = mouse.x;
+                                        pressY = mouse.y;
+                                        dragStarted = false;
                                     }
 
-                                    onReleased: {
-                                        var dx = mouse.x - pressX
-                                        var dy = mouse.y - pressY
-                                        var dragged = Math.sqrt(dx*dx + dy*dy) > 8
-
-                                        dragDummy.x = 0
-                                        dragDummy.y = 0
+                                    onPositionChanged: {
+                                        if (pressed && !dragStarted && (mouse.buttons & Qt.LeftButton)) {
+                                            var dx = mouse.x - pressX;
+                                            var dy = mouse.y - pressY;
+                                            if (dx * dx + dy * dy >= 10 * 10) {
+                                                dragStarted = true;
+                                                var label = (tileWrapper.cameraName && tileWrapper.cameraName !== "")
+                                                            ? tileWrapper.cameraName
+                                                            : ("CH " + tileWrapper.channelId);
+                                                Context.startCameraDrag(tile, tileWrapper.cameraUrl, label);
+                                                dragStarted = false;
+                                            }
+                                        }
                                     }
+
+                                    onReleased: dragStarted = false
+                                    onCanceled: dragStarted = false
                                 }
                                 // Checkbox for selecting camera
                                 Rectangle {

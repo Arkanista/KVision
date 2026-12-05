@@ -340,7 +340,37 @@ Window {
                     id: rowHover
                     anchors.fill: parent
                     hoverEnabled: true
-                    acceptedButtons: Qt.NoButton
+                    acceptedButtons: Qt.LeftButton
+                    preventStealing: true
+                    cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+
+                    property real pressX: 0
+                    property real pressY: 0
+                    property bool dragStarted: false
+
+                    onPressed: {
+                        pressX = mouse.x;
+                        pressY = mouse.y;
+                        dragStarted = false;
+                    }
+
+                    onPositionChanged: {
+                        if (pressed && !dragStarted && (mouse.buttons & Qt.LeftButton)) {
+                            var dx = mouse.x - pressX;
+                            var dy = mouse.y - pressY;
+                            if (dx * dx + dy * dy >= 10 * 10) {
+                                dragStarted = true;
+                                var label = (modelData.displayName && modelData.displayName !== "")
+                                            ? modelData.displayName
+                                            : ("CH " + modelData.channelId);
+                                Context.startCameraDrag(resultRow, modelData.cameraUrl, label);
+                                dragStarted = false;
+                            }
+                        }
+                    }
+
+                    onReleased: dragStarted = false
+                    onCanceled: dragStarted = false
                 }
 
                 RowLayout {

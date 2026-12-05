@@ -49,8 +49,56 @@ Window {
     readonly property bool isBottomPanelShowed: !playbackWindow.hideTimelineOption || bottomHoverArea.containsMouse || bottomPanelMouseArea.containsMouse || bottomKeepVisibleTimer.running
     property int fullScreenPlayerIndex: -1
 
-    onGridLayoutColumnsChanged: fullScreenPlayerIndex = -1
-    onGridLayoutRowsChanged: fullScreenPlayerIndex = -1
+    QtObject {
+        id: archiveDrag
+        property bool active: false
+        onActiveChanged: Context.setDragCursorActive(active)
+        Component.onDestruction: Context.setDragCursorActive(false)
+        property string mode: "" // "sidebar" | "viewport"
+        property int sourceIndex: -1
+        property var sourceRecorder: null
+        property var sourceCamera: null
+        property int targetIndex: -1
+        property real pointerX: 0
+        property real pointerY: 0
+        property string label: ""
+
+        function reset() {
+            active = false;
+            mode = "";
+            sourceIndex = -1;
+            sourceRecorder = null;
+            sourceCamera = null;
+            targetIndex = -1;
+            label = "";
+        }
+    }
+
+    onGridLayoutColumnsChanged: {
+        fullScreenPlayerIndex = -1;
+        archiveDrag.reset();
+    }
+    onGridLayoutRowsChanged: {
+        fullScreenPlayerIndex = -1;
+        archiveDrag.reset();
+    }
+    onFullScreenPlayerIndexChanged: archiveDrag.reset()
+    onVisibleChanged: {
+        if (!visible) {
+            archiveDrag.reset();
+        }
+    }
+    onActiveChanged: {
+        if (!active) {
+            archiveDrag.reset();
+        }
+    }
+
+    Shortcut {
+        sequence: "Escape"
+        enabled: archiveDrag.active
+        onActivated: archiveDrag.reset()
+    }
 
     function toggleWindowFullScreen() {
         if (playbackWindow.visibility === Window.FullScreen) {
@@ -128,6 +176,7 @@ Window {
     
     // Cached segments for all active viewports (keyed by recorderIp_channelId_dateKey)
     property var activePlayersFetching: ({})
+    property var activePlayersSearchFailed: ({})
     
     function getDateKey(date) {
         if (!date) return "";
@@ -296,9 +345,19 @@ Window {
             }
         }
         
+        // Check whether any OTHER slot already has a loaded camera
+        var hasOtherLoadedCameras = false;
+        for (var m = 0; m < activePlayersList.length; m++) {
+            if (m !== selectedPlayerIndex && activePlayersList[m]) {
+                hasOtherLoadedCameras = true;
+                break;
+            }
+        }
+
         // Stop existing player in this slot if any
         var existingItem = gridRepeater.itemAt(selectedPlayerIndex);
         if (existingItem && existingItem.playerInstance) {
+            existingItem.playerInstance.lastPlayedKey = "";
             existingItem.playerInstance.stop();
         }
         if (activePlayersList[selectedPlayerIndex]) {
@@ -327,25 +386,100 @@ Window {
             "recorderName": rec.name || rec.ip
         };
         
-        var seekKey = rec.ip + "_" + cam.channelId;
-        var tempSeek = Object.assign({}, pendingInitialSeek);
-        tempSeek[seekKey] = true;
-        pendingInitialSeek = tempSeek;
+        if (!hasOtherLoadedCameras) {
+            var seekKey = rec.ip + "_" + cam.channelId;
+            var tempSeek = Object.assign({}, pendingInitialSeek);
+            tempSeek[seekKey] = true;
+            pendingInitialSeek = tempSeek;
 
-        startFastSeekSearch({
-            "ip": rec.ip,
-            "port": rec.sdkPort || rec.port || 8000,
-            "sdkPort": rec.sdkPort || rec.port || 8000,
-            "httpPort": rec.httpPort || (rec.port == 8000 ? 80 : rec.port) || 80,
-            "rtspPort": rec.rtspPort || 554,
-            "username": rec.username,
-            "password": rec.password,
-            "channelId": cam.channelId
-        });
+            startFastSeekSearch({
+                "ip": rec.ip,
+                "port": rec.sdkPort || rec.port || 8000,
+                "sdkPort": rec.sdkPort || rec.port || 8000,
+                "httpPort": rec.httpPort || (rec.port == 8000 ? 80 : rec.port) || 80,
+                "rtspPort": rec.rtspPort || 554,
+                "username": rec.username,
+                "password": rec.password,
+                "channelId": cam.channelId
+            });
+        }
 
         activePlayersList = list;
         updateActiveCameraProperties();
         timeline.requestPaint();
+    }
+
+    function findGridSlotAt(winX, winY) {
+        if (!playbackWindow.contentItem) {
+            return -1;
+        }
+        if (fullScreenPlayerIndex >= 0) {
+            var fsPt = playbackWindow.contentItem.mapToItem(videoContainer, winX, winY);
+            if (fsPt.x >= 0 && fsPt.x <= videoContainer.width && fsPt.y >= 0 && fsPt.y <= videoContainer.height) {
+                return fullScreenPlayerIndex;
+            }
+            return -1;
+        }
+        for (var i = 0; i < gridRepeater.count; ++i) {
+            var tile = gridRepeater.itemAt(i);
+            if (!tile || !tile.visible) {
+                continue;
+            }
+            var localPt = playbackWindow.contentItem.mapToItem(tile, winX, winY);
+            if (localPt.x >= 0 && localPt.x <= tile.width && localPt.y >= 0 && localPt.y <= tile.height) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    function swapArchiveViewports(sourceIndex, targetIndex) {
+        if (sourceIndex === targetIndex || sourceIndex < 0 || targetIndex < 0 ||
+                sourceIndex >= activePlayersList.length || targetIndex >= activePlayersList.length) {
+            return;
+        }
+        var itemA = gridRepeater.itemAt(sourceIndex);
+        if (itemA && itemA.playerInstance) {
+            itemA.playerInstance.lastPlayedKey = "";
+            itemA.playerInstance.stop();
+        }
+        var itemB = gridRepeater.itemAt(targetIndex);
+        if (itemB && itemB.playerInstance) {
+            itemB.playerInstance.lastPlayedKey = "";
+            itemB.playerInstance.stop();
+        }
+
+        var list = [];
+        for (var i = 0; i < activePlayersList.length; i++) {
+            list.push(activePlayersList[i]);
+        }
+        var tmp = list[sourceIndex];
+        list[sourceIndex] = list[targetIndex];
+        list[targetIndex] = tmp;
+
+        selectedPlayerIndex = targetIndex;
+        activePlayersList = list;
+        updateActiveCameraProperties();
+        timeline.requestPaint();
+    }
+
+    function addCameraToSlot(rec, cam, targetIndex) {
+        if (!rec || !cam || targetIndex < 0 || targetIndex >= activePlayersList.length) {
+            return;
+        }
+        for (var i = 0; i < activePlayersList.length; i++) {
+            if (activePlayersList[i] && activePlayersList[i].ip === rec.ip && activePlayersList[i].channelId === cam.channelId) {
+                if (i === targetIndex) {
+                    selectedPlayerIndex = targetIndex;
+                    updateActiveCameraProperties();
+                    return;
+                }
+                swapArchiveViewports(i, targetIndex);
+                return;
+            }
+        }
+        selectedPlayerIndex = targetIndex;
+        addCameraToGrid(rec, cam);
     }
 
     function removeCameraFromGrid(index) {
@@ -364,6 +498,7 @@ Window {
         
         var item = gridRepeater.itemAt(index);
         if (item && item.playerInstance) {
+            item.playerInstance.lastPlayedKey = "";
             item.playerInstance.stop();
         }
         
@@ -372,6 +507,10 @@ Window {
         var tempFetching = Object.assign({}, activePlayersFetching);
         delete tempFetching[fetchKey];
         activePlayersFetching = tempFetching;
+
+        var tempSearchFailed = Object.assign({}, activePlayersSearchFailed);
+        delete tempSearchFailed[fetchKey];
+        activePlayersSearchFailed = tempSearchFailed;
         
         var list = [];
         for (var i = 0; i < activePlayersList.length; i++) {
@@ -462,7 +601,10 @@ Window {
     }
 
     function stopAllPlayers() {
-        forEachPlayer(function(p) { p.stop(); });
+        forEachPlayer(function(p) {
+            p.lastPlayedKey = "";
+            p.stop();
+        });
     }
 
     Connections {
@@ -504,6 +646,12 @@ Window {
             delete tempFetching[fetchKey];
             activePlayersFetching = tempFetching;
 
+            if (activePlayersSearchFailed[cacheKey] === true) {
+                var tempSearchClear = Object.assign({}, activePlayersSearchFailed);
+                delete tempSearchClear[cacheKey];
+                activePlayersSearchFailed = tempSearchClear;
+            }
+
             // Adjust segments timezone offset to align with local timezone of the client
             var adjustedSegments = [];
             if (segments) {
@@ -539,7 +687,15 @@ Window {
                 var tempFastFailed = Object.assign({}, activeFastSearches);
                 delete tempFastFailed[fastFailedKey];
                 activeFastSearches = tempFastFailed;
-                return; // Return early so fast search errors don't trigger global failures
+
+                var currentCacheKey = recorderIp + "_" + channelId + "_" + getDateKey(currentDate);
+                if (activePlayersFetching[currentCacheKey] !== true) {
+                    var tempFastFailState = Object.assign({}, activePlayersSearchFailed);
+                    tempFastFailState[currentCacheKey] = true;
+                    activePlayersSearchFailed = tempFastFailState;
+                }
+                checkInitialSeek(recorderIp, channelId, []);
+                return;
             }
             var targetDate = new Date(startTime);
             targetDate.setDate(targetDate.getDate() + 1);
@@ -550,6 +706,10 @@ Window {
             var tempFetching = Object.assign({}, activePlayersFetching);
             delete tempFetching[fetchKey];
             activePlayersFetching = tempFetching;
+
+            var tempFailed = Object.assign({}, activePlayersSearchFailed);
+            tempFailed[cacheKey] = true;
+            activePlayersSearchFailed = tempFailed;
 
             if (dateKey === getDateKey(currentDate)) {
                 timeline.requestPaint();
@@ -649,6 +809,7 @@ Window {
     }
 
     onClosing: {
+        archiveDrag.reset();
         stopAllPlayers();
         activePlayersList = [];
         selectedPlayerIndex = -1;
@@ -918,6 +1079,12 @@ Window {
         var tempFetching = Object.assign({}, activePlayersFetching);
         tempFetching[fetchKey] = true;
         activePlayersFetching = tempFetching;
+
+        if (activePlayersSearchFailed[cacheKey] === true) {
+            var tempSearchClearCam = Object.assign({}, activePlayersSearchFailed);
+            delete tempSearchClearCam[cacheKey];
+            activePlayersSearchFailed = tempSearchClearCam;
+        }
         
         playbackWindow.isSearchingRecordings = isAnyCameraSearching();
         prefetchActiveCameras();
@@ -1001,6 +1168,8 @@ Window {
         
         var tempFetching = Object.assign({}, activePlayersFetching);
         var changedFetching = false;
+        var tempSearchClearDate = Object.assign({}, activePlayersSearchFailed);
+        var changedSearchClearDate = false;
         
         for (var dIdx = 0; dIdx < datesToSearch.length; dIdx++) {
             var currentSearchDate = datesToSearch[dIdx];
@@ -1032,6 +1201,10 @@ Window {
                 
                 tempFetching[fetchKey] = true;
                 changedFetching = true;
+                if (tempSearchClearDate[cacheKey] === true) {
+                    delete tempSearchClearDate[cacheKey];
+                    changedSearchClearDate = true;
+                }
                 
                 var start = new Date(currentSearchDate)
                 start.setHours(0,0,0,0)
@@ -1054,6 +1227,9 @@ Window {
             }
         }
         
+        if (changedSearchClearDate) {
+            activePlayersSearchFailed = tempSearchClearDate;
+        }
         if (changedFetching) {
             activePlayersFetching = tempFetching;
             playbackWindow.isSearchingRecordings = isAnyCameraSearching();
@@ -1660,7 +1836,64 @@ Window {
                                             id: itemMouseArea
                                             anchors.fill: parent
                                             hoverEnabled: true
-                                            cursorShape: Qt.ArrowCursor
+                                            acceptedButtons: Qt.LeftButton
+                                            preventStealing: true
+                                            cursorShape: (archiveDrag.active && archiveDrag.mode === "sidebar")
+                                                         ? Qt.ClosedHandCursor
+                                                         : (containsMouse ? Qt.OpenHandCursor : Qt.ArrowCursor)
+
+                                            property real pressX: 0
+                                            property real pressY: 0
+                                            property bool dragCandidate: false
+
+                                            onPressed: {
+                                                archiveDrag.reset();
+                                                pressX = mouse.x;
+                                                pressY = mouse.y;
+                                                dragCandidate = true;
+                                            }
+
+                                            onPositionChanged: {
+                                                if (dragCandidate && !archiveDrag.active && (mouse.buttons & Qt.LeftButton)) {
+                                                    var dx = mouse.x - pressX;
+                                                    var dy = mouse.y - pressY;
+                                                    if (dx * dx + dy * dy >= 10 * 10) {
+                                                        archiveDrag.active = true;
+                                                        archiveDrag.mode = "sidebar";
+                                                        archiveDrag.sourceIndex = -1;
+                                                        archiveDrag.sourceRecorder = parentRecorder;
+                                                        archiveDrag.sourceCamera = modelData;
+                                                        archiveDrag.label = modelData.customName || modelData.name || ("CH " + modelData.channelId);
+                                                    }
+                                                }
+                                                if (archiveDrag.active && archiveDrag.mode === "sidebar" && playbackWindow.contentItem) {
+                                                    var pt = itemMouseArea.mapToItem(playbackWindow.contentItem, mouse.x, mouse.y);
+                                                    archiveDrag.pointerX = pt.x;
+                                                    archiveDrag.pointerY = pt.y;
+                                                    archiveDrag.targetIndex = playbackWindow.findGridSlotAt(pt.x, pt.y);
+                                                }
+                                            }
+
+                                            onReleased: {
+                                                var didDrag = archiveDrag.active && archiveDrag.mode === "sidebar";
+                                                var rec = archiveDrag.sourceRecorder;
+                                                var cam = archiveDrag.sourceCamera;
+                                                var dst = archiveDrag.targetIndex;
+                                                dragCandidate = false;
+                                                if (didDrag) {
+                                                    archiveDrag.reset();
+                                                    if (dst >= 0 && rec && cam) {
+                                                        playbackWindow.addCameraToSlot(rec, cam, dst);
+                                                    }
+                                                }
+                                            }
+
+                                            onCanceled: {
+                                                dragCandidate = false;
+                                                if (archiveDrag.mode === "sidebar") {
+                                                    archiveDrag.reset();
+                                                }
+                                            }
                                         }
                                         
                                         RowLayout {
@@ -1789,7 +2022,7 @@ Window {
                         
                         Repeater {
                             id: gridRepeater
-                            model: activePlayersList
+                            model: gridLayoutColumns * gridLayoutRows
                             
                             delegate: Rectangle {
                                 id: tileContainer
@@ -1800,6 +2033,21 @@ Window {
                                 border.width: 1
                                 z: fullScreen ? 100 : 1
                                 
+                                property bool isDestroying: false
+                                Component.onDestruction: isDestroying = true
+                                
+                                readonly property var slotData: (index >= 0 && index < activePlayersList.length) ? activePlayersList[index] : null
+                                onSlotDataChanged: {
+                                    if (!slotData) {
+                                        if (playerItem) {
+                                            playerItem.lastPlayedKey = "";
+                                        }
+                                        isOneToOne = false;
+                                        isZoomed = false;
+                                        isZoomSelectionMode = false;
+                                        userMuted = false;
+                                    }
+                                }
                                 property alias playerInstance: playerItem
                                 property bool isSelected: index === selectedPlayerIndex
                                 property bool userMuted: false
@@ -1828,7 +2076,7 @@ Window {
                                 property real zoomY: 0
                                 property real zoomWidth: 1.0
                                 property real zoomHeight: 1.0
-                                property bool fullScreen: index === fullScreenPlayerIndex && modelData !== null
+                                property bool fullScreen: index === fullScreenPlayerIndex && slotData !== null
                                 readonly property real bottomOverlap: (fullScreen || (Math.floor(index / gridLayoutColumns) === gridLayoutRows - 1)) ? Math.max(0, rightArea.height - bottomPanel.y) : 0
 
                                 onIsOneToOneChanged: {
@@ -1878,14 +2126,84 @@ Window {
                                     ]
                                 
                                 MouseArea {
+                                    id: tileMouseArea
                                     anchors.fill: parent
+                                    acceptedButtons: Qt.LeftButton
                                     enabled: !tileContainer.isZoomSelectionMode
-                                    onClicked: {
-                                        selectedPlayerIndex = index;
+                                    preventStealing: archiveDrag.active && archiveDrag.mode === "viewport" && archiveDrag.sourceIndex === index
+                                    cursorShape: (archiveDrag.active && archiveDrag.mode === "viewport" && archiveDrag.sourceIndex === index)
+                                                 ? Qt.ClosedHandCursor
+                                                 : Qt.ArrowCursor
+
+                                    property real pressX: 0
+                                    property real pressY: 0
+                                    property bool dragCandidate: false
+                                    property bool suppressDrag: false
+
+                                    onPressed: {
+                                        archiveDrag.reset();
+                                        pressX = mouse.x;
+                                        pressY = mouse.y;
+                                        suppressDrag = false;
+                                        dragCandidate = (slotData !== null
+                                                         && !tileContainer.fullScreen
+                                                         && fullScreenPlayerIndex < 0
+                                                         && (gridLayoutColumns > 1 || gridLayoutRows > 1)
+                                                         && !tileContainer.isZoomSelectionMode);
                                     }
+
+                                    onPositionChanged: {
+                                        if (!suppressDrag && dragCandidate && !archiveDrag.active && (mouse.buttons & Qt.LeftButton)) {
+                                            var dx = mouse.x - pressX;
+                                            var dy = mouse.y - pressY;
+                                            if (dx * dx + dy * dy >= 15 * 15) {
+                                                archiveDrag.active = true;
+                                                archiveDrag.mode = "viewport";
+                                                archiveDrag.sourceIndex = index;
+                                                archiveDrag.targetIndex = index;
+                                                archiveDrag.sourceRecorder = null;
+                                                archiveDrag.sourceCamera = null;
+                                                archiveDrag.label = slotData ? (slotData.cameraName || ("CH " + slotData.channelId)) : ("#" + (index + 1));
+                                            }
+                                        }
+                                        if (archiveDrag.active && archiveDrag.mode === "viewport" && archiveDrag.sourceIndex === index && playbackWindow.contentItem) {
+                                            var pt = tileMouseArea.mapToItem(playbackWindow.contentItem, mouse.x, mouse.y);
+                                            archiveDrag.pointerX = pt.x;
+                                            archiveDrag.pointerY = pt.y;
+                                            archiveDrag.targetIndex = playbackWindow.findGridSlotAt(pt.x, pt.y);
+                                        }
+                                    }
+
+                                    onReleased: {
+                                        var didDrag = archiveDrag.active && archiveDrag.mode === "viewport" && archiveDrag.sourceIndex === index;
+                                        var src = archiveDrag.sourceIndex;
+                                        var dst = archiveDrag.targetIndex;
+                                        dragCandidate = false;
+                                        suppressDrag = false;
+                                        if (didDrag) {
+                                            archiveDrag.reset();
+                                            if (dst >= 0 && dst !== src) {
+                                                playbackWindow.swapArchiveViewports(src, dst);
+                                            }
+                                        } else {
+                                            selectedPlayerIndex = index;
+                                        }
+                                    }
+
+                                    onCanceled: {
+                                        dragCandidate = false;
+                                        suppressDrag = false;
+                                        if (archiveDrag.mode === "viewport" && archiveDrag.sourceIndex === index) {
+                                            archiveDrag.reset();
+                                        }
+                                    }
+
                                     onDoubleClicked: {
+                                        dragCandidate = false;
+                                        suppressDrag = true;
+                                        archiveDrag.reset();
                                         selectedPlayerIndex = index;
-                                        if (modelData !== null) {
+                                        if (slotData !== null) {
                                             if (fullScreenPlayerIndex === index) {
                                                 fullScreenPlayerIndex = -1;
                                             } else {
@@ -1900,7 +2218,7 @@ Window {
                                     anchors.fill: parent
                                     anchors.margins: 1
                                     clip: true
-                                    visible: modelData !== null
+                                    visible: slotData !== null
                                     
                                     HikvisionArchivePlayer {
                                         id: playerItem
@@ -1908,15 +2226,19 @@ Window {
                                         y: tileContainer.isOneToOne ? tileContainer.oneToOneY : (tileContainer.isZoomed ? -tileContainer.zoomY * height : 0)
                                         width: tileContainer.isOneToOne ? ((playerItem.videoWidth > 0) ? playerItem.videoWidth : videoWrapper.width) : (videoWrapper.width / Math.max(0.001, tileContainer.zoomWidth))
                                         height: tileContainer.isOneToOne ? ((playerItem.videoHeight > 0) ? playerItem.videoHeight : videoWrapper.height) : (videoWrapper.height / Math.max(0.001, tileContainer.zoomHeight))
-                                        recorderIp: modelData ? modelData.ip : ""
-                                        username: modelData ? modelData.username : ""
-                                        password: modelData ? modelData.password : ""
-                                        channelId: modelData ? modelData.channelId : 1
-                                        port: modelData ? (modelData.port || 8000) : 8000
+                                        recorderIp: slotData ? slotData.ip : ""
+                                        username: slotData ? slotData.username : ""
+                                        password: slotData ? slotData.password : ""
+                                        channelId: slotData ? slotData.channelId : 1
+                                        port: slotData ? (slotData.port || 8000) : 8000
                                         muted: !tileContainer.isAudible || tileContainer.userMuted
                                          playerStatusMessage: {
-                                              if (!modelData || recorderIp === "") {
+                                              if (typeof tileContainer === "undefined" || !tileContainer || tileContainer.isDestroying || !tileContainer.slotData || recorderIp === "") {
                                                   return "";
+                                              }
+                                              var cacheKey = recorderIp + "_" + channelId + "_" + getDateKey(currentDate);
+                                              if (playerItem.sdkLoginFailed || playbackWindow.activePlayersSearchFailed[cacheKey] === true) {
+                                                  return qsTr("LNG_00725");
                                               }
                                               var seekKey = recorderIp + "_" + channelId;
                                               if (playbackWindow.pendingInitialSeek[seekKey] === true) {
@@ -1925,7 +2247,6 @@ Window {
                                               if (playerItem.isPlaying) {
                                                   return qsTr("LNG_00159");
                                               }
-                                              var cacheKey = recorderIp + "_" + channelId + "_" + getDateKey(currentDate);
                                               if (playbackWindow.activePlayersFetching[cacheKey] === true ||
                                                   rootWindow.playbackSegmentsCache[cacheKey] === undefined) {
                                                   return qsTr("LNG_00160");
@@ -1939,11 +2260,36 @@ Window {
                                               }
                                               return qsTr("LNG_00158");
                                           }
+                                         playerStatusIsError: {
+                                              if (typeof tileContainer === "undefined" || !tileContainer || tileContainer.isDestroying || !tileContainer.slotData || recorderIp === "") {
+                                                  return false;
+                                              }
+                                              var cacheKey = recorderIp + "_" + channelId + "_" + getDateKey(currentDate);
+                                              if (playerItem.sdkLoginFailed || playbackWindow.activePlayersSearchFailed[cacheKey] === true) {
+                                                  return true;
+                                              }
+                                              var seekKey = recorderIp + "_" + channelId;
+                                              if (playbackWindow.pendingInitialSeek[seekKey] === true || playerItem.isPlaying) {
+                                                  return false;
+                                              }
+                                              if (playbackWindow.activePlayersFetching[cacheKey] === true ||
+                                                  rootWindow.playbackSegmentsCache[cacheKey] === undefined) {
+                                                  return false;
+                                              }
+                                              var segments = rootWindow.playbackSegmentsCache[cacheKey] || [];
+                                              for (var i = 0; i < segments.length; i++) {
+                                                  if (playheadTimeMs >= (segments[i].startTime - 5000) &&
+                                                      playheadTimeMs <= (segments[i].endTime + 5000)) {
+                                                      return false;
+                                                  }
+                                              }
+                                              return true;
+                                          }
                                         
                                         property string lastPlayedKey: ""
                                          
                                          function forcePlayAtTime(targetTime) {
-                                             if (!modelData || recorderIp === "" || username === "" || password === "") {
+                                             if (typeof tileContainer === "undefined" || !tileContainer || tileContainer.isDestroying || !tileContainer.slotData || recorderIp === "" || username === "" || password === "") {
                                                  return;
                                              }
                                              var currentKey = recorderIp + ":" + port + ":" + channelId;
@@ -1953,7 +2299,8 @@ Window {
                                          }
                                          
                                          function checkAndPlay() {
-                                             if (!modelData || recorderIp === "" || username === "" || password === "") {
+                                             if (typeof tileContainer === "undefined" || !tileContainer || tileContainer.isDestroying || !tileContainer.slotData || recorderIp === "" || username === "" || password === "") {
+                                                 lastPlayedKey = "";
                                                  return;
                                              }
                                              var seekKey = recorderIp + "_" + channelId;
@@ -1970,6 +2317,9 @@ Window {
                                              var targetTime = new Date(playheadTimeMs)
                                              playerItem.playAtTime(targetTime)
                                              playerItem.setPlaybackSpeed(playbackSpeed)
+                                             if (!playbackWindow.isPlaying) {
+                                                 playerItem.pause();
+                                             }
                                          }
                                         
                                         onRecorderIpChanged: Qt.callLater(checkAndPlay)
@@ -2217,7 +2567,7 @@ Window {
                                          }
                                         spacing: 6
                                         z: 10
-                                        visible: modelData !== null
+                                        visible: slotData !== null
 
                                         Row {
                                             id: volumeControl
@@ -2405,7 +2755,7 @@ Window {
                                                     var nativeWidth = playerItem.videoWidth > 0 ? playerItem.videoWidth : 1920;
                                                     var nativeHeight = playerItem.videoHeight > 0 ? playerItem.videoHeight : 1080;
 
-                                                    var rawCamName = modelData ? (modelData.cameraName + "_CH" + modelData.channelId) : "Camera";
+                                                    var rawCamName = slotData ? (slotData.cameraName + "_CH" + slotData.channelId) : "Camera";
                                                     rawCamName = rawCamName.replace(/\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/g, "");
                                                     rawCamName = rawCamName.replace(/([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}/g, "");
                                                     rawCamName = rawCamName.trim().replace(/^[_-\s]+|[_-\s]+$/g, "");
@@ -2635,7 +2985,7 @@ Window {
                                     id: emptyPlaceholder
                                     anchors.fill: parent
                                     anchors.margins: 1
-                                    visible: modelData === null
+                                    visible: slotData === null
                                     color: isSelected ? "#11171e" : "#0d131a"
                                     
                                     Rectangle {
@@ -2698,7 +3048,7 @@ Window {
                                         }
                                     }
                                 }
-                                     // Discrete Camera Info Badge (matching LIVE mode design)
+                                // Discrete Camera Info Badge (matching LIVE mode design)
                                 Rectangle {
                                     id: cameraInfoBadge
                                     anchors {
@@ -2707,7 +3057,7 @@ Window {
                                         margins: 6
                                     }
                                     z: 15
-                                    visible: modelData !== null
+                                    visible: slotData !== null
                                     
                                     color: "#66121214"
                                     border {
@@ -2732,7 +3082,7 @@ Window {
                                         }
                                         
                                         Text {
-                                            text: modelData ? (modelData.cameraName + " (" + modelData.recorderName + " CH " + (modelData.channelId < 10 ? "0" + modelData.channelId : modelData.channelId) + ")") : ""
+                                            text: slotData ? (slotData.cameraName + " (" + slotData.recorderName + " CH " + (slotData.channelId < 10 ? "0" + slotData.channelId : slotData.channelId) + ")") : ""
                                             color: (index === selectedPlayerIndex) ? "#00f5d4" : "#eeeeee"
                                             font {
                                                 pixelSize: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.viewSettings) ? rootWindow.viewSettings.viewportBadgeFontSize : 8
@@ -2769,7 +3119,7 @@ Window {
                                         bottomMargin: bottomOverlap + 6
                                     }
                                     z: 15
-                                    visible: modelData !== null
+                                    visible: slotData !== null
                                     
                                     color: "#aa121214"
                                     border {
@@ -2794,6 +3144,30 @@ Window {
                                             bold: true
                                         }
                                     }
+                                }
+
+                                // Drag source highlight (when swapping archive viewports)
+                                Rectangle {
+                                    anchors.fill: parent
+                                    z: 95
+                                    visible: archiveDrag.active && archiveDrag.mode === "viewport" && archiveDrag.sourceIndex === index
+                                    color: "#550a0f14"
+                                    border.color: "#ff7a00"
+                                    border.width: 2
+                                }
+
+                                // Drop target highlight (sidebar camera drop or viewport swap target)
+                                Rectangle {
+                                    anchors.fill: parent
+                                    z: 96
+                                    readonly property bool isDropTarget: archiveDrag.active
+                                                                         && archiveDrag.targetIndex === index
+                                                                         && !(archiveDrag.mode === "viewport" && archiveDrag.sourceIndex === index)
+                                    color: isDropTarget ? "#3000f5d4" : "transparent"
+                                    border.color: isDropTarget ? "#00f5d4" : "transparent"
+                                    border.width: 2
+
+                                    Behavior on color { ColorAnimation { duration: 120 } }
                                 }
                             }
                         }
@@ -4073,6 +4447,50 @@ Window {
                 } else {
                     keepVisibleTimer.stop();
                 }
+            }
+        }
+    }
+
+    Rectangle {
+        id: archiveDragGhost
+        z: 10000
+        visible: archiveDrag.active
+        x: Math.max(4, Math.min(playbackWindow.width - width - 4, archiveDrag.pointerX + 14))
+        y: Math.max(4, Math.min(playbackWindow.height - height - 4, archiveDrag.pointerY + 14))
+        width: archiveDragGhostRow.implicitWidth + 16
+        height: archiveDragGhostRow.implicitHeight + 10
+        radius: 6
+        color: "#eb151d24"
+        border.width: 1
+        border.color: (archiveDrag.targetIndex >= 0 && !(archiveDrag.mode === "viewport" && archiveDrag.targetIndex === archiveDrag.sourceIndex))
+                      ? "#00f5d4"
+                      : "#ff7a00"
+
+        RowLayout {
+            id: archiveDragGhostRow
+            anchors.centerIn: parent
+            spacing: 6
+
+            Image {
+                Layout.preferredWidth: 13
+                Layout.preferredHeight: 13
+                source: {
+                    var validTarget = (archiveDrag.targetIndex >= 0 && !(archiveDrag.mode === "viewport" && archiveDrag.targetIndex === archiveDrag.sourceIndex));
+                    var c = validTarget ? "%2300f5d4" : "%23ff7a00";
+                    if (archiveDrag.mode === "sidebar") {
+                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'><path d='M23 7l-7 5 7 5V7z'/><rect x='1' y='5' width='15' height='14' rx='2' ry='2'/></svg>";
+                    }
+                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'><polyline points='16 3 21 3 21 8'/><line x1='4' y1='20' x2='21' y2='3'/><polyline points='21 16 21 21 16 21'/><line x1='15' y1='15' x2='21' y2='21'/><line x1='4' y1='4' x2='9' y2='9'/></svg>";
+                }
+            }
+
+            Text {
+                text: archiveDrag.label
+                color: "#eeeeee"
+                font.pixelSize: 11
+                font.bold: true
+                elide: Text.ElideRight
+                Layout.maximumWidth: 200
             }
         }
     }

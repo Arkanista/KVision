@@ -251,7 +251,7 @@ To configure the connection to a Hikvision recorder:
 5. Clicking the **Generate Grid** button will automatically create a viewport layout (preset) containing all active cameras from that NVR in an optimal grid layout.
 6. **Displaying Camera Lists (NvrCamerasWindow)**: Clicking the computer monitor icon button on any recorder's card opens a dedicated window showing all detected camera channels as interactive tiles.
 7. **Generating Thumbnails (Generate thumbnails)**: In the NVR cameras list window, a *„Generate thumbnails”* button is available. Clicking it commands the application to pull single frames from each channel's Sub Stream in the background, setting them as the tile background thumbnails. This provides a quick visual preview of each camera without launching full live feeds.
-8. **Click-and-Add Feature**: The application does not support dragging tiles (drag and drop) from the camera list window to the main grid. Camera assignment is done in a simple and reliable way: first left-click any viewport tile in the main screen grid to select it (it will highlight with a bright border), then click the green **"+" (Assign to active viewport)** button on the desired camera tile in the NVR camera list window. The stream will instantly load in that slot.
+8. **Assigning Cameras to Viewports (Drag & Drop or Click-and-Add)**: You can grab any camera tile in the NVR camera list window (or a result row in **Camera Search**) and drag and drop it directly onto any viewport in the Live View grid. Alternatively, left-click a viewport tile in the main grid to select it, then click the green **"+" (Assign to active viewport)** button on the desired camera — the stream will load instantly in that slot.
 9. **SDK Session Status (Dot indicator)**: Beside each recorder's IP on the list, there is a colored status dot:
    * **Green (LOGGED IN)**: Represents an active Hikvision SDK session, which is required for PTZ control, timeline archive requests, and downloading.
    * **Red (NOT LOGGED IN)**: No active SDK session is currently established (e.g. before the first SDK request or after manual/automatic logout). Note that camera RTSP live feeds will continue to play independently of the SDK session status.
@@ -298,7 +298,7 @@ In the bottom-right corner of each camera tile/viewport, a control panel with fi
 
 Layouts allow you to organize the arrangement of cameras on the screen. From the **Presets** tab (star icon) you can:
 * **Create New Presets**: Add your own layout with any configuration of columns and rows (e.g., 2x2, 3x3, 4x4).
-* **Assign Cameras**: Click on a viewport in the grid layout to select it, then open the NVR cameras window and click the **"+" (Add)** button on the desired camera tile. You can also swap viewport positions using the right-click context menu (*„Zamień miejscami”* / *„Swap viewports”*) of the source viewport and then clicking on the target viewport.
+* **Assign & Swap Cameras**: Drag any camera from the NVR camera list or Camera Search window and drop it directly onto a viewport in the main grid (or select a viewport and click the green **"+"** button). To swap two cameras in Live View, grab a tile and drag it directly onto another slot in the grid — the cursor changes to a grabbing hand and highlights the target cell cleanly; the right-click context menu option **"Swap viewports"** remains available as well.
 
 ### Top Bar Buttons (Top Tool Bar)
 The top sliding toolbar provides a comprehensive set of navigation and application control buttons:
@@ -397,7 +397,7 @@ Available by clicking the clock/play icon next to a specific camera or recorder.
 
 ### Camera Side Panel in Playback Window
 A vertical side list on the right edge of the player lists all configured NVRs and their camera channels:
-* **Toggling Channels**: Clicking any camera channel on the list adds it as an active playback slot on the timeline (spawning a video player). Clicking it again removes the channel.
+* **Adding & Rearranging Channels (Drag & Drop & Click)**: Click a channel (or its **"+"** button) in the sidebar to add it to the active slot, or drag any camera directly onto any player slot (including empty slots) without interrupting or reloading already playing cameras. You can also drag player slots directly between each other on the archive grid to swap positions; clicking an active camera in the sidebar again removes it from the grid.
 * **Channel Context Menu**: Right-clicking an active video slot in the playback grid opens a menu to:
   * Toggle video quality (Main Stream / Sub Stream).
   * Close/remove the active player from the archive playback.

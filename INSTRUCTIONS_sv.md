@@ -252,7 +252,7 @@ Så här konfigurerar du anslutningen till en Hikvision-inspelare:
 5. Genom att klicka på knappen **Generera rutnät** skapas automatiskt en visningsportlayout (förinställd) som innehåller alla aktiva kameror från den NVR-enheten i en optimal rutnätslayout.
 6. **Visa kameralistor (NvrCamerasWindow)**: Genom att klicka på datorskärmens ikonknapp på en inspelares kort öppnas ett särskilt fönster som visar alla upptäckta kamerakanaler som interaktiva brickor.
 7. **Generera miniatyrer (Generera miniatyrer)**: I listfönstret för NVR-kameror är knappen *"Generera miniatyrer"* tillgänglig. Genom att klicka på den får applikationen kommandon att dra enstaka bildrutor från varje kanals underström i bakgrunden och ställer in dem som bakgrundsminiatyrbilder. Detta ger en snabb visuell förhandsvisning av varje kamera utan att starta hela liveflöden.
-8. **Klicka-och-lägg till funktion**: Programmet stöder inte dragning av brickor (dra och släpp) från kameralistans fönster till huvudrutnätet. Kameratilldelning görs på ett enkelt och tillförlitligt sätt: vänsterklicka först på valfri visningsportruta i huvudskärmens rutnät för att välja den (den kommer att markeras med en ljus ram), klicka sedan på den gröna **"+" (Tilldela till aktiv visningsport)**-knappen på den önskade kamerarutan i NVR-kameralistans fönster. Streamen laddas omedelbart i den platsen.
+8. **Tilldela kameror till visningsportar (dra och släpp eller klicka-och-lägg till)**: Du kan ta tag i valfri kameraruta i NVR-kameralistans fönster (eller en resultatrad i **Kamerasökning**) och dra och släpp den direkt till valfri visningsport i Live View-rutnätet. Alternativt, vänsterklicka på en visningsportruta i huvudrutnätet för att välja den, klicka sedan på den gröna **"+" (Tilldela till aktiv visningsport)**-knappen på önskad kamera – strömmen laddas omedelbart i den platsen.
 9. **SDK-sessionsstatus (punktindikator)**: Bredvid varje inspelares IP på listan finns det en färgad statusprick:
    * **Grön (INLOGGAD IN)**: Representerar en aktiv Hikvision SDK-session, som krävs för PTZ-kontroll, tidslinjearkiveringsförfrågningar och nedladdning.
    * **Röd (INTE LOGGADE IN)**: Ingen aktiv SDK-session är för närvarande etablerad (t.ex. före den första SDK-begäran eller efter manuell/automatisk utloggning). Observera att kamera RTSP live-flöden kommer att fortsätta att spela oberoende av SDK-sessionsstatus.
@@ -299,7 +299,7 @@ I det nedre högra hörnet av varje kamerapanel/vyport visas en kontrollpanel me
 
 Layouter låter dig organisera arrangemanget av kameror på skärmen. Från fliken **Förinställningar** (stjärnikon) kan du:
 * **Skapa nya förinställningar**: Lägg till din egen layout med valfri konfiguration av kolumner och rader (t.ex. 2x2, 3x3, 4x4).
-* **Tilldela kameror**: Klicka på en visningsport i rutnätslayouten för att välja den, öppna sedan fönstret för NVR-kameror och klicka på knappen **"+" (Lägg till)** på den önskade kamerarutan. Du kan också byta vyportspositioner genom att använda högerklickskontextmenyn (*„Zamień miejscami”* / *„Swap viewports”*) i källvyporten och sedan klicka på målvyporten.
+* **Tilldela och byt kameror**: Dra valfri kamera från NVR-kameralistan eller kamerasökningsfönstret och släpp den direkt på en visningsport i huvudrutnätet (eller välj en visningsport och klicka på den gröna **"+"**-knappen). För att byta två kameror i Live View, ta tag i en bricka och dra den direkt till en annan plats i rutnätet — markören ändras till en gripande hand och markerar målcellen rent; högerklickskontextmenyalternativet **"Swap viewports"** förblir också tillgängligt.
 
 ### Knappar översta fältet (Övre verktygsfältet)
 Det övre skjutbara verktygsfältet tillhandahåller en omfattande uppsättning navigerings- och programkontrollknappar:
@@ -399,7 +399,7 @@ Tillgängligt genom att klicka på klocka/spela-ikonen bredvid en specifik kamer
 
 ### Kameras sidopanel i uppspelningsfönstret
 En vertikal sidolista på spelarens högra kant listar alla konfigurerade NVR:er och deras kamerakanaler:
-* **Växla kanaler**: Om du klickar på valfri kamerakanal på listan läggs den till som en aktiv uppspelningsplats på tidslinjen (som skapar en videospelare). Om du klickar på den igen tas kanalen bort.
+* **Lägga till och ordna om kanaler (dra och släpp och klicka)**: Klicka på en kanal (eller dess **"+"**-knapp) i sidofältet för att lägga till den i den aktiva platsen, eller dra valfri kamera direkt till valfri spelarplats (inklusive tomma platser) utan att avbryta eller ladda om kameror som redan spelas. Du kan också dra spelarplatser direkt mellan varandra på arkivrutnätet för att byta positioner; Om du klickar på en aktiv kamera i sidofältet igen tas den bort från rutnätet.
 * **Kanalkontextmeny**: Genom att högerklicka på en aktiv videoslot i uppspelningsrutnätet öppnas en meny för att:
   * Växla videokvalitet (Main Stream / Sub Stream).
   * Stäng/ta bort den aktiva spelaren från arkivuppspelningen.

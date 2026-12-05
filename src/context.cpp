@@ -10,8 +10,20 @@
 #include <QStandardPaths>
 #include <QDesktopServices>
 #include <QApplication>
+#include <QGuiApplication>
 #include <QWidget>
 #include <QTimer>
+#include <QCursor>
+#include <QDrag>
+#include <QMimeData>
+#include <QPixmap>
+#include <QPainter>
+#include <QColor>
+#include <QPen>
+#include <QFontMetrics>
+#include <QPolygonF>
+#include <QQuickItem>
+#include <QQuickWindow>
 #include "context.h"
 #include "demomode.h"
 
@@ -907,6 +919,127 @@ void Context::trimMemory()
         fflush(stderr);
     }
 #endif
+}
+
+bool Context::startCameraDrag(QObject *source, const QString &cameraUrl, const QString &cameraName) const
+{
+    if (cameraUrl.isEmpty()) {
+        return false;
+    }
+
+    QQuickWindow *dragWindow = nullptr;
+    QObject *dragParent = nullptr;
+    if (auto *item = qobject_cast<QQuickItem *>(source)) {
+        dragWindow = item->window();
+        dragParent = dragWindow ? static_cast<QObject *>(dragWindow) : static_cast<QObject *>(item);
+    } else if (source) {
+        dragParent = source;
+    }
+    if (!dragParent) {
+        if (QWindow *focusWin = QGuiApplication::focusWindow()) {
+            dragParent = focusWin;
+        } else {
+            dragParent = const_cast<Context *>(this);
+        }
+    }
+
+    auto *mime = new QMimeData();
+    mime->setText(cameraUrl);
+    mime->setData(QStringLiteral("application/x-cctv-camera-url"), cameraUrl.toUtf8());
+    if (!cameraName.isEmpty()) {
+        mime->setData(QStringLiteral("application/x-cctv-camera-name"), cameraName.toUtf8());
+    }
+
+    const QString labelText = cameraName.isEmpty() ? cameraUrl : cameraName;
+    QFont font;
+    font.setPixelSize(11);
+    font.setBold(true);
+    const QFontMetrics fm(font);
+    const QString elidedLabel = fm.elidedText(labelText, Qt::ElideRight, 200);
+
+    const int iconSize = 14;
+    const int padX = 10;
+    const int padY = 6;
+    const int gap = 6;
+    const int textW = fm.horizontalAdvance(elidedLabel);
+    const int pillW = padX + iconSize + gap + textW + padX;
+    const int pillH = qMax(iconSize, fm.height()) + padY * 2;
+    const qreal dpr = (dragWindow && dragWindow->devicePixelRatio() > 0.0) ? dragWindow->devicePixelRatio() : 1.0;
+
+    QPixmap pixmap(qRound(pillW * dpr), qRound(pillH * dpr));
+    pixmap.setDevicePixelRatio(dpr);
+    pixmap.fill(Qt::transparent);
+
+    QPainter painter(&pixmap);
+    painter.setRenderHint(QPainter::Antialiasing, true);
+
+    const QRectF bgRect(0.75, 0.75, pillW - 1.5, pillH - 1.5);
+    painter.setBrush(QColor(21, 29, 36, 235));
+    painter.setPen(QPen(QColor(0, 245, 212), 1.5));
+    painter.drawRoundedRect(bgRect, 6.0, 6.0);
+
+    // Draw small camera icon on the left
+    const qreal iconY = (pillH - iconSize) * 0.5;
+    painter.setBrush(Qt::NoBrush);
+    painter.setPen(QPen(QColor(0, 245, 212), 1.5, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+    painter.drawRoundedRect(QRectF(padX, iconY + 3.0, 9.0, 8.0), 1.5, 1.5);
+    QPolygonF lens;
+    lens << QPointF(padX + 9.5, iconY + 6.0)
+         << QPointF(padX + iconSize, iconY + 3.5)
+         << QPointF(padX + iconSize, iconY + 10.5)
+         << QPointF(padX + 9.5, iconY + 8.0);
+    painter.drawPolygon(lens);
+
+    painter.setFont(font);
+    painter.setPen(QColor(238, 238, 238));
+    const QRect textRect(padX + iconSize + gap, 0, textW + 2, pillH);
+    painter.drawText(textRect, Qt::AlignVCenter | Qt::AlignLeft, elidedLabel);
+    painter.end();
+
+    auto *drag = new QDrag(dragParent);
+    drag->setMimeData(mime);
+    drag->setPixmap(pixmap);
+    drag->setHotSpot(QPoint(14, pillH / 2));
+
+    // Grabbing closed-hand cursor for native drop feedback (Windows / X11)
+    QPixmap handCursor(qRound(24 * dpr), qRound(24 * dpr));
+    handCursor.setDevicePixelRatio(dpr);
+    handCursor.fill(Qt::transparent);
+    {
+        QPainter cursorPainter(&handCursor);
+        cursorPainter.setRenderHint(QPainter::Antialiasing, true);
+        cursorPainter.setPen(QPen(QColor(16, 22, 29), 1.6, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+        cursorPainter.setBrush(QColor(255, 255, 255));
+        // Curled thumb & palm
+        cursorPainter.drawRoundedRect(QRectF(4.0, 10.5, 4.5, 5.5), 2.0, 2.0);
+        cursorPainter.drawRoundedRect(QRectF(6.5, 8.5, 12.0, 11.0), 4.0, 4.0);
+        // Curled fingers across top
+        cursorPainter.drawRoundedRect(QRectF(6.5, 5.5, 3.2, 5.5), 1.5, 1.5);
+        cursorPainter.drawRoundedRect(QRectF(9.5, 4.5, 3.2, 6.2), 1.5, 1.5);
+        cursorPainter.drawRoundedRect(QRectF(12.5, 5.0, 3.2, 5.8), 1.5, 1.5);
+        cursorPainter.drawRoundedRect(QRectF(15.5, 6.5, 3.0, 5.2), 1.5, 1.5);
+        // Fill interior palm seamlessly over inner outlines
+        cursorPainter.setPen(Qt::NoPen);
+        cursorPainter.drawRoundedRect(QRectF(7.5, 9.5, 10.0, 9.0), 3.0, 3.0);
+    }
+    drag->setDragCursor(handCursor, Qt::CopyAction);
+
+    setDragCursorActive(false);
+    const Qt::DropAction action = drag->exec(Qt::CopyAction, Qt::CopyAction);
+    return action == Qt::CopyAction;
+}
+
+void Context::setDragCursorActive(bool active) const
+{
+    if (active) {
+        if (!m_dragCursorActive) {
+            QGuiApplication::setOverrideCursor(QCursor(Qt::ClosedHandCursor));
+            m_dragCursorActive = true;
+        }
+    } else if (m_dragCursorActive) {
+        QGuiApplication::restoreOverrideCursor();
+        m_dragCursorActive = false;
+    }
 }
 
 

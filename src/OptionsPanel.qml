@@ -99,6 +99,17 @@ FocusScope {
 
     property var changelogData: [
         {
+            version: "v2.9.0",
+            date: "05.12.2026",
+            changes: [
+                qsTr("LNG_00721"),
+                qsTr("LNG_00722"),
+                qsTr("LNG_00723"),
+                qsTr("LNG_00724"),
+                qsTr("LNG_00726")
+            ]
+        },
+        {
             version: "v2.8.7",
             date: "04.12.2026",
             changes: [

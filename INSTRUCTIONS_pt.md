@@ -252,7 +252,7 @@ Para configurar a conexão com um gravador Hikvision:
 5. Clicar no botão **Gerar Grade** criará automaticamente um layout de janela de visualização (predefinido) contendo todas as câmeras ativas daquele NVR em um layout de grade ideal.
 6. **Exibindo listas de câmeras (NvrCamerasWindow)**: Clicar no botão do ícone do monitor do computador em qualquer cartão de gravador abre uma janela dedicada mostrando todos os canais de câmeras detectados como blocos interativos.
 7. **Gerando miniaturas (Gerar miniaturas)**: Na janela de lista de câmeras NVR, um botão *„Gerar miniaturas”* está disponível. Clicar nele comanda o aplicativo para extrair quadros únicos do Sub Stream de cada canal em segundo plano, definindo-os como miniaturas de fundo do bloco. Isso fornece uma visualização rápida de cada câmera sem iniciar feeds completos ao vivo.
-8. **Recurso clicar e adicionar**: O aplicativo não suporta arrastar blocos (arrastar e soltar) da janela da lista de câmeras para a grade principal. A atribuição da câmera é feita de maneira simples e confiável: primeiro clique com o botão esquerdo em qualquer bloco da janela de visualização na grade da tela principal para selecioná-la (ela será destacada com uma borda brilhante) e, em seguida, clique no botão verde **"+" (Atribuir à janela de visualização ativa)** no bloco da câmera desejada na janela da lista de câmeras do NVR. O stream será carregado instantaneamente nesse slot.
+8. **Atribuir câmeras a viewports (arrastar e soltar ou clicar e adicionar)**: você pode pegar qualquer bloco de câmera na janela da lista de câmeras do NVR (ou uma linha de resultados em **Pesquisa de câmera**) e arrastá-lo e soltá-lo diretamente em qualquer viewport na grade de visualização ao vivo. Como alternativa, clique com o botão esquerdo em um bloco da janela de visualização na grade principal para selecioná-lo e, em seguida, clique no botão verde **"+" (Atribuir à janela de visualização ativa)** na câmera desejada — o stream será carregado instantaneamente nesse slot.
 9. **Status da sessão SDK (indicador de ponto)**: ao lado do IP de cada gravador na lista, há um ponto de status colorido:
    * **Verde (LOGGED IN)**: Representa uma sessão ativa do Hikvision SDK, que é necessária para controle PTZ, solicitações de arquivo da linha do tempo e download.
    * **Vermelho (NÃO CONECTADO)**: Nenhuma sessão ativa do SDK está estabelecida no momento (por exemplo, antes da primeira solicitação do SDK ou após o logout manual/automático). Observe que os feeds ao vivo RTSP da câmera continuarão a ser reproduzidos independentemente do status da sessão do SDK.
@@ -299,7 +299,7 @@ No canto inferior direito de cada bloco/janela de visualização da câmera, um 
 
 Os layouts permitem organizar a disposição das câmeras na tela. Na aba **Presets** (ícone de estrela) você pode:
 * **Criar novas predefinições**: Adicione seu próprio layout com qualquer configuração de colunas e linhas (por exemplo, 2x2, 3x3, 4x4).
-* **Atribuir câmeras**: clique em uma janela de visualização no layout de grade para selecioná-la, abra a janela de câmeras NVR e clique no botão **"+" (Adicionar)** no bloco de câmera desejado. Você também pode trocar as posições da viewport usando o menu de contexto do botão direito (*„Zamień miejscami”* / *„Swap viewports”*) da viewport de origem e depois clicando na viewport de destino.
+* **Atribuir e trocar câmeras**: arraste qualquer câmera da lista de câmeras NVR ou da janela de pesquisa de câmeras e solte-a diretamente em uma janela de visualização na grade principal (ou selecione uma janela de visualização e clique no botão verde **"+"**). Para trocar duas câmeras no Live View, pegue um bloco e arraste-o diretamente para outro slot na grade – o cursor muda para uma mão que segura e destaca a célula alvo de forma limpa; a opção do menu de contexto do botão direito **"Trocar viewports"** também permanece disponível.
 
 ### Botões da barra superior (barra de ferramentas superior)
 A barra de ferramentas deslizante superior fornece um conjunto abrangente de botões de navegação e controle de aplicativos:
@@ -399,7 +399,7 @@ Disponível clicando no ícone de relógio/reprodução próximo a uma câmera o
 
 ### Painel lateral da câmera na janela de reprodução
 Uma lista lateral vertical na borda direita do player lista todos os NVRs configurados e seus canais de câmera:
-* **Alternar canais**: clicar em qualquer canal de câmera na lista o adiciona como um slot de reprodução ativo na linha do tempo (gerando um player de vídeo). Clicar novamente remove o canal.
+* **Adicionar e reorganizar canais (arrastar, soltar e clicar)**: clique em um canal (ou no botão **"+"**) na barra lateral para adicioná-lo ao slot ativo ou arraste qualquer câmera diretamente para qualquer slot de jogador (incluindo slots vazios) sem interromper ou recarregar as câmeras que já estão em reprodução. Você também pode arrastar os slots dos jogadores diretamente entre si na grade de arquivo para trocar de posição; clicar novamente em uma câmera ativa na barra lateral a remove da grade.
 * **Menu de contexto do canal**: clicar com o botão direito em um slot de vídeo ativo na grade de reprodução abre um menu para:
   * Alternar qualidade de vídeo (stream principal/stream secundário).
   * Fechar/remover o player ativo da reprodução do arquivo.

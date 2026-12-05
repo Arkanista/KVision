@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.9.0] - 2026-12-05
+
+### New Features
+* **Drag & Drop Camera Swapping in Live View**: Drag any camera tile directly onto another slot in the Live View grid to swap their positions instantly, with a grabbing-hand cursor and clear visual highlights showing where the camera will land.
+* **Drag & Drop from Recorder & Search Windows**: Drag cameras straight from the Recorder camera list or the Camera Search window into any Live View slot to start watching them right away.
+* **Drag & Drop in Archive Playback**: Drag cameras from the archive sidebar onto any player slot (including empty slots), or drag between player slots in the archive grid to rearrange or swap views.
+
+### Bug Fixes & Improvements
+* **Uninterrupted Multi-Camera Archive Playback**: Adding another camera to the Archive Playback grid no longer disconnects or reloads cameras that are already playing.
+* **Reliable Archive Playback Startup**: Fixed an issue where some Hikvision archive streams could remain stuck on loading instead of starting video playback.
+* **Clear Archive Login Error Notice**: When SDK login to a recorder fails or recording details cannot be fetched, the Archive player now displays a clear red warning message instead of staying stuck on loading.
+
 ## [2.8.7] - 2026-12-04
 
 ### Bug Fixes

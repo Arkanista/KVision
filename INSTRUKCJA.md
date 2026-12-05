@@ -251,7 +251,7 @@ Aby skonfigurować połączenie z rejestratorem Hikvision:
 5. Kliknięcie przycisku **Generuj siatkę** automatycznie utworzy gotowy układ (preset) zawierający wszystkie działające kamery z danego NVR w optymalnym układzie siatki.
 6. **Wyświetlanie list kamer (NvrCamerasWindow)**: Kliknięcie przycisku z ikoną monitora komputerowego na kafelku danego rejestratora otwiera dedykowane okno z kafelkową listą wykrytych kamer.
 7. **Generowanie miniatur (Generate thumbnails)**: W oknie kamer rejestratora dostępny jest przycisk *„Generate thumbnails”* (Generuj miniatury). Po jego kliknięciu program pobiera w tle pojedyncze klatki ze strumieni pomocniczych (Sub Stream) z rejestratora i ustawia je jako miniatury tła kafelków kamer, co pozwala na szybką orientację wizualną bez uruchamiania pełnego odtwarzania.
-8. **Funkcja Kliknij i Przypisz (Click-and-Add)**: Program nie obsługuje przeciągania kafelków (drag and drop) z okna listy kamer na siatkę. Przypisywanie kamer odbywa się w prosty i niezawodny sposób: najpierw kliknij lewym przyciskiem myszy na wybrany viewport (kafelek) w siatce okna głównego, aby go zaznaczyć (podświetli się jasną ramką), a następnie w oknie listy kamer rejestratora kliknij zielony przycisk **„+” (Przypisz do aktywnego podglądu)** na kafelku żądanej kamery. Strumień zostanie natychmiast załadowany w wybranym slocie.
+8. **Przypisywanie kamer do podglądu (Drag & Drop oraz Kliknij i Przypisz)**: Możesz chwycić dowolny kafelek kamery z okna listy kamer rejestratora (albo wiersz w **Wyszukiwarce kamer**) i przeciągnąć go bezpośrednio na wybrany viewport w oknie podglądu na żywo. Tradycyjnie możesz też najpierw kliknąć lewym przyciskiem myszy wybrany viewport w siatce głównej, aby go zaznaczyć, a następnie kliknąć zielony przycisk **„+” (Przypisz do aktywnego podglądu)** na wybranej kamerze — strumień natychmiast załaduje się we wskazanym slocie.
 9. **Statusy zalogowania SDK (Wskaźnik kropki)**: Obok nazwy każdego rejestratora na liście znajduje się kolorowa kropka statusu:
    * **Zielona (LOGGED IN)**: Oznacza aktywne połączenie sesyjne SDK Hikvision (wymagane do operacji PTZ, obsługi archiwum i pobierania).
    * **Czerwona (NOT LOGGED IN)**: Brak aktywnego połączenia sesyjnego SDK (np. przed pierwszym żądaniem lub po wylogowaniu). Warto pamiętać, że strumienie na żywo (RTSP) działają niezależnie od statusu sesji SDK.
@@ -298,7 +298,7 @@ W prawym dolnym rogu każdego kafelka kamery po najechaniu na niego kursorem mys
 
 Układy pozwalają organizować rozmieszczenie kamer na ekranie. Z poziomu zakładki **Układy** (ikona gwiazdki) możesz:
 * **Tworzyć nowe presety**: Dodaj własny układ o dowolnej konfiguracji kolumn i wierszy (np. 2x2, 3x3, 4x4).
-* **Przypisywać kamery**: Kliknij na wybrany kafelek w siatce głównej, aby go zaznaczyć (zostanie wyróżniony ramką), a następnie w oknie kamer NVR najedź na wybraną kamerę i kliknij przycisk **„+” (Dodaj)**. Pozycje kamer można również zamieniać, wybierając opcję **„Zamień miejscami”** z menu podręcznego (prawy przycisk myszy) na kafelki źródłowym, a następnie klikając lewym przyciskiem myszy na kafelek docelowy.
+* **Przypisywać i zamieniać kamery**: Chwyć kamerę z listy kamer rejestratora lub wyszukiwarki i upuść ją bezpośrednio na wybranym viewporcie w siatce głównej (albo zaznacz viewport i kliknij zielony przycisk **„+”**). Aby zamienić dwie kamery miejscami w widoku na żywo, chwyć kafelek i przeciągnij go bezpośrednio na inny slot na siatce — kursor zmieni się w chwytającą dłoń, a docelowe pole podświetli się przed upuszczeniem. Nadal dostępna jest też opcja **„Zamień miejscami”** w menu kontekstowym pod prawym przyciskiem myszy.
 
 ### Przyciski Paska Górnego (Top Tool Bar)
 Pasek górny zawiera kompletny zestaw kontrolek nawigacyjnych i funkcyjnych aplikacji:
@@ -397,7 +397,7 @@ Dostępny po kliknięciu ikony zegara/odtwarzania przy danej kamerze lub rejestr
 
 ### Panel boczny kamer w oknie archiwum
 W prawej części okna odtwarzacza archiwum znajduje się pionowa lista zawierająca wszystkie dodane do programu rejestratory NVR wraz z ich kamerami:
-* **Włączanie i wyłączanie kanałów**: Kliknięcie na dany kanał (kamerę) na liście dodaje go jako aktywny element na osi czasu archiwum (otwierając dla niego nowy odtwarzacz wideo). Ponowne kliknięcie usuwa kanał z osi.
+* **Dodawanie i przestawianie kamer (Drag & Drop i kliknięcie)**: Kliknij kanał na liście bocznej (albo jego ikonę **„+”**), aby dodać go do aktywnego pola na siatce, lub chwyć kamerę z listy bocznej i przeciągnij ją na dowolne pole odtwarzacza — w tym na puste miejsca — bez przerywania i przeładowywania już odtwarzanych kamer. Możesz też przeciągać odtwarzacze między sobą bezpośrednio na siatce archiwum, aby zamieniać je miejscami; ponowne kliknięcie aktywnej kamery na liście bocznej usuwa ją z siatki.
 * **Menu podręczne kanałów**: Kliknięcie prawym przyciskiem myszy na aktywnym slocie wideo w oknie archiwum pozwala na:
   * Przełączanie jakości odtwarzanego wideo (Main Stream / Sub Stream).
   * Całkowite zamknięcie (usunięcie) danego odtwarzacza z siatki archiwalnej.

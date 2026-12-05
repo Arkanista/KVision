@@ -252,7 +252,7 @@ Konfigurace připojení k rekordéru Hikvision:
 5. Kliknutím na tlačítko **Generate Grid** se automaticky vytvoří rozvržení výřezu (přednastavené) obsahující všechny aktivní kamery z daného NVR v optimálním rozložení mřížky.
 6. **Zobrazení seznamů kamer (NvrCamerasWindow)**: Kliknutím na tlačítko ikony monitoru počítače na libovolné kartě rekordéru se otevře vyhrazené okno zobrazující všechny detekované kanály kamer jako interaktivní dlaždice.
 7. **Generování náhledů (Generovat náhledy)**: V okně seznamu kamer NVR je k dispozici tlačítko *„Generovat náhledy“*. Klepnutím na něj přikážete aplikaci vytáhnout jednotlivé snímky z dílčího proudu každého kanálu na pozadí a nastavit je jako miniatury pozadí dlaždic. To poskytuje rychlý vizuální náhled každé kamery bez spouštění plného živého vysílání.
-8. **Funkce Click-and-Add**: Aplikace nepodporuje přetahování dlaždic (drag and drop) z okna seznamu kamer do hlavní mřížky. Přiřazení kamery se provádí jednoduchým a spolehlivým způsobem: nejprve klikněte levým tlačítkem myši na libovolnou dlaždici výřezu v mřížce hlavní obrazovky a vyberte ji (zvýrazní se jasným okrajem), poté klikněte na zelené tlačítko **"+" (Přiřadit k aktivnímu výřezu)** na dlaždici požadované kamery v okně seznamu kamer NVR. Stream se do tohoto slotu okamžitě načte.
+8. **Přiřazení kamer k výřezům (přetažení nebo přetažení)**: Můžete uchopit libovolnou dlaždici kamery v okně seznamu kamer NVR (nebo řádek výsledků v **Vyhledávání kamer**) a přetáhnout ji přímo do libovolného výřezu v mřížce živého náhledu. Případně klikněte levým tlačítkem myši na dlaždici výřezu v hlavní mřížce a vyberte ji a poté klikněte na zelené tlačítko **"+" (Přiřadit k aktivnímu výřezu)** na požadované kameře – stream se do daného slotu okamžitě načte.
 9. **Stav relace SDK (indikátor tečky)**: Vedle IP adresy každého rekordéru v seznamu je barevný stavový bod:
    * **Zelená (PŘIHLÁŠENO)**: Představuje aktivní relaci Hikvision SDK, která je vyžadována pro ovládání PTZ, požadavky na archivaci časové osy a stahování.
    * **Červená (NEPŘIHLÁŠENO)**: Momentálně není vytvořena žádná aktivní relace SDK (např. před prvním požadavkem SDK nebo po ručním/automatickém odhlášení). Upozorňujeme, že živé kanály RTSP z kamery se budou nadále přehrávat nezávisle na stavu relace SDK.
@@ -299,7 +299,7 @@ V pravém dolním rohu každé dlaždice/výřezu kamery se po najetí kurzorem 
 
 Rozvržení vám umožní uspořádat uspořádání kamer na obrazovce. Na kartě **Předvolby** (ikona hvězdičky) můžete:
 * **Vytvořit nové předvolby**: Přidejte své vlastní rozvržení s libovolnou konfigurací sloupců a řádků (např. 2x2, 3x3, 4x4).
-* **Přiřadit kamery**: Kliknutím na výřez v rozložení mřížky jej vyberte, poté otevřete okno NVR kamer a klikněte na tlačítko **"+" (Přidat)** na dlaždici požadované kamery. Pozice výřezu můžete také zaměnit pomocí kontextového menu (*„Zamień miejscami”* / *„Zaměnit výřezy”*) ve zdrojovém výřezu a poté kliknutím na cílový výřez.
+* **Přiřazení a výměna kamer**: Přetáhněte libovolnou kameru ze seznamu kamer NVR nebo z okna Vyhledávání kamer a pusťte ji přímo do výřezu v hlavní mřížce (nebo vyberte výřez a klikněte na zelené tlačítko **"+"**). Chcete-li v živém náhledu vyměnit dvě kamery, uchopte dlaždici a přetáhněte ji přímo do jiného slotu v mřížce – kurzor se změní na chytnou ruku a čistě zvýrazní cílovou buňku; možnost kontextové nabídky po kliknutí pravým tlačítkem myši **"Zaměnit výřezy"** zůstává také dostupná.
 
 ### Tlačítka horní lišty (horní lišta nástrojů)
 Horní posuvný panel nástrojů poskytuje komplexní sadu navigačních a ovládacích tlačítek aplikací:
@@ -399,7 +399,7 @@ Dostupné po kliknutí na ikonu hodin/přehrávání vedle konkrétní kamery ne
 
 ### Boční panel fotoaparátu v okně přehrávání
 Svislý postranní seznam na pravém okraji přehrávače uvádí všechny nakonfigurované NVR a jejich kanály kamer:
-* **Přepínání kanálů**: Kliknutím na libovolný kanál kamery v seznamu se kanál přidá jako aktivní slot pro přehrávání na časové ose (vytvoří přehrávač videa). Dalším kliknutím kanál odstraníte.
+* **Přidání a přeuspořádání kanálů (přetažení a kliknutí)**: Kliknutím na kanál (nebo jeho tlačítko **"+"**) v postranním panelu jej přidáte do aktivního slotu nebo přetáhněte libovolnou kameru přímo do libovolného slotu hráče (včetně prázdných slotů), aniž byste přerušili nebo znovu načetli již hrající kamery. Můžete také přetahovat sloty hráčů přímo mezi sebou na mřížce archivu, abyste si vyměnili pozice; dalším kliknutím na aktivní kameru v postranním panelu ji odstraníte z mřížky.
 * **Kontextová nabídka kanálu**: Kliknutím pravým tlačítkem na aktivní video slot v mřížce přehrávání se otevře nabídka:
   * Přepnout kvalitu videa (Hlavní tok / Vedlejší tok).
   * Zavřete/odeberte aktivní přehrávač z přehrávání archivu.

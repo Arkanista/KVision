@@ -252,7 +252,7 @@ Hikvision kayıt cihazına bağlantıyı yapılandırmak için:
 5. **Izgara Oluştur** düğmesini tıklattığınızda, otomatik olarak o NVR'deki tüm aktif kameraları optimum ızgara düzeninde içeren bir görünüm düzeni (ön ayar) oluşturulur.
 6. **Kamera Listelerini Görüntüleme (NvrCamerasWindow)**: Herhangi bir kayıt cihazının kartındaki bilgisayar monitörü simgesi düğmesine tıklamak, algılanan tüm kamera kanallarını etkileşimli döşemeler halinde gösteren özel bir pencere açar.
 7. **Küçük Resimler Oluşturma (Küçük resimler oluştur)**: NVR kameralar listesi penceresinde bir *"Küçük resimler oluştur"* düğmesi mevcuttur. Buna tıklandığında, uygulamaya arka planda her kanalın Alt Akışından tek kareler çekmesi ve bunları döşeme arka planı küçük resimleri olarak ayarlaması komutu verilir. Bu, tam canlı yayınları başlatmadan her kameranın hızlı bir görsel önizlemesini sağlar.
-8. **Tıkla ve Ekle Özelliği**: Uygulama, döşemelerin kamera listesi penceresinden ana ızgaraya sürüklenmesini (sürükle ve bırak) desteklemez. Kamera ataması basit ve güvenilir bir şekilde gerçekleştirilir: önce ana ekran ızgarasındaki herhangi bir görüntü alanı döşemesine sol tıklayarak seçin (parlak bir kenarlıkla vurgulanacaktır), ardından NVR kamera listesi penceresinde istediğiniz kamera döşemesindeki yeşil **"+" (Aktif görüntüleme alanına ata)** düğmesine tıklayın. Akış anında bu yuvaya yüklenecektir.
+8. **Kameraları Görüntüleme Alanlarına Atama (Sürükle ve Bırak veya Tıkla ve Ekle)**: NVR kamera listesi penceresindeki herhangi bir kamera döşemesini (veya **Kamera Arama**'daki bir sonuç satırını) yakalayabilir ve bunu doğrudan Canlı Görünüm ızgarasındaki herhangi bir görüntü kapısına sürükleyip bırakabilirsiniz. Alternatif olarak, ana kılavuzdaki bir görüntü alanı döşemesine sol tıklayarak seçin ve ardından istediğiniz kameradaki yeşil **"+" (Aktif görüntü alanına ata)** düğmesini tıklayın; akış o yuvaya anında yüklenecektir.
 9. **SDK Oturum Durumu (Nokta göstergesi)**: Listedeki her kaydedicinin IP'sinin yanında renkli bir durum noktası vardır:
    * **Yeşil (OTURUM AÇIK)**: PTZ kontrolü, zaman çizelgesi arşiv istekleri ve indirme için gerekli olan aktif bir Hikvision SDK oturumunu temsil eder.
    * **Kırmızı (OTURUM AÇILMADI)**: Şu anda etkin bir SDK oturumu kurulmadı (örneğin, ilk SDK talebinden önce veya manuel/otomatik oturum kapatma sonrasında). Kamera RTSP canlı yayınlarının, SDK oturum durumundan bağımsız olarak oynatılmaya devam edeceğini unutmayın.
@@ -299,7 +299,7 @@ Her kamera döşemesinin/görüntü alanının sağ alt köşesinde, fare imleci
 
 Düzenler, ekrandaki kameraların düzenini düzenlemenize olanak tanır. **Ön Ayarlar** sekmesinden (yıldız simgesi) şunları yapabilirsiniz:
 * **Yeni Ön Ayarlar Oluşturun**: İstediğiniz sütun ve satır yapılandırmasıyla (ör. 2x2, 3x3, 4x4) kendi düzeninizi ekleyin.
-* **Kameraları Ata**: Izgara düzeninde bir görünüm portuna tıklayarak seçin, ardından NVR kameralar penceresini açın ve istediğiniz kamera döşemesindeki **"+" (Ekle)** düğmesini tıklayın. Ayrıca, kaynak görünüm alanının sağ tıklama bağlam menüsünü (*"Zamień miejscami"* / *"Görünüm pencerelerini değiştir") kullanarak ve ardından hedef görünüm alanına tıklayarak görüntü alanı konumlarını değiştirebilirsiniz.
+* **Kameraları Atama ve Değiştirme**: NVR kamera listesinden veya Kamera Arama penceresinden herhangi bir kamerayı sürükleyin ve doğrudan ana kılavuzdaki bir görünüm alanına bırakın (veya bir görünüm alanı seçin ve yeşil **"+"** düğmesini tıklayın). Canlı Görünüm'de iki kamerayı değiştirmek için, bir döşemeyi alın ve doğrudan ızgaradaki başka bir yuvaya sürükleyin; imleç kavrayan bir ele dönüşür ve hedef hücreyi temiz bir şekilde vurgular; sağ tıklama bağlam menüsü seçeneği **"Görünüm pencerelerini değiştir"** de kullanılabilir durumda kalır.
 
 ### Üst Çubuk Düğmeleri (Üst Araç Çubuğu)
 Üstteki kayan araç çubuğu kapsamlı bir gezinme ve uygulama kontrol düğmeleri seti sağlar:
@@ -399,7 +399,7 @@ Belirli bir kamera veya kaydedicinin yanındaki saat/oynat simgesine tıklanarak
 
 ### İzleme Penceresindeki Kamera Yan Paneli
 Oynatıcının sağ kenarındaki dikey bir yan liste, yapılandırılmış tüm NVR'leri ve bunların kamera kanallarını listeler:
-* **Kanalları Değiştirme**: Listedeki herhangi bir kamera kanalı tıklatıldığında, bu kanal zaman çizelgesinde etkin bir oynatma alanı olarak eklenir (bir video oynatıcı oluşturulur). Tekrar tıklamak kanalı kaldırır.
+* **Kanal Ekleme ve Yeniden Düzenleme (Sürükle ve Bırak ve Tıklama)**: Kenar çubuğundaki bir kanalı (veya onun **"+"** düğmesini) tıklayarak aktif yuvaya ekleyin veya halihazırda oynatılan kameraları kesintiye uğratmadan veya yeniden yüklemeden herhangi bir kamerayı doğrudan herhangi bir oynatıcı yuvasına (boş yuvalar dahil) sürükleyin. Ayrıca konumları değiştirmek için oyuncu yuvalarını arşiv ızgarasında doğrudan birbirleri arasında sürükleyebilirsiniz; kenar çubuğunda aktif bir kameraya tıklamak onu tekrar ızgaradan kaldırır.
 * **Kanal İçeriği Menüsü**: Oynatma kılavuzunda etkin bir video yuvasını sağ tıklattığınızda aşağıdakileri sağlayan bir menü açılır:
   * Video kalitesini değiştirin (Ana Akış / Alt Akış).
   * Aktif oynatıcıyı arşiv oynatmadan kapatın/kaldırın.

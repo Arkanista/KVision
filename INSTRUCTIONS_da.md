@@ -252,7 +252,7 @@ Sådan konfigurerer du forbindelsen til en Hikvision-optager:
 5. Hvis du klikker på knappen **Generér gitter**, oprettes der automatisk et viewport-layout (forudindstillet), der indeholder alle aktive kameraer fra den pågældende NVR i et optimalt gitterlayout.
 6. **Visning af kameralister (NvrCamerasWindow)**: Ved at klikke på computerskærmens ikonknap på en hvilken som helst optagers kort åbnes et dedikeret vindue, der viser alle registrerede kamerakanaler som interaktive fliser.
 7. **Generering af miniaturebilleder (Generer miniaturer)**: I NVR-kameralistevinduet er knappen *"Generer miniaturer"* tilgængelig. Hvis du klikker på den, kommanderes applikationen til at trække enkelte frames fra hver kanals understrøm i baggrunden og indstille dem som thumbnails i baggrunden. Dette giver en hurtig visuel forhåndsvisning af hvert kamera uden at starte hele live-feeds.
-8. **Klik-og-tilføj-funktion**: Applikationen understøtter ikke at trække fliser (træk og slip) fra kameralistevinduet til hovedgitteret. Kameratildeling udføres på en enkel og pålidelig måde: Venstreklik først på en hvilken som helst viewport-flise i hovedskærmens gitter for at vælge den (den fremhæves med en lys kant), og klik derefter på den grønne **"+" (Tildel til aktiv viewport)**-knap på den ønskede kameraflise i NVR-kameralistevinduet. Streamen indlæses øjeblikkeligt i det slot.
+8. **Tildeling af kameraer til visningsporte (Træk og slip eller klik-og-tilføj)**: Du kan gribe ethvert kamerafelt i NVR-kameralistevinduet (eller en resultatrække i **Kamerasøgning**) og trække og slippe det direkte til en hvilken som helst visningsport i Live View-gitteret. Alternativt kan du venstreklikke på en viewport-flise i hovedgitteret for at vælge den, og derefter klikke på den grønne **"+" (Tildel til aktiv viewport)**-knap på det ønskede kamera – streamen indlæses øjeblikkeligt i det slot.
 9. **SDK-sessionsstatus (punktindikator)**: Ved siden af hver optagers IP på listen er der en farvet statusprik:
    * **Grøn (LOGGET IND)**: Repræsenterer en aktiv Hikvision SDK-session, som kræves til PTZ-kontrol, tidslinjearkiveringsanmodninger og download.
    * **Rød (IKKE LOGGET IND)**: Ingen aktiv SDK-session er i øjeblikket etableret (f.eks. før den første SDK-anmodning eller efter manuel/automatisk logout). Bemærk, at kameraets RTSP-live-feeds fortsætter med at spille uafhængigt af SDK-sessionsstatus.
@@ -299,7 +299,7 @@ I nederste højre hjørne af hver kameraflise/visningsport vises et kontrolpanel
 
 Layouts giver dig mulighed for at organisere arrangementet af kameraer på skærmen. Fra fanen **Forudindstillinger** (stjerneikon) kan du:
 * **Opret nye forudindstillinger**: Tilføj dit eget layout med enhver konfiguration af kolonner og rækker (f.eks. 2x2, 3x3, 4x4).
-* **Tildel kameraer**: Klik på en visningsport i gitterlayoutet for at vælge den, åbn derefter NVR-kameravinduet, og klik på knappen **"+" (Tilføj)** på det ønskede kamerafelt. Du kan også bytte viewport-positioner ved at bruge højreklik-kontekstmenuen (*„Zamień miejscami”* / *„Swap viewports”*) i kildevisningsporten og derefter klikke på målvisningsporten.
+* **Tildel og skift kameraer**: Træk et hvilket som helst kamera fra NVR-kameralisten eller kamerasøgningsvinduet, og slip det direkte på en viewport i hovedgitteret (eller vælg en viewport og klik på den grønne **"+"** knap). For at bytte to kameraer i Live View, tag fat i en flise og træk den direkte til en anden plads i gitteret — markøren skifter til en gribende hånd og fremhæver målcellen rent; højreklik-kontekstmenuen **"Swap viewports"** forbliver også tilgængelig.
 
 ### Øverste bjælkeknapper (øverste værktøjslinje)
 Den øverste glidende værktøjslinje giver et omfattende sæt navigations- og programkontrolknapper:
@@ -399,7 +399,7 @@ Tilgængelig ved at klikke på ur/afspil-ikonet ved siden af ​​et bestemt ka
 
 ### Kameraets sidepanel i afspilningsvinduet
 En lodret sideliste i højre kant af afspilleren viser alle konfigurerede NVR'er og deres kamerakanaler:
-* **Skift mellem kanaler**: Hvis du klikker på en kamerakanal på listen, tilføjes den som en aktiv afspilningsplads på tidslinjen (afføder en videoafspiller). Hvis du klikker på den igen, fjernes kanalen.
+* **Tilføjelse og omarrangering af kanaler (Træk og slip og klik)**: Klik på en kanal (eller dens **"+"**-knap) i sidebjælken for at tilføje den til den aktive plads, eller træk et hvilket som helst kamera direkte til en spillerplads (inklusive tomme pladser) uden at afbryde eller genindlæse kameraer, der allerede spiller. Du kan også trække spillerslots direkte mellem hinanden på arkivgitteret for at bytte positioner; Hvis du klikker på et aktivt kamera i sidebjælken igen, fjernes det fra gitteret.
 * **Kanalkontekstmenu**: Højreklik på en aktiv videoslot i afspilningsgitteret åbner en menu til:
   * Skift videokvalitet (Main Stream / Sub Stream).
   * Luk/fjern den aktive afspiller fra arkivafspilningen.

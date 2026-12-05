@@ -252,7 +252,7 @@ Yhteyden määrittäminen Hikvision-tallentimeen:
 5. Napsauttamalla **Luo ruudukko** -painiketta luodaan automaattisesti näkymän asettelu (esiasetus), joka sisältää kaikki kyseisen NVR:n aktiiviset kamerat optimaalisessa ruudukkoasettelussa.
 6. **Kameraluetteloiden näyttäminen (NvrCamerasWindow)**: Napsauttamalla tietokoneen näyttökuvakepainiketta minkä tahansa tallentimen kortilla avaa erillinen ikkuna, jossa näkyvät kaikki havaitut kamerakanavat interaktiivisina ruutuina.
 7. **Pikkukuvien luominen (Luo pikkukuvat)**: NVR-kameraluetteloikkunassa on *"Luo pikkukuvat"* -painike. Napsauttamalla sitä komento sovellus vetää yksittäisiä kehyksiä kunkin kanavan alivirrasta taustalla ja asettaa ne ruudun taustan miniatyyreiksi. Tämä tarjoaa nopean visuaalisen esikatselun jokaisesta kamerasta käynnistämättä täysiä live-syötteitä.
-8. **Klikkaa ja lisää -ominaisuus**: Sovellus ei tue laattojen vetämistä (vedä ja pudota) kameraluetteloikkunasta pääruudukkoon. Kameran määrittäminen tehdään yksinkertaisella ja luotettavalla tavalla: napsauta ensin hiiren vasemmalla painikkeella mitä tahansa näyttöruudun ruutua päänäytön ruudukossa sen valitsemiseksi (se korostuu kirkkaalla reunuksella), napsauta sitten vihreää **"+" (Assign to active viewport)** -painiketta haluamasi kameraruudun kohdalla NVR-kameraluetteloikkunassa. Streami latautuu välittömästi kyseiseen paikkaan.
+8. **Kameroiden määrittäminen näyttöportteihin (vedä ja pudota tai napsauta ja lisää)**: Voit napata minkä tahansa kameraruudun NVR-kameraluetteloikkunassa (tai tulosrivillä **Kamerahaussa**) ja vetää ja pudottaa sen suoraan mihin tahansa näkymäruutuun Live View -ruudukossa. Vaihtoehtoisesti napsauta hiiren vasemmalla painikkeella katseluporttiruutua pääruudukossa sen valitsemiseksi ja napsauta sitten vihreää **"+" (Assign to active viewport)** -painiketta halutussa kamerassa – stream latautuu välittömästi kyseiseen paikkaan.
 9. **SDK-istunnon tila (pisteilmaisin)**: jokaisen luettelossa olevan tallentimen IP-osoitteen vieressä on värillinen tilapiste:
    * **Vihreä (KIRJUNUT SISÄÄN)**: Edustaa aktiivista Hikvision SDK -istuntoa, jota tarvitaan PTZ-ohjaukseen, aikajanan arkistointipyyntöihin ja lataamiseen.
    * **Punainen (EI KIRJUNUT SISÄÄN)**: Aktiivista SDK-istuntoa ei ole tällä hetkellä muodostettu (esim. ennen ensimmäistä SDK-pyyntöä tai manuaalisen/automaattisen uloskirjautumisen jälkeen). Huomaa, että kameran RTSP-live-syötteet toistetaan edelleen SDK-istunnon tilasta riippumatta.
@@ -299,7 +299,7 @@ Kunkin kameraruudun/näkymäportin oikeassa alakulmassa näkyy ohjauspaneeli, jo
 
 Asettelujen avulla voit järjestää kameroiden sijoittelun näytölle. **Esiasetukset**-välilehdellä (tähtikuvake) voit:
 * **Luo uusia esiasetuksia**: Lisää oma asettelusi millä tahansa sarake- ja rivimäärityksellä (esim. 2x2, 3x3, 4x4).
-* **Kameroiden määrittäminen**: Napsauta ruudukkoasettelun näkymää valitaksesi sen, avaa sitten NVR-kamerat-ikkuna ja napsauta **"+" (Lisää)** -painiketta halutussa kameraruudussa. Voit myös vaihtaa näkymän paikkoja käyttämällä lähdenäkymän hiiren kakkospainikkeen kontekstivalikkoa (*"Zamień miejscami"* / *"Vaihda näkymäportteja"*) ja napsauttamalla sitten kohdenäkymää.
+* **Kameroiden määrittäminen ja vaihtaminen**: Vedä mikä tahansa kamera NVR-kameraluettelosta tai kamerahakuikkunasta ja pudota se suoraan pääruudukon näyttöporttiin (tai valitse kuvaportti ja napsauta vihreää **"+"**-painiketta). Jos haluat vaihtaa kahta kameraa suorassa näkymässä, tartu ruutuun ja vedä se suoraan toiseen paikkaan ruudukossa – kohdistin muuttuu tarttuvaksi kädeksi ja korostaa kohdesolun selkeästi. hiiren kakkospainikkeella oleva kontekstivalikon vaihtoehto **Vaihda kuvaportteja** on myös käytettävissä.
 
 ### Yläpalkin painikkeet (ylätyökalupalkki)
 Ylhäällä oleva liukuva työkalupalkki tarjoaa kattavan joukon navigointi- ja sovellusten ohjauspainikkeita:
@@ -399,7 +399,7 @@ Saatavilla napsauttamalla kello/toistokuvaketta tietyn kameran tai tallentimen v
 
 ### Kameran sivupaneeli toistoikkunassa
 Soittimen oikeassa reunassa oleva pystysuora sivuluettelo listaa kaikki määritetyt NVR:t ja niiden kamerakanavat:
-* **Kanavien vaihtaminen**: Kun napsautat mitä tahansa luettelossa olevaa kamerakanavaa, se lisätään aktiiviseksi toistopaikaksi aikajanalle (videosoittimen synnyttäminen). Jos napsautat sitä uudelleen, kanava poistetaan.
+* **Kanavien lisääminen ja järjestäminen (vedä ja pudota ja napsauta)**: Lisää se aktiiviseen paikkaan napsauttamalla kanavaa (tai sen **"+"**-painiketta) sivupalkissa tai vedä mikä tahansa kamera suoraan mihin tahansa pelaajapaikkaan (myös tyhjät paikat) keskeyttämättä tai lataamatta jo toistettavia kameroita. Voit myös vetää pelaajapaikkoja suoraan toistensa välillä arkistoruudukossa vaihtaaksesi paikkoja. aktiivisen kameran napsauttaminen uudelleen sivupalkissa poistaa sen ruudukosta.
 * **Kanavan kontekstivalikko**: Aktiivisen videopaikan napsauttaminen hiiren kakkospainikkeella toistoruudukossa avaa valikon, jossa voit
   * Vaihda videon laatua (päävirta / alivirta).
   * Sulje/poista aktiivinen soitin arkiston toistosta.

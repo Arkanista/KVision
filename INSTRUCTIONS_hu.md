@@ -252,7 +252,7 @@ A Hikvision felvevőhöz való csatlakozás konfigurálása:
 5. A **Generate Grid** (Rács létrehozása) gombra kattintva automatikusan létrehoz egy nézetablak-elrendezést (előre beállított), amely tartalmazza az adott NVR összes aktív kameráját optimális rácselrendezésben.
 6. **Kameráslisták megjelenítése (NvrCamerasWindow)**: A számítógép-monitor ikonjára kattintva bármely felvevő kártyáján megnyílik egy külön ablak, amely az összes észlelt kameracsatornát interaktív csempékként mutatja.
 7. **Miniatűrök generálása (bélyegképek generálása)**: Az NVR-kamerák listaablakban elérhető egy *„Bélyegképek generálása”* gomb. Ha rákattint, az alkalmazás arra utasítja az alkalmazást, hogy húzzon le egyetlen képkockát az egyes csatornák alfolyamából a háttérben, és állítsa be őket háttérbélyegképként. Ez gyors vizuális előnézetet biztosít az egyes kamerákról anélkül, hogy teljes élő adást indítana el.
-8. **Kattintás és hozzáadása funkció**: Az alkalmazás nem támogatja a csempék húzását (húzással) a kameralista ablakából a fő rácsra. A kamera hozzárendelése egyszerű és megbízható módon történik: először kattintson a bal gombbal a főképernyő rácsának bármelyik nézetablak-csempére a kijelöléséhez (világos kerettel lesz kiemelve), majd kattintson a zöld **"+" (Hozzárendelés aktív nézetablakhoz)** gombra a kívánt kameracsempén az NVR kameralista ablakában. Az adatfolyam azonnal betöltődik abban a nyílásban.
+8. **Kamerák hozzárendelése nézetablakhoz (húzással vagy kattintással és hozzáadással)**: megragadhat bármely kameracsempét az NVR kameralista ablakában (vagy a **Kamera keresése** egyik eredménysorában), és közvetlenül az Élő nézet rács bármelyik nézetablakába húzhatja. Alternatív megoldásként kattintson a bal gombbal egy nézetablak-csempére a fő rácsban a kijelöléséhez, majd kattintson a zöld **"+" (Hozzárendelés aktív nézetablakhoz)** gombra a kívánt kamerán – az adatfolyam azonnal betöltődik abban a nyílásban.
 9. **SDK-munkamenet állapota (pontjelző)**: a listában minden rögzítő IP-címe mellett egy színes állapotpont található:
    * **Zöld (BEJELENTKEZVE)**: Egy aktív Hikvision SDK-munkamenetet jelöl, amely szükséges a PTZ-vezérléshez, az idővonal-archiválási kérésekhez és a letöltéshez.
    * **Piros (NINCS BEJELENTKEZVE)**: Jelenleg nincs aktív SDK-munkamenet (például az első SDK-kérés előtt vagy kézi/automatikus kijelentkezés után). Vegye figyelembe, hogy a kamera RTSP élő hírcsatornái az SDK-munkamenet állapotától függetlenül továbbra is lejátszanak.
@@ -299,7 +299,7 @@ Az egyes kameralapok/nézeti ablakok jobb alsó sarkában egy vezérlőpult jele
 
 Az elrendezések lehetővé teszik a kamerák elrendezésének megszervezését a képernyőn. Az **Előbeállítások** lapon (csillag ikon) a következőket teheti:
 * **Új előbeállítások létrehozása**: Adja hozzá saját elrendezését az oszlopok és sorok tetszőleges konfigurációjával (pl. 2x2, 3x3, 4x4).
-* **Kamerák hozzárendelése**: Kattintson egy nézetablakra a rácselrendezésben a kiválasztásához, majd nyissa meg az NVR-kamerák ablakot, és kattintson a **"+" (Hozzáadás)** gombra a kívánt kameracsempén. A nézetablak pozícióit felcserélheti a forrás nézetablak jobb gombbal történő helyi menüjével (*„Zamień miejscami”* / *„Swap viewports”*), majd a cél nézetablakra kattintva.
+* **Kamerák hozzárendelése és cseréje**: Húzza át bármelyik kamerát az NVR kameralistájából vagy a Kamerakereső ablakból, és dobja közvetlenül a fő rács nézetablakába (vagy válasszon ki egy nézetablakot, és kattintson a zöld **"+"** gombra). Ha két kamerát szeretne felcserélni Élő nézetben, fogjon meg egy csempét, és húzza közvetlenül a rács egy másik helyére – a kurzor megfogó kézre változik, és tisztán kiemeli a célcellát; a jobb klikk helyi menüje **„Nézetablakok cseréje”** szintén elérhető marad.
 
 ### Felső sáv gombjai (felső eszköztár)
 A felső csúszó eszköztár a navigációs és alkalmazásvezérlő gombok átfogó készletét kínálja:
@@ -399,7 +399,7 @@ Egy adott kamera vagy felvevő melletti óra/lejátszás ikonra kattintva érhet
 
 ### Kamera oldalsó panel a lejátszási ablakban
 A lejátszó jobb szélén található függőleges oldalsó lista felsorolja az összes konfigurált NVR-t és azok kameracsatornáit:
-* **Csatornák váltása**: Ha a listában bármelyik kameracsatornára kattint, az aktív lejátszási helyként kerül hozzáadásra az idővonalon (videolejátszót hoz létre). Ha ismét rákattint, eltávolítja a csatornát.
+* **Csatornák hozzáadása és átrendezése (Drag & Drop & Click)**: Kattintson egy csatornára (vagy annak **"+"** gombjára) az oldalsávon, hogy hozzáadja az aktív slothoz, vagy húzza bármelyik kamerát közvetlenül bármelyik játékoshelyre (beleértve az üres helyeket is), anélkül, hogy megszakítaná vagy újratöltené a már lejátszott kamerákat. A játékoshelyeket közvetlenül egymás között is húzhatja az archívum rácsán, hogy helyet cseréljen; Ha ismét rákattint egy aktív kamerára az oldalsávon, az eltávolítja azt a rácsból.
 * **Csatorna helyi menü**: Ha jobb gombbal kattint egy aktív videohelyre a lejátszási rácsban, megnyílik egy menü a következőkhöz:
   * Videó minőségének váltása (fő stream / alfolyam).
   * Az aktív lejátszó bezárása/eltávolítása az archív lejátszásból.

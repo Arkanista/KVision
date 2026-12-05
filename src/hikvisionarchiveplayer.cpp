@@ -415,12 +415,15 @@ void HikvisionArchivePlayer::cleanupPlayback()
 QString HikvisionArchivePlayer::recorderIp() const { return m_recorderIp; }
 void HikvisionArchivePlayer::setRecorderIp(const QString &ip) {
     if (m_recorderIp != ip) {
+        ++m_loginGeneration;
+        setSdkLoginFailed(false);
         QString oldIp = m_recorderIp;
         LONG oldUserId = m_lUserID.exchange(-1);
         m_recorderIp = ip;
         emit recorderIpChanged();
 
         QMetaObject::invokeMethod(m_worker, [this, oldIp, oldUserId]() {
+            m_hasDeviceInfo = false;
             cleanupPlayback();
             if (oldUserId >= 0) {
                 if (HikvisionManager::instance()) {
@@ -436,6 +439,8 @@ void HikvisionArchivePlayer::setRecorderIp(const QString &ip) {
 int HikvisionArchivePlayer::channelId() const { return m_channelId; }
 void HikvisionArchivePlayer::setChannelId(int id) {
     if (m_channelId != id) {
+        ++m_loginGeneration;
+        setSdkLoginFailed(false);
         m_channelId = id;
         emit channelIdChanged();
 
@@ -448,12 +453,15 @@ void HikvisionArchivePlayer::setChannelId(int id) {
 int HikvisionArchivePlayer::port() const { return m_port; }
 void HikvisionArchivePlayer::setPort(int p) {
     if (m_port != p) {
+        ++m_loginGeneration;
+        setSdkLoginFailed(false);
         QString oldIp = m_recorderIp;
         LONG oldUserId = m_lUserID.exchange(-1);
         m_port = p;
         emit portChanged();
 
         QMetaObject::invokeMethod(m_worker, [this, oldIp, oldUserId]() {
+            m_hasDeviceInfo = false;
             cleanupPlayback();
             if (oldUserId >= 0) {
                 if (HikvisionManager::instance()) {
@@ -469,12 +477,15 @@ void HikvisionArchivePlayer::setPort(int p) {
 QString HikvisionArchivePlayer::username() const { return m_username; }
 void HikvisionArchivePlayer::setUsername(const QString &un) {
     if (m_username != un) {
+        ++m_loginGeneration;
+        setSdkLoginFailed(false);
         QString oldIp = m_recorderIp;
         LONG oldUserId = m_lUserID.exchange(-1);
         m_username = un;
         emit usernameChanged();
 
         QMetaObject::invokeMethod(m_worker, [this, oldIp, oldUserId]() {
+            m_hasDeviceInfo = false;
             cleanupPlayback();
             if (oldUserId >= 0) {
                 if (HikvisionManager::instance()) {
@@ -490,12 +501,15 @@ void HikvisionArchivePlayer::setUsername(const QString &un) {
 QString HikvisionArchivePlayer::password() const { return m_password; }
 void HikvisionArchivePlayer::setPassword(const QString &pw) {
     if (m_password != pw) {
+        ++m_loginGeneration;
+        setSdkLoginFailed(false);
         QString oldIp = m_recorderIp;
         LONG oldUserId = m_lUserID.exchange(-1);
         m_password = pw;
         emit passwordChanged();
 
         QMetaObject::invokeMethod(m_worker, [this, oldIp, oldUserId]() {
+            m_hasDeviceInfo = false;
             cleanupPlayback();
             if (oldUserId >= 0) {
                 if (HikvisionManager::instance()) {
@@ -510,6 +524,42 @@ void HikvisionArchivePlayer::setPassword(const QString &pw) {
 
 qint64 HikvisionArchivePlayer::currentPlayheadMs() const { return m_currentPlayheadMs; }
 bool HikvisionArchivePlayer::isPlaying() const { return m_isPlaying.load(); }
+
+DWORD HikvisionArchivePlayer::computeRealSdkChannel(int logicalChannelId) const
+{
+    if (!m_hasDeviceInfo) {
+        return static_cast<DWORD>(logicalChannelId);
+    }
+    if (m_deviceIPChanNum > 0 && m_deviceChanNum == 0) {
+        // Pure NVR (only IP cameras)
+        return static_cast<DWORD>(logicalChannelId + m_deviceStartDChan - 1);
+    } else if (m_deviceChanNum > 0 && logicalChannelId > m_deviceChanNum) {
+        // Hybrid DVR: IP camera requested (channel ID > analog channels)
+        return static_cast<DWORD>(m_deviceStartDChan + (logicalChannelId - m_deviceChanNum) - 1);
+    } else if (m_deviceChanNum > 0 && logicalChannelId <= m_deviceChanNum) {
+        // DVR: Analog camera requested
+        return static_cast<DWORD>(logicalChannelId + m_deviceStartChan - 1);
+    }
+    return static_cast<DWORD>(logicalChannelId);
+}
+
+void HikvisionArchivePlayer::setSdkLoginFailed(bool failed)
+{
+    if (QThread::currentThread() != qApp->thread()) {
+        QPointer<HikvisionArchivePlayer> self(this);
+        QMetaObject::invokeMethod(this, [self, failed]() {
+            if (self) {
+                self->setSdkLoginFailed(failed);
+            }
+        }, Qt::QueuedConnection);
+        return;
+    }
+    if (m_sdkLoginFailed != failed) {
+        m_sdkLoginFailed = failed;
+        emit sdkLoginFailedChanged();
+        update();
+    }
+}
 
 bool HikvisionArchivePlayer::ensureLogin(const QString &ip, int port, const QString &user, const QString &pass)
 {
@@ -551,25 +601,19 @@ bool HikvisionArchivePlayer::ensureLogin(const QString &ip, int port, const QStr
         qWarning() << "[HikArchive] Login FAILED for IP:" << ip << "Error:" << err;
         return false;
     }
-    
-    // Compute real SDK channel ID from logical channel ID
-    m_realSdkChannel = m_channelId;
-    if (deviceInfo.struDeviceV30.byChanNum == 0 && deviceInfo.struDeviceV30.byIPChanNum > 0) {
-        // Pure NVR (only IP cameras)
-        m_realSdkChannel = m_channelId + deviceInfo.struDeviceV30.byStartDChan - 1;
-    } else if (deviceInfo.struDeviceV30.byChanNum > 0 && m_channelId > deviceInfo.struDeviceV30.byChanNum) {
-        // Hybrid DVR: IP camera requested (channel ID > analog channels)
-        m_realSdkChannel = deviceInfo.struDeviceV30.byStartDChan + (m_channelId - deviceInfo.struDeviceV30.byChanNum) - 1;
-    } else if (deviceInfo.struDeviceV30.byChanNum > 0 && m_channelId <= deviceInfo.struDeviceV30.byChanNum) {
-        // DVR: Analog camera requested
-        m_realSdkChannel = m_channelId + deviceInfo.struDeviceV30.byStartChan - 1;
-    }
+
+    m_deviceStartChan = deviceInfo.struDeviceV30.byStartChan;
+    m_deviceChanNum = deviceInfo.struDeviceV30.byChanNum;
+    m_deviceIPChanNum = deviceInfo.struDeviceV30.byIPChanNum;
+    m_deviceStartDChan = deviceInfo.struDeviceV30.byStartDChan;
+    m_hasDeviceInfo = true;
+    m_realSdkChannel = computeRealSdkChannel(m_channelId);
 
     qDebug() << "[HikArchive] Login SUCCESS. UserID:" << m_lUserID.load()
-             << "StartChan:" << deviceInfo.struDeviceV30.byStartChan
-             << "ChanNum:" << deviceInfo.struDeviceV30.byChanNum
-             << "IPChanNum:" << deviceInfo.struDeviceV30.byIPChanNum
-             << "StartDChan:" << deviceInfo.struDeviceV30.byStartDChan
+             << "StartChan:" << m_deviceStartChan
+             << "ChanNum:" << m_deviceChanNum
+             << "IPChanNum:" << m_deviceIPChanNum
+             << "StartDChan:" << m_deviceStartDChan
              << "Logical Chan:" << m_channelId << "-> Real SDK Chan:" << m_realSdkChannel;
     return true;
 }
@@ -611,16 +655,26 @@ void HikvisionArchivePlayer::playAtTime(const QDateTime &dateTime)
     QString user = m_username;
     QString pass = m_password;
     int channelId = m_channelId;
+    const uint64_t reqGen = ++m_loginGeneration;
+    setSdkLoginFailed(false);
 
-    QMetaObject::invokeMethod(m_worker, [this, dateTime, ip, port, user, pass, channelId]() {
+    QMetaObject::invokeMethod(m_worker, [this, dateTime, ip, port, user, pass, channelId, reqGen]() {
         cleanupPlayback();
 
         if (!ensureLogin(ip, port, user, pass)) {
             qWarning() << "[HikArchive] Cannot play - login failed";
+            if (m_loginGeneration.load() == reqGen) {
+                setSdkLoginFailed(true);
+            }
             return;
         }
+        if (m_loginGeneration.load() == reqGen) {
+            setSdkLoginFailed(false);
+        }
+        m_realSdkChannel = computeRealSdkChannel(channelId);
 
-        qDebug() << "[HikArchive] Requesting playback at" << dateTime << "on channel" << channelId;
+        qDebug() << "[HikArchive] Requesting playback at" << dateTime << "on channel" << channelId
+                 << "(Real SDK Chan:" << m_realSdkChannel << ")";
 
         NET_DVR_TIME startTime;
         startTime.dwYear = dateTime.date().year();
@@ -658,6 +712,7 @@ void HikvisionArchivePlayer::playAtTime(const QDateTime &dateTime)
             
             // Auto-recovery: Force a shared logout, recreate session and retry
             qDebug() << "[HikArchive] Attempting to force shared relogin and retry playback...";
+            m_hasDeviceInfo = false;
             LONG oldUserId = m_lUserID.exchange(-1);
             if (oldUserId >= 0) {
                 if (HikvisionManager::instance()) {
@@ -669,8 +724,16 @@ void HikvisionArchivePlayer::playAtTime(const QDateTime &dateTime)
             
             if (!ensureLogin(ip, port, user, pass)) {
                 qWarning() << "[HikArchive] Retry login failed, aborting playback.";
+                if (m_loginGeneration.load() == reqGen) {
+                    setSdkLoginFailed(true);
+                }
                 return;
             }
+            if (m_loginGeneration.load() == reqGen) {
+                setSdkLoginFailed(false);
+            }
+            m_realSdkChannel = computeRealSdkChannel(channelId);
+            vodPara.struIDInfo.dwChannel = m_realSdkChannel;
             
             qDebug() << "[HikArchive] Retry PlayBackByTime on new UserID:" << m_lUserID.load() << "and Channel:" << m_realSdkChannel;
             playHandle = NET_DVR_PlayBackByTime_V40(m_lUserID, &vodPara);
@@ -693,8 +756,10 @@ void HikvisionArchivePlayer::playAtTime(const QDateTime &dateTime)
 
         {
             std::lock_guard<std::mutex> lock(m_stateMutex);
+            m_sysHeadReceived.store(false);
             m_lPlayHandle = playHandle;
             m_nPort = tempPort;
+            m_isPlaying.store(true);
         }
 
         if (!PlayM4_SetStreamOpenMode(tempPort, STREAME_FILE)) {
@@ -726,11 +791,6 @@ void HikvisionArchivePlayer::playAtTime(const QDateTime &dateTime)
             qDebug() << "[HikArchive] NET_DVR_PLAYSTARTAUDIO sent successfully!";
         }
 
-        {
-            std::lock_guard<std::mutex> lock(m_stateMutex);
-            m_sysHeadReceived = false;
-            m_isPlaying.store(true);
-        }
         QMetaObject::invokeMethod(this, [this]() {
             emit playingChanged();
         }, Qt::QueuedConnection);
@@ -889,6 +949,8 @@ void HikvisionArchivePlayer::stop()
         return;
     }
     qDebug() << "[HikArchive] stop() called from QML!";
+    ++m_loginGeneration;
+    setSdkLoginFailed(false);
     m_currentSpeedMultiplier.store(1);
     QMetaObject::invokeMethod(m_worker, [this]() {
         cleanupPlayback();
@@ -1421,7 +1483,7 @@ void HikvisionArchivePlayer::paint(QPainter *painter)
             msg = "Ładowanie archiwum Hikvision...";
         }
 
-        bool isError = msg.contains("Brak", Qt::CaseInsensitive);
+        bool isError = m_playerStatusIsError || m_sdkLoginFailed || msg.contains("Brak", Qt::CaseInsensitive);
         QColor themeColor = isError ? QColor("#e74c3c") : QColor("#00f5d4");
         QString themeIcon = isError ? "\u26A0" : "\u21BB";
 
@@ -1439,14 +1501,21 @@ void HikvisionArchivePlayer::paint(QPainter *painter)
         QFontMetrics fmIcon(iconFont);
         
         int iconWidth = fmIcon.horizontalAdvance(themeIcon);
-        int textWidth = fm.horizontalAdvance(msg);
         int spacing = 8;
-        
-        int rowWidth = iconWidth + spacing + textWidth;
-        int boxWidth = rowWidth + 30;
-        int boxHeight = qMax(fm.height(), fmIcon.height()) + 20;
-        
+        int paddingX = 15;
+        int paddingY = 10;
+
         QRectF rect = boundingRect();
+        int maxBoxWidth = qMax(140, static_cast<int>(rect.width()) - 24);
+        int maxTextWidth = qMax(60, maxBoxWidth - paddingX * 2 - iconWidth - spacing);
+
+        QRect textBound = fm.boundingRect(QRect(0, 0, maxTextWidth, 1000), Qt::AlignLeft | Qt::AlignVCenter | Qt::TextWordWrap, msg);
+        int textWidth = qMin(maxTextWidth, textBound.width() + 2);
+        int textHeight = qMax(fm.height(), textBound.height());
+
+        int boxWidth = qMin(maxBoxWidth, paddingX * 2 + iconWidth + spacing + textWidth);
+        int boxHeight = qMax(textHeight, fmIcon.height()) + paddingY * 2;
+        
         QRectF boxRect(rect.center().x() - boxWidth / 2.0, rect.center().y() - boxHeight / 2.0, boxWidth, boxHeight);
         
         painter->setBrush(QColor(0, 0, 0, 204)); // #cc000000
@@ -1455,13 +1524,13 @@ void HikvisionArchivePlayer::paint(QPainter *painter)
         
         painter->setPen(themeColor);
         
-        QRectF iconRect(boxRect.x() + 15, boxRect.y(), iconWidth, boxHeight);
+        QRectF iconRect(boxRect.x() + paddingX, boxRect.y(), iconWidth, boxHeight);
         painter->setFont(iconFont);
         painter->drawText(iconRect, Qt::AlignVCenter | Qt::AlignLeft, themeIcon);
         
-        QRectF textRect(iconRect.right() + spacing, boxRect.y(), textWidth, boxHeight);
+        QRectF textRect(iconRect.right() + spacing, boxRect.y() + paddingY, textWidth, boxHeight - paddingY * 2);
         painter->setFont(font);
-        painter->drawText(textRect, Qt::AlignVCenter | Qt::AlignLeft, msg);
+        painter->drawText(textRect, Qt::AlignVCenter | Qt::AlignLeft | Qt::TextWordWrap, msg);
     }
 }
 

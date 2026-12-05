@@ -1,3 +1,12 @@
+2.9.0
+  * Drag & Drop camera swapping in Live View grid
+  * Drag & Drop cameras from Recorder and Camera Search windows to Live View
+  * Drag & Drop cameras from Archive sidebar and between Archive player slots
+  * Prevented reloading active streams when adding a camera in Archive Playback
+  * Fixed Hikvision archive playback streams getting stuck while loading
+  * Show a clear red error notice when Archive SDK login or recording info fetch fails
+  * Added grabbing-hand cursor feedback during Drag & Drop operations
+
 2.8.7
   * Full-Screen Exit Selection Fix: Prevented accidental multi-camera range selection (and accidental drag-swap triggers) when exiting a full-screen camera view via double-click, reset selection cleanly on full-screen state changes, and switched Shift modifier checks to live mouse/key event modifiers while preserving Shift+Click, Shift+Arrow, and grid drag range selection.
 

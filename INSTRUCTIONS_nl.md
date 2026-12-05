@@ -252,7 +252,7 @@ Om de verbinding met een Hikvision-recorder te configureren:
 5. Als u op de knop **Raster genereren** klikt, wordt automatisch een viewport-indeling (voorinstelling) gemaakt met alle actieve camera's van die NVR in een optimale rasterindeling.
 6. **Cameralijsten weergeven (NvrCamerasWindow)**: als u op de pictogramknop van de computermonitor op de kaart van een recorder klikt, wordt een speciaal venster geopend waarin alle gedetecteerde camerakanalen als interactieve tegels worden weergegeven.
 7. **Miniaturen genereren (Miniaturen genereren)**: In het lijstvenster van de NVR-camera's is een knop *„Miniaturen genereren”* beschikbaar. Als u erop klikt, krijgt de toepassing de opdracht om afzonderlijke frames uit de substream van elk kanaal op de achtergrond te halen en deze in te stellen als tegelachtergrondminiaturen. Dit biedt een snelle visuele preview van elke camera zonder volledige livefeeds te starten.
-8. **Klik-en-toevoegfunctie**: de applicatie biedt geen ondersteuning voor het slepen van tegels (slepen en neerzetten) van het cameralijstvenster naar het hoofdraster. Cameratoewijzing gebeurt op een eenvoudige en betrouwbare manier: klik eerst met de linkermuisknop op een weergavevenstertegel in het hoofdschermraster om deze te selecteren (deze wordt gemarkeerd met een heldere rand), en klik vervolgens op de groene knop **"+" (Toewijzen aan actieve weergavepoort)** op de gewenste camerategel in het NVR-cameralijstvenster. De stream wordt onmiddellijk in dat slot geladen.
+8. **Camera's toewijzen aan weergavepoorten (slepen en neerzetten of klikken en toevoegen)**: u kunt elke camerategel in het NVR-cameralijstvenster (of een resultatenrij in **Camera zoeken**) pakken en deze rechtstreeks naar een weergavepoort in het Live View-raster slepen en neerzetten. U kunt ook met de linkermuisknop op een viewport-tegel in het hoofdraster klikken om deze te selecteren en vervolgens op de groene knop **"+" (Toewijzen aan actieve viewport)** op de gewenste camera klikken. De stream wordt onmiddellijk in dat slot geladen.
 9. **SDK-sessiestatus (puntindicator)**: naast het IP-adres van elke recorder in de lijst staat een gekleurde statuspunt:
    * **Groen (INGELOGD)**: vertegenwoordigt een actieve Hikvision SDK-sessie, die vereist is voor PTZ-besturing, tijdlijnarchiefverzoeken en downloaden.
    * **Rood (NIET INGELOGD)**: Er is momenteel geen actieve SDK-sessie tot stand gebracht (bijvoorbeeld vóór het eerste SDK-verzoek of na handmatig/automatisch uitloggen). Houd er rekening mee dat camera-RTSP-livefeeds onafhankelijk van de SDK-sessiestatus blijven spelen.
@@ -299,7 +299,7 @@ In de rechterbenedenhoek van elke camerategel/viewport wordt een bedieningspanee
 
 Met lay-outs kunt u de plaatsing van camera's op het scherm organiseren. Op het tabblad **Voorinstellingen** (sterpictogram) kunt u:
 * **Nieuwe voorinstellingen maken**: voeg uw eigen lay-out toe met elke configuratie van kolommen en rijen (bijvoorbeeld 2x2, 3x3, 4x4).
-* **Camera's toewijzen**: klik op een kijkvenster in de rasterindeling om deze te selecteren, open vervolgens het venster NVR-camera's en klik op de knop **"+" (Toevoegen)** op de gewenste camerategel. U kunt ook de posities van de viewports wisselen door met de rechtermuisknop te klikken op het contextmenu (*„Zamień miejscami”* / *„Viewports wisselen”*) van de bronviewport en vervolgens op de doelviewport te klikken.
+* **Camera's toewijzen en wisselen**: Sleep een camera uit de NVR-cameralijst of het camerazoekvenster en zet deze direct neer op een kijkvenster in het hoofdraster (of selecteer een kijkvenster en klik op de groene knop **"+"**). Om twee camera's in Live View te verwisselen, pak je een tegel en sleep je deze rechtstreeks naar een ander slot in het raster. De cursor verandert in een grijphand en markeert de doelcel netjes; de rechtermuisknop in het contextmenu **"Viewports wisselen"** blijft ook beschikbaar.
 
 ### Knoppen op de bovenste balk (bovenste werkbalk)
 De bovenste schuifwerkbalk biedt een uitgebreide set navigatie- en applicatiebedieningsknoppen:
@@ -399,7 +399,7 @@ Beschikbaar door op het klok-/afspeelpictogram naast een specifieke camera of re
 
 ### Camerazijpaneel in afspeelvenster
 Een verticale zijlijst aan de rechterrand van de speler vermeldt alle geconfigureerde NVR's en hun camerakanalen:
-* **Kanalen schakelen**: door op een camerakanaal in de lijst te klikken, wordt het als een actief afspeelslot op de tijdlijn toegevoegd (waardoor een videospeler wordt gegenereerd). Als u er nogmaals op klikt, wordt het kanaal verwijderd.
+* **Kanalen toevoegen en herschikken (slepen en neerzetten en klikken)**: klik op een kanaal (of de **"+"**-knop) in de zijbalk om het toe te voegen aan het actieve slot, of sleep een camera rechtstreeks naar een spelersslot (inclusief lege slots) zonder de reeds spelende camera's te onderbreken of opnieuw te laden. Je kunt spelersposities ook rechtstreeks tussen elkaar slepen op het archiefraster om van positie te wisselen; Als u nogmaals op een actieve camera in de zijbalk klikt, wordt deze uit het raster verwijderd.
 * **Kanaalcontextmenu**: als u met de rechtermuisknop op een actieve videoslot in het afspeelraster klikt, wordt een menu geopend waarin u:
   * Schakel tussen videokwaliteit (hoofdstream / substream).
   * Sluit/verwijder de actieve speler uit de archiefweergave.

@@ -79,6 +79,8 @@ public:
     Q_INVOKABLE QString readLocalFile(const QString &filePath) const;
     Q_INVOKABLE QVariant readSetting(const QString &category, const QString &key, const QVariant &defaultValue = QVariant()) const;
     Q_INVOKABLE void writeSetting(const QString &category, const QString &key, const QVariant &value);
+    Q_INVOKABLE bool startCameraDrag(QObject *source, const QString &cameraUrl, const QString &cameraName = QString()) const;
+    Q_INVOKABLE void setDragCursorActive(bool active) const;
 
 signals:
     void languageChanged();
@@ -108,6 +110,7 @@ private:
     inline static QFileSystemWatcher *m_watcher = nullptr;
     inline static QList<Context*> m_instances;
     inline static QString m_language;
+    inline static bool m_dragCursorActive = false;
 };
 
 #endif // CONTEXT_H

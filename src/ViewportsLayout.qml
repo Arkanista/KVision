@@ -227,9 +227,19 @@ FocusScope {
                 root.holdActiveDuringMove = false;
                 if (!root.visible) {
                     d.selectionReset();
+                    d.resetDrag();
                     playerPool.clearPool();
                     gc();
                 }
+            }
+        }
+    }
+
+    Connections {
+        target: Qt.application
+        function onStateChanged() {
+            if (Qt.application.state !== Qt.ApplicationActive) {
+                d.resetDrag();
             }
         }
     }
@@ -243,6 +253,7 @@ FocusScope {
             holdActiveDuringMove = false;
         }
         d.selectionReset()
+        d.resetDrag();
         if (!visible) {
             playerPool.clearPool();
             gc(); // Collect garbage immediately after hiding
@@ -263,8 +274,19 @@ FocusScope {
         property int keyModifiers: 0
         property int previewTopLeftIndex: -1
         property int previewSpan: 1
+        property int dragSourceIndex: -1
+        property int dragTargetIndex: -1
+        property bool dragActive: false
+        onDragActiveChanged: Context.setDragCursorActive(dragActive)
+        Component.onDestruction: Context.setDragCursorActive(false)
+        property real dragPointerX: 0
+        property real dragPointerY: 0
+        property string dragLabel: ""
 
-        onLayoutRatioChanged: selectionReset()
+        onLayoutRatioChanged: {
+            selectionReset();
+            resetDrag();
+        }
         onSelectionIndex1Changed: selectionReset()
 
         function columnFromIndex(index) {
@@ -350,6 +372,13 @@ FocusScope {
             selectionIndex2 = selectionIndex1;
         }
 
+        function resetDrag() {
+            dragActive = false;
+            dragSourceIndex = -1;
+            dragTargetIndex = -1;
+            dragLabel = "";
+        }
+
         function previewContains(index) {
             if (previewTopLeftIndex < 0 || previewSpan < 2) {
                 return false;
@@ -384,6 +413,7 @@ FocusScope {
             model: root.effectiveVisible ? root.model : null
 
             onCountChanged: {
+                d.resetDrag();
                 if (d.fullScreenIndex >= count) {
                     d.fullScreenIndex = -1;
                 }
@@ -422,14 +452,6 @@ FocusScope {
                     width: parent.width
                     height: parent.height
                     activeFocusOnTab: d.fullScreenIndex < 0 || d.fullScreenIndex === model.index
-
-                    // Drag source on the visible viewport itself!
-                    Drag.active: viewportMouseArea.drag.active
-                    Drag.dragType: Drag.Automatic
-                    Drag.supportedActions: Qt.MoveAction
-                    Drag.mimeData: {
-                        "application/x-cctv-viewport-index": String(model.index)
-                    }
 
                     readonly property int viewportIndex: model.index
                     property int cursorColumnOffset: 0
@@ -514,6 +536,7 @@ FocusScope {
                     onFullScreenChanged: {
                         d2.setCurrentIndex("fullScreenIndex", fullScreen)
                         d.selectionReset();
+                        d.resetDrag();
                         var vItem = root.model.get(model.index);
                         if (vItem) {
                             if (fullScreen) {
@@ -577,6 +600,16 @@ FocusScope {
 
                         switch (event.key) {
                         case Qt.Key_Escape:
+                            if (d.dragActive) {
+                                d.resetDrag();
+                                event.accepted = true;
+                                break;
+                            }
+                            if (root.pendingSwapSourceIndex >= 0) {
+                                root.pendingSwapSourceIndex = -1;
+                                event.accepted = true;
+                                break;
+                            }
                             focus = false;
                             fullScreen = false;
                             break;
@@ -849,24 +882,38 @@ FocusScope {
                         }
                     }
 
-                    Item {
-                        id: dragDummyViewport
-                        width: 1; height: 1
-                        visible: false
+                    Rectangle {
+                        id: dragSourceHighlight
+                        anchors.fill: parent
+                        z: 95
+                        visible: d.dragActive && d.dragSourceIndex === model.index
+                        color: "#550a0f14"
+                        border.color: "#ff7a00"
+                        border.width: 2
                     }
                     MouseArea {
                         id: viewportMouseArea
                         z: -1
                         anchors.fill: parent
                         property bool suppressSelectionDrag: false
+                        property bool dragCandidate: false
+                        property bool shiftSelectionDrag: false
+                        property real pressX: 0
+                        property real pressY: 0
                         
                         // Enable wheel events for zooming
                         acceptedButtons: Qt.LeftButton | Qt.RightButton
-                        drag.target: (viewport.fullScreen || d.fullScreenIndex >= 0 || suppressSelectionDrag) ? null : dragDummyViewport
-                        drag.threshold: 15
-                        cursorShape: root.pendingSwapSourceIndex >= 0 ? Qt.DragMoveCursor : Qt.ArrowCursor
+                        preventStealing: d.dragActive && d.dragSourceIndex === model.index
+                        cursorShape: (d.dragActive && d.dragSourceIndex === model.index)
+                                     ? Qt.ClosedHandCursor
+                                     : (root.pendingSwapSourceIndex >= 0 ? Qt.DragMoveCursor : Qt.ArrowCursor)
 
                         onPressed: {
+                            d.resetDrag();
+                            dragCandidate = false;
+                            shiftSelectionDrag = false;
+                            pressX = mouse.x;
+                            pressY = mouse.y;
                             suppressSelectionDrag = viewport.fullScreen || d.fullScreenIndex >= 0 || mouse.button !== Qt.LeftButton;
                             if (mouse.button === Qt.RightButton) {
                                 if (generalSettings.enableContextMenu) {
@@ -879,67 +926,90 @@ FocusScope {
                                 }
                                 return;
                             }
-                            console.log("[CCTV Viewer Debug] Pressed viewport. index =", model.index, "pendingSwapSourceIndex =", root.pendingSwapSourceIndex);
                             if (root.pendingSwapSourceIndex >= 0 && generalSettings.allowSwappingViewports) {
                                 suppressSelectionDrag = true;
-                                var sourceIndex = root.pendingSwapSourceIndex;
-                                var targetIndex = model.index;
-                                if (sourceIndex !== targetIndex) {
-                                    var sourceItem = root.model.get(sourceIndex);
-                                    var targetItem = root.model.get(targetIndex);
-                                    if (sourceItem && targetItem) {
-                                        var tempUrl = sourceItem.url;
-                                        var tempSecUrl = sourceItem.secondaryUrl;
-                                        var tempVol = sourceItem.volume;
-                                        var tempOpts = sourceItem.avFormatOptions;
-                                        var tempStreamMode = sourceItem.streamMode;
-
-                                        sourceItem.url = targetItem.url;
-                                        sourceItem.secondaryUrl = targetItem.secondaryUrl;
-                                        sourceItem.volume = targetItem.volume;
-                                        sourceItem.avFormatOptions = targetItem.avFormatOptions;
-                                        sourceItem.streamMode = targetItem.streamMode;
-
-                                        targetItem.url = tempUrl;
-                                        targetItem.secondaryUrl = tempSecUrl;
-                                        targetItem.volume = tempVol;
-                                        targetItem.avFormatOptions = tempOpts;
-                                        targetItem.streamMode = tempStreamMode;
-
-                                        Utils.log_info("Swapped viewport " + (sourceIndex + 1) + " with " + (targetIndex + 1));
-                                    }
-                                }
+                                root.swapViewports(root.pendingSwapSourceIndex, model.index);
                                 root.pendingSwapSourceIndex = -1;
+                                return;
+                            }
+                            var isShift = (mouse.modifiers & Qt.ShiftModifier) !== 0;
+                            if (!viewport.fullScreen && d.fullScreenIndex < 0 && d.activeFocusIndex >= 0 && isShift) {
+                                d.selectionIndex2 = model.index;
+                                shiftSelectionDrag = true;
                             } else {
-                                if (!viewport.fullScreen && d.fullScreenIndex < 0 && d.activeFocusIndex >= 0 && (mouse.modifiers & Qt.ShiftModifier)) {
-                                    d.selectionIndex2 = model.index;
-                                } else {
-                                    viewport.forceActiveFocus();
-                                    d.selectionReset();
+                                viewport.forceActiveFocus();
+                                d.selectionReset();
+                                var canSwapDrag = !viewport.fullScreen
+                                                  && d.fullScreenIndex < 0
+                                                  && !isShift
+                                                  && generalSettings.allowSwappingViewports
+                                                  && (root.size.width > 1 || root.size.height > 1)
+                                                  && model.url !== ""
+                                                  && !(viewport.player && viewport.player.isZoomSelectionMode);
+                                if (canSwapDrag) {
+                                    dragCandidate = true;
+                                    suppressSelectionDrag = true;
                                 }
                             }
                         }
                         onReleased: {
+                            var didDragSwap = d.dragActive && d.dragSourceIndex === model.index;
+                            var src = d.dragSourceIndex;
+                            var dst = d.dragTargetIndex;
+                            dragCandidate = false;
+                            shiftSelectionDrag = false;
                             suppressSelectionDrag = false;
-                            dragDummyViewport.x = 0;
-                            dragDummyViewport.y = 0;
+                            if (didDragSwap) {
+                                d.resetDrag();
+                                if (dst >= 0 && dst !== src && generalSettings.allowSwappingViewports) {
+                                    root.swapViewports(src, dst);
+                                }
+                            }
                         }
                         onCanceled: {
+                            dragCandidate = false;
+                            shiftSelectionDrag = false;
                             suppressSelectionDrag = false;
-                            dragDummyViewport.x = 0;
-                            dragDummyViewport.y = 0;
+                            if (d.dragSourceIndex === model.index) {
+                                d.resetDrag();
+                            }
                         }
                         onPressAndHold: d2.setCurrentIndex("pressAndHoldIndex", true)
                         onDoubleClicked: {
                             if (mouse.button !== Qt.LeftButton) {
                                 return;
                             }
+                            dragCandidate = false;
+                            shiftSelectionDrag = false;
                             suppressSelectionDrag = true;
+                            d.resetDrag();
                             viewport.fullScreen = (root.size.width > 1 || root.size.height > 1) ? !viewport.fullScreen : false;
                             d.selectionReset();
                         }
 
-                        onPositionChanged: mouseMoveHandler(mouse)
+                        onPositionChanged: {
+                            if (dragCandidate && !d.dragActive && (mouse.buttons & Qt.LeftButton) && !viewport.fullScreen && d.fullScreenIndex < 0) {
+                                var dx = mouse.x - pressX;
+                                var dy = mouse.y - pressY;
+                                if (dx * dx + dy * dy >= 15 * 15) {
+                                    d.dragActive = true;
+                                    d.dragSourceIndex = model.index;
+                                    d.dragTargetIndex = model.index;
+                                    d.selectionReset();
+                                    d.dragLabel = (viewport.player && viewport.player.cameraNameInfo && viewport.player.cameraNameInfo !== "")
+                                                  ? viewport.player.cameraNameInfo
+                                                  : ("#" + (model.index + 1));
+                                }
+                            }
+                            if (d.dragActive && d.dragSourceIndex === model.index) {
+                                var pt = viewport.mapToItem(root, mouse.x, mouse.y);
+                                d.dragPointerX = pt.x;
+                                d.dragPointerY = pt.y;
+                                d.dragTargetIndex = viewport.indexAt(mouse.x, mouse.y);
+                                return;
+                            }
+                            mouseMoveHandler(mouse);
+                        }
                         
                         // Handle mousewheel zoom when in fullscreen (requires CTRL modifier)
                         onWheel: {
@@ -984,7 +1054,7 @@ FocusScope {
                         }
 
                         function mouseMoveHandler(mouse) {
-                            if (suppressSelectionDrag || viewport.fullScreen || d.fullScreenIndex >= 0 || !(mouse.buttons & Qt.LeftButton)) {
+                            if (suppressSelectionDrag || d.dragActive || viewport.fullScreen || d.fullScreenIndex >= 0 || !(mouse.buttons & Qt.LeftButton)) {
                                 return;
                             }
                             if (!containsMouse) {
@@ -2014,33 +2084,39 @@ FocusScope {
                         }
                     }
 
-                    // DropArea ON TOP of everything — accepts both camera and viewport drops
+                    // DropArea ON TOP of everything — accepts camera drops from NvrCamerasWindow
                     DropArea {
                         id: dropArea
                         anchors.fill: parent
+                        z: 100
 
-                        // Highlight on drag hover
+                        function hasMimeFormat(ev, mime) {
+                            return ev && ev.formats && ev.formats.indexOf(mime) !== -1;
+                        }
+
+                        // Highlight on drag hover (external camera drop or internal viewport drag-swap)
                         Rectangle {
                             anchors.fill: parent
-                            color: dropArea.containsDrag ? "#3000f5d4" : "transparent"
-                            border.color: dropArea.containsDrag ? "#00f5d4" : "transparent"
+                            readonly property bool isDragTarget: dropArea.containsDrag || (d.dragActive && d.dragTargetIndex === model.index && d.dragSourceIndex !== model.index)
+                            color: isDragTarget ? "#3000f5d4" : "transparent"
+                            border.color: isDragTarget ? "#00f5d4" : "transparent"
                             border.width: 2
                             z: 100
 
-                            Behavior on color { ColorAnimation { duration: 150 } }
+                            Behavior on color { ColorAnimation { duration: 120 } }
                         }
 
                         onEntered: {
-                            if (drag.hasFormat("application/x-cctv-viewport-index") || drag.hasFormat("application/x-cctv-camera-url") || drag.hasText) {
-                                drag.accept();
+                            if (hasMimeFormat(drag, "application/x-cctv-camera-url") || drag.hasText) {
+                                drag.accept(Qt.CopyAction);
                             } else {
                                 drag.accepted = false;
                             }
                         }
 
                         onPositionChanged: {
-                            if (drag.hasFormat("application/x-cctv-viewport-index") || drag.hasFormat("application/x-cctv-camera-url") || drag.hasText) {
-                                drag.accept();
+                            if (hasMimeFormat(drag, "application/x-cctv-camera-url") || drag.hasText) {
+                                drag.accept(Qt.CopyAction);
                             } else {
                                 drag.accepted = false;
                             }
@@ -2048,55 +2124,29 @@ FocusScope {
 
                         onDropped: {
                             // Camera drop from NvrCamerasWindow
-                            if (drop.hasText) {
+                            if (hasMimeFormat(drop, "application/x-cctv-camera-url") || drop.hasText) {
                                 var url = "";
-                                // Try custom MIME type first
-                                if (drop.hasFormat("application/x-cctv-camera-url")) {
-                                    url = drop.getDataAsString("application/x-cctv-camera-url");
-                                } else {
-                                    url = drop.text;
+                                if (hasMimeFormat(drop, "application/x-cctv-camera-url")) {
+                                    url = String(drop.getDataAsString("application/x-cctv-camera-url") || "").trim();
+                                }
+                                if (!url && drop.hasText) {
+                                    url = String(drop.text || "").trim();
                                 }
 
                                 if (url && url.indexOf("hikvision://") === 0) {
-                                    root.model.get(model.index).url = url;
-                                    root.model.get(model.index).secondaryUrl = url;
-                                    root.model.get(model.index).streamMode = 0;
+                                    var vpItem = root.model.get(model.index);
+                                    if (vpItem) {
+                                        vpItem.url = url;
+                                        vpItem.secondaryUrl = url;
+                                        vpItem.streamMode = 0;
+                                    }
+                                    viewport.d2SecondaryUrlFailed = false;
+                                    viewport.forceActiveFocus();
+                                    d.selectionReset();
                                     drop.accept(Qt.CopyAction);
                                     Utils.log_info("Dropped camera on viewport " + (model.index + 1));
                                     return;
                                 }
-                            }
-
-                            // Viewport swap
-                            if (drop.hasFormat("application/x-cctv-viewport-index")) {
-                                var sourceIndex = parseInt(drop.getDataAsString("application/x-cctv-viewport-index"));
-                                if (sourceIndex !== model.index && sourceIndex >= 0 && sourceIndex < root.model.count) {
-                                    var sourceItem = root.model.get(sourceIndex);
-                                    var targetItem = root.model.get(model.index);
-                                    if (sourceItem && targetItem) {
-                                        var tempUrl = sourceItem.url;
-                                        var tempSecUrl = sourceItem.secondaryUrl;
-                                        var tempVol = sourceItem.volume;
-                                        var tempOpts = sourceItem.avFormatOptions;
-                                        var tempStreamMode = sourceItem.streamMode;
-
-                                        sourceItem.url = targetItem.url;
-                                        sourceItem.secondaryUrl = targetItem.secondaryUrl;
-                                        sourceItem.volume = targetItem.volume;
-                                        sourceItem.avFormatOptions = targetItem.avFormatOptions;
-                                        sourceItem.streamMode = targetItem.streamMode;
-
-                                        targetItem.url = tempUrl;
-                                        targetItem.secondaryUrl = tempSecUrl;
-                                        targetItem.volume = tempVol;
-                                        targetItem.avFormatOptions = tempOpts;
-                                        targetItem.streamMode = tempStreamMode;
-
-                                        drop.accept(Qt.MoveAction);
-                                        Utils.log_info("Swapped viewport " + (sourceIndex + 1) + " with " + (model.index + 1));
-                                    }
-                                }
-                                return;
                             }
                         }
                     }
@@ -2104,6 +2154,9 @@ FocusScope {
                     function indexAt(x, y) {
                         for (var i = 0; i < repeater.count; ++i) {
                             var itemTo = repeater.itemAt(i);
+                            if (!itemTo || !itemTo.visible) {
+                                continue;
+                            }
 
                             if (i === model.index) {
                                 if (contains(Qt.point(x, y))) {
@@ -2121,6 +2174,44 @@ FocusScope {
                         return -1;
                     }
                 }
+            }
+        }
+    }
+
+    Rectangle {
+        id: dragGhostPill
+        z: 200
+        visible: d.dragActive
+        x: Math.max(4, Math.min(root.width - width - 4, d.dragPointerX + 14))
+        y: Math.max(4, Math.min(root.height - height - 4, d.dragPointerY + 14))
+        width: dragGhostRow.implicitWidth + 16
+        height: dragGhostRow.implicitHeight + 10
+        radius: 6
+        color: "#e6151d24"
+        border.width: 1
+        border.color: (d.dragTargetIndex >= 0 && d.dragTargetIndex !== d.dragSourceIndex) ? "#00f5d4" : "#ff7a00"
+
+        RowLayout {
+            id: dragGhostRow
+            anchors.centerIn: parent
+            spacing: 6
+
+            Image {
+                Layout.preferredWidth: 13
+                Layout.preferredHeight: 13
+                source: {
+                    var c = (d.dragTargetIndex >= 0 && d.dragTargetIndex !== d.dragSourceIndex) ? "%2300f5d4" : "%23ff7a00";
+                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'><polyline points='16 3 21 3 21 8'/><line x1='4' y1='20' x2='21' y2='3'/><polyline points='21 16 21 21 16 21'/><line x1='15' y1='15' x2='21' y2='21'/><line x1='4' y1='4' x2='9' y2='9'/></svg>";
+                }
+            }
+
+            Text {
+                text: d.dragLabel
+                color: "#eeeeee"
+                font.pixelSize: 11
+                font.bold: true
+                elide: Text.ElideRight
+                Layout.maximumWidth: 200
             }
         }
     }
@@ -2160,6 +2251,9 @@ FocusScope {
     function indexAt(x, y) {
         for (var i = 0; i < repeater.count; ++i) {
             var itemTo = repeater.itemAt(i);
+            if (!itemTo || !itemTo.visible) {
+                continue;
+            }
             var mappedPoint = mapToItem(itemTo, x, y);
 
             if (itemTo.contains(mappedPoint)) {
@@ -2168,6 +2262,55 @@ FocusScope {
         }
 
         return -1;
+    }
+
+    function swapViewports(sourceIndex, targetIndex) {
+        if (sourceIndex === targetIndex || sourceIndex < 0 || targetIndex < 0 ||
+                sourceIndex >= model.count || targetIndex >= model.count) {
+            return false;
+        }
+        var sourceItem = model.get(sourceIndex);
+        var targetItem = model.get(targetIndex);
+        if (!sourceItem || !targetItem) {
+            return false;
+        }
+
+        var tempUrl = sourceItem.url;
+        var tempSecUrl = sourceItem.secondaryUrl;
+        var tempVol = sourceItem.volume;
+        var tempOpts = sourceItem.avFormatOptions;
+        var tempStreamMode = sourceItem.streamMode;
+        var tempNoUnmute = sourceItem.noUnmute;
+        var tempIgnoreGlobalOpts = sourceItem.ignoreGlobalAVFormatOptions;
+
+        sourceItem.url = targetItem.url;
+        sourceItem.secondaryUrl = targetItem.secondaryUrl;
+        sourceItem.volume = targetItem.volume;
+        sourceItem.avFormatOptions = targetItem.avFormatOptions;
+        sourceItem.streamMode = targetItem.streamMode;
+        sourceItem.noUnmute = targetItem.noUnmute;
+        sourceItem.ignoreGlobalAVFormatOptions = targetItem.ignoreGlobalAVFormatOptions;
+
+        targetItem.url = tempUrl;
+        targetItem.secondaryUrl = tempSecUrl;
+        targetItem.volume = tempVol;
+        targetItem.avFormatOptions = tempOpts;
+        targetItem.streamMode = tempStreamMode;
+        targetItem.noUnmute = tempNoUnmute;
+        targetItem.ignoreGlobalAVFormatOptions = tempIgnoreGlobalOpts;
+
+        var srcVp = root.get(sourceIndex);
+        if (srcVp) {
+            srcVp.d2SecondaryUrlFailed = false;
+        }
+        var dstVp = root.get(targetIndex);
+        if (dstVp) {
+            dstVp.d2SecondaryUrlFailed = false;
+            dstVp.forceActiveFocus();
+        }
+        d.selectionReset();
+        Utils.log_info("Swapped viewport " + (sourceIndex + 1) + " with " + (targetIndex + 1));
+        return true;
     }
 
     function mergeCells(testMode) {

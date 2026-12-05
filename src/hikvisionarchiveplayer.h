@@ -34,6 +34,8 @@ class HikvisionArchivePlayer : public QQuickPaintedItem
     Q_PROPERTY(double volume READ volume WRITE setVolume NOTIFY volumeChanged)
     Q_PROPERTY(bool muted READ muted WRITE setMuted NOTIFY mutedChanged)
     Q_PROPERTY(QString playerStatusMessage READ playerStatusMessage WRITE setPlayerStatusMessage NOTIFY playerStatusMessageChanged)
+    Q_PROPERTY(bool playerStatusIsError READ playerStatusIsError WRITE setPlayerStatusIsError NOTIFY playerStatusIsErrorChanged)
+    Q_PROPERTY(bool sdkLoginFailed READ sdkLoginFailed NOTIFY sdkLoginFailedChanged)
 
 public:
     explicit HikvisionArchivePlayer(QQuickItem *parent = nullptr);
@@ -77,6 +79,17 @@ public:
         }
     }
 
+    bool playerStatusIsError() const { return m_playerStatusIsError; }
+    void setPlayerStatusIsError(bool isError) {
+        if (m_playerStatusIsError != isError) {
+            m_playerStatusIsError = isError;
+            emit playerStatusIsErrorChanged();
+            update();
+        }
+    }
+
+    bool sdkLoginFailed() const { return m_sdkLoginFailed; }
+
     Q_INVOKABLE void playAtTime(const QDateTime &dateTime);
     Q_INVOKABLE void setPlaybackSpeed(int speedMultiplier); // 1, 2, 4, 8, -1, -2, -4, -8
     Q_INVOKABLE void pause();
@@ -100,6 +113,8 @@ signals:
     void volumeChanged();
     void mutedChanged();
     void playerStatusMessageChanged();
+    void playerStatusIsErrorChanged();
+    void sdkLoginFailedChanged();
 
 private:
     void updateImage(const QImage &img);
@@ -108,6 +123,8 @@ private:
 
     void cleanupPlayback();
     bool ensureLogin(const QString &ip, int port, const QString &user, const QString &pass);
+    DWORD computeRealSdkChannel(int logicalChannelId) const;
+    void setSdkLoginFailed(bool failed);
 
     QString m_recorderIp;
     int m_channelId = 1;
@@ -119,12 +136,20 @@ private:
     std::atomic<LONG> m_lPlayHandle{-1};
     std::atomic<LONG> m_nPort{-1};
     DWORD m_realSdkChannel = 1;
+    bool m_hasDeviceInfo = false;
+    BYTE m_deviceStartChan = 1;
+    BYTE m_deviceChanNum = 0;
+    BYTE m_deviceIPChanNum = 0;
+    BYTE m_deviceStartDChan = 33;
 
     std::atomic<bool> m_isPlaying{false};
     qint64 m_currentPlayheadMs = 0;
     double m_volume = 1.0;
     bool m_muted = true;
     QString m_playerStatusMessage;
+    bool m_playerStatusIsError = false;
+    bool m_sdkLoginFailed = false;
+    std::atomic<uint64_t> m_loginGeneration{0};
     std::atomic<int> m_currentSpeedMultiplier{1};
 
     QImage m_currentImage;
