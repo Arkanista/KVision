@@ -59,11 +59,14 @@ It is designed for Linux users who need a robust, lightweight, and smooth altern
 ### ⏱️ Synchronized Playback Archive
 * **Multi-Camera Synchronization**: Play back archived video recordings from multiple Hikvision recorders/cameras simultaneously in perfect time synchronization.
 * **Drag & Drop Archive Layout**: Drag cameras from the archive sidebar onto any player slot (including empty slots) without interrupting already playing streams, or drag between player slots in the grid to rearrange and swap views.
-* **Interactive Timeline**: Drag the timeline horizontally to navigate through time. Scale the timeline smoothly with the mouse wheel (from a full 24-hour view down to a precise 10-minute resolution).
-* **Footage Availability Cache**: Visual colored bars indicating recording segments on NVR storage are cached dynamically to eliminate flickering during timeline manipulation.
+* **Classic Motion Detection Timeline Markers (`#ffe600`)**: Displays a thin bright neon-yellow (`#ffe600`) line directly above recording bars in both the **Archive Playback** timeline and the **30-minute Quick Playback** timeline. Supports all Hikvision NVR recording modes (24/7 continuous + motion events via SDK `NET_DVR_FindFileByEvent_V40` / ISAPI fallback, motion-only recording with zero extra queries, and mixed schedules), automatically pre-checks and caches disabled/unsupported channels (`NET_DVR_GET_PICCFG_V40`) to avoid wasted requests, and provides a toolbar toggle button to show or hide motion markers.
+* **Archive Sidebar Motion Badges & Recorder Retention Pills**: Expanding a recorder in the Archive sidebar lazily checks its channels in the background and shows a yellow motion badge next to channels with active classic motion detection, while collapsible recorder headers show a compact retention pill (calculated from the median of sampled channels so single stale clips never skew recorder retention) with a full earliest-recording tooltip on hover.
+* **Color-Coded Multi-Camera Viewports & Calendar Dots**: Each loaded Archive viewport is framed with a 1 px border matching its timeline bar color. The Archive calendar fetches monthly availability for all loaded cameras, marks available days with per-camera colored dots under each date, and summarizes retention duration and the earliest recording timestamp per camera in the calendar header.
+* **Interactive Timeline & Seamless Midnight Panning**: Drag the timeline horizontally to navigate through time or scale smoothly with the mouse wheel (from a 7-day view down to 30-minute resolution). Crossing midnight (`00:00`) dynamically pre-fetches and repaints visible days across all loaded cameras with smooth debounced scrolling.
+* **Fast Footage Availability Cache**: Monthly calendar lookups use fast ISAPI `dailyDistribution` / SDK `NET_DVR_GET_MONTHLY_RECORD_DISTRIBUTION` (with `byQuickSearch=1` fallback), while recording bars coalesce only NVR file-split seams (`<= 2 s`) so real recording gaps remain clearly visible.
 * **Timeline Auto-Follow**: The timeline view automatically scrolls to keep the red playback indicator centered, pausing intelligently when the user drags the timeline manually.
 * **Manual Re-Center**: Click the **"Center"** button to instantly snap the timeline back to center around the active playback indicator.
-* **15-Min Quick Check**: Click the archive icon next to a camera or recorder in the live view to automatically start playback starting **exactly 15 minutes before the current system time**, allowing you to instantly inspect recent events.
+* **Quick Playback**: Click the archive icon next to a camera or recorder in Live View to immediately inspect the last 30 minutes of footage (with recording and motion markers and a high-contrast red close pill).
 
 ### 📸 Snapshot Capture & Path Configuration
 * **Instant Snapshot Capturing**: Take high-quality, virtually lossless snapshots (JPEG format, quality 98) directly from any active viewport in both Live View and Playback Archive.
@@ -73,8 +76,8 @@ It is designed for Linux users who need a robust, lightweight, and smooth altern
 * **Native KDE Directory Browser**: Click the `...` browser buttons to open a native-style KDE directory selector. The dialog opens precisely at the folder currently shown in the text input, falling back to the user's home folder (`~/`) if the field is empty or points to a non-existent path.
 
 ### 📥 Archive Recording Downloader
-* **Direct MP4 Downloader**: Download segments of archived footage directly to your local drive.
-* **Flexible Timeframe Range**: Select precise start/end points for the export.
+* **Direct MP4 Downloader**: Export archived footage segments simultaneously for multiple selected cameras directly to local MP4 files using unified dark rounded cards, per-camera color stripes, aligned output path rows, and consistent `CctvButton` controls.
+* **Flexible Timeframe Range & Presets**: Pick exact start/end times or click quick duration presets (`+15m`, `+30m`, `+1h`, `+2h`) with a live duration badge and one-click **Select all / Deselect** channel controls.
 * **Visual Progress Bar**: Track the download process in real-time, with download bandwidth correctly accounted for in the System Statistics panel.
 
 ### 📊 Multi-Threaded System Statistics Panel
