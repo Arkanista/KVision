@@ -99,6 +99,19 @@ FocusScope {
 
     property var changelogData: [
         {
+            version: "v3.0.0",
+            date: "08.12.2026",
+            changes: [
+                qsTr("LNG_00740"),
+                qsTr("LNG_00741"),
+                qsTr("LNG_00742"),
+                qsTr("LNG_00743"),
+                qsTr("LNG_00744"),
+                qsTr("LNG_00745"),
+                qsTr("LNG_00746")
+            ]
+        },
+        {
             version: "v2.9.0",
             date: "05.12.2026",
             changes: [
@@ -3216,6 +3229,166 @@ FocusScope {
                     }
 
                     GroupBox {
+                        title: qsTr("LNG_00735")
+                        Layout.fillWidth: true
+
+                        background: Rectangle {
+                            color: "#141a21"
+                            border.color: "#2a3540"
+                            border.width: 1
+                            radius: 8
+                        }
+                        label: Text {
+                            text: parent.title
+                            color: "#00f5d4"
+                            font.bold: true
+                            font.pixelSize: 12
+                        }
+
+                        ColumnLayout {
+                            anchors.fill: parent
+                            spacing: 8
+
+                            ComboBox {
+                                id: optionsLanguageCombo
+                                Layout.fillWidth: true
+                                model: [
+                                    { text: qsTr("LNG_00251"), value: "system" },
+                                    { text: "English", value: "en" },
+                                    { text: "Polski", value: "pl" },
+                                    { text: "العربية (AI)", value: "ar" },
+                                    { text: "Български (AI)", value: "bg" },
+                                    { text: "简体中文 (AI)", value: "zh" },
+                                    { text: "Čeština (AI)", value: "cs" },
+                                    { text: "Dansk (AI)", value: "da" },
+                                    { text: "Deutsch (AI)", value: "de" },
+                                    { text: "Español (AI)", value: "es" },
+                                    { text: "Suomi (AI)", value: "fi" },
+                                    { text: "Français (AI)", value: "fr" },
+                                    { text: "Ελληνικά (AI)", value: "el" },
+                                    { text: "Magyar (AI)", value: "hu" },
+                                    { text: "Italiano (AI)", value: "it" },
+                                    { text: "Nederlands (AI)", value: "nl" },
+                                    { text: "Norsk Bokmål (AI)", value: "no" },
+                                    { text: "Português (AI)", value: "pt" },
+                                    { text: "Română (AI)", value: "ro" },
+                                    { text: "Русский (ИИ)", value: "ru" },
+                                    { text: "Slovenčina (AI)", value: "sk" },
+                                    { text: "Svenska (AI)", value: "sv" },
+                                    { text: "Türkçe (AI)", value: "tr" },
+                                    { text: "Українська (AI)", value: "uk" }
+                                ]
+                                textRole: "text"
+
+                                background: Rectangle {
+                                    implicitHeight: 32
+                                    color: "#151d24"
+                                    border.color: optionsLanguageCombo.activeFocus ? "#ff7a00" : "#3a4550"
+                                    border.width: 1
+                                    radius: 6
+                                }
+
+                                contentItem: Text {
+                                    text: optionsLanguageCombo.displayText
+                                    color: "#eeeeee"
+                                    font {
+                                        pixelSize: 11
+                                        bold: true
+                                    }
+                                    verticalAlignment: Text.AlignVCenter
+                                    leftPadding: 10
+                                    rightPadding: 28
+                                }
+
+                                indicator: Image {
+                                    x: optionsLanguageCombo.width - width - 10
+                                    y: optionsLanguageCombo.topPadding + (optionsLanguageCombo.availableHeight - height) / 2
+                                    width: 12
+                                    height: 14
+                                    sourceSize.width: 12
+                                    sourceSize.height: 14
+                                    source: {
+                                        var c = (optionsLanguageCombo.hovered || optionsLanguageCombo.popup.visible) ? "%2300f5d4" : "%23b8c7d4";
+                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='7 9 12 4 17 9'/><polyline points='7 15 12 20 17 15'/></svg>";
+                                    }
+                                }
+
+                                delegate: ItemDelegate {
+                                    width: optionsLanguageCombo.width
+                                    height: 32
+                                    contentItem: Text {
+                                        text: modelData.text
+                                        color: hovered ? "#00f5d4" : "#eeeeee"
+                                        font {
+                                            pixelSize: 11
+                                            bold: true
+                                        }
+                                        verticalAlignment: Text.AlignVCenter
+                                        leftPadding: 10
+                                    }
+                                    background: Rectangle {
+                                        color: hovered ? "#2a3540" : "transparent"
+                                        border.color: hovered ? "#00f5d4" : "transparent"
+                                        border.width: 1
+                                        radius: 4
+                                    }
+                                }
+
+                                popup: Popup {
+                                    y: optionsLanguageCombo.height + 2
+                                    width: optionsLanguageCombo.width
+                                    implicitHeight: Math.min(320, optionsLanguageCombo.popup.visible ? contentItem.implicitHeight : 0)
+                                    padding: 4
+
+                                    contentItem: ListView {
+                                        clip: true
+                                        implicitHeight: contentHeight
+                                        model: optionsLanguageCombo.popup.visible ? optionsLanguageCombo.delegateModel : null
+                                        currentIndex: optionsLanguageCombo.highlightedIndex
+
+                                        ScrollIndicator.vertical: ScrollIndicator { }
+                                    }
+
+                                    background: Rectangle {
+                                        color: "#151d24"
+                                        border.color: "#ff7a00"
+                                        border.width: 1
+                                        radius: 6
+                                    }
+                                }
+                                
+                                Component.onCompleted: {
+                                    var lang = Context.getLanguage();
+                                    for (var i = 0; i < model.length; ++i) {
+                                        if (model[i].value === lang) {
+                                            currentIndex = i;
+                                            break;
+                                        }
+                                    }
+                                }
+                                
+                                onActivated: {
+                                    var selectedLang = model[currentIndex].value;
+                                    Context.setLanguage(selectedLang);
+                                }
+
+                                Connections {
+                                    target: Context
+                                    function onLanguageChanged() {
+                                        var lang = Context.getLanguage();
+                                        for (var i = 0; i < optionsLanguageCombo.model.length; ++i) {
+                                            if (optionsLanguageCombo.model[i].value === lang) {
+                                                optionsLanguageCombo.currentIndex = i;
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    GroupBox {
                         title: qsTr("LNG_00266")
                         Layout.fillWidth: true
 
@@ -3817,153 +3990,6 @@ FocusScope {
                                     checked = Qt.binding(function() { return viewSettings.disableViewportZoomAnimation; });
                                 }
                                 Layout.fillWidth: true
-                            }
-
-                            ColumnLayout {
-                                Layout.fillWidth: true
-                                spacing: 4
-
-                                Label {
-                                    text: qsTr("LNG_00252")
-                                    color: "white"
-                                }
-
-                                ComboBox {
-                                    id: optionsLanguageCombo
-                                    Layout.fillWidth: true
-                                    model: [
-                                        { text: qsTr("LNG_00251"), value: "system" },
-                                        { text: "English", value: "en" },
-                                        { text: "Polski", value: "pl" },
-                                        { text: "العربية (AI)", value: "ar" },
-                                        { text: "Български (AI)", value: "bg" },
-                                        { text: "简体中文 (AI)", value: "zh" },
-                                        { text: "Čeština (AI)", value: "cs" },
-                                        { text: "Dansk (AI)", value: "da" },
-                                        { text: "Deutsch (AI)", value: "de" },
-                                        { text: "Español (AI)", value: "es" },
-                                        { text: "Suomi (AI)", value: "fi" },
-                                        { text: "Français (AI)", value: "fr" },
-                                        { text: "Ελληνικά (AI)", value: "el" },
-                                        { text: "Magyar (AI)", value: "hu" },
-                                        { text: "Italiano (AI)", value: "it" },
-                                        { text: "Nederlands (AI)", value: "nl" },
-                                        { text: "Norsk Bokmål (AI)", value: "no" },
-                                        { text: "Português (AI)", value: "pt" },
-                                        { text: "Română (AI)", value: "ro" },
-                                        { text: "Русский (ИИ)", value: "ru" },
-                                        { text: "Slovenčina (AI)", value: "sk" },
-                                        { text: "Svenska (AI)", value: "sv" },
-                                        { text: "Türkçe (AI)", value: "tr" },
-                                        { text: "Українська (AI)", value: "uk" }
-                                    ]
-                                    textRole: "text"
-
-                                    background: Rectangle {
-                                        implicitHeight: 32
-                                        color: "#151d24"
-                                        border.color: optionsLanguageCombo.activeFocus ? "#ff7a00" : "#3a4550"
-                                        border.width: 1
-                                        radius: 6
-                                    }
-
-                                    contentItem: Text {
-                                        text: optionsLanguageCombo.displayText
-                                        color: "#eeeeee"
-                                        font {
-                                            pixelSize: 11
-                                            bold: true
-                                        }
-                                        verticalAlignment: Text.AlignVCenter
-                                        leftPadding: 10
-                                        rightPadding: 28
-                                    }
-
-                                    indicator: Image {
-                                        x: optionsLanguageCombo.width - width - 10
-                                        y: optionsLanguageCombo.topPadding + (optionsLanguageCombo.availableHeight - height) / 2
-                                        width: 12
-                                        height: 14
-                                        sourceSize.width: 12
-                                        sourceSize.height: 14
-                                        source: {
-                                            var c = (optionsLanguageCombo.hovered || optionsLanguageCombo.popup.visible) ? "%2300f5d4" : "%23b8c7d4";
-                                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='7 9 12 4 17 9'/><polyline points='7 15 12 20 17 15'/></svg>";
-                                        }
-                                    }
-
-                                    delegate: ItemDelegate {
-                                        width: optionsLanguageCombo.width
-                                        height: 32
-                                        contentItem: Text {
-                                            text: modelData.text
-                                            color: hovered ? "#00f5d4" : "#eeeeee"
-                                            font {
-                                                pixelSize: 11
-                                                bold: true
-                                            }
-                                            verticalAlignment: Text.AlignVCenter
-                                            leftPadding: 10
-                                        }
-                                        background: Rectangle {
-                                            color: hovered ? "#2a3540" : "transparent"
-                                            border.color: hovered ? "#00f5d4" : "transparent"
-                                            border.width: 1
-                                            radius: 4
-                                        }
-                                    }
-
-                                    popup: Popup {
-                                        y: optionsLanguageCombo.height + 2
-                                        width: optionsLanguageCombo.width
-                                        implicitHeight: Math.min(320, optionsLanguageCombo.popup.visible ? contentItem.implicitHeight : 0)
-                                        padding: 4
-
-                                        contentItem: ListView {
-                                            clip: true
-                                            implicitHeight: contentHeight
-                                            model: optionsLanguageCombo.popup.visible ? optionsLanguageCombo.delegateModel : null
-                                            currentIndex: optionsLanguageCombo.highlightedIndex
-
-                                            ScrollIndicator.vertical: ScrollIndicator { }
-                                        }
-
-                                        background: Rectangle {
-                                            color: "#151d24"
-                                            border.color: "#ff7a00"
-                                            border.width: 1
-                                            radius: 6
-                                        }
-                                    }
-                                    
-                                    Component.onCompleted: {
-                                        var lang = Context.getLanguage();
-                                        for (var i = 0; i < model.length; ++i) {
-                                            if (model[i].value === lang) {
-                                                currentIndex = i;
-                                                break;
-                                            }
-                                        }
-                                    }
-                                    
-                                    onActivated: {
-                                        var selectedLang = model[currentIndex].value;
-                                        Context.setLanguage(selectedLang);
-                                    }
-
-                                    Connections {
-                                        target: Context
-                                        function onLanguageChanged() {
-                                            var lang = Context.getLanguage();
-                                            for (var i = 0; i < optionsLanguageCombo.model.length; ++i) {
-                                                if (optionsLanguageCombo.model[i].value === lang) {
-                                                    optionsLanguageCombo.currentIndex = i;
-                                                    break;
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
                             }
 
                         }

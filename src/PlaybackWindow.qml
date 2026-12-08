@@ -153,6 +153,9 @@ Window {
 
     property bool isSearchingRecordings: false
     property var monthAvailabilityFetching: ({})
+    property var recordTimeSpanFetching: ({})
+    property var recorderRetentionFetching: ({})
+    property var recorderMotionFetching: ({})
     property bool isSearchingMonth: Object.keys(monthAvailabilityFetching).length > 0
 
     onIsSearchingRecordingsChanged: {
@@ -166,6 +169,7 @@ Window {
         prefetchActiveCameras();
     }
     property int selectedPlayerIndex: 0
+    readonly property var channelColors: ["#00f5d4", "#e0aaff", "#70e000", "#ff5c8a"]
     property var recordersList: []
     property var pendingInitialSeek: ({})
     property var activeFastSearches: ({})
@@ -176,7 +180,25 @@ Window {
     
     // Cached segments for all active viewports (keyed by recorderIp_channelId_dateKey)
     property var activePlayersFetching: ({})
+    property var activeDaySearchStarts: ({})
     property var activePlayersSearchFailed: ({})
+    property bool showMotionOverlay: true
+    property var activeMotionFetching: ({})
+    property var activeMotionSearchStarts: ({})
+
+    onShowMotionOverlayChanged: {
+        if (showMotionOverlay) {
+            refreshMotionForLoadedCameras();
+        }
+        timeline.requestPaint();
+    }
+
+    Timer {
+        id: panSearchDebounceTimer
+        interval: 160
+        repeat: false
+        onTriggered: searchRecordingsForDate(currentDate)
+    }
     
     function getDateKey(date) {
         if (!date) return "";
@@ -192,6 +214,7 @@ Window {
             var jsonStr = rootWindow.hikvisionRecordersJson;
             if (jsonStr) {
                 recordersList = JSON.parse(jsonStr);
+                fetchAllRecordersRetention();
             }
         } catch (e) {
             console.log("Error parsing recorders in PlaybackWindow:", e);
@@ -271,6 +294,26 @@ Window {
             }
         }
         return false;
+    }
+
+    function getSlotColor(slotIndex) {
+        if (slotIndex < 0) return "#1c242c";
+        return channelColors[slotIndex % channelColors.length];
+    }
+
+    function getLoadedCameraEntries() {
+        var list = [];
+        for (var i = 0; i < activePlayersList.length; i++) {
+            var cam = activePlayersList[i];
+            if (cam !== null && cam !== undefined) {
+                list.push({
+                    "slotIndex": i,
+                    "cam": cam,
+                    "color": getSlotColor(i)
+                });
+            }
+        }
+        return list;
     }
 
     function getLoadedCameras() {
@@ -379,6 +422,7 @@ Window {
             "sdkPort": rec.sdkPort || rec.port || 8000,
             "httpPort": rec.httpPort || (rec.port == 8000 ? 80 : rec.port) || 80,
             "rtspPort": rec.rtspPort || 554,
+            "remoteRecorder": !!rec.remoteRecorder,
             "username": rec.username,
             "password": rec.password,
             "channelId": cam.channelId,
@@ -398,6 +442,7 @@ Window {
                 "sdkPort": rec.sdkPort || rec.port || 8000,
                 "httpPort": rec.httpPort || (rec.port == 8000 ? 80 : rec.port) || 80,
                 "rtspPort": rec.rtspPort || 554,
+                "remoteRecorder": !!rec.remoteRecorder,
                 "username": rec.username,
                 "password": rec.password,
                 "channelId": cam.channelId
@@ -508,6 +553,10 @@ Window {
         delete tempFetching[fetchKey];
         activePlayersFetching = tempFetching;
 
+        var tempStarts = Object.assign({}, activeDaySearchStarts);
+        delete tempStarts[fetchKey];
+        activeDaySearchStarts = tempStarts;
+
         var tempSearchFailed = Object.assign({}, activePlayersSearchFailed);
         delete tempSearchFailed[fetchKey];
         activePlayersSearchFailed = tempSearchFailed;
@@ -536,6 +585,7 @@ Window {
                     "sdkPort": data.sdkPort || data.port || 8000,
                     "httpPort": data.httpPort || (data.port == 8000 ? 80 : data.port) || 80,
                     "rtspPort": data.rtspPort || 554,
+                    "remoteRecorder": !!data.remoteRecorder,
                     "username": data.username,
                     "password": data.password,
                     "name": data.recorderName
@@ -551,6 +601,9 @@ Window {
                     timeline.segments = rootWindow.playbackSegmentsCache[cacheKey];
                     timeline.requestPaint();
                     fetchMonthAvailability(currentDate.getFullYear(), currentDate.getMonth());
+                    if (rootWindow.playbackSegmentsCache[cacheKey].length > 0) {
+                        searchMotionForCamera(data, currentDate);
+                    }
 
                     // Already cached! Run initial seek check if pending
                     checkInitialSeek(data.ip, data.channelId, rootWindow.playbackSegmentsCache[cacheKey]);
@@ -567,6 +620,9 @@ Window {
 
                         // If already cached/fetching is done but cache is not undefined
                         if (rootWindow.playbackSegmentsCache[cacheKey] !== undefined) {
+                            if (rootWindow.playbackSegmentsCache[cacheKey].length > 0) {
+                                searchMotionForCamera(data, currentDate);
+                            }
                             checkInitialSeek(data.ip, data.channelId, rootWindow.playbackSegmentsCache[cacheKey]);
                         }
                     }
@@ -610,8 +666,9 @@ Window {
     Connections {
         target: HikvisionISAPI
         function onSearchFinished(recorderIp, channelId, startTime, segments) {
+            var reqStartMs = new Date(startTime).getTime();
             var fastKey = recorderIp + "_" + channelId;
-            if (activeFastSearches[fastKey] === true) {
+            if (activeFastSearches[fastKey] !== undefined && Math.abs(reqStartMs - activeFastSearches[fastKey]) < 2000) {
                 var tempFast = Object.assign({}, activeFastSearches);
                 delete tempFast[fastKey];
                 activeFastSearches = tempFast;
@@ -630,21 +687,28 @@ Window {
 
                 if (fastAdjustedSegments.length > 0) {
                     checkInitialSeek(recorderIp, channelId, fastAdjustedSegments);
-                    return; // Return early, let the main search cache full 3-day segments
+                    return; // Return early, let the main search cache day segments
                 } else {
                     return; // Return early, fall back to main search
                 }
             }
 
-            var targetDate = new Date(startTime);
-            targetDate.setDate(targetDate.getDate() + 1);
+            var targetDate = new Date(reqStartMs + 6 * 3600000);
             var dateKey = getDateKey(targetDate);
             var cacheKey = recorderIp + "_" + channelId + "_" + dateKey;
             var fetchKey = recorderIp + "_" + channelId + "_" + dateKey;
+
+            if (activeDaySearchStarts[fetchKey] === undefined || Math.abs(reqStartMs - activeDaySearchStarts[fetchKey]) >= 2000) {
+                return;
+            }
             
             var tempFetching = Object.assign({}, activePlayersFetching);
             delete tempFetching[fetchKey];
             activePlayersFetching = tempFetching;
+
+            var tempStarts = Object.assign({}, activeDaySearchStarts);
+            delete tempStarts[fetchKey];
+            activeDaySearchStarts = tempStarts;
 
             if (activePlayersSearchFailed[cacheKey] === true) {
                 var tempSearchClear = Object.assign({}, activePlayersSearchFailed);
@@ -669,8 +733,18 @@ Window {
             tempSegments[cacheKey] = adjustedSegments;
             rootWindow.playbackSegmentsCache = tempSegments;
 
+            if (showMotionOverlay && adjustedSegments.length > 0 && rootWindow.playbackMotionCache[cacheKey] === undefined) {
+                for (var cIdx = 0; cIdx < activePlayersList.length; cIdx++) {
+                    var candidateCam = activePlayersList[cIdx];
+                    if (candidateCam && candidateCam.ip === recorderIp && candidateCam.channelId === channelId) {
+                        searchMotionForCamera(candidateCam, targetDate);
+                        break;
+                    }
+                }
+            }
+
+            timeline.requestPaint();
             if (dateKey === getDateKey(currentDate)) {
-                timeline.requestPaint();
                 if (playbackWindow.recorderInfo && recorderIp === playbackWindow.recorderInfo.ip && channelId === playbackWindow.channelId) {
                     timeline.segments = adjustedSegments
                 }
@@ -682,8 +756,9 @@ Window {
             checkInitialSeek(recorderIp, channelId, adjustedSegments);
         }
         function onSearchFailed(recorderIp, channelId, startTime, error) {
+            var reqStartMs = new Date(startTime).getTime();
             var fastFailedKey = recorderIp + "_" + channelId;
-            if (activeFastSearches[fastFailedKey] === true) {
+            if (activeFastSearches[fastFailedKey] !== undefined && Math.abs(reqStartMs - activeFastSearches[fastFailedKey]) < 2000) {
                 var tempFastFailed = Object.assign({}, activeFastSearches);
                 delete tempFastFailed[fastFailedKey];
                 activeFastSearches = tempFastFailed;
@@ -697,22 +772,29 @@ Window {
                 checkInitialSeek(recorderIp, channelId, []);
                 return;
             }
-            var targetDate = new Date(startTime);
-            targetDate.setDate(targetDate.getDate() + 1);
+            var targetDate = new Date(reqStartMs + 6 * 3600000);
             var dateKey = getDateKey(targetDate);
             var cacheKey = recorderIp + "_" + channelId + "_" + dateKey;
             var fetchKey = recorderIp + "_" + channelId + "_" + dateKey;
+
+            if (activeDaySearchStarts[fetchKey] === undefined || Math.abs(reqStartMs - activeDaySearchStarts[fetchKey]) >= 2000) {
+                return;
+            }
             
             var tempFetching = Object.assign({}, activePlayersFetching);
             delete tempFetching[fetchKey];
             activePlayersFetching = tempFetching;
 
+            var tempStarts = Object.assign({}, activeDaySearchStarts);
+            delete tempStarts[fetchKey];
+            activeDaySearchStarts = tempStarts;
+
             var tempFailed = Object.assign({}, activePlayersSearchFailed);
             tempFailed[cacheKey] = true;
             activePlayersSearchFailed = tempFailed;
 
+            timeline.requestPaint();
             if (dateKey === getDateKey(currentDate)) {
-                timeline.requestPaint();
                 if (playbackWindow.recorderInfo && recorderIp === playbackWindow.recorderInfo.ip && channelId === playbackWindow.channelId) {
                     timeline.segments = []
                 }
@@ -722,6 +804,55 @@ Window {
 
             // Clear pendingInitialSeek and trigger fallback playback if it was still pending
             checkInitialSeek(recorderIp, channelId, []);
+        }
+        function onMotionSearchFinished(recorderIp, channelId, startTime, motionSegments, status) {
+            var reqStartMs = new Date(startTime).getTime();
+            var targetDate = new Date(reqStartMs + 6 * 3600000);
+            var dateKey = getDateKey(targetDate);
+            var cacheKey = recorderIp + "_" + channelId + "_" + dateKey;
+            var chanKey = recorderIp + "_" + channelId;
+
+            var matchesMotionReq = (activeMotionSearchStarts[cacheKey] !== undefined && Math.abs(reqStartMs - activeMotionSearchStarts[cacheKey]) < 2000);
+            var matchesDayReq = (activeDaySearchStarts[cacheKey] !== undefined && Math.abs(reqStartMs - activeDaySearchStarts[cacheKey]) < 2000);
+            if (!matchesMotionReq && !matchesDayReq) {
+                return;
+            }
+
+            if (activeMotionFetching[cacheKey] !== undefined) {
+                var tempMotFetch = Object.assign({}, activeMotionFetching);
+                delete tempMotFetch[cacheKey];
+                activeMotionFetching = tempMotFetch;
+            }
+            if (activeMotionSearchStarts[cacheKey] !== undefined) {
+                var tempMotStarts = Object.assign({}, activeMotionSearchStarts);
+                delete tempMotStarts[cacheKey];
+                activeMotionSearchStarts = tempMotStarts;
+            }
+
+            if (status === "disabled" || status === "unsupported" || status === "ok") {
+                var tempStatus = Object.assign({}, rootWindow.motionChannelStatusCache);
+                tempStatus[chanKey] = status;
+                rootWindow.motionChannelStatusCache = tempStatus;
+            }
+
+            if (status !== "failed") {
+                var adjustedMotion = [];
+                if (motionSegments) {
+                    for (var i = 0; i < motionSegments.length; i++) {
+                        var seg = motionSegments[i];
+                        var localOffsetMs = new Date(seg.startTime).getTimezoneOffset() * 60000;
+                        adjustedMotion.push({
+                            "startTime": seg.startTime + localOffsetMs,
+                            "endTime": seg.endTime + localOffsetMs
+                        });
+                    }
+                }
+                var tempMotion = Object.assign({}, rootWindow.playbackMotionCache);
+                tempMotion[cacheKey] = adjustedMotion;
+                rootWindow.playbackMotionCache = tempMotion;
+            }
+
+            timeline.requestPaint();
         }
         function onMonthAvailabilityFinished(recorderIp, channelId, year, month, daysWithRecords, success) {
             var key = recorderIp + "_" + channelId + "_" + year + "-" + (month - 1);
@@ -741,6 +872,61 @@ Window {
             timeline.requestPaint();
 
             prefetchActiveCameras();
+        }
+        function onRecordTimeSpanFinished(recorderIp, channelId, earliestMs, latestMs, success) {
+            var key = recorderIp + "_" + channelId;
+            var tempFetching = Object.assign({}, recordTimeSpanFetching);
+            delete tempFetching[key];
+            recordTimeSpanFetching = tempFetching;
+
+            if (!success) {
+                return;
+            }
+
+            var tempSpans = Object.assign({}, rootWindow.recordTimeSpanCache);
+            tempSpans[key] = { "earliestMs": earliestMs, "latestMs": latestMs };
+            rootWindow.recordTimeSpanCache = tempSpans;
+        }
+        function onRecorderRetentionFinished(recorderIp, earliestMs, latestMs, success) {
+            if (recorderRetentionFetching[recorderIp] !== undefined) {
+                var tempRetFetch = Object.assign({}, recorderRetentionFetching);
+                delete tempRetFetch[recorderIp];
+                recorderRetentionFetching = tempRetFetch;
+            }
+            if (!success || earliestMs <= 0) {
+                return;
+            }
+            var tempRet = Object.assign({}, rootWindow.recorderRetentionCache);
+            tempRet[recorderIp] = { "earliestMs": earliestMs, "latestMs": latestMs };
+            rootWindow.recorderRetentionCache = tempRet;
+        }
+        function onRecorderMotionChannelsFinished(recorderIp, channelStates) {
+            if (recorderMotionFetching[recorderIp] !== undefined) {
+                var tempMotFetch = Object.assign({}, recorderMotionFetching);
+                delete tempMotFetch[recorderIp];
+                recorderMotionFetching = tempMotFetch;
+            }
+            var tempScanned = Object.assign({}, rootWindow.recorderMotionScanned);
+            tempScanned[recorderIp] = true;
+            rootWindow.recorderMotionScanned = tempScanned;
+
+            if (channelStates) {
+                var tempStatus = Object.assign({}, rootWindow.motionChannelStatusCache);
+                var changed = false;
+                for (var chId in channelStates) {
+                    var chanKey = recorderIp + "_" + chId;
+                    var existing = tempStatus[chanKey];
+                    if (existing === undefined || existing === "enabled" || existing === "disabled") {
+                        if (existing !== channelStates[chId]) {
+                            tempStatus[chanKey] = channelStates[chId];
+                            changed = true;
+                        }
+                    }
+                }
+                if (changed) {
+                    rootWindow.motionChannelStatusCache = tempStatus;
+                }
+            }
         }
     }
 
@@ -791,6 +977,7 @@ Window {
             "sdkPort": recInfo.sdkPort || recInfo.port || 8000,
             "httpPort": recInfo.httpPort || (recInfo.port == 8000 ? 80 : recInfo.port) || 80,
             "rtspPort": recInfo.rtspPort || 554,
+            "remoteRecorder": !!recInfo.remoteRecorder,
             "username": recInfo.username,
             "password": recInfo.password,
             "channelId": chId,
@@ -809,13 +996,28 @@ Window {
     }
 
     onClosing: {
+        panSearchDebounceTimer.stop();
         archiveDrag.reset();
         stopAllPlayers();
         activePlayersList = [];
         selectedPlayerIndex = -1;
+        activePlayersFetching = {};
+        activeDaySearchStarts = {};
+        activeMotionFetching = {};
+        activeMotionSearchStarts = {};
+        activeFastSearches = {};
         HikvisionISAPI.cancelAllSearches();
+        HikvisionISAPI.clearMotionStatusCache();
+        recordTimeSpanFetching = {};
+        recorderRetentionFetching = {};
+        recorderMotionFetching = {};
         rootWindow.playbackSegmentsCache = {};
+        rootWindow.playbackMotionCache = {};
+        rootWindow.motionChannelStatusCache = {};
         rootWindow.monthAvailabilitiesCache = {};
+        rootWindow.recordTimeSpanCache = {};
+        rootWindow.recorderRetentionCache = {};
+        rootWindow.recorderMotionScanned = {};
         // We defer the loader unloading and GC triggering to ensure the close sequence finishes cleanly.
         Qt.callLater(function() {
             if (typeof playbackWindowLoader !== "undefined" && playbackWindowLoader) {
@@ -913,6 +1115,7 @@ Window {
             "sdkPort": recInfo.sdkPort || recInfo.port || 8000,
             "httpPort": recInfo.httpPort || (recInfo.port == 8000 ? 80 : recInfo.port) || 80,
             "rtspPort": recInfo.rtspPort || 554,
+            "remoteRecorder": !!recInfo.remoteRecorder,
             "username": recInfo.username,
             "password": recInfo.password
         };
@@ -947,11 +1150,135 @@ Window {
     }
 
     function prefetchActiveCameras() {
-        if (selectedPlayerIndex >= 0 && selectedPlayerIndex < activePlayersList.length) {
-            var cam = activePlayersList[selectedPlayerIndex];
+        for (var i = 0; i < activePlayersList.length; i++) {
+            var cam = activePlayersList[i];
             if (cam) {
                 continuePrefetchingForCamera(cam);
+                fetchRecordTimeSpanForCamera(cam);
             }
+        }
+    }
+
+    function fetchRecordTimeSpanForCamera(cam) {
+        if (!cam) return;
+        var key = cam.ip + "_" + cam.channelId;
+        if (rootWindow.recordTimeSpanCache[key] !== undefined || recordTimeSpanFetching[key] === true) {
+            return;
+        }
+
+        var tempFetching = Object.assign({}, recordTimeSpanFetching);
+        tempFetching[key] = true;
+        recordTimeSpanFetching = tempFetching;
+
+        var recorderInfoForCam = {
+            "ip": cam.ip,
+            "port": cam.sdkPort || cam.port || 8000,
+            "sdkPort": cam.sdkPort || cam.port || 8000,
+            "httpPort": cam.httpPort || (cam.port == 8000 ? 80 : cam.port) || 80,
+            "rtspPort": cam.rtspPort || 554,
+            "remoteRecorder": !!cam.remoteRecorder,
+            "username": cam.username,
+            "password": cam.password
+        };
+        HikvisionISAPI.queryRecordTimeSpan(recorderInfoForCam, cam.channelId);
+    }
+
+    function fetchRecordTimeSpanForAllLoaded() {
+        var entries = getLoadedCameraEntries();
+        for (var i = 0; i < entries.length; i++) {
+            fetchRecordTimeSpanForCamera(entries[i].cam);
+        }
+    }
+
+    function formatRetentionText(earliestMs) {
+        if (!earliestMs || earliestMs <= 0) return "—";
+        var diffMs = Math.max(0, Date.now() - earliestMs);
+        var totalHours = Math.round(diffMs / 3600000);
+        var days = Math.floor(totalHours / 24);
+        var hours = totalHours % 24;
+        var ageStr = "";
+        if (totalHours === 0) {
+            ageStr = "< 1h";
+        } else if (days > 0 && hours > 0) {
+            ageStr = days + "d " + hours + "h";
+        } else if (days > 0) {
+            ageStr = days + "d";
+        } else {
+            ageStr = hours + "h";
+        }
+        var earliestStr = Qt.formatDateTime(new Date(earliestMs), "dd.MM.yyyy HH:mm");
+        return ageStr + "  (" + earliestStr + ")";
+    }
+
+    function formatCompactRetention(earliestMs) {
+        if (!earliestMs || earliestMs <= 0) return "—";
+        var diffMs = Math.max(0, Date.now() - earliestMs);
+        var totalHours = Math.round(diffMs / 3600000);
+        if (totalHours === 0) return "<1h";
+        var days = Math.floor(totalHours / 24);
+        if (days > 0) return days + "d";
+        return totalHours + "h";
+    }
+
+    function buildRecorderInfoObj(rec) {
+        return {
+            "ip": rec.ip,
+            "port": rec.sdkPort || rec.port || 8000,
+            "sdkPort": rec.sdkPort || rec.port || 8000,
+            "httpPort": rec.httpPort || (rec.port == 8000 ? 80 : rec.port) || 80,
+            "rtspPort": rec.rtspPort || 554,
+            "remoteRecorder": !!rec.remoteRecorder,
+            "username": rec.username || "",
+            "password": rec.password || ""
+        };
+    }
+
+    function extractRecorderChannelIds(rec) {
+        var ids = [];
+        if (rec && rec.cameras) {
+            for (var i = 0; i < rec.cameras.length; i++) {
+                var cid = rec.cameras[i].channelId;
+                if (cid > 0) ids.push(cid);
+            }
+        }
+        return ids;
+    }
+
+    function fetchRecorderRetention(rec) {
+        if (!rec || !rec.ip) return;
+        if (rootWindow.recorderRetentionCache[rec.ip] !== undefined || recorderRetentionFetching[rec.ip] === true) {
+            return;
+        }
+        var tempFetching = Object.assign({}, recorderRetentionFetching);
+        tempFetching[rec.ip] = true;
+        recorderRetentionFetching = tempFetching;
+        HikvisionISAPI.queryRecorderRetention(buildRecorderInfoObj(rec), extractRecorderChannelIds(rec));
+    }
+
+    function fetchAllRecordersRetention() {
+        for (var i = 0; i < recordersList.length; i++) {
+            fetchRecorderRetention(recordersList[i]);
+        }
+    }
+
+    function fetchRecorderMotionChannels(rec) {
+        if (!rec || !rec.ip) return;
+        if (rootWindow.recorderMotionScanned[rec.ip] === true || recorderMotionFetching[rec.ip] === true) {
+            return;
+        }
+        var chIds = extractRecorderChannelIds(rec);
+        if (chIds.length === 0) return;
+
+        var tempFetching = Object.assign({}, recorderMotionFetching);
+        tempFetching[rec.ip] = true;
+        recorderMotionFetching = tempFetching;
+        HikvisionISAPI.queryRecorderMotionChannels(buildRecorderInfoObj(rec), chIds);
+    }
+
+    function fetchMonthAvailabilityForAllLoaded(y, m) {
+        var entries = getLoadedCameraEntries();
+        for (var i = 0; i < entries.length; i++) {
+            fetchMonthAvailabilityForCamera(entries[i].cam, entries[i].cam.channelId, y, m);
         }
     }
 
@@ -981,21 +1308,48 @@ Window {
         if (changedSegments) {
             rootWindow.playbackSegmentsCache = tempSegments;
         }
+
+        var tempMotions = Object.assign({}, rootWindow.playbackMotionCache);
+        var changedMotions = false;
+        for (var keyM in tempMotions) {
+            if (keyM.indexOf(prefix) === 0) {
+                delete tempMotions[keyM];
+                changedMotions = true;
+            }
+        }
+        if (changedMotions) {
+            rootWindow.playbackMotionCache = tempMotions;
+        }
+
+        var chanKey = ip + "_" + channelId;
+        if (rootWindow.motionChannelStatusCache[chanKey] !== undefined) {
+            var tempStatusClear = Object.assign({}, rootWindow.motionChannelStatusCache);
+            delete tempStatusClear[chanKey];
+            rootWindow.motionChannelStatusCache = tempStatusClear;
+        }
+        HikvisionISAPI.clearMotionStatusCache(ip, channelId);
+
+        var spanKey = ip + "_" + channelId;
+        if (rootWindow.recordTimeSpanCache[spanKey] !== undefined) {
+            var tempSpans = Object.assign({}, rootWindow.recordTimeSpanCache);
+            delete tempSpans[spanKey];
+            rootWindow.recordTimeSpanCache = tempSpans;
+        }
     }
 
     function startFastSeekSearch(cam) {
         if (!cam) return;
         var key = cam.ip + "_" + cam.channelId;
         
-        var tempFast = Object.assign({}, activeFastSearches);
-        tempFast[key] = true;
-        activeFastSearches = tempFast;
-        
         var end = new Date();
         // Add 2 hours margin for timezone differences and NVR clock discrepancies
         end.setHours(end.getHours() + 2);
         
         var start = new Date(end.getTime() - 24 * 3600 * 1000); // Past 24 hours
+
+        var tempFast = Object.assign({}, activeFastSearches);
+        tempFast[key] = start.getTime();
+        activeFastSearches = tempFast;
         
         var recorderInfoForCam = {
             "ip": cam.ip,
@@ -1003,6 +1357,7 @@ Window {
             "sdkPort": cam.sdkPort || cam.port || 8000,
             "httpPort": cam.httpPort || (cam.port == 8000 ? 80 : cam.port) || 80,
             "rtspPort": cam.rtspPort || 554,
+            "remoteRecorder": !!cam.remoteRecorder,
             "username": cam.username,
             "password": cam.password
         };
@@ -1068,6 +1423,78 @@ Window {
         prefetchActiveCameras();
     }
 
+    function searchMotionForCamera(cam, date) {
+        if (!showMotionOverlay || !cam || !date) return;
+        var dateKey = getDateKey(date);
+        var cacheKey = cam.ip + "_" + cam.channelId + "_" + dateKey;
+        var chanKey = cam.ip + "_" + cam.channelId;
+
+        if (rootWindow.playbackMotionCache[cacheKey] !== undefined || activeMotionFetching[cacheKey] === true) {
+            return;
+        }
+        var chStatus = rootWindow.motionChannelStatusCache[chanKey];
+        if (chStatus === "disabled" || chStatus === "unsupported") {
+            return;
+        }
+        var daySegments = rootWindow.playbackSegmentsCache[cacheKey];
+        if (daySegments !== undefined && daySegments.length === 0) {
+            var tempMotEmpty = Object.assign({}, rootWindow.playbackMotionCache);
+            tempMotEmpty[cacheKey] = [];
+            rootWindow.playbackMotionCache = tempMotEmpty;
+            return;
+        }
+
+        var dayStart = new Date(date);
+        dayStart.setHours(0, 0, 0, 0);
+        var start = new Date(dayStart.getTime() - 2 * 3600000);
+        var end = new Date(dayStart.getTime() + 26 * 3600000 - 1);
+
+        var tempMotFetch = Object.assign({}, activeMotionFetching);
+        tempMotFetch[cacheKey] = true;
+        activeMotionFetching = tempMotFetch;
+
+        var tempMotStarts = Object.assign({}, activeMotionSearchStarts);
+        tempMotStarts[cacheKey] = start.getTime();
+        activeMotionSearchStarts = tempMotStarts;
+
+        var recorderInfoForCam = {
+            "ip": cam.ip,
+            "port": cam.sdkPort || cam.port || 8000,
+            "sdkPort": cam.sdkPort || cam.port || 8000,
+            "httpPort": cam.httpPort || (cam.port == 8000 ? 80 : cam.port) || 80,
+            "rtspPort": cam.rtspPort || 554,
+            "remoteRecorder": !!cam.remoteRecorder,
+            "username": cam.username,
+            "password": cam.password
+        };
+        HikvisionISAPI.searchMotionEvents(recorderInfoForCam, cam.channelId, start, end);
+    }
+
+    function refreshMotionForLoadedCameras() {
+        if (!showMotionOverlay) return;
+        var entries = getLoadedCameraEntries();
+        if (entries.length === 0) return;
+
+        var viewDurationMs = zoomHours * 3600000;
+        var sodTime = currentDate.getTime();
+        var startDate = new Date(sodTime + panOffsetMs);
+        startDate.setHours(0, 0, 0, 0);
+        var endDate = new Date(sodTime + panOffsetMs + viewDurationMs);
+        endDate.setHours(0, 0, 0, 0);
+
+        for (var i = 0; i < entries.length; i++) {
+            var cam = entries[i].cam;
+            if (!cam) continue;
+            for (var d = new Date(startDate); d.getTime() <= endDate.getTime(); d.setDate(d.getDate() + 1)) {
+                var cacheKey = cam.ip + "_" + cam.channelId + "_" + getDateKey(d);
+                var segs = rootWindow.playbackSegmentsCache[cacheKey];
+                if (segs !== undefined && segs.length > 0) {
+                    searchMotionForCamera(cam, d);
+                }
+            }
+        }
+    }
+
     function searchRecordingsForCamera(cam, date) {
         var dateKey = getDateKey(date);
         var cacheKey = cam.ip + "_" + cam.channelId + "_" + dateKey;
@@ -1100,6 +1527,10 @@ Window {
                 var tempFetching2 = Object.assign({}, activePlayersFetching);
                 delete tempFetching2[fetchKey];
                 activePlayersFetching = tempFetching2;
+
+                var tempStarts2 = Object.assign({}, activeDaySearchStarts);
+                delete tempStarts2[fetchKey];
+                activeDaySearchStarts = tempStarts2;
                 
                 playbackWindow.isSearchingRecordings = isAnyCameraSearching();
                 timeline.requestPaint();
@@ -1107,13 +1538,14 @@ Window {
             }
         }
         
-        var start = new Date(date)
-        start.setHours(0,0,0,0)
-        start.setDate(start.getDate() - 1)
-        
-        var end = new Date(date)
-        end.setHours(23,59,59,999)
-        end.setDate(end.getDate() + 1)
+        var dayStart = new Date(date);
+        dayStart.setHours(0, 0, 0, 0);
+        var start = new Date(dayStart.getTime() - 2 * 3600000);
+        var end = new Date(dayStart.getTime() + 26 * 3600000 - 1);
+
+        var tempStarts = Object.assign({}, activeDaySearchStarts);
+        tempStarts[fetchKey] = start.getTime();
+        activeDaySearchStarts = tempStarts;
         
         var recorderInfoForCam = {
             "ip": cam.ip,
@@ -1121,6 +1553,7 @@ Window {
             "sdkPort": cam.sdkPort || cam.port || 8000,
             "httpPort": cam.httpPort || (cam.port == 8000 ? 80 : cam.port) || 80,
             "rtspPort": cam.rtspPort || 554,
+            "remoteRecorder": !!cam.remoteRecorder,
             "username": cam.username,
             "password": cam.password
         };
@@ -1162,12 +1595,30 @@ Window {
                 datesToSearch.push(new Date(d));
             }
         }
+
+        // Prefetch 1 adjacent left day when near midnight boundary
+        if (panOffsetMs < 4 * 3600000) {
+            var prevDay = new Date(startDate.getTime() - 86400000);
+            prevDay.setHours(0, 0, 0, 0);
+            var prevExists = false;
+            for (var pj = 0; pj < datesToSearch.length; pj++) {
+                if (datesToSearch[pj].getTime() === prevDay.getTime()) {
+                    prevExists = true;
+                    break;
+                }
+            }
+            if (!prevExists) {
+                datesToSearch.push(prevDay);
+            }
+        }
         
         // Ensure all active cameras pre-fetch their availability in the background
         prefetchActiveCameras();
         
         var tempFetching = Object.assign({}, activePlayersFetching);
         var changedFetching = false;
+        var tempStarts = Object.assign({}, activeDaySearchStarts);
+        var changedStarts = false;
         var tempSearchClearDate = Object.assign({}, activePlayersSearchFailed);
         var changedSearchClearDate = false;
         
@@ -1176,14 +1627,19 @@ Window {
             var searchDateKey = getDateKey(currentSearchDate);
             
             for (var i = 0; i < activePlayersList.length; i++) {
-                if (i !== selectedPlayerIndex) continue; // Only load day segments for the selected camera!
                 var cam = activePlayersList[i];
                 if (!cam) continue;
                 
                 var cacheKey = cam.ip + "_" + cam.channelId + "_" + searchDateKey;
                 var fetchKey = cam.ip + "_" + cam.channelId + "_" + searchDateKey;
                 
-                if (rootWindow.playbackSegmentsCache[cacheKey] !== undefined || tempFetching[fetchKey] === true) {
+                if (rootWindow.playbackSegmentsCache[cacheKey] !== undefined) {
+                    if (showMotionOverlay && rootWindow.playbackSegmentsCache[cacheKey].length > 0 && rootWindow.playbackMotionCache[cacheKey] === undefined) {
+                        searchMotionForCamera(cam, currentSearchDate);
+                    }
+                    continue;
+                }
+                if (tempFetching[fetchKey] === true) {
                     continue;
                 }
                 
@@ -1195,6 +1651,9 @@ Window {
                         var tempSegments = Object.assign({}, rootWindow.playbackSegmentsCache);
                         tempSegments[cacheKey] = [];
                         rootWindow.playbackSegmentsCache = tempSegments;
+                        var tempMotionsSkip = Object.assign({}, rootWindow.playbackMotionCache);
+                        tempMotionsSkip[cacheKey] = [];
+                        rootWindow.playbackMotionCache = tempMotionsSkip;
                         continue;
                     }
                 }
@@ -1206,13 +1665,13 @@ Window {
                     changedSearchClearDate = true;
                 }
                 
-                var start = new Date(currentSearchDate)
-                start.setHours(0,0,0,0)
-                start.setDate(start.getDate() - 1)
-                
-                var end = new Date(currentSearchDate)
-                end.setHours(23,59,59,999)
-                end.setDate(end.getDate() + 1)
+                var dayStart = new Date(currentSearchDate);
+                dayStart.setHours(0, 0, 0, 0);
+                var start = new Date(dayStart.getTime() - 2 * 3600000);
+                var end = new Date(dayStart.getTime() + 26 * 3600000 - 1);
+
+                tempStarts[fetchKey] = start.getTime();
+                changedStarts = true;
                 
                 var recorderInfoForCam = {
                     "ip": cam.ip,
@@ -1220,6 +1679,7 @@ Window {
                     "sdkPort": cam.sdkPort || cam.port || 8000,
                     "httpPort": cam.httpPort || (cam.port == 8000 ? 80 : cam.port) || 80,
                     "rtspPort": cam.rtspPort || 554,
+                    "remoteRecorder": !!cam.remoteRecorder,
                     "username": cam.username,
                     "password": cam.password
                 };
@@ -1229,6 +1689,9 @@ Window {
         
         if (changedSearchClearDate) {
             activePlayersSearchFailed = tempSearchClearDate;
+        }
+        if (changedStarts) {
+            activeDaySearchStarts = tempStarts;
         }
         if (changedFetching) {
             activePlayersFetching = tempFetching;
@@ -1266,25 +1729,26 @@ Window {
         playAtTime(currentDate, playheadTimeMs - d.getTime())
     }
 
-    function normalizePanOffset() {
-        var changed = false
+    function normalizePanOffset(skipImmediateSearch) {
+        var shiftMs = 0
         while (panOffsetMs < -43200000) {
             var dPrev = new Date(currentDate.getTime() - 86400000)
             dPrev.setHours(0, 0, 0, 0)
             currentDate = dPrev
             panOffsetMs += 86400000
-            changed = true
+            shiftMs += 86400000
         }
         while (panOffsetMs > 86400000 + 43200000) {
             var dNext = new Date(currentDate.getTime() + 86400000)
             dNext.setHours(0, 0, 0, 0)
             currentDate = dNext
             panOffsetMs -= 86400000
-            changed = true
+            shiftMs -= 86400000
         }
-        if (changed) {
+        if (shiftMs !== 0 && !skipImmediateSearch) {
             searchRecordingsForDate(currentDate)
         }
+        return shiftMs
     }
 
     function togglePlayPause() {
@@ -1320,7 +1784,11 @@ Window {
     Popup {
         id: calendarPopup
         width: 620
-        height: 410
+        readonly property var loadedCamEntries: {
+            var players = playbackWindow.activePlayersList;
+            return playbackWindow.getLoadedCameraEntries();
+        }
+        height: 410 + (loadedCamEntries.length > 0 ? (loadedCamEntries.length * 22 + 20) : 0)
         background: Rectangle { 
             color: "#151d24"
             border.color: "#00f5d4"
@@ -1367,8 +1835,9 @@ Window {
             viewYear = currentDate.getFullYear()
             viewMonth = currentDate.getMonth()
             updateDaysModel()
-            playbackWindow.fetchMonthAvailabilityForCamera(playbackWindow.recorderInfo, playbackWindow.channelId, leftYear, leftMonth)
-            playbackWindow.fetchMonthAvailabilityForCamera(playbackWindow.recorderInfo, playbackWindow.channelId, rightYear, rightMonth)
+            playbackWindow.fetchMonthAvailabilityForAllLoaded(leftYear, leftMonth)
+            playbackWindow.fetchMonthAvailabilityForAllLoaded(rightYear, rightMonth)
+            playbackWindow.fetchRecordTimeSpanForAllLoaded()
         }
         
         ColumnLayout {
@@ -1394,8 +1863,8 @@ Window {
                             calendarPopup.viewMonth--; 
                         }
                         calendarPopup.updateDaysModel()
-                        playbackWindow.fetchMonthAvailabilityForCamera(playbackWindow.recorderInfo, playbackWindow.channelId, calendarPopup.leftYear, calendarPopup.leftMonth)
-                        playbackWindow.fetchMonthAvailabilityForCamera(playbackWindow.recorderInfo, playbackWindow.channelId, calendarPopup.rightYear, calendarPopup.rightMonth)
+                        playbackWindow.fetchMonthAvailabilityForAllLoaded(calendarPopup.leftYear, calendarPopup.leftMonth)
+                        playbackWindow.fetchMonthAvailabilityForAllLoaded(calendarPopup.rightYear, calendarPopup.rightMonth)
                     }
                     ToolTip.delay: Compact.toolTipDelay
                     ToolTip.timeout: Compact.toolTipTimeout
@@ -1427,13 +1896,78 @@ Window {
                             calendarPopup.viewMonth++; 
                         }
                         calendarPopup.updateDaysModel()
-                        playbackWindow.fetchMonthAvailabilityForCamera(playbackWindow.recorderInfo, playbackWindow.channelId, calendarPopup.leftYear, calendarPopup.leftMonth)
-                        playbackWindow.fetchMonthAvailabilityForCamera(playbackWindow.recorderInfo, playbackWindow.channelId, calendarPopup.rightYear, calendarPopup.rightMonth)
+                        playbackWindow.fetchMonthAvailabilityForAllLoaded(calendarPopup.leftYear, calendarPopup.leftMonth)
+                        playbackWindow.fetchMonthAvailabilityForAllLoaded(calendarPopup.rightYear, calendarPopup.rightMonth)
                     }
                     ToolTip.delay: Compact.toolTipDelay
                     ToolTip.timeout: Compact.toolTipTimeout
                     ToolTip.visible: hovered
                     ToolTip.text: qsTr("LNG_00040")
+                }
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                visible: calendarPopup.loadedCamEntries.length > 0
+                implicitHeight: retentionCol.implicitHeight + 12
+                color: "#0f151b"
+                border.color: "#24313e"
+                border.width: 1
+                radius: 6
+
+                ColumnLayout {
+                    id: retentionCol
+                    anchors {
+                        left: parent.left
+                        right: parent.right
+                        verticalCenter: parent.verticalCenter
+                        leftMargin: 8
+                        rightMargin: 8
+                    }
+                    spacing: 4
+
+                    Repeater {
+                        model: calendarPopup.loadedCamEntries
+                        delegate: RowLayout {
+                            Layout.fillWidth: true
+                            implicitHeight: 18
+                            spacing: 8
+
+                            Rectangle {
+                                width: 8
+                                height: 8
+                                radius: 4
+                                color: modelData.color
+                                Layout.alignment: Qt.AlignVCenter
+                            }
+
+                            Text {
+                                text: modelData.cam.cameraName || ("CH " + modelData.cam.channelId)
+                                color: "#dbe5ee"
+                                font.pixelSize: 11
+                                font.bold: true
+                                elide: Text.ElideRight
+                                Layout.fillWidth: true
+                                Layout.alignment: Qt.AlignVCenter
+                            }
+
+                            Text {
+                                readonly property string spanKey: modelData.cam.ip + "_" + modelData.cam.channelId
+                                readonly property var spanData: rootWindow.recordTimeSpanCache[spanKey]
+                                readonly property bool isFetching: playbackWindow.recordTimeSpanFetching[spanKey] === true
+                                text: {
+                                    if (spanData !== undefined) {
+                                        return (spanData.earliestMs > 0) ? playbackWindow.formatRetentionText(spanData.earliestMs) : "—";
+                                    }
+                                    return isFetching ? "..." : "—";
+                                }
+                                color: (spanData !== undefined && spanData.earliestMs > 0) ? modelData.color : "#6d7f90"
+                                font.pixelSize: 11
+                                font.bold: (spanData !== undefined && spanData.earliestMs > 0)
+                                Layout.alignment: Qt.AlignVCenter
+                            }
+                        }
+                    }
                 }
             }
             
@@ -1475,40 +2009,67 @@ Window {
                             model: []
                             
                             Rectangle {
+                                id: leftDayCell
                                 Layout.preferredWidth: 34
                                 Layout.preferredHeight: 34
+                                readonly property var availableColors: {
+                                    if (modelData === 0) return [];
+                                    var availsCache = rootWindow.monthAvailabilitiesCache;
+                                    var players = playbackWindow.activePlayersList;
+                                    var result = [];
+                                    for (var i = 0; i < players.length; i++) {
+                                        var cam = players[i];
+                                        if (!cam) continue;
+                                        var key = cam.ip + "_" + cam.channelId + "_" + calendarPopup.leftYear + "-" + calendarPopup.leftMonth;
+                                        var monthAvail = availsCache[key];
+                                        if (Array.isArray(monthAvail) && monthAvail.indexOf(modelData) !== -1) {
+                                            result.push(playbackWindow.getSlotColor(i));
+                                        }
+                                    }
+                                    return result;
+                                }
                                 color: {
                                     if (modelData === 0) return "transparent"
                                     var isCurrent = (calendarPopup.leftYear === currentDate.getFullYear() && calendarPopup.leftMonth === currentDate.getMonth() && modelData === currentDate.getDate())
                                     if (isCurrent) return "#33ffffff"
-                                    return "transparent"
+                                    return leftDayMouseArea.containsMouse ? "#1affffff" : "transparent"
                                 }
-                                border.color: {
-                                    if (modelData === 0) return "transparent"
-                                    var key = (playbackWindow.recorderInfo ? playbackWindow.recorderInfo.ip : "") + "_" + playbackWindow.channelId + "_" + calendarPopup.leftYear + "-" + calendarPopup.leftMonth;
-                                    var monthAvail = rootWindow.monthAvailabilitiesCache[key] || [];
-                                    var hasRecords = (monthAvail.indexOf(modelData) !== -1);
-                                    if (hasRecords) return "#00f5d4"
-                                    return "transparent"
-                                }
-                                border.width: 1
+                                border.color: "transparent"
+                                border.width: 0
                                 radius: 4
                                 
                                 Text {
                                     text: modelData > 0 ? modelData : ""
-                                    anchors.centerIn: parent
-                                    color: "white"
-                                    font.bold: {
-                                        if (modelData === 0) return false;
-                                        var key = (playbackWindow.recorderInfo ? playbackWindow.recorderInfo.ip : "") + "_" + playbackWindow.channelId + "_" + calendarPopup.leftYear + "-" + calendarPopup.leftMonth;
-                                        var monthAvail = rootWindow.monthAvailabilitiesCache[key] || [];
-                                        return (monthAvail.indexOf(modelData) !== -1);
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    anchors.top: parent.top
+                                    anchors.topMargin: 5
+                                    color: leftDayCell.availableColors.length > 0 ? "white" : "#8898a6"
+                                    font.bold: leftDayCell.availableColors.length > 0
+                                }
+
+                                Row {
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    anchors.bottom: parent.bottom
+                                    anchors.bottomMargin: 4
+                                    spacing: 3
+                                    visible: leftDayCell.availableColors.length > 0
+
+                                    Repeater {
+                                        model: leftDayCell.availableColors
+                                        Rectangle {
+                                            width: 5
+                                            height: 5
+                                            radius: 2.5
+                                            color: modelData
+                                        }
                                     }
                                 }
                                 
                                 MouseArea {
+                                    id: leftDayMouseArea
                                     anchors.fill: parent
                                     enabled: modelData > 0
+                                    hoverEnabled: true
                                     cursorShape: Qt.PointingHandCursor
                                     onClicked: {
                                         var d = new Date(calendarPopup.leftYear, calendarPopup.leftMonth, modelData)
@@ -1564,40 +2125,67 @@ Window {
                             model: []
                             
                             Rectangle {
+                                id: rightDayCell
                                 Layout.preferredWidth: 34
                                 Layout.preferredHeight: 34
+                                readonly property var availableColors: {
+                                    if (modelData === 0) return [];
+                                    var availsCache = rootWindow.monthAvailabilitiesCache;
+                                    var players = playbackWindow.activePlayersList;
+                                    var result = [];
+                                    for (var i = 0; i < players.length; i++) {
+                                        var cam = players[i];
+                                        if (!cam) continue;
+                                        var key = cam.ip + "_" + cam.channelId + "_" + calendarPopup.rightYear + "-" + calendarPopup.rightMonth;
+                                        var monthAvail = availsCache[key];
+                                        if (Array.isArray(monthAvail) && monthAvail.indexOf(modelData) !== -1) {
+                                            result.push(playbackWindow.getSlotColor(i));
+                                        }
+                                    }
+                                    return result;
+                                }
                                 color: {
                                     if (modelData === 0) return "transparent"
                                     var isCurrent = (calendarPopup.rightYear === currentDate.getFullYear() && calendarPopup.rightMonth === currentDate.getMonth() && modelData === currentDate.getDate())
                                     if (isCurrent) return "#33ffffff"
-                                    return "transparent"
+                                    return rightDayMouseArea.containsMouse ? "#1affffff" : "transparent"
                                 }
-                                border.color: {
-                                    if (modelData === 0) return "transparent"
-                                    var key = (playbackWindow.recorderInfo ? playbackWindow.recorderInfo.ip : "") + "_" + playbackWindow.channelId + "_" + calendarPopup.rightYear + "-" + calendarPopup.rightMonth;
-                                    var monthAvail = rootWindow.monthAvailabilitiesCache[key] || [];
-                                    var hasRecords = (monthAvail.indexOf(modelData) !== -1);
-                                    if (hasRecords) return "#00f5d4"
-                                    return "transparent"
-                                }
-                                border.width: 1
+                                border.color: "transparent"
+                                border.width: 0
                                 radius: 4
                                 
                                 Text {
                                     text: modelData > 0 ? modelData : ""
-                                    anchors.centerIn: parent
-                                    color: "white"
-                                    font.bold: {
-                                        if (modelData === 0) return false;
-                                        var key = (playbackWindow.recorderInfo ? playbackWindow.recorderInfo.ip : "") + "_" + playbackWindow.channelId + "_" + calendarPopup.rightYear + "-" + calendarPopup.rightMonth;
-                                        var monthAvail = rootWindow.monthAvailabilitiesCache[key] || [];
-                                        return (monthAvail.indexOf(modelData) !== -1);
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    anchors.top: parent.top
+                                    anchors.topMargin: 5
+                                    color: rightDayCell.availableColors.length > 0 ? "white" : "#8898a6"
+                                    font.bold: rightDayCell.availableColors.length > 0
+                                }
+
+                                Row {
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    anchors.bottom: parent.bottom
+                                    anchors.bottomMargin: 4
+                                    spacing: 3
+                                    visible: rightDayCell.availableColors.length > 0
+
+                                    Repeater {
+                                        model: rightDayCell.availableColors
+                                        Rectangle {
+                                            width: 5
+                                            height: 5
+                                            radius: 2.5
+                                            color: modelData
+                                        }
                                     }
                                 }
                                 
                                 MouseArea {
+                                    id: rightDayMouseArea
                                     anchors.fill: parent
                                     enabled: modelData > 0
+                                    hoverEnabled: true
                                     cursorShape: Qt.PointingHandCursor
                                     onClicked: {
                                         var d = new Date(calendarPopup.rightYear, calendarPopup.rightMonth, modelData)
@@ -1766,6 +2354,18 @@ Window {
                                     }
                                     return userExpanded;
                                 }
+
+                                onExpandedChanged: {
+                                    if (expanded) {
+                                        fetchRecorderMotionChannels(recorderObj);
+                                    }
+                                }
+
+                                Component.onCompleted: {
+                                    if (expanded) {
+                                        fetchRecorderMotionChannels(recorderObj);
+                                    }
+                                }
                                 
                                 Connections {
                                     target: cameraSearchField
@@ -1783,26 +2383,68 @@ Window {
                                     height: 28
                                     color: headerMouseArea.containsMouse ? "#202c39" : "#141c24"
                                     radius: 4
-                                    
-                                    Text {
-                                        text: recorderGroup.expanded ? "▼" : "▶"
-                                        color: headerMouseArea.containsMouse ? "#00f5d4" : "#8898a6"
-                                        font.pixelSize: 10
-                                        anchors.left: parent.left
+
+                                    readonly property var retData: rootWindow.recorderRetentionCache[recorderObj.ip]
+                                    readonly property bool hasRetention: !!(retData && retData.earliestMs > 0)
+
+                                    RowLayout {
+                                        anchors.fill: parent
                                         anchors.leftMargin: 8
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        anchors.rightMargin: 6
+                                        spacing: 6
+
+                                        Text {
+                                            text: recorderGroup.expanded ? "▼" : "▶"
+                                            color: headerMouseArea.containsMouse ? "#00f5d4" : "#8898a6"
+                                            font.pixelSize: 10
+                                            Layout.alignment: Qt.AlignVCenter
+                                        }
+
+                                        Text {
+                                            text: (recorderObj.name ? recorderObj.name : recorderObj.ip) + " (" + recorderObj.ip + ")"
+                                            color: headerMouseArea.containsMouse ? "#ffffff" : "#e2e8f0"
+                                            font.bold: true
+                                            font.pixelSize: 11
+                                            elide: Text.ElideRight
+                                            Layout.fillWidth: true
+                                            Layout.alignment: Qt.AlignVCenter
+                                        }
+
+                                        Rectangle {
+                                            visible: headerRect.hasRetention
+                                            implicitWidth: retRow.implicitWidth + 10
+                                            implicitHeight: 18
+                                            radius: 4
+                                            color: "#1b2836"
+                                            border.color: "#2a3d4e"
+                                            border.width: 1
+                                            Layout.alignment: Qt.AlignVCenter
+
+                                            Row {
+                                                id: retRow
+                                                anchors.centerIn: parent
+                                                spacing: 4
+
+                                                Image {
+                                                    anchors.verticalCenter: parent.verticalCenter
+                                                    width: 10
+                                                    height: 10
+                                                    sourceSize.width: 10
+                                                    sourceSize.height: 10
+                                                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg>"
+                                                }
+
+                                                Text {
+                                                    anchors.verticalCenter: parent.verticalCenter
+                                                    text: headerRect.hasRetention ? formatCompactRetention(headerRect.retData.earliestMs) : ""
+                                                    color: "#00f5d4"
+                                                    font.pixelSize: 9
+                                                    font.bold: true
+                                                }
+                                            }
+                                        }
                                     }
-                                    
-                                    Text {
-                                        text: (recorderObj.name ? recorderObj.name : recorderObj.ip) + " (" + recorderObj.ip + ")"
-                                        color: headerMouseArea.containsMouse ? "#ffffff" : "#e2e8f0"
-                                        font.bold: true
-                                        font.pixelSize: 11
-                                        anchors.left: parent.left
-                                        anchors.leftMargin: 24
-                                        anchors.verticalCenter: parent.verticalCenter
-                                    }
-                                    
+
                                     MouseArea {
                                         id: headerMouseArea
                                         anchors.fill: parent
@@ -1816,6 +2458,11 @@ Window {
                                                 recorderGroup.userExpanded = !recorderGroup.userExpanded;
                                             }
                                         }
+
+                                        ToolTip.delay: Compact.toolTipDelay
+                                        ToolTip.timeout: Compact.toolTipTimeout
+                                        ToolTip.visible: headerMouseArea.containsMouse && headerRect.hasRetention
+                                        ToolTip.text: headerRect.hasRetention ? qsTr("LNG_00739").arg(formatRetentionText(headerRect.retData.earliestMs)) : ""
                                     }
                                 }
                                 
@@ -1940,10 +2587,48 @@ Window {
                                                      Layout.fillWidth: true
                                                  }
                                                  
-                                                 Text {
-                                                     text: "CH " + (modelData.channelId < 10 ? "0" + modelData.channelId : modelData.channelId)
-                                                     color: "#8898a6"
-                                                     font.pixelSize: 9
+                                                 RowLayout {
+                                                     spacing: 5
+
+                                                     Text {
+                                                         text: "CH " + (modelData.channelId < 10 ? "0" + modelData.channelId : modelData.channelId)
+                                                         color: "#8898a6"
+                                                         font.pixelSize: 9
+                                                         Layout.alignment: Qt.AlignVCenter
+                                                     }
+
+                                                     Rectangle {
+                                                         readonly property string motionStatus: rootWindow.motionChannelStatusCache[parentRecorder.ip + "_" + modelData.channelId] || ""
+                                                         visible: motionStatus === "enabled" || motionStatus === "ok"
+                                                         implicitWidth: 16
+                                                         implicitHeight: 14
+                                                         radius: 3
+                                                         color: "#26ffe600"
+                                                         border.color: "#80ffe600"
+                                                         border.width: 1
+                                                         Layout.alignment: Qt.AlignVCenter
+
+                                                         Image {
+                                                             anchors.centerIn: parent
+                                                             width: 10
+                                                             height: 10
+                                                             sourceSize.width: 10
+                                                             sourceSize.height: 10
+                                                             source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffe600' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='5' r='2'></circle><path d='m9 20 2-6 3 2 2 4'></path><path d='M7 11l4-2 3 2 3-2'></path><path d='M3 7c1-1.5 2.5-1.5 3.5 0'></path><path d='M17.5 7c1-1.5 2.5-1.5 3.5 0'></path></svg>"
+                                                         }
+
+                                                         MouseArea {
+                                                             id: motionBadgeHover
+                                                             anchors.fill: parent
+                                                             hoverEnabled: true
+                                                             acceptedButtons: Qt.NoButton
+
+                                                             ToolTip.delay: Compact.toolTipDelay
+                                                             ToolTip.timeout: Compact.toolTipTimeout
+                                                             ToolTip.visible: motionBadgeHover.containsMouse
+                                                             ToolTip.text: qsTr("LNG_00738")
+                                                         }
+                                                     }
                                                  }
                                              }
 
@@ -2029,7 +2714,7 @@ Window {
                                 Layout.fillWidth: true
                                 Layout.fillHeight: true
                                 color: "black"
-                                border.color: (index === selectedPlayerIndex) ? "#00f5d4" : "#1c242c"
+                                border.color: slotData ? playbackWindow.getSlotColor(index) : ((index === selectedPlayerIndex) ? "#00f5d4" : "#1c242c")
                                 border.width: 1
                                 z: fullScreen ? 100 : 1
                                 
@@ -3181,7 +3866,7 @@ Window {
                 anchors.left: parent.left
                 anchors.right: parent.right
                 y: isBottomPanelShowed ? (parent.height - height) : parent.height
-                height: 70 + Math.max(0, (getLoadedCameras().length - 1) * 8)
+                height: showMotionOverlay ? (74 + Math.max(0, (getLoadedCameras().length - 1) * 11)) : (70 + Math.max(0, (getLoadedCameras().length - 1) * 8))
                 color: (playbackWindow.visibility === Window.FullScreen) ? "#441c242c" : "#991c242c"
                 visible: true
                 z: 200
@@ -3397,6 +4082,22 @@ Window {
                                 ToolTip.visible: hovered
                                 ToolTip.text: qsTr("LNG_00136")
                             }
+                            CctvButton {
+                                id: motionOverlayBtn
+                                text: ""
+                                isSmall: true
+                                iconSource: {
+                                    var colorStr = motionOverlayBtn.hovered ? "%2300f5d4" : (playbackWindow.showMotionOverlay ? "%23ffe600" : "%238898a6")
+                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='5' r='2'></circle><path d='m9 20 2-6 3 2 2 4'></path><path d='M7 11l4-2 3 2 3-2'></path><path d='M3 7c1-1.5 2.5-1.5 3.5 0'></path><path d='M17.5 7c1-1.5 2.5-1.5 3.5 0'></path></svg>"
+                                }
+                                onClicked: {
+                                    playbackWindow.showMotionOverlay = !playbackWindow.showMotionOverlay
+                                }
+                                ToolTip.delay: Compact.toolTipDelay
+                                ToolTip.timeout: Compact.toolTipTimeout
+                                ToolTip.visible: hovered
+                                ToolTip.text: playbackWindow.showMotionOverlay ? qsTr("LNG_00736") : qsTr("LNG_00737")
+                            }
                         }
                         
                         Item { Layout.fillWidth: true }
@@ -3441,9 +4142,16 @@ Window {
                                 iconSource: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121214' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'></path><polyline points='7 10 12 15 17 10'></polyline><line x1='12' y1='15' x2='12' y2='3'></line></svg>"
                                 enabled: getLoadedCameras().length > 0
                                 onClicked: {
-                                    var loadedCams = getLoadedCameras();
-                                    if (loadedCams.length === 0) return;
-                                    downloadDialog.activeCamerasList = loadedCams;
+                                    var entries = getLoadedCameraEntries();
+                                    if (entries.length === 0) return;
+                                    var camsForDownload = [];
+                                    for (var i = 0; i < entries.length; i++) {
+                                        var copyCam = Object.assign({}, entries[i].cam);
+                                        copyCam.slotColor = entries[i].color;
+                                        copyCam.slotIndex = entries[i].slotIndex;
+                                        camsForDownload.push(copyCam);
+                                    }
+                                    downloadDialog.activeCamerasList = camsForDownload;
                                     downloadDialog.targetDate = currentDate;
                                     downloadDialog.open();
                                 }
@@ -3669,10 +4377,10 @@ Window {
                                  }
                              }
                             
-                            var colors = ["#00f5d4", "#e0aaff", "#70e000", "#ff5c8a"]
-                            var activeCams = getLoadedCameras()
-                            var N = activeCams.length
-                            var barsTotalHeight = N * 8
+                            var activeEntries = getLoadedCameraEntries()
+                            var N = activeEntries.length
+                            var rowHeight = playbackWindow.showMotionOverlay ? 11 : 8
+                            var barsTotalHeight = N * rowHeight
                             
                             // Find the start date and end date of the visible range
                             var startDate = new Date(sodTime + panOffsetMs)
@@ -3682,9 +4390,10 @@ Window {
                             
                             // Draw stacked timeline segments for all active viewports
                             for (var i = 0; i < N; i++) {
-                                var cam = activeCams[i]
-                                var barColor = colors[i % colors.length]
-                                var barY = height - (N - i) * 8
+                                var cam = activeEntries[i].cam
+                                var barColor = activeEntries[i].color
+                                var rowTopY = height - (N - i) * rowHeight
+                                var barY = playbackWindow.showMotionOverlay ? (rowTopY + 3) : rowTopY
                                 
                                 ctx.fillStyle = barColor
                                 
@@ -3718,15 +4427,18 @@ Window {
                                         continue;
                                     }
                                     
+                                    ctx.fillStyle = barColor
                                     for (var k = 0; k < camSegments.length; k++) {
                                         var seg = camSegments[k]
-                                        // Only draw segments whose startTime is on this day
-                                        if (seg.startTime < dayStartMs || seg.startTime >= dayEndMs) {
+                                        // Draw segments overlapping this day, clamping midnight-crossing segments to [dayStartMs, dayEndMs]
+                                        if (seg.endTime <= dayStartMs || seg.startTime >= dayEndMs) {
                                             continue
                                         }
                                         
-                                        var startOffset = seg.startTime - sodTime
-                                        var endOffset = seg.endTime - sodTime
+                                        var clampedStart = Math.max(seg.startTime, dayStartMs)
+                                        var clampedEnd = Math.min(seg.endTime, dayEndMs)
+                                        var startOffset = clampedStart - sodTime
+                                        var endOffset = clampedEnd - sodTime
                                         
                                         var x1 = (startOffset - panOffsetMs) / msPerPixel
                                         var x2 = (endOffset - panOffsetMs) / msPerPixel
@@ -3735,6 +4447,30 @@ Window {
                                             var drawX = Math.max(0, x1)
                                             var drawW = Math.max(1, Math.min(width - drawX, x2 - drawX))
                                             ctx.fillRect(drawX, barY, drawW, 6)
+                                        }
+                                    }
+
+                                    if (playbackWindow.showMotionOverlay) {
+                                        var camMotion = rootWindow.playbackMotionCache[cacheKey]
+                                        if (camMotion && camMotion.length > 0) {
+                                            ctx.fillStyle = "#ffe600"
+                                            for (var mk = 0; mk < camMotion.length; mk++) {
+                                                var mSeg = camMotion[mk]
+                                                if (mSeg.endTime <= dayStartMs || mSeg.startTime >= dayEndMs) {
+                                                    continue
+                                                }
+                                                var mClampedStart = Math.max(mSeg.startTime, dayStartMs)
+                                                var mClampedEnd = Math.min(mSeg.endTime, dayEndMs)
+                                                var mStartOffset = mClampedStart - sodTime
+                                                var mEndOffset = mClampedEnd - sodTime
+                                                var mx1 = (mStartOffset - panOffsetMs) / msPerPixel
+                                                var mx2 = (mEndOffset - panOffsetMs) / msPerPixel
+                                                if (mx2 >= 0 && mx1 <= width) {
+                                                    var mDrawX = Math.max(0, mx1)
+                                                    var mDrawW = Math.max(1.5, Math.min(width - mDrawX, mx2 - mDrawX))
+                                                    ctx.fillRect(mDrawX, rowTopY, mDrawW, 2)
+                                                }
+                                            }
                                         }
                                     }
                                 }
@@ -3929,8 +4665,8 @@ Window {
                                  if (pressedButtons & Qt.RightButton && lastMouseX >= 0) {
                                      var dx = mouse.x - lastMouseX
                                      panOffsetMs -= dx * msPerPixel
-                                     normalizePanOffset()
-                                     searchRecordingsForDate(currentDate)
+                                     normalizePanOffset(true)
+                                     panSearchDebounceTimer.restart()
                                      lastMouseX = mouse.x
                                      timeline.requestPaint()
                                  } else if (pressedButtons & Qt.LeftButton && pressX >= 0) {
@@ -3938,8 +4674,11 @@ Window {
                                      if (Math.abs(dxL) > 5 || isPanning) {
                                          isPanning = true
                                          panOffsetMs = pressPanOffsetMs - dxL * msPerPixel
-                                         normalizePanOffset()
-                                         searchRecordingsForDate(currentDate)
+                                         var panShift = normalizePanOffset(true)
+                                         if (panShift !== 0) {
+                                             pressPanOffsetMs += panShift
+                                         }
+                                         panSearchDebounceTimer.restart()
                                          timeline.requestPaint()
                                      }
                                  }
@@ -3956,12 +4695,19 @@ Window {
                                          
                                          playAtTime(currentDate, clickedMs)
                                          autoFollowEnabled = true
+                                     } else if (isDrag && panSearchDebounceTimer.running) {
+                                         panSearchDebounceTimer.stop()
+                                         searchRecordingsForDate(currentDate)
                                      }
                                      isPanning = false
                                      pressX = -1
                                  }
                                  if (mouse.button === Qt.RightButton) {
                                      lastMouseX = -1
+                                     if (panSearchDebounceTimer.running) {
+                                         panSearchDebounceTimer.stop()
+                                         searchRecordingsForDate(currentDate)
+                                     }
                                  }
                              }
 
@@ -3979,8 +4725,8 @@ Window {
                                  
                                  var newMsPerPixel = (zoomHours * 3600000) / width
                                  panOffsetMs = msAtMouse - (wheel.x * newMsPerPixel)
-                                 normalizePanOffset()
-                                 searchRecordingsForDate(currentDate)
+                                 normalizePanOffset(true)
+                                 panSearchDebounceTimer.restart()
                                  timeline.requestPaint()
                                  wheel.accepted = true
                              }

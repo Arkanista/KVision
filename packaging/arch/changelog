@@ -1,3 +1,11 @@
+3.0.0
+  * Classic Motion Detection Markers (#ffe600) on Archive & Quick Playback timelines with toolbar toggle and disabled-channel cache
+  * Archive Sidebar Active-Motion Tile Badges & Recorder Header Retention Pills (with full-date tooltip)
+  * Color-Coded Multi-Camera Archive Viewports, Calendar Colored Dots & Calendar Header Retention Info
+  * Redesigned Recording Download Dialog with quick duration presets, aligned path fields, and unified CctvButton styling
+  * Faster Timeline & Calendar Loading (dailyDistribution, SDK MRD, byQuickSearch=1) and seamless multi-camera midnight panning
+  * High-contrast Quick Playback close button, top-level Language section in UI Settings, and permanent English fallback translator
+
 2.9.0
   * Drag & Drop camera swapping in Live View grid
   * Drag & Drop cameras from Recorder and Camera Search windows to Live View

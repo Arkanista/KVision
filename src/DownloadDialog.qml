@@ -1,7 +1,6 @@
 import QtQuick 2.12
 import QtQuick.Controls 2.12
 import QtQuick.Layouts 1.12
-import QtQuick.Dialogs 1.2
 import CCTV_Viewer.Hikvision 1.0
 import CCTV_Viewer.Utils 1.0
 import CCTV_Viewer.Core 1.0
@@ -9,13 +8,17 @@ import CCTV_Viewer.Themes 1.0
 import Qt.labs.platform 1.1 as Platform
 
 
-Popup {
+Dialog {
     id: downloadDialog
     modal: true
     focus: true
     anchors.centerIn: parent
-    width: 1200
-    height: 550
+    width: parent ? Math.min(1020, Math.max(780, parent.width - 60)) : 1020
+    height: parent ? Math.min(600, Math.max(460, parent.height - 60)) : 600
+    leftPadding: 16
+    rightPadding: 16
+    topPadding: 14
+    bottomPadding: 14
     closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
     
     signal downloadStarted()
@@ -33,9 +36,67 @@ Popup {
     // Multi-camera properties
     property var activeCamerasList: []
     property int activeCameraIndex: -1
+    property int enabledCount: 0
 
-    ListModel {
-        id: downloadModel
+    function updateCounts() {
+        var count = 0;
+        for (var i = 0; i < downloadModel.count; i++) {
+            if (downloadModel.get(i).downloadEnabled) {
+                count++;
+            }
+        }
+        enabledCount = count;
+    }
+
+    function setAllCamerasEnabled(enabledVal) {
+        if (isAnyDownloading()) return;
+        for (var i = 0; i < downloadModel.count; i++) {
+            downloadModel.setProperty(i, "downloadEnabled", !!enabledVal);
+        }
+        updateCounts();
+    }
+
+    function applyDurationPreset(minutes) {
+        if (isAnyDownloading()) return;
+        if (!validateDate(startDateField.text) || !validateTime(startTimeField.text)) {
+            return;
+        }
+        var startDt = getStartDateTime();
+        var endDt = new Date(startDt.getTime() + minutes * 60000);
+        endDate = endDt;
+        endDateField.text = Qt.formatDateTime(endDt, "dd.MM.yyyy");
+        endTimeField.text = Qt.formatDateTime(endDt, "HH:mm:ss");
+        endDateField.hasError = false;
+        endDateField.customErrorText = "";
+        endDateField.forceShow = false;
+        endTimeField.hasError = false;
+        endTimeField.customErrorText = "";
+        endTimeField.forceShow = false;
+    }
+
+    readonly property int currentDurationMinutes: {
+        var sd = startDateField.text;
+        var st = startTimeField.text;
+        var ed = endDateField.text;
+        var et = endTimeField.text;
+        if (!validateDate(sd) || !validateTime(st) || !validateDate(ed) || !validateTime(et)) {
+            return -1;
+        }
+        var sDt = getStartDateTime();
+        var eDt = getEndDateTime();
+        var diffMs = eDt.getTime() - sDt.getTime();
+        if (diffMs <= 0) return -1;
+        return Math.round(diffMs / 60000);
+    }
+
+    readonly property string durationDisplayText: {
+        var mins = currentDurationMinutes;
+        if (mins < 0) return "—";
+        var h = Math.floor(mins / 60);
+        var m = mins % 60;
+        if (h > 0 && m > 0) return h + "h " + (m < 10 ? "0" + m : m) + "m";
+        if (h > 0) return h + "h";
+        return m + "m";
     }
 
     property bool hasValidationErrors: {
@@ -125,13 +186,230 @@ Popup {
         return timeRegex.test(text);
     }
 
+    onOpened: {
+        var baseDate = targetDate || new Date()
+        
+        startDate = new Date(baseDate)
+        startDate.setHours(0, 0, 0, 0)
+        
+        endDate = new Date(baseDate)
+        endDate.setHours(23, 59, 59, 0)
+        
+        startDateField.text = Qt.formatDateTime(startDate, "dd.MM.yyyy")
+        endDateField.text = Qt.formatDateTime(endDate, "dd.MM.yyyy")
+        startTimeField.text = "00:00:00"
+        endTimeField.text = "01:00:00"
+
+        downloadModel.clear();
+        for (var i = 0; i < activeCamerasList.length; i++) {
+            var cam = activeCamerasList[i];
+            if (!cam) continue;
+            
+            var d = Qt.formatDateTime(startDate, "yyyy-MM-dd");
+            var cleanRecName = cam.recorderName || "";
+            // Strip IPv4 and IPv6 addresses
+            cleanRecName = cleanRecName.replace(/\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/g, "");
+            cleanRecName = cleanRecName.replace(/([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}/g, "");
+            cleanRecName = cleanRecName.trim().replace(/^[_-\s]+|[_-\s]+$/g, "");
+            
+            var filename = "";
+            if (cleanRecName !== "") {
+                filename = cleanRecName + "_" + cam.channelId + "_" + cam.cameraName + "_" + d + ".mp4";
+            } else {
+                filename = cam.channelId + "_" + cam.cameraName + "_" + d + ".mp4";
+            }
+            filename = filename.replace(/ /g, "_").replace(/[^a-zA-Z0-9_\-\.]/g, "");
+            
+            var moviesPath = "";
+            if (typeof rootWindow !== "undefined" && rootWindow.generalSettings && rootWindow.generalSettings.videoPath !== "") {
+                moviesPath = Context.sanitizePlatformPath(rootWindow.generalSettings.videoPath, Context.defaultMoviesPath());
+            } else {
+                moviesPath = Context.defaultMoviesPath();
+            }
+            var defaultSavePath = moviesPath + "/" + filename;
+            
+            var slotColors = ["#00f5d4", "#e0aaff", "#70e000", "#ff5c8a"];
+            var camColor = cam.slotColor ? cam.slotColor : slotColors[i % slotColors.length];
+
+            downloadModel.append({
+                "cameraIndex": i,
+                "cameraName": cam.cameraName,
+                "channelId": cam.channelId,
+                "ip": cam.ip,
+                "port": cam.port || 8000,
+                "username": cam.username,
+                "password": cam.password,
+                "recorderName": cam.recorderName || "",
+                "slotColor": camColor,
+                "savePath": defaultSavePath,
+                "downloadEnabled": true,
+                "progress": 0,
+                "overallProgress": 0,
+                "isDownloading": false,
+                "statusText": "",
+                "downloadSuccess": false,
+                "downloadFailed": false
+            });
+        }
+        updateCounts();
+    }
+    
+    onClosed: {
+        stopAllDownloads()
+    }
+
+    function isAnyDownloading() {
+        for (var i = 0; i < downloadModel.count; i++) {
+            if (downloadModel.get(i).isDownloading) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function isAnyEnabled() {
+        for (var i = 0; i < downloadModel.count; i++) {
+            if (downloadModel.get(i).downloadEnabled) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function stopAllDownloads() {
+        for (var i = 0; i < cameraRepeater.count; i++) {
+            var delegateItem = cameraRepeater.itemAt(i);
+            if (delegateItem && downloadModel.get(i).isDownloading) {
+                delegateItem.stopRowDownload();
+            }
+        }
+    }
+
+    function getStartDateTime() {
+        var partsDateStart = startDateField.text.split(".")
+        var start = new Date()
+        if (partsDateStart.length === 3) {
+            start.setFullYear(parseInt(partsDateStart[2]), parseInt(partsDateStart[1])-1, parseInt(partsDateStart[0]))
+        }
+        var partsStart = startTimeField.text.split(/[:\.]/)
+        start.setHours(parseInt(partsStart[0]||"0"), parseInt(partsStart[1]||"0"), parseInt(partsStart[2]||"0"), 0)
+        return start
+    }
+    
+    function getEndDateTime() {
+        var partsDateEnd = endDateField.text.split(".")
+        var end = new Date()
+        if (partsDateEnd.length === 3) {
+            end.setFullYear(parseInt(partsDateEnd[2]), parseInt(partsDateEnd[1])-1, parseInt(partsDateEnd[0]))
+        }
+        var partsEnd = endTimeField.text.split(/[:\.]/)
+        end.setHours(parseInt(partsEnd[0]||"23"), parseInt(partsEnd[1]||"59"), parseInt(partsEnd[2]||"59"), 0)
+        return end
+    }
+
     background: Rectangle {
-        color: "#1e2227"
-        border.color: "#30363d"
+        color: "#1c242c"
+        border.color: "#2a3540"
+        border.width: 1
         radius: 8
     }
 
-    Popup {
+    header: Rectangle {
+        color: "#0f151b"
+        height: 48
+        implicitHeight: 48
+        radius: 8
+        border.color: "#2a3540"
+        border.width: 1
+
+        Rectangle {
+            anchors.bottom: parent.bottom
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.leftMargin: 1
+            anchors.rightMargin: 1
+            height: 8
+            color: "#0f151b"
+        }
+
+        Rectangle {
+            anchors.bottom: parent.bottom
+            width: parent.width
+            height: 1
+            color: "#2a3540"
+        }
+
+        RowLayout {
+            anchors.fill: parent
+            anchors.leftMargin: 16
+            anchors.rightMargin: 12
+            spacing: 10
+
+            Rectangle {
+                width: 28
+                height: 28
+                radius: 6
+                color: "#1f00f5d4"
+                border.color: "#5900f5d4"
+                border.width: 1
+                Layout.alignment: Qt.AlignVCenter
+
+                Image {
+                    anchors.centerIn: parent
+                    width: 14
+                    height: 14
+                    sourceSize: Qt.size(14, 14)
+                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'></path><polyline points='7 10 12 15 17 10'></polyline><line x1='12' y1='15' x2='12' y2='3'></line></svg>"
+                }
+            }
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 1
+                Layout.alignment: Qt.AlignVCenter
+
+                Text {
+                    text: qsTr("LNG_00034")
+                    color: "#00f5d4"
+                    font.pixelSize: 13
+                    font.bold: true
+                    elide: Text.ElideRight
+                    Layout.fillWidth: true
+                }
+
+                Text {
+                    text: qsTr("LNG_00727")
+                    color: "#8898a6"
+                    font.pixelSize: 10
+                    elide: Text.ElideRight
+                    Layout.fillWidth: true
+                }
+            }
+
+            CctvButton {
+                id: headerCloseBtn
+                focusPolicy: Qt.NoFocus
+                isMini: true
+                isTransparent: true
+                iconSource: {
+                    var colorStr = hovered ? "%23ff5c5c" : "%238898a6";
+                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='6' x2='6' y2='18'></line><line x1='6' y1='6' x2='18' y2='18'></line></svg>";
+                }
+                onClicked: downloadDialog.close()
+                ToolTip.delay: Compact.toolTipDelay
+                ToolTip.timeout: Compact.toolTipTimeout
+                ToolTip.visible: hovered
+                ToolTip.text: qsTr("LNG_00023")
+            }
+        }
+    }
+
+    contentItem: Item {
+        ListModel {
+            id: downloadModel
+        }
+
+        Popup {
         id: calendarPopup
         width: 320
         height: 380
@@ -141,7 +419,7 @@ Popup {
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
         background: Rectangle { 
             color: "#151d24"
-            border.color: "#ff7a00"
+            border.color: "#00f5d4"
             border.width: 1
             radius: 6
         }
@@ -665,624 +943,910 @@ Popup {
         }
     }
 
-    onOpened: {
-        var baseDate = targetDate || new Date()
-        
-        startDate = new Date(baseDate)
-        startDate.setHours(0, 0, 0, 0)
-        
-        endDate = new Date(baseDate)
-        endDate.setHours(23, 59, 59, 0)
-        
-        startDateField.text = Qt.formatDateTime(startDate, "dd.MM.yyyy")
-        endDateField.text = Qt.formatDateTime(endDate, "dd.MM.yyyy")
-        startTimeField.text = "00:00:00"
-        endTimeField.text = "01:00:00"
+        ColumnLayout {
+            anchors.fill: parent
+            spacing: 12
 
-        downloadModel.clear();
-        for (var i = 0; i < activeCamerasList.length; i++) {
-            var cam = activeCamerasList[i];
-            if (!cam) continue;
-            
-            var d = Qt.formatDateTime(startDate, "yyyy-MM-dd");
-            var cleanRecName = cam.recorderName || "";
-            // Strip IPv4 and IPv6 addresses
-            cleanRecName = cleanRecName.replace(/\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/g, "");
-            cleanRecName = cleanRecName.replace(/([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}/g, "");
-            cleanRecName = cleanRecName.trim().replace(/^[_-\s]+|[_-\s]+$/g, "");
-            
-            var filename = "";
-            if (cleanRecName !== "") {
-                filename = cleanRecName + "_" + cam.channelId + "_" + cam.cameraName + "_" + d + ".mp4";
-            } else {
-                filename = cam.channelId + "_" + cam.cameraName + "_" + d + ".mp4";
-            }
-            filename = filename.replace(/ /g, "_").replace(/[^a-zA-Z0-9_\-\.]/g, "");
-            
-            var moviesPath = "";
-            if (typeof rootWindow !== "undefined" && rootWindow.generalSettings && rootWindow.generalSettings.videoPath !== "") {
-                moviesPath = Context.sanitizePlatformPath(rootWindow.generalSettings.videoPath, Context.defaultMoviesPath());
-            } else {
-                moviesPath = Context.defaultMoviesPath();
-            }
-            var defaultSavePath = moviesPath + "/" + filename;
-            
-            downloadModel.append({
-                "cameraIndex": i,
-                "cameraName": cam.cameraName,
-                "channelId": cam.channelId,
-                "ip": cam.ip,
-                "port": cam.port || 8000,
-                "username": cam.username,
-                "password": cam.password,
-                "recorderName": cam.recorderName,
-                "savePath": defaultSavePath,
-                "downloadEnabled": true,
-                "progress": 0,
-                "overallProgress": 0,
-                "isDownloading": false,
-                "statusText": "",
-                "downloadSuccess": false
-            });
-        }
-    }
-    
-    onClosed: {
-        stopAllDownloads()
-    }
-
-    function isAnyDownloading() {
-        for (var i = 0; i < downloadModel.count; i++) {
-            if (downloadModel.get(i).isDownloading) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    function isAnyEnabled() {
-        for (var i = 0; i < downloadModel.count; i++) {
-            if (downloadModel.get(i).downloadEnabled) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    function stopAllDownloads() {
-        for (var i = 0; i < cameraRepeater.count; i++) {
-            var delegateItem = cameraRepeater.itemAt(i);
-            if (delegateItem && downloadModel.get(i).isDownloading) {
-                delegateItem.stopRowDownload();
-            }
-        }
-    }
-
-    function getStartDateTime() {
-        var partsDateStart = startDateField.text.split(".")
-        var start = new Date()
-        if (partsDateStart.length === 3) {
-            start.setFullYear(parseInt(partsDateStart[2]), parseInt(partsDateStart[1])-1, parseInt(partsDateStart[0]))
-        }
-        var partsStart = startTimeField.text.split(/[:\.]/)
-        start.setHours(parseInt(partsStart[0]||"0"), parseInt(partsStart[1]||"0"), parseInt(partsStart[2]||"0"), 0)
-        return start
-    }
-    
-    function getEndDateTime() {
-        var partsDateEnd = endDateField.text.split(".")
-        var end = new Date()
-        if (partsDateEnd.length === 3) {
-            end.setFullYear(parseInt(partsDateEnd[2]), parseInt(partsDateEnd[1])-1, parseInt(partsDateEnd[0]))
-        }
-        var partsEnd = endTimeField.text.split(/[:\.]/)
-        end.setHours(parseInt(partsEnd[0]||"23"), parseInt(partsEnd[1]||"59"), parseInt(partsEnd[2]||"59"), 0)
-        return end
-    }
-
-    ColumnLayout {
-        anchors.fill: parent
-        anchors.margins: 20
-        spacing: 15
-
-        Text {
-            text: qsTr("LNG_00034")
-            color: "white"
-            font.pixelSize: 18
-            font.bold: true
-            Layout.fillWidth: true
-        }
-
-        GridLayout {
-            columns: 4
-            rowSpacing: 10
-            columnSpacing: 10
-            Layout.fillWidth: true
-
-            Text { text: qsTr("LNG_00033"); color: "white"; Layout.alignment: Qt.AlignVCenter }
-            RowLayout {
-                spacing: 2
-                Layout.preferredWidth: 150
-                Layout.fillWidth: false
-                TextField {
-                    id: startDateField
-                    Layout.fillWidth: true
-                    selectByMouse: true
-                    palette.highlight: "#00f5d4"
-                    palette.highlightedText: "#000000"
-                    enabled: !downloadDialog.isAnyDownloading()
-                    
-                    property bool hasError: false
-                    property bool forceShow: false
-                    property string customErrorText: ""
-                    onTextChanged: {
-                        forceShow = false
-                        customErrorText = ""
-                        if (text.length === 10) {
-                            hasError = !downloadDialog.validateDate(text)
-                        } else if (text.length > 10) {
-                            hasError = true
-                        } else {
-                            hasError = false
-                        }
-                    }
-                    onActiveFocusChanged: {
-                        if (!activeFocus) {
-                            hasError = !downloadDialog.validateDate(text)
-                        }
-                    }
-                    
-                    background: Rectangle {
-                        color: startDateField.palette.base
-                        radius: Compact.radius
-                        border.color: startDateField.hasError ? "#ff3333" : (startDateField.activeFocus ? startDateField.palette.highlight : startDateField.palette.mid)
-                        border.width: startDateField.activeFocus || startDateField.hasError ? 2 : 1
-                    }
-                    
-                    ToolTip {
-                        id: startDateFieldTip
-                        visible: startDateField.hasError && (startDateField.hovered || startDateField.activeFocus || startDateField.forceShow)
-                        text: startDateField.customErrorText !== "" ? startDateField.customErrorText : qsTr("LNG_00031")
-                        delay: 0
-                        timeout: 5000
-                        background: Rectangle {
-                            color: "#3a1c1e"
-                            border.color: "#ff3333"
-                            radius: Compact.radius
-                        }
-                        contentItem: Text {
-                            text: startDateFieldTip.text
-                            color: "white"
-                            font.bold: true
-                            font.pixelSize: 11
-                            wrapMode: Text.Wrap
-                        }
-                    }
-                }
-                CctvButton {
-                    iconSource: {
-                        var colorStr = hovered ? "%2300f5d4" : "%23ffffff"
-                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2' ry='2'></rect><line x1='16' y1='2' x2='16' y2='6'></line><line x1='8' y1='2' x2='8' y2='6'></line><line x1='3' y1='10' x2='21' y2='10'></line><path d='M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01'></path></svg>"
-                    }
-                    isSmall: true
-                    Layout.preferredWidth: 30
-                    enabled: !downloadDialog.isAnyDownloading()
-                    onClicked: {
-                        isSelectingStart = true
-                        var parts = startDateField.text.split(".")
-                        if (parts.length === 3) {
-                            startDate.setFullYear(parseInt(parts[2]), parseInt(parts[1])-1, parseInt(parts[0]))
-                        }
-                        calendarPopup.viewYear = startDate.getFullYear()
-                        calendarPopup.viewMonth = startDate.getMonth()
-                        calendarPopup.updateDaysModel()
-                        calendarPopup.open()
-                    }
-                }
-            }
-            RowLayout {
-                spacing: 2
-                Layout.preferredWidth: 130
-                Layout.fillWidth: false
-                TextField {
-                    id: startTimeField
-                    Layout.fillWidth: true
-                    selectByMouse: true
-                    palette.highlight: "#00f5d4"
-                    palette.highlightedText: "#000000"
-                    enabled: !downloadDialog.isAnyDownloading()
-                    
-                    property bool hasError: false
-                    property bool forceShow: false
-                    property string customErrorText: ""
-                    onTextChanged: {
-                        forceShow = false
-                        customErrorText = ""
-                        if (text.length === 8) {
-                            hasError = !downloadDialog.validateTime(text)
-                        } else if (text.length > 8) {
-                            hasError = true
-                        } else {
-                            hasError = false
-                        }
-                    }
-                    onActiveFocusChanged: {
-                        if (!activeFocus) {
-                            hasError = !downloadDialog.validateTime(text)
-                        }
-                    }
-                    
-                    background: Rectangle {
-                        color: startTimeField.palette.base
-                        radius: Compact.radius
-                        border.color: startTimeField.hasError ? "#ff3333" : (startTimeField.activeFocus ? startTimeField.palette.highlight : startTimeField.palette.mid)
-                        border.width: startTimeField.activeFocus || startTimeField.hasError ? 2 : 1
-                    }
-                    
-                    ToolTip {
-                        id: startTimeFieldTip
-                        visible: startTimeField.hasError && (startTimeField.hovered || startTimeField.activeFocus || startTimeField.forceShow)
-                        text: startTimeField.customErrorText !== "" ? startTimeField.customErrorText : qsTr("LNG_00030")
-                        delay: 0
-                        timeout: 5000
-                        background: Rectangle {
-                            color: "#3a1c1e"
-                            border.color: "#ff3333"
-                            radius: Compact.radius
-                        }
-                        contentItem: Text {
-                            text: startTimeFieldTip.text
-                            color: "white"
-                            font.bold: true
-                            font.pixelSize: 11
-                            wrapMode: Text.Wrap
-                        }
-                    }
-                }
-                CctvButton {
-                    iconSource: {
-                        var colorStr = hovered ? "%2300f5d4" : "%23ffffff"
-                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg>"
-                    }
-                    isSmall: true
-                    Layout.preferredWidth: 30
-                    enabled: !downloadDialog.isAnyDownloading()
-                    onClicked: {
-                        timePickerPopup.openTimePicker(startTimeField)
-                    }
-                }
-            }
-            Item {
+            // 1. Time Range Section Frame
+            Rectangle {
                 Layout.fillWidth: true
-            }
+                implicitHeight: timeCardCol.implicitHeight + 20
+                color: "#0f151b"
+                border.color: "#2a3540"
+                border.width: 1
+                radius: 6
 
-            Text { text: qsTr("LNG_00032"); color: "white"; Layout.alignment: Qt.AlignVCenter }
-            RowLayout {
-                spacing: 2
-                Layout.preferredWidth: 150
-                Layout.fillWidth: false
-                TextField {
-                    id: endDateField
-                    Layout.fillWidth: true
-                    selectByMouse: true
-                    palette.highlight: "#00f5d4"
-                    palette.highlightedText: "#000000"
-                    enabled: !downloadDialog.isAnyDownloading()
-                    
-                    property bool hasError: false
-                    property bool forceShow: false
-                    property string customErrorText: ""
-                    onTextChanged: {
-                        forceShow = false
-                        customErrorText = ""
-                        if (text.length === 10) {
-                            hasError = !downloadDialog.validateDate(text)
-                        } else if (text.length > 10) {
-                            hasError = true
-                        } else {
-                            hasError = false
-                        }
+                ColumnLayout {
+                    id: timeCardCol
+                    anchors {
+                        left: parent.left
+                        right: parent.right
+                        top: parent.top
+                        margins: 10
                     }
-                    onActiveFocusChanged: {
-                        if (!activeFocus) {
-                            hasError = !downloadDialog.validateDate(text)
-                        }
-                    }
-                    
-                    background: Rectangle {
-                        color: endDateField.palette.base
-                        radius: Compact.radius
-                        border.color: endDateField.hasError ? "#ff3333" : (endDateField.activeFocus ? endDateField.palette.highlight : endDateField.palette.mid)
-                        border.width: endDateField.activeFocus || endDateField.hasError ? 2 : 1
-                    }
-                    
-                    ToolTip {
-                        id: endDateFieldTip
-                        visible: endDateField.hasError && (endDateField.hovered || endDateField.activeFocus || endDateField.forceShow)
-                        text: endDateField.customErrorText !== "" ? endDateField.customErrorText : qsTr("LNG_00031")
-                        delay: 0
-                        timeout: 5000
-                        background: Rectangle {
-                            color: "#3a1c1e"
-                            border.color: "#ff3333"
-                            radius: Compact.radius
-                        }
-                        contentItem: Text {
-                            text: endDateFieldTip.text
-                            color: "white"
-                            font.bold: true
-                            font.pixelSize: 11
-                            wrapMode: Text.Wrap
-                        }
-                    }
-                }
-                CctvButton {
-                    iconSource: {
-                        var colorStr = hovered ? "%2300f5d4" : "%23ffffff"
-                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2' ry='2'></rect><line x1='16' y1='2' x2='16' y2='6'></line><line x1='8' y1='2' x2='8' y2='6'></line><line x1='3' y1='10' x2='21' y2='10'></line><path d='M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01'></path></svg>"
-                    }
-                    isSmall: true
-                    Layout.preferredWidth: 30
-                    enabled: !downloadDialog.isAnyDownloading()
-                    onClicked: {
-                        isSelectingStart = false
-                        var parts = endDateField.text.split(".")
-                        if (parts.length === 3) {
-                            endDate.setFullYear(parseInt(parts[2]), parseInt(parts[1])-1, parseInt(parts[0]))
-                        }
-                        calendarPopup.viewYear = endDate.getFullYear()
-                        calendarPopup.viewMonth = endDate.getMonth()
-                        calendarPopup.updateDaysModel()
-                        calendarPopup.open()
-                    }
-                }
-            }
-            RowLayout {
-                spacing: 2
-                Layout.preferredWidth: 130
-                Layout.fillWidth: false
-                TextField {
-                    id: endTimeField
-                    Layout.fillWidth: true
-                    selectByMouse: true
-                    palette.highlight: "#00f5d4"
-                    palette.highlightedText: "#000000"
-                    enabled: !downloadDialog.isAnyDownloading()
-                    
-                    property bool hasError: false
-                    property bool forceShow: false
-                    property string customErrorText: ""
-                    onTextChanged: {
-                        forceShow = false
-                        customErrorText = ""
-                        if (text.length === 8) {
-                            hasError = !downloadDialog.validateTime(text)
-                        } else if (text.length > 8) {
-                            hasError = true
-                        } else {
-                            hasError = false
-                        }
-                    }
-                    onActiveFocusChanged: {
-                        if (!activeFocus) {
-                            hasError = !downloadDialog.validateTime(text)
-                        }
-                    }
-                    
-                    background: Rectangle {
-                        color: endTimeField.palette.base
-                        radius: Compact.radius
-                        border.color: endTimeField.hasError ? "#ff3333" : (endTimeField.activeFocus ? endTimeField.palette.highlight : endTimeField.palette.mid)
-                        border.width: endTimeField.activeFocus || endTimeField.hasError ? 2 : 1
-                    }
-                    
-                    ToolTip {
-                        id: endTimeFieldTip
-                        visible: endTimeField.hasError && (endTimeField.hovered || endTimeField.activeFocus || endTimeField.forceShow)
-                        text: endTimeField.customErrorText !== "" ? endTimeField.customErrorText : qsTr("LNG_00030")
-                        delay: 0
-                        timeout: 5000
-                        background: Rectangle {
-                            color: "#3a1c1e"
-                            border.color: "#ff3333"
-                            radius: Compact.radius
-                        }
-                        contentItem: Text {
-                            text: endTimeFieldTip.text
-                            color: "white"
-                            font.bold: true
-                            font.pixelSize: 11
-                            wrapMode: Text.Wrap
-                        }
-                    }
-                }
-                CctvButton {
-                    iconSource: {
-                        var colorStr = hovered ? "%2300f5d4" : "%23ffffff"
-                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg>"
-                    }
-                    isSmall: true
-                    Layout.preferredWidth: 30
-                    enabled: !downloadDialog.isAnyDownloading()
-                    onClicked: {
-                        timePickerPopup.openTimePicker(endTimeField)
-                    }
-                }
-            }
-            Item {
-                Layout.fillWidth: true
-            }
-        }
-          // Cameras List inside a scrollable view with a fixed height layout
-        ScrollView {
-            id: cameraScroll
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            clip: true
+                    spacing: 10
 
-            ColumnLayout {
-                id: scrollColumn
-                width: cameraScroll.width - 16
-                spacing: 12
-                
-                Repeater {
-                    id: cameraRepeater
-                    model: downloadModel
-                    
-                    delegate: ColumnLayout {
-                        id: rowLayout
+                    RowLayout {
                         Layout.fillWidth: true
-                        spacing: 4
-                        
-                        HikvisionDownloader {
-                            id: rowDownloader
-                            onStatusTextChanged: {
-                                if (rowDownloader.statusText !== "") {
-                                    if (rowDownloader.isDownloading && rowDownloader.isConverting) {
-                                        model.statusText = rowDownloader.statusText + " (" + rowDownloader.overallProgress + "%)"
-                                    } else {
-                                        model.statusText = rowDownloader.statusText
-                                    }
-                                }
-                            }
-                            onProgressChanged: {
-                                model.progress = rowDownloader.overallProgress
-                                if (rowDownloader.isDownloading) {
-                                    if (rowDownloader.isConverting) {
-                                        model.statusText = rowDownloader.statusText + " (" + rowDownloader.overallProgress + "%)"
-                                    } else if (rowDownloader.statusText !== "") {
-                                        model.statusText = rowDownloader.statusText + " " + rowDownloader.progress + "% (" + qsTr("LNG_00029") + " " + rowDownloader.overallProgress + "%)"
-                                    } else {
-                                        model.statusText = qsTr("LNG_00028") + " " + rowDownloader.overallProgress + "%"
-                                    }
-                                }
-                            }
-                            onDownloadFinished: {
-                                model.isDownloading = false
-                                if (success) {
-                                    model.statusText = message
-                                    model.downloadSuccess = true
-                                } else {
-                                    model.statusText = qsTr("LNG_00027") + " " + message
-                                }
-                            }
+                        spacing: 8
+
+                        Rectangle {
+                            width: 3
+                            height: 14
+                            radius: 1.5
+                            color: "#00f5d4"
+                            Layout.alignment: Qt.AlignVCenter
                         }
-                        
-                        function startRowDownload(recInfo, startDt, endDt) {
-                            model.downloadSuccess = false
-                            model.isDownloading = true
-                            model.statusText = qsTr("LNG_00026")
-                            rowDownloader.startDownload(recInfo, model.channelId, startDt, endDt, model.savePath)
+
+                        Text {
+                            text: qsTr("LNG_00728").toUpperCase()
+                            color: "#00f5d4"
+                            font.pixelSize: 11
+                            font.bold: true
+                            Layout.alignment: Qt.AlignVCenter
                         }
-                        
-                        function stopRowDownload() {
-                            rowDownloader.stopDownload()
-                            model.isDownloading = false
-                            model.downloadSuccess = false
-                            model.statusText = qsTr("LNG_00025")
-                        }
-                        
-                        RowLayout {
-                            Layout.fillWidth: true
-                            spacing: 10
-                            
-                            CheckBox {
-                                checked: model.downloadEnabled
-                                onCheckedChanged: model.downloadEnabled = checked
+
+                        Item { Layout.fillWidth: true }
+
+                        Repeater {
+                            model: [
+                                { "mins": 15, "label": "+15m" },
+                                { "mins": 30, "label": "+30m" },
+                                { "mins": 60, "label": "+1h" },
+                                { "mins": 120, "label": "+2h" }
+                            ]
+                            delegate: CctvButton {
+                                text: modelData.label
+                                isMini: true
+                                isCeladon: downloadDialog.currentDurationMinutes === modelData.mins
                                 enabled: !downloadDialog.isAnyDownloading()
+                                focusPolicy: Qt.NoFocus
+                                onClicked: downloadDialog.applyDurationPreset(modelData.mins)
                             }
-                            
-                            Text {
-                                text: model.cameraName
-                                color: "white"
-                                font.bold: true
-                                Layout.preferredWidth: 180
-                                elide: Text.ElideRight
-                            }
-                            
-                            TextField {
-                                id: savePathInput
-                                Layout.fillWidth: true
-                                enabled: model.downloadEnabled && !downloadDialog.isAnyDownloading()
-                                selectByMouse: true
-                                palette.highlight: "#00f5d4"
-                                palette.highlightedText: "#000000"
-                                onTextEdited: model.savePath = text
-     
-                                Binding {
-                                    target: savePathInput
-                                    property: "text"
-                                    value: model.savePath
-                                    when: !savePathInput.activeFocus
+                        }
+
+                        Rectangle {
+                            implicitHeight: 24
+                            implicitWidth: durationRow.implicitWidth + 16
+                            radius: 12
+                            color: "#24ff7a00"
+                            border.color: "#66ff7a00"
+                            border.width: 1
+                            Layout.alignment: Qt.AlignVCenter
+
+                            RowLayout {
+                                id: durationRow
+                                anchors.centerIn: parent
+                                spacing: 5
+
+                                Image {
+                                    width: 11
+                                    height: 11
+                                    sourceSize: Qt.size(11, 11)
+                                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffab5c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg>"
                                 }
-                            }
-                            
-                            CctvButton {
-                                text: "..."
-                                Layout.preferredWidth: 36
-                                enabled: model.downloadEnabled && !downloadDialog.isAnyDownloading()
-                                onClicked: {
-                                    var p = model.savePath
-                                    activeCameraIndex = index
-                                    fileDialog.currentFile = p.indexOf("file://") === 0 ? p : Context.pathToUrl(p)
-                                    fileDialog.open()
+
+                                Text {
+                                    text: qsTr("LNG_00729") + " " + downloadDialog.durationDisplayText
+                                    color: "#ffab5c"
+                                    font.pixelSize: 11
+                                    font.bold: true
                                 }
                             }
                         }
-                        
-                        RowLayout {
+                    }
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 10
+
+                        // START sub-card
+                        Rectangle {
                             Layout.fillWidth: true
-                            Layout.leftMargin: 40
-                            visible: model.isDownloading || model.statusText !== ""
-                            
-                            Item {
-                                Layout.fillWidth: true
-                                implicitHeight: 18
-                                
-                                ProgressBar {
-                                    id: bar
-                                    anchors.fill: parent
-                                    from: 0
-                                    to: 100
-                                    value: model.progress
-                                    visible: model.isDownloading
-                                    
-                                    background: Rectangle {
-                                        implicitWidth: 200
-                                        implicitHeight: 18
-                                        color: "#282c34"
-                                        radius: 4
+                            implicitHeight: startSubCol.implicitHeight + 20
+                            color: "#1c242c"
+                            border.color: "#2a3540"
+                            border.width: 1
+                            radius: 6
+
+                            ColumnLayout {
+                                id: startSubCol
+                                anchors {
+                                    left: parent.left
+                                    right: parent.right
+                                    top: parent.top
+                                    margins: 10
+                                }
+                                spacing: 8
+
+                                RowLayout {
+                                    spacing: 6
+                                    Rectangle {
+                                        width: 7
+                                        height: 7
+                                        radius: 3.5
+                                        color: "#00f5d4"
+                                        Layout.alignment: Qt.AlignVCenter
                                     }
-                                    contentItem: Item {
-                                        implicitWidth: 200
-                                        implicitHeight: 18
-                                        Rectangle {
-                                            width: bar.visualPosition * parent.width
-                                            height: parent.height
-                                            radius: 4
-                                            color: "#00f5d4"
+                                    Text {
+                                        text: qsTr("LNG_00033")
+                                        color: "#c9d6e2"
+                                        font.pixelSize: 11
+                                        font.bold: true
+                                    }
+                                }
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 8
+
+                                    RowLayout {
+                                        Layout.fillWidth: true
+                                        spacing: 4
+                                        TextField {
+                                            id: startDateField
+                                            Layout.fillWidth: true
+                                            implicitHeight: 30
+                                            color: "#ffffff"
+                                            font.pixelSize: 12
+                                            selectByMouse: true
+                                            palette.highlight: "#00f5d4"
+                                            palette.highlightedText: "#000000"
+                                            enabled: !downloadDialog.isAnyDownloading()
+
+                                            property bool hasError: false
+                                            property bool forceShow: false
+                                            property string customErrorText: ""
+                                            onTextChanged: {
+                                                forceShow = false
+                                                customErrorText = ""
+                                                if (text.length === 10) {
+                                                    hasError = !downloadDialog.validateDate(text)
+                                                } else if (text.length > 10) {
+                                                    hasError = true
+                                                } else {
+                                                    hasError = false
+                                                }
+                                            }
+                                            onActiveFocusChanged: {
+                                                if (!activeFocus) {
+                                                    hasError = !downloadDialog.validateDate(text)
+                                                }
+                                            }
+
+                                            background: Rectangle {
+                                                color: "#0b1016"
+                                                radius: Compact.radius
+                                                border.color: startDateField.hasError ? "#ff3333" : (startDateField.activeFocus ? "#00f5d4" : "#2a3744")
+                                                border.width: startDateField.activeFocus || startDateField.hasError ? 2 : 1
+                                            }
+
+                                            ToolTip {
+                                                id: startDateFieldTip
+                                                visible: startDateField.hasError && (startDateField.hovered || startDateField.activeFocus || startDateField.forceShow)
+                                                text: startDateField.customErrorText !== "" ? startDateField.customErrorText : qsTr("LNG_00031")
+                                                delay: 0
+                                                timeout: 5000
+                                                background: Rectangle {
+                                                    color: "#3a1c1e"
+                                                    border.color: "#ff3333"
+                                                    radius: Compact.radius
+                                                }
+                                                contentItem: Text {
+                                                    text: startDateFieldTip.text
+                                                    color: "white"
+                                                    font.bold: true
+                                                    font.pixelSize: 11
+                                                    wrapMode: Text.Wrap
+                                                }
+                                            }
+                                        }
+                                        CctvButton {
+                                            iconSource: {
+                                                var colorStr = hovered ? "%2300f5d4" : "%23ffffff"
+                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2' ry='2'></rect><line x1='16' y1='2' x2='16' y2='6'></line><line x1='8' y1='2' x2='8' y2='6'></line><line x1='3' y1='10' x2='21' y2='10'></line><path d='M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01'></path></svg>"
+                                            }
+                                            isSmall: true
+                                            Layout.preferredWidth: 30
+                                            enabled: !downloadDialog.isAnyDownloading()
+                                            onClicked: {
+                                                isSelectingStart = true
+                                                var parts = startDateField.text.split(".")
+                                                if (parts.length === 3) {
+                                                    startDate.setFullYear(parseInt(parts[2]), parseInt(parts[1])-1, parseInt(parts[0]))
+                                                }
+                                                calendarPopup.viewYear = startDate.getFullYear()
+                                                calendarPopup.viewMonth = startDate.getMonth()
+                                                calendarPopup.updateDaysModel()
+                                                calendarPopup.open()
+                                            }
+                                        }
+                                    }
+
+                                    RowLayout {
+                                        Layout.fillWidth: true
+                                        spacing: 4
+                                        TextField {
+                                            id: startTimeField
+                                            Layout.fillWidth: true
+                                            implicitHeight: 30
+                                            color: "#ffffff"
+                                            font.pixelSize: 12
+                                            selectByMouse: true
+                                            palette.highlight: "#00f5d4"
+                                            palette.highlightedText: "#000000"
+                                            enabled: !downloadDialog.isAnyDownloading()
+
+                                            property bool hasError: false
+                                            property bool forceShow: false
+                                            property string customErrorText: ""
+                                            onTextChanged: {
+                                                forceShow = false
+                                                customErrorText = ""
+                                                if (text.length === 8) {
+                                                    hasError = !downloadDialog.validateTime(text)
+                                                } else if (text.length > 8) {
+                                                    hasError = true
+                                                } else {
+                                                    hasError = false
+                                                }
+                                            }
+                                            onActiveFocusChanged: {
+                                                if (!activeFocus) {
+                                                    hasError = !downloadDialog.validateTime(text)
+                                                }
+                                            }
+
+                                            background: Rectangle {
+                                                color: "#0b1016"
+                                                radius: Compact.radius
+                                                border.color: startTimeField.hasError ? "#ff3333" : (startTimeField.activeFocus ? "#00f5d4" : "#2a3744")
+                                                border.width: startTimeField.activeFocus || startTimeField.hasError ? 2 : 1
+                                            }
+
+                                            ToolTip {
+                                                id: startTimeFieldTip
+                                                visible: startTimeField.hasError && (startTimeField.hovered || startTimeField.activeFocus || startTimeField.forceShow)
+                                                text: startTimeField.customErrorText !== "" ? startTimeField.customErrorText : qsTr("LNG_00030")
+                                                delay: 0
+                                                timeout: 5000
+                                                background: Rectangle {
+                                                    color: "#3a1c1e"
+                                                    border.color: "#ff3333"
+                                                    radius: Compact.radius
+                                                }
+                                                contentItem: Text {
+                                                    text: startTimeFieldTip.text
+                                                    color: "white"
+                                                    font.bold: true
+                                                    font.pixelSize: 11
+                                                    wrapMode: Text.Wrap
+                                                }
+                                            }
+                                        }
+                                        CctvButton {
+                                            iconSource: {
+                                                var colorStr = hovered ? "%2300f5d4" : "%23ffffff"
+                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg>"
+                                            }
+                                            isSmall: true
+                                            Layout.preferredWidth: 30
+                                            enabled: !downloadDialog.isAnyDownloading()
+                                            onClicked: {
+                                                timePickerPopup.openTimePicker(startTimeField)
+                                            }
                                         }
                                     }
                                 }
-                                
-                                Text {
-                                    text: model.statusText
-                                    anchors.centerIn: parent
-                                    color: model.statusText.indexOf("Błąd") !== -1 ? "#ff3b30" : "white"
-                                    font.pixelSize: 11
-                                    font.bold: true
-                                    style: Text.Outline
-                                    styleColor: "#1e2227"
+                            }
+                        }
+
+                        // Arrow Indicator
+                        Rectangle {
+                            width: 28
+                            height: 28
+                            radius: 14
+                            color: "#1c242c"
+                            border.color: "#2a3540"
+                            border.width: 1
+                            Layout.alignment: Qt.AlignVCenter
+
+                            Image {
+                                anchors.centerIn: parent
+                                width: 14
+                                height: 14
+                                sourceSize: Qt.size(14, 14)
+                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><line x1='5' y1='12' x2='19' y2='12'></line><polyline points='12 5 19 12 12 19'></polyline></svg>"
+                            }
+                        }
+
+                        // END sub-card
+                        Rectangle {
+                            Layout.fillWidth: true
+                            implicitHeight: endSubCol.implicitHeight + 20
+                            color: "#1c242c"
+                            border.color: "#2a3540"
+                            border.width: 1
+                            radius: 6
+
+                            ColumnLayout {
+                                id: endSubCol
+                                anchors {
+                                    left: parent.left
+                                    right: parent.right
+                                    top: parent.top
+                                    margins: 10
+                                }
+                                spacing: 8
+
+                                RowLayout {
+                                    spacing: 6
+                                    Rectangle {
+                                        width: 7
+                                        height: 7
+                                        radius: 3.5
+                                        color: "#ff7a00"
+                                        Layout.alignment: Qt.AlignVCenter
+                                    }
+                                    Text {
+                                        text: qsTr("LNG_00032")
+                                        color: "#c9d6e2"
+                                        font.pixelSize: 11
+                                        font.bold: true
+                                    }
+                                }
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 8
+
+                                    RowLayout {
+                                        Layout.fillWidth: true
+                                        spacing: 4
+                                        TextField {
+                                            id: endDateField
+                                            Layout.fillWidth: true
+                                            implicitHeight: 30
+                                            color: "#ffffff"
+                                            font.pixelSize: 12
+                                            selectByMouse: true
+                                            palette.highlight: "#00f5d4"
+                                            palette.highlightedText: "#000000"
+                                            enabled: !downloadDialog.isAnyDownloading()
+
+                                            property bool hasError: false
+                                            property bool forceShow: false
+                                            property string customErrorText: ""
+                                            onTextChanged: {
+                                                forceShow = false
+                                                customErrorText = ""
+                                                if (text.length === 10) {
+                                                    hasError = !downloadDialog.validateDate(text)
+                                                } else if (text.length > 10) {
+                                                    hasError = true
+                                                } else {
+                                                    hasError = false
+                                                }
+                                            }
+                                            onActiveFocusChanged: {
+                                                if (!activeFocus) {
+                                                    hasError = !downloadDialog.validateDate(text)
+                                                }
+                                            }
+
+                                            background: Rectangle {
+                                                color: "#0b1016"
+                                                radius: Compact.radius
+                                                border.color: endDateField.hasError ? "#ff3333" : (endDateField.activeFocus ? "#00f5d4" : "#2a3744")
+                                                border.width: endDateField.activeFocus || endDateField.hasError ? 2 : 1
+                                            }
+
+                                            ToolTip {
+                                                id: endDateFieldTip
+                                                visible: endDateField.hasError && (endDateField.hovered || endDateField.activeFocus || endDateField.forceShow)
+                                                text: endDateField.customErrorText !== "" ? endDateField.customErrorText : qsTr("LNG_00031")
+                                                delay: 0
+                                                timeout: 5000
+                                                background: Rectangle {
+                                                    color: "#3a1c1e"
+                                                    border.color: "#ff3333"
+                                                    radius: Compact.radius
+                                                }
+                                                contentItem: Text {
+                                                    text: endDateFieldTip.text
+                                                    color: "white"
+                                                    font.bold: true
+                                                    font.pixelSize: 11
+                                                    wrapMode: Text.Wrap
+                                                }
+                                            }
+                                        }
+                                        CctvButton {
+                                            iconSource: {
+                                                var colorStr = hovered ? "%2300f5d4" : "%23ffffff"
+                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2' ry='2'></rect><line x1='16' y1='2' x2='16' y2='6'></line><line x1='8' y1='2' x2='8' y2='6'></line><line x1='3' y1='10' x2='21' y2='10'></line><path d='M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01'></path></svg>"
+                                            }
+                                            isSmall: true
+                                            Layout.preferredWidth: 30
+                                            enabled: !downloadDialog.isAnyDownloading()
+                                            onClicked: {
+                                                isSelectingStart = false
+                                                var parts = endDateField.text.split(".")
+                                                if (parts.length === 3) {
+                                                    endDate.setFullYear(parseInt(parts[2]), parseInt(parts[1])-1, parseInt(parts[0]))
+                                                }
+                                                calendarPopup.viewYear = endDate.getFullYear()
+                                                calendarPopup.viewMonth = endDate.getMonth()
+                                                calendarPopup.updateDaysModel()
+                                                calendarPopup.open()
+                                            }
+                                        }
+                                    }
+
+                                    RowLayout {
+                                        Layout.fillWidth: true
+                                        spacing: 4
+                                        TextField {
+                                            id: endTimeField
+                                            Layout.fillWidth: true
+                                            implicitHeight: 30
+                                            color: "#ffffff"
+                                            font.pixelSize: 12
+                                            selectByMouse: true
+                                            palette.highlight: "#00f5d4"
+                                            palette.highlightedText: "#000000"
+                                            enabled: !downloadDialog.isAnyDownloading()
+
+                                            property bool hasError: false
+                                            property bool forceShow: false
+                                            property string customErrorText: ""
+                                            onTextChanged: {
+                                                forceShow = false
+                                                customErrorText = ""
+                                                if (text.length === 8) {
+                                                    hasError = !downloadDialog.validateTime(text)
+                                                } else if (text.length > 8) {
+                                                    hasError = true
+                                                } else {
+                                                    hasError = false
+                                                }
+                                            }
+                                            onActiveFocusChanged: {
+                                                if (!activeFocus) {
+                                                    hasError = !downloadDialog.validateTime(text)
+                                                }
+                                            }
+
+                                            background: Rectangle {
+                                                color: "#0b1016"
+                                                radius: Compact.radius
+                                                border.color: endTimeField.hasError ? "#ff3333" : (endTimeField.activeFocus ? "#00f5d4" : "#2a3744")
+                                                border.width: endTimeField.activeFocus || endTimeField.hasError ? 2 : 1
+                                            }
+
+                                            ToolTip {
+                                                id: endTimeFieldTip
+                                                visible: endTimeField.hasError && (endTimeField.hovered || endTimeField.activeFocus || endTimeField.forceShow)
+                                                text: endTimeField.customErrorText !== "" ? endTimeField.customErrorText : qsTr("LNG_00030")
+                                                delay: 0
+                                                timeout: 5000
+                                                background: Rectangle {
+                                                    color: "#3a1c1e"
+                                                    border.color: "#ff3333"
+                                                    radius: Compact.radius
+                                                }
+                                                contentItem: Text {
+                                                    text: endTimeFieldTip.text
+                                                    color: "white"
+                                                    font.bold: true
+                                                    font.pixelSize: 11
+                                                    wrapMode: Text.Wrap
+                                                }
+                                            }
+                                        }
+                                        CctvButton {
+                                            iconSource: {
+                                                var colorStr = hovered ? "%2300f5d4" : "%23ffffff"
+                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg>"
+                                            }
+                                            isSmall: true
+                                            Layout.preferredWidth: 30
+                                            enabled: !downloadDialog.isAnyDownloading()
+                                            onClicked: {
+                                                timePickerPopup.openTimePicker(endTimeField)
+                                            }
+                                        }
+                                    }
                                 }
                             }
+                        }
+                    }
+                }
+            }
 
-                            CctvButton {
-                                text: qsTr("LNG_00024")
-                                isSmall: true
-                                isCeladon: true
-                                visible: !!model.downloadSuccess
-                                onClicked: {
-                                    Context.openLocalFolder(model.savePath);
+            // 2. Cameras & Output Files Section Frame
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                color: "#0f151b"
+                border.color: "#2a3540"
+                border.width: 1
+                radius: 6
+
+                ColumnLayout {
+                    anchors.fill: parent
+                    anchors.margins: 10
+                    spacing: 10
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 8
+
+                        Rectangle {
+                            width: 3
+                            height: 14
+                            radius: 1.5
+                            color: "#00f5d4"
+                            Layout.alignment: Qt.AlignVCenter
+                        }
+
+                        Text {
+                            text: qsTr("LNG_00730").toUpperCase()
+                            color: "#00f5d4"
+                            font.pixelSize: 11
+                            font.bold: true
+                            Layout.alignment: Qt.AlignVCenter
+                        }
+
+                        Rectangle {
+                            implicitHeight: 20
+                            implicitWidth: selectedBadgeText.implicitWidth + 14
+                            radius: 10
+                            color: "#2400f5d4"
+                            Layout.alignment: Qt.AlignVCenter
+
+                            Text {
+                                id: selectedBadgeText
+                                anchors.centerIn: parent
+                                text: qsTr("LNG_00733").arg(downloadDialog.enabledCount).arg(downloadModel.count)
+                                color: "#00f5d4"
+                                font.pixelSize: 11
+                                font.bold: true
+                            }
+                        }
+
+                        Item { Layout.fillWidth: true }
+
+                        CctvButton {
+                            text: qsTr("LNG_00731")
+                            isMini: true
+                            enabled: !downloadDialog.isAnyDownloading() && downloadModel.count > 0
+                            focusPolicy: Qt.NoFocus
+                            onClicked: downloadDialog.setAllCamerasEnabled(true)
+                        }
+
+                        CctvButton {
+                            text: qsTr("LNG_00732")
+                            isMini: true
+                            enabled: !downloadDialog.isAnyDownloading() && downloadDialog.enabledCount > 0
+                            focusPolicy: Qt.NoFocus
+                            onClicked: downloadDialog.setAllCamerasEnabled(false)
+                        }
+                    }
+
+                    ScrollView {
+                        id: cameraScroll
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        clip: true
+
+                        ScrollBar.vertical: StyledScrollBar {
+                            id: cameraScrollBar
+                            scrollView: cameraScroll
+                        }
+
+                        ColumnLayout {
+                            id: scrollColumn
+                            width: Math.max(200, cameraScroll.width - (cameraScrollBar.visible ? 20 : 2))
+                            spacing: 8
+
+                            Repeater {
+                                id: cameraRepeater
+                                model: downloadModel
+
+                                delegate: Rectangle {
+                                    id: camCard
+                                    Layout.fillWidth: true
+                                    implicitHeight: cardInnerCol.implicitHeight + 20
+                                    color: model.downloadEnabled ? "#1c242c" : "#161d24"
+                                    opacity: model.downloadEnabled ? 1.0 : 0.55
+                                    border.color: "#2a3540"
+                                    border.width: 1
+                                    radius: 6
+                                    clip: true
+
+                                    HikvisionDownloader {
+                                        id: rowDownloader
+                                        onStatusTextChanged: {
+                                            if (rowDownloader.statusText !== "") {
+                                                if (rowDownloader.isDownloading && rowDownloader.isConverting) {
+                                                    model.statusText = rowDownloader.statusText + " (" + rowDownloader.overallProgress + "%)"
+                                                } else {
+                                                    model.statusText = rowDownloader.statusText
+                                                }
+                                            }
+                                        }
+                                        onProgressChanged: {
+                                            model.progress = rowDownloader.overallProgress
+                                            if (rowDownloader.isDownloading) {
+                                                if (rowDownloader.isConverting) {
+                                                    model.statusText = rowDownloader.statusText + " (" + rowDownloader.overallProgress + "%)"
+                                                } else if (rowDownloader.statusText !== "") {
+                                                    model.statusText = rowDownloader.statusText + " " + rowDownloader.progress + "% (" + qsTr("LNG_00029") + " " + rowDownloader.overallProgress + "%)"
+                                                } else {
+                                                    model.statusText = qsTr("LNG_00028") + " " + rowDownloader.overallProgress + "%"
+                                                }
+                                            }
+                                        }
+                                        onDownloadFinished: {
+                                            model.isDownloading = false
+                                            if (success) {
+                                                model.statusText = message
+                                                model.downloadSuccess = true
+                                                model.downloadFailed = false
+                                            } else {
+                                                model.statusText = qsTr("LNG_00027") + " " + message
+                                                model.downloadSuccess = false
+                                                model.downloadFailed = true
+                                            }
+                                        }
+                                    }
+
+                                    function startRowDownload(recInfo, startDt, endDt) {
+                                        model.downloadSuccess = false
+                                        model.downloadFailed = false
+                                        model.isDownloading = true
+                                        model.statusText = qsTr("LNG_00026")
+                                        rowDownloader.startDownload(recInfo, model.channelId, startDt, endDt, model.savePath)
+                                    }
+
+                                    function stopRowDownload() {
+                                        rowDownloader.stopDownload()
+                                        model.isDownloading = false
+                                        model.downloadSuccess = false
+                                        model.downloadFailed = false
+                                        model.statusText = qsTr("LNG_00025")
+                                    }
+
+                                    // Inset rounded colored stripe matching archive viewport & timeline color
+                                    Rectangle {
+                                        anchors.left: parent.left
+                                        anchors.leftMargin: 6
+                                        anchors.top: parent.top
+                                        anchors.bottom: parent.bottom
+                                        anchors.topMargin: 8
+                                        anchors.bottomMargin: 8
+                                        width: 4
+                                        radius: 2
+                                        color: model.slotColor || "#00f5d4"
+                                    }
+
+                                    ColumnLayout {
+                                        id: cardInnerCol
+                                        anchors {
+                                            left: parent.left
+                                            right: parent.right
+                                            top: parent.top
+                                            leftMargin: 16
+                                            rightMargin: 10
+                                            topMargin: 10
+                                        }
+                                        spacing: 8
+
+                                        RowLayout {
+                                            Layout.fillWidth: true
+                                            spacing: 10
+
+                                            CheckBox {
+                                                Layout.fillWidth: false
+                                                Layout.preferredWidth: 26
+                                                checked: model.downloadEnabled
+                                                enabled: !downloadDialog.isAnyDownloading()
+                                                onClicked: {
+                                                    model.downloadEnabled = checked
+                                                    downloadDialog.updateCounts()
+                                                }
+                                            }
+
+                                            ColumnLayout {
+                                                Layout.fillWidth: false
+                                                Layout.preferredWidth: 190
+                                                Layout.minimumWidth: 190
+                                                Layout.maximumWidth: 190
+                                                spacing: 2
+
+                                                Text {
+                                                    text: model.cameraName
+                                                    color: "#ffffff"
+                                                    font.pixelSize: 12
+                                                    font.bold: true
+                                                    elide: Text.ElideRight
+                                                    Layout.fillWidth: true
+                                                }
+
+                                                RowLayout {
+                                                    Layout.fillWidth: true
+                                                    spacing: 5
+                                                    Rectangle {
+                                                        width: 6
+                                                        height: 6
+                                                        radius: 3
+                                                        color: model.slotColor || "#00f5d4"
+                                                        Layout.alignment: Qt.AlignVCenter
+                                                    }
+                                                    Text {
+                                                        text: (model.recorderName ? (model.recorderName + " · ") : "") + "CH " + model.channelId
+                                                        color: "#7d8fa0"
+                                                        font.pixelSize: 10
+                                                        elide: Text.ElideRight
+                                                        Layout.fillWidth: true
+                                                    }
+                                                }
+                                            }
+
+                                            TextField {
+                                                id: savePathInput
+                                                Layout.fillWidth: true
+                                                Layout.minimumWidth: 180
+                                                implicitHeight: 30
+                                                color: "#dbe5ee"
+                                                font.pixelSize: 11
+                                                enabled: model.downloadEnabled && !downloadDialog.isAnyDownloading()
+                                                selectByMouse: true
+                                                palette.highlight: "#00f5d4"
+                                                palette.highlightedText: "#000000"
+                                                onTextEdited: model.savePath = text
+
+                                                Binding {
+                                                    target: savePathInput
+                                                    property: "text"
+                                                    value: model.savePath
+                                                    when: !savePathInput.activeFocus
+                                                }
+
+                                                background: Rectangle {
+                                                    color: "#0b1016"
+                                                    radius: Compact.radius
+                                                    border.color: savePathInput.activeFocus ? "#00f5d4" : "#2a3744"
+                                                    border.width: savePathInput.activeFocus ? 1.5 : 1
+                                                }
+                                            }
+
+                                            CctvButton {
+                                                isSmall: true
+                                                Layout.fillWidth: false
+                                                Layout.preferredWidth: 32
+                                                Layout.minimumWidth: 32
+                                                Layout.maximumWidth: 32
+                                                enabled: model.downloadEnabled && !downloadDialog.isAnyDownloading()
+                                                iconSource: {
+                                                    var colorStr = hovered ? "%2300f5d4" : "%23ffffff"
+                                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z'></path></svg>"
+                                                }
+                                                onClicked: {
+                                                    var p = model.savePath
+                                                    activeCameraIndex = index
+                                                    fileDialog.currentFile = p.indexOf("file://") === 0 ? p : Context.pathToUrl(p)
+                                                    fileDialog.open()
+                                                }
+                                            }
+                                        }
+
+                                        // Divider above status/progress strip
+                                        Rectangle {
+                                            Layout.fillWidth: true
+                                            height: 1
+                                            color: "#22303d"
+                                            visible: model.isDownloading || model.statusText !== ""
+                                        }
+
+                                        // Active downloading progress strip
+                                        ColumnLayout {
+                                            Layout.fillWidth: true
+                                            spacing: 4
+                                            visible: model.isDownloading
+
+                                            RowLayout {
+                                                Layout.fillWidth: true
+                                                Text {
+                                                    text: model.statusText
+                                                    color: "#c9d6e2"
+                                                    font.pixelSize: 11
+                                                    elide: Text.ElideRight
+                                                    Layout.fillWidth: true
+                                                }
+                                                Text {
+                                                    text: model.progress + "%"
+                                                    color: model.slotColor || "#00f5d4"
+                                                    font.pixelSize: 11
+                                                    font.bold: true
+                                                }
+                                            }
+
+                                            ProgressBar {
+                                                id: bar
+                                                Layout.fillWidth: true
+                                                implicitHeight: 7
+                                                from: 0
+                                                to: 100
+                                                value: model.progress
+
+                                                background: Rectangle {
+                                                    implicitWidth: 200
+                                                    implicitHeight: 7
+                                                    color: "#0b1016"
+                                                    radius: 3.5
+                                                }
+                                                contentItem: Item {
+                                                    implicitWidth: 200
+                                                    implicitHeight: 7
+                                                    Rectangle {
+                                                        width: bar.visualPosition * parent.width
+                                                        height: parent.height
+                                                        radius: 3.5
+                                                        color: model.slotColor || "#00f5d4"
+                                                    }
+                                                }
+                                            }
+                                        }
+
+                                        // Finished / Error / Stopped status strip
+                                        RowLayout {
+                                            Layout.fillWidth: true
+                                            spacing: 8
+                                            visible: !model.isDownloading && model.statusText !== ""
+
+                                            Rectangle {
+                                                visible: !!model.downloadSuccess || !!model.downloadFailed
+                                                implicitHeight: 18
+                                                implicitWidth: statusPillLabel.implicitWidth + 12
+                                                radius: 9
+                                                color: model.downloadSuccess ? "#262ecc71" : "#29ff3b30"
+                                                border.color: model.downloadSuccess ? "#662ecc71" : "#73ff3b30"
+                                                border.width: 1
+                                                Layout.alignment: Qt.AlignVCenter
+
+                                                Text {
+                                                    id: statusPillLabel
+                                                    anchors.centerIn: parent
+                                                    text: model.downloadSuccess ? "OK" : "!"
+                                                    color: model.downloadSuccess ? "#2ecc71" : "#ff6b6b"
+                                                    font.pixelSize: 10
+                                                    font.bold: true
+                                                }
+                                            }
+
+                                            Text {
+                                                text: model.statusText
+                                                color: model.downloadSuccess ? "#2ecc71" : (model.downloadFailed ? "#ff6b6b" : "#9fb2c3")
+                                                font.pixelSize: 11
+                                                font.bold: !!model.downloadSuccess || !!model.downloadFailed
+                                                elide: Text.ElideRight
+                                                Layout.fillWidth: true
+                                                Layout.alignment: Qt.AlignVCenter
+                                            }
+
+                                            CctvButton {
+                                                text: qsTr("LNG_00024")
+                                                isMini: true
+                                                isCeladon: true
+                                                visible: !!model.downloadSuccess
+                                                onClicked: {
+                                                    Context.openLocalFolder(model.savePath);
+                                                }
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -1291,11 +1855,78 @@ Popup {
             }
         }
 
+        Platform.FileDialog {
+            id: fileDialog
+            title: "Zapisz jako"
+            fileMode: Platform.FileDialog.SaveFile
+            nameFilters: ["Filmy MP4 (*.mp4)", "Wszystkie pliki (*)"]
+            defaultSuffix: "mp4"
+            folder: {
+                if (typeof rootWindow !== "undefined" && rootWindow.generalSettings && rootWindow.generalSettings.videoPath !== "") {
+                    var vp = Context.sanitizePlatformPath(rootWindow.generalSettings.videoPath, Context.defaultMoviesPath());
+                    Context.mkpath(vp);
+                    return Context.pathToUrl(vp);
+                }
+                var defaultPath = Context.defaultMoviesPath();
+                Context.mkpath(defaultPath);
+                return Context.pathToUrl(defaultPath);
+            }
+            onAccepted: {
+                var path = Context.urlToLocalFile(fileDialog.file.toString())
+                if (activeCameraIndex >= 0 && activeCameraIndex < downloadModel.count) {
+                    downloadModel.setProperty(activeCameraIndex, "savePath", path)
+                }
+            }
+        }
+    }
+
+    footer: Rectangle {
+        implicitHeight: 50
+        color: "#0f151b"
+        border.color: "#2a3540"
+        border.width: 1
+        radius: 8
+
+        Rectangle {
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.margins: 1
+            height: 8
+            color: "#0f151b"
+        }
+
+        Rectangle {
+            anchors.top: parent.top
+            width: parent.width
+            height: 1
+            color: "#2a3540"
+        }
+
         RowLayout {
-            Layout.fillWidth: true
+            anchors.fill: parent
+            anchors.leftMargin: 16
+            anchors.rightMargin: 16
             spacing: 10
 
-            Item { Layout.fillWidth: true } // Spacer
+            Image {
+                width: 15
+                height: 15
+                sourceSize: Qt.size(15, 15)
+                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z'></path></svg>"
+                Layout.alignment: Qt.AlignVCenter
+            }
+
+            Text {
+                text: downloadDialog.enabledCount > 0
+                      ? qsTr("LNG_00733").arg(downloadDialog.enabledCount).arg(downloadModel.count)
+                      : qsTr("LNG_00734")
+                color: "#8898a6"
+                font.pixelSize: 11
+                elide: Text.ElideRight
+                Layout.fillWidth: true
+                Layout.alignment: Qt.AlignVCenter
+            }
 
             CctvButton {
                 text: qsTr("LNG_00023")
@@ -1305,9 +1936,24 @@ Popup {
             }
 
             CctvButton {
+                id: primaryActionBtn
                 text: downloadDialog.isAnyDownloading() ? qsTr("LNG_00022") : qsTr("LNG_00021")
-                isPrimary: true
+                isPrimary: !downloadDialog.isAnyDownloading()
+                iconSource: downloadDialog.isAnyDownloading()
+                    ? "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><rect x='6' y='6' width='12' height='12' rx='1'></rect></svg>"
+                    : "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'></path><polyline points='7 10 12 15 17 10'></polyline><line x1='12' y1='15' x2='12' y2='3'></line></svg>"
                 enabled: downloadDialog.isAnyDownloading() || downloadDialog.isAnyEnabled()
+                background: Rectangle {
+                    color: downloadDialog.isAnyDownloading()
+                        ? (primaryActionBtn.pressed ? "#a71d1d" : (primaryActionBtn.hovered ? "#e03131" : "#c92a2a"))
+                        : (primaryActionBtn.pressed ? "#d66600" : (primaryActionBtn.hovered ? "#ff8c00" : "#ff7a00"))
+                    radius: primaryActionBtn.cornerRadius >= 0 ? primaryActionBtn.cornerRadius : height / 2
+                    border.color: downloadDialog.isAnyDownloading()
+                        ? (primaryActionBtn.hovered ? "#ff8787" : "#ff5c5c")
+                        : (primaryActionBtn.hovered ? "#ff9e00" : "#ff7a00")
+                    border.width: 1
+                    opacity: primaryActionBtn.enabled ? 1.0 : 0.45
+                }
                 onClicked: {
                     if (downloadDialog.isAnyDownloading()) {
                         downloadDialog.stopAllDownloads()
@@ -1315,12 +1961,12 @@ Popup {
                         if (!downloadDialog.validateAllFields()) {
                             return
                         }
-                        
+
                         downloadStarted()
-                        
+
                         var startDt = downloadDialog.getStartDateTime()
                         var endDt = downloadDialog.getEndDateTime()
-                        
+
                         for (var i = 0; i < cameraRepeater.count; i++) {
                             var modelItem = downloadModel.get(i)
                             if (modelItem.downloadEnabled) {
@@ -1343,30 +1989,6 @@ Popup {
                         }
                     }
                 }
-            }
-        }
-    }
-
-    Platform.FileDialog {
-        id: fileDialog
-        title: "Zapisz jako"
-        fileMode: Platform.FileDialog.SaveFile
-        nameFilters: ["Filmy MP4 (*.mp4)", "Wszystkie pliki (*)"]
-        defaultSuffix: "mp4"
-        folder: {
-            if (typeof rootWindow !== "undefined" && rootWindow.generalSettings && rootWindow.generalSettings.videoPath !== "") {
-                var vp = Context.sanitizePlatformPath(rootWindow.generalSettings.videoPath, Context.defaultMoviesPath());
-                Context.mkpath(vp);
-                return Context.pathToUrl(vp);
-            }
-            var defaultPath = Context.defaultMoviesPath();
-            Context.mkpath(defaultPath);
-            return Context.pathToUrl(defaultPath);
-        }
-        onAccepted: {
-            var path = Context.urlToLocalFile(fileDialog.file.toString())
-            if (activeCameraIndex >= 0 && activeCameraIndex < downloadModel.count) {
-                downloadModel.setProperty(activeCameraIndex, "savePath", path)
             }
         }
     }

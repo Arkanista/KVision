@@ -90,6 +90,7 @@ signals:
 private:
     static void parseCommandLineOptions(const QList<QCommandLineOption> &options);
     static void scheduleConfigFileChanged(const QString &configPath = QString());
+    static void installLanguageTranslators(const QString &transFile);
 
 private:
     inline static Config *m_config = nullptr;
@@ -106,6 +107,7 @@ private:
     inline static QList<QProcess*> m_childProcesses;
     inline static QMap<QProcess*, int> m_childIds; // Track active child process IDs
     inline static QQmlEngine *m_engine = nullptr;
+    inline static QTranslator *m_fallbackTranslator = nullptr;
     inline static QTranslator *m_translator = nullptr;
     inline static QFileSystemWatcher *m_watcher = nullptr;
     inline static QList<Context*> m_instances;

@@ -108,6 +108,11 @@ FocusScope {
     property int quickPlaybackSpeed: 1
     property bool isQuickPlaybackPaused: false
     property var quickPlaybackSegments: []
+    property var quickPlaybackMotionSegments: []
+    property double quickPlaybackSearchStartMs: -1
+    property double quickPlaybackMotionSearchStartMs: -1
+    property var quickPlaybackRecorderInfo: null
+    property var quickPlaybackSearchEndDate: null
     property bool pendingQuickPlaybackSeek: false
     property bool isRestoringLiveView: false
 
@@ -239,12 +244,13 @@ FocusScope {
                 "username": username,
                 "password": password
             };
-            var start = new Date(quickPlaybackActivationTime);
-            start.setHours(0,0,0,0);
-            start.setDate(start.getDate() - 1);
-            var end = new Date(quickPlaybackActivationTime);
-            end.setHours(23,59,59,999);
-            end.setDate(end.getDate() + 1);
+            var start = new Date(quickPlaybackActivationTime.getTime() - 35 * 60000);
+            var end = new Date(quickPlaybackActivationTime.getTime() + 5 * 60000);
+            quickPlaybackSearchStartMs = start.getTime();
+            quickPlaybackMotionSegments = [];
+            quickPlaybackMotionSearchStartMs = start.getTime();
+            quickPlaybackRecorderInfo = recorderInfoForCam;
+            quickPlaybackSearchEndDate = end;
             
             updateQuickPlaybackSegments();
             HikvisionISAPI.searchRecordings(recorderInfoForCam, channelId, start, end);
@@ -253,6 +259,11 @@ FocusScope {
             quickPlaybackTimer.start();
         } else {
             pendingQuickPlaybackSeek = false;
+            quickPlaybackSearchStartMs = -1;
+            quickPlaybackMotionSegments = [];
+            quickPlaybackMotionSearchStartMs = -1;
+            quickPlaybackRecorderInfo = null;
+            quickPlaybackSearchEndDate = null;
             quickPlaybackTimer.stop();
             isRestoringLiveView = true;
             restoringLiveViewTimer.restart();
@@ -263,12 +274,8 @@ FocusScope {
     Connections {
         target: HikvisionISAPI
         function onSearchFinished(searchRecorderIp, searchChannelId, startTime, segments) {
-            if (root.isQuickPlayback && searchRecorderIp === root.recorderIp && searchChannelId === root.channelId) {
-                var targetDate = new Date(startTime);
-                targetDate.setDate(targetDate.getDate() + 1);
-                var dateKey = root.getDateKey(targetDate);
-                var cacheKey = searchRecorderIp + "_" + searchChannelId + "_" + dateKey;
-
+            if (root.isQuickPlayback && searchRecorderIp === root.recorderIp && searchChannelId === root.channelId &&
+                root.quickPlaybackSearchStartMs > 0 && Math.abs(new Date(startTime).getTime() - root.quickPlaybackSearchStartMs) < 2000) {
                 var adjustedSegments = [];
                 if (segments) {
                     for (var i = 0; i < segments.length; i++) {
@@ -281,12 +288,13 @@ FocusScope {
                     }
                 }
                 
-                if (typeof rootWindow !== "undefined" && rootWindow) {
-                    var tempSegments = Object.assign({}, rootWindow.playbackSegmentsCache);
-                    tempSegments[cacheKey] = adjustedSegments;
-                    rootWindow.playbackSegmentsCache = tempSegments;
+                root.quickPlaybackSegments = adjustedSegments;
+
+                if (adjustedSegments.length > 0 && root.quickPlaybackMotionSegments.length === 0 &&
+                    root.quickPlaybackRecorderInfo && root.quickPlaybackMotionSearchStartMs > 0 && root.quickPlaybackSearchEndDate) {
+                    HikvisionISAPI.searchMotionEvents(root.quickPlaybackRecorderInfo, root.channelId,
+                                                        new Date(root.quickPlaybackMotionSearchStartMs), root.quickPlaybackSearchEndDate);
                 }
-                root.updateQuickPlaybackSegments();
 
                 if (root.pendingQuickPlaybackSeek) {
                     root.pendingQuickPlaybackSeek = false;
@@ -320,6 +328,23 @@ FocusScope {
                     } else {
                         console.log("[Player QML] Search completed but no segments found for channel:", root.channelId);
                     }
+                }
+            }
+        }
+        function onMotionSearchFinished(searchRecorderIp, searchChannelId, startTime, motionSegments, status) {
+            if (root.isQuickPlayback && searchRecorderIp === root.recorderIp && searchChannelId === root.channelId &&
+                root.quickPlaybackMotionSearchStartMs > 0 && Math.abs(new Date(startTime).getTime() - root.quickPlaybackMotionSearchStartMs) < 2000) {
+                if (status === "ok" && motionSegments) {
+                    var adjustedMotion = [];
+                    for (var i = 0; i < motionSegments.length; i++) {
+                        var seg = motionSegments[i];
+                        var localOffsetMs = new Date(seg.startTime).getTimezoneOffset() * 60000;
+                        adjustedMotion.push({
+                            "startTime": seg.startTime + localOffsetMs,
+                            "endTime": seg.endTime + localOffsetMs
+                        });
+                    }
+                    root.quickPlaybackMotionSegments = adjustedMotion;
                 }
             }
         }
@@ -2037,6 +2062,24 @@ FocusScope {
                                 }
                             }
 
+                            // 1b. Classic Motion detection markers (thin top line in vivid yellow)
+                            if (root.quickPlaybackActivationTime && root.quickPlaybackMotionSegments.length > 0) {
+                                var mWindowStartMs = root.quickPlaybackActivationTime.getTime() - 1800000;
+                                var mWindowEndMs = root.quickPlaybackActivationTime.getTime();
+                                ctx.fillStyle = "#ffe600";
+                                for (var mk = 0; mk < root.quickPlaybackMotionSegments.length; mk++) {
+                                    var mSeg = root.quickPlaybackMotionSegments[mk];
+                                    if (!mSeg) continue;
+                                    var mSegStartMs = Math.max(mWindowStartMs, mSeg.startTime);
+                                    var mSegEndMs = Math.min(mWindowEndMs, mSeg.endTime);
+                                    if (mSegStartMs < mSegEndMs) {
+                                        var mx1 = ((mSegStartMs - mWindowStartMs) / 1800000) * width;
+                                        var mw = Math.max(1.5, ((mSegEndMs - mSegStartMs) / 1800000) * width);
+                                        ctx.fillRect(mx1, 0, Math.min(width - mx1, mw), 2);
+                                    }
+                                }
+                            }
+
                             // 2. Timeline ticks & minute scale
                             var windowStartMs = root.quickPlaybackActivationTime ? (root.quickPlaybackActivationTime.getTime() - 1800000) : 0;
                             var windowEndMs = root.quickPlaybackActivationTime ? root.quickPlaybackActivationTime.getTime() : 0;
@@ -2073,6 +2116,7 @@ FocusScope {
                         Connections {
                             target: root
                             function onQuickPlaybackSegmentsChanged() { qpTimelineCanvas.requestPaint(); }
+                            function onQuickPlaybackMotionSegmentsChanged() { qpTimelineCanvas.requestPaint(); }
                             function onQuickPlaybackActivationTimeChanged() { qpTimelineCanvas.requestPaint(); }
                         }
                     }
@@ -2178,10 +2222,15 @@ FocusScope {
                     id: qpCloseBtn
                     focusPolicy: Qt.NoFocus
                     isMini: true
-                    isTransparent: true
-                    iconSource: {
-                        var colorStr = qpCloseBtn.hovered ? "%23ff3333" : "%238898a6";
-                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='6' x2='6' y2='18'></line><line x1='6' y1='6' x2='18' y2='18'></line></svg>";
+                    isTransparent: false
+                    iconSource: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='6' x2='6' y2='18'></line><line x1='6' y1='6' x2='18' y2='18'></line></svg>"
+                    background: Rectangle {
+                        color: qpCloseBtn.pressed
+                            ? "rgba(185, 28, 28, 0.95)"
+                            : (qpCloseBtn.hovered ? "rgba(239, 68, 68, 0.95)" : "rgba(220, 38, 38, 0.78)")
+                        radius: height / 2
+                        border.color: qpCloseBtn.hovered ? "#ff9494" : "#ff5c5c"
+                        border.width: 1
                     }
                     onClicked: {
                         root.isQuickPlayback = false;

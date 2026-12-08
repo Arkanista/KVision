@@ -161,6 +161,11 @@ ApplicationWindow {
     // Permanent caches for NVR searches to avoid constantly reloading from network
     property var monthAvailabilitiesCache: ({})
     property var playbackSegmentsCache: ({})
+    property var recordTimeSpanCache: ({})
+    property var playbackMotionCache: ({})
+    property var motionChannelStatusCache: ({})
+    property var recorderRetentionCache: ({})
+    property var recorderMotionScanned: ({})
 
     // Multi-stage Deferred Garbage Collection and Memory Trimming to prevent memory accumulation / leaks
     Timer {

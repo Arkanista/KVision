@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.0.0] - 2026-12-08
+
+### New Features
+* **Classic Motion Detection Timeline Markers (`#ffe600`)**: Added a thin bright neon-yellow (`#ffe600`) motion event line directly above recording bars in both Archive Playback and Quick Playback (`-30m`). Works across all Hikvision NVR recording modes (24/7 continuous + motion events, motion-only with zero extra search requests, mixed schedules, and SDK/ISAPI fallbacks), skips disabled or unsupported channels via a fast capability pre-check cache, and includes a toolbar toggle button in the Archive timeline.
+* **Archive Sidebar Motion Badges & Recorder Retention Pills**: Expanding a recorder in the Archive sidebar lazily checks its channels for active motion detection and displays a yellow motion badge next to enabled channels; collapsible recorder headers also display a compact retention pill (e.g., `29d`, calculated from the median of sampled channels so single stale clips do not skew recorder retention) with a full start-date tooltip on hover.
+* **Multi-Camera Archive Color Coding, Calendar Dots & Retention Header**: Each loaded viewport in the Archive grid now gets a 1 px colored border matching its timeline bar (`#00f5d4`, `#e0aaff`, `#70e000`, `#ff5c8a`). The Archive calendar now fetches availability for all loaded cameras, marks available days with per-camera colored dots instead of single-camera borders, and displays each loaded camera's retention span and earliest recording date/time in the calendar header.
+
+### UI & Usability Improvements
+* **Redesigned Recording Download Dialog**: Rebuilt the Archive recording export window with a unified dark rounded card layout matching the NVR Status dialog, quick duration presets (`+15m`, `+30m`, `+1h`, `+2h`), a live duration pill, one-click Select All / Deselect controls, per-camera color-accented cards with aligned output path rows, and consistent `CctvButton` controls.
+* **Quick Playback Visual Polish**: Highlighted the Quick Playback close button inside live viewports with a high-contrast red rounded pill so it remains clearly visible over bright or dark scenes.
+* **Prominent Language Selector & Automatic English Fallback**: Moved the Language selector into its own dedicated top-level section in User Interface Settings, improved OS UI language matching (`QLocale::system().uiLanguages()`, including Norwegian `nb`/`nn` mapping), and added a permanent base English fallback translator so any missing key falls back to English instead of showing raw `LNG_XXXXX` identifiers.
+
+### Performance & Bug Fixes
+* **Faster Archive Timeline & Calendar Loading**: Switched monthly calendar lookups to fast ISAPI `dailyDistribution` / SDK `NET_DVR_GET_MONTHLY_RECORD_DISTRIBUTION` (with `byQuickSearch=1` fallback), narrowed day/quick-playback search windows, prevented cross-window search collisions, and coalesced only NVR file-split seams (`<= 2 s`) while preserving every real recording gap.
+* **Seamless Midnight Panning & Multi-Camera Prefetch**: Fixed missing timeline repaints when panning across midnight (`00:00`) before `-12h`, enabled dynamic fetching of visible days for all loaded cameras (skipping empty days via the month cache and pre-fetching the adjacent previous day near midnight), fixed left-button drag jumps across the `-12h` boundary, and added a 160 ms pan/zoom debounce timer.
+
 ## [2.9.0] - 2026-12-05
 
 ### New Features

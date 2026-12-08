@@ -90,6 +90,17 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="3.0.0" date="2026-12-08">
+      <description>
+        <ul>
+          <li>Classic Motion Detection timeline markers (#ffe600) across Archive Playback and Quick Playback for all Hikvision NVR modes, with fast channel capability pre-checking and a timeline toggle</li>
+          <li>Archive sidebar active-motion badges on camera tiles and recorder retention pills with full earliest-recording tooltips</li>
+          <li>Color-coded multi-camera Archive viewports, multi-camera colored dots in the calendar, and per-camera retention span headers</li>
+          <li>Redesigned recording export dialog with unified dark rounded layout, quick duration presets (+15m/+30m/+1h/+2h), and aligned path inputs</li>
+          <li>Faster monthly calendar and timeline loading, seamless midnight panning across loaded cameras, red Quick Playback close pill, top-level Language settings section, and automatic English fallback</li>
+        </ul>
+      </description>
+    </release>
     <release version="2.9.0" date="2026-12-05">
       <description>
         <ul>

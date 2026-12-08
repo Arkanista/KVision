@@ -1,3 +1,14 @@
+kvision (3.0.0-1) unstable; urgency=medium
+
+  * Add classic motion detection markers (#ffe600) on Archive Playback and Quick Playback timelines across all Hikvision NVR recording modes with fast disabled/unsupported channel caching and a toolbar toggle
+  * Add lazy active-motion badges on Archive sidebar camera tiles and median recorder retention pills with tooltips on collapsible recorder headers
+  * Color-code loaded Archive viewports (1 px border), display multi-camera colored day dots in the Archive calendar, and show per-camera retention age and earliest timestamp in the calendar header
+  * Redesign DownloadDialog with unified dark rounded cards, quick duration presets (+15m/+30m/+1h/+2h), live duration badge, aligned path fields, and consistent CctvButton styling
+  * Speed up monthly availability and timeline segment loading (dailyDistribution, MRD, byQuickSearch=1, <=2s seam coalescing) and fix midnight panning, multi-camera visible-day fetching, -12h LMB drag jumps, and 160ms pan/zoom debounce
+  * Highlight the Quick Playback close button with a high-contrast red pill, move Language into its own top-level section in UI Settings, and add a permanent per-key English fallback translator
+
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Tue, 08 Dec 2026 17:40:00 +0100
+
 kvision (2.9.0-1) unstable; urgency=medium
 
   * Drag & Drop camera swapping in Live View grid

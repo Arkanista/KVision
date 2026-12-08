@@ -364,6 +364,20 @@ QVariant Context::readSetting(const QString &category, const QString &key, const
     return val;
 }
 
+static QString normalizeLangSubtag(const QString &tag)
+{
+    QString normalized = tag.trimmed().toLower();
+    normalized.replace('-', '_');
+    const int sepIdx = normalized.indexOf('_');
+    if (sepIdx >= 0) {
+        normalized = normalized.left(sepIdx);
+    }
+    if (normalized == QLatin1String("nb") || normalized == QLatin1String("nn")) {
+        return QStringLiteral("no");
+    }
+    return normalized;
+}
+
 static QString getTransFileForLang(const QString &lang)
 {
     static const QHash<QString, QString> langMap = {
@@ -392,63 +406,72 @@ static QString getTransFileForLang(const QString &lang)
         {"zh", "kvision_zh_CN"}
     };
 
-    if (lang == "system") {
-        QString locale = QLocale::system().name();
-        for (auto it = langMap.constBegin(); it != langMap.constEnd(); ++it) {
-            if (locale.startsWith(it.key(), Qt::CaseInsensitive)) {
-                return it.value();
+    if (lang.isEmpty() || lang == QLatin1String("system")) {
+        QStringList candidates = QLocale::system().uiLanguages();
+        const QString sysName = QLocale::system().name();
+        if (!sysName.isEmpty() && !candidates.contains(sysName)) {
+            candidates.append(sysName);
+        }
+        for (const QString &candidate : candidates) {
+            const QString subtag = normalizeLangSubtag(candidate);
+            if (!subtag.isEmpty() && langMap.contains(subtag)) {
+                return langMap.value(subtag);
             }
         }
-        return "kvision_en_US";
+        return QStringLiteral("kvision_en_US");
     }
 
-    return langMap.value(lang, "kvision_en_US");
+    return langMap.value(normalizeLangSubtag(lang), QStringLiteral("kvision_en_US"));
+}
+
+void Context::installLanguageTranslators(const QString &transFile)
+{
+    if (!m_fallbackTranslator) {
+        m_fallbackTranslator = new QTranslator(QCoreApplication::instance());
+        if (m_fallbackTranslator->load(QStringLiteral("kvision_en_US"), QStringLiteral(":/translations/"))) {
+            QCoreApplication::installTranslator(m_fallbackTranslator);
+        }
+    }
+
+    if (m_translator) {
+        QCoreApplication::removeTranslator(m_translator);
+    }
+
+    if (!transFile.isEmpty() && transFile != QLatin1String("kvision_en_US")) {
+        if (!m_translator) {
+            m_translator = new QTranslator(QCoreApplication::instance());
+        }
+        if (m_translator->load(transFile, QStringLiteral(":/translations/"))) {
+            QCoreApplication::installTranslator(m_translator);
+        }
+    }
 }
 
 void Context::initLanguage()
 {
     QSettings settings(m_config ? m_config->fileName() : QSettings().fileName(), QSettings::IniFormat);
-    QString lang = settings.value("language", "system").toString();
+    QString lang = settings.value("language", "system").toString().trimmed();
+    if (lang.isEmpty()) {
+        lang = QStringLiteral("system");
+    }
     m_language = lang;
-    
-    if (m_translator) {
-        QCoreApplication::removeTranslator(m_translator);
-    }
-    
-    QString transFile = getTransFileForLang(lang);
-    
-    if (!transFile.isEmpty()) {
-        if (!m_translator) {
-            m_translator = new QTranslator(QCoreApplication::instance());
-        }
-        if (m_translator->load(transFile, ":/translations/")) {
-            QCoreApplication::installTranslator(m_translator);
-        }
-    }
+
+    installLanguageTranslators(getTransFileForLang(lang));
 }
 
 void Context::setLanguage(const QString &lang)
 {
-    m_language = lang;
-    
-    if (m_translator) {
-        QCoreApplication::removeTranslator(m_translator);
+    QString normalizedLang = lang.trimmed();
+    if (normalizedLang.isEmpty()) {
+        normalizedLang = QStringLiteral("system");
     }
-    
-    QString transFile = getTransFileForLang(lang);
-    
-    if (!transFile.isEmpty()) {
-        if (!m_translator) {
-            m_translator = new QTranslator(QCoreApplication::instance());
-        }
-        if (m_translator->load(transFile, ":/translations/")) {
-            QCoreApplication::installTranslator(m_translator);
-        }
-    }
-    
+    m_language = normalizedLang;
+
+    installLanguageTranslators(getTransFileForLang(normalizedLang));
+
     QSettings settings(m_config ? m_config->fileName() : QSettings().fileName(), QSettings::IniFormat);
-    settings.setValue("language", lang);
-    
+    settings.setValue("language", normalizedLang);
+
     if (m_engine) {
         m_engine->retranslate();
     }
