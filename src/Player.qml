@@ -244,13 +244,15 @@ FocusScope {
                 "username": username,
                 "password": password
             };
-            var start = new Date(quickPlaybackActivationTime.getTime() - 35 * 60000);
-            var end = new Date(quickPlaybackActivationTime.getTime() + 5 * 60000);
+            var start = new Date(quickPlaybackActivationTime.getTime() - 6 * 3600000);
+            var end = new Date(quickPlaybackActivationTime.getTime() + 2 * 3600000);
+            var motionStart = new Date(quickPlaybackActivationTime.getTime() - 40 * 60000);
+            var motionEnd = new Date(quickPlaybackActivationTime.getTime() + 15 * 60000);
             quickPlaybackSearchStartMs = start.getTime();
             quickPlaybackMotionSegments = [];
-            quickPlaybackMotionSearchStartMs = start.getTime();
+            quickPlaybackMotionSearchStartMs = motionStart.getTime();
             quickPlaybackRecorderInfo = recorderInfoForCam;
-            quickPlaybackSearchEndDate = end;
+            quickPlaybackSearchEndDate = motionEnd;
             
             updateQuickPlaybackSegments();
             HikvisionISAPI.searchRecordings(recorderInfoForCam, channelId, start, end);
@@ -332,8 +334,11 @@ FocusScope {
             }
         }
         function onMotionSearchFinished(searchRecorderIp, searchChannelId, startTime, motionSegments, status) {
+            var reqMs = new Date(startTime).getTime();
+            var matchesMotionStart = (root.quickPlaybackMotionSearchStartMs > 0 && Math.abs(reqMs - root.quickPlaybackMotionSearchStartMs) < 2000);
+            var matchesRecStart = (root.quickPlaybackSearchStartMs > 0 && Math.abs(reqMs - root.quickPlaybackSearchStartMs) < 2000);
             if (root.isQuickPlayback && searchRecorderIp === root.recorderIp && searchChannelId === root.channelId &&
-                root.quickPlaybackMotionSearchStartMs > 0 && Math.abs(new Date(startTime).getTime() - root.quickPlaybackMotionSearchStartMs) < 2000) {
+                (matchesMotionStart || matchesRecStart)) {
                 if (status === "ok" && motionSegments) {
                     var adjustedMotion = [];
                     for (var i = 0; i < motionSegments.length; i++) {

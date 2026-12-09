@@ -1,3 +1,7 @@
+3.0.1
+  * Widened Quick Playback recording search window (-6h to +2h) so Hikvision ISAPI always matches active multi-hour continuous chunks and auto-aligns startup
+  * Switched Hikvision ISAPI recording and motion search query timestamps from UTC to local wall-clock time (.toLocalTime())
+
 3.0.0
   * Classic Motion Detection Markers (#ffe600) on Archive & Quick Playback timelines with toolbar toggle and disabled-channel cache
   * Archive Sidebar Active-Motion Tile Badges & Recorder Header Retention Pills (with full-date tooltip)

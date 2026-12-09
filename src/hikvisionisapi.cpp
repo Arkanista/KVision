@@ -656,8 +656,8 @@ void HikvisionISAPI::doMotionIsapiSearchRequest(const QString &sessionId)
     request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/xml"));
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
 
-    const QString startTimeStr = session.startTime.toUTC().toString(QStringLiteral("yyyy-MM-ddThh:mm:ss")) + QLatin1Char('Z');
-    const QString endTimeStr = session.endTime.toUTC().toString(QStringLiteral("yyyy-MM-ddThh:mm:ss")) + QLatin1Char('Z');
+    const QString startTimeStr = session.startTime.toLocalTime().toString(QStringLiteral("yyyy-MM-ddThh:mm:ss")) + QLatin1Char('Z');
+    const QString endTimeStr = session.endTime.toLocalTime().toString(QStringLiteral("yyyy-MM-ddThh:mm:ss")) + QLatin1Char('Z');
 
     const QString xmlPayload = QStringLiteral(
         "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n"
@@ -774,8 +774,8 @@ void HikvisionISAPI::doSearchRequest(const QString &sessionId)
     request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/xml"));
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
 
-    QString startTimeStr = session.startTime.toUTC().toString(QStringLiteral("yyyy-MM-ddThh:mm:ss")) + QLatin1Char('Z');
-    QString endTimeStr = session.endTime.toUTC().toString(QStringLiteral("yyyy-MM-ddThh:mm:ss")) + QLatin1Char('Z');
+    QString startTimeStr = session.startTime.toLocalTime().toString(QStringLiteral("yyyy-MM-ddThh:mm:ss")) + QLatin1Char('Z');
+    QString endTimeStr = session.endTime.toLocalTime().toString(QStringLiteral("yyyy-MM-ddThh:mm:ss")) + QLatin1Char('Z');
 
     qDebug() << "[ISAPI] doSearchRequest session:" << sessionId
              << "channelId:" << session.channelId
@@ -1791,7 +1791,7 @@ void HikvisionISAPI::queryRecordTimeSpanViaIsapiFallback(const QVariantMap &reco
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
 
     const QString startTimeStr = QStringLiteral("2000-01-01T00:00:00Z");
-    const QString endTimeStr = QDateTime::currentDateTimeUtc().addSecs(7200).toString(QStringLiteral("yyyy-MM-ddThh:mm:ss")) + QLatin1Char('Z');
+    const QString endTimeStr = QDateTime::currentDateTime().addSecs(7200).toString(QStringLiteral("yyyy-MM-ddThh:mm:ss")) + QLatin1Char('Z');
 
     const QString xmlPayload = QStringLiteral(
         "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n"

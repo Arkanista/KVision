@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.0.1] - 2026-12-09
+
+### Bug Fixes
+* **Quick Playback Startup & Recent Footage Availability**: Widened the Quick Playback recording search window (`-6h` to `+2h`, while keeping the motion-event lookup narrow at `-40m` to `+15m`) so Hikvision ISAPI always matches active 1–2 hour continuous recording chunks whose start time precedes the 30-minute Quick Playback bar, restoring automatic start alignment (`maxEndTime - 60 s`) even when the NVR clock lags behind PC time.
+* **ISAPI Local Wall-Clock Search Windows**: Switched Hikvision ISAPI search query timestamps (`doSearchRequest`, `doMotionIsapiSearchRequest`, and earliest-recording fallback) from `.toUTC()` to local wall-clock time (`.toLocalTime()`), matching Hikvision NVR ISAPI timestamp semantics across all timezones and preventing end-of-day/recent-minute misses.
+
 ## [3.0.0] - 2026-12-08
 
 ### New Features

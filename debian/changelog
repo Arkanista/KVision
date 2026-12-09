@@ -1,3 +1,10 @@
+kvision (3.0.1-1) unstable; urgency=medium
+
+  * Widen Quick Playback recording search window (-6h to +2h) so Hikvision ISAPI always matches active multi-hour continuous recording chunks and auto-aligns playback even when the NVR clock lags behind PC time
+  * Switch Hikvision ISAPI recording and motion search query timestamps from UTC to local wall-clock time (.toLocalTime()) to match NVR semantics across all timezones
+
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Wed, 09 Dec 2026 14:07:00 +0100
+
 kvision (3.0.0-1) unstable; urgency=medium
 
   * Add classic motion detection markers (#ffe600) on Archive Playback and Quick Playback timelines across all Hikvision NVR recording modes with fast disabled/unsupported channel caching and a toolbar toggle
