@@ -105,6 +105,10 @@ FocusScope {
     property bool isQuickPlayback: false
     property var quickPlaybackActivationTime: null
     property int quickPlaybackOffset: 1740
+    property bool quickPlaybackSearchDone: false
+    property bool quickPlaybackClockReady: false
+    property bool quickPlaybackInitialStarted: false
+    property double quickPlaybackLastPlayedUiMs: 0
     property int quickPlaybackSpeed: 1
     property bool isQuickPlaybackPaused: false
     property var quickPlaybackSegments: []
@@ -226,13 +230,113 @@ FocusScope {
         }
     }
 
+    function getQuickPlaybackStartOffsetSeconds() {
+        var sec = 120;
+        if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.generalSettings &&
+            rootWindow.generalSettings.playbackOffsetSeconds !== undefined) {
+            sec = rootWindow.generalSettings.playbackOffsetSeconds;
+        }
+        return Math.max(0, Math.min(1800, sec));
+    }
+
+    function getQuickPlaybackClockOffsetMs() {
+        if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.recorderClockOffsetCache &&
+            rootWindow.recorderClockOffsetCache[root.recorderIp] !== undefined) {
+            var val = Number(rootWindow.recorderClockOffsetCache[root.recorderIp]);
+            return isNaN(val) ? 0 : val;
+        }
+        return 0;
+    }
+
+    function startQuickPlaybackAtUiTime(uiTimeMs) {
+        if (!quickPlaybackPlayerLoader.item) return;
+        var nvrTimeMs = uiTimeMs - getQuickPlaybackClockOffsetMs();
+        quickPlaybackInitialStarted = true;
+        quickPlaybackLastPlayedUiMs = uiTimeMs;
+        quickPlaybackPlayerLoader.item.playAtTime(new Date(nvrTimeMs));
+        if (root.quickPlaybackSpeed !== 1) {
+            quickPlaybackPlayerLoader.item.setPlaybackSpeed(root.quickPlaybackSpeed);
+        }
+        if (root.isQuickPlaybackPaused) {
+            quickPlaybackPlayerLoader.item.pause();
+        }
+    }
+
+    function tryAlignQuickPlaybackStart() {
+        if (!root.isQuickPlayback || !root.quickPlaybackActivationTime) return;
+        if (!root.quickPlaybackClockReady) return;
+
+        var windowEnd = root.quickPlaybackActivationTime.getTime();
+        var windowStart = windowEnd - 1800000;
+
+        if (!root.quickPlaybackSearchDone) {
+            if (!root.quickPlaybackInitialStarted && quickPlaybackPlayerLoader.item) {
+                var initialUiMs = windowEnd - (1800 - root.quickPlaybackOffset) * 1000;
+                startQuickPlaybackAtUiTime(initialUiMs);
+            }
+            return;
+        }
+
+        if (!root.pendingQuickPlaybackSeek) {
+            if (!root.quickPlaybackInitialStarted && quickPlaybackPlayerLoader.item) {
+                var sliderUiMs = windowStart + root.quickPlaybackOffset * 1000;
+                startQuickPlaybackAtUiTime(sliderUiMs);
+            }
+            return;
+        }
+
+        root.pendingQuickPlaybackSeek = false;
+        var clockOffsetMs = getQuickPlaybackClockOffsetMs();
+        var startOffsetSec = getQuickPlaybackStartOffsetSeconds();
+        var maxUiEndTime = 0;
+
+        if (root.quickPlaybackSegments && root.quickPlaybackSegments.length > 0) {
+            for (var i = 0; i < root.quickPlaybackSegments.length; i++) {
+                var seg = root.quickPlaybackSegments[i];
+                var segUiStart = seg.startTime + clockOffsetMs;
+                var segUiEnd = seg.endTime + clockOffsetMs;
+                if (segUiStart < windowEnd && segUiEnd > windowStart) {
+                    var overlapEnd = Math.min(windowEnd, segUiEnd);
+                    if (overlapEnd > maxUiEndTime) {
+                        maxUiEndTime = overlapEnd;
+                    }
+                }
+            }
+        }
+
+        if (maxUiEndTime > 0) {
+            var targetUiPlayTime = Math.max(windowStart, maxUiEndTime - startOffsetSec * 1000);
+            var newOffset = Math.max(0, Math.min(1800, Math.floor((targetUiPlayTime - windowStart) / 1000)));
+            root.quickPlaybackOffset = newOffset;
+            if (!root.quickPlaybackInitialStarted || Math.abs(targetUiPlayTime - root.quickPlaybackLastPlayedUiMs) > 3000) {
+                console.log("[Player QML] Aligning quick playback UI time to:", new Date(targetUiPlayTime),
+                            "offsetSec:", startOffsetSec, "clockOffsetMs:", clockOffsetMs);
+                if (quickPlaybackPlayerLoader.item) {
+                    startQuickPlaybackAtUiTime(targetUiPlayTime);
+                }
+            }
+        } else {
+            console.log("[Player QML] No overlapping segments found in the 30-minute window.");
+            if (!root.quickPlaybackInitialStarted && quickPlaybackPlayerLoader.item) {
+                startQuickPlaybackAtUiTime(windowStart + root.quickPlaybackOffset * 1000);
+            }
+        }
+    }
+
     onIsQuickPlaybackChanged: {
         if (isQuickPlayback) {
+            var startOffsetSec = getQuickPlaybackStartOffsetSeconds();
             quickPlaybackActivationTime = new Date();
-            quickPlaybackOffset = 1740;
+            quickPlaybackOffset = 1800 - startOffsetSec;
             quickPlaybackSpeed = 1;
             isQuickPlaybackPaused = false;
             pendingQuickPlaybackSeek = true;
+            quickPlaybackSearchDone = false;
+            quickPlaybackInitialStarted = false;
+            quickPlaybackLastPlayedUiMs = 0;
+            quickPlaybackClockReady = (typeof rootWindow !== "undefined" && rootWindow &&
+                                       rootWindow.recorderClockOffsetCache &&
+                                       rootWindow.recorderClockOffsetCache[root.recorderIp] !== undefined);
             
             var recorderInfoForCam = {
                 "ip": recorderIp,
@@ -244,10 +348,11 @@ FocusScope {
                 "username": username,
                 "password": password
             };
-            var start = new Date(quickPlaybackActivationTime.getTime() - 6 * 3600000);
-            var end = new Date(quickPlaybackActivationTime.getTime() + 2 * 3600000);
-            var motionStart = new Date(quickPlaybackActivationTime.getTime() - 40 * 60000);
-            var motionEnd = new Date(quickPlaybackActivationTime.getTime() + 15 * 60000);
+            var knownClockOffsetMs = getQuickPlaybackClockOffsetMs();
+            var start = new Date(quickPlaybackActivationTime.getTime() - knownClockOffsetMs - 6 * 3600000);
+            var end = new Date(quickPlaybackActivationTime.getTime() - knownClockOffsetMs + 2 * 3600000);
+            var motionStart = new Date(quickPlaybackActivationTime.getTime() - knownClockOffsetMs - 40 * 60000);
+            var motionEnd = new Date(quickPlaybackActivationTime.getTime() - knownClockOffsetMs + 15 * 60000);
             quickPlaybackSearchStartMs = start.getTime();
             quickPlaybackMotionSegments = [];
             quickPlaybackMotionSearchStartMs = motionStart.getTime();
@@ -255,12 +360,17 @@ FocusScope {
             quickPlaybackSearchEndDate = motionEnd;
             
             updateQuickPlaybackSegments();
+            HikvisionISAPI.queryRecorderClockOffset(recorderInfoForCam);
             HikvisionISAPI.searchRecordings(recorderInfoForCam, channelId, start, end);
             
-            // Playback will start in quickPlaybackPlayerLoader.onLoaded
+            // Playback will start once clock offset / player loader are ready
             quickPlaybackTimer.start();
         } else {
             pendingQuickPlaybackSeek = false;
+            quickPlaybackSearchDone = false;
+            quickPlaybackClockReady = false;
+            quickPlaybackInitialStarted = false;
+            quickPlaybackLastPlayedUiMs = 0;
             quickPlaybackSearchStartMs = -1;
             quickPlaybackMotionSegments = [];
             quickPlaybackMotionSearchStartMs = -1;
@@ -275,6 +385,20 @@ FocusScope {
 
     Connections {
         target: HikvisionISAPI
+        function onRecorderClockOffsetReady(offsetRecorderIp, offsetMs, success) {
+            if (root.isQuickPlayback && offsetRecorderIp === root.recorderIp) {
+                if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.recorderClockOffsetCache) {
+                    var updated = Object.assign({}, rootWindow.recorderClockOffsetCache);
+                    if (success || updated[offsetRecorderIp] === undefined) {
+                        updated[offsetRecorderIp] = offsetMs;
+                        rootWindow.recorderClockOffsetCache = updated;
+                    }
+                }
+                root.quickPlaybackClockReady = true;
+                qpTimelineCanvas.requestPaint();
+                root.tryAlignQuickPlaybackStart();
+            }
+        }
         function onSearchFinished(searchRecorderIp, searchChannelId, startTime, segments) {
             if (root.isQuickPlayback && searchRecorderIp === root.recorderIp && searchChannelId === root.channelId &&
                 root.quickPlaybackSearchStartMs > 0 && Math.abs(new Date(startTime).getTime() - root.quickPlaybackSearchStartMs) < 2000) {
@@ -291,46 +415,27 @@ FocusScope {
                 }
                 
                 root.quickPlaybackSegments = adjustedSegments;
+                root.quickPlaybackSearchDone = true;
 
                 if (adjustedSegments.length > 0 && root.quickPlaybackMotionSegments.length === 0 &&
-                    root.quickPlaybackRecorderInfo && root.quickPlaybackMotionSearchStartMs > 0 && root.quickPlaybackSearchEndDate) {
-                    HikvisionISAPI.searchMotionEvents(root.quickPlaybackRecorderInfo, root.channelId,
-                                                        new Date(root.quickPlaybackMotionSearchStartMs), root.quickPlaybackSearchEndDate);
+                    root.quickPlaybackRecorderInfo && root.quickPlaybackActivationTime) {
+                    var clockOff = root.getQuickPlaybackClockOffsetMs();
+                    var mStart = new Date(root.quickPlaybackActivationTime.getTime() - clockOff - 40 * 60000);
+                    var mEnd = new Date(root.quickPlaybackActivationTime.getTime() - clockOff + 15 * 60000);
+                    root.quickPlaybackMotionSearchStartMs = mStart.getTime();
+                    root.quickPlaybackSearchEndDate = mEnd;
+                    HikvisionISAPI.searchMotionEvents(root.quickPlaybackRecorderInfo, root.channelId, mStart, mEnd);
                 }
 
-                if (root.pendingQuickPlaybackSeek) {
-                    root.pendingQuickPlaybackSeek = false;
-                    if (adjustedSegments.length > 0 && root.quickPlaybackActivationTime) {
-                        var windowEnd = root.quickPlaybackActivationTime.getTime();
-                        var windowStart = windowEnd - 1800000;
-                        var maxEndTime = 0;
-                        for (var i = 0; i < adjustedSegments.length; i++) {
-                            var seg = adjustedSegments[i];
-                            if (seg.startTime < windowEnd && seg.endTime > windowStart) {
-                                var overlapEnd = Math.min(windowEnd, seg.endTime);
-                                if (overlapEnd > maxEndTime) {
-                                    maxEndTime = overlapEnd;
-                                }
-                            }
-                        }
-                        if (maxEndTime > 0) {
-                            var targetPlayTime = maxEndTime - 60 * 1000; // 60 seconds before latest record
-                            if (targetPlayTime < windowStart) {
-                                targetPlayTime = windowStart;
-                            }
-                            var newOffset = Math.floor((targetPlayTime - windowStart) / 1000);
-                            root.quickPlaybackOffset = newOffset;
-                            console.log("[Player QML] Aligning quick playback start time to:", new Date(targetPlayTime), "with offset:", newOffset);
-                            if (quickPlaybackPlayerLoader.item) {
-                                quickPlaybackPlayerLoader.item.playAtTime(new Date(targetPlayTime));
-                            }
-                        } else {
-                            console.log("[Player QML] No overlapping segments found in the 30-minute window.");
-                        }
-                    } else {
-                        console.log("[Player QML] Search completed but no segments found for channel:", root.channelId);
-                    }
-                }
+                qpTimelineCanvas.requestPaint();
+                root.tryAlignQuickPlaybackStart();
+            }
+        }
+        function onSearchFailed(searchRecorderIp, searchChannelId, startTime, error) {
+            if (root.isQuickPlayback && searchRecorderIp === root.recorderIp && searchChannelId === root.channelId &&
+                root.quickPlaybackSearchStartMs > 0 && Math.abs(new Date(startTime).getTime() - root.quickPlaybackSearchStartMs) < 2000) {
+                root.quickPlaybackSearchDone = true;
+                root.tryAlignQuickPlaybackStart();
             }
         }
         function onMotionSearchFinished(searchRecorderIp, searchChannelId, startTime, motionSegments, status) {
@@ -977,8 +1082,7 @@ FocusScope {
                 sourceComponent: quickPlaybackPlayerComponent
 
                 onLoaded: {
-                    var playStart = new Date(root.quickPlaybackActivationTime.getTime() - (1800 - root.quickPlaybackOffset) * 1000);
-                    item.playAtTime(playStart);
+                    root.tryAlignQuickPlaybackStart();
                 }
             }
         }
@@ -2022,7 +2126,9 @@ FocusScope {
                         }
                     } else {
                         root.quickPlaybackOffset = value;
-                        var seekTime = new Date(root.quickPlaybackActivationTime.getTime() - (1800 - root.quickPlaybackOffset) * 1000);
+                        var uiSeekMs = root.quickPlaybackActivationTime.getTime() - (1800 - root.quickPlaybackOffset) * 1000;
+                        root.quickPlaybackLastPlayedUiMs = uiSeekMs;
+                        var seekTime = new Date(uiSeekMs - root.getQuickPlaybackClockOffsetMs());
                         if (quickPlaybackPlayerLoader.item) {
                             quickPlaybackPlayerLoader.item.playAtTime(seekTime);
                             if (root.quickPlaybackSpeed !== 1) {
@@ -2051,6 +2157,8 @@ FocusScope {
                             var ctx = getContext("2d");
                             ctx.clearRect(0, 0, width, height);
 
+                            var clockOffsetMs = root.getQuickPlaybackClockOffsetMs();
+
                             // 1. Availability segments
                             ctx.fillStyle = root.isFullScreen ? "rgba(0, 245, 212, 0.55)" : "rgba(0, 245, 212, 0.45)";
                             for (var k = 0; k < root.quickPlaybackSegments.length; k++) {
@@ -2058,8 +2166,8 @@ FocusScope {
                                 if (!seg) continue;
                                 var windowStartMs = root.quickPlaybackActivationTime ? (root.quickPlaybackActivationTime.getTime() - 1800000) : 0;
                                 var windowEndMs = root.quickPlaybackActivationTime ? root.quickPlaybackActivationTime.getTime() : 0;
-                                var segStartMs = Math.max(windowStartMs, seg.startTime);
-                                var segEndMs = Math.min(windowEndMs, seg.endTime);
+                                var segStartMs = Math.max(windowStartMs, seg.startTime + clockOffsetMs);
+                                var segEndMs = Math.min(windowEndMs, seg.endTime + clockOffsetMs);
                                 if (segStartMs < segEndMs && root.quickPlaybackActivationTime) {
                                     var x1 = ((segStartMs - windowStartMs) / 1800000) * width;
                                     var w = ((segEndMs - segStartMs) / 1800000) * width;
@@ -2075,8 +2183,8 @@ FocusScope {
                                 for (var mk = 0; mk < root.quickPlaybackMotionSegments.length; mk++) {
                                     var mSeg = root.quickPlaybackMotionSegments[mk];
                                     if (!mSeg) continue;
-                                    var mSegStartMs = Math.max(mWindowStartMs, mSeg.startTime);
-                                    var mSegEndMs = Math.min(mWindowEndMs, mSeg.endTime);
+                                    var mSegStartMs = Math.max(mWindowStartMs, mSeg.startTime + clockOffsetMs);
+                                    var mSegEndMs = Math.min(mWindowEndMs, mSeg.endTime + clockOffsetMs);
                                     if (mSegStartMs < mSegEndMs) {
                                         var mx1 = ((mSegStartMs - mWindowStartMs) / 1800000) * width;
                                         var mw = Math.max(1.5, ((mSegEndMs - mSegStartMs) / 1800000) * width);
@@ -2123,6 +2231,15 @@ FocusScope {
                             function onQuickPlaybackSegmentsChanged() { qpTimelineCanvas.requestPaint(); }
                             function onQuickPlaybackMotionSegmentsChanged() { qpTimelineCanvas.requestPaint(); }
                             function onQuickPlaybackActivationTimeChanged() { qpTimelineCanvas.requestPaint(); }
+                        }
+
+                        Connections {
+                            target: (typeof rootWindow !== "undefined") ? rootWindow : null
+                            function onRecorderClockOffsetCacheChanged() {
+                                if (root.isQuickPlayback) {
+                                    qpTimelineCanvas.requestPaint();
+                                }
+                            }
                         }
                     }
                     

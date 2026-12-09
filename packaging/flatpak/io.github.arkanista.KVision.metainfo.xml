@@ -90,10 +90,12 @@
   <content_rating type="oars-1.1" />
 
   <releases>
-    <release version="3.0.1" date="2026-12-09">
+    <release version="3.0.2" date="2026-12-09">
       <description>
         <ul>
-          <li>Widened the Quick Playback recording search window (-6h to +2h) so Hikvision ISAPI always matches active multi-hour continuous recording chunks and auto-aligns playback startup even with NVR clock drift</li>
+          <li>Automatic per-NVR clock drift compensation (SDK NET_DVR_GET_TIMECFG with ISAPI /ISAPI/System/time fallback) aligning Quick Playback and Archive timelines to PC time while translating playback seeks and downloads back to each NVR's clock</li>
+          <li>Quick Playback now honors the configured playback start offset setting instead of a hardcoded 60-second offset</li>
+          <li>Widened the Quick Playback recording search window (-6h to +2h) so Hikvision ISAPI always matches active multi-hour continuous recording chunks</li>
           <li>Switched Hikvision ISAPI recording and motion search query timestamps from UTC to local wall-clock time to match NVR semantics across all timezones</li>
         </ul>
       </description>

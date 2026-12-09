@@ -1983,7 +1983,12 @@ Dialog {
                                      if (dirPath !== "") {
                                          Context.mkpath(dirPath);
                                      }
-                                     delegateItem.startRowDownload(recInfo, startDt, endDt)
+                                     var camOffsetMs = (typeof rootWindow !== "undefined" && rootWindow && rootWindow.recorderClockOffsetCache &&
+                                                        rootWindow.recorderClockOffsetCache[modelItem.ip] !== undefined)
+                                         ? rootWindow.recorderClockOffsetCache[modelItem.ip] : 0;
+                                     var camStartDt = new Date(startDt.getTime() - camOffsetMs);
+                                     var camEndDt = new Date(endDt.getTime() - camOffsetMs);
+                                     delegateItem.startRowDownload(recInfo, camStartDt, camEndDt)
                                 }
                             }
                         }

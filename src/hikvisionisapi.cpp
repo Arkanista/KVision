@@ -101,6 +101,17 @@ static QVariantList coalesceSegments(const QVariantList &segments, qint64 maxGap
     return result;
 }
 
+static qint64 normalizeClockOffsetMs(qint64 rawOffsetMs)
+{
+    if (qAbs(rawOffsetMs) < 3000) {
+        return 0;
+    }
+    if (qAbs(rawOffsetMs) > 24LL * 3600LL * 1000LL) {
+        return 0;
+    }
+    return rawOffsetMs;
+}
+
 HikvisionISAPI::HikvisionISAPI(QObject *parent)
     : QObject(parent)
 {
@@ -940,6 +951,74 @@ void HikvisionISAPI::onReplyFinished()
 
     HikvisionSearchSession session = m_sessions[sessionId];
     QString recorderIp = session.recorderInfo.value(QStringLiteral("ip")).toString();
+
+    if (session.isClockOffsetQuery) {
+        m_sessions.remove(sessionId);
+        const qint64 nowMs = QDateTime::currentMSecsSinceEpoch();
+
+        auto finishClockFailure = [&]() {
+            {
+                std::lock_guard<std::mutex> lock(m_clockOffsetMutex);
+                m_clockOffsetInFlight.remove(session.clockCleanIp);
+            }
+            emit recorderClockOffsetReady(recorderIp, 0, false);
+        };
+
+        if (reply->error() != QNetworkReply::NoError) {
+            const int httpStatus = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+            if (httpStatus == 0 && !endpointKey.isEmpty()) {
+                m_unreachableHttpEndpoints.insert(endpointKey, nowMs);
+            }
+            qWarning() << "[Hikvision Clock] ISAPI /ISAPI/System/time failed for" << recorderIp
+                       << ":" << reply->errorString() << "(HTTP status:" << httpStatus << ")";
+            finishClockFailure();
+            return;
+        }
+
+        if (!endpointKey.isEmpty()) {
+            m_unreachableHttpEndpoints.remove(endpointKey);
+        }
+
+        const QByteArray response = reply->readAll();
+        QXmlStreamReader xml(response);
+        QDateTime nvrDt;
+        while (!xml.atEnd() && !xml.hasError()) {
+            if (xml.readNext() == QXmlStreamReader::StartElement &&
+                xml.name().toString() == QLatin1String("localTime")) {
+                const QString val = xml.readElementText().trimmed();
+                const QString localPart = val.left(19);
+                nvrDt = QDateTime::fromString(localPart, QStringLiteral("yyyy-MM-dd'T'HH:mm:ss"));
+                nvrDt.setTimeSpec(Qt::LocalTime);
+                if (nvrDt.isValid()) {
+                    break;
+                }
+            }
+        }
+
+        if (xml.hasError() || !nvrDt.isValid() ||
+            nvrDt.date().year() < 2000 || nvrDt.date().year() > 2100) {
+            qWarning() << "[Hikvision Clock] Invalid /ISAPI/System/time XML for" << recorderIp;
+            finishClockFailure();
+            return;
+        }
+
+        const qint64 pcMidMs = (session.clockQueryStartMs + nowMs) / 2;
+        const qint64 rawOffset = pcMidMs - (nvrDt.toMSecsSinceEpoch() + 500);
+        const qint64 offsetMs = normalizeClockOffsetMs(rawOffset);
+
+        {
+            std::lock_guard<std::mutex> lock(m_clockOffsetMutex);
+            m_clockOffsetCache.insert(session.clockCleanIp, ClockOffsetCacheEntry{offsetMs, nowMs, true});
+            m_clockOffsetInFlight.remove(session.clockCleanIp);
+        }
+
+        qDebug() << "[Hikvision Clock] ISAPI IP:" << recorderIp
+                 << "NVR time:" << nvrDt.toString(Qt::ISODate)
+                 << "PC time:" << QDateTime::fromMSecsSinceEpoch(pcMidMs).toLocalTime().toString(Qt::ISODate)
+                 << "offsetMs:" << offsetMs;
+        emit recorderClockOffsetReady(recorderIp, offsetMs, true);
+        return;
+    }
 
     if (session.isEarliestProbe) {
         m_sessions.remove(sessionId);
@@ -1839,6 +1918,10 @@ void HikvisionISAPI::cancelAllSearches()
     qDebug() << "[ISAPI] cancelAllSearches called. Cancelling" << m_sessions.size() << "active search sessions.";
     ++m_cancelGen;
     m_sessions.clear();
+    {
+        std::lock_guard<std::mutex> lock(m_clockOffsetMutex);
+        m_clockOffsetInFlight.clear();
+    }
 
     QList<QNetworkReply*> repliesToAbort = m_activeReplies.values();
     m_activeReplies.clear();
@@ -2166,4 +2249,223 @@ void HikvisionISAPI::queryRecorderRetention(const QVariantMap &recorderInfo, con
     });
     connect(thread, &QThread::finished, thread, &QThread::deleteLater);
     thread->start();
+}
+
+qint64 HikvisionISAPI::getCachedClockOffsetMs(const QString &recorderIp) const
+{
+    const QString cleanIp = HikvisionManager::sanitizeHost(recorderIp);
+    if (cleanIp.isEmpty()) {
+        return 0;
+    }
+    std::lock_guard<std::mutex> lock(m_clockOffsetMutex);
+    auto it = m_clockOffsetCache.constFind(cleanIp);
+    if (it != m_clockOffsetCache.constEnd() && it->valid) {
+        return it->offsetMs;
+    }
+    return 0;
+}
+
+void HikvisionISAPI::queryRecorderClockOffset(const QVariantMap &recorderInfo)
+{
+    const QString rawIp = recorderInfo.value(QStringLiteral("ip")).toString();
+    const QString cleanIp = HikvisionManager::sanitizeHost(rawIp);
+
+    if (Context::isDemoMode() || cleanIp.isEmpty()) {
+        emit recorderClockOffsetReady(rawIp, 0, true);
+        return;
+    }
+
+    const qint64 nowMs = QDateTime::currentMSecsSinceEpoch();
+    {
+        std::lock_guard<std::mutex> lock(m_clockOffsetMutex);
+        auto it = m_clockOffsetCache.constFind(cleanIp);
+        if (it != m_clockOffsetCache.constEnd() && it->valid && (nowMs - it->timestampMs) < 300000) {
+            const qint64 cachedOffset = it->offsetMs;
+            QTimer::singleShot(0, this, [this, rawIp, cachedOffset]() {
+                emit recorderClockOffsetReady(rawIp, cachedOffset, true);
+            });
+            return;
+        }
+        if (m_clockOffsetInFlight.contains(cleanIp)) {
+            return;
+        }
+        m_clockOffsetInFlight.insert(cleanIp);
+    }
+
+    int sdkPort = recorderInfo.value(QStringLiteral("sdkPort"),
+                  recorderInfo.value(QStringLiteral("port"), 8000)).toInt();
+    if (sdkPort <= 0) {
+        sdkPort = 8000;
+    }
+    const QString user = recorderInfo.value(QStringLiteral("username")).toString();
+    const QString pass = recorderInfo.value(QStringLiteral("password")).toString();
+    const uint64_t expectedGen = m_cancelGen.load();
+
+    if (!HikvisionManager::instance()) {
+        queryRecorderClockOffsetViaIsapiFallback(recorderInfo, rawIp, cleanIp);
+        return;
+    }
+
+    QPointer<HikvisionISAPI> self(this);
+    QThread *thread = QThread::create([this, self, recorderInfo, rawIp, cleanIp, sdkPort, user, pass, expectedGen]() {
+        HikvisionManager *mgr = HikvisionManager::instance();
+        if (!mgr || m_cancelGen.load() != expectedGen) {
+            std::lock_guard<std::mutex> lock(m_clockOffsetMutex);
+            m_clockOffsetInFlight.remove(cleanIp);
+            return;
+        }
+
+        NET_DVR_DEVICEINFO_V40 devInfo;
+        std::memset(&devInfo, 0, sizeof(devInfo));
+        const LONG userId = mgr->loginShared(cleanIp, sdkPort, user, pass, devInfo);
+        if (userId >= 0) {
+            NET_DVR_TIME dvrTime;
+            std::memset(&dvrTime, 0, sizeof(dvrTime));
+            DWORD bytesRet = 0;
+
+            const qint64 tBefore = QDateTime::currentMSecsSinceEpoch();
+            BOOL ok = NET_DVR_GetDVRConfig(userId, NET_DVR_GET_TIMECFG, static_cast<LONG>(-1),
+                                           &dvrTime, sizeof(NET_DVR_TIME), &bytesRet);
+            if (!ok) {
+                std::memset(&dvrTime, 0, sizeof(dvrTime));
+                bytesRet = 0;
+                ok = NET_DVR_GetDVRConfig(userId, NET_DVR_GET_TIMECFG, 0,
+                                          &dvrTime, sizeof(NET_DVR_TIME), &bytesRet);
+            }
+            const qint64 tAfter = QDateTime::currentMSecsSinceEpoch();
+            mgr->logoutShared(cleanIp, userId);
+
+            if (ok && dvrTime.dwYear >= 2000 && dvrTime.dwYear <= 2100 &&
+                dvrTime.dwMonth >= 1 && dvrTime.dwMonth <= 12 &&
+                dvrTime.dwDay >= 1 && dvrTime.dwDay <= 31) {
+                const QDateTime nvrDt(
+                    QDate(static_cast<int>(dvrTime.dwYear), static_cast<int>(dvrTime.dwMonth), static_cast<int>(dvrTime.dwDay)),
+                    QTime(static_cast<int>(dvrTime.dwHour), static_cast<int>(dvrTime.dwMinute), static_cast<int>(dvrTime.dwSecond)),
+                    Qt::LocalTime);
+                if (nvrDt.isValid()) {
+                    const qint64 pcMidMs = (tBefore + tAfter) / 2;
+                    const qint64 rawOffset = pcMidMs - (nvrDt.toMSecsSinceEpoch() + 500);
+                    const qint64 offsetMs = normalizeClockOffsetMs(rawOffset);
+
+                    {
+                        std::lock_guard<std::mutex> lock(m_clockOffsetMutex);
+                        m_clockOffsetCache.insert(cleanIp, ClockOffsetCacheEntry{offsetMs, tAfter, true});
+                        m_clockOffsetInFlight.remove(cleanIp);
+                    }
+
+                    qDebug() << "[Hikvision Clock] SDK IP:" << rawIp
+                             << "NVR time:" << nvrDt.toString(Qt::ISODate)
+                             << "PC time:" << QDateTime::fromMSecsSinceEpoch(pcMidMs).toLocalTime().toString(Qt::ISODate)
+                             << "offsetMs:" << offsetMs;
+
+                    if (self && m_cancelGen.load() == expectedGen) {
+                        QMetaObject::invokeMethod(self, [self, rawIp, offsetMs]() {
+                            if (self) {
+                                emit self->recorderClockOffsetReady(rawIp, offsetMs, true);
+                            }
+                        }, Qt::QueuedConnection);
+                    }
+                    return;
+                }
+            }
+        }
+
+        if (self && m_cancelGen.load() == expectedGen) {
+            QMetaObject::invokeMethod(self, [self, recorderInfo, rawIp, cleanIp, expectedGen]() {
+                if (!self) {
+                    return;
+                }
+                if (self->m_cancelGen.load() != expectedGen) {
+                    std::lock_guard<std::mutex> lock(self->m_clockOffsetMutex);
+                    self->m_clockOffsetInFlight.remove(cleanIp);
+                    return;
+                }
+                self->queryRecorderClockOffsetViaIsapiFallback(recorderInfo, rawIp, cleanIp);
+            }, Qt::QueuedConnection);
+        } else {
+            std::lock_guard<std::mutex> lock(m_clockOffsetMutex);
+            m_clockOffsetInFlight.remove(cleanIp);
+        }
+    });
+
+    {
+        std::lock_guard<std::mutex> lock(m_sdkThreadsMutex);
+        m_sdkSearchThreads.append(thread);
+    }
+
+    connect(thread, &QThread::finished, this, [this, thread]() {
+        std::lock_guard<std::mutex> lock(m_sdkThreadsMutex);
+        m_sdkSearchThreads.removeOne(thread);
+    });
+    connect(thread, &QThread::finished, thread, &QThread::deleteLater);
+    thread->start();
+}
+
+void HikvisionISAPI::queryRecorderClockOffsetViaIsapiFallback(const QVariantMap &recorderInfo,
+                                                             const QString &rawIp,
+                                                             const QString &cleanIp)
+{
+    int port = recorderInfo.contains(QStringLiteral("httpPort"))
+             ? recorderInfo.value(QStringLiteral("httpPort")).toInt()
+             : 80;
+    if (port <= 0) {
+        port = 80;
+    }
+
+    const QString endpointKey = QStringLiteral("%1:%2").arg(cleanIp).arg(port);
+    const qint64 nowMs = QDateTime::currentMSecsSinceEpoch();
+    if (m_unreachableHttpEndpoints.contains(endpointKey)) {
+        if (nowMs - m_unreachableHttpEndpoints.value(endpointKey) < 60000) {
+            {
+                std::lock_guard<std::mutex> lock(m_clockOffsetMutex);
+                m_clockOffsetInFlight.remove(cleanIp);
+            }
+            emit recorderClockOffsetReady(rawIp, 0, false);
+            return;
+        }
+        m_unreachableHttpEndpoints.remove(endpointKey);
+    }
+
+    const QString sessionId = QUuid::createUuid().toString();
+    HikvisionSearchSession session;
+    session.recorderInfo = recorderInfo;
+    session.channelId = 0;
+    session.isMonthSearch = false;
+    session.isDailyDistribution = false;
+    session.isEarliestProbe = false;
+    session.isClockOffsetQuery = true;
+    session.clockQueryStartMs = nowMs;
+    session.clockCleanIp = cleanIp;
+    session.year = 0;
+    session.month = 0;
+    session.currentPosition = 0;
+    m_sessions[sessionId] = session;
+
+    m_currentUser = recorderInfo.value(QStringLiteral("username")).toString();
+    m_currentPassword = recorderInfo.value(QStringLiteral("password")).toString();
+
+    const QString scheme = (port == 443 || port == 8443) ? QStringLiteral("https") : QStringLiteral("http");
+    const QString hostStr = cleanIp.contains(QLatin1Char(':')) ? QStringLiteral("[%1]").arg(cleanIp) : cleanIp;
+    QUrl url(QStringLiteral("%1://%2:%3/ISAPI/System/time").arg(scheme, hostStr).arg(port));
+    QNetworkRequest request(url);
+    request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
+
+    QNetworkReply *reply = m_netManager->get(request);
+    reply->setProperty("sessionId", sessionId);
+    reply->setProperty("username", m_currentUser);
+    reply->setProperty("password", m_currentPassword);
+    reply->setProperty("endpointKey", endpointKey);
+
+    const bool isRemote = recorderInfo.value(QStringLiteral("remoteRecorder"), false).toBool();
+    QTimer *timeoutTimer = new QTimer(reply);
+    timeoutTimer->setSingleShot(true);
+    connect(timeoutTimer, &QTimer::timeout, reply, [reply]() {
+        if (reply->isRunning()) {
+            reply->abort();
+        }
+    });
+    timeoutTimer->start(isRemote ? 10000 : 5000);
+
+    m_activeReplies[sessionId] = reply;
+    connect(reply, &QNetworkReply::finished, this, &HikvisionISAPI::onReplyFinished);
 }

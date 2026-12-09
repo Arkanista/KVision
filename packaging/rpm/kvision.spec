@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           kvision
-Version:        %{?pkg_version:%{pkg_version}}%{!?pkg_version:3.0.1}
+Version:        %{?pkg_version:%{pkg_version}}%{!?pkg_version:3.0.2}
 Release:        1%{?dist}
 Summary:        KVision - NVR and IP camera viewing application
 

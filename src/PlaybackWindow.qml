@@ -156,7 +156,39 @@ Window {
     property var recordTimeSpanFetching: ({})
     property var recorderRetentionFetching: ({})
     property var recorderMotionFetching: ({})
+    property var recorderClockOffsetFetching: ({})
+    property var pendingInitialSeekSegments: ({})
     property bool isSearchingMonth: Object.keys(monthAvailabilityFetching).length > 0
+
+    function getRecorderClockOffsetMs(ip) {
+        if (!ip || typeof rootWindow === "undefined" || !rootWindow || !rootWindow.recorderClockOffsetCache) {
+            return 0;
+        }
+        var val = rootWindow.recorderClockOffsetCache[ip];
+        return (val !== undefined && !isNaN(Number(val))) ? Number(val) : 0;
+    }
+
+    function ensureRecorderClockOffset(recInfo) {
+        if (!recInfo || !recInfo.ip || typeof rootWindow === "undefined" || !rootWindow) {
+            return;
+        }
+        if (rootWindow.recorderClockOffsetCache[recInfo.ip] !== undefined || recorderClockOffsetFetching[recInfo.ip] === true) {
+            return;
+        }
+        var tempClockFetch = Object.assign({}, recorderClockOffsetFetching);
+        tempClockFetch[recInfo.ip] = true;
+        recorderClockOffsetFetching = tempClockFetch;
+        HikvisionISAPI.queryRecorderClockOffset({
+            "ip": recInfo.ip,
+            "port": recInfo.sdkPort || recInfo.port || 8000,
+            "sdkPort": recInfo.sdkPort || recInfo.port || 8000,
+            "httpPort": recInfo.httpPort || (recInfo.port == 8000 ? 80 : recInfo.port) || 80,
+            "rtspPort": recInfo.rtspPort || 554,
+            "remoteRecorder": !!recInfo.remoteRecorder,
+            "username": recInfo.username || "",
+            "password": recInfo.password || ""
+        });
+    }
 
     onIsSearchingRecordingsChanged: {
         timeline.requestPaint()
@@ -429,6 +461,7 @@ Window {
             "cameraName": cam.customName || cam.name || ("Kamera " + cam.channelId),
             "recorderName": rec.name || rec.ip
         };
+        ensureRecorderClockOffset(list[selectedPlayerIndex]);
         
         if (!hasOtherLoadedCameras) {
             var seekKey = rec.ip + "_" + cam.channelId;
@@ -665,6 +698,55 @@ Window {
 
     Connections {
         target: HikvisionISAPI
+        function onRecorderClockOffsetReady(recorderIp, offsetMs, success) {
+            if (!recorderIp) return;
+            if (recorderClockOffsetFetching[recorderIp] === true) {
+                var tempClockDone = Object.assign({}, recorderClockOffsetFetching);
+                delete tempClockDone[recorderIp];
+                recorderClockOffsetFetching = tempClockDone;
+            }
+            if (typeof rootWindow !== "undefined" && rootWindow) {
+                var updatedCache = Object.assign({}, rootWindow.recorderClockOffsetCache);
+                if (success || updatedCache[recorderIp] === undefined) {
+                    updatedCache[recorderIp] = offsetMs;
+                    rootWindow.recorderClockOffsetCache = updatedCache;
+                }
+            }
+            timeline.requestPaint();
+
+            var prefix = recorderIp + "_";
+            var pendingKeys = Object.keys(pendingInitialSeekSegments);
+            var resolvedKeys = {};
+            if (pendingKeys.length > 0) {
+                var tempPendingSegs = Object.assign({}, pendingInitialSeekSegments);
+                for (var pk = 0; pk < pendingKeys.length; pk++) {
+                    var sk = pendingKeys[pk];
+                    if (sk.indexOf(prefix) === 0) {
+                        var savedSegs = tempPendingSegs[sk];
+                        delete tempPendingSegs[sk];
+                        pendingInitialSeekSegments = tempPendingSegs;
+                        if (pendingInitialSeek[sk] === true) {
+                            var chStr = sk.substring(prefix.length);
+                            var chNum = parseInt(chStr);
+                            resolvedKeys[sk] = true;
+                            checkInitialSeek(recorderIp, chNum, savedSegs);
+                        }
+                    }
+                }
+            }
+
+            if (offsetMs !== 0) {
+                forEachPlayer(function(p) {
+                    var pKey = p.recorderIp + "_" + p.channelId;
+                    if (p.recorderIp === recorderIp && p.lastPlayedKey !== "" &&
+                        pendingInitialSeek[pKey] !== true && !resolvedKeys[pKey]) {
+                        if (p.forcePlayAtTime) {
+                            p.forcePlayAtTime(new Date(playheadTimeMs));
+                        }
+                    }
+                });
+            }
+        }
         function onSearchFinished(recorderIp, channelId, startTime, segments) {
             var reqStartMs = new Date(startTime).getTime();
             var fastKey = recorderIp + "_" + channelId;
@@ -991,6 +1073,7 @@ Window {
         activePlayersList = [camItem];
         playbackWindow.isPlaying = true;
 
+        ensureRecorderClockOffset(camItem);
         startFastSeekSearch(camItem);
         searchRecordingsForDate(currentDate);
     }
@@ -1011,6 +1094,8 @@ Window {
         recordTimeSpanFetching = {};
         recorderRetentionFetching = {};
         recorderMotionFetching = {};
+        recorderClockOffsetFetching = {};
+        pendingInitialSeekSegments = {};
         rootWindow.playbackSegmentsCache = {};
         rootWindow.playbackMotionCache = {};
         rootWindow.motionChannelStatusCache = {};
@@ -1368,6 +1453,14 @@ Window {
     function checkInitialSeek(recorderIp, channelId, segments) {
         var seekKey = recorderIp + "_" + channelId;
         if (pendingInitialSeek[seekKey] === true) {
+            if (typeof rootWindow !== "undefined" && rootWindow &&
+                rootWindow.recorderClockOffsetCache[recorderIp] === undefined &&
+                recorderClockOffsetFetching[recorderIp] === true) {
+                var tempPending = Object.assign({}, pendingInitialSeekSegments);
+                tempPending[seekKey] = segments || [];
+                pendingInitialSeekSegments = tempPending;
+                return;
+            }
             if (segments && segments.length > 0) {
                 var maxEndTime = 0;
                 for (var sIdx = 0; sIdx < segments.length; sIdx++) {
@@ -1380,7 +1473,13 @@ Window {
                     if (typeof rootWindow !== "undefined" && rootWindow.generalSettings) {
                         offsetSeconds = rootWindow.generalSettings.playbackOffsetSeconds;
                     }
-                    var targetTimeMs = maxEndTime - offsetSeconds * 1000;
+                    var camClockOffsetMs = getRecorderClockOffsetMs(recorderIp);
+                    var shiftedMaxEndTime = maxEndTime + camClockOffsetMs;
+                    var nowMs = Date.now();
+                    if (shiftedMaxEndTime > nowMs) {
+                        shiftedMaxEndTime = nowMs;
+                    }
+                    var targetTimeMs = shiftedMaxEndTime - offsetSeconds * 1000;
                     
                     var targetDate = new Date(targetTimeMs);
                     var dStart = new Date(targetDate);
@@ -1496,6 +1595,7 @@ Window {
     }
 
     function searchRecordingsForCamera(cam, date) {
+        ensureRecorderClockOffset(cam);
         var dateKey = getDateKey(date);
         var cacheKey = cam.ip + "_" + cam.channelId + "_" + dateKey;
         var fetchKey = cam.ip + "_" + cam.channelId + "_" + dateKey;
@@ -1683,6 +1783,7 @@ Window {
                     "username": cam.username,
                     "password": cam.password
                 };
+                ensureRecorderClockOffset(recorderInfoForCam);
                 HikvisionISAPI.searchRecordings(recorderInfoForCam, cam.channelId, start, end);
             }
         }
@@ -2937,9 +3038,10 @@ Window {
                                                   return qsTr("LNG_00160");
                                               }
                                               var segments = rootWindow.playbackSegmentsCache[cacheKey] || [];
+                                              var camClockOffsetMs = playbackWindow.getRecorderClockOffsetMs(recorderIp);
                                               for (var i = 0; i < segments.length; i++) {
-                                                  if (playheadTimeMs >= (segments[i].startTime - 5000) &&
-                                                      playheadTimeMs <= (segments[i].endTime + 5000)) {
+                                                  if (playheadTimeMs >= (segments[i].startTime + camClockOffsetMs - 5000) &&
+                                                      playheadTimeMs <= (segments[i].endTime + camClockOffsetMs + 5000)) {
                                                       return qsTr("LNG_00159");
                                                   }
                                               }
@@ -2962,9 +3064,10 @@ Window {
                                                   return false;
                                               }
                                               var segments = rootWindow.playbackSegmentsCache[cacheKey] || [];
+                                              var camClockOffsetMs = playbackWindow.getRecorderClockOffsetMs(recorderIp);
                                               for (var i = 0; i < segments.length; i++) {
-                                                  if (playheadTimeMs >= (segments[i].startTime - 5000) &&
-                                                      playheadTimeMs <= (segments[i].endTime + 5000)) {
+                                                  if (playheadTimeMs >= (segments[i].startTime + camClockOffsetMs - 5000) &&
+                                                      playheadTimeMs <= (segments[i].endTime + camClockOffsetMs + 5000)) {
                                                       return false;
                                                   }
                                               }
@@ -2979,7 +3082,8 @@ Window {
                                              }
                                              var currentKey = recorderIp + ":" + port + ":" + channelId;
                                              lastPlayedKey = currentKey;
-                                             playerItem.playAtTime(targetTime);
+                                             var nvrTargetTime = new Date(targetTime.getTime() - playbackWindow.getRecorderClockOffsetMs(recorderIp));
+                                             playerItem.playAtTime(nvrTargetTime);
                                              playerItem.setPlaybackSpeed(playbackSpeed);
                                          }
                                          
@@ -2999,7 +3103,7 @@ Window {
                                              }
                                              lastPlayedKey = currentKey;
                                              
-                                             var targetTime = new Date(playheadTimeMs)
+                                             var targetTime = new Date(playheadTimeMs - playbackWindow.getRecorderClockOffsetMs(recorderIp))
                                              playerItem.playAtTime(targetTime)
                                              playerItem.setPlaybackSpeed(playbackSpeed)
                                              if (!playbackWindow.isPlaying) {
@@ -4392,6 +4496,7 @@ Window {
                             for (var i = 0; i < N; i++) {
                                 var cam = activeEntries[i].cam
                                 var barColor = activeEntries[i].color
+                                var camClockOffsetMs = playbackWindow.getRecorderClockOffsetMs(cam.ip)
                                 var rowTopY = height - (N - i) * rowHeight
                                 var barY = playbackWindow.showMotionOverlay ? (rowTopY + 3) : rowTopY
                                 
@@ -4430,13 +4535,15 @@ Window {
                                     ctx.fillStyle = barColor
                                     for (var k = 0; k < camSegments.length; k++) {
                                         var seg = camSegments[k]
+                                        var segStartMs = seg.startTime + camClockOffsetMs
+                                        var segEndMs = seg.endTime + camClockOffsetMs
                                         // Draw segments overlapping this day, clamping midnight-crossing segments to [dayStartMs, dayEndMs]
-                                        if (seg.endTime <= dayStartMs || seg.startTime >= dayEndMs) {
+                                        if (segEndMs <= dayStartMs || segStartMs >= dayEndMs) {
                                             continue
                                         }
                                         
-                                        var clampedStart = Math.max(seg.startTime, dayStartMs)
-                                        var clampedEnd = Math.min(seg.endTime, dayEndMs)
+                                        var clampedStart = Math.max(segStartMs, dayStartMs)
+                                        var clampedEnd = Math.min(segEndMs, dayEndMs)
                                         var startOffset = clampedStart - sodTime
                                         var endOffset = clampedEnd - sodTime
                                         
@@ -4456,11 +4563,13 @@ Window {
                                             ctx.fillStyle = "#ffe600"
                                             for (var mk = 0; mk < camMotion.length; mk++) {
                                                 var mSeg = camMotion[mk]
-                                                if (mSeg.endTime <= dayStartMs || mSeg.startTime >= dayEndMs) {
+                                                var mSegStartMs = mSeg.startTime + camClockOffsetMs
+                                                var mSegEndMs = mSeg.endTime + camClockOffsetMs
+                                                if (mSegEndMs <= dayStartMs || mSegStartMs >= dayEndMs) {
                                                     continue
                                                 }
-                                                var mClampedStart = Math.max(mSeg.startTime, dayStartMs)
-                                                var mClampedEnd = Math.min(mSeg.endTime, dayEndMs)
+                                                var mClampedStart = Math.max(mSegStartMs, dayStartMs)
+                                                var mClampedEnd = Math.min(mSegEndMs, dayEndMs)
                                                 var mStartOffset = mClampedStart - sodTime
                                                 var mEndOffset = mClampedEnd - sodTime
                                                 var mx1 = (mStartOffset - panOffsetMs) / msPerPixel

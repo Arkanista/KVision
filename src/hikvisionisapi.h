@@ -10,6 +10,7 @@
 #include <QHash>
 #include <QList>
 #include <QMap>
+#include <QSet>
 #include <QThread>
 #include <QUuid>
 #include <atomic>
@@ -29,10 +30,13 @@ struct HikvisionSearchSession {
     bool isMonthSearch;
     bool isDailyDistribution = false;
     bool isEarliestProbe = false;
+    bool isClockOffsetQuery = false;
     bool isMotionSearch = false;
     bool isMotionPrecheck = false;
     int motionPrecheckStep = 0;
     bool skipMotionPrecheck = false;
+    qint64 clockQueryStartMs = 0;
+    QString clockCleanIp;
     int year;
     int month;
     int currentPosition;
@@ -58,6 +62,12 @@ public:
         qint64 timestampMs = 0;
     };
 
+    struct ClockOffsetCacheEntry {
+        qint64 offsetMs = 0;
+        qint64 timestampMs = 0;
+        bool valid = false;
+    };
+
     explicit HikvisionISAPI(QObject *parent = nullptr);
     ~HikvisionISAPI() override;
 
@@ -67,6 +77,8 @@ public:
     Q_INVOKABLE void searchMotionEvents(const QVariantMap &recorderInfo, int channelId, const QDateTime &start, const QDateTime &end);
     Q_INVOKABLE void queryRecorderMotionChannels(const QVariantMap &recorderInfo, const QVariantList &channelIds);
     Q_INVOKABLE void queryRecorderRetention(const QVariantMap &recorderInfo, const QVariantList &channelIds);
+    Q_INVOKABLE void queryRecorderClockOffset(const QVariantMap &recorderInfo);
+    Q_INVOKABLE qint64 getCachedClockOffsetMs(const QString &recorderIp) const;
     Q_INVOKABLE void searchMonthAvailability(const QVariantMap &recorderInfo, int channelId, int year, int month);
     Q_INVOKABLE void queryRecordTimeSpan(const QVariantMap &recorderInfo, int channelId);
     Q_INVOKABLE void cancelAllSearches();
@@ -78,6 +90,7 @@ signals:
     void motionSearchFinished(const QString &recorderIp, int channelId, const QDateTime &startTime, const QVariantList &motionSegments, const QString &status);
     void recorderMotionChannelsFinished(const QString &recorderIp, const QVariantMap &channelStates);
     void recorderRetentionFinished(const QString &recorderIp, qint64 earliestMs, qint64 latestMs, bool success);
+    void recorderClockOffsetReady(const QString &recorderIp, qint64 offsetMs, bool success);
     void monthAvailabilityFinished(const QString &recorderIp, int channelId, int year, int month, const QVariantList &daysWithRecords, bool success);
     void recordTimeSpanFinished(const QString &recorderIp, int channelId, qint64 earliestMs, qint64 latestMs, bool success);
 
@@ -93,6 +106,7 @@ private:
     void doMotionIsapiSearchRequest(const QString &sessionId);
     void searchViaSdkFallback(const HikvisionSearchSession &session, const QString &fallbackReason);
     void queryRecordTimeSpanViaIsapiFallback(const QVariantMap &recorderInfo, int channelId);
+    void queryRecorderClockOffsetViaIsapiFallback(const QVariantMap &recorderInfo, const QString &rawIp, const QString &cleanIp);
     MotionChannelState getCachedMotionState(const QString &chanKey);
     void setCachedMotionState(const QString &chanKey, MotionChannelState state);
 
@@ -105,6 +119,9 @@ private:
     QHash<QString, qint64> m_unsupportedDailyDistEndpoints;
     QHash<QString, MotionChannelCacheEntry> m_channelMotionState;
     std::mutex m_motionStateMutex;
+    mutable std::mutex m_clockOffsetMutex;
+    QHash<QString, ClockOffsetCacheEntry> m_clockOffsetCache;
+    QSet<QString> m_clockOffsetInFlight;
 
     std::atomic<uint64_t> m_cancelGen{0};
     QList<QThread*> m_sdkSearchThreads;

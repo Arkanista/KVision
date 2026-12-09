@@ -1,5 +1,7 @@
-3.0.1
-  * Widened Quick Playback recording search window (-6h to +2h) so Hikvision ISAPI always matches active multi-hour continuous chunks and auto-aligns startup
+3.0.2
+  * Automatic per-NVR clock drift compensation (SDK NET_DVR_GET_TIMECFG / ISAPI /ISAPI/System/time) aligning Quick Playback & Archive timelines to PC time while translating playback seeks and downloads back to NVR clock time
+  * Honored configured playbackOffsetSeconds setting in Quick Playback (clamped to 30-minute bar) instead of hardcoded 60 s
+  * Widened Quick Playback recording search window (-6h to +2h) so Hikvision ISAPI always matches active multi-hour continuous chunks
   * Switched Hikvision ISAPI recording and motion search query timestamps from UTC to local wall-clock time (.toLocalTime())
 
 3.0.0

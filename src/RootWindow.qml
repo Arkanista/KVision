@@ -166,6 +166,19 @@ ApplicationWindow {
     property var motionChannelStatusCache: ({})
     property var recorderRetentionCache: ({})
     property var recorderMotionScanned: ({})
+    property var recorderClockOffsetCache: ({})
+
+    Connections {
+        target: HikvisionISAPI
+        function onRecorderClockOffsetReady(recorderIp, offsetMs, success) {
+            if (!recorderIp) return;
+            var updated = Object.assign({}, rootWindow.recorderClockOffsetCache);
+            if (success || updated[recorderIp] === undefined) {
+                updated[recorderIp] = offsetMs;
+                rootWindow.recorderClockOffsetCache = updated;
+            }
+        }
+    }
 
     // Multi-stage Deferred Garbage Collection and Memory Trimming to prevent memory accumulation / leaks
     Timer {

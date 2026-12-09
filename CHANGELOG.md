@@ -2,10 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
-## [3.0.1] - 2026-12-09
+## [3.0.2] - 2026-12-09
 
-### Bug Fixes
-* **Quick Playback Startup & Recent Footage Availability**: Widened the Quick Playback recording search window (`-6h` to `+2h`, while keeping the motion-event lookup narrow at `-40m` to `+15m`) so Hikvision ISAPI always matches active 1–2 hour continuous recording chunks whose start time precedes the 30-minute Quick Playback bar, restoring automatic start alignment (`maxEndTime - 60 s`) even when the NVR clock lags behind PC time.
+### Improvements & Bug Fixes
+* **Automatic Per-NVR Clock Drift Compensation**: Added automatic NVR clock offset detection (`NET_DVR_GET_TIMECFG` via SDK with `/ISAPI/System/time` HTTP fallback, 5-minute cache, 3-second jitter deadzone, and ±24h sanity guard). Recording and motion timeline bars in both Quick Playback and Archive Playback now shift into real-world PC time so live feeds end cleanly at current time and multi-NVR views stay synchronized, while playback seeks (`playAtTime`) and recording exports (`DownloadDialog`) automatically translate UI timestamps back to each recorder's internal clock.
+* **Quick Playback Start Offset Setting**: Quick Playback now honors the configured `playbackOffsetSeconds` setting ("Start playback back by seconds", clamped to the 30-minute bar window `0–1800 s`) instead of using a hardcoded 60-second offset.
+* **Quick Playback Startup & Recent Footage Availability**: Widened the Quick Playback recording search window (`-6h` to `+2h`, while keeping the motion-event lookup narrow at `-40m` to `+15m`) so Hikvision ISAPI always matches active 1–2 hour continuous recording chunks whose start time precedes the 30-minute Quick Playback bar.
 * **ISAPI Local Wall-Clock Search Windows**: Switched Hikvision ISAPI search query timestamps (`doSearchRequest`, `doMotionIsapiSearchRequest`, and earliest-recording fallback) from `.toUTC()` to local wall-clock time (`.toLocalTime()`), matching Hikvision NVR ISAPI timestamp semantics across all timezones and preventing end-of-day/recent-minute misses.
 
 ## [3.0.0] - 2026-12-08
