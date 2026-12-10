@@ -31,7 +31,7 @@ ApplicationWindow {
     property double lastRecordersSaveTime: 0
     property bool isSyncing: false
     property bool topBarAutoCollapse: !viewSettings.showTopBarByDefault
-    readonly property bool isPlaybackWindowOpen: playbackWindowLoader.active && playbackWindowLoader.item && playbackWindowLoader.item.visible
+    readonly property bool isPlaybackWindowOpen: Boolean(playbackWindowLoader.active && playbackWindowLoader.item && playbackWindowLoader.item.visible)
 
     onClosing: {
         if (!closeAccepted) {

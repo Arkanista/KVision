@@ -122,7 +122,11 @@ FocusScope {
     property bool pausedForArchive: false
 
     onPausedForArchiveChanged: {
-        Qt.callLater(updateSource);
+        if (pausedForArchive) {
+            updateSource();
+        } else {
+            Qt.callLater(updateSource);
+        }
     }
 
     Timer {
@@ -172,7 +176,7 @@ FocusScope {
         property string pendingUrl: ""
         property bool pendingIsSub: false
         onTriggered: {
-            if (!root.visible || root.isQuickPlayback || pendingUrl === "" || pendingUrl !== root.activeStreamUrl) {
+            if (!root.visible || root.isQuickPlayback || root.pausedForArchive || pendingUrl === "" || pendingUrl !== root.activeStreamUrl) {
                 updateMessageText();
                 return;
             }
@@ -188,7 +192,7 @@ FocusScope {
         interval: 5000
         repeat: false
         onTriggered: {
-            if (activeStreamUrl !== "" && !root.isQuickPlayback) {
+            if (activeStreamUrl !== "" && !root.isQuickPlayback && !root.pausedForArchive) {
                 var activePlayer = activePlayerIndex === 1 ? qmlAvPlayer1 : qmlAvPlayer2;
                 if (activePlayer.status === MediaPlayer.LoadingMedia || activePlayer.status === MediaPlayer.LoadedMedia || activePlayer.status === MediaPlayer.Buffered) {
                     console.log("[Player] Stream is already loading/loaded, skipping reconnect.");
@@ -523,6 +527,7 @@ FocusScope {
             staggerStartTimer.stop();
             staggerStartTimer.pendingUrl = "";
             autoReconnectTimer.stop();
+            seamlessSwitchTimer.stop();
             qmlAvPlayer1.source = "";
             qmlAvPlayer1.isSubStreamOfPlayer = false;
             qmlAvPlayer2.source = "";
@@ -651,7 +656,7 @@ FocusScope {
     }
 
     function checkSeamlessSwitch(playerIndex) {
-        if (playerIndex === activePlayerIndex) {
+        if (root.pausedForArchive || playerIndex === activePlayerIndex) {
             return;
         }
         
@@ -685,7 +690,7 @@ FocusScope {
                     }
                 }
             }
-            if (playerIndex === activePlayerIndex && activeStreamUrl !== "" && !root.isQuickPlayback) {
+            if (playerIndex === activePlayerIndex && activeStreamUrl !== "" && !root.isQuickPlayback && !root.pausedForArchive) {
                 if (!autoReconnectTimer.running) {
                     var backoffMs = root.isRemoteRecorder
                                   ? Math.min(3000 * Math.pow(2, root.reconnectAttempts), 15000)
@@ -1025,7 +1030,7 @@ FocusScope {
             // Demo mode static/sample camera feed renderer
             Image {
                 id: demoImage
-                visible: root.isDemoViewport && !root.isQuickPlayback
+                visible: root.isDemoViewport && !root.isQuickPlayback && !root.pausedForArchive
                 source: root.demoImageUrl
                 cache: false
                 asynchronous: true
@@ -1040,7 +1045,7 @@ FocusScope {
             // Hikvision C++ Painted Player renders mock layout only when real streams are disabled
             Loader {
                 id: hikPlayerLoader
-                active: root.isHikvision && !hikPlayerSettings.useRealStreams && root.visible && !root.isQuickPlayback
+                active: root.isHikvision && !hikPlayerSettings.useRealStreams && root.visible && !root.isQuickPlayback && !root.pausedForArchive
                 x: -root.zoomX * width
                 y: -root.zoomY * height
                 width: parent.width / Math.max(0.001, root.zoomWidth)
@@ -1144,7 +1149,7 @@ FocusScope {
             anchors.fill: parent
             z: 10
             color: "black"
-            visible: root.isRestoringLiveView && !root.isQuickPlayback
+            visible: root.isRestoringLiveView && !root.isQuickPlayback && !root.pausedForArchive
 
             Rectangle {
                 anchors.centerIn: parent
@@ -2439,7 +2444,7 @@ FocusScope {
     }
 
     function reload() {
-        if (activeStreamUrl !== "" && !root.isQuickPlayback) {
+        if (activeStreamUrl !== "" && !root.isQuickPlayback && !root.pausedForArchive) {
             console.log("[Player] Manual reload triggered for: " + activeCameraId);
             var activePlayer = activePlayerIndex === 1 ? qmlAvPlayer1 : qmlAvPlayer2;
             activePlayer.source = "";

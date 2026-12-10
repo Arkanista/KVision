@@ -2966,13 +2966,32 @@ FocusScope {
                                             radius: 4
                                             border.color: pauseLargeGridsThresholdField.activeFocus ? "#ff7a00" : "#2a3540"
                                         }
-                                        onEditingFinished: {
-                                            var val = parseInt(text)
-                                            if (!isNaN(val) && val >= 1 && val <= 64) {
-                                                setPersistedSetting(generalSettings, "", "pauseLargeGridsThreshold", val)
-                                            } else {
-                                                text = generalSettings.pauseLargeGridsThreshold.toString()
+                                        Timer {
+                                            id: pauseThresholdCommitTimer
+                                            interval: 250
+                                            repeat: false
+                                            onTriggered: {
+                                                var trimmed = pauseLargeGridsThresholdField.text.trim();
+                                                if (/^\d+$/.test(trimmed)) {
+                                                    var val = parseInt(trimmed, 10);
+                                                    if (val >= 1 && val <= 64 && generalSettings.pauseLargeGridsThreshold !== val) {
+                                                        setPersistedSetting(generalSettings, "", "pauseLargeGridsThreshold", val);
+                                                    }
+                                                }
                                             }
+                                        }
+                                        onTextChanged: {
+                                            if (activeFocus) {
+                                                pauseThresholdCommitTimer.restart();
+                                            }
+                                        }
+                                        onEditingFinished: {
+                                            pauseThresholdCommitTimer.stop();
+                                            var val = parseInt(text.trim(), 10);
+                                            if (!isNaN(val) && val >= 1 && val <= 64) {
+                                                setPersistedSetting(generalSettings, "", "pauseLargeGridsThreshold", val);
+                                            }
+                                            text = Qt.binding(function() { return generalSettings.pauseLargeGridsThreshold.toString(); });
                                         }
                                     }
 

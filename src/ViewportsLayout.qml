@@ -28,7 +28,7 @@ FocusScope {
             return;
         }
         var count = 0;
-        var total = root.model.count();
+        var total = root.model.count;
         for (var i = 0; i < total; i++) {
             var vItem = root.model.get(i);
             if (vItem && vItem.visible === ViewportsLayoutItem.Visible && String(vItem.url || "").trim() !== "") {
@@ -44,6 +44,15 @@ FocusScope {
     Connections {
         target: root.model
         function onChanged() {
+            root.updateActiveCameraCount();
+        }
+        function onModelReset() {
+            root.updateActiveCameraCount();
+        }
+        function onRowsInserted() {
+            root.updateActiveCameraCount();
+        }
+        function onRowsRemoved() {
             root.updateActiveCameraCount();
         }
     }
@@ -83,14 +92,14 @@ FocusScope {
 
             player.parent = parentContainer;
 
-            // Set bindings
+            // Set bindings (bind pausedForArchive before visible so initial visibility never briefly starts playback while paused)
+            player.pausedForArchive = Qt.binding(function() {
+                return root.pausedForArchive;
+            });
             player.visible = Qt.binding(function() {
                 var vItem = root.model ? root.model.get(index) : null;
                 var itemVis = vItem ? (vItem.visible === ViewportsLayoutItem.Visible) : true;
                 return root.effectiveVisible && itemVis;
-            });
-            player.pausedForArchive = Qt.binding(function() {
-                return root.pausedForArchive;
             });
             player.index = index;
             player.color = Qt.binding(function() { return root.color; });
