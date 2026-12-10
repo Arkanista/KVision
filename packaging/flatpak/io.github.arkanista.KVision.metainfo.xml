@@ -90,6 +90,16 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="3.0.3" date="2026-12-10">
+      <description>
+        <ul>
+          <li>Added direct Archive timeline playhead dragging (with midnight boundary crossing) and an HH:mm toolbar time-jump field</li>
+          <li>Added a General Settings option to pause live camera streams on large grids (configurable threshold 1-64) while Archive Playback is open</li>
+          <li>Accelerated Archive YV12-to-BGRA frame conversion via libswscale SIMD, pre-warmed PlayM4 during SDK startup, and lowered idle SystemStats polling from 1 s to 10 s</li>
+          <li>Added a 6-second Archive initial seek timeout fallback and Simplified Chinese Windows installer support</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.0.2" date="2026-12-09">
       <description>
         <ul>

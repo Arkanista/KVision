@@ -2,11 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [3.0.3] - 2026-12-10
 
 ### New Features & Improvements
 * **Interactive Archive Timeline Playhead Dragging & Quick Time Jump**: Added direct mouse dragging of the playhead handle on the Archive timeline (with a horizontal resize cursor within 8 px, seamless day-boundary crossing across midnight, and automatic follow resumption on release), along with an `HH:mm` time-jump input field in the Archive toolbar (`Enter` seeks and centers the timeline immediately).
-* **Pause Large Live Grids While Archive Playback Is Open**: Added a General Settings option (*Pause live view of large grids while Archive Playback is open*, with a configurable *Minimum number of active cameras in grid* threshold from `1–64`, default `24`) to automatically pause live camera streams and display a pause overlay while the Archive window is open.
+* **Pause Large Live Grids While Archive Playback Is Open**: Added a General Settings option (*Pause live view of large grids while Archive Playback is open*, with a configurable *Minimum number of active cameras in grid* threshold from `1–64`, default `24`, persisted immediately on input) to stop active live camera streams (RTSP, seamless switches, reconnect/stagger timers, and SDK/demo views) and display a pause overlay while the Archive window is open, resuming live feeds automatically when Archive closes.
 * **Simplified Chinese Windows Installer**: Added Simplified Chinese (`ChineseSimplified.isl`) language support to the Inno Setup Windows installer (`packaging/windows/kvision.iss`).
 
 ### Performance & Bug Fixes

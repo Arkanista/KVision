@@ -1,3 +1,11 @@
+kvision (3.0.3-1) unstable; urgency=medium
+
+  * Add direct Archive timeline playhead dragging (across midnight boundaries) and an HH:mm toolbar time-jump input field
+  * Add General Settings option to pause live camera streams on large grids (>= configurable threshold 1-64) while Archive Playback is open and resume automatically upon closing Archive
+  * Accelerate Archive YV12-to-BGRA frame conversion with libswscale SIMD, pre-warm PlayM4 on SDK init, slow idle SystemStats polling to 10 s, add 6 s Archive initial seek timeout fallback, and add Simplified Chinese Windows installer support
+
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Thu, 10 Dec 2026 12:30:00 +0100
+
 kvision (3.0.2-1) unstable; urgency=medium
 
   * Add automatic per-NVR clock drift compensation (SDK NET_DVR_GET_TIMECFG with ISAPI /ISAPI/System/time fallback) so Quick Playback and Archive timelines align to PC time while playback seeks and downloads translate timestamps back to each NVR's clock

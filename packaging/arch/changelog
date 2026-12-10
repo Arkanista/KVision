@@ -1,3 +1,8 @@
+3.0.3
+  * Added direct Archive timeline playhead dragging (including midnight day-crossing) and an HH:mm toolbar time-jump input
+  * Added General Settings option to pause live view streams on large grids (>= configurable active-camera threshold 1-64) while Archive Playback is open
+  * Switched Archive YV12-to-BGRA conversion to SIMD libswscale, pre-warmed PlayM4 at SDK startup, slowed idle SystemStats polling to 10 s, added 6 s Archive initial seek timeout guard, and added Simplified Chinese installer support
+
 3.0.2
   * Automatic per-NVR clock drift compensation (SDK NET_DVR_GET_TIMECFG / ISAPI /ISAPI/System/time) aligning Quick Playback & Archive timelines to PC time while translating playback seeks and downloads back to NVR clock time
   * Honored configured playbackOffsetSeconds setting in Quick Playback (clamped to 30-minute bar) instead of hardcoded 60 s

@@ -62,7 +62,7 @@ It is designed for Linux users who need a robust, lightweight, and smooth altern
 * **Classic Motion Detection Timeline Markers (`#ffe600`)**: Displays a thin bright neon-yellow (`#ffe600`) line directly above recording bars in both the **Archive Playback** timeline and the **30-minute Quick Playback** timeline. Supports all Hikvision NVR recording modes (24/7 continuous + motion events via SDK `NET_DVR_FindFileByEvent_V40` / ISAPI fallback, motion-only recording with zero extra queries, and mixed schedules), automatically pre-checks and caches disabled/unsupported channels (`NET_DVR_GET_PICCFG_V40`) to avoid wasted requests, and provides a toolbar toggle button to show or hide motion markers.
 * **Archive Sidebar Motion Badges & Recorder Retention Pills**: Expanding a recorder in the Archive sidebar lazily checks its channels in the background and shows a yellow motion badge next to channels with active classic motion detection, while collapsible recorder headers show a compact retention pill (calculated from the median of sampled channels so single stale clips never skew recorder retention) with a full earliest-recording tooltip on hover.
 * **Color-Coded Multi-Camera Viewports & Calendar Dots**: Each loaded Archive viewport is framed with a 1 px border matching its timeline bar color. The Archive calendar fetches monthly availability for all loaded cameras, marks available days with per-camera colored dots under each date, and summarizes retention duration and the earliest recording timestamp per camera in the calendar header.
-* **Interactive Timeline & Seamless Midnight Panning**: Drag the timeline horizontally to navigate through time or scale smoothly with the mouse wheel (from a 7-day view down to 30-minute resolution). Crossing midnight (`00:00`) dynamically pre-fetches and repaints visible days across all loaded cameras with smooth debounced scrolling.
+* **Interactive Timeline, Playhead Dragging & Time Jump**: Drag the timeline horizontally to navigate through time, grab and drag the red playhead indicator directly (including across midnight), jump immediately to any `HH:mm` time via the toolbar input, or scale smoothly with the mouse wheel (from a 7-day view down to 30-minute resolution). Crossing midnight (`00:00`) dynamically pre-fetches and repaints visible days across all loaded cameras with smooth debounced scrolling.
 * **Fast Footage Availability Cache**: Monthly calendar lookups use fast ISAPI `dailyDistribution` / SDK `NET_DVR_GET_MONTHLY_RECORD_DISTRIBUTION` (with `byQuickSearch=1` fallback), while recording bars coalesce only NVR file-split seams (`<= 2 s`) so real recording gaps remain clearly visible.
 * **Timeline Auto-Follow**: The timeline view automatically scrolls to keep the red playback indicator centered, pausing intelligently when the user drags the timeline manually.
 * **Manual Re-Center**: Click the **"Center"** button to instantly snap the timeline back to center around the active playback indicator.
@@ -100,6 +100,7 @@ It is designed for Linux users who need a robust, lightweight, and smooth altern
   * `M`: Mute/unmute active viewport audio.
   * `Alt + Left` / `Alt + Right`: Switch layouts.
   * `Alt + 1` to `Alt + 9`: Instant preset switching.
+* **Pause Large Live Grids While Archive Is Open**: Optionally pause live view streams automatically when opening Archive Playback on layouts with at least a configurable number of active cameras (`1–64`), freeing CPU/GPU and network bandwidth until Archive is closed.
 * **Multilingual UI**: Live language switching with 23 available UI languages (English plus 22 translations).
 * **Cross-Platform Settings Import / Export**: Dedicated **Import / Export** tab in the side panel (below Settings) allowing one-click backup and migration of configuration files (`*.conf` / `*.ini`) between Linux (`~/.config/KVision/KVision.conf`) and Windows (`%APPDATA%\KVision\KVision.ini`), with automatic OS path adaptation for snapshot and video directories.
 
@@ -209,66 +210,66 @@ To clone this repository, make sure you include the submodules:
 git clone --recurse-submodules https://github.com/arkanista/kvision.git
 ```
 
-### Pre-compiled Packages (`v3.0.2` & Automated Rolling Builds)
+### Pre-compiled Packages (`v3.0.3` & Automated Rolling Builds)
 
-Pre-built binary packages for **Windows x64**, **Arch Linux / CachyOS**, **Debian / Ubuntu / Linux Mint (`.deb`)**, and **Universal Linux (`AppImage`)** are attached directly to the [v3.0.2 Release](https://github.com/Arkanista/KVision/releases/tag/v3.0.2) (latest automated builds from `master` are also published under [`linux-latest`](https://github.com/Arkanista/KVision/releases/tag/linux-latest) and [`windows-latest`](https://github.com/Arkanista/KVision/releases/tag/windows-latest)).
+Pre-built binary packages for **Windows x64**, **Arch Linux / CachyOS**, **Debian / Ubuntu / Linux Mint (`.deb`)**, and **Universal Linux (`AppImage`)** are attached directly to the [v3.0.3 Release](https://github.com/Arkanista/KVision/releases/tag/v3.0.3) (latest automated builds from `master` are also published under [`linux-latest`](https://github.com/Arkanista/KVision/releases/tag/linux-latest) and [`windows-latest`](https://github.com/Arkanista/KVision/releases/tag/windows-latest)).
 
 #### 1. Universal Linux (`AppImage`) — Works on Any Modern Distribution
 Best if you want a zero-dependency single-file executable that works across Debian, Ubuntu, Linux Mint, Fedora, Arch, etc. (`glibc >= 2.35`, i.e., Ubuntu 22.04+, Debian 12+, Linux Mint 21+):
-* **[Download KVision-3.0.2-x86_64.AppImage](https://github.com/Arkanista/KVision/releases/download/v3.0.2/KVision-3.0.2-x86_64.AppImage)**
+* **[Download KVision-3.0.3-x86_64.AppImage](https://github.com/Arkanista/KVision/releases/download/v3.0.3/KVision-3.0.3-x86_64.AppImage)**
 ```bash
-chmod +x KVision-3.0.2-x86_64.AppImage
-./KVision-3.0.2-x86_64.AppImage
+chmod +x KVision-3.0.3-x86_64.AppImage
+./KVision-3.0.3-x86_64.AppImage
 ```
 
 > [!NOTE]
 > **AppImage runtime notes:**
-> * **Ubuntu 22.04 / 24.04+ (missing FUSE 2):** Fresh Ubuntu installations do not ship `libfuse2` by default. If launching the AppImage fails with a FUSE error, either install FUSE 2 (`sudo apt install libfuse2` on Ubuntu 22.04 or `sudo apt install libfuse2t64` on Ubuntu 24.04+) or run it directly without FUSE via `./KVision-3.0.2-x86_64.AppImage --appimage-extract-and-run`.
+> * **Ubuntu 22.04 / 24.04+ (missing FUSE 2):** Fresh Ubuntu installations do not ship `libfuse2` by default. If launching the AppImage fails with a FUSE error, either install FUSE 2 (`sudo apt install libfuse2` on Ubuntu 22.04 or `sudo apt install libfuse2t64` on Ubuntu 24.04+) or run it directly without FUSE via `./KVision-3.0.3-x86_64.AppImage --appimage-extract-and-run`.
 > * **Display server:** The AppImage bundles Qt platform plugins for both **X11 / XWayland (`xcb`)** and **native Wayland (`wayland`)**.
 
 #### 2. Flatpak (`x86_64`)
-* **[Download KVision-3.0.2-x86_64.flatpak](https://github.com/Arkanista/KVision/releases/download/v3.0.2/KVision-3.0.2-x86_64.flatpak)**
+* **[Download KVision-3.0.3-x86_64.flatpak](https://github.com/Arkanista/KVision/releases/download/v3.0.3/KVision-3.0.3-x86_64.flatpak)**
 ```bash
-flatpak install --user KVision-3.0.2-x86_64.flatpak
+flatpak install --user KVision-3.0.3-x86_64.flatpak
 flatpak run io.github.arkanista.KVision
 ```
 
 #### 3. Fedora, RHEL & Rocky Linux (`.rpm`)
-| Package File (`v3.0.2`) | Compatible Distributions |
+| Package File (`v3.0.3`) | Compatible Distributions |
 | :--- | :--- |
-| [`kvision-3.0.2-1.fc44.x86_64.rpm`](https://github.com/Arkanista/KVision/releases/download/v3.0.2/kvision-3.0.2-1.fc44.x86_64.rpm) | **Fedora 44** |
-| [`kvision-3.0.2-1.fc45.x86_64.rpm`](https://github.com/Arkanista/KVision/releases/download/v3.0.2/kvision-3.0.2-1.fc45.x86_64.rpm) | **Fedora 45** |
-| [`kvision-3.0.2-1.el9.x86_64.rpm`](https://github.com/Arkanista/KVision/releases/download/v3.0.2/kvision-3.0.2-1.el9.x86_64.rpm) | **RHEL 9 / Rocky Linux 9 / AlmaLinux 9** |
+| [`kvision-3.0.3-1.fc44.x86_64.rpm`](https://github.com/Arkanista/KVision/releases/download/v3.0.3/kvision-3.0.3-1.fc44.x86_64.rpm) | **Fedora 44** |
+| [`kvision-3.0.3-1.fc45.x86_64.rpm`](https://github.com/Arkanista/KVision/releases/download/v3.0.3/kvision-3.0.3-1.fc45.x86_64.rpm) | **Fedora 45** |
+| [`kvision-3.0.3-1.el9.x86_64.rpm`](https://github.com/Arkanista/KVision/releases/download/v3.0.3/kvision-3.0.3-1.el9.x86_64.rpm) | **RHEL 9 / Rocky Linux 9 / AlmaLinux 9** |
 
 ```bash
-sudo dnf install ./kvision-3.0.2-1.<distro>.x86_64.rpm
+sudo dnf install ./kvision-3.0.3-1.<distro>.x86_64.rpm
 ```
 
 #### 4. Debian, Ubuntu & Linux Mint (`.deb` Compatibility Table)
 Native `.deb` packages link dynamically against your distribution's system FFmpeg ABI, so **choose the `.deb` file matching your base distribution**:
 
-| Package File (`v3.0.2`) | Compatible Distributions |
+| Package File (`v3.0.3`) | Compatible Distributions |
 | :--- | :--- |
-| [`kvision_3.0.2-1_debian12_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.0.2/kvision_3.0.2-1_debian12_amd64.deb) | **Debian 12 (`bookworm`)**, **LMDE 6 (`Faye`)** |
-| [`kvision_3.0.2-1_debian13_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.0.2/kvision_3.0.2-1_debian13_amd64.deb) | **Debian 13 (`trixie`)**, **LMDE 7 (`Gigi`)** |
-| [`kvision_3.0.2-1_ubuntu22.04_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.0.2/kvision_3.0.2-1_ubuntu22.04_amd64.deb) | **Ubuntu 22.04 LTS (`jammy`)**, **Linux Mint 21.x** (`Vanessa` / `Vera` / `Victoria` / `Virginia`) |
-| [`kvision_3.0.2-1_ubuntu24.04_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.0.2/kvision_3.0.2-1_ubuntu24.04_amd64.deb) | **Ubuntu 24.04 LTS (`noble`)**, **Linux Mint 22.x** (`Wilma` / `Xia` / `Zena`) |
-| [`kvision_3.0.2-1_ubuntu26.04_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.0.2/kvision_3.0.2-1_ubuntu26.04_amd64.deb) | **Ubuntu 26.04 LTS (`resolute`)**, **Linux Mint 23.x** |
-| [`kvision_3.0.2-1_ubuntu26.10_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.0.2/kvision_3.0.2-1_ubuntu26.10_amd64.deb) | **Ubuntu 26.10** |
+| [`kvision_3.0.3-1_debian12_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.0.3/kvision_3.0.3-1_debian12_amd64.deb) | **Debian 12 (`bookworm`)**, **LMDE 6 (`Faye`)** |
+| [`kvision_3.0.3-1_debian13_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.0.3/kvision_3.0.3-1_debian13_amd64.deb) | **Debian 13 (`trixie`)**, **LMDE 7 (`Gigi`)** |
+| [`kvision_3.0.3-1_ubuntu22.04_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.0.3/kvision_3.0.3-1_ubuntu22.04_amd64.deb) | **Ubuntu 22.04 LTS (`jammy`)**, **Linux Mint 21.x** (`Vanessa` / `Vera` / `Victoria` / `Virginia`) |
+| [`kvision_3.0.3-1_ubuntu24.04_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.0.3/kvision_3.0.3-1_ubuntu24.04_amd64.deb) | **Ubuntu 24.04 LTS (`noble`)**, **Linux Mint 22.x** (`Wilma` / `Xia` / `Zena`) |
+| [`kvision_3.0.3-1_ubuntu26.04_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.0.3/kvision_3.0.3-1_ubuntu26.04_amd64.deb) | **Ubuntu 26.04 LTS (`resolute`)**, **Linux Mint 23.x** |
+| [`kvision_3.0.3-1_ubuntu26.10_amd64.deb`](https://github.com/Arkanista/KVision/releases/download/v3.0.3/kvision_3.0.3-1_ubuntu26.10_amd64.deb) | **Ubuntu 26.10** |
 
 To install the matching `.deb` package (use `apt install ./file.deb` rather than `dpkg -i` so all Qt5/QML and FFmpeg runtime dependencies are pulled automatically; on Ubuntu make sure the `universe` repository is enabled):
 ```bash
 sudo apt update
-sudo apt install ./kvision_3.0.2-1_<distro>_amd64.deb
+sudo apt install ./kvision_3.0.3-1_<distro>_amd64.deb
 ```
 *(You can also build `.deb` or `AppImage` packages locally with `./tools/build_deb.sh` and `./tools/build_appimage.sh`.)*
 
 #### 3. Arch Linux / CachyOS / Manjaro (`Pacman`)
-* **[Download kvision-3.0.2-1-x86_64.pkg.tar.zst](https://github.com/Arkanista/KVision/releases/download/v3.0.2/kvision-3.0.2-1-x86_64.pkg.tar.zst)**
+* **[Download kvision-3.0.3-1-x86_64.pkg.tar.zst](https://github.com/Arkanista/KVision/releases/download/v3.0.3/kvision-3.0.3-1-x86_64.pkg.tar.zst)**
 
 To install the downloaded package:
 ```bash
-sudo pacman -U kvision-3.0.2-1-x86_64.pkg.tar.zst
+sudo pacman -U kvision-3.0.3-1-x86_64.pkg.tar.zst
 ```
 
 > [!NOTE]
@@ -302,8 +303,8 @@ Or add to your NixOS configuration `flake.nix`:
 ```
 
 #### 6. Windows 10 / 11 (x64 Installer & Portable ZIP)
-* **Installer (`.exe`):** **[Download KVision-windows-x64-setup.exe (v3.0.2)](https://github.com/Arkanista/KVision/releases/download/v3.0.2/KVision-windows-x64-setup.exe)** — Inno Setup wizard with Start Menu / Desktop shortcuts, per-user or system-wide install, and an uninstaller.
-* **Portable (`.zip`):** **[Download KVision-windows-x64.zip (v3.0.2)](https://github.com/Arkanista/KVision/releases/download/v3.0.2/KVision-windows-x64.zip)** — compiled with MSVC 2022, Qt 5.15.2, FFmpeg 8.1 shared, and Hikvision SDK. Extract anywhere and run `kvision.exe`.
+* **Installer (`.exe`):** **[Download KVision-windows-x64-setup.exe (v3.0.3)](https://github.com/Arkanista/KVision/releases/download/v3.0.3/KVision-windows-x64-setup.exe)** — Inno Setup wizard with Start Menu / Desktop shortcuts, per-user or system-wide install, and an uninstaller.
+* **Portable (`.zip`):** **[Download KVision-windows-x64.zip (v3.0.3)](https://github.com/Arkanista/KVision/releases/download/v3.0.3/KVision-windows-x64.zip)** — compiled with MSVC 2022, Qt 5.15.2, FFmpeg 8.1 shared, and Hikvision SDK. Extract anywhere and run `kvision.exe`.
 
 > [!NOTE]
 > The Windows builds are currently unsigned; on first launch Windows SmartScreen may show an *"Unknown publisher"* warning (*More info → Run anyway*).
