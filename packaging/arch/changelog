@@ -1,3 +1,8 @@
+3.0.4
+  * Added per-channel and bulk enable/disable controls in the Recorder Cameras window (#18)
+  * Filtered disabled channels out of Archive Playback sidebar (and retention/motion queries), Camera Search, thumbnail generation, Add All, and NVR preset grids while preserving customName/disabled across re-discovery
+  * Avoided redundant per-frame sws_setColorspaceDetails calls and switched HikvisionManager SDK init thread to clean joinable lifecycle
+
 3.0.3
   * Added direct Archive timeline playhead dragging (including midnight day-crossing) and an HH:mm toolbar time-jump input
   * Added General Settings option to pause live view streams on large grids (>= configurable active-camera threshold 1-64) while Archive Playback is open

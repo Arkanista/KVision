@@ -1,3 +1,11 @@
+kvision (3.0.4-1) unstable; urgency=medium
+
+  * Add per-channel and bulk enable/disable controls (with Show disabled filter and Select/deselect all) in NvrCamerasWindow (#18)
+  * Hide disabled channels from Archive Playback sidebar (skipping retention and motion lookups), Camera Search, batch thumbnail generation, Add all channels, and NVR preset grids while preserving customName/disabled on re-discovery
+  * Call sws_setColorspaceDetails only when SwsContext or frame size changes, join HikvisionManager SDK init thread cleanly on destruction, and parent HikvisionManager to QApplication
+
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Thu, 10 Dec 2026 12:55:00 +0100
+
 kvision (3.0.3-1) unstable; urgency=medium
 
   * Add direct Archive timeline playhead dragging (across midnight boundaries) and an HH:mm toolbar time-jump input field

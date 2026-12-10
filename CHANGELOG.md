@@ -2,10 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [3.0.4] - 2026-12-10
 
 ### New Features & Improvements
 * **Disable Inactive NVR/DVR Channels (#18)**: Added per-channel and bulk enable/disable controls (along with *Select/deselect all* and a *Show disabled channels* toggle) in the Recorder Cameras window (`NvrCamerasWindow`). Disabled channels are omitted from the Archive Playback sidebar (also skipping unnecessary retention and motion queries), Camera Search results, batch thumbnail generation, *Add all channels*, and NVR preset grid sizing while preserving `customName` and `disabled` flags across recorder re-discovery.
+* **Updated Documentation & Screenshots**: Added a new Archive Recording Downloader screenshot (`screenshot_download_recordings.png`) and documented disabling inactive channels in `README.md`.
 
 ### Performance & Code Quality
 * **Avoid Redundant `sws_setColorspaceDetails` Calls**: `YV12ToRGBTask` in `hikvisionarchiveplayer.cpp` now calls `sws_setColorspaceDetails(...)` only when the `SwsContext` is newly created or video dimensions change, instead of on every frame.

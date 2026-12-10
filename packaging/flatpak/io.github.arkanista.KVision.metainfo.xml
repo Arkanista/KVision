@@ -90,6 +90,15 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="3.0.4" date="2026-12-10">
+      <description>
+        <ul>
+          <li>Added per-channel and bulk enable/disable controls in the Recorder Cameras window to hide unused channels from Archive Playback, Camera Search, thumbnail generation, and NVR preset grids</li>
+          <li>Preserved custom camera names and disabled states when re-discovering recorder channels</li>
+          <li>Optimized libswscale colorspace setup in Archive Playback and replaced the detached SDK init thread with a cleanly joined lifecycle</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.0.3" date="2026-12-10">
       <description>
         <ul>
