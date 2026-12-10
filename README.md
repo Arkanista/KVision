@@ -146,6 +146,10 @@ When managing multiple NVRs, locations, or custom camera grids, **Layout Groups*
 | :---: | :---: |
 | <a href="images/screenshot_app_settings.png"><img src="images/screenshot_app_settings.png" width="350" alt="System & Monitoring Settings"/></a> | <a href="images/screenshot_ui_settings.png"><img src="images/screenshot_ui_settings.png" width="350" alt="User Interface & Context Menu Settings"/></a> |
 
+| Archive Recording Downloader (MP4 Export) |
+| :---: |
+| <a href="images/screenshot_download_recordings.png"><img src="images/screenshot_download_recordings.png" width="350" alt="Archive Recording Downloader (MP4 Export)"/></a> |
+
 ---
 
 ## System Requirements & Dependencies
