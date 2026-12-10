@@ -15,9 +15,23 @@
 #include <iostream>
 #include <set>
 #include <QAudioDeviceInfo>
+extern "C" {
+#include <libswscale/swscale.h>
+#include <libavutil/pixfmt.h>
+}
 
 namespace {
 constexpr int kMaxFrameDimension = 16384;
+
+struct ThreadLocalSwsContext {
+    SwsContext *ctx = nullptr;
+    ~ThreadLocalSwsContext() {
+        if (ctx) {
+            sws_freeContext(ctx);
+            ctx = nullptr;
+        }
+    }
+};
 }
 
 // Hikvision PlayM4 decoder constants (usually YV12)
@@ -130,49 +144,26 @@ public:
         int destStride = width * 4;
         int halfWidth = width / 2;
 
-        for (int y = 0; y < height; y++) {
-            QRgb* scanLine = reinterpret_cast<QRgb*>(destData + (y * destStride));
-            const unsigned char* yRow = yPlane + (y * width);
-            const unsigned char* uRow = uPlane + ((y / 2) * halfWidth);
-            const unsigned char* vRow = vPlane + ((y / 2) * halfWidth);
-
-            for (int x = 0; x < width; x += 2) {
-                int uv_x = x >> 1;
-                int U = uRow[uv_x] - 128;
-                int V = vRow[uv_x] - 128;
-
-                int r_diff = V + (V >> 2) + (V >> 3) + (V >> 5);
-                int g_diff = - ((U >> 2) + (U >> 4) + (U >> 5)) - ((V >> 1) + (V >> 3) + (V >> 4) + (V >> 5));
-                int b_diff = U + (U >> 1) + (U >> 2) + (U >> 6);
-
-                // Pixel 1 (x)
-                {
-                    int Y = yRow[x];
-                    int r = Y + r_diff;
-                    int g = Y + g_diff;
-                    int b = Y + b_diff;
-
-                    r = std::min(255, std::max(0, r));
-                    g = std::min(255, std::max(0, g));
-                    b = std::min(255, std::max(0, b));
-
-                    scanLine[x] = (0xff000000 | (r << 16) | (g << 8) | b);
+        // SIMD-accelerated YV12 -> BGRA (matches QImage::Format_RGB32 on little-endian)
+        {
+            static thread_local ThreadLocalSwsContext s_sws;
+            s_sws.ctx = sws_getCachedContext(s_sws.ctx, width, height, AV_PIX_FMT_YUV420P,
+                                             width, height, AV_PIX_FMT_BGRA, SWS_FAST_BILINEAR,
+                                             nullptr, nullptr, nullptr);
+            if (!s_sws.ctx) {
+                m_frame->inUse = false;
+                if (m_player) {
+                    m_player->m_pendingTasks--;
                 }
-
-                // Pixel 2 (x + 1)
-                {
-                    int Y = yRow[x + 1];
-                    int r = Y + r_diff;
-                    int g = Y + g_diff;
-                    int b = Y + b_diff;
-
-                    r = std::min(255, std::max(0, r));
-                    g = std::min(255, std::max(0, g));
-                    b = std::min(255, std::max(0, b));
-
-                    scanLine[x + 1] = (0xff000000 | (r << 16) | (g << 8) | b);
-                }
+                return;
             }
+            const int *coef = sws_getCoefficients(SWS_CS_ITU601);
+            sws_setColorspaceDetails(s_sws.ctx, coef, 1, coef, 1, 0, 1 << 16, 1 << 16);
+            const uint8_t *srcData[4] = { yPlane, uPlane, vPlane, nullptr };
+            const int srcStride[4] = { width, halfWidth, halfWidth, 0 };
+            uint8_t *dstData[4] = { destData, nullptr, nullptr, nullptr };
+            const int dstStride[4] = { destStride, 0, 0, 0 };
+            sws_scale(s_sws.ctx, srcData, srcStride, 0, height, dstData, dstStride);
         }
 
         if (!m_player || m_player->m_playbackSessionId.load() != m_taskSessionId) {

@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### New Features & Improvements
+* **Interactive Archive Timeline Playhead Dragging & Quick Time Jump**: Added direct mouse dragging of the playhead handle on the Archive timeline (with a horizontal resize cursor within 8 px, seamless day-boundary crossing across midnight, and automatic follow resumption on release), along with an `HH:mm` time-jump input field in the Archive toolbar (`Enter` seeks and centers the timeline immediately).
+* **Pause Large Live Grids While Archive Playback Is Open**: Added a General Settings option (*Pause live view of large grids while Archive Playback is open*, with a configurable *Minimum number of active cameras in grid* threshold from `1–64`, default `24`) to automatically pause live camera streams and display a pause overlay while the Archive window is open.
+* **Simplified Chinese Windows Installer**: Added Simplified Chinese (`ChineseSimplified.isl`) language support to the Inno Setup Windows installer (`packaging/windows/kvision.iss`).
+
+### Performance & Bug Fixes
+* **Faster Archive Video Decoding & Lower Idle CPU Usage**: Replaced the manual scalar YV12-to-BGRA frame conversion loop in the Archive player with SIMD-accelerated `libswscale` (`sws_scale`), pre-warmed the PlayM4 decoder library during background SDK initialization, and reduced background system-stats polling from 1 s to 10 s when the stats UI is inactive.
+* **Archive Initial Seek Timeout Guard**: Added a 6-second fallback timer (`initialSeekTimeoutTimer`) in the Archive window so initial playback alignment and search completion do not hang if an NVR clock-offset response is delayed or lost.
+
 ## [3.0.2] - 2026-12-09
 
 ### Improvements & Bug Fixes

@@ -15,6 +15,42 @@ FocusScope {
     property var model: ViewportsLayoutModel {}
     property string color: "black"
     property int pendingSwapSourceIndex: -1
+    property int activeCameraCount: 0
+    readonly property bool pausedForArchive: (typeof rootWindow !== "undefined" && rootWindow &&
+                                              rootWindow.isPlaybackWindowOpen &&
+                                              rootWindow.generalSettings &&
+                                              rootWindow.generalSettings.pauseLargeGridsOnArchive &&
+                                              activeCameraCount >= rootWindow.generalSettings.pauseLargeGridsThreshold)
+
+    function updateActiveCameraCount() {
+        if (!root.model) {
+            activeCameraCount = 0;
+            return;
+        }
+        var count = 0;
+        var total = root.model.count();
+        for (var i = 0; i < total; i++) {
+            var vItem = root.model.get(i);
+            if (vItem && vItem.visible === ViewportsLayoutItem.Visible && String(vItem.url || "").trim() !== "") {
+                count++;
+            }
+        }
+        activeCameraCount = count;
+    }
+
+    onModelChanged: updateActiveCameraCount()
+    onSizeChanged: updateActiveCameraCount()
+
+    Connections {
+        target: root.model
+        function onChanged() {
+            root.updateActiveCameraCount();
+        }
+    }
+
+    Component.onCompleted: {
+        updateActiveCameraCount();
+    }
 
     Component.onDestruction: {
         playerPool.releaseAll();
@@ -52,6 +88,9 @@ FocusScope {
                 var vItem = root.model ? root.model.get(index) : null;
                 var itemVis = vItem ? (vItem.visible === ViewportsLayoutItem.Visible) : true;
                 return root.effectiveVisible && itemVis;
+            });
+            player.pausedForArchive = Qt.binding(function() {
+                return root.pausedForArchive;
             });
             player.index = index;
             player.color = Qt.binding(function() { return root.color; });
@@ -168,6 +207,7 @@ FocusScope {
                 
                 // Clear bindings so they don't capture parentContainer and viewportItem anymore!
                 player.visible = false;
+                player.pausedForArchive = false;
                 player.index = -1;
                 player.color = "black";
                 player.volume = 0;

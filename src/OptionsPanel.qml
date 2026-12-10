@@ -2922,6 +2922,65 @@ FocusScope {
                                     }
                                 }
                             }
+
+                            CheckBox {
+                                id: pauseLargeGridsOnArchiveCheckbox
+                                text: qsTr("LNG_00752")
+                                checked: generalSettings.pauseLargeGridsOnArchive
+                                onToggled: {
+                                    setPersistedSetting(generalSettings, "", "pauseLargeGridsOnArchive", checked);
+                                    checked = Qt.binding(function() { return generalSettings.pauseLargeGridsOnArchive; });
+                                }
+                                Layout.fillWidth: true
+                            }
+
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 4
+                                enabled: generalSettings.pauseLargeGridsOnArchive
+                                opacity: enabled ? 1.0 : 0.5
+
+                                Label {
+                                    text: qsTr("LNG_00753")
+                                    color: "white"
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 8
+
+                                    TextField {
+                                        id: pauseLargeGridsThresholdField
+                                        Layout.preferredWidth: 60
+                                        Layout.preferredHeight: 30
+                                        selectByMouse: true
+                                        text: generalSettings.pauseLargeGridsThreshold.toString()
+                                        color: "white"
+                                        font.pixelSize: 12
+                                        maximumLength: 2
+                                        validator: IntValidator { bottom: 1; top: 64 }
+                                        background: Rectangle {
+                                            color: "#0f151b"
+                                            radius: 4
+                                            border.color: pauseLargeGridsThresholdField.activeFocus ? "#ff7a00" : "#2a3540"
+                                        }
+                                        onEditingFinished: {
+                                            var val = parseInt(text)
+                                            if (!isNaN(val) && val >= 1 && val <= 64) {
+                                                setPersistedSetting(generalSettings, "", "pauseLargeGridsThreshold", val)
+                                            } else {
+                                                text = generalSettings.pauseLargeGridsThreshold.toString()
+                                            }
+                                        }
+                                    }
+
+                                    Item {
+                                        Layout.fillWidth: true
+                                    }
+                                }
+                            }
                         }
                     }
 

@@ -468,6 +468,7 @@ Window {
             var tempSeek = Object.assign({}, pendingInitialSeek);
             tempSeek[seekKey] = true;
             pendingInitialSeek = tempSeek;
+            initialSeekTimeoutTimer.restart();
 
             startFastSeekSearch({
                 "ip": rec.ip,
@@ -1074,12 +1075,14 @@ Window {
         playbackWindow.isPlaying = true;
 
         ensureRecorderClockOffset(camItem);
+        initialSeekTimeoutTimer.restart();
         startFastSeekSearch(camItem);
         searchRecordingsForDate(currentDate);
     }
 
     onClosing: {
         panSearchDebounceTimer.stop();
+        initialSeekTimeoutTimer.stop();
         archiveDrag.reset();
         stopAllPlayers();
         activePlayersList = [];
@@ -1133,6 +1136,43 @@ Window {
             if (playbackStoppedForDownload) {
                 playbackStoppedForDownload = false;
                 playAtTime(currentDate, currentPlayheadMs);
+            }
+        }
+    }
+
+    Timer {
+        id: initialSeekTimeoutTimer
+        interval: 6000
+        repeat: false
+        running: Object.keys(playbackWindow.pendingInitialSeek).length > 0
+        onTriggered: {
+            var keys = Object.keys(playbackWindow.pendingInitialSeek);
+            for (var i = 0; i < keys.length; i++) {
+                var key = keys[i];
+                if (playbackWindow.pendingInitialSeek[key] !== true) continue;
+                var idx = key.lastIndexOf("_");
+                if (idx <= 0) continue;
+                var ip = key.substring(0, idx);
+                var ch = parseInt(key.substring(idx + 1));
+                if (playbackWindow.recorderClockOffsetFetching[ip] === true) {
+                    var tmpFetch = Object.assign({}, playbackWindow.recorderClockOffsetFetching);
+                    delete tmpFetch[ip];
+                    playbackWindow.recorderClockOffsetFetching = tmpFetch;
+                }
+                if (playbackWindow.playheadTimeMs <= 0) {
+                    var off = 120;
+                    if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.generalSettings) {
+                        off = rootWindow.generalSettings.playbackOffsetSeconds;
+                    }
+                    playbackWindow.playheadTimeMs = Date.now() - off * 1000;
+                }
+                var savedSegs = playbackWindow.pendingInitialSeekSegments[key] || [];
+                if (playbackWindow.pendingInitialSeekSegments[key] !== undefined) {
+                    var tmpSegs = Object.assign({}, playbackWindow.pendingInitialSeekSegments);
+                    delete tmpSegs[key];
+                    playbackWindow.pendingInitialSeekSegments = tmpSegs;
+                }
+                playbackWindow.checkInitialSeek(ip, ch, savedSegs);
             }
         }
     }
@@ -4202,6 +4242,61 @@ Window {
                                 ToolTip.visible: hovered
                                 ToolTip.text: playbackWindow.showMotionOverlay ? qsTr("LNG_00736") : qsTr("LNG_00737")
                             }
+                            TextField {
+                                id: timeJumpField
+                                Layout.preferredWidth: 64
+                                Layout.preferredHeight: 30
+                                hoverEnabled: true
+                                leftPadding: 0
+                                rightPadding: 0
+                                topPadding: 0
+                                bottomPadding: 0
+                                placeholderText: "HH:mm"
+                                validator: RegExpValidator { regExp: /^\d{0,2}:?\d{0,2}$/ }
+                                selectByMouse: true
+                                color: "white"
+                                font.bold: true
+                                font.pixelSize: 11
+                                horizontalAlignment: TextInput.AlignHCenter
+                                verticalAlignment: TextInput.AlignVCenter
+                                function syncFromPlayhead() {
+                                    text = Qt.formatTime(new Date(playbackWindow.playheadTimeMs), "HH:mm");
+                                }
+                                Component.onCompleted: syncFromPlayhead()
+                                onActiveFocusChanged: {
+                                    if (activeFocus) selectAll();
+                                    else syncFromPlayhead();
+                                }
+                                Connections {
+                                    target: playbackWindow
+                                    function onPlayheadTimeMsChanged() {
+                                        if (!timeJumpField.activeFocus) {
+                                            timeJumpField.syncFromPlayhead();
+                                        }
+                                    }
+                                }
+                                background: Rectangle {
+                                    radius: height / 2
+                                    color: timeJumpField.activeFocus ? "#141d24" : (timeJumpField.hovered ? "#3a4550" : "#1c242c")
+                                    border.color: timeJumpField.activeFocus ? "#00f5d4" : (timeJumpField.hovered ? "#8898a6" : "#2a3540")
+                                    border.width: 1
+                                }
+                                ToolTip.delay: Compact.toolTipDelay
+                                ToolTip.timeout: Compact.toolTipTimeout
+                                ToolTip.visible: hovered
+                                ToolTip.text: qsTr("LNG_00751")
+                                onAccepted: {
+                                    var m = /^(\d{1,2}):?(\d{2})$/.exec(text.trim());
+                                    if (!m || parseInt(m[1]) > 23 || parseInt(m[2]) > 59) return;
+                                    var ms = (parseInt(m[1]) * 60 + parseInt(m[2])) * 60000;
+                                    autoFollowEnabled = true;
+                                    playbackWindow.playAtTime(currentDate, ms);
+                                    panOffsetMs = ms - (zoomHours * 3600000) / 2;
+                                    normalizePanOffset();
+                                    timeline.requestPaint();
+                                    focus = false;
+                                }
+                            }
                         }
                         
                         Item { Layout.fillWidth: true }
@@ -4747,12 +4842,18 @@ Window {
                             anchors.fill: parent
                             hoverEnabled: true
                             acceptedButtons: Qt.LeftButton | Qt.RightButton
+                            cursorShape: (isDraggingPlayhead || isHoveringPlayhead) ? Qt.SizeHorCursor : (isPanning ? Qt.ClosedHandCursor : Qt.ArrowCursor)
                             property real lastMouseX: -1
                             property real pressX: -1
                             property real pressPanOffsetMs: 0
                             property bool isPanning: false
                             property bool isDraggingPlayhead: false
+                            property bool isHoveringPlayhead: false
                             property real dragPlayheadMs: 0
+
+                            onExited: {
+                                isHoveringPlayhead = false
+                            }
 
                             onPressed: {
                                 if (mouse.button === Qt.RightButton) {
@@ -4764,12 +4865,21 @@ Window {
                                     isPanning = false
                                     isDraggingPlayhead = false
                                     autoFollowEnabled = false
+                                    var pvMs = zoomHours * 3600000
+                                    var pPx = (currentPlayheadMs - panOffsetMs) / (pvMs / width)
+                                    if (Math.abs(mouse.x - pPx) <= 8) {
+                                        isDraggingPlayhead = true
+                                        dragPlayheadMs = currentPlayheadMs
+                                        timeline.requestPaint()
+                                    }
                                 }
                             }
                             
                             onPositionChanged: {
                                  var viewDurationMs = zoomHours * 3600000
                                  var msPerPixel = viewDurationMs / width
+                                 var hoverPlayheadPx = (currentPlayheadMs - panOffsetMs) / msPerPixel
+                                 isHoveringPlayhead = (Math.abs(mouse.x - hoverPlayheadPx) <= 8)
                                  
                                  if (pressedButtons & Qt.RightButton && lastMouseX >= 0) {
                                      var dx = mouse.x - lastMouseX
@@ -4777,6 +4887,9 @@ Window {
                                      normalizePanOffset(true)
                                      panSearchDebounceTimer.restart()
                                      lastMouseX = mouse.x
+                                     timeline.requestPaint()
+                                 } else if ((pressedButtons & Qt.LeftButton) && isDraggingPlayhead) {
+                                     dragPlayheadMs = panOffsetMs + mouse.x * msPerPixel
                                      timeline.requestPaint()
                                  } else if (pressedButtons & Qt.LeftButton && pressX >= 0) {
                                      var dxL = mouse.x - pressX
@@ -4794,6 +4907,23 @@ Window {
                              }
 
                              onReleased: {
+                                 if (mouse.button === Qt.LeftButton && isDraggingPlayhead) {
+                                     isDraggingPlayhead = false
+                                     pressX = -1
+                                     var targetMs = currentDate.getTime() + dragPlayheadMs
+                                     var dTarget = new Date(targetMs)
+                                     dTarget.setHours(0, 0, 0, 0)
+                                     if (dTarget.getTime() !== currentDate.getTime()) {
+                                         var dayDiffMs = dTarget.getTime() - currentDate.getTime()
+                                         currentDate = dTarget
+                                         panOffsetMs -= dayDiffMs
+                                         searchRecordingsForDate(currentDate)
+                                     }
+                                     playAtTime(currentDate, targetMs - currentDate.getTime())
+                                     autoFollowEnabled = true
+                                     timeline.requestPaint()
+                                     return
+                                 }
                                  if (mouse.button === Qt.LeftButton) {
                                      var isDrag = isPanning || (pressX >= 0 && Math.abs(mouse.x - pressX) > 5)
                                      if (!isDrag && pressX >= 0) {

@@ -405,6 +405,8 @@ ApplicationWindow {
         property int auxiliaryLimit: 1
         property int playbackOffsetSeconds: 120
         property int playbackTimelineHours: 2
+        property bool pauseLargeGridsOnArchive: false
+        property int pauseLargeGridsThreshold: 24
         property bool enableDiagnosticLogs: false
         property bool checkForUpdatesEnabled: true
         property bool muteUpdateGlow: false
@@ -478,6 +480,16 @@ ApplicationWindow {
         if (diskPlaybackTimelineHours > 24) diskPlaybackTimelineHours = 24;
         if (generalSettings.playbackTimelineHours !== diskPlaybackTimelineHours) {
             generalSettings.playbackTimelineHours = diskPlaybackTimelineHours;
+        }
+        var diskPauseLargeGrids = Context.readSetting("", "pauseLargeGridsOnArchive", false);
+        if (generalSettings.pauseLargeGridsOnArchive !== diskPauseLargeGrids) {
+            generalSettings.pauseLargeGridsOnArchive = diskPauseLargeGrids;
+        }
+        var diskPauseLargeThreshold = Context.readSetting("", "pauseLargeGridsThreshold", 24);
+        if (diskPauseLargeThreshold < 1) diskPauseLargeThreshold = 1;
+        if (diskPauseLargeThreshold > 64) diskPauseLargeThreshold = 64;
+        if (generalSettings.pauseLargeGridsThreshold !== diskPauseLargeThreshold) {
+            generalSettings.pauseLargeGridsThreshold = diskPauseLargeThreshold;
         }
         var diskDisableAudio = Context.readSetting("", "disableAudio", false);
         if (generalSettings.disableAudio !== diskDisableAudio) {
@@ -3101,6 +3113,8 @@ ApplicationWindow {
         Context.writeSetting("", "auxiliaryLimit", generalSettings.auxiliaryLimit);
         Context.writeSetting("", "playbackOffsetSeconds", generalSettings.playbackOffsetSeconds);
         Context.writeSetting("", "playbackTimelineHours", generalSettings.playbackTimelineHours);
+        Context.writeSetting("", "pauseLargeGridsOnArchive", generalSettings.pauseLargeGridsOnArchive);
+        Context.writeSetting("", "pauseLargeGridsThreshold", generalSettings.pauseLargeGridsThreshold);
         Context.writeSetting("", "enableDiagnosticLogs", generalSettings.enableDiagnosticLogs);
         Context.writeSetting("", "checkForUpdatesEnabled", generalSettings.checkForUpdatesEnabled);
         Context.writeSetting("", "muteUpdateGlow", generalSettings.muteUpdateGlow);

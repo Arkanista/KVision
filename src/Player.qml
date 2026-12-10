@@ -119,6 +119,11 @@ FocusScope {
     property var quickPlaybackSearchEndDate: null
     property bool pendingQuickPlaybackSeek: false
     property bool isRestoringLiveView: false
+    property bool pausedForArchive: false
+
+    onPausedForArchiveChanged: {
+        Qt.callLater(updateSource);
+    }
 
     Timer {
         id: restoringLiveViewTimer
@@ -514,7 +519,7 @@ FocusScope {
     }
 
     function updateSource() {
-        if (!root.visible || root.isQuickPlayback) {
+        if (!root.visible || root.isQuickPlayback || root.pausedForArchive) {
             staggerStartTimer.stop();
             staggerStartTimer.pendingUrl = "";
             autoReconnectTimer.stop();
@@ -1166,6 +1171,49 @@ FocusScope {
                         font.bold: true
                         font.pixelSize: 14
                         anchors.verticalCenter: parent.verticalCenter
+                    }
+                }
+            }
+        }
+
+        Rectangle {
+            id: archivePausedOverlay
+            anchors.fill: parent
+            z: 9
+            color: "#e60a0f14"
+            visible: root.pausedForArchive && !root.isQuickPlayback && root.source !== ""
+
+            Rectangle {
+                anchors.centerIn: parent
+                width: Math.min(parent.width - 16, archivePausedText.implicitWidth + 48)
+                height: Math.max(32, archivePausedText.implicitHeight + 16)
+                color: "#cc000000"
+                border.color: "#2a3540"
+                border.width: 1
+                radius: 8
+
+                RowLayout {
+                    anchors.fill: parent
+                    anchors.leftMargin: 12
+                    anchors.rightMargin: 12
+                    spacing: 8
+                    Image {
+                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='6' y='4' width='4' height='16' rx='1'></rect><rect x='14' y='4' width='4' height='16' rx='1'></rect></svg>"
+                        sourceSize.width: 16
+                        sourceSize.height: 16
+                        Layout.preferredWidth: 16
+                        Layout.preferredHeight: 16
+                        Layout.alignment: Qt.AlignVCenter
+                    }
+                    Text {
+                        id: archivePausedText
+                        text: qsTr("LNG_00754")
+                        color: "#cfd8dc"
+                        font.bold: true
+                        font.pixelSize: 12
+                        elide: Text.ElideRight
+                        Layout.fillWidth: true
+                        Layout.alignment: Qt.AlignVCenter
                     }
                 }
             }

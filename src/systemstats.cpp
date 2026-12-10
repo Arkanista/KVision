@@ -405,7 +405,8 @@ SystemStats::SystemStats(QObject *parent)
     connect(m_worker, &StatsWorker::workDone, this, &SystemStats::onWorkDone);
 
     m_workerThread->start();
-    m_timer->start(1000); // Always run the timer to report background stats!
+    m_timer->start(10000); // Idle 10s interval until stats UI becomes active
+    QMetaObject::invokeMethod(m_worker, "doWork", Qt::QueuedConnection);
 }
 
 SystemStats::~SystemStats()
@@ -435,9 +436,11 @@ void SystemStats::setActive(bool active)
     if (m_active == active) return;
     m_active = active;
     m_worker->setUiActive(active);
+    m_timer->setInterval(active ? 1000 : 10000);
 
     if (m_active) {
         QMetaObject::invokeMethod(m_worker, "emitLatest", Qt::QueuedConnection);
+        QMetaObject::invokeMethod(m_worker, "doWork", Qt::QueuedConnection);
     } else {
         m_cpuUsage = 0.0;
         m_gpuUsage = 0.0;
