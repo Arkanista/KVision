@@ -25,6 +25,8 @@ constexpr int kMaxFrameDimension = 16384;
 
 struct ThreadLocalSwsContext {
     SwsContext *ctx = nullptr;
+    int lastWidth = 0;
+    int lastHeight = 0;
     ~ThreadLocalSwsContext() {
         if (ctx) {
             sws_freeContext(ctx);
@@ -147,18 +149,25 @@ public:
         // SIMD-accelerated YV12 -> BGRA (matches QImage::Format_RGB32 on little-endian)
         {
             static thread_local ThreadLocalSwsContext s_sws;
+            SwsContext *prevCtx = s_sws.ctx;
             s_sws.ctx = sws_getCachedContext(s_sws.ctx, width, height, AV_PIX_FMT_YUV420P,
                                              width, height, AV_PIX_FMT_BGRA, SWS_FAST_BILINEAR,
                                              nullptr, nullptr, nullptr);
             if (!s_sws.ctx) {
+                s_sws.lastWidth = 0;
+                s_sws.lastHeight = 0;
                 m_frame->inUse = false;
                 if (m_player) {
                     m_player->m_pendingTasks--;
                 }
                 return;
             }
-            const int *coef = sws_getCoefficients(SWS_CS_ITU601);
-            sws_setColorspaceDetails(s_sws.ctx, coef, 1, coef, 1, 0, 1 << 16, 1 << 16);
+            if (s_sws.ctx != prevCtx || s_sws.lastWidth != width || s_sws.lastHeight != height) {
+                const int *coef = sws_getCoefficients(SWS_CS_ITU601);
+                sws_setColorspaceDetails(s_sws.ctx, coef, 1, coef, 1, 0, 1 << 16, 1 << 16);
+                s_sws.lastWidth = width;
+                s_sws.lastHeight = height;
+            }
             const uint8_t *srcData[4] = { yPlane, uPlane, vPlane, nullptr };
             const int srcStride[4] = { width, halfWidth, halfWidth, 0 };
             uint8_t *dstData[4] = { destData, nullptr, nullptr, nullptr };

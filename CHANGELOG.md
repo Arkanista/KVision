@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### New Features & Improvements
+* **Disable Inactive NVR/DVR Channels (#18)**: Added per-channel and bulk enable/disable controls (along with *Select/deselect all* and a *Show disabled channels* toggle) in the Recorder Cameras window (`NvrCamerasWindow`). Disabled channels are omitted from the Archive Playback sidebar (also skipping unnecessary retention and motion queries), Camera Search results, batch thumbnail generation, *Add all channels*, and NVR preset grid sizing while preserving `customName` and `disabled` flags across recorder re-discovery.
+
+### Performance & Code Quality
+* **Avoid Redundant `sws_setColorspaceDetails` Calls**: `YV12ToRGBTask` in `hikvisionarchiveplayer.cpp` now calls `sws_setColorspaceDetails(...)` only when the `SwsContext` is newly created or video dimensions change, instead of on every frame.
+* **Managed SDK Init Thread Lifecycle**: Replaced the detached SDK initialization thread in `HikvisionManager` with a joinable `std::thread` joined cleanly in `~HikvisionManager()`, and parented `HikvisionManager` to `QApplication` in `main.cpp`.
+
 ## [3.0.3] - 2026-12-10
 
 ### New Features & Improvements

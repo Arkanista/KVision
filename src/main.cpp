@@ -323,7 +323,7 @@ int main(int argc, char *argv[])
         Context::initLanguage();
         QQmlApplicationEngine engine;
         Context::setEngine(&engine);
-        auto *hikvisionManager = new HikvisionManager();
+        auto *hikvisionManager = new HikvisionManager(&app);
         qmlRegisterSingletonInstance("CCTV_Viewer.Hikvision", 1, 0, "HikvisionManager", hikvisionManager);
         engine.addImportPath(":/src/imports");
         const QUrl url(QStringLiteral("qrc:/src/SingleInstanceWarning.qml"));
@@ -377,7 +377,7 @@ int main(int argc, char *argv[])
     Context::setEngine(&engine);
     engine.rootContext()->setContextProperty("SingleApplication", &singleApp);
 
-    auto *hikvisionManager = new HikvisionManager();
+    auto *hikvisionManager = new HikvisionManager(&app);
     qmlRegisterSingletonInstance("CCTV_Viewer.Hikvision", 1, 0, "HikvisionManager", hikvisionManager);
 
     auto *nvrStatusManager = new NvrStatusManager();

@@ -2104,7 +2104,16 @@ FocusScope {
                                         verticalAlignment: Text.AlignVCenter
                                     }
                                     Text {
-                                        text: (recorderData.cameras ? recorderData.cameras.length : 0) + " " + qsTr("LNG_00678")
+                                        text: {
+                                            var cams = recorderData.cameras || [];
+                                            var total = cams.length;
+                                            var active = 0;
+                                            for (var i = 0; i < total; ++i) {
+                                                if (cams[i] && cams[i].disabled !== true) active++;
+                                            }
+                                            var countStr = (active < total) ? (active + "/" + total) : String(total);
+                                            return countStr + " " + qsTr("LNG_00678");
+                                        }
                                         font.pixelSize: 9
                                         color: "#8898a6"
                                         horizontalAlignment: Text.AlignRight

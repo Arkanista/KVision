@@ -218,6 +218,34 @@ ColumnLayout {
             var rtspP = parseInt(rtspPortField.text) || 554;
             var rtspTransport = rtspTransportField.currentText === "TCP" ? "tcp" : (rtspTransportField.currentText === "UDP" ? "udp" : "");
 
+            if (rootPanel.editingIndex !== -1 && rootPanel.recorders[rootPanel.editingIndex] && rootPanel.recorders[rootPanel.editingIndex].cameras) {
+                var prevCams = rootPanel.recorders[rootPanel.editingIndex].cameras;
+                var prevMeta = {};
+                for (var pm = 0; pm < prevCams.length; ++pm) {
+                    if (prevCams[pm]) {
+                        prevMeta[String(prevCams[pm].channelId)] = prevCams[pm];
+                    }
+                }
+                for (var nc = 0; nc < cameras.length; ++nc) {
+                    var meta = prevMeta[String(cameras[nc].channelId)];
+                    if (meta) {
+                        if (meta.customName !== undefined && meta.customName !== "") {
+                            cameras[nc].customName = meta.customName;
+                        }
+                        if (meta.disabled === true) {
+                            cameras[nc].disabled = true;
+                        }
+                    }
+                }
+            }
+
+            var enabledCameras = [];
+            for (var ec = 0; ec < cameras.length; ++ec) {
+                if (cameras[ec] && cameras[ec].disabled !== true) {
+                    enabledCameras.push(cameras[ec]);
+                }
+            }
+
             var newRecorder = {
                 name: nameField.text.trim(),
                 ip: ip,
@@ -249,7 +277,7 @@ ColumnLayout {
                 ThumbnailProvider.generateThumbnails(newRecorder);
 
                 // Generate a dynamic preset layout containing all discovered cameras
-                var numCams = cameras.length;
+                var numCams = enabledCameras.length;
                 var gridSize = Math.max(1, Math.ceil(Math.sqrt(numCams)));
                 
                 var targetLayout = null;
@@ -276,7 +304,7 @@ ColumnLayout {
                     var vp = targetLayout.get(i);
                     if (vp) {
                         // Store Hikvision URI
-                        vp.url = "hikvision://" + newRecorder.ip + "/" + cameras[i].channelId;
+                        vp.url = "hikvision://" + newRecorder.ip + "/" + enabledCameras[i].channelId;
                         vp.secondaryUrl = vp.url;
                         vp.volume = 0;
                     }
@@ -303,20 +331,27 @@ ColumnLayout {
                     if (l && l.isNvr && l.nvrIp === oldIp) {
                         l.nvrIp = newRecorder.ip;
                         l.name = (newRecorder.name && newRecorder.name.trim() !== "") ? newRecorder.name.trim() : newRecorder.ip;
-                        var numCams2 = cameras.length;
+                        var numCams2 = enabledCameras.length;
                         var gridSize2 = Math.max(1, Math.ceil(Math.sqrt(numCams2)));
                         l.size = Qt.size(gridSize2, gridSize2);
 
                         for (var k = 0; k < numCams2; ++k) {
                             var vp2 = l.get(k);
                             if (vp2) {
-                                var newUrl = "hikvision://" + newRecorder.ip + "/" + cameras[k].channelId;
+                                var newUrl = "hikvision://" + newRecorder.ip + "/" + enabledCameras[k].channelId;
                                 if (vp2.url === newUrl) {
                                     vp2.url = ""; // force refresh in case only RTSP/HTTP ports changed
                                 }
                                 vp2.url = newUrl;
                                 vp2.secondaryUrl = vp2.url;
                                 vp2.volume = 0;
+                            }
+                        }
+                        for (var ke = numCams2; ke < l.count; ++ke) {
+                            var vpExtra = l.get(ke);
+                            if (vpExtra) {
+                                vpExtra.url = "";
+                                vpExtra.secondaryUrl = "";
                             }
                         }
                     } else if (l && !l.isNvr) {
@@ -441,6 +476,16 @@ ColumnLayout {
         if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.flushSettingsToDisk) {
             rootWindow.flushSettingsToDisk();
         }
+    }
+
+    function formatCameraCountLabel(cams) {
+        if (!cams) return "0";
+        var total = cams.length;
+        var active = 0;
+        for (var i = 0; i < total; ++i) {
+            if (cams[i] && cams[i].disabled !== true) active++;
+        }
+        return (active < total) ? (active + "/" + total) : String(total);
     }
 
     Text {
@@ -1072,14 +1117,14 @@ ColumnLayout {
             property int targetIdx: -1
             property string previewName: ""
             property string previewIp: ""
-            property int previewCamCount: 0
+            property string previewCamCountLabel: "0"
             property real draggedHeight: 58
             function reset() {
                 sourceIdx = -1;
                 targetIdx = -1;
                 previewName = "";
                 previewIp = "";
-                previewCamCount = 0;
+                previewCamCountLabel = "0";
                 draggedHeight = 58;
             }
         }
@@ -1137,7 +1182,7 @@ ColumnLayout {
                         }
 
                         Text {
-                            text: qsTr("LNG_00086").arg(recorderDragState.previewCamCount)
+                            text: qsTr("LNG_00086").arg(recorderDragState.previewCamCountLabel)
                             color: "#8898a6"
                             font.pixelSize: 10
                         }
@@ -1278,7 +1323,7 @@ ColumnLayout {
                                     recorderDragState.targetIdx = card.recorderIndex;
                                     recorderDragState.previewName = card.recorderData ? ((card.recorderData.name ? card.recorderData.name + " (" + card.recorderData.ip + ")" : card.recorderData.ip)) : "";
                                     recorderDragState.previewIp = card.recorderData ? card.recorderData.ip : "";
-                                    recorderDragState.previewCamCount = (card.recorderData && card.recorderData.cameras) ? card.recorderData.cameras.length : 0;
+                                    recorderDragState.previewCamCountLabel = rootPanel.formatCameraCountLabel(card.recorderData ? card.recorderData.cameras : null);
                                     recorderDragState.draggedHeight = card.height;
                                 }
 
@@ -1327,7 +1372,7 @@ ColumnLayout {
                                 }
 
                                 Text {
-                                    text: qsTr("LNG_00086").arg(modelData.cameras ? modelData.cameras.length : 0)
+                                    text: qsTr("LNG_00086").arg(rootPanel.formatCameraCountLabel(modelData.cameras))
                                     color: "#8898a6"
                                     font.pixelSize: 10
                                 }

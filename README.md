@@ -55,6 +55,7 @@ It is designed for Linux users who need a robust, lightweight, and smooth altern
 * **Automatic NVR Preset Grid**: Click **"Generate Grid"** in the recorders panel to automatically generate a tailored viewport layout (preset) mapping all discovered cameras to an optimal grid size.
 * **Dynamic Quality Selection**: Manually toggle between **Main Stream** (high resolution) and **Sub Stream** (low bandwidth/CPU load) for any viewport via the context menu to save system resources and network bandwidth.
 * **Local Camera Renaming (Custom Names)**: Clicking the edit icon (pencil) on a camera tile in the recorder channel list allows setting a custom, local name for that camera. The name update is immediately reflected on the tile, live players, and playback timeline. Custom names are saved locally in the settings JSON and do not alter the physical NVR device. The custom name can be reset to the NVR default at any time.
+* **Disable Inactive Channels**: Toggle unused DVR/NVR channels individually or in bulk in the recorder camera list so they stay hidden from the Archive Playback sidebar (skipping unnecessary retention/motion lookups), Camera Search, thumbnail generation, and NVR preset grid generation, while preserving your custom settings across re-discovery.
 
 ### ⏱️ Synchronized Playback Archive
 * **Multi-Camera Synchronization**: Play back archived video recordings from multiple Hikvision recorders/cameras simultaneously in perfect time synchronization.

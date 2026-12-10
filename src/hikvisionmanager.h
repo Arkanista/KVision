@@ -115,6 +115,7 @@ private:
 
     mutable std::mutex m_initMutex;
     mutable std::condition_variable m_initCond;
+    std::thread m_initThread;
     bool m_initCompleted = false;
 
     QList<QThread*> m_discoveryThreads;

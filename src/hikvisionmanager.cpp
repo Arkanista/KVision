@@ -31,7 +31,7 @@ HikvisionManager::HikvisionManager(QObject *parent)
 {
     m_instance = this;
 
-    std::thread initThread([this]() {
+    m_initThread = std::thread([this]() {
         if (NET_DVR_Init()) {
             NET_DVR_SetConnectTime(5000, 2);
             NET_DVR_SetReconnect(10000, TRUE);
@@ -52,7 +52,6 @@ HikvisionManager::HikvisionManager(QObject *parent)
         }
         m_initCond.notify_all();
     });
-    initThread.detach();
 
     // Start background worker thread for PTZ and keyframe commands
     m_ptzWorker = std::thread(&HikvisionManager::ptzWorkerLoop, this);
@@ -60,6 +59,9 @@ HikvisionManager::HikvisionManager(QObject *parent)
 
 HikvisionManager::~HikvisionManager()
 {
+    if (m_initThread.joinable()) {
+        m_initThread.join();
+    }
     // Wait for all active async discovery / port probe threads to finish
     {
         std::lock_guard<std::mutex> lock(m_discoveryMutex);

@@ -28,6 +28,68 @@ Window {
 
     // Track selected cameras: { "channelId": true }
     property var selectedChannels: ({})
+    property bool showDisabledChannels: true
+
+    readonly property var disabledChannelsMap: {
+        var _dep = (typeof rootWindow !== "undefined" && rootWindow) ? rootWindow.hikvisionRecordersJson : "";
+        var map = {};
+        try {
+            var data = JSON.parse(_dep || "[]");
+            for (var i = 0; i < data.length; i++) {
+                if (data[i] && data[i].ip === recorder.ip && (!recorder.port || String(data[i].port) === String(recorder.port))) {
+                    var cams = data[i].cameras || [];
+                    for (var j = 0; j < cams.length; j++) {
+                        if (cams[j] && cams[j].disabled === true) {
+                            map[String(cams[j].channelId)] = true;
+                        }
+                    }
+                    break;
+                }
+            }
+        } catch (e) {
+            var fallbackCams = (recorder && recorder.cameras) ? recorder.cameras : [];
+            for (var k = 0; k < fallbackCams.length; k++) {
+                if (fallbackCams[k] && fallbackCams[k].disabled === true) {
+                    map[String(fallbackCams[k].channelId)] = true;
+                }
+            }
+        }
+        return map;
+    }
+
+    readonly property int totalChannelCount: (recorder && recorder.cameras) ? recorder.cameras.length : 0
+    readonly property int activeChannelCount: {
+        var cams = (recorder && recorder.cameras) ? recorder.cameras : [];
+        var active = 0;
+        for (var i = 0; i < cams.length; i++) {
+            if (cams[i] && !disabledChannelsMap[String(cams[i].channelId)]) {
+                active++;
+            }
+        }
+        return active;
+    }
+    readonly property int selectedActiveCount: {
+        var cams = (recorder && recorder.cameras) ? recorder.cameras : [];
+        var count = 0;
+        for (var i = 0; i < cams.length; i++) {
+            var cid = String(cams[i].channelId);
+            if (selectedChannels[cid] && !disabledChannelsMap[cid]) count++;
+        }
+        return count;
+    }
+    readonly property int selectedDisabledCount: {
+        var cams = (recorder && recorder.cameras) ? recorder.cameras : [];
+        var count = 0;
+        for (var i = 0; i < cams.length; i++) {
+            var cid = String(cams[i].channelId);
+            if (selectedChannels[cid] && disabledChannelsMap[cid]) count++;
+        }
+        return count;
+    }
+
+    function isChannelDisabled(channelId) {
+        return !!disabledChannelsMap[String(channelId)];
+    }
 
     function isChannelSelected(channelId) {
         return !!selectedChannels[String(channelId)];
@@ -44,23 +106,69 @@ Window {
         selectedChannels = s;
     }
 
+    function toggleSelectAllVisible() {
+        var cams = recorder.cameras || [];
+        var visibleIds = [];
+        var allSelected = true;
+        for (var i = 0; i < cams.length; i++) {
+            var cid = String(cams[i].channelId);
+            if (!showDisabledChannels && isChannelDisabled(cid)) continue;
+            visibleIds.push(cid);
+            if (!selectedChannels[cid]) {
+                allSelected = false;
+            }
+        }
+        if (visibleIds.length === 0) return;
+        var s = Object.assign({}, selectedChannels);
+        for (var j = 0; j < visibleIds.length; j++) {
+            if (allSelected) {
+                delete s[visibleIds[j]];
+            } else {
+                s[visibleIds[j]] = true;
+            }
+        }
+        selectedChannels = s;
+    }
+
     function getSelectedCount() {
         return Object.keys(selectedChannels).length;
     }
 
     function addAllChannelsToActiveLayout() {
-        addCamerasToActiveLayout(recorder.cameras || []);
+        var cams = recorder.cameras || [];
+        var active = [];
+        for (var i = 0; i < cams.length; ++i) {
+            if (!isChannelDisabled(cams[i].channelId)) {
+                active.push(cams[i]);
+            }
+        }
+        addCamerasToActiveLayout(active);
     }
 
     function addSelectedChannelsToActiveLayout() {
         var cams = recorder.cameras || [];
         var selected = [];
         for (var i = 0; i < cams.length; ++i) {
-            if (isChannelSelected(cams[i].channelId)) {
+            if (isChannelSelected(cams[i].channelId) && !isChannelDisabled(cams[i].channelId)) {
                 selected.push(cams[i]);
             }
         }
         addCamerasToActiveLayout(selected);
+    }
+
+    function setSelectedChannelsDisabled(disabled) {
+        var cams = recorder.cameras || [];
+        var ids = [];
+        for (var i = 0; i < cams.length; ++i) {
+            var cid = cams[i].channelId;
+            if (isChannelSelected(cid)) {
+                ids.push(cid);
+            }
+        }
+        if (ids.length > 0) {
+            setChannelsDisabled(ids, disabled);
+            selectedChannels = ({});
+        }
     }
 
     function addCamerasToActiveLayout(camerasList) {
@@ -128,6 +236,14 @@ Window {
     }
 
     function generateThumbnails() {
+        var cams = recorder.cameras || [];
+        var enabledCams = [];
+        for (var i = 0; i < cams.length; i++) {
+            if (!isChannelDisabled(cams[i].channelId)) {
+                enabledCams.push(cams[i]);
+            }
+        }
+        if (enabledCams.length === 0) return;
         var recMap = {
             "ip": recorder.ip,
             "port": recorder.sdkPort || recorder.port || 8000,
@@ -136,7 +252,7 @@ Window {
             "rtspPort": recorder.rtspPort || 554,
             "username": recorder.username,
             "password": recorder.password,
-            "cameras": recorder.cameras || []
+            "cameras": enabledCams
         };
         ThumbnailProvider.generateThumbnails(recMap);
     }
@@ -198,7 +314,13 @@ Window {
                 }
 
                 Text {
-                    text: (recorder && recorder.ip) ? qsTr("LNG_00072").arg(recorder.ip).arg(recorder.port || 0).arg(recorder.cameras ? recorder.cameras.length : 0) : ""
+                    text: {
+                        if (!recorder || !recorder.ip) return "";
+                        if (camerasWin.activeChannelCount < camerasWin.totalChannelCount) {
+                            return qsTr("LNG_00766").arg(recorder.ip).arg(recorder.port || 0).arg(camerasWin.activeChannelCount).arg(camerasWin.totalChannelCount);
+                        }
+                        return qsTr("LNG_00072").arg(recorder.ip).arg(recorder.port || 0).arg(camerasWin.totalChannelCount);
+                    }
                     color: "#8898a6"
                     font.pixelSize: 9
                 }
@@ -206,11 +328,148 @@ Window {
 
             Item { Layout.fillWidth: true }
 
+            // Select / deselect all visible channels
+            Button {
+                id: selectAllBtn
+                implicitWidth: 38
+                implicitHeight: 38
+
+                background: Rectangle {
+                    color: selectAllBtn.pressed ? "#2a3540" : (selectAllBtn.hovered ? "#25313d" : "#1c242c")
+                    radius: 6
+                    border.color: selectAllBtn.hovered ? "#00f5d4" : "#2a3540"
+                    border.width: 1
+
+                    Behavior on color { ColorAnimation { duration: 150 } }
+                }
+
+                contentItem: Image {
+                    anchors.centerIn: parent
+                    width: 20
+                    height: 20
+                    sourceSize: Qt.size(20, 20)
+                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='14' height='14' rx='2'/><polyline points='6.5 10 9 12.5 14 7.5'/><path d='M7 21h12a2 2 0 0 0 2-2V7'/></svg>"
+                }
+
+                onClicked: camerasWin.toggleSelectAllVisible()
+
+                ToolTip.delay: Compact.toolTipDelay
+                ToolTip.timeout: Compact.toolTipTimeout
+                ToolTip.visible: selectAllBtn.hovered
+                ToolTip.text: qsTr("LNG_00767")
+            }
+
+            // Disable selected channels
+            Button {
+                id: disableSelectedBtn
+                implicitWidth: 38
+                implicitHeight: 38
+                enabled: camerasWin.selectedActiveCount > 0
+                opacity: enabled ? 1.0 : 0.4
+
+                background: Rectangle {
+                    color: disableSelectedBtn.pressed ? "#3a2214" : (disableSelectedBtn.hovered ? "#2d1d14" : "#1c242c")
+                    radius: 6
+                    border.color: disableSelectedBtn.hovered ? "#ff7a00" : "#2a3540"
+                    border.width: 1
+
+                    Behavior on color { ColorAnimation { duration: 150 } }
+                    Behavior on opacity { NumberAnimation { duration: 150 } }
+                }
+
+                contentItem: Image {
+                    anchors.centerIn: parent
+                    width: 20
+                    height: 20
+                    sourceSize: Qt.size(20, 20)
+                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff7a00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24'/><line x1='1' y1='1' x2='23' y2='23'/></svg>"
+                }
+
+                onClicked: camerasWin.setSelectedChannelsDisabled(true)
+
+                ToolTip.delay: Compact.toolTipDelay
+                ToolTip.timeout: Compact.toolTipTimeout
+                ToolTip.visible: disableSelectedBtn.hovered
+                ToolTip.text: qsTr("LNG_00763")
+            }
+
+            // Enable selected channels
+            Button {
+                id: enableSelectedBtn
+                implicitWidth: 38
+                implicitHeight: 38
+                enabled: camerasWin.selectedDisabledCount > 0
+                opacity: enabled ? 1.0 : 0.4
+
+                background: Rectangle {
+                    color: enableSelectedBtn.pressed ? "#103528" : (enableSelectedBtn.hovered ? "#153d30" : "#1c242c")
+                    radius: 6
+                    border.color: enableSelectedBtn.hovered ? "#00f5d4" : "#2a3540"
+                    border.width: 1
+
+                    Behavior on color { ColorAnimation { duration: 150 } }
+                    Behavior on opacity { NumberAnimation { duration: 150 } }
+                }
+
+                contentItem: Image {
+                    anchors.centerIn: parent
+                    width: 20
+                    height: 20
+                    sourceSize: Qt.size(20, 20)
+                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/><circle cx='12' cy='12' r='3'/></svg>"
+                }
+
+                onClicked: camerasWin.setSelectedChannelsDisabled(false)
+
+                ToolTip.delay: Compact.toolTipDelay
+                ToolTip.timeout: Compact.toolTipTimeout
+                ToolTip.visible: enableSelectedBtn.hovered
+                ToolTip.text: qsTr("LNG_00764")
+            }
+
+            // Toggle showing disabled channels in this list
+            Button {
+                id: toggleShowDisabledBtn
+                implicitWidth: 38
+                implicitHeight: 38
+                visible: camerasWin.activeChannelCount < camerasWin.totalChannelCount
+
+                background: Rectangle {
+                    color: camerasWin.showDisabledChannels
+                           ? (toggleShowDisabledBtn.hovered ? "#243442" : "#1c2833")
+                           : (toggleShowDisabledBtn.hovered ? "#25313d" : "#1c242c")
+                    radius: 6
+                    border.color: camerasWin.showDisabledChannels ? "#00f5d4" : (toggleShowDisabledBtn.hovered ? "#8898a6" : "#2a3540")
+                    border.width: 1
+
+                    Behavior on color { ColorAnimation { duration: 150 } }
+                }
+
+                contentItem: Image {
+                    anchors.centerIn: parent
+                    width: 20
+                    height: 20
+                    sourceSize: Qt.size(20, 20)
+                    source: camerasWin.showDisabledChannels
+                            ? "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/><circle cx='12' cy='12' r='3'/></svg>"
+                            : "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238898a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24'/><line x1='1' y1='1' x2='23' y2='23'/></svg>"
+                }
+
+                onClicked: camerasWin.showDisabledChannels = !camerasWin.showDisabledChannels
+
+                ToolTip.delay: Compact.toolTipDelay
+                ToolTip.timeout: Compact.toolTipTimeout
+                ToolTip.visible: toggleShowDisabledBtn.hovered
+                ToolTip.text: qsTr("LNG_00765")
+            }
+
             // Add all channels to active layout
             Button {
                 id: addAllChannelsBtn
                 implicitWidth: 38
                 implicitHeight: 38
+                enabled: camerasWin.activeChannelCount > 0
+                opacity: enabled ? 1.0 : 0.4
 
                 background: Rectangle {
                     color: addAllChannelsBtn.pressed ? "#00ccb0" : (addAllChannelsBtn.hovered ? "#33ffd2" : "#00f5d4")
@@ -242,7 +501,7 @@ Window {
                 id: addSelectedChannelsBtn
                 implicitWidth: 38
                 implicitHeight: 38
-                enabled: camerasWin.getSelectedCount() > 0
+                enabled: camerasWin.selectedActiveCount > 0
                 opacity: enabled ? 1.0 : 0.4
 
                 background: Rectangle {
@@ -337,7 +596,8 @@ Window {
                         delegate: Item {
                             id: tileWrapper
                             Layout.fillWidth: true
-                            height: 140
+                            height: visible ? 140 : 0
+                            visible: camerasWin.showDisabledChannels || !isDisabled
 
                             property string cameraUrl: "hikvision://" + recorder.ip + "/" + modelData.channelId
                             // Read name directly from global JSON so it stays in sync even when the
@@ -384,13 +644,22 @@ Window {
                             // React to refresh counter changes
                             property int refreshCount: camerasWin.refreshCounters[thumbnailCacheKey] || 0
                             property bool isSelected: camerasWin.isChannelSelected(modelData.channelId)
+                            readonly property bool isDisabled: camerasWin.isChannelDisabled(modelData.channelId)
 
                             Rectangle {
                                 id: tile
                                 anchors.fill: parent
-                                color: tileWrapper.isSelected ? "#2200f5d4" : (tileMouseArea.containsMouse ? "#1500f5d4" : "#1c242c")
+                                color: tileWrapper.isSelected
+                                       ? "#2200f5d4"
+                                       : (tileWrapper.isDisabled
+                                          ? "#14191f"
+                                          : (tileMouseArea.containsMouse ? "#1500f5d4" : "#1c242c"))
                                 radius: 8
-                                border.color: tileWrapper.isSelected ? "#00f5d4" : (tileMouseArea.containsMouse ? "#00f5d4" : "#2a3540")
+                                border.color: tileWrapper.isSelected
+                                              ? "#00f5d4"
+                                              : (tileWrapper.isDisabled
+                                                 ? "#232d37"
+                                                 : (tileMouseArea.containsMouse ? "#00f5d4" : "#2a3540"))
                                 border.width: tileWrapper.isSelected ? 2 : 1
                                 clip: true
 
@@ -400,6 +669,7 @@ Window {
                                 ColumnLayout {
                                     anchors.fill: parent
                                     spacing: 0
+                                    opacity: tileWrapper.isDisabled ? 0.35 : 1.0
 
                                     // Thumbnail area
                                     Item {
@@ -520,7 +790,7 @@ Window {
                                     hoverEnabled: true
                                     acceptedButtons: Qt.LeftButton
                                     preventStealing: true
-                                    cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+                                    cursorShape: tileWrapper.isDisabled ? Qt.ArrowCursor : (pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor)
 
                                     property real pressX: 0
                                     property real pressY: 0
@@ -533,7 +803,7 @@ Window {
                                     }
 
                                     onPositionChanged: {
-                                        if (pressed && !dragStarted && (mouse.buttons & Qt.LeftButton)) {
+                                        if (!tileWrapper.isDisabled && pressed && !dragStarted && (mouse.buttons & Qt.LeftButton)) {
                                             var dx = mouse.x - pressX;
                                             var dy = mouse.y - pressY;
                                             if (dx * dx + dy * dy >= 10 * 10) {
@@ -549,6 +819,28 @@ Window {
 
                                     onReleased: dragStarted = false
                                     onCanceled: dragStarted = false
+                                }
+                                Rectangle {
+                                    visible: tileWrapper.isDisabled
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    anchors.top: parent.top
+                                    anchors.topMargin: 44
+                                    z: 9
+                                    radius: 4
+                                    color: "#d9141c24"
+                                    border.color: "#4a5a6a"
+                                    border.width: 1
+                                    width: disabledBadgeText.implicitWidth + 14
+                                    height: disabledBadgeText.implicitHeight + 6
+
+                                    Text {
+                                        id: disabledBadgeText
+                                        anchors.centerIn: parent
+                                        text: qsTr("LNG_00762")
+                                        color: "#9aaab8"
+                                        font.bold: true
+                                        font.pixelSize: 9
+                                    }
                                 }
                                 // Checkbox for selecting camera
                                 Rectangle {
@@ -591,20 +883,21 @@ Window {
                                     anchors.top: parent.top
                                     anchors.right: parent.right
                                     anchors.margins: 4
-                                    spacing: 4
-                                    visible: tileMouseArea.containsMouse || addBtn.hovered || editNameBtn.hovered || refreshBtn.hovered
+                                    spacing: 3
+                                    visible: tileMouseArea.containsMouse || addBtn.hovered || editNameBtn.hovered || refreshBtn.hovered || toggleDisabledBtn.hovered || tileWrapper.isDisabled
                                     z: 10
 
                                     // Add to viewport button
                                     Button {
                                         id: addBtn
-                                        width: 34
-                                        height: 34
+                                        width: 28
+                                        height: 28
+                                        visible: !tileWrapper.isDisabled
 
                                         contentItem: Image {
                                             anchors.centerIn: parent
-                                            width: 18
-                                            height: 18
+                                            width: 15
+                                            height: 15
                                             source: {
                                                 var colorStr = addBtn.hovered ? "%2300ff66" : "%238898a6";
                                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='12' y1='5' x2='12' y2='19'></line><line x1='5' y1='12' x2='19' y2='12'></line></svg>";
@@ -642,13 +935,13 @@ Window {
                                     // Edit camera name button
                                     Button {
                                         id: editNameBtn
-                                        width: 34
-                                        height: 34
+                                        width: 28
+                                        height: 28
 
                                         contentItem: Image {
                                             anchors.centerIn: parent
-                                            width: 18
-                                            height: 18
+                                            width: 15
+                                            height: 15
                                             source: {
                                                 var colorStr = editNameBtn.hovered ? "%23ff7a00" : "%238898a6";
                                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='16 3 21 8 8 21 3 21 3 16 16 3'></polygon></svg>";
@@ -675,13 +968,14 @@ Window {
                                     // Refresh thumbnail button
                                     Button {
                                         id: refreshBtn
-                                        width: 34
-                                        height: 34
+                                        width: 28
+                                        height: 28
+                                        visible: !tileWrapper.isDisabled
 
                                         contentItem: Image {
                                             anchors.centerIn: parent
-                                            width: 18
-                                            height: 18
+                                            width: 15
+                                            height: 15
                                             source: {
                                                 var colorStr = refreshBtn.hovered ? "%2300c8ff" : "%238898a6";
                                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='23 4 23 10 17 10'></polyline><polyline points='1 20 1 14 7 14'></polyline><path d='M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15'></path></svg>";
@@ -715,12 +1009,96 @@ Window {
                                         ToolTip.visible: refreshBtn.hovered
                                         ToolTip.text: qsTr("LNG_00066")
                                     }
+
+                                    // Enable / disable channel button
+                                    Button {
+                                        id: toggleDisabledBtn
+                                        width: 28
+                                        height: 28
+
+                                        contentItem: Image {
+                                            anchors.centerIn: parent
+                                            width: 15
+                                            height: 15
+                                            source: {
+                                                if (tileWrapper.isDisabled) {
+                                                    var enableCol = toggleDisabledBtn.hovered ? "%2300ffd8" : "%2300f5d4";
+                                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + enableCol + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/><circle cx='12' cy='12' r='3'/></svg>";
+                                                }
+                                                var disableCol = toggleDisabledBtn.hovered ? "%23ff7a00" : "%238898a6";
+                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + disableCol + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24'/><line x1='1' y1='1' x2='23' y2='23'/></svg>";
+                                            }
+                                        }
+
+                                        background: Rectangle {
+                                            color: toggleDisabledBtn.pressed
+                                                   ? "#cc121214"
+                                                   : (tileWrapper.isDisabled
+                                                      ? (toggleDisabledBtn.hovered ? "#153d30" : "#d5142824")
+                                                      : (toggleDisabledBtn.hovered ? "#3a4550" : "#d51c242c"))
+                                            radius: 6
+                                            border.color: tileWrapper.isDisabled
+                                                          ? "#00f5d4"
+                                                          : (toggleDisabledBtn.hovered ? "#ff7a00" : "#2a3540")
+                                            border.width: 1
+                                        }
+
+                                        onClicked: camerasWin.setChannelsDisabled([modelData.channelId], !tileWrapper.isDisabled)
+
+                                        ToolTip.delay: Compact.toolTipDelay
+                                        ToolTip.timeout: Compact.toolTipTimeout
+                                        ToolTip.visible: toggleDisabledBtn.hovered
+                                        ToolTip.text: tileWrapper.isDisabled ? qsTr("LNG_00761") : qsTr("LNG_00760")
+                                    }
                                 }
                             }
                         }
                     }
                 }
             }
+        }
+    }
+
+    function setChannelsDisabled(channelIdsList, disabled) {
+        if (!channelIdsList || channelIdsList.length === 0) return;
+        try {
+            var jsonStr = rootWindow.hikvisionRecordersJson;
+            if (!jsonStr) return;
+            var targetSet = {};
+            for (var t = 0; t < channelIdsList.length; ++t) {
+                targetSet[String(channelIdsList[t])] = true;
+            }
+            var recordersList = JSON.parse(jsonStr);
+            var changed = false;
+            for (var i = 0; i < recordersList.length; ++i) {
+                var rec = recordersList[i];
+                if (rec.ip === recorder.ip && (!recorder.port || String(rec.port) === String(recorder.port))) {
+                    if (rec.cameras) {
+                        for (var j = 0; j < rec.cameras.length; ++j) {
+                            var cam = rec.cameras[j];
+                            if (cam && targetSet[String(cam.channelId)]) {
+                                if (disabled) {
+                                    if (cam.disabled !== true) {
+                                        cam.disabled = true;
+                                        changed = true;
+                                    }
+                                } else {
+                                    if (cam.disabled !== undefined) {
+                                        delete cam.disabled;
+                                        changed = true;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    break;
+                }
+            }
+            if (changed) {
+                rootWindow.hikvisionRecordersJson = JSON.stringify(recordersList);
+            }
+        } catch (e) {
+            console.log("[setChannelsDisabled] Exception:", e);
         }
     }
 

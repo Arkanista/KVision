@@ -279,8 +279,8 @@ Window {
     }
 
     function cameraMatches(cameraObj, query, recorderObj) {
+        if (!cameraObj || cameraObj.disabled === true) return false;
         if (!query) return true;
-        if (!cameraObj) return false;
         if (recorderObj) {
             var recName = (recorderObj.name || "").toLowerCase();
             var recIp = (recorderObj.ip || "").toLowerCase();
@@ -301,15 +301,24 @@ Window {
     }
 
     function hasMatchingCameras(recorderObj, query) {
+        if (!recorderObj) return false;
+        var cams = recorderObj.cameras || [];
+        var hasActive = false;
+        for (var a = 0; a < cams.length; a++) {
+            if (cams[a] && cams[a].disabled !== true) {
+                hasActive = true;
+                break;
+            }
+        }
+        if (cams.length > 0 && !hasActive) return false;
         if (!query) return true;
         var recName = (recorderObj.name || "").toLowerCase();
         var recIp = (recorderObj.ip || "").toLowerCase();
         if (recName.indexOf(query) !== -1 || recIp.indexOf(query) !== -1) {
             return true;
         }
-        if (!recorderObj.cameras) return false;
-        for (var i = 0; i < recorderObj.cameras.length; i++) {
-            if (cameraMatches(recorderObj.cameras[i], query, recorderObj)) {
+        for (var i = 0; i < cams.length; i++) {
+            if (cameraMatches(cams[i], query, recorderObj)) {
                 return true;
             }
         }
@@ -1362,8 +1371,10 @@ Window {
         var ids = [];
         if (rec && rec.cameras) {
             for (var i = 0; i < rec.cameras.length; i++) {
-                var cid = rec.cameras[i].channelId;
-                if (cid > 0) ids.push(cid);
+                if (rec.cameras[i] && rec.cameras[i].disabled !== true) {
+                    var cid = rec.cameras[i].channelId;
+                    if (cid > 0) ids.push(cid);
+                }
             }
         }
         return ids;

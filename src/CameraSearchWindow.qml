@@ -119,7 +119,7 @@ Window {
                 var cams = rec.cameras || [];
                 for (var ci = 0; ci < cams.length; ++ci) {
                     var cam = cams[ci];
-                    if (!cam) continue;
+                    if (!cam || cam.disabled === true) continue;
                     var chId = String(cam.channelId || "");
                     var sysName = String(cam.name || "").trim();
                     var custName = String(cam.customName || "").trim();

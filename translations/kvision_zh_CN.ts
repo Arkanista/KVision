@@ -897,7 +897,7 @@
             <source>LNG_00058</source>
             <translation>保存</translation>
         </message>
-    <message><source>LNG_00644</source><translation>将所有通道添加到活动布局</translation></message><message><source>LNG_00645</source><translation>将选定的通道添加到活动布局</translation></message><message><source>LNG_00647</source><translation>选择相机</translation></message><message><source>LNG_00648</source><translation>已将 %1 个摄像机添加到活动布局</translation></message></context>
+    <message><source>LNG_00644</source><translation>将所有通道添加到活动布局</translation></message><message><source>LNG_00645</source><translation>将选定的通道添加到活动布局</translation></message><message><source>LNG_00647</source><translation>选择相机</translation></message><message><source>LNG_00648</source><translation>已将 %1 个摄像机添加到活动布局</translation></message><message><source>LNG_00760</source><translation>禁用频道（从存档和搜索中隐藏）</translation></message><message><source>LNG_00761</source><translation>启用频道（在存档和搜索中显示）</translation></message><message><source>LNG_00762</source><translation>禁用</translation></message><message><source>LNG_00763</source><translation>禁用选定的频道</translation></message><message><source>LNG_00764</source><translation>启用选定的通道</translation></message><message><source>LNG_00765</source><translation>显示禁用的频道</translation></message><message><source>LNG_00766</source><translation>IP：%1 |端口：%2 | %3/%4 个活动通道</translation></message><message><source>LNG_00767</source><translation>选择/取消选择所有可见通道</translation></message></context>
     <context>
         <name>NvrSettingsPanel</name>
         <message>
