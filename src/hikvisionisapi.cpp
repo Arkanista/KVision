@@ -1,6 +1,7 @@
 #include "hikvisionisapi.h"
 #include "hikvisionmanager.h"
 #include "context.h"
+#include "demomode.h"
 #include <QNetworkProxy>
 #include <QNetworkRequest>
 #include <QPointer>
@@ -1920,23 +1921,72 @@ void HikvisionISAPI::queryRecordTimeSpanViaIsapiFallback(const QVariantMap &reco
 // Supported if either returns a PTZChannelCap document. Not supported only if both
 // explicitly refuse (HTTP 400/403/404 or "notSupport"); anything else stays unknown.
 // ---------------------------------------------------------------------------
-static QString ptzCapabilityKey(const QString &ip, int channelId)
+static QString ptzCapabilityKey(const QString &ip, int httpPort, int channelId)
 {
-    return QStringLiteral("%1#%2").arg(HikvisionManager::sanitizeHost(ip)).arg(channelId);
+    return QStringLiteral("%1:%2#%3")
+        .arg(HikvisionManager::sanitizeHost(ip))
+        .arg(httpPort > 0 ? httpPort : 80)
+        .arg(channelId);
 }
 
-int HikvisionISAPI::ptzCapability(const QString &recorderIp, int channelId) const
+int HikvisionISAPI::ptzCapability(const QString &recorderIp, int channelId, int httpPort) const
 {
-    return m_ptzCapabilityCache.value(ptzCapabilityKey(recorderIp, channelId), -2);
+    if (Context::isDemoMode()) {
+        const QString cleanIp = HikvisionManager::sanitizeHost(recorderIp);
+        if (cleanIp.isEmpty() || channelId <= 0) {
+            return -2;
+        }
+        return DemoMode::isPtzCamera(cleanIp, channelId) ? 1 : 0;
+    }
+    return m_ptzCapabilityCache.value(ptzCapabilityKey(recorderIp, httpPort, channelId), -2);
+}
+
+void HikvisionISAPI::clearPtzCapabilityCache(const QString &recorderIp, int channelId)
+{
+    ++m_ptzCapGen;
+    if (recorderIp.isEmpty()) {
+        m_ptzCapabilityCache.clear();
+        m_ptzCapabilityInFlight.clear();
+        return;
+    }
+    const QString cleanIp = HikvisionManager::sanitizeHost(recorderIp);
+    const QString ipPrefix = cleanIp + QLatin1Char(':');
+    const QString chanSuffix = QStringLiteral("#%1").arg(channelId);
+    for (auto it = m_ptzCapabilityCache.begin(); it != m_ptzCapabilityCache.end(); ) {
+        if (it.key().startsWith(ipPrefix) && (channelId <= 0 || it.key().endsWith(chanSuffix))) {
+            it = m_ptzCapabilityCache.erase(it);
+        } else {
+            ++it;
+        }
+    }
+    for (auto it = m_ptzCapabilityInFlight.begin(); it != m_ptzCapabilityInFlight.end(); ) {
+        if (it->startsWith(ipPrefix) && (channelId <= 0 || it->endsWith(chanSuffix))) {
+            it = m_ptzCapabilityInFlight.erase(it);
+        } else {
+            ++it;
+        }
+    }
 }
 
 void HikvisionISAPI::queryPtzCapability(const QVariantMap &recorderInfo, int channelId)
 {
     const QString rawIp = recorderInfo.value(QStringLiteral("ip")).toString();
-    if (HikvisionManager::sanitizeHost(rawIp).isEmpty() || channelId <= 0) {
+    const QString cleanIp = HikvisionManager::sanitizeHost(rawIp);
+    if (cleanIp.isEmpty() || channelId <= 0) {
         return;
     }
-    const QString key = ptzCapabilityKey(rawIp, channelId);
+    int httpPort = recorderInfo.value(QStringLiteral("httpPort"), 80).toInt();
+    if (httpPort <= 0) httpPort = 80;
+
+    const QString key = ptzCapabilityKey(rawIp, httpPort, channelId);
+    if (Context::isDemoMode()) {
+        const int state = DemoMode::isPtzCamera(cleanIp, channelId) ? 1 : 0;
+        m_ptzCapabilityCache.insert(key, state);
+        QTimer::singleShot(40, this, [this, rawIp, channelId, state]() {
+            emit ptzCapabilityReady(rawIp, channelId, state);
+        });
+        return;
+    }
     if (m_ptzCapabilityCache.contains(key)) {
         emit ptzCapabilityReady(rawIp, channelId, m_ptzCapabilityCache.value(key));
         return;
@@ -1945,16 +1995,16 @@ void HikvisionISAPI::queryPtzCapability(const QVariantMap &recorderInfo, int cha
         return;
     }
     m_ptzCapabilityInFlight.insert(key);
-    sendPtzCapabilityProbe(recorderInfo, channelId, true, PtzProbeResult::Unknown);
+    sendPtzCapabilityProbe(recorderInfo, channelId, true, PtzProbeResult::Unknown, m_ptzCapGen);
 }
 
-void HikvisionISAPI::sendPtzCapabilityProbe(const QVariantMap &recorderInfo, int channelId, bool proxyEndpoint, PtzProbeResult proxyResult)
+void HikvisionISAPI::sendPtzCapabilityProbe(const QVariantMap &recorderInfo, int channelId, bool proxyEndpoint, PtzProbeResult proxyResult, uint64_t gen)
 {
     const QString rawIp = recorderInfo.value(QStringLiteral("ip")).toString();
     const QString ip = HikvisionManager::sanitizeHost(rawIp);
-    const QString key = ptzCapabilityKey(rawIp, channelId);
     int port = recorderInfo.value(QStringLiteral("httpPort"), 80).toInt();
     if (port <= 0) port = 80;
+    const QString key = ptzCapabilityKey(rawIp, port, channelId);
 
     const QString scheme = (port == 443 || port == 8443) ? QStringLiteral("https") : QStringLiteral("http");
     const QString hostStr = ip.contains(QLatin1Char(':')) ? QStringLiteral("[%1]").arg(ip) : ip;
@@ -1977,8 +2027,11 @@ void HikvisionISAPI::sendPtzCapabilityProbe(const QVariantMap &recorderInfo, int
     });
     timeoutTimer->start(recorderInfo.value(QStringLiteral("remoteRecorder"), false).toBool() ? 8000 : 4500);
 
-    connect(reply, &QNetworkReply::finished, this, [this, reply, recorderInfo, rawIp, key, channelId, proxyEndpoint, proxyResult]() {
+    connect(reply, &QNetworkReply::finished, this, [this, reply, recorderInfo, rawIp, key, channelId, proxyEndpoint, proxyResult, gen]() {
         reply->deleteLater();
+        if (gen != m_ptzCapGen) {
+            return;
+        }
         const int httpStatus = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
         const QByteArray body = reply->readAll();
 
@@ -1992,7 +2045,7 @@ void HikvisionISAPI::sendPtzCapabilityProbe(const QVariantMap &recorderInfo, int
         if (result == PtzProbeResult::Supported) {
             finishPtzCapabilityProbe(rawIp, key, channelId, 1);
         } else if (proxyEndpoint) {
-            sendPtzCapabilityProbe(recorderInfo, channelId, false, result);
+            sendPtzCapabilityProbe(recorderInfo, channelId, false, result, gen);
         } else {
             const bool bothRefused = (proxyResult == PtzProbeResult::NotSupported && result == PtzProbeResult::NotSupported);
             finishPtzCapabilityProbe(rawIp, key, channelId, bothRefused ? 0 : -1);

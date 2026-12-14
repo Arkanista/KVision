@@ -295,7 +295,7 @@ In the bottom-right corner of each camera tile/viewport, a control panel with up
    * **Direction Buttons**: Press and hold any of the eight arrows (up, down, left, right and diagonals) to move the camera; it stops as soon as the button is released.
    * **Speed (center)**: Shows the PTZ speed (`1–7`, default `4`). Left-click increases it, right-click decreases it.
    * **+ / −**: Optical zoom in / out while held.
-   * **Keyboard**: In full screen (or a 1x1 layout), the arrow keys pan and tilt the camera while held. Movement also stops automatically when leaving full screen, switching camera or losing focus.
+   * **Keyboard**: In full screen, a 1x1 layout, or whenever the PTZ pad is open, the arrow keys pan and tilt the camera while held (`Esc` closes the PTZ pad in grid view). Movement also stops automatically when leaving full screen, switching camera or losing focus.
 
 ---
 
@@ -492,7 +492,7 @@ Presents an interactive timeline showing the complete release history, updates, 
 | **Shift + Arrow keys** | Select multiple adjacent camera viewports simultaneously (used for cell merging, etc.). |
 | **Ctrl + N** | Open a new, independent auxiliary window. |
 | **+** / **-** | Zoom in / Zoom out (PTZ-capable Hikvision cameras). |
-| **Arrow keys** (full screen / 1x1 layout) | Pan / tilt PTZ-capable Hikvision cameras while held; release to stop. |
+| **Arrow keys** (full screen / 1x1 / PTZ pad open) | Pan / tilt PTZ-capable Hikvision cameras while held; release to stop (`Esc` closes the PTZ pad). |
 | **Shift** (drag marquee) | Force marquee selection to lock in a 16:9 aspect ratio during interactive zoom. |
 | **Esc** | Exit Full Screen mode / cancel active viewport selection. |
 

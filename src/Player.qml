@@ -96,7 +96,7 @@ FocusScope {
     property int channelId: 1
 
     // --- PTZ (pan/tilt/zoom) control, routed through the recorder via HikvisionManager.ptzMove ---
-    readonly property bool canPtz: isHikvision && recorderIp !== "" && !isDemoViewport && !isQuickPlayback
+    readonly property bool canPtz: isHikvision && recorderIp !== "" && !isQuickPlayback && !pausedForArchive
     // Result of HikvisionISAPI.queryPtzCapability: 1 PTZ, 0 no PTZ, -1 unknown, -2 not probed yet.
     // Controls are hidden only when the recorder explicitly reports that the channel has no PTZ.
     property int ptzCapabilityState: -2
@@ -105,18 +105,78 @@ FocusScope {
     property int ptzSpeed: 4          // SDK speed 1..7
     property int ptzActiveCommand: 0  // command currently moving, 0 = idle
 
+    // Virtual PTZ state for Demo Mode (--demo) visual simulation
+    property real demoPtzPan: 0.0     // -1.0 .. 1.0
+    property real demoPtzTilt: 0.0    // -1.0 .. 1.0
+    property real demoPtzZoom: 1.0    // 1.0 .. 4.0
+
+    signal requestViewportFocus()
+
     function ptzStart(command) {
         if (!ptzAvailable) return;
         if (ptzActiveCommand !== 0 && ptzActiveCommand !== command) ptzStop();
         ptzActiveCommand = command;
-        HikvisionManager.ptzMove(recorderIp, sdkPort || recorderPort || 8000, username, password, channelId, command, false, ptzSpeed);
+        console.log("[PTZ] start cmd=" + command + " speed=" + ptzSpeed + " ch=" + channelId + " ip=" + recorderIp + (isDemoViewport ? " (demo)" : ""));
+        if (!isDemoViewport) {
+            HikvisionManager.ptzMove(recorderIp, sdkPort || recorderPort || 8000, username, password, channelId, command, false, ptzSpeed);
+        }
     }
 
     function ptzStop() {
         if (ptzActiveCommand === 0) return;
         var cmd = ptzActiveCommand;
         ptzActiveCommand = 0;
-        HikvisionManager.ptzMove(recorderIp, sdkPort || recorderPort || 8000, username, password, channelId, cmd, true, ptzSpeed);
+        console.log("[PTZ] stop cmd=" + cmd + " ch=" + channelId + " ip=" + recorderIp + (isDemoViewport ? " (demo)" : ""));
+        if (!isDemoViewport) {
+            HikvisionManager.ptzMove(recorderIp, sdkPort || recorderPort || 8000, username, password, channelId, cmd, true, ptzSpeed);
+        }
+    }
+
+    Timer {
+        id: demoPtzTimer
+        interval: 16
+        repeat: true
+        running: root.isDemoViewport && root.ptzAvailable && root.ptzActiveCommand !== 0
+        onTriggered: {
+            var step = 0.004 + root.ptzSpeed * 0.0045;
+            var diag = 0.7071;
+            switch (root.ptzActiveCommand) {
+            case 21: // TILT_UP
+                root.demoPtzTilt = Math.min(1.0, root.demoPtzTilt + step);
+                break;
+            case 22: // TILT_DOWN
+                root.demoPtzTilt = Math.max(-1.0, root.demoPtzTilt - step);
+                break;
+            case 23: // PAN_LEFT
+                root.demoPtzPan = Math.max(-1.0, root.demoPtzPan - step);
+                break;
+            case 24: // PAN_RIGHT
+                root.demoPtzPan = Math.min(1.0, root.demoPtzPan + step);
+                break;
+            case 25: // UP_LEFT
+                root.demoPtzPan = Math.max(-1.0, root.demoPtzPan - step * diag);
+                root.demoPtzTilt = Math.min(1.0, root.demoPtzTilt + step * diag);
+                break;
+            case 26: // UP_RIGHT
+                root.demoPtzPan = Math.min(1.0, root.demoPtzPan + step * diag);
+                root.demoPtzTilt = Math.min(1.0, root.demoPtzTilt + step * diag);
+                break;
+            case 27: // DOWN_LEFT
+                root.demoPtzPan = Math.max(-1.0, root.demoPtzPan - step * diag);
+                root.demoPtzTilt = Math.max(-1.0, root.demoPtzTilt - step * diag);
+                break;
+            case 28: // DOWN_RIGHT
+                root.demoPtzPan = Math.min(1.0, root.demoPtzPan + step * diag);
+                root.demoPtzTilt = Math.max(-1.0, root.demoPtzTilt - step * diag);
+                break;
+            case 11: // ZOOM_IN
+                root.demoPtzZoom = Math.min(4.0, root.demoPtzZoom + step * 1.4);
+                break;
+            case 12: // ZOOM_OUT
+                root.demoPtzZoom = Math.max(1.0, root.demoPtzZoom - step * 1.4);
+                break;
+            }
+        }
     }
 
     onIsFullScreenChanged: ptzStop()
@@ -127,7 +187,7 @@ FocusScope {
             ptzCapabilityState = -2;
             return;
         }
-        ptzCapabilityState = HikvisionISAPI.ptzCapability(recorderIp, channelId);
+        ptzCapabilityState = HikvisionISAPI.ptzCapability(recorderIp, channelId, httpPort || 80);
         if (ptzCapabilityState === -2) {
             HikvisionISAPI.queryPtzCapability({
                 "ip": recorderIp,
@@ -141,12 +201,13 @@ FocusScope {
     onCanPtzChanged: Qt.callLater(refreshPtzCapability)
     onRecorderIpChanged: Qt.callLater(refreshPtzCapability)
     onChannelIdChanged: Qt.callLater(refreshPtzCapability)
+    onHttpPortChanged: Qt.callLater(refreshPtzCapability)
 
     Connections {
         target: HikvisionISAPI
         function onPtzCapabilityReady(readyIp, readyChannelId, state) {
-            if (root.canPtz && readyChannelId === root.channelId) {
-                root.ptzCapabilityState = HikvisionISAPI.ptzCapability(root.recorderIp, root.channelId);
+            if (root.canPtz && readyChannelId === root.channelId && readyIp === root.recorderIp) {
+                root.ptzCapabilityState = HikvisionISAPI.ptzCapability(root.recorderIp, root.channelId, root.httpPort || 80);
             }
         }
     }
@@ -559,6 +620,9 @@ FocusScope {
     
     onSourceChanged: {
         ptzStop(); // stop any PTZ move on the previous camera before re-parsing the URI
+        demoPtzPan = 0.0;
+        demoPtzTilt = 0.0;
+        demoPtzZoom = 1.0;
         parseUri(source);
         Qt.callLater(updateSource);
     }
@@ -1088,15 +1152,25 @@ FocusScope {
             // Demo mode static/sample camera feed renderer
             Image {
                 id: demoImage
+                readonly property bool demoPtzTransform: root.isDemoViewport && root.ptzAvailable && !root.isOneToOne && !root.isZoomed
+                readonly property real demoEffectiveScale: 1.25 * root.demoPtzZoom
                 visible: root.isDemoViewport && !root.isQuickPlayback && !root.pausedForArchive
                 source: root.demoImageUrl
                 cache: false
                 asynchronous: true
                 fillMode: Image.PreserveAspectCrop
-                x: root.isOneToOne ? root.oneToOneX : -root.zoomX * width
-                y: root.isOneToOne ? root.oneToOneY : -root.zoomY * height
-                width: root.isOneToOne ? (sourceSize.width > 0 ? sourceSize.width : parent.width) : (parent.width / Math.max(0.001, root.zoomWidth))
-                height: root.isOneToOne ? (sourceSize.height > 0 ? sourceSize.height : parent.height) : (parent.height / Math.max(0.001, root.zoomHeight))
+                x: demoPtzTransform
+                    ? -((width - parent.width) / 2) * (1 + root.demoPtzPan)
+                    : (root.isOneToOne ? root.oneToOneX : -root.zoomX * width)
+                y: demoPtzTransform
+                    ? -((height - parent.height) / 2) * (1 - root.demoPtzTilt)
+                    : (root.isOneToOne ? root.oneToOneY : -root.zoomY * height)
+                width: demoPtzTransform
+                    ? (parent.width * demoEffectiveScale)
+                    : (root.isOneToOne ? (sourceSize.width > 0 ? sourceSize.width : parent.width) : (parent.width / Math.max(0.001, root.zoomWidth)))
+                height: demoPtzTransform
+                    ? (parent.height * demoEffectiveScale)
+                    : (root.isOneToOne ? (sourceSize.height > 0 ? sourceSize.height : parent.height) : (parent.height / Math.max(0.001, root.zoomHeight)))
                 z: 2
             }
 
@@ -1930,6 +2004,7 @@ FocusScope {
 
                 Control {
                     id: snapshotBadge
+                    focusPolicy: Qt.NoFocus
 
                     property bool isSavingSnapshot: false
 
@@ -1984,6 +2059,7 @@ FocusScope {
 
                 Control {
                     id: playbackBadge
+                    focusPolicy: Qt.NoFocus
 
                     implicitWidth: 24
                     implicitHeight: 24
@@ -2036,6 +2112,7 @@ FocusScope {
 
                 Control {
                     id: quickPlaybackToggleBadge
+                    focusPolicy: Qt.NoFocus
 
                     implicitWidth: 24
                     implicitHeight: 24
@@ -2081,6 +2158,7 @@ FocusScope {
 
                 Control {
                     id: oneToOneBadge
+                    focusPolicy: Qt.NoFocus
 
                     implicitWidth: 24
                     implicitHeight: 24
@@ -2125,6 +2203,7 @@ FocusScope {
 
                 Control {
                     id: ptzBadge
+                    focusPolicy: Qt.NoFocus
 
                     implicitWidth: 24
                     implicitHeight: 24
@@ -2157,6 +2236,7 @@ FocusScope {
                         cursorShape: Qt.PointingHandCursor
                         onContainsMouseChanged: playerHoverArea.updateHoverState()
                         onClicked: {
+                            root.requestViewportFocus();
                             root.ptzStop();
                             root.ptzMode = !root.ptzMode;
                         }
@@ -2170,6 +2250,7 @@ FocusScope {
 
                 Control {
                     id: zoomBadge
+                    focusPolicy: Qt.NoFocus
 
                     implicitWidth: 24
                     implicitHeight: 24
@@ -2239,112 +2320,127 @@ FocusScope {
             id: ptzPad
             visible: root.ptzAvailable && root.ptzMode
             width: 132
-            height: 132
+            height: root.isDemoViewport ? 186 : 166
             anchors {
                 left: parent.left
                 leftMargin: 10
                 verticalCenter: parent.verticalCenter
             }
+            transformOrigin: Item.Left
+            scale: Math.max(0.55, Math.min(1.0, Math.min((parent.height - 28) / height, (parent.width - 24) / (width + 12))))
             z: 50
 
             readonly property string arrowSvg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 15 12 9 18 15'></polyline></svg>"
 
-            Rectangle {
-                anchors.fill: parent
-                radius: width / 2
-                color: "#88121214"
-                border.color: "#802a3540"
-                border.width: 1
-            }
+            Item {
+                id: ptzWheel
+                width: 132
+                height: 132
+                anchors.top: parent.top
+                anchors.horizontalCenter: parent.horizontalCenter
 
-            Repeater {
-                // command, x, y, rotation
-                model: [
-                    { cmd: 21, x: 44, y: 4,  rot: 0   },  // TILT_UP
-                    { cmd: 24, x: 84, y: 44, rot: 90  },  // PAN_RIGHT
-                    { cmd: 22, x: 44, y: 84, rot: 180 },  // TILT_DOWN
-                    { cmd: 23, x: 4,  y: 44, rot: 270 },  // PAN_LEFT
-                    { cmd: 25, x: 14, y: 14, rot: 315 },  // UP_LEFT
-                    { cmd: 26, x: 74, y: 14, rot: 45  },  // UP_RIGHT
-                    { cmd: 28, x: 74, y: 74, rot: 135 },  // DOWN_RIGHT
-                    { cmd: 27, x: 14, y: 74, rot: 225 }   // DOWN_LEFT
-                ]
-                delegate: Rectangle {
-                    readonly property bool diagonal: modelData.rot % 90 !== 0
-                    x: modelData.x
-                    y: modelData.y
-                    width: 44
-                    height: 44
-                    radius: width / 2
-                    color: padArea.pressed ? "#5500f5d4" : (padArea.containsMouse ? "#3a4550" : "transparent")
-                    border.color: padArea.pressed || padArea.containsMouse ? "#cc00f5d4" : "transparent"
-                    border.width: 1
-                    opacity: diagonal ? 0.75 : 1.0
-
-                    Image {
-                        anchors.centerIn: parent
-                        width: diagonal ? 16 : 22
-                        height: width
-                        sourceSize: Qt.size(32, 32)
-                        source: ptzPad.arrowSvg
-                        rotation: modelData.rot
-                    }
-
-                    MouseArea {
-                        id: padArea
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        preventStealing: true
-                        onPressed: root.ptzStart(modelData.cmd)
-                        onReleased: root.ptzStop()
-                        onCanceled: root.ptzStop()
-                    }
-                }
-            }
-
-            // Center: speed selector (click = faster, right click = slower)
-            Rectangle {
-                anchors.centerIn: parent
-                width: 36
-                height: 36
-                radius: 18
-                color: speedArea.containsMouse ? "#3a4550" : "#cc121214"
-                border.color: "#cc8898a6"
-                border.width: 1
-
-                Text {
-                    anchors.centerIn: parent
-                    text: root.ptzSpeed
-                    color: "#00f5d4"
-                    font.bold: true
-                    font.pixelSize: 14
-                }
-
-                MouseArea {
-                    id: speedArea
+                Rectangle {
                     anchors.fill: parent
-                    hoverEnabled: true
-                    acceptedButtons: Qt.LeftButton | Qt.RightButton
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: {
-                        if (mouse.button === Qt.RightButton) {
-                            root.ptzSpeed = Math.max(1, root.ptzSpeed - 1);
-                        } else {
-                            root.ptzSpeed = root.ptzSpeed >= 7 ? 1 : root.ptzSpeed + 1;
+                    radius: width / 2
+                    color: "#88121214"
+                    border.color: "#802a3540"
+                    border.width: 1
+                }
+
+                Repeater {
+                    // command, x, y, rotation
+                    model: [
+                        { cmd: 21, x: 44, y: 4,  rot: 0   },  // TILT_UP
+                        { cmd: 24, x: 84, y: 44, rot: 90  },  // PAN_RIGHT
+                        { cmd: 22, x: 44, y: 84, rot: 180 },  // TILT_DOWN
+                        { cmd: 23, x: 4,  y: 44, rot: 270 },  // PAN_LEFT
+                        { cmd: 25, x: 14, y: 14, rot: 315 },  // UP_LEFT
+                        { cmd: 26, x: 74, y: 14, rot: 45  },  // UP_RIGHT
+                        { cmd: 28, x: 74, y: 74, rot: 135 },  // DOWN_RIGHT
+                        { cmd: 27, x: 14, y: 74, rot: 225 }   // DOWN_LEFT
+                    ]
+                    delegate: Rectangle {
+                        readonly property bool diagonal: modelData.rot % 90 !== 0
+                        x: modelData.x
+                        y: modelData.y
+                        width: 44
+                        height: 44
+                        radius: width / 2
+                        color: padArea.pressed ? "#5500f5d4" : (padArea.containsMouse ? "#3a4550" : "transparent")
+                        border.color: padArea.pressed || padArea.containsMouse ? "#cc00f5d4" : "transparent"
+                        border.width: 1
+                        opacity: diagonal ? 0.75 : 1.0
+
+                        Image {
+                            anchors.centerIn: parent
+                            width: diagonal ? 16 : 22
+                            height: width
+                            sourceSize: Qt.size(32, 32)
+                            source: ptzPad.arrowSvg
+                            rotation: modelData.rot
+                        }
+
+                        MouseArea {
+                            id: padArea
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            preventStealing: true
+                            onPressed: {
+                                root.requestViewportFocus();
+                                root.ptzStart(modelData.cmd);
+                            }
+                            onReleased: root.ptzStop()
+                            onCanceled: root.ptzStop()
                         }
                     }
                 }
 
-                ToolTip.delay: Compact.toolTipDelay
-                ToolTip.timeout: Compact.toolTipTimeout
-                ToolTip.visible: speedArea.containsMouse
-                ToolTip.text: qsTr("LNG_00772")
+                // Center: speed selector (click = faster, right click = slower)
+                Rectangle {
+                    anchors.centerIn: parent
+                    width: 36
+                    height: 36
+                    radius: 18
+                    color: speedArea.containsMouse ? "#3a4550" : "#cc121214"
+                    border.color: "#cc8898a6"
+                    border.width: 1
+
+                    Text {
+                        anchors.centerIn: parent
+                        text: root.ptzSpeed
+                        color: "#00f5d4"
+                        font.bold: true
+                        font.pixelSize: 14
+                    }
+
+                    MouseArea {
+                        id: speedArea
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        acceptedButtons: Qt.LeftButton | Qt.RightButton
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: {
+                            root.requestViewportFocus();
+                            if (mouse.button === Qt.RightButton) {
+                                root.ptzSpeed = Math.max(1, root.ptzSpeed - 1);
+                            } else {
+                                root.ptzSpeed = root.ptzSpeed >= 7 ? 1 : root.ptzSpeed + 1;
+                            }
+                        }
+                    }
+
+                    ToolTip.delay: Compact.toolTipDelay
+                    ToolTip.timeout: Compact.toolTipTimeout
+                    ToolTip.visible: speedArea.containsMouse
+                    ToolTip.text: qsTr("LNG_00772")
+                }
             }
 
             // Optical zoom buttons under the pad
             Row {
-                anchors.top: parent.bottom
+                id: ptzZoomRow
+                anchors.top: ptzWheel.bottom
                 anchors.topMargin: 6
                 anchors.horizontalCenter: parent.horizontalCenter
                 spacing: 10
@@ -2373,11 +2469,37 @@ FocusScope {
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
                             preventStealing: true
-                            onPressed: root.ptzStart(modelData.cmd)
+                            onPressed: {
+                                root.requestViewportFocus();
+                                root.ptzStart(modelData.cmd);
+                            }
                             onReleased: root.ptzStop()
                             onCanceled: root.ptzStop()
                         }
                     }
+                }
+            }
+
+            // Demo Mode virtual PTZ telemetry readout
+            Rectangle {
+                visible: root.isDemoViewport
+                anchors.top: ptzZoomRow.bottom
+                anchors.topMargin: 4
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: demoPtzReadout.implicitWidth + 10
+                height: demoPtzReadout.implicitHeight + 4
+                radius: 4
+                color: "#aa121214"
+                border.color: "#8000f5d4"
+                border.width: 1
+
+                Text {
+                    id: demoPtzReadout
+                    anchors.centerIn: parent
+                    text: "P:" + Math.round(root.demoPtzPan * 90) + "° T:" + Math.round(root.demoPtzTilt * 45) + "° " + root.demoPtzZoom.toFixed(1) + "x"
+                    color: "#00f5d4"
+                    font.pixelSize: 9
+                    font.bold: true
                 }
             }
         }
@@ -2905,6 +3027,7 @@ FocusScope {
         function onHikvisionRecordersJsonChanged() {
             if (root.isHikvision || String(root.source).indexOf("rtsp://") === 0) {
                 updateSource();
+                Qt.callLater(refreshPtzCapability);
             }
         }
     }

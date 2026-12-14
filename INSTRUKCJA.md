@@ -273,7 +273,7 @@ Okno główne programu odpowiada za wyświetlanie obrazu na żywo:
 * **Obsługa wielu monitorów i okien pomocniczych**: Aplikacja pozwala na otwieranie niezależnych, dodatkowych okien pomocniczych (tzw. Auxiliary Windows), co ułatwia jednoczesny podgląd różnych siatek kamer na wielu monitorach lub ekranach. Aby otworzyć nowe okno pomocnicze, użyj skrótu klawiszowego `Ctrl+N` lub kliknij przycisk **„NOWE OKNO”** na pasku narzędzi u góry ekranu. Każde z okien może mieć własny rozmiar siatki oraz wybrany układ presetów. W celu zapewnienia maksymalnej stabilności na konfiguracjach wielomonitorowych, wszystkie okna uruchamiają się rygorystycznie wycentrowane na głównym ekranie w rozmiarze stanowiącym 90% jego rozdzielczości.
 
 ### Przyciski Sterujące na Kafelkach (Viewportach)
-W prawym dolnym rogu każdego kafelka kamery po najechaniu na niego kursorem myszy (zależnie od ustawień interfejsu) wyświetla się nakładkowy panel zawierający pięć funkcjonalnych ikon sterowania:
+W prawym dolnym rogu każdego kafelka kamery po najechaniu na niego kursorem myszy (zależnie od ustawień interfejsu) wyświetla się nakładkowy panel zawierający do sześciu funkcjonalnych ikon sterowania:
 1. **Ikona Aparatu (Stopklatka)**: Umożliwia wykonanie zrzutu ekranu z kamery. Zrzut jest zapisywany w pełnej, natywnej rozdzielczości strumienia bezpośrednio z dekodera, bez strat wynikających z aktualnego rozmiaru okna lub skalowania na ekranie. Pomyślne zapisanie stopklatki potwierdzane jest rozbłyskiem ikony aparatu na kolor pomarańczowy (`#ff7a00`) przez dokładnie 1 sekundę.
 2. **Ikona Play (Archiwum)**: Służy do szybkiego przejścia do odtwarzacza archiwalnego. Po kliknięciu automatycznie uruchamia okno osi czasu `PlaybackWindow` dla tej konkretnej kamery, rozpoczynając odtwarzanie **dokładnie 15 minut przed aktualnym czasem systemowym** (wygodny offset wsteczny).
 3. **Ikona Zakręconej Strzałki (Szybki podgląd wstecz / Mini-odtwarzacz)**: Uruchamia błyskawiczne odtwarzanie nagrań archiwalnych z ostatnich 30 minut bezpośrednio wewnątrz kafelka danej kamery, bez konieczności opuszczania widoku na żywo i otwierania pełnego okna archiwum.
@@ -291,11 +291,11 @@ W prawym dolnym rogu każdego kafelka kamery po najechaniu na niego kursorem mys
      * **Proporcjonalny zoom**: Przytrzymanie klawisza **Shift** w trakcie rysowania prostokąta powiększenia wymusza zablokowanie proporcji zaznaczenia do formatu 16:9, ściśle ograniczonego do obszaru kafelka.
      * **Przesuwanie powiększonego obrazu (Pan Zoom)**: Po przybliżeniu obrazu możesz przytrzymać **środkowy przycisk myszy (kółko przewijania)** i przeciągać kursor, aby swobodnie przesuwać powiększony widok w polu widzenia kamery. Funkcja ta działa w trybie podglądu na żywo, archiwum Playback oraz w mini-odtwarzaczu.
    * **Reset**: Gdy obraz jest przybliżony, ikona lupy zmienia swój wygląd (czerwona obwódka i minus w środku). Kliknięcie jej natychmiast resetuje przybliżenie i przywraca pełen kadr kamery.
-6. **Ikona z czterema strzałkami (sterowanie PTZ)**: Wyświetlana tylko na kanałach, które rejestrator zgłasza jako obsługujące PTZ (wykrywane automatycznie za pomocą funkcji ISAPI `PTZCtrlProxy` / `PTZCtrl`; jeśli nie można określić możliwości, ikona i tak jest wyświetlana). Kliknięcie go przełącza ekranowy panel PTZ po lewej stronie rzutni:
-   * **Przyciski kierunkowe**: Naciśnij i przytrzymaj dowolną z ośmiu strzałek (w górę, w dół, w lewo, w prawo i po przekątnej), aby poruszać kamerą; zatrzymuje się natychmiast po zwolnieniu przycisku.
-   * **Prędkość (w środku)**: Pokazuje prędkość PTZ (`1–7`, domyślnie `4`). Kliknięcie lewym przyciskiem myszy zwiększa tę wartość, kliknięcie prawym przyciskiem myszy ją zmniejsza.
-   * **+ / −**: Zoom optyczny po przytrzymaniu.
-   * **Klawiatura**: Na pełnym ekranie (lub w układzie 1x1) klawisze strzałek przesuwają i pochylają kamerę, gdy są przytrzymywane. Ruch zatrzymuje się również automatycznie po opuszczeniu pełnego ekranu, zmianie aparatu lub utracie ostrości.
+6. **Ikona z czterema strzałkami (Sterowanie PTZ)**: Wyświetlana tylko na kanałach obsługujących PTZ (wykrywane automatycznie przez ISAPI `PTZCtrlProxy` / `PTZCtrl`; jeśli nie można ustalić możliwości kanału, ikona pozostaje widoczna). Kliknięcie włącza lub ukrywa ekranowy panel PTZ po lewej stronie kafelka:
+   * **Przyciski kierunkowe**: Naciśnij i przytrzymaj dowolną z ośmiu strzałek (góra, dół, lewo, prawo oraz skosy), aby obracać/pochylać kamerę; ruch zatrzymuje się natychmiast po puszczeniu przycisku.
+   * **Prędkość (środek)**: Wyświetla prędkość PTZ (`1–7`, domyślnie `4`). Kliknięcie lewym przyciskiem myszy zwiększa prędkość, a prawym zmniejsza.
+   * **+ / −**: Przybliżanie / oddalanie optyczne podczas przytrzymania przycisku.
+   * **Klawiatura**: Na pełnym ekranie, w układzie 1x1 lub przy otwartym panelu PTZ klawisze strzałek obracają i pochylają kamerę podczas przytrzymania (`Esc` zamyka panel PTZ w widoku siatki). Ruch zatrzymuje się również automatycznie po wyjściu z pełnego ekranu, zmianie kamery lub utracie fokusu.
 
 ---
 
@@ -492,7 +492,7 @@ Prezentuje interaktywny i uporządkowany rejestr historycznych oraz bieżących 
 | **Shift + Strzałki** | Zaznaczanie wielu sąsiadujących kafelków kamer jednocześnie (używane m.in. do scalania komórek). |
 | **Ctrl + N** | Otwarcie nowego, niezależnego okna pomocniczego (Auxiliary Window). |
 | **+** / **-** | Zbliżenie / Oddalenie (kamery Hikvision obsługujące PTZ). |
-| **Klawisze strzałek** (pełny ekran / układ 1x1) | Kamery Hikvision obsługujące obrót/pochylenie PTZ, gdy są trzymane; zwolnij, aby zatrzymać. |
+| **Klawisze strzałek** (pełny ekran / układ 1x1 / otwarty panel PTZ) | Obrót/pochylenie (pan/tilt) kamer Hikvision obsługujących PTZ przy przytrzymaniu; zwolnij, aby zatrzymać (`Esc` zamyka panel PTZ). |
 | **Shift** (podczas zaznaczania) | Wymusza proporcje zaznaczenia 16:9 podczas interaktywnego przybliżania (lupy). |
 | **Esc** | Wyjście z trybu pełnoekranowego / anulowanie aktywnego zaznaczenia kafelka. |
 

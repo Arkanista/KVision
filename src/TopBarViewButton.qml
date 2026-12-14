@@ -3,6 +3,7 @@ import QtQuick.Controls 2.12
 
 Button {
     id: control
+    focusPolicy: Qt.NoFocus
     property int layoutIndex: -1
     property bool isActive: false
     property bool showNvrIcon: false

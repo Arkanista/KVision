@@ -5,11 +5,12 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### New Features & Improvements
-* **PTZ Pan / Tilt / Zoom Control**: Added full PTZ control for Hikvision channels, routed through the recorder SDK session (`NET_DVR_PTZControlWithSpeed_Other`) on the existing background PTZ worker thread via the new `HikvisionManager::ptzMove(...)` (pan, tilt, diagonals and optical zoom with speed `1–7`).
-  * **On-screen PTZ Pad**: A new four-arrow overlay button toggles a press-and-hold D-pad (8 directions) with a centre speed selector (left-click faster / right-click slower) and optical zoom `+` / `−` buttons.
-  * **Keyboard Control**: In full screen (or a 1x1 layout) the arrow keys pan / tilt the camera while held.
-  * **Automatic PTZ Detection**: New `HikvisionISAPI::queryPtzCapability(...)` probes `/ISAPI/ContentMgmt/PTZCtrlProxy/channels/<ch>/capabilities` and `/ISAPI/PTZCtrl/channels/<ch>/capabilities` once per channel (cached); PTZ controls are hidden only on channels the recorder explicitly reports as non-PTZ.
+* **PTZ Pan / Tilt / Zoom Control (#19)**: Added full PTZ control for Hikvision channels, routed through the recorder SDK session (`NET_DVR_PTZControlWithSpeed_Other`) on the existing background PTZ worker thread via the new `HikvisionManager::ptzMove(...)` (pan, tilt, diagonals and optical zoom with speed `1–7`).
+  * **On-screen PTZ Pad**: A new four-arrow overlay button toggles a press-and-hold D-pad (8 directions) with a centre speed selector (left-click faster / right-click slower), optical zoom `+` / `−` buttons, and responsive scaling for dense grid tiles.
+  * **Keyboard Control & Focus**: Arrow keys pan / tilt the camera while held in full screen, a 1x1 layout, or whenever the PTZ pad is open (`Esc` closes the pad in grid view). Unified `+` / `−` optical zoom with speed support and fallback for zoom-only cameras, plus TopBar/overlay focus retention fixes and `--verbose` `[PTZ]` diagnostics.
+  * **Automatic PTZ Detection**: New `HikvisionISAPI::queryPtzCapability(...)` probes `/ISAPI/ContentMgmt/PTZCtrlProxy/channels/<ch>/capabilities` and `/ISAPI/PTZCtrl/channels/<ch>/capabilities` per recorder IP and HTTP port, automatically invalidating cached results when recorder settings change; PTZ controls are hidden only on channels the recorder explicitly reports as non-PTZ.
   * **Fail-safe Stop**: Any active movement is stopped when the button / key is released, when leaving full screen, switching the viewport source, losing keyboard focus, or destroying the player.
+  * **Demo Mode PTZ Simulation (`--demo`)**: Designated 6 outdoor demo channels as PTZ-capable with smooth virtual pan, tilt, diagonal, speed, and optical zoom simulation plus live `P/T/Zoom` telemetry readout (while non-PTZ demo channels demonstrate automatic button hiding).
 
 ## [3.0.4] - 2026-12-10
 

@@ -150,12 +150,12 @@ const QList<DemoMode::DemoCameraSpec> &DemoMode::cameraSpecs()
 {
     static const QList<DemoCameraSpec> s_specs = {
         {
-            QStringLiteral("10.20.30.10"), 1, QStringLiteral("Main Parking"),
+            QStringLiteral("10.20.30.10"), 1, QStringLiteral("Main Parking (PTZ)"),
             QStringLiteral("https://commons.wikimedia.org/wiki/Special:FilePath/Industrial_Parking_Lot_(Unsplash).jpg?width=1280"),
             QStringLiteral("https://picsum.photos/seed/kvision_demo_cam_01/1280/720")
         },
         {
-            QStringLiteral("10.20.30.10"), 2, QStringLiteral("Street Corner"),
+            QStringLiteral("10.20.30.10"), 2, QStringLiteral("Street Corner (PTZ)"),
             QStringLiteral("https://commons.wikimedia.org/wiki/Special:FilePath/Oakes_Avenue_and_1st_Street_intersection_in_Cle_Elum,_WA_(2024)_-_1.jpg?width=1280"),
             QStringLiteral("https://picsum.photos/seed/kvision_demo_cam_02/1280/720")
         },
@@ -175,7 +175,7 @@ const QList<DemoMode::DemoCameraSpec> &DemoMode::cameraSpecs()
             QStringLiteral("https://picsum.photos/seed/kvision_demo_cam_05/1280/720")
         },
         {
-            QStringLiteral("10.20.30.10"), 6, QStringLiteral("Town Plaza"),
+            QStringLiteral("10.20.30.10"), 6, QStringLiteral("Town Plaza (PTZ)"),
             QStringLiteral("https://commons.wikimedia.org/wiki/Special:FilePath/Drexel_Town_Square_May_2026_11_(Richard_Bolender_Plaza).jpg?width=1280"),
             QStringLiteral("https://picsum.photos/seed/kvision_demo_cam_06/1280/720")
         },
@@ -200,7 +200,7 @@ const QList<DemoMode::DemoCameraSpec> &DemoMode::cameraSpecs()
             QStringLiteral("https://picsum.photos/seed/kvision_demo_cam_10/1280/720")
         },
         {
-            QStringLiteral("10.20.30.10"), 11, QStringLiteral("South Courtyard"),
+            QStringLiteral("10.20.30.10"), 11, QStringLiteral("South Courtyard (PTZ)"),
             QStringLiteral("https://commons.wikimedia.org/wiki/Special:FilePath/Courtyard_Zappeion_Athens,_Greece.jpg?width=1280"),
             QStringLiteral("https://picsum.photos/seed/kvision_demo_cam_11/1280/720")
         },
@@ -210,7 +210,7 @@ const QList<DemoMode::DemoCameraSpec> &DemoMode::cameraSpecs()
             QStringLiteral("https://picsum.photos/seed/kvision_demo_cam_12/1280/720")
         },
         {
-            QStringLiteral("10.20.30.20"), 1, QStringLiteral("Front Gate"),
+            QStringLiteral("10.20.30.20"), 1, QStringLiteral("Front Gate (PTZ)"),
             QStringLiteral("https://commons.wikimedia.org/wiki/Special:FilePath/Building_Entrance.JPG?width=1280"),
             QStringLiteral("https://picsum.photos/seed/kvision_demo_cam_13/1280/720")
         },
@@ -245,7 +245,7 @@ const QList<DemoMode::DemoCameraSpec> &DemoMode::cameraSpecs()
             QStringLiteral("https://picsum.photos/seed/kvision_demo_cam_19/1280/720")
         },
         {
-            QStringLiteral("10.20.30.20"), 8, QStringLiteral("Market Square"),
+            QStringLiteral("10.20.30.20"), 8, QStringLiteral("Market Square (PTZ)"),
             QStringLiteral("https://commons.wikimedia.org/wiki/Special:FilePath/Herald_Square_td_(2022-11-13)_006_-_Pedestrian_Plaza.jpg?width=1280"),
             QStringLiteral("https://picsum.photos/seed/kvision_demo_cam_20/1280/720")
         },
@@ -266,6 +266,23 @@ const QList<DemoMode::DemoCameraSpec> &DemoMode::cameraSpecs()
         }
     };
     return s_specs;
+}
+
+bool DemoMode::isPtzCamera(const QString &recorderIp, int channelId)
+{
+    QString cleanIp = recorderIp.trimmed();
+    const int colonIdx = cleanIp.indexOf(QLatin1Char(':'));
+    if (colonIdx > 0 && cleanIp.count(QLatin1Char(':')) == 1) {
+        cleanIp = cleanIp.left(colonIdx);
+    }
+
+    if (cleanIp == QLatin1String("10.20.30.10")) {
+        return channelId == 1 || channelId == 2 || channelId == 6 || channelId == 11;
+    }
+    if (cleanIp == QLatin1String("10.20.30.20")) {
+        return channelId == 1 || channelId == 8;
+    }
+    return false;
 }
 
 bool DemoMode::prepareDemoConfig(bool resetConfig)

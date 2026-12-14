@@ -40,6 +40,7 @@ public:
 
     static bool prepareDemoConfig(bool resetConfig);
     static const QList<DemoCameraSpec> &cameraSpecs();
+    static bool isPtzCamera(const QString &recorderIp, int channelId);
 
     void startMediaDownloads();
 

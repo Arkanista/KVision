@@ -71,6 +71,7 @@ FocusScope {
         property var pool: []
         property var activePlayersMap: ({}) // index -> Player
         property var mediaErrorSlotsMap: ({}) // index -> function
+        property var focusSlotsMap: ({}) // index -> function
 
         function acquirePlayer(index, parentContainer, viewportItem) {
             if (activePlayersMap[index] !== undefined) {
@@ -198,6 +199,14 @@ FocusScope {
             player.mediaError.connect(slot);
             mediaErrorSlotsMap[index] = slot;
 
+            var focusSlot = function() {
+                if (viewportItem) {
+                    viewportItem.forceActiveFocus();
+                }
+            };
+            player.requestViewportFocus.connect(focusSlot);
+            focusSlotsMap[index] = focusSlot;
+
             activePlayersMap[index] = player;
             return player;
         }
@@ -213,8 +222,18 @@ FocusScope {
                     }
                 } catch(e) {}
                 delete mediaErrorSlotsMap[index];
-                
+
+                try {
+                    var focusSlot = focusSlotsMap[index];
+                    if (focusSlot) {
+                        player.requestViewportFocus.disconnect(focusSlot);
+                    }
+                } catch(e2) {}
+                delete focusSlotsMap[index];
+
                 // Clear bindings so they don't capture parentContainer and viewportItem anymore!
+                player.ptzStop();
+                player.ptzMode = false;
                 player.visible = false;
                 player.pausedForArchive = false;
                 player.index = -1;
@@ -266,6 +285,18 @@ FocusScope {
     property bool holdActiveDuringMove: false
     readonly property bool isHostMovingLayout: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.isMovingLayout) ? true : false
     readonly property bool effectiveVisible: visible || holdActiveDuringMove
+    onEffectiveVisibleChanged: {
+        if (effectiveVisible && root.size && root.size.width === 1 && root.size.height === 1) {
+            Qt.callLater(function() {
+                if (root.effectiveVisible && root.size && root.size.width === 1 && root.size.height === 1) {
+                    var vp0 = root.get(0);
+                    if (vp0) {
+                        vp0.forceActiveFocus();
+                    }
+                }
+            });
+        }
+    }
 
     Connections {
         target: (typeof rootWindow !== "undefined" && rootWindow) ? rootWindow : null
@@ -589,6 +620,7 @@ FocusScope {
                         var vItem = root.model.get(model.index);
                         if (vItem) {
                             if (fullScreen) {
+                                viewport.forceActiveFocus();
                                 preFullScreenVolume = vItem.volume;
                                 if (!viewportSettings.noUnmuteWhenFullScreen && vItem.volume <= 0.0) {
                                     vItem.volume = 1.0;
@@ -599,8 +631,12 @@ FocusScope {
                                     vItem.volume = preFullScreenVolume;
                                 }
                             }
-                        } else if (!fullScreen) {
-                            resetZoom();
+                        } else {
+                            if (fullScreen) {
+                                viewport.forceActiveFocus();
+                            } else {
+                                resetZoom();
+                            }
                         }
                     }
                     onZoomEnabledChanged: {
@@ -643,14 +679,22 @@ FocusScope {
                             d.selectionReset();
                         }
 
-                        // PTZ: arrow keys pan/tilt the camera when it is shown alone (full screen or 1x1 layout)
+                        // PTZ: arrow keys pan/tilt the camera when alone (full screen / 1x1) or while PTZ pad is open
                         var ptzKeyCommand = d2.ptzCommandForKey(event.key);
-                        if (ptzKeyCommand !== 0 && d2.ptzKeysActive) {
-                            if (!event.isAutoRepeat) {
-                                viewport.player.ptzStart(ptzKeyCommand);
+                        if (ptzKeyCommand !== 0) {
+                            if (d2.ptzKeysActive) {
+                                if (!event.isAutoRepeat) {
+                                    console.log("[PTZ] key press vp=" + model.index + " cmd=" + ptzKeyCommand);
+                                    viewport.player.ptzStart(ptzKeyCommand);
+                                }
+                                event.accepted = true;
+                                return;
+                            } else if (viewport.player && viewport.player.ptzAvailable) {
+                                console.log("[PTZ] arrow key grid navigation (vp=" + model.index
+                                            + " fullScreen=" + viewport.fullScreen
+                                            + " ptzMode=" + viewport.player.ptzMode
+                                            + " grid=" + root.size.width + "x" + root.size.height + ")");
                             }
-                            event.accepted = true;
-                            return;
                         }
 
                         function keyNavigationHandler(keyNavigationCallback) {
@@ -672,6 +716,12 @@ FocusScope {
                             }
                             if (root.pendingSwapSourceIndex >= 0) {
                                 root.pendingSwapSourceIndex = -1;
+                                event.accepted = true;
+                                break;
+                            }
+                            if (!fullScreen && viewport.player && viewport.player.ptzMode) {
+                                viewport.player.ptzStop();
+                                viewport.player.ptzMode = false;
                                 event.accepted = true;
                                 break;
                             }
@@ -746,21 +796,21 @@ FocusScope {
                         case Qt.Key_Equal:
                             if (event.text === "+" || event.key === Qt.Key_Plus) {
                                 if (viewport.player && viewport.player.recorderIp !== "") {
-                                     if (!event.isAutoRepeat) {
-                                         HikvisionManager.ptzZoom(viewport.player.recorderIp, viewport.player.recorderPort, viewport.player.username, viewport.player.password, viewport.player.channelId, 11, false);
-                                     }
-                                     event.accepted = true;
-                                 }
+                                    if (!event.isAutoRepeat) {
+                                        d2.handlePtzZoomKey(11, true);
+                                    }
+                                    event.accepted = true;
+                                }
                             }
                             break;
                         case Qt.Key_Minus:
                             if (event.text === "-" || event.key === Qt.Key_Minus) {
                                 if (viewport.player && viewport.player.recorderIp !== "") {
-                                     if (!event.isAutoRepeat) {
-                                         HikvisionManager.ptzZoom(viewport.player.recorderIp, viewport.player.recorderPort, viewport.player.username, viewport.player.password, viewport.player.channelId, 12, false);
-                                     }
-                                     event.accepted = true;
-                                 }
+                                    if (!event.isAutoRepeat) {
+                                        d2.handlePtzZoomKey(12, true);
+                                    }
+                                    event.accepted = true;
+                                }
                             }
                             break;
                         }
@@ -770,19 +820,27 @@ FocusScope {
                         if (event.isAutoRepeat) {
                             return;
                         }
-                        if (d2.ptzCommandForKey(event.key) !== 0 && viewport.player && viewport.player.ptzActiveCommand !== 0) {
-                            viewport.player.ptzStop();
-                            event.accepted = true;
-                            return;
+                        var releasedPtzCmd = d2.ptzCommandForKey(event.key);
+                        if (releasedPtzCmd !== 0) {
+                            if (viewport.player && viewport.player.ptzActiveCommand === releasedPtzCmd) {
+                                console.log("[PTZ] key release vp=" + model.index + " cmd=" + releasedPtzCmd);
+                                viewport.player.ptzStop();
+                                event.accepted = true;
+                                return;
+                            }
+                            if (d2.ptzKeysActive) {
+                                event.accepted = true;
+                                return;
+                            }
                         }
                         if (event.key === Qt.Key_Plus || event.key === Qt.Key_Equal || event.text === "+") {
                             if (viewport.player && viewport.player.recorderIp !== "") {
-                                HikvisionManager.ptzZoom(viewport.player.recorderIp, viewport.player.recorderPort, viewport.player.username, viewport.player.password, viewport.player.channelId, 11, true);
+                                d2.handlePtzZoomKey(11, false);
                                 event.accepted = true;
                             }
                         } else if (event.key === Qt.Key_Minus || event.text === "-") {
                             if (viewport.player && viewport.player.recorderIp !== "") {
-                                HikvisionManager.ptzZoom(viewport.player.recorderIp, viewport.player.recorderPort, viewport.player.username, viewport.player.password, viewport.player.channelId, 12, true);
+                                d2.handlePtzZoomKey(12, false);
                                 event.accepted = true;
                             }
                         }
@@ -792,16 +850,32 @@ FocusScope {
                         id: d2
 
                         readonly property bool ptzKeysActive: !!viewport.player && viewport.player.ptzAvailable &&
-                                                              (viewport.fullScreen || (root.size.width === 1 && root.size.height === 1))
+                                                              (viewport.fullScreen || (root.size.width === 1 && root.size.height === 1) || viewport.player.ptzMode)
 
                         function ptzCommandForKey(key) {
-                            switch (key) {
-                            case Qt.Key_Up:    return 21; // TILT_UP
-                            case Qt.Key_Down:  return 22; // TILT_DOWN
-                            case Qt.Key_Left:  return 23; // PAN_LEFT
-                            case Qt.Key_Right: return 24; // PAN_RIGHT
+                            return root.ptzCommandForKey(key);
+                        }
+
+                        function handlePtzZoomKey(zoomCmd, isPressed) {
+                            var player = viewport.player;
+                            if (!player) return;
+                            if (isPressed) {
+                                if (player.isDemoViewport) {
+                                    if (player.ptzAvailable) {
+                                        player.ptzStart(zoomCmd);
+                                    }
+                                } else if (player.ptzAvailable) {
+                                    player.ptzStart(zoomCmd);
+                                } else if (player.recorderIp !== "" && !player.pausedForArchive) {
+                                    HikvisionManager.ptzZoom(player.recorderIp, player.sdkPort || player.recorderPort || 8000, player.username, player.password, player.channelId, zoomCmd, false);
+                                }
+                            } else {
+                                if (player.ptzActiveCommand === zoomCmd) {
+                                    player.ptzStop();
+                                } else if (!player.isDemoViewport && player.recorderIp !== "") {
+                                    HikvisionManager.ptzZoom(player.recorderIp, player.sdkPort || player.recorderPort || 8000, player.username, player.password, player.channelId, zoomCmd, true);
+                                }
                             }
-                            return 0;
                         }
 
                         property bool selected: d.selectionContains(model.index)
@@ -2308,8 +2382,62 @@ FocusScope {
         }
     }
 
+    function ptzCommandForKey(key) {
+        switch (key) {
+        case Qt.Key_Up:    return 21; // TILT_UP
+        case Qt.Key_Down:  return 22; // TILT_DOWN
+        case Qt.Key_Left:  return 23; // PAN_LEFT
+        case Qt.Key_Right: return 24; // PAN_RIGHT
+        }
+        return 0;
+    }
+
+    function findPtzTargetViewport() {
+        if (d.fullScreenIndex >= 0) {
+            return root.get(d.fullScreenIndex);
+        }
+        if (root.size && root.size.width === 1 && root.size.height === 1) {
+            return root.get(0);
+        }
+        for (var i = 0; i < repeater.count; ++i) {
+            var vp = root.get(i);
+            if (vp && vp.visible && vp.player && vp.player.ptzAvailable && vp.player.ptzMode) {
+                return vp;
+            }
+        }
+        return null;
+    }
+
     Keys.onPressed: {
         d.keyModifiers = event.modifiers;
+
+        var ptzCmd = root.ptzCommandForKey(event.key);
+        if (ptzCmd !== 0) {
+            var targetVp = root.findPtzTargetViewport();
+            if (targetVp && targetVp.player && targetVp.player.ptzAvailable) {
+                targetVp.forceActiveFocus();
+                if (!event.isAutoRepeat) {
+                    console.log("[PTZ] fallback focus -> viewport " + targetVp.viewportIndex + " cmd=" + ptzCmd);
+                    targetVp.player.ptzStart(ptzCmd);
+                }
+                event.accepted = true;
+                return;
+            }
+        }
+        if (event.key === Qt.Key_Plus || event.key === Qt.Key_Equal || event.text === "+" ||
+            event.key === Qt.Key_Minus || event.text === "-") {
+            var zoomVp = root.findPtzTargetViewport();
+            if (zoomVp && zoomVp.player && zoomVp.player.ptzAvailable) {
+                var zoomCmd = (event.key === Qt.Key_Minus || event.text === "-") ? 12 : 11;
+                zoomVp.forceActiveFocus();
+                if (!event.isAutoRepeat) {
+                    console.log("[PTZ] fallback zoom focus -> viewport " + zoomVp.viewportIndex + " cmd=" + zoomCmd);
+                    zoomVp.player.ptzStart(zoomCmd);
+                }
+                event.accepted = true;
+                return;
+            }
+        }
 
         switch (event.key) {
         case Qt.Key_Delete:
@@ -2325,7 +2453,31 @@ FocusScope {
             break;
         }
     }
-    Keys.onReleased: d.keyModifiers = event.modifiers
+    Keys.onReleased: {
+        d.keyModifiers = event.modifiers;
+        if (event.isAutoRepeat) {
+            return;
+        }
+        var ptzCmd = root.ptzCommandForKey(event.key);
+        if (ptzCmd !== 0) {
+            var targetVp = root.findPtzTargetViewport();
+            if (targetVp && targetVp.player && targetVp.player.ptzActiveCommand === ptzCmd) {
+                console.log("[PTZ] fallback key release -> viewport " + targetVp.viewportIndex + " cmd=" + ptzCmd);
+                targetVp.player.ptzStop();
+                event.accepted = true;
+            }
+            return;
+        }
+        if (event.key === Qt.Key_Plus || event.key === Qt.Key_Equal || event.text === "+" ||
+            event.key === Qt.Key_Minus || event.text === "-") {
+            var zoomVp = root.findPtzTargetViewport();
+            var zoomCmd = (event.key === Qt.Key_Minus || event.text === "-") ? 12 : 11;
+            if (zoomVp && zoomVp.player && zoomVp.player.ptzActiveCommand === zoomCmd) {
+                zoomVp.player.ptzStop();
+                event.accepted = true;
+            }
+        }
+    }
 
     function get(index) {
         if (index >= 0 && index < repeater.count) {

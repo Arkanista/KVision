@@ -145,6 +145,7 @@ ApplicationWindow {
             lastRecordersSaveTime = Date.now();
             Context.writeSetting("Hikvision", "recordersJson", hikvisionRecordersJson);
         }
+        HikvisionISAPI.clearPtzCapabilityCache();
         NvrStatusManager.onRecordersChanged(hikvisionRecordersJson);
         Qt.callLater(rootWindow.rebuildTopBarEntries);
     }
