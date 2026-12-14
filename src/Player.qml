@@ -2315,22 +2315,92 @@ FocusScope {
             }
         }
 
-        // --- PTZ D-PAD OVERLAY (press and hold to move, release to stop) ---
+        // --- PTZ D-PAD OVERLAY (press and hold to move, release to stop; drag corner handle to reposition) ---
         Item {
             id: ptzPad
             visible: root.ptzAvailable && root.ptzMode
-            width: 132
-            height: root.isDemoViewport ? 186 : 166
-            anchors {
-                left: parent.left
-                leftMargin: 10
-                verticalCenter: parent.verticalCenter
-            }
-            transformOrigin: Item.Left
+            property bool hasCustomPos: false
+            property real customXRatio: 0.0
+            property real customYRatio: 0.5
+            readonly property real padMargin: 8
+            width: Math.max(132, root.isDemoViewport ? demoPtzReadoutBadge.width : 132)
+            height: 166 + (root.isDemoViewport ? (demoPtzReadoutBadge.height + 6) : 0)
+            transformOrigin: Item.TopLeft
             scale: Math.max(0.55, Math.min(1.0, Math.min((parent.height - 28) / height, (parent.width - 24) / (width + 12))))
+            readonly property real scaledW: width * scale
+            readonly property real scaledH: height * scale
+            readonly property real maxX: Math.max(padMargin, parent.width - scaledW - padMargin)
+            readonly property real maxY: Math.max(padMargin, parent.height - scaledH - padMargin)
+            x: hasCustomPos
+                ? (padMargin + customXRatio * Math.max(0, maxX - padMargin))
+                : Math.min(10, maxX)
+            y: hasCustomPos
+                ? (padMargin + customYRatio * Math.max(0, maxY - padMargin))
+                : Math.max(padMargin, (parent.height - scaledH) / 2)
             z: 50
 
             readonly property string arrowSvg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 15 12 9 18 15'></polyline></svg>"
+
+            // Corner grip handle to drag the PTZ pad anywhere inside the viewport (double-click resets position)
+            Rectangle {
+                id: ptzDragHandle
+                x: ptzWheel.x
+                y: ptzWheel.y
+                z: 5
+                width: 20
+                height: 20
+                radius: 10
+                color: dragHandleArea.pressed ? "#5500f5d4" : (dragHandleArea.containsMouse ? "#3a4550" : "#cc121214")
+                border.color: dragHandleArea.pressed || dragHandleArea.containsMouse ? "#cc00f5d4" : "#802a3540"
+                border.width: 1
+
+                Image {
+                    anchors.centerIn: parent
+                    width: 12
+                    height: 12
+                    sourceSize: Qt.size(24, 24)
+                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" +
+                            ((dragHandleArea.pressed || dragHandleArea.containsMouse) ? "%2300f5d4" : "%23ffffff") +
+                            "'><circle cx='9' cy='6' r='1.7'></circle><circle cx='15' cy='6' r='1.7'></circle><circle cx='9' cy='12' r='1.7'></circle><circle cx='15' cy='12' r='1.7'></circle><circle cx='9' cy='18' r='1.7'></circle><circle cx='15' cy='18' r='1.7'></circle></svg>"
+                }
+
+                MouseArea {
+                    id: dragHandleArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    preventStealing: true
+                    cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+
+                    property real startMouseX: 0
+                    property real startMouseY: 0
+                    property real startPadX: 0
+                    property real startPadY: 0
+
+                    onPressed: {
+                        root.requestViewportFocus();
+                        root.ptzStop();
+                        var pt = mapToItem(ptzPad.parent, mouse.x, mouse.y);
+                        startMouseX = pt.x;
+                        startMouseY = pt.y;
+                        startPadX = ptzPad.x;
+                        startPadY = ptzPad.y;
+                    }
+
+                    onPositionChanged: {
+                        if (!pressed) return;
+                        var pt = mapToItem(ptzPad.parent, mouse.x, mouse.y);
+                        var nx = Math.max(ptzPad.padMargin, Math.min(ptzPad.maxX, startPadX + (pt.x - startMouseX)));
+                        var ny = Math.max(ptzPad.padMargin, Math.min(ptzPad.maxY, startPadY + (pt.y - startMouseY)));
+                        ptzPad.customXRatio = (ptzPad.maxX > ptzPad.padMargin) ? (nx - ptzPad.padMargin) / (ptzPad.maxX - ptzPad.padMargin) : 0;
+                        ptzPad.customYRatio = (ptzPad.maxY > ptzPad.padMargin) ? (ny - ptzPad.padMargin) / (ptzPad.maxY - ptzPad.padMargin) : 0;
+                        ptzPad.hasCustomPos = true;
+                    }
+
+                    onDoubleClicked: {
+                        ptzPad.hasCustomPos = false;
+                    }
+                }
+            }
 
             Item {
                 id: ptzWheel
@@ -2482,6 +2552,7 @@ FocusScope {
 
             // Demo Mode virtual PTZ telemetry readout
             Rectangle {
+                id: demoPtzReadoutBadge
                 visible: root.isDemoViewport
                 anchors.top: ptzZoomRow.bottom
                 anchors.topMargin: 4
@@ -2498,7 +2569,7 @@ FocusScope {
                     anchors.centerIn: parent
                     text: "P:" + Math.round(root.demoPtzPan * 90) + "° T:" + Math.round(root.demoPtzTilt * 45) + "° " + root.demoPtzZoom.toFixed(1) + "x"
                     color: "#00f5d4"
-                    font.pixelSize: 9
+                    font.pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                     font.bold: true
                 }
             }

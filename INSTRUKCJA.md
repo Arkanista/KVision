@@ -295,6 +295,7 @@ W prawym dolnym rogu każdego kafelka kamery po najechaniu na niego kursorem mys
    * **Przyciski kierunkowe**: Naciśnij i przytrzymaj dowolną z ośmiu strzałek (góra, dół, lewo, prawo oraz skosy), aby obracać/pochylać kamerę; ruch zatrzymuje się natychmiast po puszczeniu przycisku.
    * **Prędkość (środek)**: Wyświetla prędkość PTZ (`1–7`, domyślnie `4`). Kliknięcie lewym przyciskiem myszy zwiększa prędkość, a prawym zmniejsza.
    * **+ / −**: Przybliżanie / oddalanie optyczne podczas przytrzymania przycisku.
+   * **Przesuwanie panelu**: Przeciągnij uchwyt w lewym górnym narożniku panelu PTZ, aby ustawić go w dowolnym miejscu kafelka (dwukrotne kliknięcie uchwytu przywraca domyślną pozycję).
    * **Klawiatura**: Na pełnym ekranie, w układzie 1x1 lub przy otwartym panelu PTZ klawisze strzałek obracają i pochylają kamerę podczas przytrzymania (`Esc` zamyka panel PTZ w widoku siatki). Ruch zatrzymuje się również automatycznie po wyjściu z pełnego ekranu, zmianie kamery lub utracie fokusu.
 
 ---

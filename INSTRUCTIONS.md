@@ -295,6 +295,7 @@ In the bottom-right corner of each camera tile/viewport, a control panel with up
    * **Direction Buttons**: Press and hold any of the eight arrows (up, down, left, right and diagonals) to move the camera; it stops as soon as the button is released.
    * **Speed (center)**: Shows the PTZ speed (`1–7`, default `4`). Left-click increases it, right-click decreases it.
    * **+ / −**: Optical zoom in / out while held.
+   * **Reposition**: Drag the grip handle in the top-left corner of the pad to move it anywhere inside the viewport (double-click the handle to reset its position).
    * **Keyboard**: In full screen, a 1x1 layout, or whenever the PTZ pad is open, the arrow keys pan and tilt the camera while held (`Esc` closes the PTZ pad in grid view). Movement also stops automatically when leaving full screen, switching camera or losing focus.
 
 ---
