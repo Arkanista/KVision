@@ -236,6 +236,9 @@ ColumnLayout {
                         if (meta.disabled === true) {
                             cameras[nc].disabled = true;
                         }
+                        if (meta.disablePtz === true) {
+                            cameras[nc].disablePtz = true;
+                        }
                     }
                 }
             }
@@ -1524,14 +1527,21 @@ ColumnLayout {
                                 id: webBtn
                                 implicitWidth: 30
                                 implicitHeight: 30
+                                padding: 0
+                                horizontalPadding: 0
+                                verticalPadding: 0
 
-                                contentItem: Image {
-                                    anchors.centerIn: parent
-                                    width: 16
-                                    height: 16
-                                    source: {
-                                        var colorStr = webBtn.hovered ? "%2300f5d4" : "%238898a6";
-                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'></path><polyline points='15 3 21 3 21 9'></polyline><line x1='10' y1='14' x2='21' y2='3'></line></svg>";
+                                contentItem: Item {
+                                    Image {
+                                        anchors.centerIn: parent
+                                        width: 16
+                                        height: 16
+                                        fillMode: Image.PreserveAspectFit
+                                        sourceSize: Qt.size(32, 32)
+                                        source: {
+                                            var colorStr = webBtn.hovered ? "%2300f5d4" : "%238898a6";
+                                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'></path><polyline points='15 3 21 3 21 9'></polyline><line x1='10' y1='14' x2='21' y2='3'></line></svg>";
+                                        }
                                     }
                                 }
 
@@ -1558,14 +1568,21 @@ ColumnLayout {
                                 id: listBtn
                                 implicitWidth: 30
                                 implicitHeight: 30
+                                padding: 0
+                                horizontalPadding: 0
+                                verticalPadding: 0
 
-                                contentItem: Image {
-                                    anchors.centerIn: parent
-                                    width: 16
-                                    height: 16
-                                    source: {
-                                        var colorStr = listBtn.hovered ? "%2300f5d4" : "%238898a6";
-                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2' ry='2'></rect><line x1='8' y1='21' x2='16' y2='21'></line><line x1='12' y1='17' x2='12' y2='21'></line></svg>";
+                                contentItem: Item {
+                                    Image {
+                                        anchors.centerIn: parent
+                                        width: 16
+                                        height: 16
+                                        fillMode: Image.PreserveAspectFit
+                                        sourceSize: Qt.size(32, 32)
+                                        source: {
+                                            var colorStr = listBtn.hovered ? "%2300f5d4" : "%238898a6";
+                                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2' ry='2'></rect><line x1='8' y1='21' x2='16' y2='21'></line><line x1='12' y1='17' x2='12' y2='21'></line></svg>";
+                                        }
                                     }
                                 }
 
@@ -1590,26 +1607,32 @@ ColumnLayout {
                                 id: ptzToggleBtn
                                 implicitWidth: 30
                                 implicitHeight: 30
+                                padding: 0
+                                horizontalPadding: 0
+                                verticalPadding: 0
                                 focusPolicy: Qt.NoFocus
                                 readonly property bool ptzDisabled: !!modelData.disablePtz
 
-                                contentItem: Image {
-                                    anchors.centerIn: parent
-                                    width: 16
-                                    height: 16
-                                    sourceSize: Qt.size(32, 32)
-                                    source: {
-                                        var colorStr = ptzToggleBtn.ptzDisabled
-                                            ? "%238898a6"
-                                            : (ptzToggleBtn.hovered ? "%2300f5d4" : "%238898a6");
-                                        var slash = ptzToggleBtn.ptzDisabled
-                                            ? "<line x1='3' y1='3' x2='21' y2='21' stroke='%23ff4d4d' stroke-width='2.5'></line>"
-                                            : "";
-                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
-                                               "<polyline points='5 9 2 12 5 15'></polyline><polyline points='9 5 12 2 15 5'></polyline>" +
-                                               "<polyline points='15 19 12 22 9 19'></polyline><polyline points='19 9 22 12 19 15'></polyline>" +
-                                               "<line x1='2' y1='12' x2='22' y2='12'></line><line x1='12' y1='2' x2='12' y2='22'></line>" +
-                                               slash + "</svg>";
+                                contentItem: Item {
+                                    Image {
+                                        anchors.centerIn: parent
+                                        width: 16
+                                        height: 16
+                                        fillMode: Image.PreserveAspectFit
+                                        sourceSize: Qt.size(32, 32)
+                                        source: {
+                                            var colorStr = ptzToggleBtn.ptzDisabled
+                                                ? "%238898a6"
+                                                : (ptzToggleBtn.hovered ? "%2300f5d4" : "%238898a6");
+                                            var slash = ptzToggleBtn.ptzDisabled
+                                                ? "<line x1='3' y1='3' x2='21' y2='21' stroke='%23ff4d4d' stroke-width='2.5'></line>"
+                                                : "";
+                                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
+                                                   "<polyline points='5 9 2 12 5 15'></polyline><polyline points='9 5 12 2 15 5'></polyline>" +
+                                                   "<polyline points='15 19 12 22 9 19'></polyline><polyline points='19 9 22 12 19 15'></polyline>" +
+                                                   "<line x1='2' y1='12' x2='22' y2='12'></line><line x1='12' y1='2' x2='12' y2='22'></line>" +
+                                                   slash + "</svg>";
+                                        }
                                     }
                                 }
 
@@ -1640,14 +1663,21 @@ ColumnLayout {
                                 id: editBtn
                                 implicitWidth: 30
                                 implicitHeight: 30
+                                padding: 0
+                                horizontalPadding: 0
+                                verticalPadding: 0
 
-                                contentItem: Image {
-                                    anchors.centerIn: parent
-                                    width: 16
-                                    height: 16
-                                    source: {
-                                        var colorStr = editBtn.hovered ? "%23ff7a00" : "%238898a6";
-                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='16 3 21 8 8 21 3 21 3 16 16 3'></polygon></svg>";
+                                contentItem: Item {
+                                    Image {
+                                        anchors.centerIn: parent
+                                        width: 16
+                                        height: 16
+                                        fillMode: Image.PreserveAspectFit
+                                        sourceSize: Qt.size(32, 32)
+                                        source: {
+                                            var colorStr = editBtn.hovered ? "%23ff7a00" : "%238898a6";
+                                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='16 3 21 8 8 21 3 21 3 16 16 3'></polygon></svg>";
+                                        }
                                     }
                                 }
 
@@ -1692,14 +1722,21 @@ ColumnLayout {
                                 id: delBtn
                                 implicitWidth: 30
                                 implicitHeight: 30
+                                padding: 0
+                                horizontalPadding: 0
+                                verticalPadding: 0
 
-                                contentItem: Image {
-                                    anchors.centerIn: parent
-                                    width: 16
-                                    height: 16
-                                    source: {
-                                        var colorStr = delBtn.hovered ? "%23ff4d4d" : "%238898a6";
-                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='3 6 5 6 21 6'></polyline><path d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'></path><line x1='10' y1='11' x2='10' y2='17'></line><line x1='14' y1='11' x2='14' y2='17'></line></svg>";
+                                contentItem: Item {
+                                    Image {
+                                        anchors.centerIn: parent
+                                        width: 16
+                                        height: 16
+                                        fillMode: Image.PreserveAspectFit
+                                        sourceSize: Qt.size(32, 32)
+                                        source: {
+                                            var colorStr = delBtn.hovered ? "%23ff4d4d" : "%238898a6";
+                                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='3 6 5 6 21 6'></polyline><path d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'></path><line x1='10' y1='11' x2='10' y2='17'></line><line x1='14' y1='11' x2='14' y2='17'></line></svg>";
+                                        }
                                     }
                                 }
 

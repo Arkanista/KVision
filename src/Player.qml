@@ -88,6 +88,7 @@ FocusScope {
     property string rtspTransport: ""
     property bool isRemoteRecorder: false
     property bool recorderDisablePtz: false
+    property bool cameraDisablePtz: false
     property bool rtspPortUnreachable: false
     property int reconnectAttempts: 0
     property int consecutiveSubStreamFailures: 0
@@ -97,7 +98,7 @@ FocusScope {
     property int channelId: 1
 
     // --- PTZ (pan/tilt/zoom) control, routed through the recorder via HikvisionManager.ptzMove ---
-    readonly property bool canPtz: isHikvision && recorderIp !== "" && !isQuickPlayback && !pausedForArchive && !recorderDisablePtz
+    readonly property bool canPtz: isHikvision && recorderIp !== "" && !isQuickPlayback && !pausedForArchive && !recorderDisablePtz && !cameraDisablePtz
     // Result of HikvisionISAPI.queryPtzCapability: 1 PTZ, 0 no PTZ, -1 unknown, -2 not probed yet.
     // Controls are hidden only when the recorder explicitly reports that the channel has no PTZ.
     property int ptzCapabilityState: -2
@@ -2982,6 +2983,7 @@ FocusScope {
         rtspTransport = "";
         isRemoteRecorder = false;
         recorderDisablePtz = false;
+        cameraDisablePtz = false;
         try {
             var jsonStr = rootWindow.hikvisionRecordersJson;
             if (jsonStr) {
@@ -2998,6 +3000,14 @@ FocusScope {
                         rtspTransport = rec.rtspTransport || "";
                         isRemoteRecorder = !!rec.remoteRecorder;
                         recorderDisablePtz = !!rec.disablePtz;
+                        if (rec.cameras) {
+                            for (var ci = 0; ci < rec.cameras.length; ++ci) {
+                                if (rec.cameras[ci] && parseInt(rec.cameras[ci].channelId) === channelId) {
+                                    cameraDisablePtz = !!rec.cameras[ci].disablePtz;
+                                    break;
+                                }
+                            }
+                        }
                         if (!username && rec.username) username = rec.username;
                         if (!password && rec.password) password = rec.password;
                         break;
@@ -3058,6 +3068,7 @@ FocusScope {
         rtspTransport = "";
         isRemoteRecorder = false;
         recorderDisablePtz = false;
+        cameraDisablePtz = false;
         try {
             var jsonStr2 = rootWindow.hikvisionRecordersJson;
             if (jsonStr2) {
@@ -3074,6 +3085,14 @@ FocusScope {
                         rtspTransport = rec2.rtspTransport || "";
                         isRemoteRecorder = !!rec2.remoteRecorder;
                         recorderDisablePtz = !!rec2.disablePtz;
+                        if (rec2.cameras) {
+                            for (var cj = 0; cj < rec2.cameras.length; ++cj) {
+                                if (rec2.cameras[cj] && parseInt(rec2.cameras[cj].channelId) === channelId) {
+                                    cameraDisablePtz = !!rec2.cameras[cj].disablePtz;
+                                    break;
+                                }
+                            }
+                        }
                         if (!username && rec2.username) username = rec2.username;
                         if (!password && rec2.password) password = rec2.password;
                         break;

@@ -57,6 +57,46 @@ Window {
         return map;
     }
 
+    readonly property bool recorderPtzDisabled: {
+        var _dep = (typeof rootWindow !== "undefined" && rootWindow) ? rootWindow.hikvisionRecordersJson : "";
+        try {
+            var data = JSON.parse(_dep || "[]");
+            for (var i = 0; i < data.length; i++) {
+                if (data[i] && data[i].ip === recorder.ip && (!recorder.port || String(data[i].port) === String(recorder.port))) {
+                    return data[i].disablePtz === true;
+                }
+            }
+        } catch (e) {}
+        return !!(recorder && recorder.disablePtz);
+    }
+
+    readonly property var ptzDisabledChannelsMap: {
+        var _dep = (typeof rootWindow !== "undefined" && rootWindow) ? rootWindow.hikvisionRecordersJson : "";
+        var map = {};
+        try {
+            var data = JSON.parse(_dep || "[]");
+            for (var i = 0; i < data.length; i++) {
+                if (data[i] && data[i].ip === recorder.ip && (!recorder.port || String(data[i].port) === String(recorder.port))) {
+                    var cams = data[i].cameras || [];
+                    for (var j = 0; j < cams.length; j++) {
+                        if (cams[j] && cams[j].disablePtz === true) {
+                            map[String(cams[j].channelId)] = true;
+                        }
+                    }
+                    break;
+                }
+            }
+        } catch (e) {
+            var fallbackCams = (recorder && recorder.cameras) ? recorder.cameras : [];
+            for (var k = 0; k < fallbackCams.length; k++) {
+                if (fallbackCams[k] && fallbackCams[k].disablePtz === true) {
+                    map[String(fallbackCams[k].channelId)] = true;
+                }
+            }
+        }
+        return map;
+    }
+
     readonly property int totalChannelCount: (recorder && recorder.cameras) ? recorder.cameras.length : 0
     readonly property int activeChannelCount: {
         var cams = (recorder && recorder.cameras) ? recorder.cameras : [];
@@ -89,6 +129,10 @@ Window {
 
     function isChannelDisabled(channelId) {
         return !!disabledChannelsMap[String(channelId)];
+    }
+
+    function isChannelPtzDisabled(channelId) {
+        return !!ptzDisabledChannelsMap[String(channelId)];
     }
 
     function isChannelSelected(channelId) {
@@ -333,6 +377,9 @@ Window {
                 id: selectAllBtn
                 implicitWidth: 38
                 implicitHeight: 38
+                padding: 0
+                horizontalPadding: 0
+                verticalPadding: 0
 
                 background: Rectangle {
                     color: selectAllBtn.pressed ? "#2a3540" : (selectAllBtn.hovered ? "#25313d" : "#1c242c")
@@ -343,12 +390,15 @@ Window {
                     Behavior on color { ColorAnimation { duration: 150 } }
                 }
 
-                contentItem: Image {
-                    anchors.centerIn: parent
-                    width: 20
-                    height: 20
-                    sourceSize: Qt.size(20, 20)
-                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='14' height='14' rx='2'/><polyline points='6.5 10 9 12.5 14 7.5'/><path d='M7 21h12a2 2 0 0 0 2-2V7'/></svg>"
+                contentItem: Item {
+                    Image {
+                        anchors.centerIn: parent
+                        width: 20
+                        height: 20
+                        fillMode: Image.PreserveAspectFit
+                        sourceSize: Qt.size(40, 40)
+                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='14' height='14' rx='2'/><polyline points='6.5 10 9 12.5 14 7.5'/><path d='M7 21h12a2 2 0 0 0 2-2V7'/></svg>"
+                    }
                 }
 
                 onClicked: camerasWin.toggleSelectAllVisible()
@@ -364,6 +414,9 @@ Window {
                 id: disableSelectedBtn
                 implicitWidth: 38
                 implicitHeight: 38
+                padding: 0
+                horizontalPadding: 0
+                verticalPadding: 0
                 enabled: camerasWin.selectedActiveCount > 0
                 opacity: enabled ? 1.0 : 0.4
 
@@ -377,12 +430,15 @@ Window {
                     Behavior on opacity { NumberAnimation { duration: 150 } }
                 }
 
-                contentItem: Image {
-                    anchors.centerIn: parent
-                    width: 20
-                    height: 20
-                    sourceSize: Qt.size(20, 20)
-                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff7a00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24'/><line x1='1' y1='1' x2='23' y2='23'/></svg>"
+                contentItem: Item {
+                    Image {
+                        anchors.centerIn: parent
+                        width: 20
+                        height: 20
+                        fillMode: Image.PreserveAspectFit
+                        sourceSize: Qt.size(40, 40)
+                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff7a00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24'/><line x1='1' y1='1' x2='23' y2='23'/></svg>"
+                    }
                 }
 
                 onClicked: camerasWin.setSelectedChannelsDisabled(true)
@@ -398,6 +454,9 @@ Window {
                 id: enableSelectedBtn
                 implicitWidth: 38
                 implicitHeight: 38
+                padding: 0
+                horizontalPadding: 0
+                verticalPadding: 0
                 enabled: camerasWin.selectedDisabledCount > 0
                 opacity: enabled ? 1.0 : 0.4
 
@@ -411,12 +470,15 @@ Window {
                     Behavior on opacity { NumberAnimation { duration: 150 } }
                 }
 
-                contentItem: Image {
-                    anchors.centerIn: parent
-                    width: 20
-                    height: 20
-                    sourceSize: Qt.size(20, 20)
-                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/><circle cx='12' cy='12' r='3'/></svg>"
+                contentItem: Item {
+                    Image {
+                        anchors.centerIn: parent
+                        width: 20
+                        height: 20
+                        fillMode: Image.PreserveAspectFit
+                        sourceSize: Qt.size(40, 40)
+                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/><circle cx='12' cy='12' r='3'/></svg>"
+                    }
                 }
 
                 onClicked: camerasWin.setSelectedChannelsDisabled(false)
@@ -432,6 +494,9 @@ Window {
                 id: toggleShowDisabledBtn
                 implicitWidth: 38
                 implicitHeight: 38
+                padding: 0
+                horizontalPadding: 0
+                verticalPadding: 0
                 visible: camerasWin.activeChannelCount < camerasWin.totalChannelCount
 
                 background: Rectangle {
@@ -445,14 +510,17 @@ Window {
                     Behavior on color { ColorAnimation { duration: 150 } }
                 }
 
-                contentItem: Image {
-                    anchors.centerIn: parent
-                    width: 20
-                    height: 20
-                    sourceSize: Qt.size(20, 20)
-                    source: camerasWin.showDisabledChannels
-                            ? "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/><circle cx='12' cy='12' r='3'/></svg>"
-                            : "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238898a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24'/><line x1='1' y1='1' x2='23' y2='23'/></svg>"
+                contentItem: Item {
+                    Image {
+                        anchors.centerIn: parent
+                        width: 20
+                        height: 20
+                        fillMode: Image.PreserveAspectFit
+                        sourceSize: Qt.size(40, 40)
+                        source: camerasWin.showDisabledChannels
+                                ? "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/><circle cx='12' cy='12' r='3'/></svg>"
+                                : "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238898a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24'/><line x1='1' y1='1' x2='23' y2='23'/></svg>"
+                    }
                 }
 
                 onClicked: camerasWin.showDisabledChannels = !camerasWin.showDisabledChannels
@@ -468,6 +536,9 @@ Window {
                 id: addAllChannelsBtn
                 implicitWidth: 38
                 implicitHeight: 38
+                padding: 0
+                horizontalPadding: 0
+                verticalPadding: 0
                 enabled: camerasWin.activeChannelCount > 0
                 opacity: enabled ? 1.0 : 0.4
 
@@ -480,12 +551,15 @@ Window {
                     Behavior on color { ColorAnimation { duration: 150 } }
                 }
 
-                contentItem: Image {
-                    anchors.centerIn: parent
-                    width: 22
-                    height: 22
-                    sourceSize: Qt.size(22, 22)
-                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f151b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='7'/><rect x='14' y='3' width='7' height='7'/><rect x='3' y='14' width='7' height='7'/><path d='M14 17.5h7M17.5 14v7'/></svg>"
+                contentItem: Item {
+                    Image {
+                        anchors.centerIn: parent
+                        width: 22
+                        height: 22
+                        fillMode: Image.PreserveAspectFit
+                        sourceSize: Qt.size(44, 44)
+                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f151b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='7'/><rect x='14' y='3' width='7' height='7'/><rect x='3' y='14' width='7' height='7'/><path d='M14 17.5h7M17.5 14v7'/></svg>"
+                    }
                 }
 
                 onClicked: camerasWin.addAllChannelsToActiveLayout()
@@ -501,6 +575,9 @@ Window {
                 id: addSelectedChannelsBtn
                 implicitWidth: 38
                 implicitHeight: 38
+                padding: 0
+                horizontalPadding: 0
+                verticalPadding: 0
                 enabled: camerasWin.selectedActiveCount > 0
                 opacity: enabled ? 1.0 : 0.4
 
@@ -514,12 +591,15 @@ Window {
                     Behavior on opacity { NumberAnimation { duration: 150 } }
                 }
 
-                contentItem: Image {
-                    anchors.centerIn: parent
-                    width: 22
-                    height: 22
-                    sourceSize: Qt.size(22, 22)
-                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f151b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 6h10M11 12h10M11 18h5'/><polyline points='3 5 5 7 8 4'/><polyline points='3 11 5 13 8 10'/><path d='M19 16v6M16 19h6'/></svg>"
+                contentItem: Item {
+                    Image {
+                        anchors.centerIn: parent
+                        width: 22
+                        height: 22
+                        fillMode: Image.PreserveAspectFit
+                        sourceSize: Qt.size(44, 44)
+                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f151b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 6h10M11 12h10M11 18h5'/><polyline points='3 5 5 7 8 4'/><polyline points='3 11 5 13 8 10'/><path d='M19 16v6M16 19h6'/></svg>"
+                    }
                 }
 
                 onClicked: camerasWin.addSelectedChannelsToActiveLayout()
@@ -535,6 +615,9 @@ Window {
                 id: generateThumbnailsBtn
                 implicitWidth: 38
                 implicitHeight: 38
+                padding: 0
+                horizontalPadding: 0
+                verticalPadding: 0
 
                 background: Rectangle {
                     color: generateThumbnailsBtn.pressed ? "#00ccb0" : (generateThumbnailsBtn.hovered ? "#33ffd2" : "#00f5d4")
@@ -545,14 +628,17 @@ Window {
                     Behavior on color { ColorAnimation { duration: 150 } }
                 }
 
-                contentItem: Image {
-                    anchors.centerIn: parent
-                    width: 24
-                    height: 24
-                    sourceSize: Qt.size(24, 24)
-                    source: {
-                        var strokeColor = "%230f151b"; // Dark color for high contrast on bright celadon background
-                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + strokeColor + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'></path><circle cx='12' cy='13' r='4'></circle><path d='M21 2a3 3 0 1 0 2.6 1.8M23 1v3h-3'></path></svg>";
+                contentItem: Item {
+                    Image {
+                        anchors.centerIn: parent
+                        width: 24
+                        height: 24
+                        fillMode: Image.PreserveAspectFit
+                        sourceSize: Qt.size(48, 48)
+                        source: {
+                            var strokeColor = "%230f151b"; // Dark color for high contrast on bright celadon background
+                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + strokeColor + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'></path><circle cx='12' cy='13' r='4'></circle><path d='M21 2a3 3 0 1 0 2.6 1.8M23 1v3h-3'></path></svg>";
+                        }
                     }
                 }
 
@@ -645,6 +731,7 @@ Window {
                             property int refreshCount: camerasWin.refreshCounters[thumbnailCacheKey] || 0
                             property bool isSelected: camerasWin.isChannelSelected(modelData.channelId)
                             readonly property bool isDisabled: camerasWin.isChannelDisabled(modelData.channelId)
+                            readonly property bool isPtzDisabled: camerasWin.isChannelPtzDisabled(modelData.channelId)
 
                             Rectangle {
                                 id: tile
@@ -878,13 +965,42 @@ Window {
                                     ToolTip.text: qsTr("LNG_00647")
                                 }
 
+                                // Non-intrusive badge indicating PTZ is disabled on this channel/recorder
+                                Rectangle {
+                                    anchors.top: parent.top
+                                    anchors.right: parent.right
+                                    anchors.margins: 6
+                                    width: 20
+                                    height: 20
+                                    radius: 5
+                                    z: 9
+                                    visible: !tileActionRow.visible && !tileWrapper.isDisabled && (tileWrapper.isPtzDisabled || camerasWin.recorderPtzDisabled)
+                                    color: "#cc2a1518"
+                                    border.color: "#ccff4d4d"
+                                    border.width: 1
+
+                                    Image {
+                                        anchors.centerIn: parent
+                                        width: 12
+                                        height: 12
+                                        fillMode: Image.PreserveAspectFit
+                                        sourceSize: Qt.size(24, 24)
+                                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238898a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
+                                                "<polyline points='5 9 2 12 5 15'></polyline><polyline points='9 5 12 2 15 5'></polyline>" +
+                                                "<polyline points='15 19 12 22 9 19'></polyline><polyline points='19 9 22 12 19 15'></polyline>" +
+                                                "<line x1='2' y1='12' x2='22' y2='12'></line><line x1='12' y1='2' x2='12' y2='22'></line>" +
+                                                "<line x1='3' y1='3' x2='21' y2='21' stroke='%23ff4d4d' stroke-width='2.5'></line></svg>"
+                                    }
+                                }
+
                                 // Action buttons overlay
                                 Row {
+                                    id: tileActionRow
                                     anchors.top: parent.top
                                     anchors.right: parent.right
                                     anchors.margins: 4
                                     spacing: 3
-                                    visible: tileMouseArea.containsMouse || addBtn.hovered || editNameBtn.hovered || refreshBtn.hovered || toggleDisabledBtn.hovered || tileWrapper.isDisabled
+                                    visible: tileMouseArea.containsMouse || addBtn.hovered || editNameBtn.hovered || refreshBtn.hovered || togglePtzBtn.hovered || toggleDisabledBtn.hovered || tileWrapper.isDisabled
                                     z: 10
 
                                     // Add to viewport button
@@ -892,15 +1008,22 @@ Window {
                                         id: addBtn
                                         width: 28
                                         height: 28
+                                        padding: 0
+                                        horizontalPadding: 0
+                                        verticalPadding: 0
                                         visible: !tileWrapper.isDisabled
 
-                                        contentItem: Image {
-                                            anchors.centerIn: parent
-                                            width: 15
-                                            height: 15
-                                            source: {
-                                                var colorStr = addBtn.hovered ? "%2300ff66" : "%238898a6";
-                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='12' y1='5' x2='12' y2='19'></line><line x1='5' y1='12' x2='19' y2='12'></line></svg>";
+                                        contentItem: Item {
+                                            Image {
+                                                anchors.centerIn: parent
+                                                width: 15
+                                                height: 15
+                                                fillMode: Image.PreserveAspectFit
+                                                sourceSize: Qt.size(30, 30)
+                                                source: {
+                                                    var colorStr = addBtn.hovered ? "%2300ff66" : "%238898a6";
+                                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='12' y1='5' x2='12' y2='19'></line><line x1='5' y1='12' x2='19' y2='12'></line></svg>";
+                                                }
                                             }
                                         }
 
@@ -937,14 +1060,21 @@ Window {
                                         id: editNameBtn
                                         width: 28
                                         height: 28
+                                        padding: 0
+                                        horizontalPadding: 0
+                                        verticalPadding: 0
 
-                                        contentItem: Image {
-                                            anchors.centerIn: parent
-                                            width: 15
-                                            height: 15
-                                            source: {
-                                                var colorStr = editNameBtn.hovered ? "%23ff7a00" : "%238898a6";
-                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='16 3 21 8 8 21 3 21 3 16 16 3'></polygon></svg>";
+                                        contentItem: Item {
+                                            Image {
+                                                anchors.centerIn: parent
+                                                width: 15
+                                                height: 15
+                                                fillMode: Image.PreserveAspectFit
+                                                sourceSize: Qt.size(30, 30)
+                                                source: {
+                                                    var colorStr = editNameBtn.hovered ? "%23ff7a00" : "%238898a6";
+                                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='16 3 21 8 8 21 3 21 3 16 16 3'></polygon></svg>";
+                                                }
                                             }
                                         }
 
@@ -970,15 +1100,22 @@ Window {
                                         id: refreshBtn
                                         width: 28
                                         height: 28
+                                        padding: 0
+                                        horizontalPadding: 0
+                                        verticalPadding: 0
                                         visible: !tileWrapper.isDisabled
 
-                                        contentItem: Image {
-                                            anchors.centerIn: parent
-                                            width: 15
-                                            height: 15
-                                            source: {
-                                                var colorStr = refreshBtn.hovered ? "%2300c8ff" : "%238898a6";
-                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='23 4 23 10 17 10'></polyline><polyline points='1 20 1 14 7 14'></polyline><path d='M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15'></path></svg>";
+                                        contentItem: Item {
+                                            Image {
+                                                anchors.centerIn: parent
+                                                width: 15
+                                                height: 15
+                                                fillMode: Image.PreserveAspectFit
+                                                sourceSize: Qt.size(30, 30)
+                                                source: {
+                                                    var colorStr = refreshBtn.hovered ? "%2300c8ff" : "%238898a6";
+                                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='23 4 23 10 17 10'></polyline><polyline points='1 20 1 14 7 14'></polyline><path d='M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15'></path></svg>";
+                                                }
                                             }
                                         }
 
@@ -1010,23 +1147,90 @@ Window {
                                         ToolTip.text: qsTr("LNG_00066")
                                     }
 
+                                    // Enable / disable PTZ for this channel button
+                                    Button {
+                                        id: togglePtzBtn
+                                        width: 28
+                                        height: 28
+                                        padding: 0
+                                        horizontalPadding: 0
+                                        verticalPadding: 0
+                                        focusPolicy: Qt.NoFocus
+                                        visible: !tileWrapper.isDisabled
+                                        enabled: !camerasWin.recorderPtzDisabled
+                                        opacity: enabled ? 1.0 : 0.55
+                                        readonly property bool ptzOff: tileWrapper.isPtzDisabled || camerasWin.recorderPtzDisabled
+
+                                        contentItem: Item {
+                                            Image {
+                                                anchors.centerIn: parent
+                                                width: 15
+                                                height: 15
+                                                fillMode: Image.PreserveAspectFit
+                                                sourceSize: Qt.size(30, 30)
+                                                source: {
+                                                    var colorStr = togglePtzBtn.ptzOff
+                                                        ? "%238898a6"
+                                                        : (togglePtzBtn.hovered ? "%2300f5d4" : "%238898a6");
+                                                    var slash = togglePtzBtn.ptzOff
+                                                        ? "<line x1='3' y1='3' x2='21' y2='21' stroke='%23ff4d4d' stroke-width='2.5'></line>"
+                                                        : "";
+                                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
+                                                           "<polyline points='5 9 2 12 5 15'></polyline><polyline points='9 5 12 2 15 5'></polyline>" +
+                                                           "<polyline points='15 19 12 22 9 19'></polyline><polyline points='19 9 22 12 19 15'></polyline>" +
+                                                           "<line x1='2' y1='12' x2='22' y2='12'></line><line x1='12' y1='2' x2='12' y2='22'></line>" +
+                                                           slash + "</svg>";
+                                                }
+                                            }
+                                        }
+
+                                        background: Rectangle {
+                                            color: togglePtzBtn.pressed
+                                                   ? "#cc121214"
+                                                   : (togglePtzBtn.ptzOff
+                                                      ? (togglePtzBtn.hovered ? "#3d1e22" : "#d52a1518")
+                                                      : (togglePtzBtn.hovered ? "#3a4550" : "#d51c242c"))
+                                            radius: 6
+                                            border.color: togglePtzBtn.ptzOff
+                                                          ? "#ff4d4d"
+                                                          : (togglePtzBtn.hovered ? "#00f5d4" : "#2a3540")
+                                            border.width: 1
+                                        }
+
+                                        onClicked: camerasWin.setChannelPtzDisabled(modelData.channelId, !tileWrapper.isPtzDisabled)
+
+                                        ToolTip.delay: Compact.toolTipDelay
+                                        ToolTip.timeout: Compact.toolTipTimeout
+                                        ToolTip.visible: togglePtzBtn.hovered
+                                        ToolTip.text: camerasWin.recorderPtzDisabled
+                                                      ? qsTr("LNG_00774")
+                                                      : (tileWrapper.isPtzDisabled ? qsTr("LNG_00776") : qsTr("LNG_00775"))
+                                    }
+
                                     // Enable / disable channel button
                                     Button {
                                         id: toggleDisabledBtn
                                         width: 28
                                         height: 28
+                                        padding: 0
+                                        horizontalPadding: 0
+                                        verticalPadding: 0
 
-                                        contentItem: Image {
-                                            anchors.centerIn: parent
-                                            width: 15
-                                            height: 15
-                                            source: {
-                                                if (tileWrapper.isDisabled) {
-                                                    var enableCol = toggleDisabledBtn.hovered ? "%2300ffd8" : "%2300f5d4";
-                                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + enableCol + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/><circle cx='12' cy='12' r='3'/></svg>";
+                                        contentItem: Item {
+                                            Image {
+                                                anchors.centerIn: parent
+                                                width: 15
+                                                height: 15
+                                                fillMode: Image.PreserveAspectFit
+                                                sourceSize: Qt.size(30, 30)
+                                                source: {
+                                                    if (tileWrapper.isDisabled) {
+                                                        var enableCol = toggleDisabledBtn.hovered ? "%2300ffd8" : "%2300f5d4";
+                                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + enableCol + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/><circle cx='12' cy='12' r='3'/></svg>";
+                                                    }
+                                                    var disableCol = toggleDisabledBtn.hovered ? "%23ff7a00" : "%238898a6";
+                                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + disableCol + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24'/><line x1='1' y1='1' x2='23' y2='23'/></svg>";
                                                 }
-                                                var disableCol = toggleDisabledBtn.hovered ? "%23ff7a00" : "%238898a6";
-                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + disableCol + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24'/><line x1='1' y1='1' x2='23' y2='23'/></svg>";
                                             }
                                         }
 
@@ -1099,6 +1303,48 @@ Window {
             }
         } catch (e) {
             console.log("[setChannelsDisabled] Exception:", e);
+        }
+    }
+
+    function setChannelPtzDisabled(channelId, disabled) {
+        try {
+            var jsonStr = rootWindow.hikvisionRecordersJson;
+            if (!jsonStr) return;
+            var recordersList = JSON.parse(jsonStr);
+            var changed = false;
+            for (var i = 0; i < recordersList.length; ++i) {
+                var rec = recordersList[i];
+                if (rec.ip === recorder.ip && (!recorder.port || String(rec.port) === String(recorder.port))) {
+                    if (rec.cameras) {
+                        for (var j = 0; j < rec.cameras.length; ++j) {
+                            var cam = rec.cameras[j];
+                            if (cam && String(cam.channelId) === String(channelId)) {
+                                if (disabled) {
+                                    if (cam.disablePtz !== true) {
+                                        cam.disablePtz = true;
+                                        changed = true;
+                                    }
+                                } else {
+                                    if (cam.disablePtz !== undefined) {
+                                        delete cam.disablePtz;
+                                        changed = true;
+                                    }
+                                }
+                                break;
+                            }
+                        }
+                    }
+                    break;
+                }
+            }
+            if (changed) {
+                rootWindow.hikvisionRecordersJson = JSON.stringify(recordersList);
+                if (rootWindow && rootWindow.flushSettingsToDisk) {
+                    rootWindow.flushSettingsToDisk();
+                }
+            }
+        } catch (e) {
+            console.log("[setChannelPtzDisabled] Exception:", e);
         }
     }
 
