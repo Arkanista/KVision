@@ -672,9 +672,9 @@ Window {
                 GridLayout {
                     id: flowGrid
                     width: parent.width
-                    columns: 5
-                    rowSpacing: 8
-                    columnSpacing: 8
+                    columns: Math.max(2, Math.floor((width + 6) / 210))
+                    rowSpacing: 6
+                    columnSpacing: 6
 
                     Repeater {
                         id: cameraRepeater
@@ -682,7 +682,7 @@ Window {
                         delegate: Item {
                             id: tileWrapper
                             Layout.fillWidth: true
-                            height: visible ? 140 : 0
+                            height: visible ? 154 : 0
                             visible: camerasWin.showDisabledChannels || !isDisabled
 
                             property string cameraUrl: "hikvision://" + recorder.ip + "/" + modelData.channelId
@@ -761,7 +761,7 @@ Window {
                                     // Thumbnail area
                                     Item {
                                         Layout.fillWidth: true
-                                        Layout.preferredHeight: 90
+                                        Layout.preferredHeight: 104
 
                                         // Thumbnail image from disk
                                         Image {
@@ -934,9 +934,9 @@ Window {
                                     id: selectCheck
                                     anchors.top: parent.top
                                     anchors.left: parent.left
-                                    anchors.margins: 6
-                                    width: 22
-                                    height: 22
+                                    anchors.margins: 5
+                                    width: 20
+                                    height: 20
                                     radius: 4
                                     z: 12
                                     color: tileWrapper.isSelected ? "#00f5d4" : (selectCheckMouse.containsMouse ? "#3a4550" : "#d51c242c")
@@ -945,8 +945,10 @@ Window {
 
                                     Image {
                                         anchors.centerIn: parent
-                                        width: 13
-                                        height: 13
+                                        width: 12
+                                        height: 12
+                                        fillMode: Image.PreserveAspectFit
+                                        sourceSize: Qt.size(24, 24)
                                         visible: tileWrapper.isSelected
                                         source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f151b' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg>"
                                     }
@@ -999,15 +1001,15 @@ Window {
                                     anchors.top: parent.top
                                     anchors.right: parent.right
                                     anchors.margins: 4
-                                    spacing: 3
+                                    spacing: 2
                                     visible: tileMouseArea.containsMouse || addBtn.hovered || editNameBtn.hovered || refreshBtn.hovered || togglePtzBtn.hovered || toggleDisabledBtn.hovered || tileWrapper.isDisabled
                                     z: 10
 
                                     // Add to viewport button
                                     Button {
                                         id: addBtn
-                                        width: 28
-                                        height: 28
+                                        width: 24
+                                        height: 24
                                         padding: 0
                                         horizontalPadding: 0
                                         verticalPadding: 0
@@ -1016,10 +1018,10 @@ Window {
                                         contentItem: Item {
                                             Image {
                                                 anchors.centerIn: parent
-                                                width: 15
-                                                height: 15
+                                                width: 14
+                                                height: 14
                                                 fillMode: Image.PreserveAspectFit
-                                                sourceSize: Qt.size(30, 30)
+                                                sourceSize: Qt.size(28, 28)
                                                 source: {
                                                     var colorStr = addBtn.hovered ? "%2300ff66" : "%238898a6";
                                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='12' y1='5' x2='12' y2='19'></line><line x1='5' y1='12' x2='19' y2='12'></line></svg>";
@@ -1058,8 +1060,8 @@ Window {
                                     // Edit camera name button
                                     Button {
                                         id: editNameBtn
-                                        width: 28
-                                        height: 28
+                                        width: 24
+                                        height: 24
                                         padding: 0
                                         horizontalPadding: 0
                                         verticalPadding: 0
@@ -1067,10 +1069,10 @@ Window {
                                         contentItem: Item {
                                             Image {
                                                 anchors.centerIn: parent
-                                                width: 15
-                                                height: 15
+                                                width: 14
+                                                height: 14
                                                 fillMode: Image.PreserveAspectFit
-                                                sourceSize: Qt.size(30, 30)
+                                                sourceSize: Qt.size(28, 28)
                                                 source: {
                                                     var colorStr = editNameBtn.hovered ? "%23ff7a00" : "%238898a6";
                                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='16 3 21 8 8 21 3 21 3 16 16 3'></polygon></svg>";
@@ -1098,8 +1100,8 @@ Window {
                                     // Refresh thumbnail button
                                     Button {
                                         id: refreshBtn
-                                        width: 28
-                                        height: 28
+                                        width: 24
+                                        height: 24
                                         padding: 0
                                         horizontalPadding: 0
                                         verticalPadding: 0
@@ -1108,10 +1110,10 @@ Window {
                                         contentItem: Item {
                                             Image {
                                                 anchors.centerIn: parent
-                                                width: 15
-                                                height: 15
+                                                width: 14
+                                                height: 14
                                                 fillMode: Image.PreserveAspectFit
-                                                sourceSize: Qt.size(30, 30)
+                                                sourceSize: Qt.size(28, 28)
                                                 source: {
                                                     var colorStr = refreshBtn.hovered ? "%2300c8ff" : "%238898a6";
                                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='23 4 23 10 17 10'></polyline><polyline points='1 20 1 14 7 14'></polyline><path d='M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15'></path></svg>";
@@ -1150,8 +1152,8 @@ Window {
                                     // Enable / disable PTZ for this channel button
                                     Button {
                                         id: togglePtzBtn
-                                        width: 28
-                                        height: 28
+                                        width: 24
+                                        height: 24
                                         padding: 0
                                         horizontalPadding: 0
                                         verticalPadding: 0
@@ -1164,10 +1166,10 @@ Window {
                                         contentItem: Item {
                                             Image {
                                                 anchors.centerIn: parent
-                                                width: 15
-                                                height: 15
+                                                width: 14
+                                                height: 14
                                                 fillMode: Image.PreserveAspectFit
-                                                sourceSize: Qt.size(30, 30)
+                                                sourceSize: Qt.size(28, 28)
                                                 source: {
                                                     var colorStr = togglePtzBtn.ptzOff
                                                         ? "%238898a6"
@@ -1210,8 +1212,8 @@ Window {
                                     // Enable / disable channel button
                                     Button {
                                         id: toggleDisabledBtn
-                                        width: 28
-                                        height: 28
+                                        width: 24
+                                        height: 24
                                         padding: 0
                                         horizontalPadding: 0
                                         verticalPadding: 0
@@ -1219,10 +1221,10 @@ Window {
                                         contentItem: Item {
                                             Image {
                                                 anchors.centerIn: parent
-                                                width: 15
-                                                height: 15
+                                                width: 14
+                                                height: 14
                                                 fillMode: Image.PreserveAspectFit
-                                                sourceSize: Qt.size(30, 30)
+                                                sourceSize: Qt.size(28, 28)
                                                 source: {
                                                     if (tileWrapper.isDisabled) {
                                                         var enableCol = toggleDisabledBtn.hovered ? "%2300ffd8" : "%2300f5d4";
