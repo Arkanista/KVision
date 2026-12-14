@@ -739,7 +739,7 @@
             <source>LNG_00534</source>
             <translation>RTSP Port (554)</translation>
         </message>
-    <message><source>LNG_00632</source><translation>Save changes</translation></message><message><source>LNG_00646</source><translation>Thumbnails: %1/%2 (%3%)</translation></message></context>
+    <message><source>LNG_00632</source><translation>Save changes</translation></message><message><source>LNG_00646</source><translation>Thumbnails: %1/%2 (%3%)</translation></message><message><source>LNG_00773</source><translation>PTZ enabled (click to disable PTZ for this recorder)</translation></message><message><source>LNG_00774</source><translation>PTZ disabled for this recorder (click to enable)</translation></message></context>
     <context>
         <name>NvrStatusDialog</name>
         <message>

@@ -66,7 +66,8 @@ ColumnLayout {
             password: passField.text,
             cameras: oldRec.cameras || [],
             rtspTransport: rtspTransport,
-            remoteRecorder: remoteRecorderCheckBox.checked
+            remoteRecorder: remoteRecorderCheckBox.checked,
+            disablePtz: !!oldRec.disablePtz
         };
         recorders = arr;
         saveRecorders();
@@ -246,6 +247,18 @@ ColumnLayout {
                 }
             }
 
+            var prevDisablePtz = false;
+            if (rootPanel.editingIndex !== -1 && rootPanel.recorders[rootPanel.editingIndex]) {
+                prevDisablePtz = !!rootPanel.recorders[rootPanel.editingIndex].disablePtz;
+            } else {
+                for (var dp = 0; dp < rootPanel.recorders.length; ++dp) {
+                    if (rootPanel.recorders[dp] && rootPanel.recorders[dp].ip === ip) {
+                        prevDisablePtz = !!rootPanel.recorders[dp].disablePtz;
+                        break;
+                    }
+                }
+            }
+
             var newRecorder = {
                 name: nameField.text.trim(),
                 ip: ip,
@@ -257,7 +270,8 @@ ColumnLayout {
                 password: passField.text,
                 cameras: cameras,
                 rtspTransport: rtspTransport,
-                remoteRecorder: remoteRecorderCheckBox.checked
+                remoteRecorder: remoteRecorderCheckBox.checked,
+                disablePtz: prevDisablePtz
             };
 
             if (rootPanel.editingIndex === -1) {
@@ -472,6 +486,21 @@ ColumnLayout {
 
         rootPanel.recorders = [];
         rootPanel.recorders = list;
+        rootPanel.saveRecorders();
+        if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.flushSettingsToDisk) {
+            rootWindow.flushSettingsToDisk();
+        }
+    }
+
+    function toggleRecorderPtz(idx) {
+        if (idx < 0 || idx >= rootPanel.recorders.length || !rootPanel.recorders[idx]) {
+            return;
+        }
+        var arr = rootPanel.recorders.slice();
+        var updated = Object.assign({}, arr[idx]);
+        updated.disablePtz = !updated.disablePtz;
+        arr[idx] = updated;
+        rootPanel.recorders = arr;
         rootPanel.saveRecorders();
         if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.flushSettingsToDisk) {
             rootWindow.flushSettingsToDisk();
@@ -1555,6 +1584,56 @@ ColumnLayout {
                                 ToolTip.timeout: Compact.toolTipTimeout
                                 ToolTip.visible: listBtn.hovered
                                 ToolTip.text: qsTr("LNG_00081")
+                            }
+
+                            Button {
+                                id: ptzToggleBtn
+                                implicitWidth: 30
+                                implicitHeight: 30
+                                focusPolicy: Qt.NoFocus
+                                readonly property bool ptzDisabled: !!modelData.disablePtz
+
+                                contentItem: Image {
+                                    anchors.centerIn: parent
+                                    width: 16
+                                    height: 16
+                                    sourceSize: Qt.size(32, 32)
+                                    source: {
+                                        var colorStr = ptzToggleBtn.ptzDisabled
+                                            ? "%238898a6"
+                                            : (ptzToggleBtn.hovered ? "%2300f5d4" : "%238898a6");
+                                        var slash = ptzToggleBtn.ptzDisabled
+                                            ? "<line x1='3' y1='3' x2='21' y2='21' stroke='%23ff4d4d' stroke-width='2.5'></line>"
+                                            : "";
+                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
+                                               "<polyline points='5 9 2 12 5 15'></polyline><polyline points='9 5 12 2 15 5'></polyline>" +
+                                               "<polyline points='15 19 12 22 9 19'></polyline><polyline points='19 9 22 12 19 15'></polyline>" +
+                                               "<line x1='2' y1='12' x2='22' y2='12'></line><line x1='12' y1='2' x2='12' y2='22'></line>" +
+                                               slash + "</svg>";
+                                    }
+                                }
+
+                                background: Rectangle {
+                                    color: ptzToggleBtn.pressed
+                                        ? "#cc121214"
+                                        : (ptzToggleBtn.ptzDisabled
+                                            ? (ptzToggleBtn.hovered ? "#3d1e22" : "#2a1518")
+                                            : (ptzToggleBtn.hovered ? "#3a4550" : "#151d24"))
+                                    radius: 6
+                                    border.color: ptzToggleBtn.ptzDisabled
+                                        ? "#ff4d4d"
+                                        : (ptzToggleBtn.hovered ? "#00f5d4" : "#2a3540")
+                                    border.width: 1
+                                }
+
+                                onClicked: {
+                                    rootPanel.toggleRecorderPtz(index);
+                                }
+
+                                ToolTip.delay: Compact.toolTipDelay
+                                ToolTip.timeout: Compact.toolTipTimeout
+                                ToolTip.visible: ptzToggleBtn.hovered
+                                ToolTip.text: ptzToggleBtn.ptzDisabled ? qsTr("LNG_00774") : qsTr("LNG_00773")
                             }
 
                             Button {

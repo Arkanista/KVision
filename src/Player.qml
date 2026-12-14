@@ -87,6 +87,7 @@ FocusScope {
     property int rtspPort: 554
     property string rtspTransport: ""
     property bool isRemoteRecorder: false
+    property bool recorderDisablePtz: false
     property bool rtspPortUnreachable: false
     property int reconnectAttempts: 0
     property int consecutiveSubStreamFailures: 0
@@ -96,7 +97,7 @@ FocusScope {
     property int channelId: 1
 
     // --- PTZ (pan/tilt/zoom) control, routed through the recorder via HikvisionManager.ptzMove ---
-    readonly property bool canPtz: isHikvision && recorderIp !== "" && !isQuickPlayback && !pausedForArchive
+    readonly property bool canPtz: isHikvision && recorderIp !== "" && !isQuickPlayback && !pausedForArchive && !recorderDisablePtz
     // Result of HikvisionISAPI.queryPtzCapability: 1 PTZ, 0 no PTZ, -1 unknown, -2 not probed yet.
     // Controls are hidden only when the recorder explicitly reports that the channel has no PTZ.
     property int ptzCapabilityState: -2
@@ -2980,6 +2981,7 @@ FocusScope {
         rtspPort = explicitPort > 0 ? explicitPort : 554;
         rtspTransport = "";
         isRemoteRecorder = false;
+        recorderDisablePtz = false;
         try {
             var jsonStr = rootWindow.hikvisionRecordersJson;
             if (jsonStr) {
@@ -2995,6 +2997,7 @@ FocusScope {
                         rtspPort = parseInt(rec.rtspPort) || explicitPort || 554;
                         rtspTransport = rec.rtspTransport || "";
                         isRemoteRecorder = !!rec.remoteRecorder;
+                        recorderDisablePtz = !!rec.disablePtz;
                         if (!username && rec.username) username = rec.username;
                         if (!password && rec.password) password = rec.password;
                         break;
@@ -3054,6 +3057,7 @@ FocusScope {
         rtspPort = 554;
         rtspTransport = "";
         isRemoteRecorder = false;
+        recorderDisablePtz = false;
         try {
             var jsonStr2 = rootWindow.hikvisionRecordersJson;
             if (jsonStr2) {
@@ -3069,6 +3073,7 @@ FocusScope {
                         rtspPort = parseInt(rec2.rtspPort) || 554;
                         rtspTransport = rec2.rtspTransport || "";
                         isRemoteRecorder = !!rec2.remoteRecorder;
+                        recorderDisablePtz = !!rec2.disablePtz;
                         if (!username && rec2.username) username = rec2.username;
                         if (!password && rec2.password) password = rec2.password;
                         break;
