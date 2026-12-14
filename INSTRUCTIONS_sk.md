@@ -292,6 +292,11 @@ V pravom dolnom rohu každej dlaždice/výrezu kamery sa po umiestnení kurzora 
      * **Proporcionálne priblíženie**: Počas kreslenia obdĺžnika priblíženia podržte stlačený kláves **Shift**, aby sa výber uzamkol v pomere strán 16:9, ktorý je striktne obmedzený na hranice výrezu.
      * **Posúvanie zväčšeného obrazu (Pan Zoom)**: Po priblížení môžete podržať **stredné tlačidlo myši (rolovacie koliesko)** a ťahaním kurzora voľne posúvať zväčšené zobrazenie okolo zorného poľa videa. Funguje to v živom zobrazení, archíve prehrávania a miniprehrávači.
    * **Resetovať**: Pri priblížení ikona lupy zmení svoju ikonu (červený okraj so znamienkom mínus). Kliknutím naň okamžite resetujete priblíženie a vrátite sa k plnému záberu fotoaparátu.
+6. **Ikona so štyrmi šípkami (ovládanie PTZ)**: Zobrazuje sa len na kanáloch, ktoré rekordér hlási ako schopné PTZ (zistené automaticky prostredníctvom schopností ISAPI `PTZCtrlProxy` / `PTZCtrl`; ak sa schopnosť nedá určiť, ikona sa aj tak zobrazí). Kliknutím naň prepnete panel PTZ na obrazovke na ľavej strane výrezu:
+   * **Smerové tlačidlá**: Stlačením a podržaním ľubovoľnej z ôsmich šípok (hore, dole, doľava, doprava a uhlopriečky) pohybujete fotoaparátom; zastaví sa hneď po uvoľnení tlačidla.
+   * **Rýchlosť (v strede)**: Zobrazuje rýchlosť PTZ (`1–7`, predvolená hodnota `4`). Kliknutím ľavým tlačidlom sa ho zväčší, kliknutím pravým tlačidlom sa zníži.
+   * **+ / −**: Optické priblíženie/oddialenie pri držaní.
+   * **Klávesnica**: V režime celej obrazovky (alebo v rozložení 1x1) klávesy so šípkami posúvajú a nakláňajú fotoaparát, zatiaľ čo ich držíte. Pohyb sa tiež automaticky zastaví pri opustení celej obrazovky, prepnutí fotoaparátu alebo strate zaostrenia.
 
 ---
 
@@ -490,6 +495,7 @@ Predstavuje interaktívnu časovú os zobrazujúcu kompletnú históriu vydaní,
 | **Shift + šípky** | Vyberte viacero susedných výrezov kamery súčasne (používané na zlúčenie buniek atď.). |
 | **Ctrl + N** | Otvorte nové, nezávislé pomocné okno. |
 | **+** / **-** | Priblíženie / oddialenie (kamery Hikvision s podporou PTZ). |
+| **Klávesy so šípkami** (celá obrazovka / rozloženie 1x1) | Posúvanie/nakláňanie PTZ kamier Hikvision pri držaní; uvoľnením zastaviť. |
 | **Shift** (presunúť okraj) | Vynútiť uzamknutie výberu ohraničenia v pomere strán 16:9 počas interaktívneho priblíženia. |
 | **Esc** | Ukončite režim celej obrazovky / zrušte aktívny výber výrezu. |
 

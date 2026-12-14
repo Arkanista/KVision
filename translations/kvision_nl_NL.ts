@@ -2144,7 +2144,7 @@
             <source>LNG_00187</source>
             <translation>Terugspoelweergave sluiten</translation>
         </message>
-    <message><source>LNG_00581</source><translation>RTSP-poort (%1) onbereikbaar</translation></message><message><source>LNG_00754</source><translation>Liveweergave gepauzeerd (archief geopend)</translation></message></context>
+    <message><source>LNG_00581</source><translation>RTSP-poort (%1) onbereikbaar</translation></message><message><source>LNG_00754</source><translation>Liveweergave gepauzeerd (archief geopend)</translation></message><message><source>LNG_00771</source><translation>PTZ-bediening (pijltjestoetsen bewegen de camera op volledig scherm)</translation></message><message><source>LNG_00772</source><translation>PTZ-snelheid (klik: sneller, klik met de rechtermuisknop: langzamer)</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>

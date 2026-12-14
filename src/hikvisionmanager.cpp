@@ -1054,6 +1054,41 @@ bool HikvisionManager::ptzZoom(const QString &ip, int port, const QString &usern
     return true;
 }
 
+bool HikvisionManager::ptzMove(const QString &ip, int port, const QString &username, const QString &password, int channelId, int command, bool stop, int speed)
+{
+    switch (command) {
+    case ZOOM_IN: case ZOOM_OUT:
+    case TILT_UP: case TILT_DOWN: case PAN_LEFT: case PAN_RIGHT:
+    case UP_LEFT: case UP_RIGHT: case DOWN_LEFT: case DOWN_RIGHT:
+        break;
+    default:
+        qWarning() << "[Hikvision PTZ] Rejected unsupported PTZ command:" << command;
+        return false;
+    }
+
+    PtzCommand cmd;
+    cmd.ip = sanitizeHost(ip);
+    cmd.port = port > 0 ? port : 8000;
+    cmd.username = username;
+    cmd.password = password;
+    cmd.channelId = channelId;
+    cmd.command = command;
+    cmd.stop = stop;
+    cmd.speed = qBound(1, speed, 7);
+    cmd.isKeyFrame = false;
+
+    if (cmd.ip.isEmpty()) {
+        return false;
+    }
+
+    {
+        std::lock_guard<std::mutex> lock(m_ptzMutex);
+        m_ptzQueue.push(cmd);
+    }
+    m_ptzCond.notify_one();
+    return true;
+}
+
 void HikvisionManager::ptzWorkerLoop()
 {
     while (true) {
@@ -1096,11 +1131,13 @@ void HikvisionManager::ptzWorkerLoop()
         }
 
         DWORD dwStop = cmd.stop ? 1 : 0;
-        BOOL ret = NET_DVR_PTZControl_Other(lUserID, static_cast<LONG>(targetChannel), static_cast<DWORD>(cmd.command), dwStop);
+        BOOL ret = cmd.speed > 0
+                 ? NET_DVR_PTZControlWithSpeed_Other(lUserID, static_cast<LONG>(targetChannel), static_cast<DWORD>(cmd.command), dwStop, static_cast<DWORD>(cmd.speed))
+                 : NET_DVR_PTZControl_Other(lUserID, static_cast<LONG>(targetChannel), static_cast<DWORD>(cmd.command), dwStop);
         if (!ret) {
             DWORD err = NET_DVR_GetLastError();
             qWarning() << "[Hikvision PTZ Worker] PTZ Control failed for IP:" << cmd.ip << "Channel:" << targetChannel
-                       << "Command:" << cmd.command << "Stop:" << cmd.stop << "Error:" << err;
+                       << "Command:" << cmd.command << "Stop:" << cmd.stop << "Speed:" << cmd.speed << "Error:" << err;
         } else {
             qDebug() << "[Hikvision PTZ Worker] PTZ Control succeeded for IP:" << cmd.ip << "Channel:" << targetChannel
                      << "Command:" << cmd.command << "Stop:" << cmd.stop;

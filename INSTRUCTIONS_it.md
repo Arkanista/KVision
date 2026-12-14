@@ -292,6 +292,11 @@ Nell'angolo in basso a destra di ogni riquadro/visualizzazione della telecamera,
      * **Zoom proporzionale**: tieni premuto il tasto **Maiusc** mentre disegna il rettangolo di zoom per forzare la selezione a bloccarsi su proporzioni 16:9, strettamente vincolate ai limiti della finestra.
      * **Panoramica dell'immagine ingrandita (Pan Zoom)**: una volta ingrandita, è possibile tenere premuto il **pulsante centrale del mouse (rotella di scorrimento)** e trascinare il cursore per eseguire liberamente la panoramica della vista ingrandita attorno al campo visivo del video. Funziona nella vista Live, nell'archivio di riproduzione e nel mini player.
    * **Ripristina**: quando viene ingrandita, l'icona della lente di ingrandimento cambia icona (bordo rosso con un segno meno). Facendo clic su di esso si reimposta immediatamente lo zoom, tornando al feed completo della fotocamera.
+6. **Icona a quattro frecce (controllo PTZ)**: visualizzata solo sui canali segnalati dal registratore come compatibili con PTZ (rilevati automaticamente tramite le funzionalità ISAPI `PTZCtrlProxy`/`PTZCtrl`; se non è possibile determinare la funzionalità, l'icona viene comunque visualizzata). Facendo clic su di esso si attiva/disattiva un pad PTZ sullo schermo sul lato sinistro della finestra:
+   * **Pulsanti di direzione**: tieni premuta una delle otto frecce (su, giù, sinistra, destra e diagonali) per spostare la telecamera; si ferma non appena si rilascia il pulsante.
+   * **Velocità (centro)**: mostra la velocità PTZ (`1–7`, impostazione predefinita `4`). Il clic sinistro lo aumenta, il clic destro lo diminuisce.
+   * **+ / −**: zoom ottico avanti/indietro mentre viene tenuto premuto.
+   * **Tastiera**: a schermo intero (o in un layout 1x1), i tasti freccia consentono di eseguire la panoramica e l'inclinazione della fotocamera mentre vengono tenuti premuti. Il movimento si interrompe automaticamente anche quando si esce dallo schermo intero, si cambia fotocamera o si perde la messa a fuoco.
 
 ---
 
@@ -490,6 +495,7 @@ Presenta una sequenza temporale interattiva che mostra la cronologia completa de
 | **Maiusc + tasti freccia** | Seleziona più finestre di telecamera adiacenti contemporaneamente (utilizzate per l'unione di celle, ecc.). |
 | **Ctrl + N** | Apri una nuova finestra ausiliaria indipendente. |
 | **+** / **-** | Zoom avanti/Zoom indietro (telecamere Hikvision con funzionalità PTZ). |
+| **Tasti freccia** (schermo intero/layout 1x1) | Telecamere Hikvision con funzionalità Pan/Tilt PTZ mentre vengono tenute in mano; rilasciare per fermarsi. |
 | **Maiusc** (trascina selezione) | Forza la selezione del riquadro di selezione per bloccare le proporzioni 16:9 durante lo zoom interattivo. |
 | **Esc** | Esce dalla modalità a schermo intero/annulla la selezione della vista attiva. |
 

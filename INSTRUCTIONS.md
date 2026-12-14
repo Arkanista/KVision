@@ -273,7 +273,7 @@ The main window of the program displays the live feed:
 * **Multi-Monitor & Auxiliary Windows**: You can open independent additional (auxiliary) windows to run different grid layouts simultaneously on multiple screens or monitors. To open a new window, use the `Ctrl+N` keyboard shortcut, or click the **"New Window"** button on the hover-slide top toolbar. Each window can be configured with its own grid size and selected preset layout. To ensure maximum stability on multi-monitor configurations, all windows strictly launch centered on the primary display at 90% of its resolution.
 
 ### Viewport Overlay Buttons
-In the bottom-right corner of each camera tile/viewport, a control panel with five functional icons is displayed when hovering the mouse cursor over it (depending on UI preferences):
+In the bottom-right corner of each camera tile/viewport, a control panel with up to six functional icons is displayed when hovering the mouse cursor over it (depending on UI preferences):
 1. **Camera Icon (Snapshot)**: Allows you to take a screenshot from the camera feed. The snapshot is saved in the full, native resolution of the stream directly from the decoder frame buffer, avoiding any losses due to the current size of the viewport tile or screen resolution scaling. Successful snapshot saving is confirmed by the camera icon flashing orange (`#ff7a00`) for exactly 1 second.
 2. **Play Icon (Archive)**: Used to quickly open the recordings archive. Clicking this button automatically launches the timeline `PlaybackWindow` for this specific camera, starting the playback **exactly 15 minutes before the current system time** (a convenient quick backward offset).
 3. **Circular Arrow Icon (Quick Playback / Miniplayer)**: Activates a quick in-viewport playback of camera archive recordings from the last 30 minutes directly inside the camera tile without leaving the live grid or launching the full archive window.
@@ -291,6 +291,11 @@ In the bottom-right corner of each camera tile/viewport, a control panel with fi
      * **Proportional Zoom**: Hold down the **Shift** key while drawing the zoom rectangle to force the selection to lock into a 16:9 aspect ratio, strictly constrained to the viewport boundaries.
      * **Panning the Zoomed Image (Pan Zoom)**: Once zoomed in, you can hold down the **middle mouse button (scroll wheel)** and drag the cursor to freely pan the magnified view around the video field of view. This works in Live view, the Playback Archive, and the Mini-player.
    * **Reset**: When zoomed, the magnifying glass icon changes its icon (red border with a minus sign). Clicking it immediately resets the zoom, returning to the full camera feed.
+6. **Four-Arrow Icon (PTZ Control)**: Shown only on channels that the recorder reports as PTZ-capable (detected automatically via ISAPI `PTZCtrlProxy` / `PTZCtrl` capabilities; if the capability cannot be determined, the icon is shown anyway). Clicking it toggles an on-screen PTZ pad on the left side of the viewport:
+   * **Direction Buttons**: Press and hold any of the eight arrows (up, down, left, right and diagonals) to move the camera; it stops as soon as the button is released.
+   * **Speed (center)**: Shows the PTZ speed (`1–7`, default `4`). Left-click increases it, right-click decreases it.
+   * **+ / −**: Optical zoom in / out while held.
+   * **Keyboard**: In full screen (or a 1x1 layout), the arrow keys pan and tilt the camera while held. Movement also stops automatically when leaving full screen, switching camera or losing focus.
 
 ---
 
@@ -487,6 +492,7 @@ Presents an interactive timeline showing the complete release history, updates, 
 | **Shift + Arrow keys** | Select multiple adjacent camera viewports simultaneously (used for cell merging, etc.). |
 | **Ctrl + N** | Open a new, independent auxiliary window. |
 | **+** / **-** | Zoom in / Zoom out (PTZ-capable Hikvision cameras). |
+| **Arrow keys** (full screen / 1x1 layout) | Pan / tilt PTZ-capable Hikvision cameras while held; release to stop. |
 | **Shift** (drag marquee) | Force marquee selection to lock in a 16:9 aspect ratio during interactive zoom. |
 | **Esc** | Exit Full Screen mode / cancel active viewport selection. |
 

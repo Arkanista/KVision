@@ -292,6 +292,11 @@ Kunkin kameraruudun/näkymäportin oikeassa alakulmassa näkyy ohjauspaneeli, jo
      * **Suhteellinen zoomaus**: Pidä **Vaihto**-näppäintä painettuna samalla kun piirrät zoomaussuorakulmiota pakottaaksesi valinnan lukittumaan 16:9-kuvasuhteeseen, joka on tiukasti rajoitettu kuvaportin rajoihin.
      * **Zoomatun kuvan panorointi (Pan Zoom)**: Kun olet zoomannut, voit pitää **hiiren keskipainiketta (vierityspyörää)** painettuna ja vetämällä osoitinta panoroidaksesi suurennettua näkymää vapaasti videon näkökentän ympärillä. Tämä toimii suorassa näkymässä, toistoarkistossa ja minisoittimessa.
    * **Nollaa**: Kun zoomataan, suurennuslasikuvake vaihtaa kuvaketta (punainen reunus miinusmerkillä). Sen napsauttaminen nollaa zoomauksen välittömästi ja palaa kameran täyteen syötteeseen.
+6. **Neljän nuolen kuvake (PTZ-ohjaus)**: Näkyy vain kanavilla, joiden tallennin ilmoittaa olevan PTZ-yhteensopiva (tunnistetaan automaattisesti ISAPI `PTZCtrlProxy` / `PTZCtrl`-ominaisuuksien kautta; jos ominaisuutta ei voida määrittää, kuvake näkyy joka tapauksessa). Napsauttaminen vaihtaa näytöllä näkyvää PTZ-levyä näkymän vasemmalla puolella:
+   * **Suuntapainikkeet**: Paina ja pidä painettuna mitä tahansa kahdeksasta nuolesta (ylös, alas, vasen, oikea ja diagonaalit) siirtääksesi kameraa; se pysähtyy heti, kun painike vapautetaan.
+   * **Speed ​​(keskellä)**: Näyttää PTZ-nopeuden (`1–7`, oletus `4`). Vasen napsautus lisää sitä, oikea napsautus vähentää sitä.
+   * **+ / −**: Optinen zoomaus pidennettynä.
+   * **Näppäimistö**: Koko näytössä (tai 1x1-asettelussa) nuolinäppäimet panoroivat ja kallistavat kameraa, kun niitä pidetään painettuna. Liike pysähtyy myös automaattisesti, kun poistut koko näytöstä, vaihdat kameraa tai menetät tarkennusta.
 
 ---
 
@@ -490,6 +495,7 @@ Esittelee interaktiivisen aikajanan, joka näyttää KVisionin täydellisen julk
 | **Vaihto + nuolinäppäimet** | Valitse useita vierekkäisiä kameran kuvaportteja samanaikaisesti (käytetään solujen yhdistämiseen jne.). |
 | **Ctrl + N** | Avaa uusi, itsenäinen apuikkuna. |
 | **+** / **-** | Lähennä / loitonna (PTZ-yhteensopivat Hikvision-kamerat). |
+| **Nuolinäppäimet** (koko näyttö / 1x1-asettelu) | Panoroi / kallista PTZ-yhteensopivat Hikvision-kamerat, kun niitä pidetään; vapauta pysähtyäksesi. |
 | **Vaihto** (vedä valintakehys) | Pakota valintakehys lukittumaan 16:9-kuvasuhteeseen interaktiivisen zoomauksen aikana. |
 | **Esc** | Poistu koko näytön tilasta / peruuta aktiivisen näkymän valinta. |
 

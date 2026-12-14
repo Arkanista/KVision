@@ -2144,7 +2144,7 @@
             <source>LNG_00187</source>
             <translation>Luk tilbagespolingsvisning</translation>
         </message>
-    <message><source>LNG_00581</source><translation>RTSP-port (%1) utilgængelig</translation></message><message><source>LNG_00754</source><translation>Livevisning sat på pause (arkiv åbent)</translation></message></context>
+    <message><source>LNG_00581</source><translation>RTSP-port (%1) utilgængelig</translation></message><message><source>LNG_00754</source><translation>Livevisning sat på pause (arkiv åbent)</translation></message><message><source>LNG_00771</source><translation>PTZ-kontrol (piletasterne flytter kameraet i fuld skærm)</translation></message><message><source>LNG_00772</source><translation>PTZ-hastighed (klik: hurtigere, højreklik: langsommere)</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>

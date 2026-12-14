@@ -2144,7 +2144,7 @@
             <source>LNG_00187</source>
             <translation>Rücklaufansicht schließen</translation>
         </message>
-    <message><source>LNG_00581</source><translation>RTSP-Port (%1) nicht erreichbar</translation></message><message><source>LNG_00754</source><translation>Live-Ansicht angehalten (Archiv geöffnet)</translation></message></context>
+    <message><source>LNG_00581</source><translation>RTSP-Port (%1) nicht erreichbar</translation></message><message><source>LNG_00754</source><translation>Live-Ansicht angehalten (Archiv geöffnet)</translation></message><message><source>LNG_00771</source><translation>PTZ-Steuerung (Pfeiltasten bewegen die Kamera im Vollbildmodus)</translation></message><message><source>LNG_00772</source><translation>PTZ-Geschwindigkeit (Klick: schneller, Rechtsklick: langsamer)</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>

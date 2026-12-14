@@ -2144,7 +2144,7 @@
             <source>LNG_00187</source>
             <translation>Close rewind view</translation>
         </message>
-    <message><source>LNG_00581</source><translation>RTSP port (%1) unreachable</translation></message><message><source>LNG_00754</source><translation>Live view paused (Archive open)</translation></message></context>
+    <message><source>LNG_00581</source><translation>RTSP port (%1) unreachable</translation></message><message><source>LNG_00754</source><translation>Live view paused (Archive open)</translation></message><message><source>LNG_00771</source><translation>PTZ control (arrow keys move the camera in full screen)</translation></message><message><source>LNG_00772</source><translation>PTZ speed (click: faster, right-click: slower)</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>

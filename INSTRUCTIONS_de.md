@@ -292,6 +292,11 @@ In der unteren rechten Ecke jeder Kamerakachel/jedem Kameraansichtsfenster wird 
      * **Proportionaler Zoom**: Halten Sie die **Umschalttaste** gedrückt, während Sie das Zoomrechteck zeichnen, um zu erzwingen, dass die Auswahl im Seitenverhältnis 16:9 fixiert wird, das streng auf die Grenzen des Ansichtsfensters beschränkt ist.
      * **Schwenken des gezoomten Bildes (Pan Zoom)**: Nach dem Vergrößern können Sie die **mittlere Maustaste (Scrollrad)** gedrückt halten und den Cursor ziehen, um die vergrößerte Ansicht frei um das Videosichtfeld zu schwenken. Dies funktioniert in der Live-Ansicht, im Wiedergabearchiv und im Mini-Player.
    * **Zurücksetzen**: Beim Zoomen ändert das Lupensymbol sein Symbol (roter Rand mit Minuszeichen). Wenn Sie darauf klicken, wird der Zoom sofort zurückgesetzt und Sie kehren zum vollständigen Kamerabild zurück.
+6. **Vier-Pfeil-Symbol (PTZ-Steuerung)**: Wird nur auf Kanälen angezeigt, die der Rekorder als PTZ-fähig meldet (wird automatisch über die ISAPI-Funktionen `PTZCtrlProxy` / `PTZCtrl` erkannt; wenn die Fähigkeit nicht bestimmt werden kann, wird das Symbol trotzdem angezeigt). Wenn Sie darauf klicken, wird ein PTZ-Feld auf dem Bildschirm auf der linken Seite des Ansichtsfensters umgeschaltet:
+   * **Richtungstasten**: Halten Sie einen der acht Pfeile (oben, unten, links, rechts und diagonal) gedrückt, um die Kamera zu bewegen. es stoppt, sobald die Taste losgelassen wird.
+   * **Geschwindigkeit (Mitte)**: Zeigt die PTZ-Geschwindigkeit an (`1–7`, Standard `4`). Ein Linksklick erhöht ihn, ein Rechtsklick verringert ihn.
+   * **+ / −**: Optisches Vergrößern/Verkleinern bei gehaltener Taste.
+   * **Tastatur**: Im Vollbildmodus (oder einem 1x1-Layout) schwenken und neigen die Pfeiltasten die Kamera, während sie gedrückt gehalten werden. Die Bewegung stoppt auch automatisch, wenn Sie den Vollbildmodus verlassen, die Kamera wechseln oder den Fokus verlieren.
 
 ---
 
@@ -490,6 +495,7 @@ Präsentiert eine interaktive Zeitleiste mit dem vollständigen Veröffentlichun
 | **Umschalt + Pfeiltasten** | Wählen Sie mehrere benachbarte Kameraansichtsfenster gleichzeitig aus (wird zum Zusammenführen von Zellen usw. verwendet). |
 | **Strg + N** | Öffnen Sie ein neues, unabhängiges Hilfsfenster. |
 | **+** / **-** | Vergrößern/Verkleinern (PTZ-fähige Hikvision-Kameras). |
+| **Pfeiltasten** (Vollbild / 1x1-Layout) | Schwenken/Neigen von PTZ-fähigen Hikvision-Kameras im gehaltenen Zustand; loslassen, um zu stoppen. |
 | **Umschalt** (Ziehmarke) | Erzwingen Sie, dass die Auswahl des Auswahlrahmens beim interaktiven Zoomen ein Seitenverhältnis von 16:9 einhält. |
 | **Esc** | Vollbildmodus verlassen / aktive Ansichtsfensterauswahl abbrechen. |
 

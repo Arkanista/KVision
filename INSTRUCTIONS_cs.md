@@ -292,6 +292,11 @@ V pravém dolním rohu každé dlaždice/výřezu kamery se po najetí kurzorem 
      * **Proporcionální zoom**: Při kreslení obdélníku zoomu podržte klávesu **Shift**, aby se výběr uzamkl v poměru stran 16:9, přísně omezený na hranice výřezu.
      * **Posouvání zvětšeného obrazu (Pan Zoom)**: Po přiblížení můžete podržet **prostřední tlačítko myši (rolovací kolečko)** a tažením kurzoru volně posouvat zvětšený pohled kolem zorného pole videa. Funguje to v živém zobrazení, v archivu přehrávání a v minipřehrávači.
    * **Resetovat**: Při přiblížení změní ikona lupy svou ikonu (červený okraj se znaménkem mínus). Kliknutím na něj okamžitě resetujete přiblížení a vrátíte se k plnému zobrazení kamery.
+6. **Ikona čtyř šipek (ovládání PTZ)**: Zobrazuje se pouze u kanálů, které rekordér hlásí jako schopné PTZ (zjištěno automaticky prostřednictvím schopností ISAPI `PTZCtrlProxy` / `PTZCtrl`; pokud nelze schopnost určit, ikona se přesto zobrazí). Kliknutím na něj přepnete na obrazovce PTZ pad na levé straně výřezu:
+   * **Směrová tlačítka**: Stisknutím a podržením libovolné z osmi šipek (nahoru, dolů, doleva, doprava a úhlopříčky) můžete kamerou pohybovat; zastaví se, jakmile uvolníte tlačítko.
+   * **Rychlost (uprostřed)**: Zobrazuje rychlost PTZ (`1–7`, výchozí `4`). Kliknutím levým tlačítkem ji zvětšíte, kliknutím pravým tlačítkem snížíte.
+   * **+ / −**: Optický zoom při držení.
+   * **Klávesnice**: V režimu celé obrazovky (nebo rozložení 1x1) posouvají a naklánějí klávesy se šipkami fotoaparát, zatímco je držíte. Pohyb se také automaticky zastaví, když opustíte celou obrazovku, přepnete fotoaparát nebo ztratíte zaostření.
 
 ---
 
@@ -490,6 +495,7 @@ Představuje interaktivní časovou osu zobrazující kompletní historii vydán
 | **Shift + Šipky** | Vyberte více sousedních výřezů kamery současně (používá se pro slučování buněk atd.). |
 | **Ctrl + N** | Otevřete nové, nezávislé pomocné okno. |
 | **+** / **-** | Přiblížit / Oddálit (kamery Hikvision s podporou PTZ). |
+| **Klávesy se šipkami** (celá obrazovka / rozvržení 1x1) | Kamery Hikvision s možností otáčení/naklápění PTZ při držení; uvolnit zastavit. |
 | **Shift** (přetáhněte rámeček) | Vynutit uzamčení výběru výřezu v poměru stran 16:9 během interaktivního přiblížení. |
 | **Esc** | Ukončení režimu celé obrazovky / zrušení aktivního výběru výřezu. |
 

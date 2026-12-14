@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### New Features & Improvements
+* **PTZ Pan / Tilt / Zoom Control**: Added full PTZ control for Hikvision channels, routed through the recorder SDK session (`NET_DVR_PTZControlWithSpeed_Other`) on the existing background PTZ worker thread via the new `HikvisionManager::ptzMove(...)` (pan, tilt, diagonals and optical zoom with speed `1–7`).
+  * **On-screen PTZ Pad**: A new four-arrow overlay button toggles a press-and-hold D-pad (8 directions) with a centre speed selector (left-click faster / right-click slower) and optical zoom `+` / `−` buttons.
+  * **Keyboard Control**: In full screen (or a 1x1 layout) the arrow keys pan / tilt the camera while held.
+  * **Automatic PTZ Detection**: New `HikvisionISAPI::queryPtzCapability(...)` probes `/ISAPI/ContentMgmt/PTZCtrlProxy/channels/<ch>/capabilities` and `/ISAPI/PTZCtrl/channels/<ch>/capabilities` once per channel (cached); PTZ controls are hidden only on channels the recorder explicitly reports as non-PTZ.
+  * **Fail-safe Stop**: Any active movement is stopped when the button / key is released, when leaving full screen, switching the viewport source, losing keyboard focus, or destroying the player.
+
 ## [3.0.4] - 2026-12-10
 
 ### New Features & Improvements

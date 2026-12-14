@@ -46,6 +46,11 @@ public:
     // PTZ zoom control
     Q_INVOKABLE bool ptzZoom(const QString &ip, int port, const QString &username, const QString &password, int channelId, int command, bool stop);
 
+    // PTZ continuous move (pan/tilt/zoom) with speed 1..7, routed through the recorder.
+    // command: TILT_UP(21), TILT_DOWN(22), PAN_LEFT(23), PAN_RIGHT(24), UP_LEFT(25), UP_RIGHT(26),
+    // DOWN_LEFT(27), DOWN_RIGHT(28), ZOOM_IN(11), ZOOM_OUT(12). Send again with stop=true to halt.
+    Q_INVOKABLE bool ptzMove(const QString &ip, int port, const QString &username, const QString &password, int channelId, int command, bool stop, int speed);
+
     // Force I-Frame (main or sub stream) asynchronously for fast startup & seamless switching
     Q_INVOKABLE bool forceIFrame(const QString &ip, int port, const QString &username, const QString &password, int channelId, bool isSubStream = false);
 
@@ -101,6 +106,7 @@ private:
         int channelId = 1;
         int command = 0;
         bool stop = false;
+        int speed = 0; // 0 = SDK default speed (NET_DVR_PTZControl_Other), 1..7 = explicit speed
         bool isKeyFrame = false;
         bool isSubStream = false;
     };

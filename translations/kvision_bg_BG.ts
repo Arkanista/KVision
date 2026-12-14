@@ -2144,7 +2144,7 @@
             <source>LNG_00187</source>
             <translation>Затворете изгледа назад</translation>
         </message>
-    <message><source>LNG_00581</source><translation>RTSP портът (%1) е недостъпен</translation></message><message><source>LNG_00754</source><translation>Прегледът на живо е на пауза (архивът е отворен)</translation></message></context>
+    <message><source>LNG_00581</source><translation>RTSP портът (%1) е недостъпен</translation></message><message><source>LNG_00754</source><translation>Прегледът на живо е на пауза (архивът е отворен)</translation></message><message><source>LNG_00771</source><translation>PTZ контрол (бутони със стрелки преместват камерата на цял екран)</translation></message><message><source>LNG_00772</source><translation>PTZ скорост (щракване: по-бързо, щракване с десен бутон: по-бавно)</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>

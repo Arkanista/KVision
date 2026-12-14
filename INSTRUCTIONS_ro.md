@@ -292,6 +292,11 @@ Fereastra principală a programului afișează fluxul live:
      * **Mărire proporțională**: țineți apăsată tasta **Shift** în timp ce desenați dreptunghiul de zoom pentru a forța selecția să se blocheze într-un raport de aspect de 16:9, strict limitat la limitele ferestrei de vizualizare.
      * **Deplasarea imaginii mărite (Pan Zoom)**: Odată mărit, puteți ține apăsat **butonul din mijloc al mouse-ului (rotița de defilare)** și trageți cursorul pentru a deplasa în mod liber vizualizarea mărită în jurul câmpului vizual video. Aceasta funcționează în vizualizarea Live, Arhiva de redare și Mini-player.
    * **Resetați**: când este mărită, pictograma lupă își schimbă pictograma (chenar roșu cu semnul minus). Făcând clic pe acesta, se resetează imediat zoomul, revenind la fluxul complet al camerei.
+6. **pictogramă cu patru săgeți (control PTZ)**: afișată numai pe canalele pe care reportofonul le raportează ca fiind capabile PTZ (detectată automat prin capabilitățile ISAPI `PTZCtrlProxy` / `PTZCtrl`; dacă capacitatea nu poate fi determinată, pictograma este afișată oricum). Făcând clic pe acesta, se activează un pad PTZ pe ecran în partea stângă a ferestrei de vizualizare:
+   * **Butoane de direcție**: țineți apăsată oricare dintre cele opt săgeți (sus, jos, stânga, dreapta și diagonale) pentru a muta camera; se oprește imediat ce butonul este eliberat.
+   * **Viteză (centru)**: arată viteza PTZ (`1–7`, implicit `4`). Clic-stânga îl mărește, clic dreapta îl micșorează.
+   * **+ / −**: Mărire optic în / mic în timp ce țineți apăsat.
+   * **Tastatură**: pe tot ecranul (sau într-un aspect 1x1), tastele săgeată deplasează și înclină camera în timp ce țin apăsat. De asemenea, mișcarea se oprește automat când părăsiți ecranul complet, comutați camera sau pierdeți focalizarea.
 
 ---
 
@@ -490,6 +495,7 @@ Prezintă o cronologie interactivă care arată istoricul complet al lansărilor
 | **Shift + Tastele săgeți** | Selectați mai multe ferestre adiacente ale camerei simultan (utilizate pentru îmbinarea celulelor etc.). |
 | **Ctrl + N** | Deschideți o nouă fereastră auxiliară independentă. |
 | **+** / **-** | Măriți / Micșorați (camere Hikvision compatibile PTZ). |
+| **Tastele săgeți** (ecran complet / aspect 1x1) | Camerele Hikvision compatibile cu PTZ Pan/înclinare în timp ce sunt ținute; eliberați pentru a opri. |
 | **Shift** (trageți marcajul) | Forțați selecția marcajului să se blocheze într-un raport de aspect 16:9 în timpul zoomului interactiv. |
 | **Esc** | Ieșiți din modul Ecran complet / anulați selecția activă a ferestrei de vizualizare. |
 

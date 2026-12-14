@@ -1064,7 +1064,7 @@
             <source>LNG_00187</source>
             <translation>Закрыть окно перемотки</translation>
         </message>
-    <message><source>LNG_00581</source><translation>Порт RTSP (%1) недоступен</translation></message><message><source>LNG_00754</source><translation>Просмотр в реальном времени приостановлен (архив открыт)</translation></message></context>
+    <message><source>LNG_00581</source><translation>Порт RTSP (%1) недоступен</translation></message><message><source>LNG_00754</source><translation>Просмотр в реальном времени приостановлен (архив открыт)</translation></message><message><source>LNG_00771</source><translation>Управление PTZ (клавиши со стрелками перемещают камеру на весь экран)</translation></message><message><source>LNG_00772</source><translation>Скорость PTZ (щелчок: быстрее, щелчок правой кнопкой мыши: медленнее)</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>

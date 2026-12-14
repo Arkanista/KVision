@@ -292,6 +292,11 @@ Her kamera döşemesinin/görüntü alanının sağ alt köşesinde, fare imleci
      * **Orantılı Yakınlaştırma**: Yakınlaştırma dikdörtgenini çizerken **Shift** tuşunu basılı tutarak seçimi, görünüm alanı sınırlarıyla sıkı bir şekilde sınırlandırılmış 16:9 en boy oranına kilitlemeye zorlayın.
      * **Yakınlaştırılmış Görüntüyü Kaydırma (Pan Zoom)**: Yakınlaştırdıktan sonra, **orta fare düğmesini (kaydırma tekerleği)** basılı tutabilir ve büyütülmüş görünümü video görüş alanı çevresinde serbestçe kaydırmak için imleci sürükleyebilirsiniz. Bu, Canlı görünümde, Oynatma Arşivinde ve Mini oynatıcıda çalışır.
    * **Sıfırla**: Büyüteç simgesi yakınlaştırıldığında simgesini değiştirir (eksi işaretli kırmızı kenarlık). Tıklandığında yakınlaştırma hemen sıfırlanır ve tam kamera yayınına geri dönülür.
+6. **Dört Ok Simgesi (PTZ Kontrolü)**: Yalnızca kaydedicinin PTZ özellikli olarak rapor ettiği kanallarda gösterilir (ISAPI `PTZCtrlProxy` / `PTZCtrl` yetenekleri aracılığıyla otomatik olarak algılanır; yetenek belirlenemezse simge yine de gösterilir). Buna tıklamak, görünüm alanının sol tarafındaki ekrandaki PTZ pedini değiştirir:
+   * **Yön Düğmeleri**: Kamerayı hareket ettirmek için sekiz oktan (yukarı, aşağı, sol, sağ ve çapraz) herhangi birini basılı tutun; düğme bırakıldığı anda durur.
+   * **Hız (orta)**: PTZ hızını gösterir (`1–7`, varsayılan `4`). Sol tıklama onu artırır, sağ tıklama ise azaltır.
+   * **+ / −**: Basılı tutulduğunda optik yakınlaştırma/uzaklaştırma.
+   * **Klavye**: Tam ekranda (veya 1x1 düzende), ok tuşları basılı tutulduğunda kamerayı kaydırır ve eğebilir. Tam ekrandan çıkıldığında, kamera değiştirildiğinde veya odak kaybolduğunda da hareket otomatik olarak durur.
 
 ---
 
@@ -490,6 +495,7 @@ KVision'ın tam sürüm geçmişini, güncellemelerini, hata düzeltmelerini ve 
 | **Üst Karakter + Ok tuşları** | Birden fazla bitişik kamera görüntü portunu aynı anda seçin (hücre birleştirme vb. için kullanılır). |
 | **Ctrl + N** | Yeni, bağımsız bir yardımcı pencere açın. |
 | **+** / **-** | Yakınlaştır / Uzaklaştır (PTZ özellikli Hikvision kameralar). |
+| **Ok tuşları** (tam ekran / 1x1 düzen) | Tutulurken PTZ özellikli Hikvision kameraları yatay/dikey hareket ettirin; durdurmak için bırakın. |
 | **Shift** (işaret çerçevesini sürükleyin) | Etkileşimli yakınlaştırma sırasında kayan yazı seçimini 16:9 en boy oranında kilitlemeye zorlayın. |
 | **Esc** | Tam Ekran modundan çıkın / aktif görünüm alanı seçimini iptal edin. |
 

@@ -2144,7 +2144,7 @@
             <source>LNG_00187</source>
             <translation>Zavřít náhled zpět</translation>
         </message>
-    <message><source>LNG_00581</source><translation>Port RTSP (%1) nedostupný</translation></message><message><source>LNG_00754</source><translation>Živé zobrazení pozastaveno (archiv otevřen)</translation></message></context>
+    <message><source>LNG_00581</source><translation>Port RTSP (%1) nedostupný</translation></message><message><source>LNG_00754</source><translation>Živé zobrazení pozastaveno (archiv otevřen)</translation></message><message><source>LNG_00771</source><translation>Ovládání PTZ (klávesy se šipkami pohybují kamerou na celé obrazovce)</translation></message><message><source>LNG_00772</source><translation>Rychlost PTZ (kliknutí: rychlejší, kliknutí pravým tlačítkem: pomalejší)</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>

@@ -2144,7 +2144,7 @@
             <source>LNG_00187</source>
             <translation>Закрити перегляд назад</translation>
         </message>
-    <message><source>LNG_00581</source><translation>Порт RTSP (%1) недоступний</translation></message><message><source>LNG_00754</source><translation>Live view призупинено (архів відкрито)</translation></message></context>
+    <message><source>LNG_00581</source><translation>Порт RTSP (%1) недоступний</translation></message><message><source>LNG_00754</source><translation>Live view призупинено (архів відкрито)</translation></message><message><source>LNG_00771</source><translation>Керування PTZ (клавіші зі стрілками переміщують камеру на весь екран)</translation></message><message><source>LNG_00772</source><translation>Швидкість PTZ (клацніть: швидше, клацніть правою кнопкою миші: повільніше)</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>

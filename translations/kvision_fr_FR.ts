@@ -2144,7 +2144,7 @@
             <source>LNG_00187</source>
             <translation>Fermer la vue de rembobinage</translation>
         </message>
-    <message><source>LNG_00581</source><translation>Port RTSP (%1) injoignable</translation></message><message><source>LNG_00754</source><translation>Affichage en direct suspendu (archive ouverte)</translation></message></context>
+    <message><source>LNG_00581</source><translation>Port RTSP (%1) injoignable</translation></message><message><source>LNG_00754</source><translation>Affichage en direct suspendu (archive ouverte)</translation></message><message><source>LNG_00771</source><translation>Contrôle PTZ (les touches fléchées déplacent la caméra en plein écran)</translation></message><message><source>LNG_00772</source><translation>Vitesse PTZ (clic : plus rapide, clic droit : plus lent)</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>

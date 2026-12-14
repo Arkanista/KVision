@@ -292,6 +292,11 @@ No canto inferior direito de cada bloco/janela de visualização da câmera, um 
      * **Zoom Proporcional**: Mantenha pressionada a tecla **Shift** enquanto desenha o retângulo de zoom para forçar a seleção a travar em uma proporção de 16:9, estritamente restrita aos limites da janela de visualização.
      * **Deslocamento panorâmico da imagem ampliada (Pan Zoom)**: Depois de aumentar o zoom, você pode manter pressionado o **botão do meio do mouse (roda de rolagem)** e arrastar o cursor para movimentar livremente a visualização ampliada ao redor do campo de visualização do vídeo. Isso funciona na visualização ao vivo, no arquivo de reprodução e no miniplayer.
    * **Redefinir**: Quando ampliado, o ícone da lupa muda de ícone (borda vermelha com um sinal de menos). Clicar nele redefine imediatamente o zoom, retornando à imagem completa da câmera.
+6. **Ícone de quatro setas (controle PTZ)**: Exibido apenas em canais que o gravador relata como compatíveis com PTZ (detectados automaticamente por meio dos recursos ISAPI `PTZCtrlProxy` / `PTZCtrl`; se a capacidade não puder ser determinada, o ícone será exibido mesmo assim). Clicar nele alterna um painel PTZ na tela no lado esquerdo da janela de visualização:
+   * **Botões de direção**: Pressione e segure qualquer uma das oito setas (para cima, para baixo, esquerda, direita e diagonais) para mover a câmera; ele para assim que o botão é liberado.
+   * **Velocidade (centro)**: Mostra a velocidade PTZ (`1–7`, padrão `4`). Clicar com o botão esquerdo aumenta, clicar com o botão direito diminui.
+   * **+ / −**: Aumentar/diminuir o zoom óptico enquanto segurado.
+   * **Teclado**: em tela cheia (ou em um layout 1x1), as teclas de seta movimentam e inclinam a câmera enquanto a seguram. O movimento também para automaticamente ao sair da tela cheia, trocar de câmera ou perder o foco.
 
 ---
 
@@ -490,6 +495,7 @@ Apresenta uma linha do tempo interativa mostrando o histórico completo de lanç
 | **Shift + Teclas de seta** | Selecione múltiplas viewports de câmeras adjacentes simultaneamente (usadas para mesclagem de células, etc.). |
 | **Ctrl + N** | Abra uma nova janela auxiliar independente. |
 | **+** / **-** | Aumentar/diminuir zoom (câmeras Hikvision compatíveis com PTZ). |
+| **Teclas de seta** (tela cheia / layout 1x1) | Câmeras Hikvision com capacidade de panorâmica/inclinação PTZ enquanto seguradas; solte para parar. |
 | **Shift** (arrastar letreiro) | Força a seleção do letreiro para travar uma proporção de 16:9 durante o zoom interativo. |
 | **Esc** | Saia do modo Tela Cheia/cancele a seleção da viewport ativa. |
 

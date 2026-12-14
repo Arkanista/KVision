@@ -2144,7 +2144,7 @@
             <source>LNG_00187</source>
             <translation>Sulje kelausnäkymä</translation>
         </message>
-    <message><source>LNG_00581</source><translation>RTSP-portti (%1) ei tavoitettavissa</translation></message><message><source>LNG_00754</source><translation>Live-näkymä keskeytetty (arkisto auki)</translation></message></context>
+    <message><source>LNG_00581</source><translation>RTSP-portti (%1) ei tavoitettavissa</translation></message><message><source>LNG_00754</source><translation>Live-näkymä keskeytetty (arkisto auki)</translation></message><message><source>LNG_00771</source><translation>PTZ-ohjaus (nuolinäppäimet liikuttavat kameraa koko näytön tilassa)</translation></message><message><source>LNG_00772</source><translation>PTZ-nopeus (napsautus: nopeammin, hiiren kakkospainikkeella: hitaampi)</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>

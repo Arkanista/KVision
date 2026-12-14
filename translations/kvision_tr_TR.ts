@@ -2144,7 +2144,7 @@
             <source>LNG_00187</source>
             <translation>Geri sarma görünümünü kapat</translation>
         </message>
-    <message><source>LNG_00581</source><translation>RTSP portuna (%1) erişilemiyor</translation></message><message><source>LNG_00754</source><translation>Canlı görüntü duraklatıldı (Arşiv açık)</translation></message></context>
+    <message><source>LNG_00581</source><translation>RTSP portuna (%1) erişilemiyor</translation></message><message><source>LNG_00754</source><translation>Canlı görüntü duraklatıldı (Arşiv açık)</translation></message><message><source>LNG_00771</source><translation>PTZ kontrolü (ok tuşları kamerayı tam ekranda hareket ettirir)</translation></message><message><source>LNG_00772</source><translation>PTZ hızı (tıklayın: daha hızlı, sağ tıklayın: daha yavaş)</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>

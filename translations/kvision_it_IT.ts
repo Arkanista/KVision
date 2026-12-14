@@ -2144,7 +2144,7 @@
             <source>LNG_00187</source>
             <translation>Chiudi la vista riavvolgi</translation>
         </message>
-    <message><source>LNG_00581</source><translation>Porta RTSP (%1) irraggiungibile</translation></message><message><source>LNG_00754</source><translation>Visualizzazione live in pausa (Archivio aperto)</translation></message></context>
+    <message><source>LNG_00581</source><translation>Porta RTSP (%1) irraggiungibile</translation></message><message><source>LNG_00754</source><translation>Visualizzazione live in pausa (Archivio aperto)</translation></message><message><source>LNG_00771</source><translation>Controllo PTZ (i tasti freccia spostano la telecamera a schermo intero)</translation></message><message><source>LNG_00772</source><translation>Velocità PTZ (clic: più veloce, clic con il pulsante destro del mouse: più lento)</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>

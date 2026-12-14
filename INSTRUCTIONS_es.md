@@ -292,6 +292,11 @@ En la esquina inferior derecha de cada mosaico/ventana gráfica de la cámara, s
      * **Zoom proporcional**: mantenga presionada la tecla **Mayús** mientras dibuja el rectángulo de zoom para forzar que la selección se bloquee en una relación de aspecto de 16:9, estrictamente restringida a los límites de la ventana gráfica.
      * **Desplazamiento de la imagen ampliada (Pan Zoom)**: una vez ampliado, puede mantener presionado el **botón central del mouse (rueda de desplazamiento)** y arrastrar el cursor para desplazarse libremente por la vista ampliada alrededor del campo de visión del video. Esto funciona en la vista en vivo, el archivo de reproducción y el minirreproductor.
    * **Restablecer**: cuando se hace zoom, el ícono de la lupa cambia de ícono (borde rojo con un signo menos). Al hacer clic en él, se restablece inmediatamente el zoom y se vuelve a la transmisión completa de la cámara.
+6. **Icono de cuatro flechas (control PTZ)**: se muestra solo en los canales que la grabadora informa como compatibles con PTZ (detectados automáticamente a través de las capacidades ISAPI `PTZCtrlProxy` / `PTZCtrl`; si no se puede determinar la capacidad, el icono se muestra de todos modos). Al hacer clic en él, se alterna un panel PTZ en pantalla en el lado izquierdo de la ventana gráfica:
+   * **Botones de dirección**: Mantenga presionada cualquiera de las ocho flechas (arriba, abajo, izquierda, derecha y diagonales) para mover la cámara; se detiene tan pronto como se suelta el botón.
+   * **Velocidad (centro)**: Muestra la velocidad de PTZ (`1–7`, predeterminado `4`). El clic izquierdo lo aumenta, el clic derecho lo disminuye.
+   * **+ / −**: Acercar / alejar el zoom óptico mientras se mantiene presionado.
+   * **Teclado**: en pantalla completa (o en un diseño 1x1), las teclas de flecha desplazan e inclinan la cámara mientras se sostienen. El movimiento también se detiene automáticamente al salir de la pantalla completa, cambiar de cámara o perder el enfoque.
 
 ---
 
@@ -490,6 +495,7 @@ Presenta una línea de tiempo interactiva que muestra el historial completo de l
 | **Mayús + teclas de flecha** | Seleccione varias ventanas de visualización de cámaras adyacentes simultáneamente (utilizadas para fusionar celdas, etc.). |
 | **Ctrl + N** | Abra una nueva ventana auxiliar independiente. |
 | **+** / **-** | Acercar/alejar (cámaras Hikvision con capacidad PTZ). |
+| **teclas de flecha** (pantalla completa / diseño 1x1) | Cámaras Hikvision con capacidad de giro/inclinación PTZ mientras se sostiene; suelte para parar. |
 | **Mayús** (arrastrar marco) | Fuerce la selección de marco para bloquear una relación de aspecto de 16:9 durante el zoom interactivo. |
 | **Esc** | Salga del modo de pantalla completa/cancele la selección de ventana gráfica activa. |
 

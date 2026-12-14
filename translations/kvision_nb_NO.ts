@@ -2144,7 +2144,7 @@
             <source>LNG_00187</source>
             <translation>Lukk tilbakespoling</translation>
         </message>
-    <message><source>LNG_00581</source><translation>RTSP-port (%1) utilgjengelig</translation></message><message><source>LNG_00754</source><translation>Direktevisning satt på pause (arkivet er åpent)</translation></message></context>
+    <message><source>LNG_00581</source><translation>RTSP-port (%1) utilgjengelig</translation></message><message><source>LNG_00754</source><translation>Direktevisning satt på pause (arkivet er åpent)</translation></message><message><source>LNG_00771</source><translation>PTZ-kontroll (piltastene flytter kameraet i fullskjerm)</translation></message><message><source>LNG_00772</source><translation>PTZ-hastighet (klikk: raskere, høyreklikk: langsommere)</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>

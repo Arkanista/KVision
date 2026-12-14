@@ -291,6 +291,11 @@ W prawym dolnym rogu każdego kafelka kamery po najechaniu na niego kursorem mys
      * **Proporcjonalny zoom**: Przytrzymanie klawisza **Shift** w trakcie rysowania prostokąta powiększenia wymusza zablokowanie proporcji zaznaczenia do formatu 16:9, ściśle ograniczonego do obszaru kafelka.
      * **Przesuwanie powiększonego obrazu (Pan Zoom)**: Po przybliżeniu obrazu możesz przytrzymać **środkowy przycisk myszy (kółko przewijania)** i przeciągać kursor, aby swobodnie przesuwać powiększony widok w polu widzenia kamery. Funkcja ta działa w trybie podglądu na żywo, archiwum Playback oraz w mini-odtwarzaczu.
    * **Reset**: Gdy obraz jest przybliżony, ikona lupy zmienia swój wygląd (czerwona obwódka i minus w środku). Kliknięcie jej natychmiast resetuje przybliżenie i przywraca pełen kadr kamery.
+6. **Ikona z czterema strzałkami (sterowanie PTZ)**: Wyświetlana tylko na kanałach, które rejestrator zgłasza jako obsługujące PTZ (wykrywane automatycznie za pomocą funkcji ISAPI `PTZCtrlProxy` / `PTZCtrl`; jeśli nie można określić możliwości, ikona i tak jest wyświetlana). Kliknięcie go przełącza ekranowy panel PTZ po lewej stronie rzutni:
+   * **Przyciski kierunkowe**: Naciśnij i przytrzymaj dowolną z ośmiu strzałek (w górę, w dół, w lewo, w prawo i po przekątnej), aby poruszać kamerą; zatrzymuje się natychmiast po zwolnieniu przycisku.
+   * **Prędkość (w środku)**: Pokazuje prędkość PTZ (`1–7`, domyślnie `4`). Kliknięcie lewym przyciskiem myszy zwiększa tę wartość, kliknięcie prawym przyciskiem myszy ją zmniejsza.
+   * **+ / −**: Zoom optyczny po przytrzymaniu.
+   * **Klawiatura**: Na pełnym ekranie (lub w układzie 1x1) klawisze strzałek przesuwają i pochylają kamerę, gdy są przytrzymywane. Ruch zatrzymuje się również automatycznie po opuszczeniu pełnego ekranu, zmianie aparatu lub utracie ostrości.
 
 ---
 
@@ -487,6 +492,7 @@ Prezentuje interaktywny i uporządkowany rejestr historycznych oraz bieżących 
 | **Shift + Strzałki** | Zaznaczanie wielu sąsiadujących kafelków kamer jednocześnie (używane m.in. do scalania komórek). |
 | **Ctrl + N** | Otwarcie nowego, niezależnego okna pomocniczego (Auxiliary Window). |
 | **+** / **-** | Zbliżenie / Oddalenie (kamery Hikvision obsługujące PTZ). |
+| **Klawisze strzałek** (pełny ekran / układ 1x1) | Kamery Hikvision obsługujące obrót/pochylenie PTZ, gdy są trzymane; zwolnij, aby zatrzymać. |
 | **Shift** (podczas zaznaczania) | Wymusza proporcje zaznaczenia 16:9 podczas interaktywnego przybliżania (lupy). |
 | **Esc** | Wyjście z trybu pełnoekranowego / anulowanie aktywnego zaznaczenia kafelka. |
 

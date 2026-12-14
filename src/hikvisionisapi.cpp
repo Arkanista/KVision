@@ -1913,6 +1913,101 @@ void HikvisionISAPI::queryRecordTimeSpanViaIsapiFallback(const QVariantMap &reco
     connect(reply, &QNetworkReply::finished, this, &HikvisionISAPI::onReplyFinished);
 }
 
+// ---------------------------------------------------------------------------
+// PTZ capability probe
+// 1) /ISAPI/ContentMgmt/PTZCtrlProxy/channels/<ch>/capabilities  (NVR proxy to an IP channel)
+// 2) /ISAPI/PTZCtrl/channels/<ch>/capabilities                   (camera / DVR native PTZ)
+// Supported if either returns a PTZChannelCap document. Not supported only if both
+// explicitly refuse (HTTP 400/403/404 or "notSupport"); anything else stays unknown.
+// ---------------------------------------------------------------------------
+static QString ptzCapabilityKey(const QString &ip, int channelId)
+{
+    return QStringLiteral("%1#%2").arg(HikvisionManager::sanitizeHost(ip)).arg(channelId);
+}
+
+int HikvisionISAPI::ptzCapability(const QString &recorderIp, int channelId) const
+{
+    return m_ptzCapabilityCache.value(ptzCapabilityKey(recorderIp, channelId), -2);
+}
+
+void HikvisionISAPI::queryPtzCapability(const QVariantMap &recorderInfo, int channelId)
+{
+    const QString rawIp = recorderInfo.value(QStringLiteral("ip")).toString();
+    if (HikvisionManager::sanitizeHost(rawIp).isEmpty() || channelId <= 0) {
+        return;
+    }
+    const QString key = ptzCapabilityKey(rawIp, channelId);
+    if (m_ptzCapabilityCache.contains(key)) {
+        emit ptzCapabilityReady(rawIp, channelId, m_ptzCapabilityCache.value(key));
+        return;
+    }
+    if (m_ptzCapabilityInFlight.contains(key)) {
+        return;
+    }
+    m_ptzCapabilityInFlight.insert(key);
+    sendPtzCapabilityProbe(recorderInfo, channelId, true, PtzProbeResult::Unknown);
+}
+
+void HikvisionISAPI::sendPtzCapabilityProbe(const QVariantMap &recorderInfo, int channelId, bool proxyEndpoint, PtzProbeResult proxyResult)
+{
+    const QString rawIp = recorderInfo.value(QStringLiteral("ip")).toString();
+    const QString ip = HikvisionManager::sanitizeHost(rawIp);
+    const QString key = ptzCapabilityKey(rawIp, channelId);
+    int port = recorderInfo.value(QStringLiteral("httpPort"), 80).toInt();
+    if (port <= 0) port = 80;
+
+    const QString scheme = (port == 443 || port == 8443) ? QStringLiteral("https") : QStringLiteral("http");
+    const QString hostStr = ip.contains(QLatin1Char(':')) ? QStringLiteral("[%1]").arg(ip) : ip;
+    const QString path = proxyEndpoint
+        ? QStringLiteral("/ISAPI/ContentMgmt/PTZCtrlProxy/channels/%1/capabilities").arg(channelId)
+        : QStringLiteral("/ISAPI/PTZCtrl/channels/%1/capabilities").arg(channelId);
+    QNetworkRequest request(QUrl(QStringLiteral("%1://%2:%3%4").arg(scheme, hostStr).arg(port).arg(path)));
+    request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
+
+    QNetworkReply *reply = m_netManager->get(request);
+    reply->setProperty("username", recorderInfo.value(QStringLiteral("username")).toString());
+    reply->setProperty("password", recorderInfo.value(QStringLiteral("password")).toString());
+
+    QTimer *timeoutTimer = new QTimer(reply);
+    timeoutTimer->setSingleShot(true);
+    connect(timeoutTimer, &QTimer::timeout, reply, [reply]() {
+        if (reply->isRunning()) {
+            reply->abort();
+        }
+    });
+    timeoutTimer->start(recorderInfo.value(QStringLiteral("remoteRecorder"), false).toBool() ? 8000 : 4500);
+
+    connect(reply, &QNetworkReply::finished, this, [this, reply, recorderInfo, rawIp, key, channelId, proxyEndpoint, proxyResult]() {
+        reply->deleteLater();
+        const int httpStatus = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+        const QByteArray body = reply->readAll();
+
+        PtzProbeResult result = PtzProbeResult::Unknown;
+        if (httpStatus == 200 && body.contains("PTZChannelCap")) {
+            result = PtzProbeResult::Supported;
+        } else if (httpStatus == 400 || httpStatus == 403 || httpStatus == 404 || body.contains("notSupport")) {
+            result = PtzProbeResult::NotSupported;
+        }
+
+        if (result == PtzProbeResult::Supported) {
+            finishPtzCapabilityProbe(rawIp, key, channelId, 1);
+        } else if (proxyEndpoint) {
+            sendPtzCapabilityProbe(recorderInfo, channelId, false, result);
+        } else {
+            const bool bothRefused = (proxyResult == PtzProbeResult::NotSupported && result == PtzProbeResult::NotSupported);
+            finishPtzCapabilityProbe(rawIp, key, channelId, bothRefused ? 0 : -1);
+        }
+    });
+}
+
+void HikvisionISAPI::finishPtzCapabilityProbe(const QString &rawIp, const QString &cacheKey, int channelId, int state)
+{
+    m_ptzCapabilityInFlight.remove(cacheKey);
+    m_ptzCapabilityCache.insert(cacheKey, state);
+    qDebug() << "[ISAPI] PTZ capability for" << cacheKey << "=" << state;
+    emit ptzCapabilityReady(rawIp, channelId, state);
+}
+
 void HikvisionISAPI::cancelAllSearches()
 {
     qDebug() << "[ISAPI] cancelAllSearches called. Cancelling" << m_sessions.size() << "active search sessions.";

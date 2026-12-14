@@ -292,6 +292,11 @@ Az egyes kameralapok/nézeti ablakok jobb alsó sarkában egy vezérlőpult jele
      * **Arányos nagyítás**: Tartsa lenyomva a **Shift** billentyűt a nagyítási téglalap rajzolása közben, hogy a kijelölést 16:9-es képarányra kényszerítse, szigorúan a nézetablak határaihoz kötötten.
      * **A nagyított kép pásztázása (Pan Zoom)**: A nagyítás után tartsa lenyomva a **középső egérgombot (görgőt)**, és húzza a kurzort a nagyított nézet szabadon pásztázásához a videó látómezője körül. Ez élő nézetben, lejátszási archívumban és minilejátszóban működik.
    * **Visszaállítás**: Nagyításkor a nagyító ikon megváltoztatja az ikonját (piros keret mínuszjellel). Ha rákattint, azonnal visszaállítja a nagyítást, és visszatér a teljes kamera feedhez.
+6. **Négynyíl ikon (PTZ-vezérlés)**: Csak azokon a csatornákon jelenik meg, amelyekről a felvevő PTZ-képesként jelez (automatikusan észlelve az ISAPI `PTZCtrlProxy` / `PTZCtrl` képességein keresztül; ha a képesség nem határozható meg, az ikon egyébként is látható). Ha rákattint, átvált a képernyőn a PTZ pad a nézetablak bal oldalán:
+   * **Iránygombok**: Nyomja meg és tartsa lenyomva a nyolc nyíl (fel, le, balra, jobbra és átlós) bármelyikét a kamera mozgatásához; a gomb elengedésekor azonnal leáll.
+   * **Sebesség (középen)**: A PTZ sebességet mutatja (`1–7`, alapértelmezett `4`). A bal kattintás növeli, a jobb kattintás csökkenti.
+   * **+ / −**: Optikai nagyítás/kicsinyítés nyomva tartás közben.
+   * **Billentyűzet**: Teljes képernyőn (vagy 1x1-es elrendezésben) a nyílbillentyűk pásztázzák és döntik a kamerát, miközben lenyomva tartják. A mozgás a teljes képernyő elhagyásakor, a kamera váltásakor vagy a fókusz elvesztésekor is automatikusan leáll.
 
 ---
 
@@ -490,6 +495,7 @@ Interaktív idővonalat mutat be, amely megmutatja a KVision teljes kiadási el�
 | **Shift + nyílbillentyűk** | Válasszon ki egyszerre több szomszédos kameranézeti ablakot (cellaegyesítéshez stb.). |
 | **Ctrl + N** | Nyisson meg egy új, független segédablakot. |
 | **+** / **-** | Nagyítás / Kicsinyítés (PTZ-képes Hikvision kamerák). |
+| **Nyilak** (teljes képernyő / 1x1 elrendezés) | Pásztázás/döntés PTZ-képes Hikvision kamerák kézben tartva; engedje el, hogy megálljon. |
 | **Shift** (húzó kijelölő) | Kényszerítse a kijelölőt, hogy rögzítse a 16:9-es képarányt az interaktív zoom során. |
 | **Esc** | Lépjen ki a teljes képernyős módból / törölje az aktív nézetablak kiválasztását. |
 

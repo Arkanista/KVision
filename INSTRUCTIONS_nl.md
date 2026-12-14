@@ -292,6 +292,11 @@ In de rechterbenedenhoek van elke camerategel/viewport wordt een bedieningspanee
      * **Proportionele zoom**: Houd de **Shift**-toets ingedrukt terwijl u de zoomrechthoek tekent om de selectie te dwingen te vergrendelen in een beeldverhouding van 16:9, strikt beperkt tot de grenzen van de viewport.
      * **Het ingezoomde beeld pannen (Pan Zoom)**: Eenmaal ingezoomd, kunt u de **middelste muisknop (scrollwiel)** ingedrukt houden en de cursor slepen om de vergrote weergave vrij rond het videobeeldveld te pannen. Dit werkt in Live View, het Afspeelarchief en de Minispeler.
    * **Resetten**: wanneer er wordt ingezoomd, verandert het vergrootglaspictogram van pictogram (rode rand met een minteken). Als u erop klikt, wordt de zoom onmiddellijk opnieuw ingesteld en keert u terug naar de volledige camerafeed.
+6. **Pictogram met vier pijlen (PTZ-bediening)**: Wordt alleen weergegeven op kanalen waarvan de recorder meldt dat ze geschikt zijn voor PTZ (automatisch gedetecteerd via ISAPI `PTZCtrlProxy`/`PTZCtrl`-mogelijkheden; als de mogelijkheid niet kan worden bepaald, wordt het pictogram toch weergegeven). Als u erop klikt, wordt er een PTZ-pad op het scherm aan de linkerkant van de viewport weergegeven:
+   * **Richtingsknoppen**: Houd een van de acht pijlen (omhoog, omlaag, links, rechts en diagonalen) ingedrukt om de camera te bewegen; het stopt zodra de knop wordt losgelaten.
+   * **Snelheid (midden)**: Toont de PTZ-snelheid (`1–7`, standaard `4`). Als u met de linkermuisknop klikt, wordt deze vergroot, als u met de rechtermuisknop klikt, wordt deze kleiner.
+   * **+ / −**: Optische zoom in/uit terwijl ingedrukt.
+   * **Toetsenbord**: op volledig scherm (of in een 1x1-indeling) pannen en kantelen de pijltoetsen de camera terwijl ze worden vastgehouden. De beweging stopt ook automatisch bij het verlaten van het volledige scherm, het wisselen van camera of het verliezen van de focus.
 
 ---
 
@@ -490,6 +495,7 @@ Presenteert een interactieve tijdlijn die de volledige releasegeschiedenis, upda
 | **Shift + pijltjestoetsen** | Selecteer meerdere aangrenzende cameravensters tegelijk (gebruikt voor het samenvoegen van cellen, enz.). |
 | **Ctrl + N** | Open een nieuw, onafhankelijk hulpvenster. |
 | **+** / **-** | Inzoomen / Uitzoomen (PTZ-compatibele Hikvision-camera's). |
+| **Pijltjestoetsen** (volledig scherm / 1x1-indeling) | Pan/tilt PTZ-compatibele Hikvision-camera's terwijl deze worden vastgehouden; loslaten om te stoppen. |
 | **Shift** (selectiekader slepen) | Forceer selectiekader om een ​​beeldverhouding van 16:9 vast te leggen tijdens interactief zoomen. |
 | **Esc** | Verlaat de modus Volledig scherm / annuleer actieve viewport-selectie. |
 

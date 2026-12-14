@@ -2162,7 +2162,7 @@
             <source>LNG_00187</source>
             <translation>Zamknij podgląd wstecz</translation>
         </message>
-    <message><source>LNG_00581</source><translation>Port RTSP (%1) niedostępny</translation></message><message><source>LNG_00754</source><translation>Podgląd na żywo wstrzymany (otwarte Archiwum)</translation></message></context>
+    <message><source>LNG_00581</source><translation>Port RTSP (%1) niedostępny</translation></message><message><source>LNG_00754</source><translation>Podgląd na żywo wstrzymany (otwarte Archiwum)</translation></message><message><source>LNG_00771</source><translation>Sterowanie PTZ (strzałki poruszają kamerą na pełnym ekranie)</translation></message><message><source>LNG_00772</source><translation>Prędkość PTZ (kliknięcie: szybciej, prawy przycisk: wolniej)</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>

@@ -2144,7 +2144,7 @@
             <source>LNG_00187</source>
             <translation>Κλείσιμο προβολής προς τα πίσω</translation>
         </message>
-    <message><source>LNG_00581</source><translation>Η θύρα RTSP (%1) δεν είναι προσβάσιμη</translation></message><message><source>LNG_00754</source><translation>Η ζωντανή προβολή τέθηκε σε παύση (Αρχείο ανοιχτό)</translation></message></context>
+    <message><source>LNG_00581</source><translation>Η θύρα RTSP (%1) δεν είναι προσβάσιμη</translation></message><message><source>LNG_00754</source><translation>Η ζωντανή προβολή τέθηκε σε παύση (Αρχείο ανοιχτό)</translation></message><message><source>LNG_00771</source><translation>Έλεγχος PTZ (τα πλήκτρα βέλους μετακινούν την κάμερα σε πλήρη οθόνη)</translation></message><message><source>LNG_00772</source><translation>Ταχύτητα PTZ (κλικ: πιο γρήγορα, δεξί κλικ: πιο αργά)</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>

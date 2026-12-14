@@ -84,6 +84,12 @@ public:
     Q_INVOKABLE void cancelAllSearches();
     Q_INVOKABLE void clearMotionStatusCache(const QString &recorderIp = QString(), int channelId = -1);
 
+    // PTZ capability probe (cached per recorder/channel for the lifetime of the app).
+    // State: 1 = PTZ supported, 0 = recorder explicitly reports no PTZ, -1 = unknown (probe failed),
+    // -2 = not probed yet. Callers should only hide PTZ controls for state 0.
+    Q_INVOKABLE int ptzCapability(const QString &recorderIp, int channelId) const;
+    Q_INVOKABLE void queryPtzCapability(const QVariantMap &recorderInfo, int channelId);
+
 signals:
     void searchFinished(const QString &recorderIp, int channelId, const QDateTime &startTime, const QVariantList &segments);
     void searchFailed(const QString &recorderIp, int channelId, const QDateTime &startTime, const QString &error);
@@ -93,6 +99,7 @@ signals:
     void recorderClockOffsetReady(const QString &recorderIp, qint64 offsetMs, bool success);
     void monthAvailabilityFinished(const QString &recorderIp, int channelId, int year, int month, const QVariantList &daysWithRecords, bool success);
     void recordTimeSpanFinished(const QString &recorderIp, int channelId, qint64 earliestMs, qint64 latestMs, bool success);
+    void ptzCapabilityReady(const QString &recorderIp, int channelId, int state);
 
 private slots:
     void onAuthenticationRequired(QNetworkReply *reply, QAuthenticator *authenticator);
@@ -107,6 +114,9 @@ private:
     void searchViaSdkFallback(const HikvisionSearchSession &session, const QString &fallbackReason);
     void queryRecordTimeSpanViaIsapiFallback(const QVariantMap &recorderInfo, int channelId);
     void queryRecorderClockOffsetViaIsapiFallback(const QVariantMap &recorderInfo, const QString &rawIp, const QString &cleanIp);
+    enum class PtzProbeResult { Supported, NotSupported, Unknown };
+    void sendPtzCapabilityProbe(const QVariantMap &recorderInfo, int channelId, bool proxyEndpoint, PtzProbeResult proxyResult);
+    void finishPtzCapabilityProbe(const QString &rawIp, const QString &cacheKey, int channelId, int state);
     MotionChannelState getCachedMotionState(const QString &chanKey);
     void setCachedMotionState(const QString &chanKey, MotionChannelState state);
 
@@ -122,6 +132,8 @@ private:
     mutable std::mutex m_clockOffsetMutex;
     QHash<QString, ClockOffsetCacheEntry> m_clockOffsetCache;
     QSet<QString> m_clockOffsetInFlight;
+    QHash<QString, int> m_ptzCapabilityCache;
+    QSet<QString> m_ptzCapabilityInFlight;
 
     std::atomic<uint64_t> m_cancelGen{0};
     QList<QThread*> m_sdkSearchThreads;

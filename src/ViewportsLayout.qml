@@ -615,7 +615,13 @@ FocusScope {
                             fullScreen = false;
                         }
                     }
-                    onActiveFocusChanged: d2.setCurrentIndex("activeFocusIndex", activeFocus)
+                    onActiveFocusChanged: {
+                        d2.setCurrentIndex("activeFocusIndex", activeFocus);
+                        // A key release is never delivered once focus moves away: stop any keyboard-driven PTZ move
+                        if (!activeFocus && viewport.player && viewport.player.ptzActiveCommand !== 0) {
+                            viewport.player.ptzStop();
+                        }
+                    }
                     onSelectedChanged: {
                         if (!selected) {
                             cursorColumnOffset = 0;
@@ -635,6 +641,16 @@ FocusScope {
                             event.text.toUpperCase() === qsTr(fullScreenKey)) {
                             fullScreen = (root.size.width > 1 || root.size.height > 1) ? !fullScreen : false;
                             d.selectionReset();
+                        }
+
+                        // PTZ: arrow keys pan/tilt the camera when it is shown alone (full screen or 1x1 layout)
+                        var ptzKeyCommand = d2.ptzCommandForKey(event.key);
+                        if (ptzKeyCommand !== 0 && d2.ptzKeysActive) {
+                            if (!event.isAutoRepeat) {
+                                viewport.player.ptzStart(ptzKeyCommand);
+                            }
+                            event.accepted = true;
+                            return;
                         }
 
                         function keyNavigationHandler(keyNavigationCallback) {
@@ -754,6 +770,11 @@ FocusScope {
                         if (event.isAutoRepeat) {
                             return;
                         }
+                        if (d2.ptzCommandForKey(event.key) !== 0 && viewport.player && viewport.player.ptzActiveCommand !== 0) {
+                            viewport.player.ptzStop();
+                            event.accepted = true;
+                            return;
+                        }
                         if (event.key === Qt.Key_Plus || event.key === Qt.Key_Equal || event.text === "+") {
                             if (viewport.player && viewport.player.recorderIp !== "") {
                                 HikvisionManager.ptzZoom(viewport.player.recorderIp, viewport.player.recorderPort, viewport.player.username, viewport.player.password, viewport.player.channelId, 11, true);
@@ -769,6 +790,19 @@ FocusScope {
 
                     QtObject {
                         id: d2
+
+                        readonly property bool ptzKeysActive: !!viewport.player && viewport.player.ptzAvailable &&
+                                                              (viewport.fullScreen || (root.size.width === 1 && root.size.height === 1))
+
+                        function ptzCommandForKey(key) {
+                            switch (key) {
+                            case Qt.Key_Up:    return 21; // TILT_UP
+                            case Qt.Key_Down:  return 22; // TILT_DOWN
+                            case Qt.Key_Left:  return 23; // PAN_LEFT
+                            case Qt.Key_Right: return 24; // PAN_RIGHT
+                            }
+                            return 0;
+                        }
 
                         property bool selected: d.selectionContains(model.index)
 

@@ -2144,7 +2144,7 @@
             <source>LNG_00187</source>
             <translation>Cerrar vista de rebobinado</translation>
         </message>
-    <message><source>LNG_00581</source><translation>Puerto RTSP (%1) inaccesible</translation></message><message><source>LNG_00754</source><translation>Vista en vivo pausada (Archivo abierto)</translation></message></context>
+    <message><source>LNG_00581</source><translation>Puerto RTSP (%1) inaccesible</translation></message><message><source>LNG_00754</source><translation>Vista en vivo pausada (Archivo abierto)</translation></message><message><source>LNG_00771</source><translation>Control PTZ (las teclas de flecha mueven la cámara en pantalla completa)</translation></message><message><source>LNG_00772</source><translation>Velocidad PTZ (clic: más rápido, clic derecho: más lento)</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>

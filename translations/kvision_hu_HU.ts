@@ -2144,7 +2144,7 @@
             <source>LNG_00187</source>
             <translation>Visszatekerési nézet bezárása</translation>
         </message>
-    <message><source>LNG_00581</source><translation>RTSP-port (%1) elérhetetlen</translation></message><message><source>LNG_00754</source><translation>Élő nézet szünetel (archívum nyitva)</translation></message></context>
+    <message><source>LNG_00581</source><translation>RTSP-port (%1) elérhetetlen</translation></message><message><source>LNG_00754</source><translation>Élő nézet szünetel (archívum nyitva)</translation></message><message><source>LNG_00771</source><translation>PTZ vezérlés (a nyílbillentyűk mozgatják a kamerát teljes képernyőn)</translation></message><message><source>LNG_00772</source><translation>PTZ sebesség (kattintás: gyorsabb, jobb klikk: lassabb)</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>

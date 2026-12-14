@@ -95,6 +95,62 @@ FocusScope {
     property string password: ""
     property int channelId: 1
 
+    // --- PTZ (pan/tilt/zoom) control, routed through the recorder via HikvisionManager.ptzMove ---
+    readonly property bool canPtz: isHikvision && recorderIp !== "" && !isDemoViewport && !isQuickPlayback
+    // Result of HikvisionISAPI.queryPtzCapability: 1 PTZ, 0 no PTZ, -1 unknown, -2 not probed yet.
+    // Controls are hidden only when the recorder explicitly reports that the channel has no PTZ.
+    property int ptzCapabilityState: -2
+    readonly property bool ptzAvailable: canPtz && ptzCapabilityState !== 0
+    property bool ptzMode: false
+    property int ptzSpeed: 4          // SDK speed 1..7
+    property int ptzActiveCommand: 0  // command currently moving, 0 = idle
+
+    function ptzStart(command) {
+        if (!ptzAvailable) return;
+        if (ptzActiveCommand !== 0 && ptzActiveCommand !== command) ptzStop();
+        ptzActiveCommand = command;
+        HikvisionManager.ptzMove(recorderIp, sdkPort || recorderPort || 8000, username, password, channelId, command, false, ptzSpeed);
+    }
+
+    function ptzStop() {
+        if (ptzActiveCommand === 0) return;
+        var cmd = ptzActiveCommand;
+        ptzActiveCommand = 0;
+        HikvisionManager.ptzMove(recorderIp, sdkPort || recorderPort || 8000, username, password, channelId, cmd, true, ptzSpeed);
+    }
+
+    onIsFullScreenChanged: ptzStop()
+    onPtzAvailableChanged: if (!ptzAvailable) { ptzStop(); ptzMode = false; }
+
+    function refreshPtzCapability() {
+        if (!canPtz) {
+            ptzCapabilityState = -2;
+            return;
+        }
+        ptzCapabilityState = HikvisionISAPI.ptzCapability(recorderIp, channelId);
+        if (ptzCapabilityState === -2) {
+            HikvisionISAPI.queryPtzCapability({
+                "ip": recorderIp,
+                "httpPort": httpPort || 80,
+                "username": username,
+                "password": password,
+                "remoteRecorder": isRemoteRecorder
+            }, channelId);
+        }
+    }
+    onCanPtzChanged: Qt.callLater(refreshPtzCapability)
+    onRecorderIpChanged: Qt.callLater(refreshPtzCapability)
+    onChannelIdChanged: Qt.callLater(refreshPtzCapability)
+
+    Connections {
+        target: HikvisionISAPI
+        function onPtzCapabilityReady(readyIp, readyChannelId, state) {
+            if (root.canPtz && readyChannelId === root.channelId) {
+                root.ptzCapabilityState = HikvisionISAPI.ptzCapability(root.recorderIp, root.channelId);
+            }
+        }
+    }
+
     property bool isZoomed: false
     property bool isZoomSelectionMode: false
     property real zoomX: 0
@@ -502,6 +558,7 @@ FocusScope {
     }
     
     onSourceChanged: {
+        ptzStop(); // stop any PTZ move on the previous camera before re-parsing the URI
         parseUri(source);
         Qt.callLater(updateSource);
     }
@@ -937,6 +994,7 @@ FocusScope {
     }
 
     Component.onDestruction: {
+        ptzStop();
         if (Qt.application.arguments.indexOf("--debug-memory") !== -1) {
             console.log("[MEM-TRACK] Destroyed Player.qml component (index: " + index + ")");
         }
@@ -1694,6 +1752,7 @@ FocusScope {
                             (playbackBadge.visible && playbackMouseAreaBtn.containsMouse) ||
                             oneToOneMouseAreaBtn.containsMouse ||
                             zoomMouseAreaBtn.containsMouse ||
+                            (ptzBadge.visible && ptzMouseAreaBtn.containsMouse) ||
                             (volumeControl.visible && (muteMouseArea.containsMouse || sliderMouseArea.containsMouse || maxVolMouseArea.containsMouse || volumeSlider.pressed));
             }
 
@@ -2065,6 +2124,51 @@ FocusScope {
                 }
 
                 Control {
+                    id: ptzBadge
+
+                    implicitWidth: 24
+                    implicitHeight: 24
+                    padding: 4
+                    visible: root.ptzAvailable
+
+                    background: Rectangle {
+                        radius: 12
+                        color: root.ptzMode ?
+                            (ptzMouseAreaBtn.pressed ? "#4400f5d4" : (ptzMouseAreaBtn.containsMouse ? "#3300f5d4" : "#2200f5d4")) :
+                            (ptzMouseAreaBtn.pressed ? "#4a5560" : (ptzMouseAreaBtn.containsMouse ? "#3a4550" : "#cc121214"))
+                        border.color: root.ptzMode ? "#cc00f5d4" :
+                            ((ptzMouseAreaBtn.containsMouse || ptzMouseAreaBtn.pressed) ? "#cc8898a6" : "#802a3540")
+                        border.width: 1
+                    }
+
+                    // Four-way arrows icon
+                    contentItem: Image {
+                        sourceSize: Qt.size(32, 32)
+                        fillMode: Image.PreserveAspectFit
+                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
+                                ((root.ptzMode || ptzMouseAreaBtn.containsMouse) ? "%2300f5d4" : "%23ffffff") +
+                                "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='5 9 2 12 5 15'></polyline><polyline points='9 5 12 2 15 5'></polyline><polyline points='15 19 12 22 9 19'></polyline><polyline points='19 9 22 12 19 15'></polyline><line x1='2' y1='12' x2='22' y2='12'></line><line x1='12' y1='2' x2='12' y2='22'></line></svg>"
+                    }
+
+                    MouseArea {
+                        id: ptzMouseAreaBtn
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onContainsMouseChanged: playerHoverArea.updateHoverState()
+                        onClicked: {
+                            root.ptzStop();
+                            root.ptzMode = !root.ptzMode;
+                        }
+                    }
+
+                    ToolTip.delay: Compact.toolTipDelay
+                    ToolTip.timeout: Compact.toolTipTimeout
+                    ToolTip.visible: ptzMouseAreaBtn.containsMouse
+                    ToolTip.text: qsTr("LNG_00771")
+                }
+
+                Control {
                     id: zoomBadge
 
                     implicitWidth: 24
@@ -2126,6 +2230,154 @@ FocusScope {
                     ToolTip.timeout: Compact.toolTipTimeout
                     ToolTip.visible: zoomMouseAreaBtn.containsMouse
                     ToolTip.text: root.isZoomed ? qsTr("LNG_00153") : (root.isZoomSelectionMode ? qsTr("LNG_00190") : qsTr("LNG_00189"))
+                }
+            }
+        }
+
+        // --- PTZ D-PAD OVERLAY (press and hold to move, release to stop) ---
+        Item {
+            id: ptzPad
+            visible: root.ptzAvailable && root.ptzMode
+            width: 132
+            height: 132
+            anchors {
+                left: parent.left
+                leftMargin: 10
+                verticalCenter: parent.verticalCenter
+            }
+            z: 50
+
+            readonly property string arrowSvg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 15 12 9 18 15'></polyline></svg>"
+
+            Rectangle {
+                anchors.fill: parent
+                radius: width / 2
+                color: "#88121214"
+                border.color: "#802a3540"
+                border.width: 1
+            }
+
+            Repeater {
+                // command, x, y, rotation
+                model: [
+                    { cmd: 21, x: 44, y: 4,  rot: 0   },  // TILT_UP
+                    { cmd: 24, x: 84, y: 44, rot: 90  },  // PAN_RIGHT
+                    { cmd: 22, x: 44, y: 84, rot: 180 },  // TILT_DOWN
+                    { cmd: 23, x: 4,  y: 44, rot: 270 },  // PAN_LEFT
+                    { cmd: 25, x: 14, y: 14, rot: 315 },  // UP_LEFT
+                    { cmd: 26, x: 74, y: 14, rot: 45  },  // UP_RIGHT
+                    { cmd: 28, x: 74, y: 74, rot: 135 },  // DOWN_RIGHT
+                    { cmd: 27, x: 14, y: 74, rot: 225 }   // DOWN_LEFT
+                ]
+                delegate: Rectangle {
+                    readonly property bool diagonal: modelData.rot % 90 !== 0
+                    x: modelData.x
+                    y: modelData.y
+                    width: 44
+                    height: 44
+                    radius: width / 2
+                    color: padArea.pressed ? "#5500f5d4" : (padArea.containsMouse ? "#3a4550" : "transparent")
+                    border.color: padArea.pressed || padArea.containsMouse ? "#cc00f5d4" : "transparent"
+                    border.width: 1
+                    opacity: diagonal ? 0.75 : 1.0
+
+                    Image {
+                        anchors.centerIn: parent
+                        width: diagonal ? 16 : 22
+                        height: width
+                        sourceSize: Qt.size(32, 32)
+                        source: ptzPad.arrowSvg
+                        rotation: modelData.rot
+                    }
+
+                    MouseArea {
+                        id: padArea
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        preventStealing: true
+                        onPressed: root.ptzStart(modelData.cmd)
+                        onReleased: root.ptzStop()
+                        onCanceled: root.ptzStop()
+                    }
+                }
+            }
+
+            // Center: speed selector (click = faster, right click = slower)
+            Rectangle {
+                anchors.centerIn: parent
+                width: 36
+                height: 36
+                radius: 18
+                color: speedArea.containsMouse ? "#3a4550" : "#cc121214"
+                border.color: "#cc8898a6"
+                border.width: 1
+
+                Text {
+                    anchors.centerIn: parent
+                    text: root.ptzSpeed
+                    color: "#00f5d4"
+                    font.bold: true
+                    font.pixelSize: 14
+                }
+
+                MouseArea {
+                    id: speedArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    acceptedButtons: Qt.LeftButton | Qt.RightButton
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        if (mouse.button === Qt.RightButton) {
+                            root.ptzSpeed = Math.max(1, root.ptzSpeed - 1);
+                        } else {
+                            root.ptzSpeed = root.ptzSpeed >= 7 ? 1 : root.ptzSpeed + 1;
+                        }
+                    }
+                }
+
+                ToolTip.delay: Compact.toolTipDelay
+                ToolTip.timeout: Compact.toolTipTimeout
+                ToolTip.visible: speedArea.containsMouse
+                ToolTip.text: qsTr("LNG_00772")
+            }
+
+            // Optical zoom buttons under the pad
+            Row {
+                anchors.top: parent.bottom
+                anchors.topMargin: 6
+                anchors.horizontalCenter: parent.horizontalCenter
+                spacing: 10
+
+                Repeater {
+                    model: [ { cmd: 11, label: "+" }, { cmd: 12, label: "−" } ]
+                    delegate: Rectangle {
+                        width: 34
+                        height: 28
+                        radius: 14
+                        color: zoomPadArea.pressed ? "#5500f5d4" : (zoomPadArea.containsMouse ? "#3a4550" : "#cc121214")
+                        border.color: zoomPadArea.pressed || zoomPadArea.containsMouse ? "#cc00f5d4" : "#802a3540"
+                        border.width: 1
+
+                        Text {
+                            anchors.centerIn: parent
+                            text: modelData.label
+                            color: "#ffffff"
+                            font.bold: true
+                            font.pixelSize: 16
+                        }
+
+                        MouseArea {
+                            id: zoomPadArea
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            preventStealing: true
+                            onPressed: root.ptzStart(modelData.cmd)
+                            onReleased: root.ptzStop()
+                            onCanceled: root.ptzStop()
+                        }
+                    }
                 }
             }
         }

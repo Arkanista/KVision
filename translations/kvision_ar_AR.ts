@@ -2144,7 +2144,7 @@
             <source>LNG_00187</source>
             <translation>إغلاق عرض الترجيع</translation>
         </message>
-    <message><source>LNG_00581</source><translation>منفذ RTSP (%1) غير متاح</translation></message><message><source>LNG_00754</source><translation>تم إيقاف العرض المباشر مؤقتًا (الأرشيف مفتوح)</translation></message></context>
+    <message><source>LNG_00581</source><translation>منفذ RTSP (%1) غير متاح</translation></message><message><source>LNG_00754</source><translation>تم إيقاف العرض المباشر مؤقتًا (الأرشيف مفتوح)</translation></message><message><source>LNG_00771</source><translation>التحكم في PTZ (مفاتيح الأسهم تحرك الكاميرا في وضع ملء الشاشة)</translation></message><message><source>LNG_00772</source><translation>سرعة PTZ (انقر: أسرع، انقر بزر الماوس الأيمن: أبطأ)</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>

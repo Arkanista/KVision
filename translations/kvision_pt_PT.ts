@@ -2144,7 +2144,7 @@
             <source>LNG_00187</source>
             <translation>Fechar visualização de retrocesso</translation>
         </message>
-    <message><source>LNG_00581</source><translation>Porta RTSP (%1) inacessível</translation></message><message><source>LNG_00754</source><translation>Visualização ao vivo pausada (arquivo aberto)</translation></message></context>
+    <message><source>LNG_00581</source><translation>Porta RTSP (%1) inacessível</translation></message><message><source>LNG_00754</source><translation>Visualização ao vivo pausada (arquivo aberto)</translation></message><message><source>LNG_00771</source><translation>Controle PTZ (as teclas de seta movem a câmera em tela cheia)</translation></message><message><source>LNG_00772</source><translation>Velocidade PTZ (clique: mais rápido, clique com o botão direito: mais lento)</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>

@@ -292,6 +292,11 @@ Dans le coin inférieur droit de chaque vignette/fenêtre de caméra, un panneau
      * **Zoom proportionnel** : maintenez la touche **Maj** enfoncée tout en dessinant le rectangle de zoom pour forcer la sélection à se verrouiller dans un rapport hauteur/largeur 16:9, strictement limité aux limites de la fenêtre d'affichage.
      * **Panoramique de l'image zoomée (Pan Zoom)** : une fois le zoom avant effectué, vous pouvez maintenir enfoncé le **bouton central de la souris (molette de défilement)** et faire glisser le curseur pour déplacer librement la vue agrandie autour du champ de vision vidéo. Cela fonctionne dans l'affichage en direct, l'archive de lecture et le mini-lecteur.
    * **Réinitialiser** : lors d'un zoom, l'icône en forme de loupe change d'icône (bordure rouge avec un signe moins). En cliquant dessus, vous réinitialisez immédiatement le zoom et revenez au flux complet de la caméra.
+6. **Icône à quatre flèches (contrôle PTZ)** : affichée uniquement sur les canaux que l'enregistreur signale comme étant compatibles PTZ (détectés automatiquement via les capacités ISAPI `PTZCtrlProxy` / `PTZCtrl` ; si la capacité ne peut pas être déterminée, l'icône s'affiche quand même). En cliquant dessus, vous faites basculer un pavé PTZ à l'écran sur le côté gauche de la fenêtre :
+   * **Boutons de direction** : appuyez et maintenez l'une des huit flèches (haut, bas, gauche, droite et diagonales) pour déplacer la caméra ; il s'arrête dès que le bouton est relâché.
+   * **Vitesse (centre)** : affiche la vitesse PTZ (`1–7`, par défaut `4`). Le clic gauche l'augmente, le clic droit le diminue.
+   * **+ / −** : Zoom avant/arrière optique lorsque vous maintenez cette touche enfoncée.
+   * **Clavier** : en plein écran (ou en disposition 1 x 1), les touches fléchées effectuent un panoramique et une inclinaison de la caméra lorsqu'elles sont maintenues enfoncées. Le mouvement s'arrête également automatiquement lorsque vous quittez le plein écran, changez de caméra ou perdez la mise au point.
 
 ---
 
@@ -490,6 +495,7 @@ Présente une chronologie interactive montrant l'historique complet des versions
 | **Maj + Flèches** | Sélectionnez simultanément plusieurs fenêtres de caméra adjacentes (utilisées pour la fusion de cellules, etc.). |
 | **Ctrl + N** | Ouvrez une nouvelle fenêtre auxiliaire indépendante. |
 | **+** / **-** | Zoom avant/Zoom arrière (caméras Hikvision compatibles PTZ). |
+| **Touches fléchées** (plein écran / mise en page 1x1) | Caméras Hikvision panoramiques/inclinables compatibles PTZ lorsqu'elles sont tenues ; relâchez pour arrêter. |
 | **Maj** (faire glisser le rectangle de sélection) | Forcez la sélection du rectangle de sélection à verrouiller le format d'image 16:9 pendant le zoom interactif. |
 | **Échap** | Quittez le mode Plein écran / annulez la sélection de fenêtre active. |
 

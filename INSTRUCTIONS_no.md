@@ -292,6 +292,11 @@ I nedre høyre hjørne av hver kameraflis/visningsport vises et kontrollpanel me
      * **Proportional zoom**: Hold nede **Shift**-tasten mens du tegner zoomrektangelet for å tvinge valget til å låse seg til et sideforhold på 16:9, strengt begrenset til visningsportens grenser.
      * **Panorere det zoomede bildet (panoreringszoom)**: Når du har zoomet inn, kan du holde nede **midtmuseknappen (rullehjul)** og dra markøren for å fritt panorere den forstørrede visningen rundt videoens synsfelt. Dette fungerer i Live View, Playback Archive og Mini-spilleren.
    * **Tilbakestill**: Når du zoomer inn, endrer forstørrelsesglassikonet sitt ikon (rød kant med et minustegn). Ved å klikke på den tilbakestilles zoomen umiddelbart, og går tilbake til hele kamerafeeden.
+6. **Fire-pilikon (PTZ-kontroll)**: Vises bare på kanaler som opptakeren rapporterer som PTZ-kompatible (oppdaget automatisk via ISAPI `PTZCtrlProxy` / `PTZCtrl`-funksjoner; hvis funksjonen ikke kan bestemmes, vises ikonet uansett). Ved å klikke på den veksler du en PTZ-pute på skjermen på venstre side av visningsporten:
+   * **Retningsknapper**: Trykk og hold en av de åtte pilene (opp, ned, venstre, høyre og diagonaler) for å flytte kameraet; den stopper så snart knappen slippes.
+   * **Hastighet (senter)**: Viser PTZ-hastigheten (`1–7`, standard `4`). Venstreklikk øker den, høyreklikk reduserer den.
+   * **+ / −**: Optisk zoom inn/ut mens den holdes.
+   * **Tastatur**: I fullskjerm (eller et 1x1-oppsett) panorerer og vipper piltastene kameraet mens de holdes. Bevegelsen stopper også automatisk når du forlater fullskjerm, bytter kamera eller mister fokus.
 
 ---
 
@@ -490,6 +495,7 @@ Presenterer en interaktiv tidslinje som viser hele utgivelseshistorikken, oppdat
 | **Shift + piltastene** | Velg flere tilstøtende kameravisningsporter samtidig (brukes til cellesammenslåing osv.). |
 | **Ctrl + N** | Åpne et nytt, uavhengig tilleggsvindu. |
 | **+** / **-** | Zoom inn / Zoom ut (PTZ-kompatible Hikvision-kameraer). |
+| **Piltastene** (fullskjerm / 1x1 layout) | Pan/tilt PTZ-kompatible Hikvision-kameraer mens de holdes; slipp for å stoppe. |
 | **Shift** (dra markeringsramme) | Tving markeringsvalg til å låse i et 16:9 sideforhold under interaktiv zoom. |
 | **Esc** | Avslutt fullskjermmodus / avbryt aktivt valg av visningsport. |
 

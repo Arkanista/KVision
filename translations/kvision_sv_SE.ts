@@ -2144,7 +2144,7 @@
             <source>LNG_00187</source>
             <translation>Stäng bakåtspolningsvy</translation>
         </message>
-    <message><source>LNG_00581</source><translation>RTSP-port (%1) kan inte nås</translation></message><message><source>LNG_00754</source><translation>Livevisning pausad (arkivet öppet)</translation></message></context>
+    <message><source>LNG_00581</source><translation>RTSP-port (%1) kan inte nås</translation></message><message><source>LNG_00754</source><translation>Livevisning pausad (arkivet öppet)</translation></message><message><source>LNG_00771</source><translation>PTZ-kontroll (piltangenter flyttar kameran i helskärm)</translation></message><message><source>LNG_00772</source><translation>PTZ-hastighet (klicka: snabbare, högerklicka: långsammare)</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>

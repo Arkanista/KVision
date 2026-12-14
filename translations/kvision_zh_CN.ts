@@ -2144,7 +2144,7 @@
             <source>LNG_00187</source>
             <translation>关闭回退视图</translation>
         </message>
-    <message><source>LNG_00581</source><translation>RTSP 端口（%1）不可达</translation></message><message><source>LNG_00754</source><translation>实时查看已暂停（存档打开）</translation></message></context>
+    <message><source>LNG_00581</source><translation>RTSP 端口（%1）不可达</translation></message><message><source>LNG_00754</source><translation>实时查看已暂停（存档打开）</translation></message><message><source>LNG_00771</source><translation>PTZ控制（方向键全屏移动摄像机）</translation></message><message><source>LNG_00772</source><translation>云台速度（点击：加快，右键：减慢）</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>

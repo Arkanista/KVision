@@ -2144,7 +2144,7 @@
             <source>LNG_00187</source>
             <translation>Închideți vizualizarea înapoi</translation>
         </message>
-    <message><source>LNG_00581</source><translation>Port RTSP (%1) inaccesibil</translation></message><message><source>LNG_00754</source><translation>Vizualizare live întreruptă (Arhivă deschisă)</translation></message></context>
+    <message><source>LNG_00581</source><translation>Port RTSP (%1) inaccesibil</translation></message><message><source>LNG_00754</source><translation>Vizualizare live întreruptă (Arhivă deschisă)</translation></message><message><source>LNG_00771</source><translation>Control PTZ (tastele săgeți mișcă camera pe ecran complet)</translation></message><message><source>LNG_00772</source><translation>Viteza PTZ (clic: mai rapid, clic dreapta: mai lent)</translation></message></context>
     <context>
         <name>RootWindow</name>
         <message>
