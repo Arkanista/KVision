@@ -90,6 +90,16 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="3.1.0" date="2026-12-15">
+      <description>
+        <ul>
+          <li>Added Hikvision PTZ pan/tilt/zoom control (#19) with 8-direction movement, speed control (1-7), optical zoom, a responsive draggable on-screen D-pad, and fail-safe stop</li>
+          <li>Added arrow-key PTZ navigation (full screen, 1x1, or open PTZ pad), unified +/- optical zoom with zoom-only camera fallback, and keyboard focus retention fixes</li>
+          <li>Added automatic per-HTTP-port ISAPI PTZ capability detection, per-recorder and per-camera PTZ disable toggles, fixed toolbar icon aspect ratios, and enlarged camera tiles</li>
+          <li>Added interactive Demo Mode (--demo) virtual PTZ simulation across 6 outdoor channels with live P/T/Zoom telemetry</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.0.4" date="2026-12-10">
       <description>
         <ul>

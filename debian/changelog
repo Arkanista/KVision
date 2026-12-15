@@ -1,3 +1,12 @@
+kvision (3.1.0-1) unstable; urgency=medium
+
+  * Add Hikvision PTZ pan/tilt/zoom control (#19) via NET_DVR_PTZControlWithSpeed_Other (8 directions, speed 1-7, optical zoom) with a responsive, draggable on-screen D-pad (double-click to reset) and fail-safe movement stop
+  * Add keyboard PTZ arrow controls in full screen, 1x1 layout, or whenever the PTZ pad is open (Esc closes it), unified +/- optical zoom with zoom-only camera fallback, TopBar/overlay focus retention fixes, and --verbose [PTZ] diagnostics
+  * Add automatic per-HTTP-port ISAPI PTZ capability detection (with cache invalidation on recorder changes), per-recorder and per-camera PTZ disable toggles in NvrSettingsPanel and NvrCamerasWindow, fixed action icon aspect ratios, and enlarged camera tiles
+  * Add interactive Demo Mode (--demo) virtual PTZ simulation across 6 outdoor channels with a viewport-badge-scaled P/T/Zoom telemetry readout
+
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Tue, 15 Dec 2026 18:00:00 +0100
+
 kvision (3.0.4-1) unstable; urgency=medium
 
   * Add per-channel and bulk enable/disable controls (with Show disabled filter and Select/deselect all) in NvrCamerasWindow (#18)

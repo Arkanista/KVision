@@ -1,3 +1,9 @@
+3.1.0
+  * Added Hikvision PTZ pan/tilt/zoom control (#19) with a responsive, draggable 8-direction D-pad, speed selector (1-7), optical zoom, and fail-safe movement stop
+  * Added arrow-key PTZ navigation (full screen, 1x1, or open PTZ pad), unified +/- optical zoom with zoom-only camera fallback, focus retention fixes, and --verbose [PTZ] logging
+  * Added automatic per-HTTP-port ISAPI PTZ detection, per-recorder and per-camera PTZ disable toggles, fixed vertical icon stretching, and enlarged NvrCamerasWindow camera tiles
+  * Added interactive Demo Mode (--demo) virtual PTZ simulation across 6 outdoor channels with live P/T/Zoom telemetry readout
+
 3.0.4
   * Added per-channel and bulk enable/disable controls in the Recorder Cameras window (#18)
   * Filtered disabled channels out of Archive Playback sidebar (and retention/motion queries), Camera Search, thumbnail generation, Add All, and NVR preset grids while preserving customName/disabled across re-discovery

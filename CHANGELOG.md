@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [3.1.0] - 2026-12-15
 
 ### New Features & Improvements
 * **PTZ Pan / Tilt / Zoom Control (#19)**: Added full PTZ control for Hikvision channels, routed through the recorder SDK session (`NET_DVR_PTZControlWithSpeed_Other`) on the existing background PTZ worker thread via the new `HikvisionManager::ptzMove(...)` (pan, tilt, diagonals and optical zoom with speed `1–7`).
