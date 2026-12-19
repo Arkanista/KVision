@@ -2404,6 +2404,48 @@ FocusScope {
                 }
             }
 
+            // Corner close button (mirrors the drag handle on the right side) - stops movement and hides the PTZ pad
+            Rectangle {
+                id: ptzCloseButton
+                x: ptzWheel.x + ptzWheel.width - width
+                y: ptzWheel.y
+                z: 5
+                width: 20
+                height: 20
+                radius: 10
+                color: closePadArea.pressed ? "#55ff3333" : (closePadArea.containsMouse ? "#3a4550" : "#cc121214")
+                border.color: closePadArea.pressed || closePadArea.containsMouse ? "#ccff3333" : "#802a3540"
+                border.width: 1
+
+                Image {
+                    anchors.centerIn: parent
+                    width: 10
+                    height: 10
+                    sourceSize: Qt.size(24, 24)
+                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
+                            ((closePadArea.pressed || closePadArea.containsMouse) ? "%23ff3333" : "%23ffffff") +
+                            "' stroke-width='3' stroke-linecap='round'><line x1='5' y1='5' x2='19' y2='19'></line><line x1='19' y1='5' x2='5' y2='19'></line></svg>"
+                }
+
+                MouseArea {
+                    id: closePadArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    preventStealing: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        root.ptzStop();
+                        root.ptzMode = false;
+                        root.requestViewportFocus();
+                    }
+                }
+
+                ToolTip.delay: Compact.toolTipDelay
+                ToolTip.timeout: Compact.toolTipTimeout
+                ToolTip.visible: closePadArea.containsMouse
+                ToolTip.text: qsTr("LNG_00100")
+            }
+
             Item {
                 id: ptzWheel
                 width: 132

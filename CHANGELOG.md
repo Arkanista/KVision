@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.1.1] - 2026-12-19
+
+### New Features & Improvements
+* **PTZ Pad Close Button**: Added a circular close (`×`) button in the top-right corner of the on-screen PTZ pad, mirroring the existing drag handle on the left. Clicking it stops any active movement, hides the pad, and returns keyboard focus to the viewport; it moves and scales together with the pad and shows a localized *Close* tooltip.
+
 ## [3.1.0] - 2026-12-15
 
 ### New Features & Improvements

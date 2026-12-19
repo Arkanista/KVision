@@ -1,3 +1,6 @@
+3.1.1
+  * Added a close (x) button to the top-right corner of the on-screen PTZ pad, mirroring the drag handle
+
 3.1.0
   * Added Hikvision PTZ pan/tilt/zoom control (#19) with a responsive, draggable 8-direction D-pad, speed selector (1-7), optical zoom, and fail-safe movement stop
   * Added arrow-key PTZ navigation (full screen, 1x1, or open PTZ pad), unified +/- optical zoom with zoom-only camera fallback, focus retention fixes, and --verbose [PTZ] logging

@@ -1,3 +1,9 @@
+kvision (3.1.1-1) unstable; urgency=medium
+
+  * Add a close (x) button to the top-right corner of the on-screen PTZ pad, mirroring the drag handle; it stops movement, hides the pad, and restores viewport keyboard focus
+
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Sat, 19 Dec 2026 19:40:00 +0100
+
 kvision (3.1.0-1) unstable; urgency=medium
 
   * Add Hikvision PTZ pan/tilt/zoom control (#19) via NET_DVR_PTZControlWithSpeed_Other (8 directions, speed 1-7, optical zoom) with a responsive, draggable on-screen D-pad (double-click to reset) and fail-safe movement stop
