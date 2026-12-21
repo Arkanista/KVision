@@ -63,6 +63,10 @@ jobs:
           trap 'rm -rf "$verification_dir"' EXIT
           cd "$verification_dir"
           "${appimage[0]}" --appimage-extract >/dev/null
+          test ! -e "$PWD/squashfs-root/usr/lib/libcrypto.so.1.1"
+          test ! -e "$PWD/squashfs-root/usr/lib/libssl.so.1.1"
+          test -f "$PWD/squashfs-root/usr/lib/hik-openssl/libcrypto.so.1.1"
+          test -f "$PWD/squashfs-root/usr/lib/hik-openssl/libssl.so.1.1"
           LD_LIBRARY_PATH="$PWD/squashfs-root/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
             python3 "$test_script" "$PWD/squashfs-root/usr/bin/ffmpeg"
 

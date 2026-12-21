@@ -153,6 +153,9 @@ fi
 # Find Hikvision SDK directory inside AppDir (e.g. usr/lib/x86_64-linux-gnu/kvision)
 HIK_SDK_APPDIR="$(find "$APPDIR/usr" -type d -name kvision -print -quit || true)"
 if [ -n "$HIK_SDK_APPDIR" ]; then
+    if [ -f "$HIK_SDK_APPDIR/hik-openssl/libssl.so.1.1" ]; then
+        patchelf --set-rpath "\$ORIGIN" "$HIK_SDK_APPDIR/hik-openssl/libssl.so.1.1"
+    fi
     # Mirror SDK libs & HCNetSDKCom into usr/lib so bundled RPATH '$ORIGIN/../lib' works directly
     cp -a "$HIK_SDK_APPDIR/"* "$APPDIR/usr/lib/" 2>/dev/null || true
 fi
@@ -204,6 +207,8 @@ BUILT_APPIMAGE="$OUTPUT"
     "${EXTRA_EXEC_ARGS[@]}" \
     -d "$DESKTOP_FILE" \
     -i "$ICON_FILE" \
+    --exclude-library="libcrypto.so.1.1" \
+    --exclude-library="libssl.so.1.1" \
     --plugin qt \
     --output appimage
 
