@@ -19,20 +19,35 @@ struct AVCodecContext;
 struct AVFrame;
 struct SwsContext;
 
-// Worker that runs on a background thread to fetch a single RTSP frame
+// Worker that runs on a background thread to fetch a single RTSP or Hikvision SDK frame
 class ThumbnailFetchWorker : public QObject
 {
     Q_OBJECT
 
 public:
     explicit ThumbnailFetchWorker(QObject *parent = nullptr);
+    ~ThumbnailFetchWorker() override;
 
 public slots:
     void fetchFrame(const QString &rtspUrl, const QString &cacheKey, int timeoutMs);
+    void fetchFrameSdk(const QString &ip, int port, const QString &username, const QString &password,
+                       const QString &streamKey, int channelId, const QString &cacheKey, int timeoutMs);
+    void releaseCachedSdkSession();
 
 signals:
     void frameFetched(const QString &cacheKey, const QImage &image);
     void fetchFailed(const QString &cacheKey);
+
+private:
+    QString m_cachedIp;
+    int m_cachedPort = 8000;
+    QString m_cachedUser;
+    QString m_cachedPass;
+    qint64 m_cachedUserId = -1;
+    int m_cachedIpChanNum = 0;
+    int m_cachedChanNum = 0;
+    int m_cachedStartDChan = 33;
+    int m_cachedStartChan = 1;
 };
 
 // Main provider that orchestrates sequential thumbnail fetching
@@ -62,8 +77,11 @@ signals:
     void thumbnailProgress(const QString &ip, int completed, int total);
     void thumbnailFinished(const QString &ip);
 
-    // Internal signal to dispatch work to the worker thread
+    // Internal signals to dispatch work to the worker thread
     void startFetch(const QString &rtspUrl, const QString &cacheKey, int timeoutMs);
+    void startFetchSdk(const QString &ip, int port, const QString &username, const QString &password,
+                       const QString &streamKey, int channelId, const QString &cacheKey, int timeoutMs);
+    void releaseSdkSession();
 
 private slots:
     void onFrameFetched(const QString &cacheKey, const QImage &image);
@@ -74,7 +92,14 @@ private:
     struct FetchRequest {
         QString rtspUrl;
         QString cacheKey;
-        int timeoutMs;
+        int timeoutMs = 8000;
+        bool useSdk = false;
+        QString sdkIp;
+        int sdkPort = 8000;
+        QString sdkUsername;
+        QString sdkPassword;
+        QString sdkStreamKey;
+        int channelId = 0;
     };
 
     struct JobProgress {

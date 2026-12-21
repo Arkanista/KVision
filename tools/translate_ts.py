@@ -145,9 +145,30 @@ def detect_qml_contexts(src_dir: Path | None = None) -> dict[str, list[str]]:
                 text = path.read_text(encoding="utf-8", errors="ignore")
             except OSError:
                 continue
-            ctx_name = path.stem
-            for match in re.finditer(r'qsTr\(\s*"(LNG_[A-Za-z0-9_]+)"\s*\)', text):
-                mapping.setdefault(match.group(1), set()).add(ctx_name)
+            if ext == "*.qml":
+                ctx_name = path.stem
+                for match in re.finditer(r'qsTr\(\s*"(LNG_[A-Za-z0-9_]+)"\s*\)', text):
+                    mapping.setdefault(match.group(1), set()).add(ctx_name)
+            else:
+                # Explicit ClassName::tr("LNG_...")
+                for match in re.finditer(r'(\w+)::tr\(\s*"(LNG_[A-Za-z0-9_]+)"\s*\)', text):
+                    mapping.setdefault(match.group(2), set()).add(match.group(1))
+                # Bare tr("LNG_...") -> sibling .h class inheriting QObject/etc.
+                h_path = path.with_suffix(".h")
+                cpp_classes: list[str] = []
+                if h_path.exists():
+                    try:
+                        h_text = h_path.read_text(encoding="utf-8", errors="ignore")
+                        cpp_classes = re.findall(r"\bclass\s+(\w+)\s*:", h_text)
+                    except OSError:
+                        pass
+                if cpp_classes:
+                    for match in re.finditer(r'(?<!::)\btr\(\s*"(LNG_[A-Za-z0-9_]+)"\s*\)', text):
+                        for cls in cpp_classes:
+                            mapping.setdefault(match.group(1), set()).add(cls)
+                # Also catch qsTr(...) if ever used inside .cpp
+                for match in re.finditer(r'qsTr\(\s*"(LNG_[A-Za-z0-9_]+)"\s*\)', text):
+                    mapping.setdefault(match.group(1), set()).add(path.stem)
     return {k: sorted(v) for k, v in mapping.items()}
 
 
@@ -263,11 +284,47 @@ def main() -> None:
     parser.add_argument("--pl", help="Polish text for --id (optional; uses Google Translate if omitted)")
     parser.add_argument("--context", help="Comma-separated Qt <context> name(s) for --id (auto-detected from src/ if omitted)")
     parser.add_argument("--json", help="Path to JSON file containing list of {id, en, pl?, contexts?} objects")
-    parser.add_argument("--sync-keys", help="Comma-separated existing key IDs to propagate into detected QML contexts without re-translating")
+    parser.add_argument("--sync-keys", help="Comma-separated existing key IDs to propagate into detected QML/C++ contexts without re-translating")
+    parser.add_argument("--sync-contexts", action="store_true", help="Sync all missing (context, LNG_XXXXX) entries detected across src/ without re-translating")
     parser.add_argument("--compile", action="store_true", help="Run lrelease translations/*.ts after updating")
     args = parser.parse_args()
 
     detected_contexts = detect_qml_contexts()
+    if args.sync_contexts:
+        # Only update keys that are missing from at least one detected context, plus clean orphan LNG_00815/00816/00826
+        orphan_cleanup = {"LNG_00815", "LNG_00816", "LNG_00826"}
+        keys_to_sync: set[str] = set()
+        for ts_path in sorted(TRANS_DIR.glob("*.ts")):
+            tree = ET.parse(ts_path)
+            root = tree.getroot()
+            present: dict[str, set[str]] = {}
+            for ctx in root.findall("context"):
+                name_el = ctx.find("name")
+                cname = name_el.text if name_el is not None and name_el.text else ""
+                for msg in ctx.findall("message"):
+                    src = msg.find("source")
+                    if src is not None and src.text:
+                        present.setdefault(src.text, set()).add(cname)
+            for key, req_ctxs in detected_contexts.items():
+                if not set(req_ctxs).issubset(present.get(key, set())):
+                    keys_to_sync.add(key)
+            for ok in orphan_cleanup:
+                if "AuxiliaryLimitWarning" in present.get(ok, set()) and "AuxiliaryLimitWarning" not in detected_contexts.get(ok, []):
+                    keys_to_sync.add(ok)
+        if keys_to_sync:
+            sorted_keys = sorted(keys_to_sync)
+            print(f"Syncing {len(sorted_keys)} keys with context mismatches: {', '.join(sorted_keys)}")
+            for ts_path in sorted(TRANS_DIR.glob("*.ts")):
+                n = sync_existing_keys_contexts(ts_path, sorted_keys, detected_contexts)
+                print(f"Synced {n} key contexts in {ts_path.name}")
+        else:
+            print("All .ts files already have all detected contexts.")
+        if args.compile and not args.sync_keys and not args.json and not (args.id and args.en):
+            ts_files = sorted(str(p) for p in TRANS_DIR.glob("*.ts"))
+            subprocess.run(["lrelease", *ts_files], check=True)
+            print("Compiled .qm files with lrelease.")
+        if not args.sync_keys and not args.json and not (args.id and args.en):
+            return
     if args.sync_keys:
         sync_keys = [k.strip() for k in args.sync_keys.split(",") if k.strip()]
         for ts_path in sorted(TRANS_DIR.glob("*.ts")):
@@ -287,7 +344,7 @@ def main() -> None:
         explicit_ctx = [c.strip() for c in args.context.split(",") if c.strip()] if args.context else None
         items = [{"id": args.id, "en": args.en, "pl": args.pl, "contexts": explicit_ctx}]
     else:
-        parser.error("Provide either --json, --sync-keys, or both --id and --en")
+        parser.error("Provide --sync-contexts, --sync-keys, --json, or both --id and --en")
 
     key_contexts: dict[str, list[str]] = {}
     for item in items:

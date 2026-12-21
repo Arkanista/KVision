@@ -13,6 +13,8 @@ finish-args:
   - --device=dri
   - --filesystem=xdg-videos
   - --filesystem=xdg-pictures
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --talk-name=org.freedesktop.PowerManagement
 
 modules:
   - name: ffmpeg

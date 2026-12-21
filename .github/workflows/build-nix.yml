@@ -73,7 +73,7 @@ jobs:
           echo "$LDD_BIN" | grep -q "/lib/kvision/libPlayCtrl.so"
 
           echo "[*] Checking bundled Hikvision SDK libraries with Nix dynamic linker..."
-          for so in ./result/lib/kvision/*.so* ./result/lib/kvision/HCNetSDKCom/*.so*; do
+          for so in ./result/lib/kvision/*.so* ./result/lib/kvision/HCNetSDKCom/*.so* ./result/lib/kvision/hik-openssl/*.so*; do
             [ -f "$so" ] || continue
             LDD_SO="$(LD_TRACE_LOADED_OBJECTS=1 "$NIX_INTERP" "$so")"
             if echo "$LDD_SO" | grep -q "not found"; then

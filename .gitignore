@@ -72,3 +72,7 @@ dist/
 headless_app.log
 /packaging/arch/pkg/
 /packaging/arch/src/
+
+# Python bytecode
+__pycache__/
+*.pyc

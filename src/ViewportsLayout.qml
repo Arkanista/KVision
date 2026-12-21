@@ -130,6 +130,11 @@ FocusScope {
                 return vItem ? vItem.ignoreGlobalAVFormatOptions : false;
             });
 
+            player.viewportVideoFillMode = Qt.binding(function() {
+                var vItem = root.model.get(index);
+                return vItem ? (vItem.videoFillMode || "") : "";
+            });
+
             player.source = Qt.binding(function() {
                 var vItem = root.model.get(index);
                 if (!vItem) return "";
@@ -240,6 +245,7 @@ FocusScope {
                 player.color = "black";
                 player.volume = 0;
                 player.avOptions = ({});
+                player.viewportVideoFillMode = "";
                 player.source = "";
                 player.isSubStream = false;
                 player.scale = 1.0;
@@ -565,6 +571,7 @@ FocusScope {
                     readonly property alias volume: d2.volume
                     readonly property alias avFormatOptions: d2.avFormatOptions
                     readonly property alias streamMode: d2.streamMode
+                    readonly property alias videoFillMode: d2.videoFillMode
 
                     readonly property alias topIndex: d2.topIndex
                     readonly property alias rightIndex: d2.rightIndex
@@ -890,6 +897,7 @@ FocusScope {
                         property real volume: model.volume
                         property var avFormatOptions: model.avFormatOptions
                         property int streamMode: model.streamMode
+                        property string videoFillMode: model.videoFillMode || ""
 
                         onSecondaryUrlChanged: secondaryUrlFailed = false
 
@@ -1253,6 +1261,7 @@ FocusScope {
                         
                         onClosed: {
                             streamSubMenu.close();
+                            videoFillSubMenu.close();
                             mergeSubMenu.close();
                             addCameraSubMenu.close();
                             d.previewTopLeftIndex = -1;
@@ -1324,6 +1333,7 @@ FocusScope {
                                 hoverEnabled: true
                                 onEntered: {
                                     streamSubMenu.close();
+                                    videoFillSubMenu.close();
                                     mergeSubMenu.close();
                                     addCameraSubMenu.close();
                                 }
@@ -1387,6 +1397,7 @@ FocusScope {
                                 hoverEnabled: true
                                 onEntered: {
                                     streamSubMenu.close();
+                                    videoFillSubMenu.close();
                                     mergeSubMenu.close();
                                     if (addCameraMenuItem.itemEnabled) {
                                         addCameraSubMenu.popup(addCameraMenuItem, addCameraMenuItem.width, 0);
@@ -1395,6 +1406,7 @@ FocusScope {
                                 onClicked: {
                                     if (!addCameraMenuItem.itemEnabled) return;
                                     streamSubMenu.close();
+                                    videoFillSubMenu.close();
                                     mergeSubMenu.close();
                                     addCameraSubMenu.popup(addCameraMenuItem, addCameraMenuItem.width, 0);
                                 }
@@ -1445,6 +1457,7 @@ FocusScope {
                                 anchors.fill: parent
                                 hoverEnabled: true
                                 onEntered: {
+                                    videoFillSubMenu.close();
                                     mergeSubMenu.close();
                                     addCameraSubMenu.close();
                                     if (streamSelectMenuItem.itemEnabled) {
@@ -1454,6 +1467,64 @@ FocusScope {
                                 onClicked: {
                                     if (!streamSelectMenuItem.itemEnabled) return;
                                     streamSubMenu.popup(streamSelectMenuItem, streamSelectMenuItem.width, 0);
+                                }
+                            }
+                        }
+
+                        Rectangle {
+                            id: videoFillMenuItem
+                            width: 165
+                            height: 32
+                            radius: 4
+                            visible: generalSettings.enableVideoFillMenu
+                            readonly property bool itemEnabled: model.url !== ""
+                            readonly property bool hovered: videoFillMouseArea.containsMouse
+                            color: (itemEnabled && hovered) ? "#2a3540" : "transparent"
+                            border.color: (itemEnabled && hovered) ? "#00f5d4" : "transparent"
+                            border.width: 1
+
+                            RowLayout {
+                                anchors.fill: parent
+                                anchors.leftMargin: 12
+                                anchors.rightMargin: 8
+                                spacing: 8
+                                Image {
+                                    Layout.preferredWidth: 13
+                                    Layout.preferredHeight: 13
+                                    source: contextMenu.menuIconSvg("<rect x='2' y='4' width='20' height='16' rx='2'/><polyline points='15 8 18 8 18 11'/><polyline points='9 16 6 16 6 13'/>", videoFillMenuItem.itemEnabled ? (videoFillMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896")
+                                }
+                                Text {
+                                    Layout.fillWidth: true
+                                    text: qsTr("LNG_00813")
+                                    font { pixelSize: 11; bold: true }
+                                    color: videoFillMenuItem.itemEnabled ? (videoFillMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896"
+                                    horizontalAlignment: Text.AlignLeft
+                                    verticalAlignment: Text.AlignVCenter
+                                }
+                                Text {
+                                    text: "▶"
+                                    font { pixelSize: 9; bold: true }
+                                    color: videoFillMenuItem.itemEnabled ? (videoFillMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896"
+                                    horizontalAlignment: Text.AlignRight
+                                    verticalAlignment: Text.AlignVCenter
+                                }
+                            }
+
+                            MouseArea {
+                                id: videoFillMouseArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                onEntered: {
+                                    streamSubMenu.close();
+                                    mergeSubMenu.close();
+                                    addCameraSubMenu.close();
+                                    if (videoFillMenuItem.itemEnabled) {
+                                        videoFillSubMenu.popup(videoFillMenuItem, videoFillMenuItem.width, 0);
+                                    }
+                                }
+                                onClicked: {
+                                    if (!videoFillMenuItem.itemEnabled) return;
+                                    videoFillSubMenu.popup(videoFillMenuItem, videoFillMenuItem.width, 0);
                                 }
                             }
                         }
@@ -1496,6 +1567,7 @@ FocusScope {
                                 hoverEnabled: true
                                 onEntered: {
                                     streamSubMenu.close();
+                                    videoFillSubMenu.close();
                                     mergeSubMenu.close();
                                     addCameraSubMenu.close();
                                 }
@@ -1546,6 +1618,7 @@ FocusScope {
                                 hoverEnabled: true
                                 onEntered: {
                                     streamSubMenu.close();
+                                    videoFillSubMenu.close();
                                     mergeSubMenu.close();
                                     addCameraSubMenu.close();
                                 }
@@ -1596,6 +1669,7 @@ FocusScope {
                                 hoverEnabled: true
                                 onEntered: {
                                     streamSubMenu.close();
+                                    videoFillSubMenu.close();
                                     mergeSubMenu.close();
                                     addCameraSubMenu.close();
                                 }
@@ -1644,6 +1718,7 @@ FocusScope {
                                 hoverEnabled: true
                                 onEntered: {
                                     streamSubMenu.close();
+                                    videoFillSubMenu.close();
                                     mergeSubMenu.close();
                                     addCameraSubMenu.close();
                                 }
@@ -1695,6 +1770,7 @@ FocusScope {
                                 hoverEnabled: true
                                 onEntered: {
                                     streamSubMenu.close();
+                                    videoFillSubMenu.close();
                                     mergeSubMenu.close();
                                     addCameraSubMenu.close();
                                 }
@@ -1746,6 +1822,7 @@ FocusScope {
                                 hoverEnabled: true
                                 onEntered: {
                                     streamSubMenu.close();
+                                    videoFillSubMenu.close();
                                     mergeSubMenu.close();
                                     addCameraSubMenu.close();
                                 }
@@ -1813,6 +1890,7 @@ FocusScope {
                                 hoverEnabled: true
                                 onEntered: {
                                     streamSubMenu.close();
+                                    videoFillSubMenu.close();
                                     addCameraSubMenu.close();
                                     if (mergeMenuItem.itemEnabled && mergeMenuItem.hasSubMenuOptions) {
                                         mergeSubMenu.popup(mergeMenuItem, mergeMenuItem.width, 0);
@@ -2104,6 +2182,197 @@ FocusScope {
                     }
 
                     Menu {
+                        id: videoFillSubMenu
+
+                        topPadding: 5
+                        bottomPadding: 5
+
+                        readonly property string activeMode: {
+                            if (viewport.player && viewport.player.videoFillMode) {
+                                return viewport.player.videoFillMode;
+                            }
+                            if (viewport.videoFillMode !== "") {
+                                return viewport.videoFillMode;
+                            }
+                            return (typeof generalSettings !== "undefined" && generalSettings && generalSettings.videoFillMode)
+                                   ? generalSettings.videoFillMode : "stretch";
+                        }
+
+                        enter: Transition {
+                            NumberAnimation { property: "opacity"; from: 0.0; to: 1.0; duration: 150; easing.type: Easing.OutQuad }
+                            NumberAnimation { property: "scale"; from: 0.95; to: 1.0; duration: 150; easing.type: Easing.OutQuad }
+                        }
+                        exit: Transition {
+                            NumberAnimation { property: "opacity"; from: 1.0; to: 0.0; duration: 100; easing.type: Easing.InQuad }
+                            NumberAnimation { property: "scale"; from: 1.0; to: 0.95; duration: 100; easing.type: Easing.InQuad }
+                        }
+
+                        background: Rectangle {
+                            implicitWidth: 165
+                            color: "#151d24"
+                            border.color: "#ff7a00"
+                            border.width: 1
+                            radius: 6
+                        }
+
+                        MenuItem {
+                            id: fillModeFillItem
+                            text: qsTr("LNG_00786")
+                            leftPadding: 12
+                            readonly property bool isCurrent: videoFillSubMenu.activeMode === "fill"
+
+                            contentItem: RowLayout {
+                                opacity: 1.0
+                                spacing: 8
+                                Text {
+                                    Layout.fillWidth: true
+                                    text: fillModeFillItem.text
+                                    font {
+                                        pixelSize: 11
+                                        bold: true
+                                    }
+                                    color: (fillModeFillItem.hovered || fillModeFillItem.isCurrent) ? "#00f5d4" : "#eeeeee"
+                                    horizontalAlignment: Text.AlignLeft
+                                    verticalAlignment: Text.AlignVCenter
+                                }
+                                Text {
+                                    text: "✓"
+                                    visible: fillModeFillItem.isCurrent
+                                    font {
+                                        pixelSize: 11
+                                        bold: true
+                                    }
+                                    color: "#00f5d4"
+                                    horizontalAlignment: Text.AlignRight
+                                    verticalAlignment: Text.AlignVCenter
+                                    rightPadding: 8
+                                }
+                            }
+
+                            background: Rectangle {
+                                implicitWidth: 165
+                                implicitHeight: 32
+                                color: fillModeFillItem.hovered ? "#2a3540" : "transparent"
+                                border.color: fillModeFillItem.hovered ? "#00f5d4" : "transparent"
+                                border.width: 1
+                                radius: 4
+                            }
+
+                            onTriggered: {
+                                var item = root.model.get(viewport.viewportIndex);
+                                if (item) {
+                                    item.videoFillMode = "fill";
+                                }
+                                contextMenu.close();
+                            }
+                        }
+
+                        MenuItem {
+                            id: fillModeFitItem
+                            text: qsTr("LNG_00787")
+                            leftPadding: 12
+                            readonly property bool isCurrent: videoFillSubMenu.activeMode === "fit"
+
+                            contentItem: RowLayout {
+                                opacity: 1.0
+                                spacing: 8
+                                Text {
+                                    Layout.fillWidth: true
+                                    text: fillModeFitItem.text
+                                    font {
+                                        pixelSize: 11
+                                        bold: true
+                                    }
+                                    color: (fillModeFitItem.hovered || fillModeFitItem.isCurrent) ? "#00f5d4" : "#eeeeee"
+                                    horizontalAlignment: Text.AlignLeft
+                                    verticalAlignment: Text.AlignVCenter
+                                }
+                                Text {
+                                    text: "✓"
+                                    visible: fillModeFitItem.isCurrent
+                                    font {
+                                        pixelSize: 11
+                                        bold: true
+                                    }
+                                    color: "#00f5d4"
+                                    horizontalAlignment: Text.AlignRight
+                                    verticalAlignment: Text.AlignVCenter
+                                    rightPadding: 8
+                                }
+                            }
+
+                            background: Rectangle {
+                                implicitWidth: 165
+                                implicitHeight: 32
+                                color: fillModeFitItem.hovered ? "#2a3540" : "transparent"
+                                border.color: fillModeFitItem.hovered ? "#00f5d4" : "transparent"
+                                border.width: 1
+                                radius: 4
+                            }
+
+                            onTriggered: {
+                                var item = root.model.get(viewport.viewportIndex);
+                                if (item) {
+                                    item.videoFillMode = "fit";
+                                }
+                                contextMenu.close();
+                            }
+                        }
+
+                        MenuItem {
+                            id: fillModeStretchItem
+                            text: qsTr("LNG_00788")
+                            leftPadding: 12
+                            readonly property bool isCurrent: videoFillSubMenu.activeMode === "stretch"
+
+                            contentItem: RowLayout {
+                                opacity: 1.0
+                                spacing: 8
+                                Text {
+                                    Layout.fillWidth: true
+                                    text: fillModeStretchItem.text
+                                    font {
+                                        pixelSize: 11
+                                        bold: true
+                                    }
+                                    color: (fillModeStretchItem.hovered || fillModeStretchItem.isCurrent) ? "#00f5d4" : "#eeeeee"
+                                    horizontalAlignment: Text.AlignLeft
+                                    verticalAlignment: Text.AlignVCenter
+                                }
+                                Text {
+                                    text: "✓"
+                                    visible: fillModeStretchItem.isCurrent
+                                    font {
+                                        pixelSize: 11
+                                        bold: true
+                                    }
+                                    color: "#00f5d4"
+                                    horizontalAlignment: Text.AlignRight
+                                    verticalAlignment: Text.AlignVCenter
+                                    rightPadding: 8
+                                }
+                            }
+
+                            background: Rectangle {
+                                implicitWidth: 165
+                                implicitHeight: 32
+                                color: fillModeStretchItem.hovered ? "#2a3540" : "transparent"
+                                border.color: fillModeStretchItem.hovered ? "#00f5d4" : "transparent"
+                                border.width: 1
+                                radius: 4
+                            }
+
+                            onTriggered: {
+                                var item = root.model.get(viewport.viewportIndex);
+                                if (item) {
+                                    item.videoFillMode = "stretch";
+                                }
+                                contextMenu.close();
+                            }
+                        }
+                    }
+
+                    Menu {
                         id: addCameraSubMenu
 
                         topPadding: 5
@@ -2305,6 +2574,7 @@ FocusScope {
                                         vpItem.url = url;
                                         vpItem.secondaryUrl = url;
                                         vpItem.streamMode = 0;
+                                        vpItem.videoFillMode = "";
                                     }
                                     viewport.d2SecondaryUrlFailed = false;
                                     viewport.forceActiveFocus();
@@ -2443,11 +2713,7 @@ FocusScope {
         case Qt.Key_Delete:
             for (var i = 0; i < root.size.width * root.size.height; ++i) {
                 if (root.get(i).selected) {
-                    model.get(i).url = "";
-                    model.get(i).secondaryUrl = "";
-                    model.get(i).volume = 0;
-                    model.get(i).avFormatOptions = layoutsCollectionSettings.toJSValue("defaultAVFormatOptions");
-                    model.get(i).streamMode = 0;
+                    root.clearViewport(i);
                 }
             }
             break;
@@ -2508,6 +2774,22 @@ FocusScope {
         return -1;
     }
 
+    function clearViewport(index) {
+        if (!root.model || index < 0 || index >= root.model.count) {
+            return;
+        }
+        var item = root.model.get(index);
+        if (!item) {
+            return;
+        }
+        item.url = "";
+        item.secondaryUrl = "";
+        item.volume = 0.0;
+        item.avFormatOptions = {};
+        item.streamMode = 0;
+        item.videoFillMode = "";
+    }
+
     function swapViewports(sourceIndex, targetIndex) {
         if (sourceIndex === targetIndex || sourceIndex < 0 || targetIndex < 0 ||
                 sourceIndex >= model.count || targetIndex >= model.count) {
@@ -2524,6 +2806,7 @@ FocusScope {
         var tempVol = sourceItem.volume;
         var tempOpts = sourceItem.avFormatOptions;
         var tempStreamMode = sourceItem.streamMode;
+        var tempVideoFillMode = sourceItem.videoFillMode;
         var tempNoUnmute = sourceItem.noUnmute;
         var tempIgnoreGlobalOpts = sourceItem.ignoreGlobalAVFormatOptions;
 
@@ -2532,6 +2815,7 @@ FocusScope {
         sourceItem.volume = targetItem.volume;
         sourceItem.avFormatOptions = targetItem.avFormatOptions;
         sourceItem.streamMode = targetItem.streamMode;
+        sourceItem.videoFillMode = targetItem.videoFillMode;
         sourceItem.noUnmute = targetItem.noUnmute;
         sourceItem.ignoreGlobalAVFormatOptions = targetItem.ignoreGlobalAVFormatOptions;
 
@@ -2540,6 +2824,7 @@ FocusScope {
         targetItem.volume = tempVol;
         targetItem.avFormatOptions = tempOpts;
         targetItem.streamMode = tempStreamMode;
+        targetItem.videoFillMode = tempVideoFillMode;
         targetItem.noUnmute = tempNoUnmute;
         targetItem.ignoreGlobalAVFormatOptions = tempIgnoreGlobalOpts;
 
@@ -2681,18 +2966,7 @@ FocusScope {
         message: qsTr("LNG_00464")
         property int index: -1
         
-        onAccepted: {
-            if (index >= 0 && index < root.model.count) {
-                var item = root.model.get(index);
-                if (item) {
-                    item.url = "";
-                    item.secondaryUrl = "";
-                    item.volume = 0.0;
-                    item.avFormatOptions = {};
-                    item.streamMode = 0;
-                }
-            }
-        }
+        onAccepted: root.clearViewport(index)
     }
 
     ViewportSettingsDialog {

@@ -4,6 +4,7 @@
 #include <cstring>
 #include <vector>
 #include "hcnetsdk_compat.h"
+#include "hikvisionsdkopenssl.h"
 
 int main(int argc, char *argv[])
 {
@@ -27,6 +28,7 @@ int main(int argc, char *argv[])
 
     std::cout << "[COMP] Rejestrator IP: " << ip << std::endl;
 
+    hikvisionConfigureSdkOpenSsl();
     NET_DVR_Init();
 
     NET_DVR_DEVICEINFO_V40 deviceInfo;

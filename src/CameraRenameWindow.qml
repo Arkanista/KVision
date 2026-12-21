@@ -37,23 +37,17 @@ Dialog {
         var recName = recIp;
         var origName = "";
         var custName = "";
-        if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.hikvisionRecordersJson) {
-            try {
-                var list = JSON.parse(rootWindow.hikvisionRecordersJson);
-                for (var i = 0; i < list.length; ++i) {
-                    if (list[i] && list[i].ip === recIp && list[i].cameras) {
-                        recName = (list[i].name && String(list[i].name).trim() !== "") ? String(list[i].name).trim() : recIp;
-                        for (var j = 0; j < list[i].cameras.length; ++j) {
-                            if (String(list[i].cameras[j].channelId) === String(chId)) {
-                                origName = list[i].cameras[j].name || "";
-                                custName = list[i].cameras[j].customName || "";
-                                break;
-                            }
-                        }
-                        break;
-                    }
+        var rec = (typeof rootWindow !== "undefined" && rootWindow && rootWindow.findRecorderByIp)
+            ? rootWindow.findRecorderByIp(recIp) : null;
+        if (rec && rec.cameras) {
+            recName = (rec.name && String(rec.name).trim() !== "") ? String(rec.name).trim() : recIp;
+            for (var j = 0; j < rec.cameras.length; ++j) {
+                if (String(rec.cameras[j].channelId) === String(chId)) {
+                    origName = rec.cameras[j].name || "";
+                    custName = rec.cameras[j].customName || "";
+                    break;
                 }
-            } catch (e) {}
+            }
         }
 
         recorderIp = recIp;

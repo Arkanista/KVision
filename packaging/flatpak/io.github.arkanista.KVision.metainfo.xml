@@ -90,6 +90,18 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="3.2.0" date="2026-12-21">
+      <description>
+        <ul>
+          <li>Added video fit / aspect ratio controls (Keep aspect ratio, Fill / Crop, Stretch) globally, per camera, and per viewport with a Reset viewports button</li>
+          <li>Added Keep System Awake and Prevent Screen Blanking options (Windows and Linux/Flatpak), autostart on login, and start in fullscreen</li>
+          <li>Added BETA support for encrypted Hikvision streams (Stream Encryption Key) across live view, archive playback, thumbnails, and on-the-fly MP4 downloads</li>
+          <li>Added a custom temporary download folder setting and a one-click Restore NVR view action in Recorder Settings</li>
+          <li>Redesigned Layout &amp; Grid Tools with Split Selected Cell, added Esc-to-close on secondary windows, colored recorder action icons, and fixed camera tile hover flicker</li>
+          <li>Isolated Hikvision SDK OpenSSL 1.1 in a private hik-openssl/ directory on Linux, improved RTSP thumbnail reliability with Sub-stream fallback, and fixed NVR layout visibility and &gt;256-channel indexing</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.1.1" date="2026-12-19">
       <description>
         <ul>

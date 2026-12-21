@@ -17,30 +17,11 @@ Dialog {
 
     property int index: -1
     property bool isRemoteRecorderViewport: false
+    property string selectedVideoFillMode: ""
 
     function findRecorderForUrl(urlStr) {
-        var s = String(urlStr || "").trim();
-        var schemeIdx = s.indexOf("://");
-        if (schemeIdx === -1) return null;
-        var rest = s.substring(schemeIdx + 3);
-        var slashIdx = rest.indexOf("/");
-        var addrPart = slashIdx !== -1 ? rest.substring(0, slashIdx) : rest;
-        var atIdx = addrPart.lastIndexOf("@");
-        var hostPort = atIdx !== -1 ? addrPart.substring(atIdx + 1) : addrPart;
-        var vpIp = (hostPort.split(":")[0] || "").trim();
-        if (vpIp === "" || typeof rootWindow === "undefined" || !rootWindow || !rootWindow.hikvisionRecordersJson) {
-            return null;
-        }
-        try {
-            var recordersList = JSON.parse(rootWindow.hikvisionRecordersJson);
-            for (var i = 0; i < recordersList.length; ++i) {
-                var recIp = String(recordersList[i].ip || "").trim();
-                if (recIp === vpIp || recIp.split(":")[0] === vpIp) {
-                    return recordersList[i];
-                }
-            }
-        } catch (e) {}
-        return null;
+        return (typeof rootWindow !== "undefined" && rootWindow && rootWindow.findRecorderByUrl)
+            ? rootWindow.findRecorderByUrl(urlStr) : null;
     }
 
     background: Rectangle {
@@ -235,6 +216,57 @@ Dialog {
                         }
                     }
                 }
+
+                ColumnLayout {
+                    spacing: 6
+                    Layout.fillWidth: true
+
+                    Label {
+                        text: qsTr("LNG_00785")
+                        color: "#8898a6"
+                        font.pixelSize: 11
+                    }
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 6
+
+                        Repeater {
+                            model: [
+                                { mode: "", label: qsTr("LNG_00821") },
+                                { mode: "fill", label: qsTr("LNG_00786") },
+                                { mode: "fit", label: qsTr("LNG_00787") },
+                                { mode: "stretch", label: qsTr("LNG_00788") }
+                            ]
+                            delegate: Button {
+                                id: vpFillModeBtn
+                                text: modelData.label
+                                highlighted: viewportSettingsDialog.selectedVideoFillMode === modelData.mode
+                                Layout.fillWidth: true
+                                Layout.preferredWidth: 1
+                                Layout.minimumWidth: 0
+                                implicitHeight: 30
+                                contentItem: Text {
+                                    text: vpFillModeBtn.text
+                                    color: vpFillModeBtn.highlighted ? "#00f5d4" : "#cfd8dc"
+                                    font.bold: vpFillModeBtn.highlighted
+                                    font.pixelSize: 11
+                                    elide: Text.ElideRight
+                                    horizontalAlignment: Text.AlignHCenter
+                                    verticalAlignment: Text.AlignVCenter
+                                }
+                                background: Rectangle {
+                                    radius: 5
+                                    implicitHeight: 30
+                                    color: vpFillModeBtn.down ? "#cc121214" : (vpFillModeBtn.highlighted ? "#122b2e" : (vpFillModeBtn.hovered ? "#2a3540" : "#0f151b"))
+                                    border.color: vpFillModeBtn.highlighted ? "#00f5d4" : (vpFillModeBtn.hovered ? "#4f6272" : "#2a3540")
+                                    border.width: vpFillModeBtn.highlighted ? 1.5 : 1
+                                }
+                                onClicked: viewportSettingsDialog.selectedVideoFillMode = modelData.mode
+                            }
+                        }
+                    }
+                }
             }
         }
     }
@@ -350,12 +382,14 @@ Dialog {
 
                 channelAVFormatOptions.text = Utils.stringifyOptions(options);
                 channelIgnoreGlobalAVFormatOptions.checked = item.ignoreGlobalAVFormatOptions;
+                selectedVideoFillMode = item.videoFillMode || "";
             } else {
                 isRemoteRecorderViewport = false;
                 primaryUrlField.text = "";
                 secondaryUrlField.text = "";
                 channelAVFormatOptions.text = "";
                 channelIgnoreGlobalAVFormatOptions.checked = false;
+                selectedVideoFillMode = "";
             }
         } else {
             isRemoteRecorderViewport = false;
@@ -363,6 +397,7 @@ Dialog {
             secondaryUrlField.text = "";
             channelAVFormatOptions.text = "";
             channelIgnoreGlobalAVFormatOptions.checked = false;
+            selectedVideoFillMode = "";
         }
     }
 
@@ -372,6 +407,7 @@ Dialog {
             if (item) {
                 item.url = primaryUrlField.text;
                 item.secondaryUrl = secondaryUrlField.text;
+                item.videoFillMode = selectedVideoFillMode;
 
                 if (isRemoteRecorderViewport) {
                     item.avFormatOptions = {};

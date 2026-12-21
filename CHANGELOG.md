@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.2.0] - 2026-12-21
+
+### New Features
+* **Video Fit / Aspect Ratio Controls**: Choose between *Keep aspect ratio*, *Fill / Crop*, and *Stretch* globally in User Interface Settings, per camera in Recorder Cameras (including bulk selection), or per viewport via the right-click *Aspect ratio* submenu (with an option to show/hide it) and the *Layout & Grid Tools* window. Includes a confirmation-protected *Reset viewports* button to clear per-viewport overrides.
+* **Keep System Awake & Prevent Screen Blanking**: Added two options in General Settings (enabled by default) to prevent display sleep and system suspend while KVision is running, working on Windows and Linux (including Flatpak).
+* **Start Fullscreen & Automatic Login Launch**: Added options to launch KVision automatically when logging into the system (Windows and Linux) and to start directly in fullscreen mode.
+* **Encrypted Hikvision Stream Support (`BETA`)**: Added Stream Encryption Key (`streamKey`) configuration in Recorder Settings for encrypted Hikvision NVR/DVR feeds, covering live view, archive playback, camera thumbnails, and on-the-fly decrypted MP4 recording downloads. Unencrypted recorders continue using fast RTSP / stream-copy paths unchanged.
+* **Custom Temporary Folder for Recording Downloads**: Added a *Default / Custom* temporary folder setting in General Settings for archive exports, with safe per-segment temporary files and automatic fallback if a custom folder is unavailable.
+* **One-Click Restore of Recorder Views**: Added a *Restore NVR view* action in Recorder Settings so accidentally deleted or missing recorder layouts can be recreated anytime without duplicating existing ones.
+
+### UI & Usability Improvements
+* **Modernized Layout & Grid Tools**: Redesigned the *Layout & Grid Tools* window with proper sizing and scrolling, an active layout badge, always-available video fit controls, a *Split Selected Cell* action, and full support for auxiliary multi-monitor windows.
+* **Press `Esc` to Close Secondary Windows**: Settings, Recorder Cameras, and Layout & Grid Tools can now be closed with `Esc` (without interfering with open dialogs, popups, or inline edits).
+* **Colored Action Icons & Smoother Camera Tiles**: Added distinct color accents to Recorder Settings action icons and eliminated hover flicker when moving the cursor over action buttons on camera tiles.
+
+### Bug Fixes & Reliability
+* **Fixed Hikvision OpenSSL 1.1 / System OpenSSL 3 Conflict on Linux**: Isolated the SDK's bundled OpenSSL 1.1 libraries in a private `hik-openssl/` directory so HTTPS checks and system TLS requests work reliably across Arch, Debian/Ubuntu, Fedora, AppImage, Flatpak, and NixOS.
+* **More Reliable Camera Thumbnails**: Improved RTSP thumbnail decoding with deeper stream probing, decoder flushing, and automatic fallback from Main stream to Sub-stream when a camera rejects or stalls on the primary stream.
+* **Fixed NVR Layouts Visibility & High-Channel Indexing**: Restored/created NVR layouts now appear properly in the top bar *No group* filter when marked visible, and fixed channel calculation on NVRs with more than 256 IP channels.
+
 ## [3.1.1] - 2026-12-19
 
 ### New Features & Improvements

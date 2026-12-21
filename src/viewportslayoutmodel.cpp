@@ -285,9 +285,11 @@ void ViewportsLayoutModel::fromJSValue(const QVariantMap &model)
         }
         setGroups(parsedGroups);
     }
-    if (model.contains("showUngrouped")) {
+    if (parsedGroups.isEmpty()) {
+        setShowUngrouped(true);
+    } else if (model.contains("showUngrouped")) {
         setShowUngrouped(model.value("showUngrouped").toBool());
-    } else if (!parsedGroups.isEmpty() && model.contains("group") && !model.contains("groups")) {
+    } else if (model.contains("group") && !model.contains("groups")) {
         setShowUngrouped(false);
     }
     if (model.contains("visible")) {

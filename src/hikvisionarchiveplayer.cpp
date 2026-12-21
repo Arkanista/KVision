@@ -1,3 +1,5 @@
+#include "hikvisionsdkopenssl.h"
+#include "hikvisionsdkutils.h"
 #include "hikvisionarchiveplayer.h"
 #ifdef __linux__
 #include <malloc.h>
@@ -315,11 +317,16 @@ void HikvisionArchivePlayer::cleanupPlayback()
     m_playbackSessionId++;
     LONG playHandle = -1;
     LONG port = -1;
+    bool wasLive = false;
     {
         std::lock_guard<std::mutex> lock(m_stateMutex);
         playHandle = m_lPlayHandle.exchange(-1);
         port = m_nPort.exchange(-1);
         m_isPlaying.store(false);
+        wasLive = m_isLive.exchange(false);
+    }
+    if (wasLive) {
+        QMetaObject::invokeMethod(this, [this]() { emit isLiveChanged(); }, Qt::QueuedConnection);
     }
 
     m_lastAudioStamp = 0;
@@ -328,7 +335,13 @@ void HikvisionArchivePlayer::cleanupPlayback()
 
     qDebug() << "[HikArchive] cleanupPlayback: playHandle=" << playHandle << "port=" << port << "m_lUserID=" << m_lUserID;
 
-    if (playHandle >= 0) {
+    if (playHandle >= 0 && wasLive) {
+        if (!NET_DVR_StopRealPlay(playHandle)) {
+            qWarning() << "[HikArchive] NET_DVR_StopRealPlay FAILED. Error:" << NET_DVR_GetLastError();
+        } else {
+            qDebug() << "[HikArchive] NET_DVR_StopRealPlay OK";
+        }
+    } else if (playHandle >= 0) {
         if (!NET_DVR_StopPlayBack(playHandle)) {
             qWarning() << "[HikArchive] NET_DVR_StopPlayBack FAILED. Error:" << NET_DVR_GetLastError();
         } else {
@@ -522,6 +535,41 @@ void HikvisionArchivePlayer::setPassword(const QString &pw) {
     }
 }
 
+QString HikvisionArchivePlayer::streamKey() const { return m_streamKey; }
+void HikvisionArchivePlayer::setStreamKey(const QString &key) {
+    if (m_streamKey != key) {
+        // Takes effect on the next playAtTime()/playLive(); QML restarts live view on change.
+        m_streamKey = key;
+        emit streamKeyChanged();
+    }
+}
+
+QString HikvisionArchivePlayer::fillMode() const {
+    switch (m_fillMode.load()) {
+    case FillCrop: return QStringLiteral("fill");
+    case FillStretch: return QStringLiteral("stretch");
+    default: return QStringLiteral("fit");
+    }
+}
+
+void HikvisionArchivePlayer::setFillMode(const QString &mode) {
+    const int value = mode == QLatin1String("fill") ? FillCrop
+                    : mode == QLatin1String("stretch") ? FillStretch
+                    : FillFit;
+    if (m_fillMode.exchange(value) != value) {
+        emit fillModeChanged();
+        update();
+    }
+}
+
+// Hikvision "Stream Encryption" (Hik-Connect verification code) is AES-128.
+// PlayM4 must get the key after PlayM4_OpenStream and before PlayM4_Play.
+// The key is passed as a zero-padded 16-byte buffer so the SDK never reads past it.
+void HikvisionArchivePlayer::applyStreamKey(LONG port, const QByteArray &key)
+{
+    hikvisionApplyStreamKey(port, key, "[HikArchive]");
+}
+
 qint64 HikvisionArchivePlayer::currentPlayheadMs() const { return m_currentPlayheadMs; }
 bool HikvisionArchivePlayer::isPlaying() const { return m_isPlaying.load(); }
 
@@ -530,17 +578,7 @@ DWORD HikvisionArchivePlayer::computeRealSdkChannel(int logicalChannelId) const
     if (!m_hasDeviceInfo) {
         return static_cast<DWORD>(logicalChannelId);
     }
-    if (m_deviceIPChanNum > 0 && m_deviceChanNum == 0) {
-        // Pure NVR (only IP cameras)
-        return static_cast<DWORD>(logicalChannelId + m_deviceStartDChan - 1);
-    } else if (m_deviceChanNum > 0 && logicalChannelId > m_deviceChanNum) {
-        // Hybrid DVR: IP camera requested (channel ID > analog channels)
-        return static_cast<DWORD>(m_deviceStartDChan + (logicalChannelId - m_deviceChanNum) - 1);
-    } else if (m_deviceChanNum > 0 && logicalChannelId <= m_deviceChanNum) {
-        // DVR: Analog camera requested
-        return static_cast<DWORD>(logicalChannelId + m_deviceStartChan - 1);
-    }
-    return static_cast<DWORD>(logicalChannelId);
+    return static_cast<DWORD>(hikvisionComputeSdkChannel(logicalChannelId, m_deviceIPChanNum, m_deviceChanNum, m_deviceStartDChan, m_deviceStartChan));
 }
 
 void HikvisionArchivePlayer::setSdkLoginFailed(bool failed)
@@ -564,12 +602,7 @@ void HikvisionArchivePlayer::setSdkLoginFailed(bool failed)
 bool HikvisionArchivePlayer::ensureLogin(const QString &ip, int port, const QString &user, const QString &pass)
 {
     HikvisionManager* mgr = HikvisionManager::instance();
-    if (mgr) {
-        mgr->ensureInitialized();
-    } else {
-        static std::once_flag s_fallbackInitOnce;
-        std::call_once(s_fallbackInitOnce, []() { NET_DVR_Init(); });
-    }
+    hikvisionEnsureSdkInitialized();
 
     if (m_lUserID >= 0) return true;
     if (ip.isEmpty()) {
@@ -604,7 +637,8 @@ bool HikvisionArchivePlayer::ensureLogin(const QString &ip, int port, const QStr
 
     m_deviceStartChan = deviceInfo.struDeviceV30.byStartChan;
     m_deviceChanNum = deviceInfo.struDeviceV30.byChanNum;
-    m_deviceIPChanNum = deviceInfo.struDeviceV30.byIPChanNum;
+    m_deviceIPChanNum = static_cast<int>(deviceInfo.struDeviceV30.byIPChanNum)
+                      + (static_cast<int>(deviceInfo.struDeviceV30.byHighDChanNum) << 8);
     m_deviceStartDChan = deviceInfo.struDeviceV30.byStartDChan;
     m_hasDeviceInfo = true;
     m_realSdkChannel = computeRealSdkChannel(m_channelId);
@@ -655,11 +689,16 @@ void HikvisionArchivePlayer::playAtTime(const QDateTime &dateTime)
     QString user = m_username;
     QString pass = m_password;
     int channelId = m_channelId;
+    QByteArray streamKey = m_streamKey.toUtf8();
     const uint64_t reqGen = ++m_loginGeneration;
     setSdkLoginFailed(false);
 
-    QMetaObject::invokeMethod(m_worker, [this, dateTime, ip, port, user, pass, channelId, reqGen]() {
+    QMetaObject::invokeMethod(m_worker, [this, dateTime, ip, port, user, pass, channelId, reqGen, streamKey]() {
         cleanupPlayback();
+        {
+            std::lock_guard<std::mutex> lock(m_stateMutex);
+            m_sessionStreamKey = streamKey;
+        }
 
         if (!ensureLogin(ip, port, user, pass)) {
             qWarning() << "[HikArchive] Cannot play - login failed";
@@ -792,6 +831,98 @@ void HikvisionArchivePlayer::playAtTime(const QDateTime &dateTime)
         }
 
         QMetaObject::invokeMethod(this, [this]() {
+            emit playingChanged();
+        }, Qt::QueuedConnection);
+    }, Qt::QueuedConnection);
+}
+
+void HikvisionArchivePlayer::playLive(int streamType)
+{
+    if (Context::isDemoMode()) {
+        return;
+    }
+
+    QString ip = m_recorderIp;
+    int port = m_port;
+    QString user = m_username;
+    QString pass = m_password;
+    int channelId = m_channelId;
+    QByteArray streamKey = m_streamKey.toUtf8();
+    const DWORD sdkStreamType = (streamType == 1) ? 1 : 0;
+    const uint64_t reqGen = ++m_loginGeneration;
+    m_currentSpeedMultiplier.store(1);
+    setSdkLoginFailed(false);
+
+    qDebug() << "[HikArchive] playLive called: ip=" << ip << "channel=" << channelId
+             << "stream=" << (sdkStreamType == 0 ? "MAIN" : "SUB")
+             << "encrypted=" << !streamKey.isEmpty();
+
+    QMetaObject::invokeMethod(m_worker, [this, ip, port, user, pass, channelId, reqGen, streamKey, sdkStreamType]() {
+        cleanupPlayback();
+        {
+            std::lock_guard<std::mutex> lock(m_stateMutex);
+            m_sessionStreamKey = streamKey;
+        }
+
+        if (!ensureLogin(ip, port, user, pass)) {
+            qWarning() << "[HikArchive] Cannot start live view - login failed";
+            if (m_loginGeneration.load() == reqGen) {
+                setSdkLoginFailed(true);
+            }
+            return;
+        }
+        if (m_loginGeneration.load() != reqGen) {
+            return; // superseded by a newer request
+        }
+        setSdkLoginFailed(false);
+        m_realSdkChannel = computeRealSdkChannel(channelId);
+
+        // Allocate the decoder port first so the callback has somewhere to send the header.
+        LONG tempPort = -1;
+        if (!PlayM4_GetPort(&tempPort)) {
+            qWarning() << "[HikArchive] PlayM4_GetPort FAILED (live).";
+            return;
+        }
+        if (!PlayM4_SetStreamOpenMode(tempPort, STREAME_REALTIME)) {
+            qWarning() << "[HikArchive] PlayM4_SetStreamOpenMode(REALTIME) FAILED.";
+        }
+
+        {
+            std::lock_guard<std::mutex> lock(m_stateMutex);
+            m_sysHeadReceived.store(false);
+            m_nPort = tempPort;
+            m_isLive.store(true);
+            m_isPlaying.store(true);
+        }
+
+        NET_DVR_PREVIEWINFO previewInfo;
+        std::memset(&previewInfo, 0, sizeof(NET_DVR_PREVIEWINFO));
+        previewInfo.lChannel = static_cast<LONG>(m_realSdkChannel);
+        previewInfo.dwStreamType = sdkStreamType;
+        previewInfo.dwLinkMode = 0;   // TCP
+        previewInfo.hPlayWnd = 0;     // we decode ourselves through PlayM4
+        previewInfo.bBlocked = 1;
+
+        LONG playHandle = NET_DVR_RealPlay_V40(m_lUserID, &previewInfo, nullptr, nullptr);
+        if (playHandle < 0) {
+            qWarning() << "[HikArchive] NET_DVR_RealPlay_V40 FAILED. Error:" << NET_DVR_GetLastError()
+                       << "Channel used:" << m_realSdkChannel;
+            cleanupPlayback();
+            return;
+        }
+        {
+            std::lock_guard<std::mutex> lock(m_stateMutex);
+            m_lPlayHandle = playHandle;
+        }
+        if (!NET_DVR_SetRealDataCallBackEx(playHandle, PlayDataCallBack, this)) {
+            qWarning() << "[HikArchive] NET_DVR_SetRealDataCallBackEx FAILED. Error:" << NET_DVR_GetLastError();
+            cleanupPlayback();
+            return;
+        }
+        qDebug() << "[HikArchive] Live view STARTED. Handle:" << playHandle << "Port:" << tempPort;
+
+        QMetaObject::invokeMethod(this, [this]() {
+            emit isLiveChanged();
             emit playingChanged();
         }, Qt::QueuedConnection);
     }, Qt::QueuedConnection);
@@ -1066,6 +1197,15 @@ void HikvisionArchivePlayer::PlayDataCallBack(LONG lPlayHandle, DWORD dwDataType
         }
         qDebug() << "[HikArchive] PlayM4_OpenStream OK";
 
+        {
+            QByteArray key;
+            {
+                std::lock_guard<std::mutex> lock(player->m_stateMutex);
+                key = player->m_sessionStreamKey;
+            }
+            applyStreamKey(activePort, key);
+        }
+
         if (!PlayM4_SetDisplayBuf(activePort, 15)) {
             qWarning() << "[HikArchive] PlayM4_SetDisplayBuf FAILED. PlayM4 error:" << PlayM4_GetLastError(activePort);
         } else {
@@ -1093,7 +1233,7 @@ void HikvisionArchivePlayer::PlayDataCallBack(LONG lPlayHandle, DWORD dwDataType
 
             // Restore playback speed if it's not 1x
             const int targetSpeed = player->m_currentSpeedMultiplier.load();
-            if (targetSpeed != 1) {
+            if (targetSpeed != 1 && !player->m_isLive.load()) {
                 qDebug() << "[HikArchive] Restoring playback speed to:" << targetSpeed;
                 player->setPlaybackSpeed(targetSpeed);
             }
@@ -1256,39 +1396,7 @@ void HikvisionArchivePlayer::DecCallBack(long nPort, char *pBuf, long nSize, FRA
             return; // Drop audio frames if GUI is frozen to prevent memory expansion
         }
 
-        int sampleRate = 0;
-        // 1. Instantly determine rate based on frame size (extremely robust, immune to network jitter)
-        if (nSize == 640 || nSize == 320) {
-            sampleRate = 8000;
-        } else if (nSize == 2048 || nSize == 1024) {
-            sampleRate = 16000;
-        } else {
-            // 2. Fallback to dynamic stamp calculation
-            long nStamp = info->nStamp;
-            long lastStamp = player->m_lastAudioStamp.exchange(nStamp);
-            if (lastStamp > 0 && nStamp > lastStamp) {
-                long deltaStamp = nStamp - lastStamp;
-                if (deltaStamp > 0 && deltaStamp < 200) {
-                    double dynamicRate = static_cast<double>(nSize) * 500.0 / deltaStamp;
-                    if (dynamicRate > 7000 && dynamicRate < 9000) {
-                        sampleRate = 8000;
-                    } else if (dynamicRate > 10000 && dynamicRate < 12000) {
-                        sampleRate = 11025;
-                    } else if (dynamicRate > 14000 && dynamicRate < 18000) {
-                        sampleRate = 16000;
-                    } else if (dynamicRate > 20000 && dynamicRate < 24000) {
-                        sampleRate = 22050;
-                    } else if (dynamicRate > 28000 && dynamicRate < 36000) {
-                        sampleRate = 32000;
-                    } else if (dynamicRate > 40000 && dynamicRate < 46000) {
-                        sampleRate = 44100;
-                    } else if (dynamicRate > 46000 && dynamicRate < 50000) {
-                        sampleRate = 48000;
-                    }
-                }
-            }
-        }
-
+        const int sampleRate = hikvisionDetectPcmSampleRate(nSize, info->nStamp, 0, player->m_lastAudioStamp);
         if (sampleRate <= 0) {
             return; // Ignore unrecognized or highly jittery/unstable rates
         }
@@ -1469,18 +1577,25 @@ void HikvisionArchivePlayer::paint(QPainter *painter)
     if (!m_currentImage.isNull()) {
         QRectF rect = boundingRect();
         QSizeF imgSize = m_currentImage.size();
-        QSizeF scaledSize = imgSize.scaled(rect.size(), Qt::KeepAspectRatio);
+        const int fill = m_fillMode.load();
+        const Qt::AspectRatioMode aspectMode = fill == FillCrop ? Qt::KeepAspectRatioByExpanding
+                                             : fill == FillStretch ? Qt::IgnoreAspectRatio
+                                             : Qt::KeepAspectRatio;
+        QSizeF scaledSize = imgSize.scaled(rect.size(), aspectMode);
         QRectF targetRect(
             rect.center().x() - scaledSize.width() / 2.0,
             rect.center().y() - scaledSize.height() / 2.0,
             scaledSize.width(),
             scaledSize.height()
         );
+        painter->save();
+        painter->setClipRect(rect); // "fill" overflows the item; crop it to the tile
         painter->drawImage(targetRect, m_currentImage);
+        painter->restore();
     } else {
         QString msg = m_playerStatusMessage;
         if (msg.isEmpty()) {
-            msg = "Ładowanie archiwum Hikvision...";
+            msg = m_isLive.load() ? QStringLiteral("Connecting...") : QStringLiteral("Loading archive...");
         }
 
         bool isError = m_playerStatusIsError || m_sdkLoginFailed || msg.contains("Brak", Qt::CaseInsensitive);

@@ -26,6 +26,11 @@ class HikvisionArchivePlayer : public QQuickPaintedItem
     Q_PROPERTY(int port READ port WRITE setPort NOTIFY portChanged)
     Q_PROPERTY(QString username READ username WRITE setUsername NOTIFY usernameChanged)
     Q_PROPERTY(QString password READ password WRITE setPassword NOTIFY passwordChanged)
+    // Hikvision "Stream Encryption" verification code. Empty = stream is not encrypted.
+    Q_PROPERTY(QString streamKey READ streamKey WRITE setStreamKey NOTIFY streamKeyChanged)
+    Q_PROPERTY(bool isLive READ isLive NOTIFY isLiveChanged)
+    // How the picture fills the item: "fit" (letterbox, default), "fill" (crop) or "stretch".
+    Q_PROPERTY(QString fillMode READ fillMode WRITE setFillMode NOTIFY fillModeChanged)
     Q_PROPERTY(qint64 currentPlayheadMs READ currentPlayheadMs NOTIFY playheadChanged)
     Q_PROPERTY(bool isPlaying READ isPlaying NOTIFY playingChanged)
     Q_PROPERTY(int videoWidth READ videoWidth NOTIFY videoSizeChanged)
@@ -57,6 +62,13 @@ public:
 
     QString password() const;
     void setPassword(const QString &password);
+
+    QString streamKey() const;
+    void setStreamKey(const QString &key);
+    QString fillMode() const;
+    void setFillMode(const QString &mode);
+
+    bool isLive() const { return m_isLive.load(); }
 
     qint64 currentPlayheadMs() const;
     bool isPlaying() const;
@@ -91,6 +103,9 @@ public:
     bool sdkLoginFailed() const { return m_sdkLoginFailed; }
 
     Q_INVOKABLE void playAtTime(const QDateTime &dateTime);
+    // Live view through the SDK (NET_DVR_RealPlay_V40), decrypted with streamKey when set.
+    // streamType: 0 = main, 1 = sub.
+    Q_INVOKABLE void playLive(int streamType);
     Q_INVOKABLE void setPlaybackSpeed(int speedMultiplier); // 1, 2, 4, 8, -1, -2, -4, -8
     Q_INVOKABLE void pause();
     Q_INVOKABLE void resume();
@@ -106,6 +121,9 @@ signals:
     void portChanged();
     void usernameChanged();
     void passwordChanged();
+    void streamKeyChanged();
+    void fillModeChanged();
+    void isLiveChanged();
     void playheadChanged();
     void playingChanged();
     void videoSizeChanged();
@@ -122,6 +140,7 @@ private:
     static void DecCallBack(long nPort, char *pBuf, long nSize, FRAME_INFO *pFrameInfo, long nReserved1, long nReserved2);
 
     void cleanupPlayback();
+    static void applyStreamKey(LONG port, const QByteArray &key);
     bool ensureLogin(const QString &ip, int port, const QString &user, const QString &pass);
     DWORD computeRealSdkChannel(int logicalChannelId) const;
     void setSdkLoginFailed(bool failed);
@@ -131,6 +150,11 @@ private:
     int m_port = 8000;
     QString m_username;
     QString m_password;
+    QString m_streamKey;            // GUI-thread copy, as set from QML
+    enum FillMode { FillFit = 0, FillCrop = 1, FillStretch = 2 };
+    std::atomic<int> m_fillMode{FillFit}; // read by paint() on the render thread
+    QByteArray m_sessionStreamKey;  // copy captured for the running session, guarded by m_stateMutex
+    std::atomic<bool> m_isLive{false};
 
     std::atomic<LONG> m_lUserID{-1};
     std::atomic<LONG> m_lPlayHandle{-1};

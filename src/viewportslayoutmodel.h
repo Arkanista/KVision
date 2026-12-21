@@ -32,6 +32,7 @@ public:
     QMLAV_PROPERTY(QVariant, volume, setVolume, volumeChanged) = 0.0;
     QMLAV_PROPERTY(QVariantMap, avFormatOptions, setAVFormatOptions, avFormatOptionsChanged);
     QMLAV_PROPERTY(int, streamMode, setStreamMode, streamModeChanged) = 0;
+    QMLAV_PROPERTY(QString, videoFillMode, setVideoFillMode, videoFillModeChanged) = "";
     QMLAV_PROPERTY(bool, noUnmute, setNoUnmute, noUnmuteChanged) = false;
     QMLAV_PROPERTY(bool, ignoreGlobalAVFormatOptions, setIgnoreGlobalAVFormatOptions, ignoreGlobalAVFormatOptionsChanged) = false;
 

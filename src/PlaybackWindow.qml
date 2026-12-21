@@ -3066,6 +3066,7 @@ Window {
                                         recorderIp: slotData ? slotData.ip : ""
                                         username: slotData ? slotData.username : ""
                                         password: slotData ? slotData.password : ""
+                                        streamKey: (slotData && typeof rootWindow !== "undefined" && rootWindow && rootWindow.getRecorderStreamKey) ? rootWindow.getRecorderStreamKey(slotData.ip) : ""
                                         channelId: slotData ? slotData.channelId : 1
                                         port: slotData ? (slotData.port || 8000) : 8000
                                         muted: !tileContainer.isAudible || tileContainer.userMuted

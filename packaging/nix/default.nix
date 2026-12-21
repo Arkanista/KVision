@@ -102,6 +102,7 @@ stdenv.mkDerivation {
   preFixup = ''
     addAutoPatchelfSearchPath "$out/lib/kvision"
     addAutoPatchelfSearchPath "$out/lib/kvision/HCNetSDKCom"
+    addAutoPatchelfSearchPath "$out/lib/kvision/hik-openssl"
     qtWrapperArgs+=(--prefix PATH : "${lib.makeBinPath [ ffmpeg ]}")
     for pkg in ${lib.concatMapStringsSep " " (p: "${p} ${lib.getBin p} ${lib.getLib p}") [ qtdeclarative qtquickcontrols qtquickcontrols2 qtgraphicaleffects qtmultimedia qtwayland ]}; do
       for qmldir in "$pkg"/lib/qt-*/qml; do

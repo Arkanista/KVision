@@ -9,12 +9,16 @@
 #include <QList>
 #include <QPair>
 #include <QThread>
+#include <memory>
 #include <mutex>
 #include "hcnetsdk_compat.h"
+
+struct EncryptedTranscodeSession;
 
 class HikvisionDownloader : public QObject
 {
     Q_OBJECT
+    friend struct EncryptedTranscodeSession;
     Q_PROPERTY(bool isDownloading READ isDownloading NOTIFY isDownloadingChanged)
     Q_PROPERTY(bool isConverting READ isConverting NOTIFY isConvertingChanged)
     Q_PROPERTY(int progress READ progress NOTIFY progressChanged)
@@ -50,6 +54,9 @@ private slots:
 private:
     void startNextSegment();
     void startConversion();
+    void startEncryptedTranscode();
+    void stopEncryptedTranscode(bool wait);
+    void onEncryptedTranscodeFinished(bool ok, const QString &errorMsg);
     void finishSegmentConversionSuccess(bool removeTempFile);
     void handleConversionFailure(const QString &reason);
 
@@ -81,9 +88,11 @@ private:
     int m_convertedSegmentsCount;
 
     QVariantMap m_recorderInfo;
+    QString m_streamKey;
     int m_channelId;
     int m_realSdkChannel;
 
+    std::shared_ptr<EncryptedTranscodeSession> m_encSession;
     QThread *m_searchThread = nullptr;
     std::mutex m_searchMutex;
 };

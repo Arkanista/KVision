@@ -1,5 +1,6 @@
 #include "hikvisionisapi.h"
 #include "hikvisionmanager.h"
+#include "hikvisionsdkutils.h"
 #include "context.h"
 #include "demomode.h"
 #include <QNetworkProxy>
@@ -22,21 +23,7 @@
 
 static int resolveSdkChannel(const NET_DVR_DEVICEINFO_V40 &devInfo, int channelId)
 {
-    int realSdkChannel = channelId;
-    const int chanNum = devInfo.struDeviceV30.byChanNum;
-    const int ipChanNum = static_cast<int>(devInfo.struDeviceV30.byIPChanNum)
-                        + (static_cast<int>(devInfo.struDeviceV30.byHighDChanNum) << 8);
-    const int startDChan = devInfo.struDeviceV30.byStartDChan;
-    const int startChan = devInfo.struDeviceV30.byStartChan > 0 ? devInfo.struDeviceV30.byStartChan : 1;
-
-    if (chanNum == 0 && ipChanNum > 0 && startDChan > 0 && channelId < startDChan) {
-        realSdkChannel = channelId + startDChan - 1;
-    } else if (chanNum > 0 && channelId > chanNum && startDChan > 0 && channelId < startDChan) {
-        realSdkChannel = startDChan + (channelId - chanNum) - 1;
-    } else if (chanNum > 0 && channelId <= chanNum) {
-        realSdkChannel = channelId + startChan - 1;
-    }
-    return realSdkChannel;
+    return hikvisionComputeSdkChannel(channelId, devInfo);
 }
 
 static QString buildMotionChanKey(const QVariantMap &recorderInfo, int channelId)

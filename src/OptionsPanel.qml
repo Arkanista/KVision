@@ -18,30 +18,23 @@ FocusScope {
     implicitWidth: 800
     implicitHeight: 600
     property int currentViewportIndex: Utils.currentLayout() ? Utils.currentLayout().focusIndex : -1
+    property int viewportFillOverridesCount: 0
+
+    function refreshViewportFillOverridesCount() {
+        viewportFillOverridesCount = (typeof rootWindow !== "undefined" && rootWindow)
+            ? rootWindow.countViewportFillOverrides(null) : 0;
+    }
+
+    function resetAllViewportFillOverrides() {
+        if (typeof rootWindow !== "undefined" && rootWindow) {
+            rootWindow.resetViewportFillOverrides(null);
+        }
+        refreshViewportFillOverridesCount();
+    }
 
     function findRecorderForViewportUrl(urlStr) {
-        var s = String(urlStr || "").trim();
-        var schemeIdx = s.indexOf("://");
-        if (schemeIdx === -1) return null;
-        var rest = s.substring(schemeIdx + 3);
-        var slashIdx = rest.indexOf("/");
-        var addrPart = slashIdx !== -1 ? rest.substring(0, slashIdx) : rest;
-        var atIdx = addrPart.lastIndexOf("@");
-        var hostPort = atIdx !== -1 ? addrPart.substring(atIdx + 1) : addrPart;
-        var vpIp = (hostPort.split(":")[0] || "").trim();
-        if (vpIp === "" || typeof rootWindow === "undefined" || !rootWindow || !rootWindow.hikvisionRecordersJson) {
-            return null;
-        }
-        try {
-            var recordersList = JSON.parse(rootWindow.hikvisionRecordersJson);
-            for (var i = 0; i < recordersList.length; ++i) {
-                var recIp = String(recordersList[i].ip || "").trim();
-                if (recIp === vpIp || recIp.split(":")[0] === vpIp) {
-                    return recordersList[i];
-                }
-            }
-        } catch (e) {}
-        return null;
+        return (typeof rootWindow !== "undefined" && rootWindow && rootWindow.findRecorderByUrl)
+            ? rootWindow.findRecorderByUrl(urlStr) : null;
     }
 
     function isViewportUrlRemoteRecorder(urlStr) {
@@ -51,6 +44,9 @@ FocusScope {
 
     onVisibleChanged: {
         resetPathChangesCheckbox();
+        if (visible) {
+            refreshViewportFillOverridesCount();
+        }
     }
 
     function resetPathChangesCheckbox() {
@@ -93,11 +89,37 @@ FocusScope {
 
     Component.onCompleted: {
         layoutsCollectionModel.changed.connect(updateIndices);
+        layoutsCollectionModel.changed.connect(refreshViewportFillOverridesCount);
         updateIndices();
         resetPathChangesCheckbox();
+        refreshViewportFillOverridesCount();
+    }
+
+    function commitPendingTempPath() {
+        if (typeof downloadTempPathField !== "undefined" && downloadTempPathField) {
+            var trimmed = downloadTempPathField.text.trim();
+            if (trimmed !== generalSettings.downloadTempPath) {
+                setPersistedSetting(generalSettings, "", "downloadTempPath", trimmed);
+                if (trimmed !== "") {
+                    Context.mkpath(trimmed);
+                }
+            }
+        }
     }
 
     property var changelogData: [
+        {
+            version: "v3.2.0",
+            date: "21.12.2026",
+            changes: [
+                qsTr("LNG_00831"),
+                qsTr("LNG_00832"),
+                qsTr("LNG_00833"),
+                qsTr("LNG_00834"),
+                qsTr("LNG_00835"),
+                qsTr("LNG_00836")
+            ]
+        },
         {
             version: "v3.1.1",
             date: "19.12.2026",
@@ -1553,6 +1575,7 @@ FocusScope {
 
             onCurrentIndexChanged: {
                 rootOptionsPanel.resetPathChangesCheckbox();
+                rootOptionsPanel.refreshViewportFillOverridesCount();
                 if (currentIndex === 2 && nvrSettingsPanel && typeof nvrSettingsPanel.refreshRecorders === "function") {
                     nvrSettingsPanel.refreshRecorders();
                 }
@@ -2298,10 +2321,7 @@ FocusScope {
                                     dragProxy: dragHandleProxy
                                     rowsContainer: presetRowsCol
                                     onActivateRequested: if (rootWindow.isLayoutIndexVisible(modelData)) stackLayout.currentIndex = modelData
-                                    onDeleteRequested: {
-                                        nvrPresetDeleteDialog2.index = modelData;
-                                        nvrPresetDeleteDialog2.open();
-                                    }
+                                    onDeleteRequested: layoutDeleteDialog.openFor(modelData, "nvr2")
                                 }
                             }
 
@@ -2382,10 +2402,7 @@ FocusScope {
                                     dragProxy: dragHandleProxy
                                     rowsContainer: regularRowsCol
                                     onActivateRequested: if (rootWindow.isLayoutIndexVisible(modelData)) stackLayout.currentIndex = modelData
-                                    onDeleteRequested: {
-                                        presetDeleteDialog.index = modelData;
-                                        presetDeleteDialog.open();
-                                    }
+                                    onDeleteRequested: layoutDeleteDialog.openFor(modelData, "preset")
                                 }
                             }
 
@@ -2465,10 +2482,7 @@ FocusScope {
                                     dragProxy: dragHandleProxy
                                     rowsContainer: nvrRowsCol
                                     onActivateRequested: if (rootWindow.isLayoutIndexVisible(modelData)) stackLayout.currentIndex = modelData
-                                    onDeleteRequested: {
-                                        nvrPresetDeleteDialog.index = modelData;
-                                        nvrPresetDeleteDialog.open();
-                                    }
+                                    onDeleteRequested: layoutDeleteDialog.openFor(modelData, "nvr")
                                 }
                             }
                         }
@@ -2735,6 +2749,72 @@ FocusScope {
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
+                            }
+                        }
+                    }
+
+                    GroupBox {
+                        title: qsTr("LNG_00790")
+                        Layout.fillWidth: true
+
+                        background: Rectangle {
+                            color: "#141a21"
+                            border.color: "#2a3540"
+                            border.width: 1
+                            radius: 8
+                        }
+                        label: Text {
+                            text: parent.title
+                            color: "#00f5d4"
+                            font.bold: true
+                            font.pixelSize: 12
+                        }
+
+                        ColumnLayout {
+                            anchors.fill: parent
+                            spacing: 8
+
+                            CheckBox {
+                                text: qsTr("LNG_00791")
+                                checked: generalSettings.preventSleep
+                                palette.highlight: "#00f5d4"
+                                onToggled: {
+                                    setPersistedSetting(generalSettings, "", "preventSleep", checked);
+                                    checked = Qt.binding(function() { return generalSettings.preventSleep; });
+                                }
+                                Layout.fillWidth: true
+                            }
+
+                            CheckBox {
+                                text: qsTr("LNG_00792")
+                                checked: generalSettings.preventScreenBlanking
+                                palette.highlight: "#00f5d4"
+                                onToggled: {
+                                    setPersistedSetting(generalSettings, "", "preventScreenBlanking", checked);
+                                    checked = Qt.binding(function() { return generalSettings.preventScreenBlanking; });
+                                }
+                                Layout.fillWidth: true
+                            }
+
+                            CheckBox {
+                                text: qsTr("LNG_00793")
+                                visible: SystemIntegration.startAtLoginSupported
+                                checked: SystemIntegration.startAtLogin
+                                palette.highlight: "#00f5d4"
+                                onToggled: {
+                                    SystemIntegration.startAtLogin = checked;
+                                    checked = Qt.binding(function() { return SystemIntegration.startAtLogin; });
+                                }
+                                Layout.fillWidth: true
+                            }
+
+                            Text {
+                                text: qsTr("LNG_00794")
+                                visible: SystemIntegration.startAtLoginSupported
+                                color: "#8a96a3"
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
                             }
                         }
                     }
@@ -3199,6 +3279,127 @@ FocusScope {
                                         }
                                     }
                                 }
+
+                                Rectangle {
+                                    Layout.fillWidth: true
+                                    height: 1
+                                    color: "#22303c"
+                                    Layout.topMargin: 4
+                                    Layout.bottomMargin: 4
+                                }
+
+                                ColumnLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 6
+
+                                    Label {
+                                        text: qsTr("LNG_00808")
+                                        color: "white"
+                                    }
+
+                                    RowLayout {
+                                        Layout.fillWidth: true
+                                        spacing: 8
+
+                                        Repeater {
+                                            model: [
+                                                { mode: "default", label: qsTr("LNG_00809") },
+                                                { mode: "custom", label: qsTr("LNG_00810") }
+                                            ]
+                                            delegate: Button {
+                                                id: tempModeBtn
+                                                text: modelData.label
+                                                highlighted: generalSettings.downloadTempMode === modelData.mode
+                                                Layout.fillWidth: true
+                                                Layout.preferredWidth: 1
+                                                Layout.minimumWidth: 0
+                                                implicitHeight: 32
+                                                contentItem: Text {
+                                                    text: tempModeBtn.text
+                                                    color: tempModeBtn.highlighted ? "#00f5d4" : "#cfd8dc"
+                                                    font.bold: tempModeBtn.highlighted
+                                                    font.pixelSize: 12
+                                                    elide: Text.ElideRight
+                                                    horizontalAlignment: Text.AlignHCenter
+                                                    verticalAlignment: Text.AlignVCenter
+                                                }
+                                                background: Rectangle {
+                                                    radius: 6
+                                                    implicitHeight: 32
+                                                    color: tempModeBtn.down ? "#cc121214" : (tempModeBtn.highlighted ? "#122b2e" : (tempModeBtn.hovered ? "#2a3540" : "#1c242c"))
+                                                    border.color: tempModeBtn.highlighted ? "#00f5d4" : (tempModeBtn.hovered ? "#4f6272" : "#2a3540")
+                                                    border.width: tempModeBtn.highlighted ? 1.5 : 1
+                                                }
+                                                onClicked: setPersistedSetting(generalSettings, "", "downloadTempMode", modelData.mode)
+                                            }
+                                        }
+                                    }
+
+                                    RowLayout {
+                                        Layout.fillWidth: true
+                                        spacing: 8
+                                        visible: generalSettings.downloadTempMode === "custom"
+
+                                        TextField {
+                                            id: downloadTempPathField
+                                            Layout.fillWidth: true
+                                            selectByMouse: true
+                                            text: generalSettings.downloadTempPath
+                                            placeholderText: qsTr("LNG_00811")
+                                            color: "white"
+                                            font.pixelSize: 12
+                                            background: Rectangle {
+                                                color: "#0f151b"
+                                                radius: 4
+                                                border.color: downloadTempPathField.activeFocus ? "#ff7a00" : "#2a3540"
+                                            }
+                                            onEditingFinished: {
+                                                setPersistedSetting(generalSettings, "", "downloadTempPath", text.trim());
+                                                if (text.trim() !== "") {
+                                                    Context.mkpath(text.trim());
+                                                }
+                                            }
+                                        }
+
+                                        Button {
+                                            id: btnBrowseDownloadTemp
+                                            text: "..."
+                                            Layout.preferredWidth: 32
+                                            Layout.preferredHeight: 30
+                                            contentItem: Text {
+                                                text: btnBrowseDownloadTemp.text
+                                                font.bold: true
+                                                color: "white"
+                                                horizontalAlignment: Text.AlignHCenter
+                                                verticalAlignment: Text.AlignVCenter
+                                            }
+                                            background: Rectangle {
+                                                color: btnBrowseDownloadTemp.pressed ? "#2a3540" : (btnBrowseDownloadTemp.hovered ? "#3a4550" : "#222c36")
+                                                radius: 6
+                                                border.color: "#2a3540"
+                                            }
+                                            onClicked: {
+                                                var initial = downloadTempPathField.text;
+                                                if (!Context.dirExists(initial)) {
+                                                    initial = Context.homePath();
+                                                }
+                                                var selected = Context.selectFolder(qsTr("LNG_00811"), initial);
+                                                if (selected && selected !== "") {
+                                                    setPersistedSetting(generalSettings, "", "downloadTempPath", selected);
+                                                    Context.mkpath(selected);
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    Text {
+                                        text: qsTr("LNG_00812")
+                                        color: "#8a96a3"
+                                        font.pixelSize: 11
+                                        wrapMode: Text.WordWrap
+                                        Layout.fillWidth: true
+                                    }
+                                }
                             }
 
                             RowLayout {
@@ -3600,6 +3801,17 @@ FocusScope {
                             }
 
                             CheckBox {
+                                text: qsTr("LNG_00814")
+                                checked: generalSettings.enableVideoFillMenu
+                                enabled: generalSettings.enableContextMenu
+                                onToggled: {
+                                    setPersistedSetting(generalSettings, "", "enableVideoFillMenu", checked);
+                                    checked = Qt.binding(function() { return generalSettings.enableVideoFillMenu; });
+                                }
+                                Layout.fillWidth: true
+                            }
+
+                            CheckBox {
                                 text: qsTr("LNG_00591")
                                 checked: generalSettings.enableMergeViewports
                                 enabled: generalSettings.enableContextMenu
@@ -3643,6 +3855,142 @@ FocusScope {
                         ColumnLayout {
                             anchors.fill: parent
                             spacing: 8
+
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 6
+
+                                Label {
+                                    text: qsTr("LNG_00785")
+                                    color: "#cfd8dc"
+                                    font.bold: true
+                                    font.pixelSize: 12
+                                }
+
+                                RowLayout {
+                                    spacing: 8
+                                    Layout.fillWidth: true
+
+                                    Repeater {
+                                        model: [
+                                            { mode: "fill", label: qsTr("LNG_00786") },
+                                            { mode: "fit", label: qsTr("LNG_00787") },
+                                            { mode: "stretch", label: qsTr("LNG_00788") }
+                                        ]
+                                        delegate: Button {
+                                            id: fillModeBtn
+                                            text: modelData.label
+                                            highlighted: generalSettings.videoFillMode === modelData.mode
+                                            Layout.fillWidth: true
+                                            Layout.preferredWidth: 1
+                                            Layout.minimumWidth: 0
+                                            implicitHeight: 34
+                                            contentItem: Text {
+                                                text: fillModeBtn.text
+                                                color: fillModeBtn.highlighted ? "#00f5d4" : "#cfd8dc"
+                                                font.bold: fillModeBtn.highlighted
+                                                font.pixelSize: 12
+                                                elide: Text.ElideRight
+                                                horizontalAlignment: Text.AlignHCenter
+                                                verticalAlignment: Text.AlignVCenter
+                                            }
+                                            background: Rectangle {
+                                                radius: 6
+                                                implicitHeight: 34
+                                                color: fillModeBtn.down ? "#cc121214" : (fillModeBtn.highlighted ? "#122b2e" : (fillModeBtn.hovered ? "#2a3540" : "#1c242c"))
+                                                border.color: fillModeBtn.highlighted ? "#00f5d4" : (fillModeBtn.hovered ? "#4f6272" : "#2a3540")
+                                                border.width: fillModeBtn.highlighted ? 1.5 : 1
+                                            }
+                                            onClicked: setPersistedSetting(generalSettings, "", "videoFillMode", modelData.mode)
+                                        }
+                                    }
+                                }
+
+                                Text {
+                                    text: qsTr("LNG_00789")
+                                    color: "#8a96a3"
+                                    font.pixelSize: 11
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    Layout.topMargin: 2
+                                    spacing: 8
+
+                                    Item {
+                                        implicitWidth: resetViewportFillBtn.implicitWidth
+                                        implicitHeight: resetViewportFillBtn.implicitHeight
+                                        Layout.preferredHeight: 30
+
+                                        Button {
+                                            id: resetViewportFillBtn
+                                            anchors.verticalCenter: parent.verticalCenter
+                                            leftPadding: 12
+                                            rightPadding: 12
+                                            implicitHeight: 30
+                                            enabled: rootOptionsPanel.viewportFillOverridesCount > 0
+                                            opacity: enabled ? 1.0 : 0.45
+                                            text: rootOptionsPanel.viewportFillOverridesCount > 0
+                                                  ? (qsTr("LNG_00827") + " (" + rootOptionsPanel.viewportFillOverridesCount + ")")
+                                                  : qsTr("LNG_00827")
+
+                                            contentItem: RowLayout {
+                                                spacing: 6
+                                                Image {
+                                                    Layout.preferredWidth: 13
+                                                    Layout.preferredHeight: 13
+                                                    fillMode: Image.PreserveAspectFit
+                                                    sourceSize: Qt.size(26, 26)
+                                                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb74d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><polyline points='1 4 1 10 7 10'/><path d='M3.51 15a9 9 0 1 0 2.13-9.36L1 10'/></svg>"
+                                                }
+                                                Text {
+                                                    text: resetViewportFillBtn.text
+                                                    color: resetViewportFillBtn.hovered && resetViewportFillBtn.enabled ? "#ffffff" : "#ffb74d"
+                                                    font.pixelSize: 11
+                                                    font.bold: true
+                                                    horizontalAlignment: Text.AlignHCenter
+                                                    verticalAlignment: Text.AlignVCenter
+                                                }
+                                            }
+                                            background: Rectangle {
+                                                radius: 6
+                                                implicitHeight: 30
+                                                color: resetViewportFillBtn.pressed ? "#3d2614" : (resetViewportFillBtn.hovered && resetViewportFillBtn.enabled ? "#4d2f18" : "#261b12")
+                                                border.color: resetViewportFillBtn.hovered && resetViewportFillBtn.enabled ? "#ff9e2c" : "#6b471e"
+                                                border.width: 1
+                                            }
+                                            onClicked: {
+                                                rootOptionsPanel.refreshViewportFillOverridesCount();
+                                                if (rootOptionsPanel.viewportFillOverridesCount > 0) {
+                                                    resetViewportFillOverridesDialog.open();
+                                                }
+                                            }
+                                        }
+
+                                        MouseArea {
+                                            id: resetViewportFillDisabledHover
+                                            anchors.fill: parent
+                                            hoverEnabled: true
+                                            visible: !resetViewportFillBtn.enabled
+                                        }
+
+                                        ToolTip.delay: Compact.toolTipDelay
+                                        ToolTip.timeout: Compact.toolTipTimeout
+                                        ToolTip.visible: resetViewportFillDisabledHover.containsMouse && !resetViewportFillBtn.enabled
+                                        ToolTip.text: qsTr("LNG_00829")
+                                    }
+
+                                    Item { Layout.fillWidth: true }
+                                }
+                            }
+
+                            Rectangle {
+                                Layout.fillWidth: true
+                                height: 1
+                                color: "#22303c"
+                            }
 
                             CheckBox {
                                 text: qsTr("LNG_00259")
@@ -4459,53 +4807,42 @@ FocusScope {
 
     // Modal dialogs declared safely at root scope
     ConfirmDialog {
-        id: presetDeleteDialog
-        title: qsTr("LNG_00222")
-        iconSource: "qrc:/images/icon-trash.svg"
-        message: {
-            if (index >= 0 && index < layoutsCollectionModel.count) {
-                var layout = layoutsCollectionModel.get(index);
-                if (layout && layout.name && layout.name.trim() !== "") {
-                    return qsTr("LNG_00226").arg(layout.name);
-                }
-            }
-            return qsTr("LNG_00225").arg(index + 1);
-        }
-        property int index: -1
-        onAccepted: layoutsCollectionModel.remove(index)
+        id: resetViewportFillOverridesDialog
+        title: qsTr("LNG_00827")
+        iconSource: "qrc:/images/icon-warning.svg"
+        message: qsTr("LNG_00828").arg(rootOptionsPanel.viewportFillOverridesCount)
+        onAccepted: rootOptionsPanel.resetAllViewportFillOverrides()
     }
 
     ConfirmDialog {
-        id: nvrPresetDeleteDialog
+        id: layoutDeleteDialog
         title: qsTr("LNG_00222")
         iconSource: "qrc:/images/icon-trash.svg"
+        property int index: -1
+        property string kind: "preset" // "preset" | "nvr" | "nvr2"
         message: {
+            var hasName = false;
+            var layoutName = "";
             if (index >= 0 && index < layoutsCollectionModel.count) {
                 var layout = layoutsCollectionModel.get(index);
                 if (layout && layout.name && layout.name.trim() !== "") {
-                    return qsTr("LNG_00224").arg(layout.name);
+                    hasName = true;
+                    layoutName = layout.name;
                 }
             }
-            return qsTr("LNG_00223");
-        }
-        property int index: -1
-        onAccepted: layoutsCollectionModel.remove(index)
-    }
-
-    ConfirmDialog {
-        id: nvrPresetDeleteDialog2
-        title: qsTr("LNG_00222")
-        iconSource: "qrc:/images/icon-trash.svg"
-        message: {
-            if (index >= 0 && index < layoutsCollectionModel.count) {
-                var layout = layoutsCollectionModel.get(index);
-                if (layout && layout.name && layout.name.trim() !== "") {
-                    return qsTr("LNG_00221").arg(layout.name);
-                }
+            if (kind === "nvr2") {
+                return hasName ? qsTr("LNG_00221").arg(layoutName) : qsTr("LNG_00220");
             }
-            return qsTr("LNG_00220");
+            if (kind === "nvr") {
+                return hasName ? qsTr("LNG_00224").arg(layoutName) : qsTr("LNG_00223");
+            }
+            return hasName ? qsTr("LNG_00226").arg(layoutName) : qsTr("LNG_00225").arg(index + 1);
         }
-        property int index: -1
+        function openFor(idx, dialogKind) {
+            index = idx;
+            kind = dialogKind;
+            open();
+        }
         onAccepted: layoutsCollectionModel.remove(index)
     }
 
@@ -4882,6 +5219,9 @@ FocusScope {
         }
         function onVideoPathChanged() {
             videoPathField.text = generalSettings.videoPath;
+        }
+        function onDownloadTempPathChanged() {
+            downloadTempPathField.text = generalSettings.downloadTempPath;
         }
         function onAuxiliaryLimitChanged() {
             auxiliaryLimitField.text = generalSettings.auxiliaryLimit.toString();

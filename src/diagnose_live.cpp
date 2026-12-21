@@ -8,6 +8,7 @@
 #include <mutex>
 #include <atomic>
 #include "hcnetsdk_compat.h"
+#include "hikvisionsdkopenssl.h"
 
 // PlayM4 definitions
 typedef struct {
@@ -151,6 +152,7 @@ int main(int argc, char *argv[])
     std::cout << "[LIVE] Rejestrator IP: " << ip << std::endl;
     std::cout << "[LIVE] Testowany kanał logiczny: " << testChannel << std::endl;
 
+    hikvisionConfigureSdkOpenSsl();
     NET_DVR_Init();
 
     NET_DVR_DEVICEINFO_V40 deviceInfo;

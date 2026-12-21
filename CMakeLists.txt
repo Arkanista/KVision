@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.14)
 
 set(VER_MAJ 3)
-set(VER_MIN 1)
-set(VER_PAT 1)
+set(VER_MIN 2)
+set(VER_PAT 0)
 if(NOT DEFINED VER_REL)
     set(VER_REL 0)
 endif()
@@ -135,6 +135,12 @@ add_compile_definitions(QT_DISABLE_DEPRECATED_BEFORE=0x050F00)
 
 set(QT_LINK_DEPENDENCIES Core Quick Multimedia Network Widgets)
 
+# Linux desktops: D-Bus for keep-awake (screensaver / sleep inhibitors). Part of qtbase.
+if (UNIX AND NOT APPLE AND NOT ANDROID)
+    list(APPEND QT_LINK_DEPENDENCIES DBus)
+    set(KVISION_HAS_DBUS ON)
+endif()
+
 if (ANDROID)
     list(APPEND QT_LINK_DEPENDENCIES Svg)
 
@@ -205,6 +211,9 @@ set(PROJ_FILES
     src/hikvisiondownloader.cpp src/hikvisiondownloader.h
     src/systemstats.cpp src/systemstats.h
     src/nvrstatusmanager.cpp src/nvrstatusmanager.h
+    src/systemintegration.cpp src/systemintegration.h
+    src/hikvisionsdkopenssl.h
+    src/hikvisionsdkutils.h
     src/DownloadDialog.qml
     src/NvrStatusDialog.qml
     ${RESOURCES}
@@ -235,6 +244,9 @@ target_include_directories(kvision PRIVATE ${QMLAV_INCLUDE})
 
 target_compile_definitions(kvision
     PRIVATE $<$<OR:$<CONFIG:Debug>,$<CONFIG:RelWithDebInfo>>:QT_QML_DEBUG>)
+if (KVISION_HAS_DBUS)
+    target_compile_definitions(kvision PRIVATE KVISION_HAS_DBUS)
+endif()
 
 foreach (ITEM ${QT_LINK_DEPENDENCIES})
     target_link_libraries(kvision PRIVATE Qt${QT_VERSION_MAJOR}::${ITEM})

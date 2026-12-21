@@ -40,6 +40,9 @@ FocusScope {
             if (isQuickPlayback && quickPlaybackPlayerLoader.item) {
                 videoW = quickPlaybackPlayerLoader.item.videoWidth > 0 ? quickPlaybackPlayerLoader.item.videoWidth : 1280;
                 videoH = quickPlaybackPlayerLoader.item.videoHeight > 0 ? quickPlaybackPlayerLoader.item.videoHeight : 720;
+            } else if (useSdkLive && sdkLivePlayerLoader.item) {
+                videoW = sdkLivePlayerLoader.item.videoWidth > 0 ? sdkLivePlayerLoader.item.videoWidth : 1280;
+                videoH = sdkLivePlayerLoader.item.videoHeight > 0 ? sdkLivePlayerLoader.item.videoHeight : 720;
             } else if (isDemoViewport) {
                 videoW = demoImage.sourceSize.width > 0 ? demoImage.sourceSize.width : 1280;
                 videoH = demoImage.sourceSize.height > 0 ? demoImage.sourceSize.height : 720;
@@ -96,6 +99,25 @@ FocusScope {
     property string username: ""
     property string password: ""
     property int channelId: 1
+
+    // Hikvision "Stream Encryption" verification code from the recorder settings.
+    // When set, live view uses the SDK decoder (which can decrypt) instead of RTSP/FFmpeg.
+    readonly property string recorderStreamKey: (isHikvision && recorderIp !== "" && typeof rootWindow !== "undefined" && rootWindow && rootWindow.getRecorderStreamKey) ? rootWindow.getRecorderStreamKey(recorderIp) : ""
+    readonly property bool useSdkLive: isHikvision && recorderStreamKey !== "" && hikPlayerSettings.useRealStreams && !isDemoViewport
+    onUseSdkLiveChanged: updateSource()
+
+    // Settings -> Video fit: "stretch" (default, preserves legacy behavior), "fit" (black bars) or "fill" (crop).
+    // Priority: per-viewport override > per-camera override (NvrCamerasWindow) > global setting.
+    property string viewportVideoFillMode: ""
+    readonly property string cameraVideoFillMode: (isHikvision && recorderIp !== "" && typeof rootWindow !== "undefined" && rootWindow && rootWindow.getRecorderCameraFillMode)
+        ? rootWindow.getRecorderCameraFillMode(recorderIp, channelId) : ""
+    readonly property string videoFillMode: viewportVideoFillMode !== ""
+        ? viewportVideoFillMode
+        : (cameraVideoFillMode !== ""
+            ? cameraVideoFillMode
+            : ((typeof generalSettings !== "undefined" && generalSettings && generalSettings.videoFillMode) ? generalSettings.videoFillMode : "stretch"))
+    readonly property int videoOutputFillMode: videoFillMode === "fit" ? VideoOutput.PreserveAspectFit
+                                             : (videoFillMode === "fill" ? VideoOutput.PreserveAspectCrop : VideoOutput.Stretch)
 
     // --- PTZ (pan/tilt/zoom) control, routed through the recorder via HikvisionManager.ptzMove ---
     readonly property bool canPtz: isHikvision && recorderIp !== "" && !isQuickPlayback && !pausedForArchive && !recorderDisablePtz && !cameraDisablePtz
@@ -679,6 +701,22 @@ FocusScope {
             return;
         }
 
+        if (root.useSdkLive) {
+            // Encrypted recorder: RTSP would only show garbage, so the SDK live player
+            // (sdkLivePlayerLoader) renders this viewport instead.
+            staggerStartTimer.stop();
+            staggerStartTimer.pendingUrl = "";
+            autoReconnectTimer.stop();
+            seamlessSwitchTimer.stop();
+            qmlAvPlayer1.source = "";
+            qmlAvPlayer1.isSubStreamOfPlayer = false;
+            qmlAvPlayer2.source = "";
+            qmlAvPlayer2.isSubStreamOfPlayer = false;
+            activeStreamUrl = "";
+            activeCameraId = "";
+            return;
+        }
+
         if (root.isQuickPlayback) {
             newUrl = "";
             newCameraId = "";
@@ -1018,6 +1056,17 @@ FocusScope {
             return;
         }
 
+        if (root.useSdkLive && sdkLivePlayerLoader.item) {
+            var savedLive = sdkLivePlayerLoader.item.saveCurrentFrame(path);
+            if (savedLive) {
+                console.log("Saved snapshot (" + typeStr + ") to", path);
+                showSnapshotDialog(path);
+            } else {
+                console.log("Failed to save snapshot (" + typeStr + ") via C++ saveCurrentFrame (SDK live)");
+            }
+            return;
+        }
+
         if (root.isDemoViewport) {
             activeOutput = demoImage;
             nativeWidth = demoImage.sourceSize.width > 0 ? demoImage.sourceSize.width : 1280;
@@ -1112,7 +1161,7 @@ FocusScope {
                 y: root.isOneToOne ? root.oneToOneY : -root.zoomY * height
                 width: root.isOneToOne ? (sourceRect.width > 0 ? sourceRect.width : parent.width) : (parent.width / Math.max(0.001, root.zoomWidth))
                 height: root.isOneToOne ? (sourceRect.height > 0 ? sourceRect.height : parent.height) : (parent.height / Math.max(0.001, root.zoomHeight))
-                fillMode: VideoOutput.Stretch
+                fillMode: root.videoOutputFillMode
                 visible: (!root.isHikvision || hikPlayerSettings.useRealStreams) && !root.isDemoViewport
                 opacity: activePlayerIndex === 1 ? 1.0 : 0.0
                 z: activePlayerIndex === 1 ? 2 : 1
@@ -1135,7 +1184,7 @@ FocusScope {
                 y: root.isOneToOne ? root.oneToOneY : -root.zoomY * height
                 width: root.isOneToOne ? (sourceRect.width > 0 ? sourceRect.width : parent.width) : (parent.width / Math.max(0.001, root.zoomWidth))
                 height: root.isOneToOne ? (sourceRect.height > 0 ? sourceRect.height : parent.height) : (parent.height / Math.max(0.001, root.zoomHeight))
-                fillMode: VideoOutput.Stretch
+                fillMode: root.videoOutputFillMode
                 visible: (!root.isHikvision || hikPlayerSettings.useRealStreams) && !root.isDemoViewport
                 opacity: activePlayerIndex === 2 ? 1.0 : 0.0
                 z: activePlayerIndex === 2 ? 2 : 1
@@ -1160,7 +1209,8 @@ FocusScope {
                 source: root.demoImageUrl
                 cache: false
                 asynchronous: true
-                fillMode: Image.PreserveAspectCrop
+                fillMode: root.videoFillMode === "fit" ? Image.PreserveAspectFit
+                        : (root.videoFillMode === "stretch" ? Image.Stretch : Image.PreserveAspectCrop)
                 x: demoPtzTransform
                     ? -((width - parent.width) / 2) * (1 + root.demoPtzPan)
                     : (root.isOneToOne ? root.oneToOneX : -root.zoomX * width)
@@ -1200,6 +1250,8 @@ FocusScope {
                     recorderIp: root.recorderIp
                     username: root.username
                     password: root.password
+                    streamKey: root.recorderStreamKey
+                    fillMode: root.videoFillMode
                     channelId: root.channelId
                     port: root.recorderPort
                     muted: root.muted
@@ -1229,6 +1281,77 @@ FocusScope {
                     root.tryAlignQuickPlaybackStart();
                 }
             }
+
+            // Live view for recorders with Stream Encryption: SDK RealPlay + PlayM4 decrypt/decode.
+            Component {
+                id: sdkLivePlayerComponent
+                HikvisionArchivePlayer {
+                    id: sdkLivePlayer
+                    recorderIp: root.recorderIp
+                    username: root.username
+                    password: root.password
+                    streamKey: root.recorderStreamKey
+                    fillMode: root.videoFillMode
+                    channelId: root.channelId
+                    port: root.sdkPort || root.recorderPort || 8000
+                    muted: root.muted
+                    volume: root.volume
+                    readonly property int requestedStreamType: root.isSubStream ? 1 : 0
+                    property bool timedOutNoFrame: false
+                    playerStatusMessage: sdkLoginFailed
+                        ? qsTr("LNG_00725")
+                        : (timedOutNoFrame ? qsTr("LNG_00798") : qsTr("LNG_00799"))
+                    playerStatusIsError: sdkLoginFailed || timedOutNoFrame
+                    Timer {
+                        id: liveDecryptHintTimer
+                        interval: 8000
+                        repeat: false
+                        onTriggered: {
+                            if (!sdkLivePlayer.hasReceivedFrames()) {
+                                sdkLivePlayer.timedOutNoFrame = true;
+                            }
+                        }
+                    }
+                    onVideoSizeChanged: {
+                        if (videoWidth > 0) {
+                            timedOutNoFrame = false;
+                            liveDecryptHintTimer.stop();
+                        }
+                        if (root.isOneToOne && root.useSdkLive) {
+                            root.oneToOneX = Math.min(0, (videoContainer.width - videoWidth) / 2);
+                            root.oneToOneY = Math.min(0, (videoContainer.height - videoHeight) / 2);
+                        }
+                    }
+                    function restartLive() {
+                        if (recorderIp !== "") {
+                            timedOutNoFrame = false;
+                            liveDecryptHintTimer.restart();
+                            playLive(requestedStreamType);
+                        }
+                    }
+                    // Changing any connection property stops the stream (see the C++ setters),
+                    // so restart it; Qt.callLater collapses several changes into one restart.
+                    onRequestedStreamTypeChanged: Qt.callLater(restartLive)
+                    onStreamKeyChanged: Qt.callLater(restartLive)
+                    onRecorderIpChanged: Qt.callLater(restartLive)
+                    onChannelIdChanged: Qt.callLater(restartLive)
+                    onPortChanged: Qt.callLater(restartLive)
+                    onUsernameChanged: Qt.callLater(restartLive)
+                    onPasswordChanged: Qt.callLater(restartLive)
+                    Component.onCompleted: Qt.callLater(restartLive)
+                }
+            }
+            Loader {
+                id: sdkLivePlayerLoader
+                z: 3
+                active: root.useSdkLive && root.visible && !root.isQuickPlayback && !root.pausedForArchive
+                visible: active
+                x: root.isOneToOne ? root.oneToOneX : -root.zoomX * width
+                y: root.isOneToOne ? root.oneToOneY : -root.zoomY * height
+                width: root.isOneToOne ? ((item && item.videoWidth > 0) ? item.videoWidth : videoContainer.width) : (videoContainer.width / Math.max(0.001, root.zoomWidth))
+                height: root.isOneToOne ? ((item && item.videoHeight > 0) ? item.videoHeight : videoContainer.height) : (videoContainer.height / Math.max(0.001, root.zoomHeight))
+                sourceComponent: sdkLivePlayerComponent
+            }
         }
 
         Rectangle {
@@ -1255,7 +1378,7 @@ FocusScope {
             border.color: themeColor
             border.width: 1
             radius: 8
-            visible: root.activeStreamUrl !== "" && !root.isDemoViewport && !root.isQuickPlayback && (!root.isHikvision || hikPlayerSettings.useRealStreams) && activeStatus !== MediaPlayer.Buffered
+            visible: root.activeStreamUrl !== "" && !root.useSdkLive && !root.isDemoViewport && !root.isQuickPlayback && (!root.isHikvision || hikPlayerSettings.useRealStreams) && activeStatus !== MediaPlayer.Buffered
             z: 3
 
             Row {
@@ -1586,6 +1709,8 @@ FocusScope {
                         var fpsVal = 0;
                         if (root.isQuickPlayback && quickPlaybackPlayerLoader.item) {
                             fpsVal = quickPlaybackPlayerLoader.item.fps;
+                        } else if (root.useSdkLive && sdkLivePlayerLoader.item) {
+                            fpsVal = sdkLivePlayerLoader.item.fps;
                         } else if (root.isDemoViewport) {
                             fpsVal = 25;
                         } else if (root.isHikvision) {
@@ -1776,6 +1901,9 @@ FocusScope {
                         if (root.isQuickPlayback) {
                             videoW = quickPlaybackPlayerLoader.width;
                             videoH = quickPlaybackPlayerLoader.height;
+                        } else if (root.useSdkLive) {
+                            videoW = sdkLivePlayerLoader.width;
+                            videoH = sdkLivePlayerLoader.height;
                         } else if (root.isDemoViewport) {
                             videoW = demoImage.width;
                             videoH = demoImage.height;

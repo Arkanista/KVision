@@ -23,6 +23,9 @@ ColumnLayout {
     // Map of thumbnail generation progress per NVR IP: { "192.168.1.100": { completed: 2, total: 8, percent: 25 } }
     property var thumbnailProgressMap: ({})
 
+    property int layoutRevision: 0
+    property bool revealStreamKey: false
+
     readonly property bool isDraggingRecorder: recorderDragState.sourceIdx !== -1
 
     function resetFormFields() {
@@ -34,6 +37,8 @@ ColumnLayout {
         rtspPortField.text = "554";
         userField.text = "admin";
         passField.text = "";
+        streamKeyField.text = "";
+        rootPanel.revealStreamKey = false;
         rtspTransportField.currentIndex = 0;
         remoteRecorderCheckBox.checked = false;
         rootPanel.hasPortTestResult = false;
@@ -64,6 +69,7 @@ ColumnLayout {
             rtspPort: rtspP,
             username: userField.text.trim(),
             password: passField.text,
+            streamKey: streamKeyField.text,
             cameras: oldRec.cameras || [],
             rtspTransport: rtspTransport,
             remoteRecorder: remoteRecorderCheckBox.checked,
@@ -73,7 +79,16 @@ ColumnLayout {
         saveRecorders();
 
         var trimmedName = nameField.text.trim();
-        if (oldRec.ip !== newIp) {
+        var nvrIdx = (typeof rootWindow !== "undefined" && rootWindow && rootWindow.findNvrLayoutIndex)
+            ? rootWindow.findNvrLayoutIndex(oldRec.ip)
+            : -1;
+        if (nvrIdx >= 0) {
+            var target = layoutsCollectionModel.get(nvrIdx);
+            if (target) {
+                target.nvrIp = newIp;
+                target.name = trimmedName || newIp;
+            }
+        } else {
             for (var j = 0; j < layoutsCollectionModel.count; ++j) {
                 var l = layoutsCollectionModel.get(j);
                 if (l && l.isNvr && l.nvrIp === oldRec.ip) {
@@ -81,14 +96,8 @@ ColumnLayout {
                     l.name = trimmedName || newIp;
                 }
             }
-        } else {
-            for (var k = 0; k < layoutsCollectionModel.count; ++k) {
-                var lk = layoutsCollectionModel.get(k);
-                if (lk && lk.isNvr && lk.nvrIp === oldRec.ip) {
-                    lk.name = trimmedName || newIp;
-                }
-            }
         }
+        rootPanel.layoutRevision++;
         if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.flushSettingsToDisk) {
             rootWindow.flushSettingsToDisk();
         }
@@ -144,6 +153,7 @@ ColumnLayout {
     onVisibleChanged: {
         if (visible) {
             refreshRecorders();
+            rootPanel.layoutRevision++;
         }
     }
 
@@ -171,6 +181,19 @@ ColumnLayout {
                     rootPanel.loadRecorders();
                 }
             }
+        }
+    }
+
+    Connections {
+        target: (typeof layoutsCollectionModel !== "undefined" && layoutsCollectionModel) ? layoutsCollectionModel : null
+        function onChanged() {
+            rootPanel.layoutRevision++;
+        }
+        function onCountChanged() {
+            rootPanel.layoutRevision++;
+        }
+        function onLayoutMoved(from, to) {
+            rootPanel.layoutRevision++;
         }
     }
 
@@ -239,14 +262,10 @@ ColumnLayout {
                         if (meta.disablePtz === true) {
                             cameras[nc].disablePtz = true;
                         }
+                        if (meta.videoFillMode === "fill" || meta.videoFillMode === "fit" || meta.videoFillMode === "stretch") {
+                            cameras[nc].videoFillMode = meta.videoFillMode;
+                        }
                     }
-                }
-            }
-
-            var enabledCameras = [];
-            for (var ec = 0; ec < cameras.length; ++ec) {
-                if (cameras[ec] && cameras[ec].disabled !== true) {
-                    enabledCameras.push(cameras[ec]);
                 }
             }
 
@@ -271,6 +290,7 @@ ColumnLayout {
                 rtspPort: rtspP,
                 username: userField.text.trim(),
                 password: passField.text,
+                streamKey: streamKeyField.text,
                 cameras: cameras,
                 rtspTransport: rtspTransport,
                 remoteRecorder: remoteRecorderCheckBox.checked,
@@ -293,46 +313,18 @@ ColumnLayout {
                 saveRecorders();
                 ThumbnailProvider.generateThumbnails(newRecorder);
 
-                // Generate a dynamic preset layout containing all discovered cameras
-                var numCams = enabledCameras.length;
-                var gridSize = Math.max(1, Math.ceil(Math.sqrt(numCams)));
-                
-                var targetLayout = null;
-                var targetLayoutIndex = -1;
-                for (var li = 0; li < layoutsCollectionModel.count; ++li) {
-                    var l = layoutsCollectionModel.get(li);
-                    if (l && l.isNvr && l.nvrIp === ip) {
-                        targetLayout = l;
-                        targetLayoutIndex = li;
-                        break;
-                    }
+                // Generate or update dynamic preset layout containing all enabled cameras
+                if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.upsertRecorderLayout) {
+                    rootWindow.upsertRecorderLayout(newRecorder, {
+                        createIfMissing: true,
+                        overwriteExisting: true,
+                        defaultVisible: true,
+                        activate: true,
+                        forceRefresh: false,
+                        flush: true
+                    });
                 }
-                if (!targetLayout) {
-                    targetLayout = layoutsCollectionModel.append();
-                    targetLayoutIndex = layoutsCollectionModel.count - 1;
-                }
-
-                targetLayout.size = Qt.size(gridSize, gridSize);
-                targetLayout.name = (newRecorder.name && newRecorder.name.trim() !== "") ? newRecorder.name.trim() : ip;
-                targetLayout.isNvr = true;
-                targetLayout.nvrIp = ip;
-
-                for (var i = 0; i < numCams; ++i) {
-                    var vp = targetLayout.get(i);
-                    if (vp) {
-                        // Store Hikvision URI
-                        vp.url = "hikvision://" + newRecorder.ip + "/" + enabledCameras[i].channelId;
-                        vp.secondaryUrl = vp.url;
-                        vp.volume = 0;
-                    }
-                }
-
-                // Force navigation to the newly created preset!
-                stackLayout.currentIndex = targetLayoutIndex;
-
-                if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.flushSettingsToDisk) {
-                    rootWindow.flushSettingsToDisk();
-                }
+                rootPanel.layoutRevision++;
 
             } else {
                 // EDIT MODE
@@ -343,35 +335,19 @@ ColumnLayout {
                 saveRecorders();
 
                 // Update corresponding NVR view layout and any custom layouts
+                if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.upsertRecorderLayout) {
+                    rootWindow.upsertRecorderLayout(newRecorder, {
+                        oldIp: oldIp,
+                        createIfMissing: false,
+                        overwriteExisting: true,
+                        activate: false,
+                        forceRefresh: true,
+                        flush: false
+                    });
+                }
                 for (var j = 0; j < layoutsCollectionModel.count; ++j) {
                     var l = layoutsCollectionModel.get(j);
-                    if (l && l.isNvr && l.nvrIp === oldIp) {
-                        l.nvrIp = newRecorder.ip;
-                        l.name = (newRecorder.name && newRecorder.name.trim() !== "") ? newRecorder.name.trim() : newRecorder.ip;
-                        var numCams2 = enabledCameras.length;
-                        var gridSize2 = Math.max(1, Math.ceil(Math.sqrt(numCams2)));
-                        l.size = Qt.size(gridSize2, gridSize2);
-
-                        for (var k = 0; k < numCams2; ++k) {
-                            var vp2 = l.get(k);
-                            if (vp2) {
-                                var newUrl = "hikvision://" + newRecorder.ip + "/" + enabledCameras[k].channelId;
-                                if (vp2.url === newUrl) {
-                                    vp2.url = ""; // force refresh in case only RTSP/HTTP ports changed
-                                }
-                                vp2.url = newUrl;
-                                vp2.secondaryUrl = vp2.url;
-                                vp2.volume = 0;
-                            }
-                        }
-                        for (var ke = numCams2; ke < l.count; ++ke) {
-                            var vpExtra = l.get(ke);
-                            if (vpExtra) {
-                                vpExtra.url = "";
-                                vpExtra.secondaryUrl = "";
-                            }
-                        }
-                    } else if (l && !l.isNvr) {
+                    if (l && !l.isNvr) {
                         // Update any standalone viewports in custom layouts
                         for (var k2 = 0; k2 < l.count; ++k2) {
                             var vp = l.get(k2);
@@ -402,6 +378,7 @@ ColumnLayout {
                     }
                 }
                 rootPanel.editingIndex = -1;
+                rootPanel.layoutRevision++;
 
                 if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.flushSettingsToDisk) {
                     rootWindow.flushSettingsToDisk();
@@ -510,13 +487,27 @@ ColumnLayout {
         }
     }
 
+    function countActiveCameras(cams) {
+        if (!cams) return 0;
+        var active = 0;
+        for (var i = 0; i < cams.length; ++i) {
+            if (cams[i] && cams[i].disabled !== true) active++;
+        }
+        return active;
+    }
+
+    function getRecorderLayoutState(ip) {
+        if (typeof rootWindow === "undefined" || !rootWindow || !rootWindow.findNvrLayoutIndex) {
+            return { index: -1, exists: false };
+        }
+        var idx = rootWindow.findNvrLayoutIndex(ip);
+        return { index: idx, exists: idx >= 0 };
+    }
+
     function formatCameraCountLabel(cams) {
         if (!cams) return "0";
         var total = cams.length;
-        var active = 0;
-        for (var i = 0; i < total; ++i) {
-            if (cams[i] && cams[i].disabled !== true) active++;
-        }
+        var active = countActiveCameras(cams);
         return (active < total) ? (active + "/" + total) : String(total);
     }
 
@@ -754,6 +745,183 @@ ColumnLayout {
                             border.color: passField.activeFocus ? "#ff7a00" : "#2a3540"
                         }
                         onTextChanged: rootPanel.statusMessage = ""
+                    }
+                }
+            }
+
+            ColumnLayout {
+                spacing: 2
+                Layout.fillWidth: true
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 6
+
+                    Text {
+                        text: qsTr("LNG_00795")
+                        color: "#8898a6"
+                        font.pixelSize: 10
+                    }
+
+                    Rectangle {
+                        id: streamKeyBetaBadge
+                        implicitWidth: streamKeyBetaRow.implicitWidth + 10
+                        height: 16
+                        radius: 4
+                        color: streamKeyBetaHover.containsMouse ? "#3d2614" : "#2b1c0e"
+                        border.color: "#ff9e2c"
+                        border.width: 1
+
+                        Row {
+                            id: streamKeyBetaRow
+                            anchors.centerIn: parent
+                            spacing: 4
+
+                            Image {
+                                width: 10
+                                height: 10
+                                anchors.verticalCenter: parent.verticalCenter
+                                fillMode: Image.PreserveAspectFit
+                                sourceSize: Qt.size(20, 20)
+                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9e2c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'/><line x1='12' y1='9' x2='12' y2='13'/><line x1='12' y1='17' x2='12.01' y2='17'/></svg>"
+                            }
+
+                            Text {
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: "BETA"
+                                color: "#ffb74d"
+                                font.pixelSize: 9
+                                font.bold: true
+                            }
+                        }
+
+                        MouseArea {
+                            id: streamKeyBetaHover
+                            anchors.fill: parent
+                            hoverEnabled: true
+                        }
+
+                        ToolTip.delay: Compact.toolTipDelay
+                        ToolTip.timeout: Compact.toolTipTimeout
+                        ToolTip.visible: streamKeyBetaHover.containsMouse
+                        ToolTip.text: qsTr("LNG_00826")
+                    }
+
+                    Item { Layout.fillWidth: true }
+                }
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 6
+
+                    TextField {
+                        id: streamKeyField
+                        placeholderText: qsTr("LNG_00796")
+                        // Case-sensitive verification code (6-12 chars on current firmware); sent to the SDK as typed.
+                        echoMode: rootPanel.revealStreamKey ? TextInput.Normal : TextInput.Password
+                        selectByMouse: true
+                        Layout.fillWidth: true
+                        color: "white"
+                        background: Rectangle {
+                            color: "#0f151b"
+                            radius: 4
+                            border.color: streamKeyField.activeFocus ? "#ff7a00" : "#2a3540"
+                        }
+                        onTextChanged: rootPanel.statusMessage = ""
+
+                        ToolTip.delay: Compact.toolTipDelay
+                        ToolTip.timeout: Compact.toolTipTimeout
+                        ToolTip.visible: streamKeyField.hovered
+                        ToolTip.text: qsTr("LNG_00797")
+                    }
+
+                    Button {
+                        id: streamKeyRevealBtn
+                        implicitWidth: 30
+                        implicitHeight: 30
+                        padding: 0
+                        horizontalPadding: 0
+                        verticalPadding: 0
+                        focusPolicy: Qt.NoFocus
+
+                        contentItem: Item {
+                            Image {
+                                anchors.centerIn: parent
+                                width: 16
+                                height: 16
+                                fillMode: Image.PreserveAspectFit
+                                sourceSize: Qt.size(32, 32)
+                                source: {
+                                    var col = rootPanel.revealStreamKey
+                                        ? (streamKeyRevealBtn.hovered ? "%2300ffd8" : "%2300f5d4")
+                                        : (streamKeyRevealBtn.hovered ? "%23ff9f2e" : "%238898a6");
+                                    if (rootPanel.revealStreamKey) {
+                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + col + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24'/><line x1='1' y1='1' x2='23' y2='23'/></svg>";
+                                    }
+                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + col + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/><circle cx='12' cy='12' r='3'/></svg>";
+                                }
+                            }
+                        }
+
+                        background: Rectangle {
+                            color: streamKeyRevealBtn.pressed
+                                ? "#cc121214"
+                                : (rootPanel.revealStreamKey
+                                    ? (streamKeyRevealBtn.hovered ? "#1b3d42" : "#122b2e")
+                                    : (streamKeyRevealBtn.hovered ? "#2a3540" : "#151d24"))
+                            radius: 6
+                            border.color: rootPanel.revealStreamKey
+                                ? "#00f5d4"
+                                : (streamKeyRevealBtn.hovered ? "#ff7a00" : "#2a3540")
+                            border.width: 1
+                        }
+
+                        onClicked: rootPanel.revealStreamKey = !rootPanel.revealStreamKey
+
+                        ToolTip.delay: Compact.toolTipDelay
+                        ToolTip.timeout: Compact.toolTipTimeout
+                        ToolTip.visible: streamKeyRevealBtn.hovered
+                        ToolTip.text: qsTr("LNG_00800")
+                    }
+                }
+
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.topMargin: 4
+                    implicitHeight: streamKeyWarnRow.implicitHeight + 12
+                    radius: 6
+                    color: streamKeyField.text.length > 0 ? "#281e12" : "#1c1813"
+                    border.color: streamKeyField.text.length > 0 ? "#ff7a00" : "#5c4520"
+                    border.width: 1
+
+                    RowLayout {
+                        id: streamKeyWarnRow
+                        anchors.fill: parent
+                        anchors.margins: 6
+                        spacing: 8
+
+                        Image {
+                            width: 14
+                            height: 14
+                            Layout.preferredWidth: 14
+                            Layout.preferredHeight: 14
+                            Layout.alignment: Qt.AlignTop
+                            Layout.topMargin: 1
+                            fillMode: Image.PreserveAspectFit
+                            sourceSize: Qt.size(28, 28)
+                            source: {
+                                var col = streamKeyField.text.length > 0 ? "%23ff9e2c" : "%23f59e42";
+                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + col + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'/><line x1='12' y1='9' x2='12' y2='13'/><line x1='12' y1='17' x2='12.01' y2='17'/></svg>";
+                            }
+                        }
+
+                        Text {
+                            text: qsTr("LNG_00807")
+                            color: streamKeyField.text.length > 0 ? "#ffd29d" : "#d8b482"
+                            font.pixelSize: 10
+                            wrapMode: Text.WordWrap
+                            Layout.fillWidth: true
+                        }
                     }
                 }
             }
@@ -1481,6 +1649,53 @@ ColumnLayout {
                                     }
                                 }
 
+                                // Encrypted stream BETA badge
+                                Rectangle {
+                                    id: streamKeyCardBetaBadge
+                                    visible: !!(modelData.streamKey && String(modelData.streamKey).trim() !== "")
+                                    implicitWidth: streamKeyCardBetaRow.implicitWidth + 14
+                                    height: 22
+                                    radius: 6
+                                    color: streamKeyCardBetaHover.containsMouse ? "#3d2614" : "#2b1c0e"
+                                    border.color: "#ff9e2c"
+                                    border.width: 1
+
+                                    Row {
+                                        id: streamKeyCardBetaRow
+                                        anchors.centerIn: parent
+                                        spacing: 4
+
+                                        Image {
+                                            width: 11
+                                            height: 11
+                                            anchors.verticalCenter: parent.verticalCenter
+                                            fillMode: Image.PreserveAspectFit
+                                            sourceSize: Qt.size(22, 22)
+                                            source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb74d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='11' width='18' height='11' rx='2' ry='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>"
+                                        }
+
+                                        Text {
+                                            anchors.verticalCenter: parent.verticalCenter
+                                            text: "BETA"
+                                            color: "#ffb74d"
+                                            font.pixelSize: 10
+                                            font.bold: true
+                                        }
+                                    }
+
+                                    MouseArea {
+                                        id: streamKeyCardBetaHover
+                                        anchors.fill: parent
+                                        hoverEnabled: true
+                                        enabled: recorderDragState.sourceIdx === -1
+                                    }
+
+                                    ToolTip.delay: Compact.toolTipDelay
+                                    ToolTip.timeout: Compact.toolTipTimeout
+                                    ToolTip.visible: streamKeyCardBetaHover.containsMouse
+                                    ToolTip.text: qsTr("LNG_00826")
+                                }
+
                                 // Thumbnail generation progress badge
                                 Rectangle {
                                     id: thumbProgressBadge
@@ -1539,16 +1754,16 @@ ColumnLayout {
                                         fillMode: Image.PreserveAspectFit
                                         sourceSize: Qt.size(32, 32)
                                         source: {
-                                            var colorStr = webBtn.hovered ? "%2300f5d4" : "%238898a6";
+                                            var colorStr = webBtn.hovered ? "%237ccaff" : "%2356b4f5";
                                             return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'></path><polyline points='15 3 21 3 21 9'></polyline><line x1='10' y1='14' x2='21' y2='3'></line></svg>";
                                         }
                                     }
                                 }
 
                                 background: Rectangle {
-                                    color: webBtn.pressed ? "#cc121214" : (webBtn.hovered ? "#3a4550" : "#151d24")
+                                    color: webBtn.pressed ? "#cc121214" : (webBtn.hovered ? "#1d3448" : "#142330")
                                     radius: 6
-                                    border.color: webBtn.hovered ? "#00f5d4" : "#2a3540"
+                                    border.color: webBtn.hovered ? "#56b4f5" : "#254663"
                                     border.width: 1
                                 }
 
@@ -1562,6 +1777,88 @@ ColumnLayout {
                                 ToolTip.timeout: Compact.toolTipTimeout
                                 ToolTip.visible: webBtn.hovered
                                 ToolTip.text: qsTr("LNG_00082")
+                            }
+
+                            Item {
+                                id: layoutBtnWrap
+                                implicitWidth: 30
+                                implicitHeight: 30
+                                Layout.preferredWidth: 30
+                                Layout.preferredHeight: 30
+
+                                Button {
+                                    id: layoutBtn
+                                    anchors.fill: parent
+                                    padding: 0
+                                    horizontalPadding: 0
+                                    verticalPadding: 0
+                                    focusPolicy: Qt.NoFocus
+
+                                    readonly property var layoutState: {
+                                        var _r = rootPanel.layoutRevision;
+                                        return rootPanel.getRecorderLayoutState(modelData.ip);
+                                    }
+                                    readonly property bool layoutExists: layoutState.exists
+                                    readonly property bool canRestore: !layoutExists && rootPanel.countActiveCameras(modelData.cameras) > 0
+                                    enabled: canRestore
+                                    opacity: canRestore ? 1.0 : 0.4
+
+                                    contentItem: Item {
+                                        Image {
+                                            anchors.centerIn: parent
+                                            width: 16
+                                            height: 16
+                                            fillMode: Image.PreserveAspectFit
+                                            sourceSize: Qt.size(32, 32)
+                                            source: {
+                                                if (layoutBtn.layoutExists) {
+                                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232dd4bf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='7' rx='1'></rect><rect x='14' y='3' width='7' height='7' rx='1'></rect><rect x='3' y='14' width='7' height='7' rx='1'></rect><rect x='14' y='14' width='7' height='7' rx='1'></rect></svg>";
+                                                }
+                                                var restoreColor = layoutBtn.canRestore
+                                                    ? (layoutBtn.hovered ? "%23ff9e2c" : "%23e0a84c")
+                                                    : "%238898a6";
+                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + restoreColor + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='7' rx='1'></rect><rect x='14' y='3' width='7' height='7' rx='1'></rect><rect x='3' y='14' width='7' height='7' rx='1'></rect><line x1='17.5' y1='14' x2='17.5' y2='21'></line><line x1='14' y1='17.5' x2='21' y2='17.5'></line></svg>";
+                                            }
+                                        }
+                                    }
+
+                                    background: Rectangle {
+                                        color: layoutBtn.layoutExists
+                                            ? "#132629"
+                                            : (layoutBtn.canRestore
+                                                ? (layoutBtn.pressed ? "#cc121214" : (layoutBtn.hovered ? "#3a2d1d" : "#221c15"))
+                                                : "#151d24")
+                                        radius: 6
+                                        border.color: layoutBtn.layoutExists
+                                            ? "#214e52"
+                                            : (layoutBtn.canRestore
+                                                ? (layoutBtn.hovered ? "#ff7a00" : "#5c4520")
+                                                : "#2a3540")
+                                        border.width: 1
+                                    }
+
+                                    onClicked: {
+                                        if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.restoreRecorderLayout) {
+                                            rootWindow.restoreRecorderLayout(modelData.ip);
+                                            rootPanel.layoutRevision++;
+                                        }
+                                    }
+                                }
+
+                                MouseArea {
+                                    id: layoutBtnHover
+                                    anchors.fill: parent
+                                    visible: !layoutBtn.enabled
+                                    hoverEnabled: true
+                                    acceptedButtons: Qt.NoButton
+                                }
+
+                                ToolTip.delay: Compact.toolTipDelay
+                                ToolTip.timeout: Compact.toolTipTimeout
+                                ToolTip.visible: layoutBtnHover.containsMouse || layoutBtn.hovered
+                                ToolTip.text: layoutBtn.layoutExists
+                                    ? qsTr("LNG_00782")
+                                    : (layoutBtn.canRestore ? qsTr("LNG_00783") : qsTr("LNG_00784"))
                             }
 
                             Button {
@@ -1580,16 +1877,16 @@ ColumnLayout {
                                         fillMode: Image.PreserveAspectFit
                                         sourceSize: Qt.size(32, 32)
                                         source: {
-                                            var colorStr = listBtn.hovered ? "%2300f5d4" : "%238898a6";
+                                            var colorStr = listBtn.hovered ? "%23c4b5fd" : "%23a78bfa";
                                             return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2' ry='2'></rect><line x1='8' y1='21' x2='16' y2='21'></line><line x1='12' y1='17' x2='12' y2='21'></line></svg>";
                                         }
                                     }
                                 }
 
                                 background: Rectangle {
-                                    color: listBtn.pressed ? "#cc121214" : (listBtn.hovered ? "#3a4550" : "#151d24")
+                                    color: listBtn.pressed ? "#cc121214" : (listBtn.hovered ? "#2c2545" : "#1e1a2e")
                                     radius: 6
-                                    border.color: listBtn.hovered ? "#00f5d4" : "#2a3540"
+                                    border.color: listBtn.hovered ? "#a78bfa" : "#3e3563"
                                     border.width: 1
                                 }
 
@@ -1622,8 +1919,8 @@ ColumnLayout {
                                         sourceSize: Qt.size(32, 32)
                                         source: {
                                             var colorStr = ptzToggleBtn.ptzDisabled
-                                                ? "%238898a6"
-                                                : (ptzToggleBtn.hovered ? "%2300f5d4" : "%238898a6");
+                                                ? "%23e08a8a"
+                                                : (ptzToggleBtn.hovered ? "%236ee7b7" : "%2334d399");
                                             var slash = ptzToggleBtn.ptzDisabled
                                                 ? "<line x1='3' y1='3' x2='21' y2='21' stroke='%23ff4d4d' stroke-width='2.5'></line>"
                                                 : "";
@@ -1641,11 +1938,11 @@ ColumnLayout {
                                         ? "#cc121214"
                                         : (ptzToggleBtn.ptzDisabled
                                             ? (ptzToggleBtn.hovered ? "#3d1e22" : "#2a1518")
-                                            : (ptzToggleBtn.hovered ? "#3a4550" : "#151d24"))
+                                            : (ptzToggleBtn.hovered ? "#1b3b30" : "#132620"))
                                     radius: 6
                                     border.color: ptzToggleBtn.ptzDisabled
                                         ? "#ff4d4d"
-                                        : (ptzToggleBtn.hovered ? "#00f5d4" : "#2a3540")
+                                        : (ptzToggleBtn.hovered ? "#34d399" : "#215241")
                                     border.width: 1
                                 }
 
@@ -1666,6 +1963,7 @@ ColumnLayout {
                                 padding: 0
                                 horizontalPadding: 0
                                 verticalPadding: 0
+                                readonly property bool isEditingThis: rootPanel.editingIndex === index
 
                                 contentItem: Item {
                                     Image {
@@ -1675,16 +1973,20 @@ ColumnLayout {
                                         fillMode: Image.PreserveAspectFit
                                         sourceSize: Qt.size(32, 32)
                                         source: {
-                                            var colorStr = editBtn.hovered ? "%23ff7a00" : "%238898a6";
+                                            var colorStr = (editBtn.hovered || editBtn.isEditingThis) ? "%23ff9f2e" : "%23f59e42";
                                             return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='16 3 21 8 8 21 3 21 3 16 16 3'></polygon></svg>";
                                         }
                                     }
                                 }
 
                                 background: Rectangle {
-                                    color: editBtn.pressed ? "#cc121214" : (editBtn.hovered ? "#3a4550" : "#151d24")
+                                    color: editBtn.pressed
+                                        ? "#cc121214"
+                                        : (editBtn.isEditingThis
+                                            ? (editBtn.hovered ? "#422f1b" : "#332414")
+                                            : (editBtn.hovered ? "#3b2a19" : "#261d14"))
                                     radius: 6
-                                    border.color: editBtn.hovered ? "#ff7a00" : "#2a3540"
+                                    border.color: (editBtn.hovered || editBtn.isEditingThis) ? "#ff7a00" : "#54391f"
                                     border.width: 1
                                 }
 
@@ -1697,6 +1999,8 @@ ColumnLayout {
                                     rtspPortField.text = modelData.rtspPort || "554";
                                     userField.text = modelData.username;
                                     passField.text = modelData.password;
+                                    streamKeyField.text = modelData.streamKey || "";
+                                    rootPanel.revealStreamKey = false;
 
                                     if (modelData.rtspTransport === "tcp") {
                                         rtspTransportField.currentIndex = 1;
@@ -1734,16 +2038,16 @@ ColumnLayout {
                                         fillMode: Image.PreserveAspectFit
                                         sourceSize: Qt.size(32, 32)
                                         source: {
-                                            var colorStr = delBtn.hovered ? "%23ff4d4d" : "%238898a6";
+                                            var colorStr = delBtn.hovered ? "%23ff4d4d" : "%23e05c5c";
                                             return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='3 6 5 6 21 6'></polyline><path d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'></path><line x1='10' y1='11' x2='10' y2='17'></line><line x1='14' y1='11' x2='14' y2='17'></line></svg>";
                                         }
                                     }
                                 }
 
                                 background: Rectangle {
-                                    color: delBtn.pressed ? "#cc121214" : (delBtn.hovered ? "#3a4550" : "#151d24")
+                                    color: delBtn.pressed ? "#cc121214" : (delBtn.hovered ? "#3d1e22" : "#261518")
                                     radius: 6
-                                    border.color: delBtn.hovered ? "#ff4d4d" : "#2a3540"
+                                    border.color: delBtn.hovered ? "#ff4d4d" : "#542429"
                                     border.width: 1
                                 }
 
@@ -1845,7 +2149,10 @@ ColumnLayout {
                 // 5. Automatically remove corresponding NVR view layout(s)
                 for (var j = layoutsCollectionModel.count - 1; j >= 0; --j) {
                     var l = layoutsCollectionModel.get(j);
-                    if (l && l.isNvr && l.nvrIp === deletedIp) {
+                    var lIp = (typeof rootWindow !== "undefined" && rootWindow && rootWindow.resolveLayoutNvrIp)
+                        ? rootWindow.resolveLayoutNvrIp(l)
+                        : (l ? l.nvrIp : "");
+                    if (l && l.isNvr && lIp === deletedIp) {
                         layoutsCollectionModel.remove(j);
                     }
                 }

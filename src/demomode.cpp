@@ -308,6 +308,7 @@ bool DemoMode::prepareDemoConfig(bool resetConfig)
     settings.setValue(QStringLiteral("enableRemoveCamera"), true);
     settings.setValue(QStringLiteral("enableChangeViewportSettings"), true);
     settings.setValue(QStringLiteral("enableStreamSelection"), true);
+    settings.setValue(QStringLiteral("enableVideoFillMenu"), true);
     settings.setValue(QStringLiteral("enableMergeViewports"), true);
     settings.setValue(QStringLiteral("enableAddCamera"), true);
     settings.setValue(QStringLiteral("enableRenameCamera"), true);

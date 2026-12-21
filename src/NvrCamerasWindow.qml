@@ -16,6 +16,13 @@ Window {
 
     property var recorder: ({})
 
+    Component.onCompleted: camerasKeyScope.forceActiveFocus()
+    onVisibleChanged: {
+        if (visible) {
+            camerasKeyScope.forceActiveFocus();
+        }
+    }
+
     onClosing: {
         camerasWin.destroy();
         if (typeof rootWindow !== "undefined" && rootWindow) {
@@ -97,6 +104,29 @@ Window {
         return map;
     }
 
+    readonly property var channelFillModeMap: {
+        var _dep = (typeof rootWindow !== "undefined" && rootWindow) ? rootWindow.hikvisionRecordersJson : "";
+        var map = {};
+        try {
+            var data = JSON.parse(_dep || "[]");
+            for (var i = 0; i < data.length; i++) {
+                if (data[i] && data[i].ip === recorder.ip && (!recorder.port || String(data[i].port) === String(recorder.port))) {
+                    var cams = data[i].cameras || [];
+                    for (var j = 0; j < cams.length; j++) {
+                        if (cams[j]) {
+                            var m = String(cams[j].videoFillMode || "");
+                            if (m === "fill" || m === "fit" || m === "stretch") {
+                                map[String(cams[j].channelId)] = m;
+                            }
+                        }
+                    }
+                    break;
+                }
+            }
+        } catch (e) {}
+        return map;
+    }
+
     readonly property int totalChannelCount: (recorder && recorder.cameras) ? recorder.cameras.length : 0
     readonly property int activeChannelCount: {
         var cams = (recorder && recorder.cameras) ? recorder.cameras : [];
@@ -133,6 +163,35 @@ Window {
 
     function isChannelPtzDisabled(channelId) {
         return !!ptzDisabledChannelsMap[String(channelId)];
+    }
+
+    function getChannelFillMode(channelId) {
+        return channelFillModeMap[String(channelId)] || "";
+    }
+
+    function nextFillMode(cur) {
+        if (cur === "") return "fill";
+        if (cur === "fill") return "fit";
+        if (cur === "fit") return "stretch";
+        return "";
+    }
+
+    function fillModeIconSource(mode, colorStr) {
+        var c = colorStr || "%238898a6";
+        if (mode === "fill") {
+            // 4 outward expand arrows (crop to fill)
+            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='15 3 21 3 21 9'/><polyline points='9 21 3 21 3 15'/><line x1='21' y1='3' x2='14' y2='10'/><line x1='3' y1='21' x2='10' y2='14'/></svg>";
+        }
+        if (mode === "fit") {
+            // Outer frame with letterbox horizontal bars
+            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='4' width='20' height='16' rx='2'/><rect x='2' y='8' width='20' height='8'/></svg>";
+        }
+        if (mode === "stretch") {
+            // Outer frame with horizontal & vertical stretch arrows
+            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='4' width='20' height='16' rx='2'/><polyline points='8 9 5 12 8 15'/><polyline points='16 9 19 12 16 15'/><line x1='5' y1='12' x2='19' y2='12'/></svg>";
+        }
+        // Global / default: outer frame with inner dashed box
+        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='4' width='20' height='16' rx='2'/><rect x='7' y='8' width='10' height='8' rx='1' stroke-dasharray='2 2'/></svg>";
     }
 
     function isChannelSelected(channelId) {
@@ -212,6 +271,20 @@ Window {
         if (ids.length > 0) {
             setChannelsDisabled(ids, disabled);
             selectedChannels = ({});
+        }
+    }
+
+    function setSelectedChannelsFillMode(mode) {
+        var cams = recorder.cameras || [];
+        var ids = [];
+        for (var i = 0; i < cams.length; ++i) {
+            var cid = cams[i].channelId;
+            if (isChannelSelected(cid)) {
+                ids.push(cid);
+            }
+        }
+        if (ids.length > 0) {
+            setChannelsFillMode(ids, mode);
         }
     }
 
@@ -296,6 +369,8 @@ Window {
             "rtspPort": recorder.rtspPort || 554,
             "username": recorder.username,
             "password": recorder.password,
+            "streamKey": (typeof rootWindow !== "undefined" && rootWindow && rootWindow.getRecorderStreamKey)
+                ? rootWindow.getRecorderStreamKey(recorder.ip) : (recorder.streamKey || ""),
             "cameras": enabledCams
         };
         ThumbnailProvider.generateThumbnails(recMap);
@@ -316,10 +391,16 @@ Window {
         }
     }
 
-    ColumnLayout {
+    FocusScope {
+        id: camerasKeyScope
         anchors.fill: parent
-        anchors.margins: 14
-        spacing: 12
+        focus: true
+        Keys.onEscapePressed: camerasWin.close()
+
+        ColumnLayout {
+            anchors.fill: parent
+            anchors.margins: 14
+            spacing: 12
 
         // Header Section
         RowLayout {
@@ -487,6 +568,128 @@ Window {
                 ToolTip.timeout: Compact.toolTipTimeout
                 ToolTip.visible: enableSelectedBtn.hovered
                 ToolTip.text: qsTr("LNG_00764")
+            }
+
+            // Bulk video fit selector for selected channels
+            Button {
+                id: bulkFillModeBtn
+                implicitWidth: 38
+                implicitHeight: 38
+                padding: 0
+                horizontalPadding: 0
+                verticalPadding: 0
+                enabled: Object.keys(camerasWin.selectedChannels).length > 0
+                opacity: enabled ? 1.0 : 0.4
+
+                background: Rectangle {
+                    color: bulkFillModePopup.opened
+                           ? "#122b2e"
+                           : (bulkFillModeBtn.pressed ? "#1b3d42" : (bulkFillModeBtn.hovered ? "#243442" : "#1c242c"))
+                    radius: 6
+                    border.color: (bulkFillModePopup.opened || bulkFillModeBtn.hovered) ? "#00f5d4" : "#2a3540"
+                    border.width: 1
+
+                    Behavior on color { ColorAnimation { duration: 150 } }
+                    Behavior on opacity { NumberAnimation { duration: 150 } }
+                }
+
+                contentItem: Item {
+                    Image {
+                        anchors.centerIn: parent
+                        width: 20
+                        height: 20
+                        fillMode: Image.PreserveAspectFit
+                        sourceSize: Qt.size(40, 40)
+                        source: camerasWin.fillModeIconSource("fit", (bulkFillModePopup.opened || bulkFillModeBtn.hovered) ? "%2300f5d4" : "%2356b4f5")
+                    }
+                }
+
+                onClicked: {
+                    if (bulkFillModePopup.opened) {
+                        bulkFillModePopup.close();
+                    } else {
+                        bulkFillModePopup.open();
+                    }
+                }
+
+                ToolTip.delay: Compact.toolTipDelay
+                ToolTip.timeout: Compact.toolTipTimeout
+                ToolTip.visible: bulkFillModeBtn.hovered && !bulkFillModePopup.opened
+                ToolTip.text: qsTr("LNG_00805")
+
+                Popup {
+                    id: bulkFillModePopup
+                    x: parent.width - width
+                    y: parent.height + 4
+                    padding: 6
+                    closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+                    onClosed: camerasKeyScope.forceActiveFocus()
+
+                    background: Rectangle {
+                        color: "#151d24"
+                        border.color: "#2a3540"
+                        border.width: 1
+                        radius: 8
+                    }
+
+                    contentItem: ColumnLayout {
+                        spacing: 4
+
+                        Repeater {
+                            model: [
+                                { mode: "", label: qsTr("LNG_00806"), color: "#8898a6", svgColor: "%238898a6" },
+                                { mode: "fill", label: qsTr("LNG_00786"), color: "#00f5d4", svgColor: "%2300f5d4" },
+                                { mode: "fit", label: qsTr("LNG_00787"), color: "#56b4f5", svgColor: "%2356b4f5" },
+                                { mode: "stretch", label: qsTr("LNG_00788"), color: "#f59e42", svgColor: "%23f59e42" }
+                            ]
+                            delegate: Button {
+                                id: bulkModeOptionBtn
+                                Layout.fillWidth: true
+                                implicitWidth: 190
+                                implicitHeight: 30
+                                leftPadding: 8
+                                rightPadding: 10
+                                topPadding: 0
+                                bottomPadding: 0
+
+                                background: Rectangle {
+                                    radius: 5
+                                    color: bulkModeOptionBtn.pressed ? "#0f151b" : (bulkModeOptionBtn.hovered ? "#243442" : "transparent")
+                                    border.color: bulkModeOptionBtn.hovered ? modelData.color : "transparent"
+                                    border.width: 1
+                                }
+
+                                contentItem: RowLayout {
+                                    spacing: 8
+
+                                    Image {
+                                        width: 15
+                                        height: 15
+                                        Layout.preferredWidth: 15
+                                        Layout.preferredHeight: 15
+                                        fillMode: Image.PreserveAspectFit
+                                        sourceSize: Qt.size(30, 30)
+                                        source: camerasWin.fillModeIconSource(modelData.mode, modelData.svgColor)
+                                    }
+
+                                    Text {
+                                        text: modelData.label
+                                        color: bulkModeOptionBtn.hovered ? "white" : "#cfd8dc"
+                                        font.pixelSize: 11
+                                        font.bold: bulkModeOptionBtn.hovered
+                                        Layout.fillWidth: true
+                                        verticalAlignment: Text.AlignVCenter
+                                    }
+                                }
+
+                                onClicked: {
+                                    camerasWin.setSelectedChannelsFillMode(modelData.mode);
+                                    bulkFillModePopup.close();
+                                }
+                            }
+                        }
+                    }
+                }
             }
 
             // Toggle showing disabled channels in this list
@@ -732,21 +935,23 @@ Window {
                             property bool isSelected: camerasWin.isChannelSelected(modelData.channelId)
                             readonly property bool isDisabled: camerasWin.isChannelDisabled(modelData.channelId)
                             readonly property bool isPtzDisabled: camerasWin.isChannelPtzDisabled(modelData.channelId)
+                            readonly property string cameraFillMode: camerasWin.getChannelFillMode(modelData.channelId)
 
                             Rectangle {
                                 id: tile
                                 anchors.fill: parent
+                                readonly property bool isTileHovered: tileMouseArea.containsMouse || selectCheckMouse.containsMouse || addBtn.hovered || editNameBtn.hovered || refreshBtn.hovered || cycleFillModeBtn.hovered || togglePtzBtn.hovered || toggleDisabledBtn.hovered
                                 color: tileWrapper.isSelected
                                        ? "#2200f5d4"
                                        : (tileWrapper.isDisabled
                                           ? "#14191f"
-                                          : (tileMouseArea.containsMouse ? "#1500f5d4" : "#1c242c"))
+                                          : (tile.isTileHovered ? "#1500f5d4" : "#1c242c"))
                                 radius: 8
                                 border.color: tileWrapper.isSelected
                                               ? "#00f5d4"
                                               : (tileWrapper.isDisabled
                                                  ? "#232d37"
-                                                 : (tileMouseArea.containsMouse ? "#00f5d4" : "#2a3540"))
+                                                 : (tile.isTileHovered ? "#00f5d4" : "#2a3540"))
                                 border.width: tileWrapper.isSelected ? 2 : 1
                                 clip: true
 
@@ -1002,7 +1207,7 @@ Window {
                                     anchors.right: parent.right
                                     anchors.margins: 4
                                     spacing: 2
-                                    visible: tileMouseArea.containsMouse || addBtn.hovered || editNameBtn.hovered || refreshBtn.hovered || togglePtzBtn.hovered || toggleDisabledBtn.hovered || tileWrapper.isDisabled
+                                    visible: tile.isTileHovered || tileWrapper.isDisabled
                                     z: 10
 
                                     // Add to viewport button
@@ -1137,7 +1342,9 @@ Window {
                                                     "httpPort": recorder.httpPort || (recorder.port == 8000 ? 80 : recorder.port) || 80,
                                                     "rtspPort": recorder.rtspPort || 554,
                                                     "username": recorder.username,
-                                                    "password": recorder.password
+                                                    "password": recorder.password,
+                                                    "streamKey": (typeof rootWindow !== "undefined" && rootWindow && rootWindow.getRecorderStreamKey)
+                                                        ? rootWindow.getRecorderStreamKey(recorder.ip) : (recorder.streamKey || "")
                                                 },
                                                 modelData.channelId
                                             );
@@ -1147,6 +1354,66 @@ Window {
                                         ToolTip.timeout: Compact.toolTipTimeout
                                         ToolTip.visible: refreshBtn.hovered
                                         ToolTip.text: qsTr("LNG_00066")
+                                    }
+
+                                    // Cycle per-camera video fit mode: Global -> Fill -> Fit -> Stretch -> Global
+                                    Button {
+                                        id: cycleFillModeBtn
+                                        width: 24
+                                        height: 24
+                                        padding: 0
+                                        horizontalPadding: 0
+                                        verticalPadding: 0
+                                        focusPolicy: Qt.NoFocus
+                                        visible: !tileWrapper.isDisabled
+                                        readonly property string mode: tileWrapper.cameraFillMode
+
+                                        contentItem: Item {
+                                            Image {
+                                                anchors.centerIn: parent
+                                                width: 14
+                                                height: 14
+                                                fillMode: Image.PreserveAspectFit
+                                                sourceSize: Qt.size(28, 28)
+                                                source: {
+                                                    var m = cycleFillModeBtn.mode;
+                                                    var c = m === "fill" ? "%2300f5d4"
+                                                          : (m === "fit" ? "%2356b4f5"
+                                                          : (m === "stretch" ? "%23f59e42"
+                                                          : (cycleFillModeBtn.hovered ? "%2300f5d4" : "%238898a6")));
+                                                    return camerasWin.fillModeIconSource(m, c);
+                                                }
+                                            }
+                                        }
+
+                                        background: Rectangle {
+                                            readonly property string m: cycleFillModeBtn.mode
+                                            color: cycleFillModeBtn.pressed
+                                                   ? "#cc121214"
+                                                   : (m === "fill" ? (cycleFillModeBtn.hovered ? "#1b3d42" : "#d5122b2e")
+                                                   : (m === "fit" ? (cycleFillModeBtn.hovered ? "#1d3448" : "#d5142330")
+                                                   : (m === "stretch" ? (cycleFillModeBtn.hovered ? "#3b2a19" : "#d5261d14")
+                                                   : (cycleFillModeBtn.hovered ? "#3a4550" : "#d51c242c"))))
+                                            radius: 6
+                                            border.color: m === "fill" ? "#00f5d4"
+                                                        : (m === "fit" ? "#56b4f5"
+                                                        : (m === "stretch" ? "#f59e42"
+                                                        : (cycleFillModeBtn.hovered ? "#00f5d4" : "#2a3540")))
+                                            border.width: 1
+                                        }
+
+                                        onClicked: camerasWin.setChannelsFillMode([modelData.channelId], camerasWin.nextFillMode(tileWrapper.cameraFillMode))
+
+                                        ToolTip.delay: Compact.toolTipDelay
+                                        ToolTip.timeout: Compact.toolTipTimeout
+                                        ToolTip.visible: cycleFillModeBtn.hovered
+                                        ToolTip.text: {
+                                            var m = cycleFillModeBtn.mode;
+                                            if (m === "fill") return qsTr("LNG_00802");
+                                            if (m === "fit") return qsTr("LNG_00803");
+                                            if (m === "stretch") return qsTr("LNG_00804");
+                                            return qsTr("LNG_00801");
+                                        }
                                     }
 
                                     // Enable / disable PTZ for this channel button
@@ -1264,6 +1531,7 @@ Window {
             }
         }
     }
+    }
 
     function setChannelsDisabled(channelIdsList, disabled) {
         if (!channelIdsList || channelIdsList.length === 0) return;
@@ -1305,6 +1573,51 @@ Window {
             }
         } catch (e) {
             console.log("[setChannelsDisabled] Exception:", e);
+        }
+    }
+
+    function setChannelsFillMode(channelIdsList, mode) {
+        if (!channelIdsList || channelIdsList.length === 0) return;
+        var validMode = (mode === "fill" || mode === "fit" || mode === "stretch") ? mode : "";
+        try {
+            var jsonStr = rootWindow.hikvisionRecordersJson;
+            if (!jsonStr) return;
+            var targetSet = {};
+            for (var t = 0; t < channelIdsList.length; ++t) {
+                targetSet[String(channelIdsList[t])] = true;
+            }
+            var recordersList = JSON.parse(jsonStr);
+            var changed = false;
+            for (var i = 0; i < recordersList.length; ++i) {
+                var rec = recordersList[i];
+                if (rec.ip === recorder.ip && (!recorder.port || String(rec.port) === String(recorder.port))) {
+                    if (rec.cameras) {
+                        for (var j = 0; j < rec.cameras.length; ++j) {
+                            var cam = rec.cameras[j];
+                            if (cam && targetSet[String(cam.channelId)]) {
+                                if (validMode === "") {
+                                    if (cam.videoFillMode !== undefined) {
+                                        delete cam.videoFillMode;
+                                        changed = true;
+                                    }
+                                } else if (cam.videoFillMode !== validMode) {
+                                    cam.videoFillMode = validMode;
+                                    changed = true;
+                                }
+                            }
+                        }
+                    }
+                    break;
+                }
+            }
+            if (changed) {
+                rootWindow.hikvisionRecordersJson = JSON.stringify(recordersList);
+                if (rootWindow && rootWindow.flushSettingsToDisk) {
+                    rootWindow.flushSettingsToDisk();
+                }
+            }
+        } catch (e) {
+            console.log("[setChannelsFillMode] Exception:", e);
         }
     }
 
@@ -1407,8 +1720,11 @@ Window {
         anchors.centerIn: parent
         width: 380
 
-        // Restore mouse input to this window after the modal overlay is removed.
-        onClosed: camerasWin.requestActivate()
+        // Restore mouse and keyboard focus to this window after the modal overlay is removed.
+        onClosed: {
+            camerasWin.requestActivate();
+            camerasKeyScope.forceActiveFocus();
+        }
 
         property int targetChannelId: -1
         property string originalName: ""

@@ -153,7 +153,8 @@ ColumnLayout {
                     hidLayoutIndices.push(i);
                 }
 
-                if (layout.visible && layout.showUngrouped !== false) {
+                var grpList = cleanGroupsList(layout.groups);
+                if (layout.visible && (layout.showUngrouped !== false || grpList.length === 0)) {
                     var uid = layoutUidFor(i, layout);
                     var tok = "layout:" + uid;
                     var uObj = {
@@ -169,7 +170,6 @@ ColumnLayout {
                     ungroupedList.push(uObj);
                 }
 
-                var grpList = cleanGroupsList(layout.groups);
                 for (var j = 0; j < grpList.length; ++j) {
                     var g = grpList[j];
                     if (groupCounts[g] === undefined) {
@@ -502,6 +502,9 @@ ColumnLayout {
         if (layoutIndex < 0 || layoutIndex >= layoutsCollectionModel.count) return;
         var layout = layoutsCollectionModel.get(layoutIndex);
         if (!layout) return;
+        if (cleanGroupsList(layout.groups).length === 0 && layout.showUngrouped !== false) {
+            return;
+        }
         layout.showUngrouped = !layout.showUngrouped;
         if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.rebuildTopBarEntries) {
             Qt.callLater(rootWindow.rebuildTopBarEntries);
@@ -1743,7 +1746,7 @@ ColumnLayout {
             }
             readonly property bool shownUngrouped: {
                 var _r = rootPanel.revision;
-                return layoutObj ? (layoutObj.showUngrouped !== false) : true;
+                return layoutObj ? (layoutObj.showUngrouped !== false || assignedGroups.length === 0) : true;
             }
             readonly property bool isVisibleInBar: {
                 var _r = rootPanel.revision;
@@ -1804,6 +1807,9 @@ ColumnLayout {
                         onToggled: {
                             if (layoutAssignCard.layoutObj) {
                                 layoutAssignCard.layoutObj.visible = checked;
+                                if (checked && rootPanel.cleanGroupsList(layoutAssignCard.layoutObj.groups).length === 0) {
+                                    layoutAssignCard.layoutObj.showUngrouped = true;
+                                }
                                 rootPanel.bumpRevision();
                                 if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.rebuildTopBarEntries) {
                                     Qt.callLater(rootWindow.rebuildTopBarEntries);
@@ -1926,6 +1932,8 @@ ColumnLayout {
                     Button {
                         id: ungroupedToggleBtn
                         property bool isUngroupedOn: layoutAssignCard.shownUngrouped
+                        enabled: !(layoutAssignCard.assignedGroups.length === 0 && isUngroupedOn)
+                        opacity: enabled ? 1.0 : 0.65
                         text: (isUngroupedOn ? "✓ " : "+ ") + qsTr("LNG_00617")
                         height: 24
                         topPadding: 0

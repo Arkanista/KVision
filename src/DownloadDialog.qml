@@ -1972,11 +1972,14 @@ Dialog {
                             if (modelItem.downloadEnabled) {
                                 var delegateItem = cameraRepeater.itemAt(i)
                                 if (delegateItem) {
+                                     var recStreamKey = (typeof rootWindow !== "undefined" && rootWindow && rootWindow.getRecorderStreamKey)
+                                         ? rootWindow.getRecorderStreamKey(modelItem.ip) : "";
                                      var recInfo = {
                                          "ip": modelItem.ip,
                                          "port": modelItem.port,
                                          "username": modelItem.username,
-                                         "password": modelItem.password
+                                         "password": modelItem.password,
+                                         "streamKey": recStreamKey
                                      }
                                      var path = modelItem.savePath;
                                      var dirPath = path.substring(0, Math.max(path.lastIndexOf("/"), path.lastIndexOf("\\")));

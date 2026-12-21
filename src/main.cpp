@@ -8,6 +8,9 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QSettings>
+#ifndef QT_NO_SSL
+#include <QSslSocket>
+#endif
 #ifdef _WIN32
   #include <process.h>
   typedef unsigned long uid_t;
@@ -45,6 +48,7 @@ extern "C" {
 #include "hikvisionisapi.h"
 #include "hikvisiondownloader.h"
 #include "systemstats.h"
+#include "systemintegration.h"
 
 QFile *g_logFile = nullptr;
 QMutex g_logMutex;
@@ -305,6 +309,14 @@ int main(int argc, char *argv[])
 
     QApplication app(argc, argv);
     app.setFont(QFont("DejaVu Sans Condensed"));
+
+#ifndef QT_NO_SSL
+    // Make Qt pick its OpenSSL now, before the Hikvision SDK loads its private OpenSSL 1.1
+    // (see hikvisionsdkopenssl.h); Qt keeps this choice for the rest of the run.
+    if (!QSslSocket::supportsSsl()) {
+        qWarning() << "[TLS] No usable OpenSSL found; HTTPS features (update check, demo media) are unavailable.";
+    }
+#endif
     app.setDesktopFileName(resolvedDesktopName);
 
     QIcon appIcon;
@@ -382,6 +394,10 @@ int main(int argc, char *argv[])
 
     auto *nvrStatusManager = new NvrStatusManager();
     qmlRegisterSingletonInstance("CCTV_Viewer.Hikvision", 1, 0, "NvrStatusManager", nvrStatusManager);
+
+    // Keep-awake and start-at-login for camera stations; owned by app so inhibitors are released on exit.
+    auto *systemIntegration = new SystemIntegration(&app);
+    qmlRegisterSingletonInstance("CCTV_Viewer.Core", 1, 0, "SystemIntegration", systemIntegration);
 
     // Thumbnail provider for camera previews
     auto *thumbnailProvider = new ThumbnailProvider();

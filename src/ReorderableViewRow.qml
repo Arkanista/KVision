@@ -408,7 +408,23 @@ Item {
             onCheckedChanged: {
                 if (root.layout) {
                     root.layout.visible = checked;
-                    if (!checked && root.isCurrent && typeof rootWindow !== "undefined" && rootWindow && rootWindow.ensureActiveLayoutIsVisible) {
+                    if (checked) {
+                        var hasGroup = false;
+                        if (root.layout.groups) {
+                            for (var gi = 0; gi < root.layout.groups.length; ++gi) {
+                                if (String(root.layout.groups[gi] || "").trim() !== "") {
+                                    hasGroup = true;
+                                    break;
+                                }
+                            }
+                        }
+                        if (!hasGroup && root.layout.showUngrouped === false) {
+                            root.layout.showUngrouped = true;
+                            if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.rebuildTopBarEntries) {
+                                Qt.callLater(rootWindow.rebuildTopBarEntries);
+                            }
+                        }
+                    } else if (root.isCurrent && typeof rootWindow !== "undefined" && rootWindow && rootWindow.ensureActiveLayoutIsVisible) {
                         rootWindow.ensureActiveLayoutIsVisible();
                     }
                 }

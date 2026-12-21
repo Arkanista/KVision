@@ -1,3 +1,10 @@
+3.2.0
+  * Added video fit / aspect ratio controls (Keep aspect ratio, Fill / Crop, Stretch) globally, per camera (with bulk toggle), and per viewport (right-click submenu and Layout & Grid Tools), plus a Reset viewports action
+  * Added Keep System Awake and Prevent Screen Blanking options (Windows and Linux/Flatpak), autostart on login, and start in fullscreen
+  * Added BETA support for encrypted Hikvision streams (Stream Encryption Key) across live view, archive playback, SDK thumbnails, and on-the-fly MP4 recording downloads, plus a custom temporary download folder option
+  * Added one-click Restore NVR view action, redesigned Layout & Grid Tools window with Split Selected Cell, Esc-to-close on Settings/Cameras/Tools windows, colored recorder action icons, and camera tile hover-flicker fix
+  * Isolated Hikvision SDK OpenSSL 1.1 in private hik-openssl/ directory on Linux, improved RTSP thumbnail decoding with Sub-stream fallback, and fixed NVR layout top-bar visibility and >256-channel SDK indexing
+
 3.1.1
   * Added a close (x) button to the top-right corner of the on-screen PTZ pad, mirroring the drag handle
 
