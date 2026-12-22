@@ -48,7 +48,10 @@ AVDictionaryPtr QmlAVOptions::toAVDictionary(const QUrl &url) const
     }
 
     for (const auto &[key, value] : asKeyValueRange(effectiveOpts)) {
-        if (key == QLatin1String("demuxer_timeout")) {
+        if (key == QLatin1String("demuxer_timeout") ||
+            key == QLatin1String("hwaccel") ||
+            key == QLatin1String("hwaccel_output") ||
+            key == QLatin1String("hwaccel_priority")) {
             continue;
         }
         const QString valStr = value.toString();
@@ -96,6 +99,17 @@ AVHWDeviceType QmlAVOptions::avHWDeviceType() const
     });
 
     return type;
+}
+
+bool QmlAVOptions::hwAccelPriority() const
+{
+    bool priority = false;
+
+    find("hwaccel_priority", [&](bool value) {
+        priority = value;
+    });
+
+    return priority;
 }
 
 std::shared_ptr<QmlAVHWOutput> QmlAVOptions::hwOutput() const

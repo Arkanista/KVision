@@ -369,6 +369,16 @@ void QmlAVPlayer::setVolume(QmlAVPropertyType<double> volume)
     emit volumeChanged(volume);
 }
 
+void QmlAVPlayer::setHwAccelPriority(bool priority)
+{
+    if (m_hwAccelPriority == priority) {
+        return;
+    }
+
+    m_hwAccelPriority = priority;
+    emit hwAccelPriorityChanged();
+}
+
 bool QmlAVPlayer::load()
 {
     if (!m_demuxer && m_source.isValid()) {
@@ -378,7 +388,11 @@ bool QmlAVPlayer::load()
         connect(m_demuxer, &QmlAVDemuxer::playbackStateChanged, this, &QmlAVPlayer::setPlaybackState, Qt::QueuedConnection);
         connect(m_demuxer, &QmlAVDemuxer::mediaStatusChanged, this, &QmlAVPlayer::setStatus, Qt::QueuedConnection);
 
-        m_demuxer->load(m_source, m_avOptions);
+        QVariantMap effectiveOpts = m_avOptions;
+        if (m_hwAccelPriority) {
+            effectiveOpts.insert(QStringLiteral("hwaccel_priority"), true);
+        }
+        m_demuxer->load(m_source, effectiveOpts);
 
         return true;
     }

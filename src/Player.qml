@@ -68,7 +68,18 @@ FocusScope {
             _lastAppliedHwAccel = effectiveHwAccel;
             if (!root.useSdkLive && !root.isDemoViewport && !root.isQuickPlayback && !root.pausedForArchive
                 && root.activeStreamUrl !== "" && (!root.isHikvision || hikPlayerSettings.useRealStreams)) {
-                Qt.callLater(root.reload);
+                Qt.callLater(function() {
+                    root.updateSource();
+                    var activePlayer = root.activePlayerIndex === 1 ? qmlAvPlayer1 : qmlAvPlayer2;
+                    var inactivePlayer = root.activePlayerIndex === 1 ? qmlAvPlayer2 : qmlAvPlayer1;
+                    if (root.activeStreamUrl === "" || String(inactivePlayer.source) !== "") {
+                        return;
+                    }
+                    var wantHw = (root.effectiveHwAccel === "auto");
+                    if (wantHw !== activePlayer.hwDecoding && !root.useSdkLive && !root.isDemoViewport && !root.isQuickPlayback && !root.pausedForArchive) {
+                        root.reload();
+                    }
+                });
             }
         }
     }
@@ -93,6 +104,40 @@ FocusScope {
         if (root.useSdkLive || root.isDemoViewport || root.isQuickPlayback) return 0;
         if (root.isHikvision && typeof hikPlayerSettings !== "undefined" && !hikPlayerSettings.useRealStreams) return 0;
         return root.activePlayerIndex === 1 ? qmlAvPlayer1.estimatedVramMB : qmlAvPlayer2.estimatedVramMB;
+    }
+    readonly property int liveFps: {
+        if (root.isQuickPlayback && quickPlaybackPlayerLoader.item) return quickPlaybackPlayerLoader.item.fps;
+        if (root.useSdkLive && sdkLivePlayerLoader.item) return sdkLivePlayerLoader.item.fps;
+        if (root.isDemoViewport) return 25;
+        if (root.isHikvision) {
+            if (typeof hikPlayerSettings !== "undefined" && hikPlayerSettings.useRealStreams) {
+                return root.activePlayerIndex === 1 ? qmlAvPlayer1.fps : qmlAvPlayer2.fps;
+            }
+            return hikPlayer.fps;
+        }
+        return root.activePlayerIndex === 1 ? qmlAvPlayer1.fps : qmlAvPlayer2.fps;
+    }
+    readonly property string liveBitrateText: root.isDemoViewport ? (root.activeIsSubStream ? "420 kbps" : "1.85 Mbps") : bitrateTimer.bitrateText
+    readonly property string liveQuality: root.isQuickPlayback ? "MAIN" : (root.activeIsSubStream ? "SUB" : "MAIN")
+    readonly property string liveProtocol: {
+        if (root.isDemoViewport) return "Demo";
+        if (root.isHikvision && typeof hikPlayerSettings !== "undefined" && !hikPlayerSettings.useRealStreams) return "HikSDK";
+        if (!root.isHikvision && root.source.toString().indexOf("http") === 0) return "HTTP";
+        return "RTSP";
+    }
+    readonly property string liveStreamState: {
+        if (String(root.source || "").trim() === "") return "empty";
+        if (root.pausedForArchive) return "paused";
+        if (root.isDemoViewport) return "flowing";
+        if (root.useSdkLive) {
+            if (sdkLivePlayerLoader.item && sdkLivePlayerLoader.item.videoWidth > 0 && root.liveFps > 0) return "flowing";
+            if (sdkLivePlayerLoader.item && sdkLivePlayerLoader.item.timedOutNoFrame) return "error";
+            return "connecting";
+        }
+        var p = root.activePlayerIndex === 1 ? qmlAvPlayer1 : qmlAvPlayer2;
+        if (p.framePresented && (p.status === MediaPlayer.Buffered || root.liveFps > 0)) return "flowing";
+        if (p.status === MediaPlayer.InvalidMedia || p.status === MediaPlayer.EndOfMedia || p.status === MediaPlayer.NoMedia) return "error";
+        return "connecting";
     }
     property int index: -1
     property bool isFullScreen: false
@@ -236,7 +281,26 @@ FocusScope {
         }
     }
 
-    onIsFullScreenChanged: ptzStop()
+    onIsFullScreenChanged: {
+        ptzStop();
+        if (root.isFullScreen) {
+            Qt.callLater(function() {
+                if (!root.isFullScreen || root.effectiveHwAccel !== "auto" || root.activeHwDecoding
+                    || root.useSdkLive || root.isDemoViewport || root.isQuickPlayback || root.pausedForArchive
+                    || root.activeStreamUrl === "" || (root.isHikvision && !hikPlayerSettings.useRealStreams)) {
+                    return;
+                }
+                var inactivePlayer = root.activePlayerIndex === 1 ? qmlAvPlayer2 : qmlAvPlayer1;
+                if (String(inactivePlayer.source) === "") {
+                    inactivePlayer.muted = true;
+                    inactivePlayer.hwAccelPriority = true;
+                    inactivePlayer.isSubStreamOfPlayer = root.isSubStream;
+                    inactivePlayer.source = root.activeStreamUrl;
+                    inactivePlayer.play();
+                }
+            });
+        }
+    }
     onPtzAvailableChanged: if (!ptzAvailable) { ptzStop(); ptzMode = false; }
 
     function refreshPtzCapability() {
@@ -354,6 +418,7 @@ FocusScope {
                 updateMessageText();
                 return;
             }
+            qmlAvPlayer1.hwAccelPriority = root.isFullScreen;
             qmlAvPlayer1.isSubStreamOfPlayer = pendingIsSub;
             qmlAvPlayer1.source = pendingUrl;
             qmlAvPlayer1.play();
@@ -811,6 +876,7 @@ FocusScope {
             }
             console.log("[Player] Seamless switch quality of camera " + newCameraId + " to URL: " + newUrl);
             inactivePlayer.muted = true; // Keep inactive player muted during loading
+            inactivePlayer.hwAccelPriority = root.isFullScreen || activePlayer.hwDecoding;
             inactivePlayer.isSubStreamOfPlayer = root.isSubStream;
             inactivePlayer.source = newUrl;
             inactivePlayer.play();
@@ -842,6 +908,7 @@ FocusScope {
                 updateMessageText();
             } else {
                 staggerStartTimer.pendingUrl = "";
+                qmlAvPlayer1.hwAccelPriority = root.isFullScreen;
                 qmlAvPlayer1.isSubStreamOfPlayer = root.isSubStream;
                 qmlAvPlayer1.source = newUrl;
                 qmlAvPlayer1.play();
@@ -3171,7 +3238,12 @@ FocusScope {
     function reload() {
         if (activeStreamUrl !== "" && !root.isQuickPlayback && !root.pausedForArchive) {
             console.log("[Player] Manual reload triggered for: " + activeCameraId);
+            seamlessSwitchTimer.stop();
+            var inactivePlayer = activePlayerIndex === 1 ? qmlAvPlayer2 : qmlAvPlayer1;
+            inactivePlayer.source = "";
+            inactivePlayer.isSubStreamOfPlayer = false;
             var activePlayer = activePlayerIndex === 1 ? qmlAvPlayer1 : qmlAvPlayer2;
+            activePlayer.hwAccelPriority = root.isFullScreen;
             activePlayer.source = "";
             activePlayer.source = activeStreamUrl;
             activePlayer.play();

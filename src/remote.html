@@ -3,40 +3,285 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KVision</title>
+<title>KVision VMS</title>
 <style>
-  body { margin: 0; background: #0f151b; color: #eeeeee; font: 16px/1.4 "DejaVu Sans Condensed", system-ui, sans-serif; }
-  main { max-width: 680px; margin: 0 auto; padding: 20px 16px 48px; }
-  header { margin-bottom: 18px; }
-  h1 { font-size: 20px; margin: 0; color: #00f5d4; }
-  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: #00f5d4; margin: 0 0 12px; }
-  p { margin: 4px 0 0; color: #8a96a3; font-size: 13px; }
-  section { background: #141a21; border: 1px solid #2a3540; border-radius: 8px; padding: 16px; margin-bottom: 14px; }
-  .row { display: flex; flex-wrap: wrap; gap: 8px; }
-  button { flex: 1 1 140px; min-height: 46px; padding: 8px 14px; font: inherit; font-size: 14px; color: #eeeeee; background: #1c242c; border: 1px solid #2a3540; border-radius: 6px; cursor: pointer; overflow-wrap: anywhere; transition: background 0.12s, border-color 0.12s; }
-  button:hover { background: #26313c; border-color: #3f4f5e; }
-  button:focus-visible { outline: 2px solid #ff7a00; outline-offset: 2px; }
-  button[aria-pressed="true"] { border-color: #00f5d4; color: #00f5d4; background: #13282b; font-weight: 600; }
-  button.warn { border-color: #6b4423; }
-  button.warn:hover { border-color: #ff7a00; }
-  button:disabled { color: #667380; cursor: default; }
-  .offline { color: #ff7a00 !important; }
+  :root {
+    --bg: #0f151b;
+    --card: #141a21;
+    --ctrl: #1c242c;
+    --ctrl-hover: #2a3540;
+    --border: #2a3540;
+    --text: #eeeeee;
+    --muted: #8898a6;
+    --accent: #00f5d4;
+    --accent-bg: #122b2e;
+    --warn: #ff7a00;
+    --warn-bg: #261b12;
+    --ok: #22c55e;
+    --ok-bg: #102819;
+    --err: #ef4444;
+    --err-bg: #2a1414;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.45 "DejaVu Sans Condensed", "Segoe UI", system-ui, sans-serif;
+  }
+  main { max-width: 780px; margin: 0 auto; padding: 20px 16px 48px; }
+  .header-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+  }
+  h1 { font-size: 18px; margin: 0; color: var(--accent); letter-spacing: 0.02em; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; color: var(--muted); font-size: 12px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 700;
+    background: var(--ctrl); border: 1px solid var(--border); color: var(--text);
+  }
+  .pill.https { color: var(--ok); border-color: var(--ok); background: var(--ok-bg); }
+  .pill.http { color: var(--warn); border-color: var(--warn); background: var(--warn-bg); }
+  .pill.update { color: var(--ok); border-color: var(--ok); background: var(--ok-bg); }
+  .pill.offline { color: var(--err); border-color: var(--err); background: var(--err-bg); }
+
+  fieldset {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px 16px;
+    margin: 0 0 14px;
+  }
+  legend {
+    padding: 0 6px;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .row.stack-mobile > * { flex: 1 1 150px; }
+  button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 36px; padding: 6px 14px;
+    font: inherit; font-size: 12px; font-weight: 700;
+    color: #cfd8dc; background: var(--ctrl);
+    border: 1px solid var(--border); border-radius: 6px;
+    cursor: pointer; transition: background 0.12s, border-color 0.12s, color 0.12s;
+  }
+  button:hover:not(:disabled) { background: var(--ctrl-hover); border-color: #4f6272; color: #ffffff; }
+  button:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
+  button[aria-pressed="true"] {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  button.primary {
+    background: var(--accent-bg); border-color: var(--accent); color: var(--accent);
+  }
+  button.primary:hover:not(:disabled) { background: #183a3e; }
+  button.warn { border-color: #6b471e; color: #f5b971; background: var(--warn-bg); }
+  button.warn:hover:not(:disabled) { border-color: var(--warn); color: #ffffff; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; background: var(--accent); }
+
+  .divider { height: 1px; background: #22303c; margin: 12px 0; }
+  .unlock-row {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: #e2e8f0; cursor: pointer; margin-bottom: 8px;
+  }
+  .unlock-row input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; }
+  input[type="text"] {
+    flex: 1 1 240px; min-height: 34px; padding: 6px 10px;
+    font: inherit; font-size: 12px; color: var(--text);
+    background: var(--bg); border: 1px solid var(--border); border-radius: 4px;
+  }
+  input[type="text"]:focus { outline: none; border-color: var(--warn); }
+  input[type="text"]:disabled { color: #788896; background: #11161d; }
+  .hint { margin: 6px 0 0; font-size: 11px; color: var(--muted); }
+  .status-line { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .status-line.ok { color: var(--ok); }
+  .status-line.err { color: var(--err); }
+
+  /* Modal: Live Grid Simulation */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(5, 8, 12, 0.86);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: min(1400px, 98vw);
+    height: min(860px, 94vh);
+    background: var(--bg);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+  }
+  .modal-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 700; color: var(--accent); }
+  .live-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--ok);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .grid-stage {
+    flex: 1 1 auto;
+    padding: 10px;
+    overflow: auto;
+    display: grid;
+    gap: 6px;
+    background: #0a0e12;
+  }
+  .tile {
+    position: relative;
+    min-height: 92px;
+    background: linear-gradient(145deg, #131a22 0%, #0d1218 100%);
+    border: 1px solid #26323d;
+    border-radius: 5px;
+    padding: 6px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden;
+  }
+  .tile.flowing { border-color: #1f4d36; }
+  .tile.connecting { border-color: #6b471e; }
+  .tile.error { border-color: #7f1d1d; }
+  .tile.empty { border-style: dashed; background: #0b0f14; opacity: 0.6; }
+  .badges-top { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; z-index: 1; }
+  .badge {
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px;
+    padding: 2px 5px; border-radius: 4px;
+    font-size: 9px; font-weight: 700; line-height: 1.25;
+    background: rgba(18, 18, 20, 0.78);
+    border: 1px solid var(--accent);
+    color: var(--text);
+  }
+  .badge.sub { border-color: var(--warn); }
+  .badge.gpu { border-color: var(--ok); color: #bbf7d0; }
+  .badge.cpu { border-color: #64748b; color: #cbd5e1; }
+  .badge .q-main { color: var(--accent); }
+  .badge .q-sub { color: var(--warn); }
+  .badge .t-gpu { color: var(--ok); }
+  .badge .t-cpu { color: #94a3b8; }
+  .badge .sep { color: #475569; }
+  .flow-center {
+    text-align: center;
+    padding: 4px 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .flow-center .state-label { display: inline-flex; align-items: center; gap: 5px; }
+  .flow-bar {
+    position: relative; height: 2px; margin: 5px auto 0; max-width: 75%;
+    border-radius: 2px; background: #1e293b; overflow: hidden;
+  }
+  .tile.flowing .flow-bar::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent 0%, #22c55e 50%, transparent 100%);
+    animation: slide 1.8s linear infinite;
+  }
+  @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+  .tile.flowing .state-label { color: #86efac; }
+  .tile.connecting .state-label { color: #fcd34d; }
+  .tile.error .state-label { color: #fca5a5; }
+  .tile.paused .state-label, .tile.empty .state-label { color: #64748b; }
+  .cam-badge {
+    align-self: flex-start;
+    max-width: 100%;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 9px; font-weight: 700;
+    background: rgba(18, 18, 20, 0.8);
+    border: 1px solid var(--warn);
+    color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <h1 id="title">KVision</h1>
-    <p id="info" role="status">&hellip;</p>
-  </header>
-  <section><h2 data-l="layouts">Layouts</h2><div class="row" id="layouts"></div></section>
-  <section><h2 data-l="streams">Global stream</h2><div class="row" id="streams"></div></section>
-  <section><h2 data-l="program">Program</h2><div class="row" id="program"></div></section>
+  <div class="header-card">
+    <div>
+      <h1 id="title">KVision VMS</h1>
+      <div class="meta">
+        <span id="versionText">&hellip;</span>
+        <span class="pill" id="protoPill">HTTPS</span>
+        <span class="pill update" id="updatePill" style="display:none;"></span>
+        <span class="pill offline" id="offlinePill" style="display:none;"></span>
+      </div>
+    </div>
+    <button type="button" class="primary" id="openGridBtn" data-l="gridPreview">Live grid preview</button>
+  </div>
+
+  <fieldset>
+    <legend data-l="layouts">Layouts</legend>
+    <div class="row stack-mobile" id="layouts"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend data-l="streams">Global stream</legend>
+    <div class="row stack-mobile" id="streams"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend data-l="program">Program &amp; Updates</legend>
+    <div class="row stack-mobile" id="program"></div>
+    <div class="status-line" id="updateStatusLine"></div>
+
+    <div class="divider"></div>
+    <label class="unlock-row">
+      <input type="checkbox" id="unlockChannel">
+      <span data-l="unlockChannel">Unlock custom update channel</span>
+    </label>
+    <div class="row">
+      <input type="text" id="channelInput" disabled placeholder="Arkanista/KVision" spellcheck="false" autocomplete="off">
+      <button type="button" class="primary" id="saveChannelBtn" disabled data-l="save">Save</button>
+      <button type="button" id="resetChannelBtn" disabled data-l="resetDefault">Default</button>
+    </div>
+    <p class="hint" data-l="channelHint">Default: Arkanista/KVision. Accepts owner/repo or a full https:// URL to version.json.</p>
+    <div class="status-line" id="channelMsg"></div>
+  </fieldset>
 </main>
+
+<div class="modal-backdrop" id="gridModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span class="live-dot"></span>
+        <span id="gridTitle">Live grid preview</span>
+        <span class="pill" id="gridDimPill"></span>
+        <span class="pill" id="gridFlowPill"></span>
+        <span class="pill" id="gridGpuPill"></span>
+        <span class="pill" id="gridVramPill"></span>
+      </div>
+      <button type="button" id="closeGridBtn" data-l="close">Close</button>
+    </div>
+    <div class="grid-stage" id="gridStage"></div>
+  </div>
+</div>
+
 <script>
 "use strict";
 let labels = {};
 let shown = "";
+let gridTimer = null;
 const el = id => document.getElementById(id);
 
 async function send(name, value) {
@@ -48,50 +293,126 @@ async function send(name, value) {
     });
     if (!r.ok) throw new Error(r.status);
     setTimeout(refresh, 400);
+    return true;
   } catch (e) {
-    offline();
+    setOffline(true);
+    return false;
   }
 }
 
-function offline() {
-  const info = el("info");
-  info.textContent = labels.offline || "Offline";
-  info.classList.add("offline");
+function setOffline(isOff) {
+  const pill = el("offlinePill");
+  pill.style.display = isOff ? "inline-flex" : "none";
+  pill.textContent = labels.offline || "Offline";
 }
 
-function button(text, pressed, onclick, extraClass) {
+function mkBtn(text, pressed, onclick, extraClass, dotColor) {
   const b = document.createElement("button");
   b.type = "button";
-  b.textContent = text;
   if (extraClass) b.className = extraClass;
+  if (dotColor) {
+    const d = document.createElement("span");
+    d.className = "dot";
+    d.style.background = dotColor;
+    b.appendChild(d);
+  }
+  const s = document.createElement("span");
+  s.textContent = text;
+  b.appendChild(s);
   b.onclick = onclick;
   if (pressed !== null) b.setAttribute("aria-pressed", pressed);
   return b;
 }
 
+function updateChannelControls() {
+  const unlocked = el("unlockChannel").checked;
+  el("channelInput").disabled = !unlocked;
+  el("saveChannelBtn").disabled = !unlocked;
+  el("resetChannelBtn").disabled = !unlocked;
+}
+
+el("unlockChannel").addEventListener("change", updateChannelControls);
+el("saveChannelBtn").addEventListener("click", async () => {
+  const val = el("channelInput").value.trim();
+  if (val !== "" && !/^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/.test(val) && !val.startsWith("https://")) {
+    el("channelMsg").textContent = labels.channelInvalid || "Invalid format (use owner/repo or https://...).";
+    el("channelMsg").className = "status-line err";
+    return;
+  }
+  const ok = await send("set-update-channel", val);
+  if (ok) {
+    el("channelMsg").textContent = labels.channelSaved || "Saved";
+    el("channelMsg").className = "status-line ok";
+    el("unlockChannel").checked = false;
+    updateChannelControls();
+  }
+});
+el("resetChannelBtn").addEventListener("click", async () => {
+  const ok = await send("set-update-channel", "");
+  if (ok) {
+    el("channelInput").value = "";
+    el("channelMsg").textContent = labels.channelSaved || "Saved";
+    el("channelMsg").className = "status-line ok";
+    el("unlockChannel").checked = false;
+    updateChannelControls();
+  }
+});
+
 function render(s) {
+  setOffline(false);
   labels = s.labels || {};
-  document.title = s.name || "KVision";
-  el("title").textContent = s.name || "KVision";
-  const info = el("info");
-  info.classList.remove("offline");
-  info.textContent = [s.version, s.updateText].filter(Boolean).join(" \u00b7 ");
-  const key = JSON.stringify(s);
+  document.title = s.name || "KVision VMS";
+  el("title").textContent = s.name || "KVision VMS";
+  el("versionText").textContent = s.version || "";
+
+  const proto = (s.protocol || "HTTPS").toUpperCase();
+  const protoPill = el("protoPill");
+  protoPill.textContent = proto;
+  protoPill.className = "pill " + (proto === "HTTPS" ? "https" : "http");
+
+  const updPill = el("updatePill");
+  if (s.updateText) {
+    updPill.style.display = "inline-flex";
+    updPill.textContent = s.updateText;
+  } else {
+    updPill.style.display = "none";
+  }
+
+  const updLine = el("updateStatusLine");
+  const ust = s.updateStatus || "";
+  if (ust === "checking") updLine.textContent = labels.updChecking || "Checking...";
+  else if (ust === "up_to_date") updLine.textContent = labels.updLatest || "Up to date";
+  else if (ust === "error") updLine.textContent = labels.updError || "Update check failed";
+  else if (ust === "available") updLine.textContent = s.updateText || "";
+  else updLine.textContent = "";
+
+  if (!el("unlockChannel").checked && document.activeElement !== el("channelInput")) {
+    el("channelInput").value = s.isCustomUpdateChannel ? (s.updateChannel || "") : "";
+  }
+
+  const key = JSON.stringify({
+    layouts: s.layouts, cur: s.currentLayout, stream: s.streamMode, fs: s.fullScreen, labels: s.labels
+  });
   if (key === shown) return;
   shown = key;
+
   document.querySelectorAll("[data-l]").forEach(n => {
     if (labels[n.dataset.l]) n.textContent = labels[n.dataset.l];
   });
+
   el("layouts").replaceChildren(...(s.layouts || []).map(l =>
-    button(l.name, l.index === s.currentLayout, () => send("layout", l.index))));
+    mkBtn(l.name, l.index === s.currentLayout, () => send("layout", l.index), "", l.badgeColor || "#00f5d4")));
+
   el("streams").replaceChildren(...["auto", "main", "sub"].map(m =>
-    button(labels[m] || m, m === s.streamMode, () => send("stream", m))));
+    mkBtn(labels[m] || m, m === s.streamMode, () => send("stream", m))));
+
   el("program").replaceChildren(
-    button(labels.fullScreen || "Fullscreen", !!s.fullScreen, () => send("fullscreen", s.fullScreen ? "off" : "on")),
-    button(labels.checkUpdates || "Check updates", null, () => send("check-updates")),
-    button(labels.restart || "Restart", null, () => {
+    mkBtn(labels.fullScreen || "Fullscreen", !!s.fullScreen, () => send("fullscreen", s.fullScreen ? "off" : "on")),
+    mkBtn(labels.checkUpdates || "Check updates", null, () => send("check-updates")),
+    mkBtn(labels.restart || "Restart", null, () => {
       if (confirm(labels.restartConfirm || "Restart KVision?")) send("restart");
-    }, "warn"));
+    }, "warn")
+  );
 }
 
 async function refresh() {
@@ -100,7 +421,128 @@ async function refresh() {
     if (!r.ok) throw new Error(r.status);
     render(await r.json());
   } catch (e) {
-    offline();
+    setOffline(true);
+  }
+}
+
+/* Live Grid Simulation Modal */
+function openGridModal() {
+  el("gridModal").classList.add("open");
+  refreshGrid();
+  if (!gridTimer) gridTimer = setInterval(refreshGrid, 2000);
+}
+function closeGridModal() {
+  el("gridModal").classList.remove("open");
+  if (gridTimer) {
+    clearInterval(gridTimer);
+    gridTimer = null;
+  }
+}
+el("openGridBtn").addEventListener("click", openGridModal);
+el("closeGridBtn").addEventListener("click", closeGridModal);
+el("gridModal").addEventListener("click", e => { if (e.target === el("gridModal")) closeGridModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && el("gridModal").classList.contains("open")) closeGridModal(); });
+
+function renderGrid(g) {
+  const cols = Math.max(1, g.columns || 1);
+  const rows = Math.max(1, g.rows || 1);
+  const sum = g.summary || {};
+
+  el("gridTitle").textContent = (g.layoutName || (labels.gridPreview || "Live grid preview"));
+  el("gridDimPill").textContent = cols + "\u00d7" + rows;
+  el("gridFlowPill").textContent = (labels.gridFlowing || "Flowing") + ": " + (sum.flowing || 0) + "/" + (sum.active || 0);
+  el("gridGpuPill").textContent = "GPU: " + (sum.gpu || 0) + "  CPU: " + (sum.cpu || 0);
+  el("gridVramPill").textContent = "~" + Number(sum.vramMB || 0).toFixed(1) + " MB VRAM";
+
+  const stage = el("gridStage");
+  stage.style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
+  stage.style.gridTemplateRows = "repeat(" + rows + ", minmax(96px, 1fr))";
+
+  const frag = document.createDocumentFragment();
+  for (const c of (g.cells || [])) {
+    const tile = document.createElement("div");
+    tile.className = "tile " + (c.state || "empty");
+    if (c.colSpan > 1) tile.style.gridColumn = "span " + c.colSpan;
+    if (c.rowSpan > 1) tile.style.gridRow = "span " + c.rowSpan;
+
+    if (!c.empty) {
+      const top = document.createElement("div");
+      top.className = "badges-top";
+
+      const b1 = document.createElement("div");
+      b1.className = "badge" + (c.quality === "SUB" ? " sub" : "");
+      const qSpan = document.createElement("span");
+      qSpan.className = c.quality === "SUB" ? "q-sub" : "q-main";
+      qSpan.textContent = (c.quality || "SUB") + " | " + (c.protocol || "RTSP");
+      b1.appendChild(qSpan);
+
+      const sep1 = document.createElement("span"); sep1.className = "sep"; sep1.textContent = "|"; b1.appendChild(sep1);
+      const fpsSpan = document.createElement("span"); fpsSpan.textContent = (c.fps || 0) + " FPS"; b1.appendChild(fpsSpan);
+
+      if (c.bitrate) {
+        const sep2 = document.createElement("span"); sep2.className = "sep"; sep2.textContent = "|"; b1.appendChild(sep2);
+        const brSpan = document.createElement("span"); brSpan.textContent = c.bitrate; b1.appendChild(brSpan);
+      }
+
+      const sep3 = document.createElement("span"); sep3.className = "sep"; sep3.textContent = "|"; b1.appendChild(sep3);
+      const hwSpan = document.createElement("span");
+      hwSpan.className = c.hwDecoding ? "t-gpu" : "t-cpu";
+      hwSpan.textContent = c.hwDecoding ? "GPU" : "CPU";
+      b1.appendChild(hwSpan);
+      top.appendChild(b1);
+
+      const b2 = document.createElement("div");
+      b2.className = "badge " + (c.hwDecoding ? "gpu" : "cpu");
+      const parts = [c.hwDecoding ? "GPU" : "CPU", c.decoder || "Software"];
+      if (c.codec) parts.push(c.codec);
+      if (c.vramMB > 0) parts.push("~" + Number(c.vramMB).toFixed(1) + " MB VRAM");
+      b2.textContent = parts.join(" | ");
+      top.appendChild(b2);
+      tile.appendChild(top);
+    }
+
+    const mid = document.createElement("div");
+    mid.className = "flow-center";
+    const lbl = document.createElement("span");
+    lbl.className = "state-label";
+    if (c.state === "flowing") {
+      const d = document.createElement("span"); d.className = "live-dot"; lbl.appendChild(d);
+      const t = document.createElement("span"); t.textContent = labels.stateFlowing || "Stream active & flowing"; lbl.appendChild(t);
+    } else if (c.state === "connecting") {
+      lbl.textContent = labels.stateConnecting || "Connecting\u2026";
+    } else if (c.state === "error") {
+      lbl.textContent = labels.stateError || "Offline / error";
+    } else if (c.state === "paused") {
+      lbl.textContent = labels.statePaused || "Paused";
+    } else {
+      lbl.textContent = labels.stateEmpty || "Empty slot";
+    }
+    mid.appendChild(lbl);
+    if (!c.empty) {
+      const bar = document.createElement("div");
+      bar.className = "flow-bar";
+      mid.appendChild(bar);
+    }
+    tile.appendChild(mid);
+
+    if (!c.empty && c.cameraName) {
+      const cam = document.createElement("div");
+      cam.className = "cam-badge";
+      cam.textContent = c.cameraName;
+      tile.appendChild(cam);
+    }
+    frag.appendChild(tile);
+  }
+  stage.replaceChildren(frag);
+}
+
+async function refreshGrid() {
+  try {
+    const r = await fetch(location.origin + "/api/grid", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    renderGrid(await r.json());
+  } catch (e) {
+    setOffline(true);
   }
 }
 

@@ -152,7 +152,7 @@ QmlAVLoopController QmlAVDecoder::worker(const AVPacketPtr &avPacket)
         // frame available, but there were no errors during decoding.
         if (ret != AVERROR_EOF && ret != AVERROR(EAGAIN)) {
             logWarning() << QString("Unable to read decoded frame: \"%1\" (%2)").arg(av_err2str(ret)).arg(ret);
-            if (isHwDecoderConfigured()) {
+            if (isHwDecoderConfigured() && ret != AVERROR_INVALIDDATA) {
                 noteDecodeError();
             }
         }
@@ -239,7 +239,7 @@ bool QmlAVVideoDecoder::initVideoDecoder(const QmlAVOptions &avOptions)
 
     AVHWDeviceType avHWDeviceType = avOptions.avHWDeviceType();
     if (avHWDeviceType != AV_HWDEVICE_TYPE_NONE) {
-        if (!QmlAVHWDevice::tryAcquireSlot()) {
+        if (!QmlAVHWDevice::tryAcquireSlot(avOptions.hwAccelPriority())) {
             logWarning() << "[GPU] Active HW decoder limit reached (" << QmlAVHWDevice::maxActiveDecoders() << ") - falling back to CPU decoding";
             return true;
         }
@@ -303,7 +303,7 @@ bool QmlAVVideoDecoder::tryFallbackToSoftware(bool invalidateDevice)
 void QmlAVVideoDecoder::noteDecodeError()
 {
     const int errs = ++m_consecutiveHwErrors;
-    if (errs >= 5) {
+    if (errs >= 12) {
         const bool invalidateDev = !m_deliveredHwFrame.load(std::memory_order_relaxed);
         logWarning() << "[GPU] Repeated hardware decode errors (" << errs << ") - falling back to CPU decoding"
                      << (invalidateDev ? " and invalidating cached HW device" : "");

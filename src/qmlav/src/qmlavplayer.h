@@ -24,6 +24,7 @@ class QmlAVPlayer : public QObject, public QQmlParserStatus
     Q_PROPERTY(QString hwDecoderName READ hwDecoderName NOTIFY decodingInfoChanged)
     Q_PROPERTY(QString videoCodecName READ videoCodecName NOTIFY decodingInfoChanged)
     Q_PROPERTY(double estimatedVramMB READ estimatedVramMB NOTIFY decodingInfoChanged)
+    Q_PROPERTY(bool hwAccelPriority READ hwAccelPriority WRITE setHwAccelPriority NOTIFY hwAccelPriorityChanged)
 
     QMLAV_PROPERTY_DECL(QVariantMap, avOptions, setAVOptions, avOptionsChanged);
     QMLAV_PROPERTY_DECL(bool, autoLoad, setAutoLoad, autoLoadChanged) = true;
@@ -51,12 +52,15 @@ public:
     QString hwDecoderName() const { return m_hwDecoderName; }
     QString videoCodecName() const { return m_videoCodecName; }
     double estimatedVramMB() const { return m_estimatedVramMB; }
+    bool hwAccelPriority() const { return m_hwAccelPriority; }
+    void setHwAccelPriority(bool priority);
     virtual void classBegin() override {}
     virtual void componentComplete() override;
 
 signals:
     void fpsChanged();
     void decodingInfoChanged();
+    void hwAccelPriorityChanged();
 
 public slots:
     void play();
@@ -91,6 +95,7 @@ private:
     QString m_hwDecoderName = QStringLiteral("Software");
     QString m_videoCodecName;
     double m_estimatedVramMB = 0.0;
+    bool m_hwAccelPriority = false;
 };
 
 #endif // QMLAVPLAYER_H

@@ -23,12 +23,12 @@ public slots:
     void emitLatest();
 
 signals:
-    void workDone(double cpu, double gpu, double ram, double vram, double net);
+    void workDone(double cpu, double gpu, double ram, double vram, double totalVram, double vramCapacity, double net);
 
 private:
     QVector<qint64> getProgramPids();
     void calculateCpuAndRam(const QVector<qint64> &pids, double &cpu, double &ram);
-    void calculateGpuAndVram(const QVector<qint64> &pids, double &gpu, double &vram);
+    void calculateGpuAndVram(const QVector<qint64> &pids, double &gpu, double &vram, double &totalVram, double &vramCapacity);
     void calculateNetUsage(const QVector<qint64> &pids, double &net);
 
     struct NvmlContext;
@@ -52,6 +52,8 @@ private:
     double m_lastGpu = 0.0;
     double m_lastRam = 0.0;
     double m_lastVram = 0.0;
+    double m_lastTotalVram = 0.0;
+    double m_lastVramCapacity = 0.0;
     double m_lastNet = 0.0;
 
     std::atomic<bool> m_uiActive{false};
@@ -65,6 +67,8 @@ class SystemStats : public QObject
     Q_PROPERTY(double gpuUsage READ gpuUsage NOTIFY statsChanged)
     Q_PROPERTY(double ramUsage READ ramUsage NOTIFY statsChanged)
     Q_PROPERTY(double vramUsage READ vramUsage NOTIFY statsChanged)
+    Q_PROPERTY(double totalVramUsage READ totalVramUsage NOTIFY statsChanged)
+    Q_PROPERTY(double vramCapacity READ vramCapacity NOTIFY statsChanged)
     Q_PROPERTY(double netUsage READ netUsage NOTIFY statsChanged)
 
 public:
@@ -75,6 +79,8 @@ public:
     double gpuUsage() const { return m_gpuUsage; }
     double ramUsage() const { return m_ramUsage; }
     double vramUsage() const { return m_vramUsage; }
+    double totalVramUsage() const { return m_totalVramUsage; }
+    double vramCapacity() const { return m_vramCapacity; }
     double netUsage() const { return m_netUsage; }
 
     bool active() const;
@@ -85,13 +91,15 @@ signals:
     void statsChanged();
 
 private slots:
-    void onWorkDone(double cpu, double gpu, double ram, double vram, double net);
+    void onWorkDone(double cpu, double gpu, double ram, double vram, double totalVram, double vramCapacity, double net);
 
 private:
     double m_cpuUsage = 0.0;
     double m_gpuUsage = 0.0;
     double m_ramUsage = 0.0;
     double m_vramUsage = 0.0;
+    double m_totalVramUsage = 0.0;
+    double m_vramCapacity = 0.0;
     double m_netUsage = 0.0;
     bool m_active = false;
 

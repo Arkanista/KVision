@@ -300,6 +300,16 @@ void ViewportsLayoutModel::fromJSValue(const QVariantMap &model)
     } else {
         setBadgeColor(QString());
     }
+    if (model.contains("videoDecodingMode")) {
+        const QString vdm = model.value("videoDecodingMode").toString().trimmed().toLower();
+        if (vdm == QLatin1String("gpu") || vdm == QLatin1String("cpu")) {
+            setVideoDecodingMode(vdm);
+        } else {
+            setVideoDecodingMode(QString());
+        }
+    } else {
+        setVideoDecodingMode(QString());
+    }
 
     if (model.contains("size")) {
         val = model.value("size");
@@ -384,6 +394,7 @@ QVariantMap ViewportsLayoutModel::toJSValue() const
     model["showUngrouped"] = showUngrouped();
     model["visible"] = visible();
     model["badgeColor"] = badgeColor();
+    model["videoDecodingMode"] = videoDecodingMode();
     model["items"] = items;
 
     return model;

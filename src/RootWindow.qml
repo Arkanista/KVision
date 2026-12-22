@@ -270,11 +270,49 @@ ApplicationWindow {
         return mocked !== "" ? mocked : String(Qt.application.version || "0.0.0");
     }
 
+    function isValidUpdateChannel(raw) {
+        var ch = String(raw || "").trim();
+        if (ch === "") return true;
+        if (/^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/.test(ch)) return true;
+        if (ch.indexOf("https://") === 0 && ch.length > 10) return true;
+        return false;
+    }
+
+    function setUpdateChannel(raw) {
+        var ch = String(raw || "").trim();
+        if (!isValidUpdateChannel(ch)) {
+            return false;
+        }
+        generalSettings.updateChannel = ch;
+        Context.writeSetting("", "updateChannel", ch);
+        return true;
+    }
+
+    function resolveUpdateChannelEndpoints() {
+        var ch = String(generalSettings.updateChannel || "").trim();
+        if (ch === "") {
+            ch = "Arkanista/KVision";
+        }
+        if (ch.indexOf("https://") === 0) {
+            return {
+                versionJsonUrl: ch,
+                legacyApiUrl: "",
+                defaultReleaseUrl: ch
+            };
+        }
+        return {
+            versionJsonUrl: "https://github.com/" + ch + "/releases/latest/download/version.json",
+            legacyApiUrl: "https://api.github.com/repos/" + ch + "/releases/latest",
+            defaultReleaseUrl: "https://github.com/" + ch + "/releases/latest"
+        };
+    }
+
     function applyUpdateCheckResult(latestVersion, releaseUrl) {
         var latest = String(latestVersion || "").trim();
         if (latest === "") {
             return false;
         }
+        var endpoints = resolveUpdateChannelEndpoints();
         var current = effectiveCurrentVersion();
         var cmp = compareVersions(latest, current);
         if (Context.mockCurrentVersion !== "" || Context.enableLogs) {
@@ -284,12 +322,12 @@ ApplicationWindow {
             hasNewVersion = true;
             newVersionString = latest;
             var url = String(releaseUrl || "").trim();
-            newVersionUrl = url !== "" ? url : "https://github.com/Arkanista/KVision/releases/latest";
+            newVersionUrl = url !== "" ? url : endpoints.defaultReleaseUrl;
             updateCheckStatus = "available";
         } else {
             hasNewVersion = false;
             newVersionString = "";
-            newVersionUrl = "https://github.com/Arkanista/KVision/releases/latest";
+            newVersionUrl = endpoints.defaultReleaseUrl;
             updateCheckStatus = "up_to_date";
         }
         isCheckingUpdates = false;
@@ -298,11 +336,17 @@ ApplicationWindow {
 
     // Legacy fallback to GitHub Releases REST API — keep for ~3 releases for backwards compatibility
     function checkForUpdatesLegacy(isManual) {
+        var endpoints = resolveUpdateChannelEndpoints();
+        if (endpoints.legacyApiUrl === "") {
+            updateCheckStatus = "error";
+            isCheckingUpdates = false;
+            return;
+        }
         if (Context.mockCurrentVersion !== "" || Context.enableLogs) {
-            console.log("[Update] Falling back to legacy GitHub Releases API check...");
+            console.log("[Update] Falling back to legacy GitHub Releases API check:", endpoints.legacyApiUrl);
         }
         var xhr = new XMLHttpRequest();
-        xhr.open("GET", "https://api.github.com/repos/Arkanista/KVision/releases/latest", true);
+        xhr.open("GET", endpoints.legacyApiUrl, true);
         xhr.setRequestHeader("Accept", "application/vnd.github+json");
         xhr.onreadystatechange = function() {
             if (xhr.readyState === XMLHttpRequest.DONE) {
@@ -331,10 +375,11 @@ ApplicationWindow {
     }
 
     function checkForUpdates(isManual) {
+        var endpoints = resolveUpdateChannelEndpoints();
         if (Context.mockNewVersion) {
             hasNewVersion = true;
             newVersionString = "v9.9.9 (MOCK)";
-            newVersionUrl = "https://github.com/Arkanista/KVision/releases/latest";
+            newVersionUrl = endpoints.defaultReleaseUrl;
             updateCheckStatus = "available";
             isCheckingUpdates = false;
             return;
@@ -349,14 +394,15 @@ ApplicationWindow {
         updateCheckStatus = "checking";
 
         var xhr = new XMLHttpRequest();
-        xhr.open("GET", "https://github.com/Arkanista/KVision/releases/latest/download/version.json", true);
+        xhr.open("GET", endpoints.versionJsonUrl, true);
         xhr.onreadystatechange = function() {
             if (xhr.readyState === XMLHttpRequest.DONE) {
                 if (xhr.status === 200) {
                     try {
                         var response = JSON.parse(xhr.responseText);
-                        var latestVersion = response.tag || response.version || "";
-                        if (applyUpdateCheckResult(latestVersion, response.releaseUrl)) {
+                        var latestVersion = response.tag || response.version || response.tag_name || "";
+                        var relUrl = response.releaseUrl || response.html_url || endpoints.defaultReleaseUrl;
+                        if (applyUpdateCheckResult(latestVersion, relUrl)) {
                             return;
                         }
                     } catch (e) {
@@ -419,10 +465,13 @@ ApplicationWindow {
         property bool preventScreenBlanking: true
         // GPU hardware decoding: strictly opt-in ("cpu" default so upgrades never change existing behavior)
         property string videoDecodingMode: "cpu" // "cpu" | "auto"
-        property int maxGpuStreams: 8
+        property int maxGpuStreams: 8            // Auto-mode layout camera threshold
+        property int maxGpuSlots: 8              // Hard concurrent GPU decoder slot cap in C++
         property bool allowGpuInAuxiliary: false
         // Global live stream preference for viewports with streamMode === 0 (Auto)
         property string liveStreamMode: "auto"   // "auto" | "main" | "sub"
+        // Custom update channel ("" = default Arkanista/KVision)
+        property string updateChannel: ""
 
         Component.onCompleted: rootWindow.loadGeneralSettings()
     }
@@ -435,6 +484,9 @@ ApplicationWindow {
         property string username: ""
         property string passwordHash: ""
         property int port: 8787
+        property bool useHttps: true
+        property string certPath: ""
+        property string keyPath: ""
     }
 
     function computeLayoutActiveCameraCount(layoutModel) {
@@ -462,6 +514,9 @@ ApplicationWindow {
         if (layoutMode === "cpu") {
             return "none";
         }
+        if (Context.isAuxiliary && !generalSettings.allowGpuInAuxiliary) {
+            return "none";
+        }
         if (layoutMode === "gpu") {
             if (!VideoDecoding.checked && !VideoDecoding.checking) {
                 VideoDecoding.check();
@@ -469,9 +524,6 @@ ApplicationWindow {
             return (VideoDecoding.checked && VideoDecoding.hardwareDecoder !== "") ? "auto" : "none";
         }
         if (generalSettings.videoDecodingMode !== "auto") {
-            return "none";
-        }
-        if (Context.isAuxiliary && !generalSettings.allowGpuInAuxiliary) {
             return "none";
         }
         var count = computeLayoutActiveCameraCount(layoutModel);
@@ -492,9 +544,12 @@ ApplicationWindow {
         Context.writeSetting("", "liveStreamMode", mode);
     }
 
-    function enableRemoteControl(username, password, port) {
+    function enableRemoteControl(username, password, port, useHttps, certPath, keyPath) {
         var u = String(username || "").trim();
         var p = parseInt(port, 10);
+        var tls = (useHttps === undefined) ? true : !!useHttps;
+        var cp = String(certPath || "").trim();
+        var kp = String(keyPath || "").trim();
         if (u === "" || isNaN(p) || p < 1024 || p > 65535) {
             return false;
         }
@@ -508,16 +563,22 @@ ApplicationWindow {
         if (hash.length !== 32) {
             return false;
         }
-        if (!RemoteControl.start(p, u, hash)) {
+        if (!RemoteControl.start(p, u, hash, tls, cp, kp)) {
             return false;
         }
         remoteSettings.username = u;
         remoteSettings.passwordHash = hash;
         remoteSettings.port = p;
+        remoteSettings.useHttps = tls;
+        remoteSettings.certPath = cp;
+        remoteSettings.keyPath = kp;
         remoteSettings.enabled = true;
         Context.writeSetting("RemoteControl", "username", u);
         Context.writeSetting("RemoteControl", "passwordHash", hash);
         Context.writeSetting("RemoteControl", "port", p);
+        Context.writeSetting("RemoteControl", "useHttps", tls);
+        Context.writeSetting("RemoteControl", "certPath", cp);
+        Context.writeSetting("RemoteControl", "keyPath", kp);
         Context.writeSetting("RemoteControl", "enabled", true);
         return true;
     }
@@ -538,13 +599,18 @@ ApplicationWindow {
                 if (!m || !m.visible) continue;
                 layoutsList.push({
                     index: i,
-                    name: (m.name && m.name !== "") ? m.name : (qsTr("LNG_00299") + " " + (i + 1))
+                    name: (m.name && m.name !== "") ? m.name : (qsTr("LNG_00299") + " " + (i + 1)),
+                    badgeColor: (m.badgeColor && m.badgeColor !== "") ? String(m.badgeColor) : "#00f5d4"
                 });
             }
             RemoteControl.setStatus({
                 name: "KVision VMS",
                 version: Qt.application.version,
+                protocol: RemoteControl.useHttps ? "HTTPS" : "HTTP",
                 updateText: rootWindow.hasNewVersion ? qsTr("LNG_00885").arg(rootWindow.newVersionString) : "",
+                updateStatus: rootWindow.updateCheckStatus,
+                updateChannel: generalSettings.updateChannel !== "" ? generalSettings.updateChannel : "Arkanista/KVision",
+                isCustomUpdateChannel: generalSettings.updateChannel !== "",
                 layouts: layoutsList,
                 currentLayout: stackLayout.currentIndex,
                 streamMode: generalSettings.liveStreamMode,
@@ -560,9 +626,42 @@ ApplicationWindow {
                     checkUpdates: qsTr("LNG_00881"),
                     restart: qsTr("LNG_00882"),
                     restartConfirm: qsTr("LNG_00883"),
-                    offline: qsTr("LNG_00884")
+                    offline: qsTr("LNG_00884"),
+                    gridPreview: qsTr("LNG_00912"),
+                    gridFlowing: qsTr("LNG_00913"),
+                    stateFlowing: qsTr("LNG_00914"),
+                    stateConnecting: qsTr("LNG_00915"),
+                    stateError: qsTr("LNG_00916"),
+                    statePaused: qsTr("LNG_00917"),
+                    stateEmpty: qsTr("LNG_00918"),
+                    close: qsTr("LNG_00886"),
+                    unlockChannel: qsTr("LNG_00893"),
+                    channelHint: qsTr("LNG_00894"),
+                    save: qsTr("LNG_00895"),
+                    resetDefault: qsTr("LNG_00896"),
+                    channelSaved: qsTr("LNG_00897"),
+                    channelInvalid: qsTr("LNG_00898"),
+                    updChecking: qsTr("LNG_00697"),
+                    updLatest: qsTr("LNG_00698"),
+                    updError: qsTr("LNG_00699")
                 }
             });
+        }
+        function onGridRequested() {
+            var activeView = (stackLayout.currentIndex >= 0 && stackLayout.currentIndex < layoutRepeater.count)
+                ? layoutRepeater.itemAt(stackLayout.currentIndex)
+                : null;
+            if (activeView && typeof activeView.getGridSnapshot === "function") {
+                RemoteControl.setGridStatus(activeView.getGridSnapshot());
+            } else {
+                RemoteControl.setGridStatus({
+                    layoutName: "",
+                    columns: 1,
+                    rows: 1,
+                    summary: { total: 0, active: 0, flowing: 0, connecting: 0, error: 0, gpu: 0, cpu: 0, vramMB: 0 },
+                    cells: []
+                });
+            }
         }
         function onCommandReceived(name, value) {
             if (name === "layout") {
@@ -578,6 +677,8 @@ ApplicationWindow {
                 Context.config.fullScreen = (value === "on");
             } else if (name === "check-updates") {
                 rootWindow.checkForUpdates(true);
+            } else if (name === "set-update-channel") {
+                rootWindow.setUpdateChannel(value);
             } else if (name === "restart") {
                 Context.restartApplication();
             }
@@ -731,11 +832,17 @@ ApplicationWindow {
         }
         var diskMaxGpuStreams = parseInt(Context.readSetting("", "maxGpuStreams", 8), 10);
         if (isNaN(diskMaxGpuStreams) || diskMaxGpuStreams < 1) diskMaxGpuStreams = 8;
-        if (diskMaxGpuStreams > 36) diskMaxGpuStreams = 36;
+        if (diskMaxGpuStreams > 64) diskMaxGpuStreams = 64;
         if (generalSettings.maxGpuStreams !== diskMaxGpuStreams) {
             generalSettings.maxGpuStreams = diskMaxGpuStreams;
         }
-        VideoDecoding.maxHwDecoders = diskMaxGpuStreams;
+        var diskMaxGpuSlots = parseInt(Context.readSetting("", "maxGpuSlots", diskMaxGpuStreams), 10);
+        if (isNaN(diskMaxGpuSlots) || diskMaxGpuSlots < 1) diskMaxGpuSlots = 8;
+        if (diskMaxGpuSlots > 64) diskMaxGpuSlots = 64;
+        if (generalSettings.maxGpuSlots !== diskMaxGpuSlots) {
+            generalSettings.maxGpuSlots = diskMaxGpuSlots;
+        }
+        VideoDecoding.maxHwDecoders = diskMaxGpuSlots;
         var diskAllowGpuAux = Context.readSetting("", "allowGpuInAuxiliary", false);
         if (generalSettings.allowGpuInAuxiliary !== diskAllowGpuAux) {
             generalSettings.allowGpuInAuxiliary = diskAllowGpuAux;
@@ -746,6 +853,10 @@ ApplicationWindow {
         }
         if (generalSettings.liveStreamMode !== diskLiveStreamMode) {
             generalSettings.liveStreamMode = diskLiveStreamMode;
+        }
+        var diskUpdateChannel = String(Context.readSetting("", "updateChannel", "")).trim();
+        if (generalSettings.updateChannel !== diskUpdateChannel) {
+            generalSettings.updateChannel = diskUpdateChannel;
         }
     }
 
@@ -1985,8 +2096,8 @@ ApplicationWindow {
             }
             rootWindow.isStartupComplete = true;
             // Only probe GPU on startup if the user explicitly opted into GPU decoding
-            var needsGpuProbe = (generalSettings.videoDecodingMode === "auto");
-            if (!needsGpuProbe) {
+            var needsGpuProbe = (!Context.isAuxiliary || generalSettings.allowGpuInAuxiliary) && (generalSettings.videoDecodingMode === "auto");
+            if (!needsGpuProbe && (!Context.isAuxiliary || generalSettings.allowGpuInAuxiliary)) {
                 for (var gi = 0; gi < layoutsCollectionModel.count; ++gi) {
                     var gm = layoutsCollectionModel.get(gi);
                     if (gm && gm.videoDecodingMode === "gpu") {
@@ -2000,7 +2111,8 @@ ApplicationWindow {
             }
             // Start LAN remote control ONLY if explicitly enabled by the user
             if (!Context.isAuxiliary && remoteSettings.enabled && remoteSettings.username !== "" && remoteSettings.passwordHash.length === 32) {
-                RemoteControl.start(remoteSettings.port, remoteSettings.username, remoteSettings.passwordHash);
+                RemoteControl.start(remoteSettings.port, remoteSettings.username, remoteSettings.passwordHash,
+                                    remoteSettings.useHttps, remoteSettings.certPath, remoteSettings.keyPath);
             }
         }
     }
@@ -3631,8 +3743,10 @@ ApplicationWindow {
         Context.writeSetting("", "preventScreenBlanking", generalSettings.preventScreenBlanking);
         Context.writeSetting("", "videoDecodingMode", generalSettings.videoDecodingMode);
         Context.writeSetting("", "maxGpuStreams", generalSettings.maxGpuStreams);
+        Context.writeSetting("", "maxGpuSlots", generalSettings.maxGpuSlots);
         Context.writeSetting("", "allowGpuInAuxiliary", generalSettings.allowGpuInAuxiliary);
         Context.writeSetting("", "liveStreamMode", generalSettings.liveStreamMode);
+        Context.writeSetting("", "updateChannel", generalSettings.updateChannel);
         Context.writeSetting("", "language", Context.getLanguage());
 
         Context.writeSetting("Hikvision", "recordersJson", rootWindow.hikvisionRecordersJson);
@@ -3749,7 +3863,7 @@ ApplicationWindow {
     Rectangle {
         id: statsPanel
         width: 400
-        height: 310
+        height: 390
         x: 20
         y: 60
         color: "#59121214" // 35% opacity dark background for better readability
@@ -3760,20 +3874,32 @@ ApplicationWindow {
         visible: systemStatsSwitch.checked
 
         property int minWidth: 250
-        property int minHeight: 220
+        property int minHeight: 280
 
         property var cpuHistory: []
         property var gpuHistory: []
+        property var vramTotalHistory: []
+        property var vramAppHistory: []
         property var netHistory: []
+
+        function formatVram(mb) {
+            if (mb >= 1024.0) {
+                return (mb / 1024.0).toFixed(2) + " GB";
+            }
+            return mb.toFixed(0) + " MB";
+        }
 
         function resetData() {
             var arr = [];
             for (var i = 0; i < 360; ++i) arr.push(0);
-            statsPanel.cpuHistory = arr;
-            statsPanel.gpuHistory = arr;
-            statsPanel.netHistory = arr;
+            statsPanel.cpuHistory = arr.slice();
+            statsPanel.gpuHistory = arr.slice();
+            statsPanel.vramTotalHistory = arr.slice();
+            statsPanel.vramAppHistory = arr.slice();
+            statsPanel.netHistory = arr.slice();
             cpuCanvas.requestPaint();
             gpuCanvas.requestPaint();
+            vramCanvas.requestPaint();
             netCanvas.requestPaint();
         }
 
@@ -3795,6 +3921,8 @@ ApplicationWindow {
             function onStatsChanged() {
                 var cpu = SystemStats.cpuUsage;
                 var gpu = SystemStats.gpuUsage;
+                var vramTotal = SystemStats.totalVramUsage;
+                var vramApp = SystemStats.vramUsage;
                 var net = SystemStats.netUsage;
 
                 var newCpu = statsPanel.cpuHistory.slice();
@@ -3807,6 +3935,16 @@ ApplicationWindow {
                 if (newGpu.length > 360) newGpu.shift();
                 statsPanel.gpuHistory = newGpu;
 
+                var newVramTotal = statsPanel.vramTotalHistory.slice();
+                newVramTotal.push(vramTotal);
+                if (newVramTotal.length > 360) newVramTotal.shift();
+                statsPanel.vramTotalHistory = newVramTotal;
+
+                var newVramApp = statsPanel.vramAppHistory.slice();
+                newVramApp.push(vramApp);
+                if (newVramApp.length > 360) newVramApp.shift();
+                statsPanel.vramAppHistory = newVramApp;
+
                 var newNet = statsPanel.netHistory.slice();
                 newNet.push(net);
                 if (newNet.length > 360) newNet.shift();
@@ -3814,6 +3952,7 @@ ApplicationWindow {
 
                 cpuCanvas.requestPaint();
                 gpuCanvas.requestPaint();
+                vramCanvas.requestPaint();
                 netCanvas.requestPaint();
             }
         }
@@ -4052,6 +4191,151 @@ ApplicationWindow {
                         }
                         ctx.stroke();
                     }
+                }
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 8
+
+                Text {
+                    text: qsTr("LNG_00205")
+                    color: "#00ff66"
+                    font.pixelSize: 11
+                    font.bold: true
+                }
+
+                Item { Layout.fillWidth: true }
+
+                Rectangle {
+                    width: 7
+                    height: 7
+                    radius: 3.5
+                    color: "#ff9f1c"
+                }
+
+                Text {
+                    text: qsTr("LNG_00925") + ": " + statsPanel.formatVram(SystemStats.totalVramUsage) +
+                          (SystemStats.vramCapacity > 0 ? " / " + statsPanel.formatVram(SystemStats.vramCapacity) : "")
+                    color: "#ff9f1c"
+                    font.pixelSize: 10
+                    font.bold: true
+                }
+
+                Rectangle {
+                    width: 7
+                    height: 7
+                    radius: 3.5
+                    color: "#00ff66"
+                    Layout.leftMargin: 6
+                }
+
+                Text {
+                    text: "KVision: " + statsPanel.formatVram(SystemStats.vramUsage)
+                    color: "#00ff66"
+                    font.pixelSize: 10
+                    font.bold: true
+                }
+            }
+
+            Canvas {
+                id: vramCanvas
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.preferredHeight: 32
+                onWidthChanged: requestPaint()
+                onHeightChanged: requestPaint()
+
+                onPaint: {
+                    var ctx = getContext("2d");
+                    ctx.clearRect(0, 0, width, height);
+
+                    // Draw bright and thin background border
+                    ctx.strokeStyle = "rgba(0, 255, 102, 0.7)";
+                    ctx.lineWidth = 0.8;
+                    ctx.strokeRect(0, 0, width, height);
+
+                    // Draw faint gridlines
+                    ctx.beginPath();
+                    ctx.strokeStyle = "rgba(0, 255, 102, 0.15)";
+                    ctx.lineWidth = 0.8;
+                    var hStep = height / 4;
+                    for (var y = hStep; y < height; y += hStep) {
+                        ctx.moveTo(0, y);
+                        ctx.lineTo(width, y);
+                    }
+                    var colWidth = width / 6;
+                    for (var col = 1; col < 6; ++col) {
+                        var xv = col * colWidth;
+                        ctx.moveTo(xv, 0);
+                        ctx.lineTo(xv, height);
+                    }
+                    ctx.stroke();
+
+                    // Dynamic Y-axis scale across both VRAM series
+                    var peak = 0.0;
+                    var i;
+                    if (statsPanel.vramTotalHistory) {
+                        for (i = 0; i < statsPanel.vramTotalHistory.length; i++) {
+                            if (statsPanel.vramTotalHistory[i] > peak) peak = statsPanel.vramTotalHistory[i];
+                        }
+                    }
+                    if (statsPanel.vramAppHistory) {
+                        for (i = 0; i < statsPanel.vramAppHistory.length; i++) {
+                            if (statsPanel.vramAppHistory[i] > peak) peak = statsPanel.vramAppHistory[i];
+                        }
+                    }
+                    var maxVal = Math.max(256.0, peak * 1.15);
+                    if (SystemStats.vramCapacity > 0 && maxVal > SystemStats.vramCapacity) {
+                        maxVal = SystemStats.vramCapacity;
+                    }
+
+                    function drawSeries(series, strokeColor, fillTop, fillBottom) {
+                        if (!series || series.length <= 1) return;
+                        var step = width / (360 - 1);
+                        var startX = width - (series.length - 1) * step;
+
+                        ctx.beginPath();
+                        ctx.moveTo(startX, height);
+                        for (var k = 0; k < series.length; k++) {
+                            var x = startX + k * step;
+                            var yVal = height - (series[k] / maxVal) * height;
+                            yVal = Math.max(1, Math.min(height - 1, yVal));
+                            ctx.lineTo(x, yVal);
+                        }
+                        ctx.lineTo(width, height);
+                        ctx.closePath();
+
+                        var gradient = ctx.createLinearGradient(0, 0, 0, height);
+                        gradient.addColorStop(0, fillTop);
+                        gradient.addColorStop(1, fillBottom);
+                        ctx.fillStyle = gradient;
+                        ctx.fill();
+
+                        ctx.beginPath();
+                        ctx.strokeStyle = strokeColor;
+                        ctx.lineWidth = 1.8;
+                        var y0 = Math.max(1, Math.min(height - 1, height - (series[0] / maxVal) * height));
+                        ctx.moveTo(startX, y0);
+                        for (var m = 1; m < series.length; m++) {
+                            var xm = startX + m * step;
+                            var ym = Math.max(1, Math.min(height - 1, height - (series[m] / maxVal) * height));
+                            ctx.lineTo(xm, ym);
+                        }
+                        ctx.stroke();
+                    }
+
+                    // 1. Total GPU VRAM (orange) drawn first
+                    drawSeries(statsPanel.vramTotalHistory, "#ff9f1c", "rgba(255, 159, 28, 0.22)", "rgba(255, 159, 28, 0.02)");
+                    // 2. KVision VRAM (green) drawn on top
+                    drawSeries(statsPanel.vramAppHistory, "#00ff66", "rgba(0, 255, 102, 0.30)", "rgba(0, 255, 102, 0.03)");
+
+                    // Subtle top-right scale label
+                    ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+                    ctx.font = "9px sans-serif";
+                    ctx.textAlign = "right";
+                    ctx.textBaseline = "top";
+                    ctx.fillText(statsPanel.formatVram(maxVal), width - 4, 2);
                 }
             }
 

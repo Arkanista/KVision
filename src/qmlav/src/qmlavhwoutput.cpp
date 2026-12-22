@@ -101,10 +101,10 @@ int QmlAVHWDevice::activeDecoders()
     return s_activeDecoders.load(std::memory_order_relaxed);
 }
 
-bool QmlAVHWDevice::tryAcquireSlot()
+bool QmlAVHWDevice::tryAcquireSlot(bool priority)
 {
     int cur = s_activeDecoders.load(std::memory_order_relaxed);
-    const int limit = s_maxActiveDecoders.load(std::memory_order_relaxed);
+    const int limit = s_maxActiveDecoders.load(std::memory_order_relaxed) + (priority ? 1 : 0);
     while (cur < limit) {
         if (s_activeDecoders.compare_exchange_weak(cur, cur + 1, std::memory_order_acq_rel)) {
             return true;

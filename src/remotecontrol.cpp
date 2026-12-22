@@ -1,17 +1,28 @@
 #include "remotecontrol.h"
+#include "context.h"
 
 #include <QCryptographicHash>
 #include <QDateTime>
 #include <QDebug>
+#include <QDir>
 #include <QFile>
+#include <QFileDevice>
+#include <QFileInfo>
 #include <QHostAddress>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QNetworkInterface>
+#include <QProcess>
 #include <QRandomGenerator>
+#include <QStandardPaths>
 #include <QTcpSocket>
 #include <QTimer>
 #include <algorithm>
+
+#ifndef QT_NO_SSL
+#include <QSslConfiguration>
+#include <QSslSocket>
+#endif
 
 namespace {
 const char kRealm[] = "KVision";
@@ -66,6 +77,21 @@ bool isPrivateNetwork(const QHostAddress &address)
     });
 }
 
+QStringList collectLanSanEntries()
+{
+    QStringList sans;
+    sans << QStringLiteral("DNS:localhost") << QStringLiteral("IP:127.0.0.1");
+    for (const QHostAddress &address : QNetworkInterface::allAddresses()) {
+        if (address.protocol() == QAbstractSocket::IPv4Protocol && !address.isLoopback() && isPrivateNetwork(address)) {
+            const QString entry = QStringLiteral("IP:%1").arg(address.toString());
+            if (!sans.contains(entry)) {
+                sans << entry;
+            }
+        }
+    }
+    return sans;
+}
+
 QHash<QByteArray, QByteArray> parseDigest(const QByteArray &header)
 {
     QHash<QByteArray, QByteArray> fields;
@@ -101,12 +127,213 @@ QHash<QByteArray, QByteArray> parseDigest(const QByteArray &header)
     }
     return fields;
 }
+
+#ifndef QT_NO_SSL
+class TlsTcpServer : public QTcpServer
+{
+public:
+    explicit TlsTcpServer(QObject *parent = nullptr)
+        : QTcpServer(parent)
+    {}
+
+    void configureTls(bool enabled, const QSslCertificate &cert, const QSslKey &key)
+    {
+        m_tlsEnabled = enabled;
+        m_cert = cert;
+        m_key = key;
+    }
+
+protected:
+    void incomingConnection(qintptr socketDescriptor) override
+    {
+        if (!m_tlsEnabled) {
+            QTcpServer::incomingConnection(socketDescriptor);
+            return;
+        }
+        auto *sslSocket = new QSslSocket(this);
+        if (!sslSocket->setSocketDescriptor(socketDescriptor)) {
+            delete sslSocket;
+            return;
+        }
+        sslSocket->setLocalCertificate(m_cert);
+        sslSocket->setPrivateKey(m_key);
+        sslSocket->setProtocol(QSsl::TlsV1_2OrLater);
+        sslSocket->setPeerVerifyMode(QSslSocket::VerifyNone);
+        connect(sslSocket, QOverload<const QList<QSslError> &>::of(&QSslSocket::sslErrors),
+                sslSocket, [sslSocket](const QList<QSslError> &) {
+                    sslSocket->ignoreSslErrors();
+                });
+        addPendingConnection(sslSocket);
+        sslSocket->startServerEncryption();
+    }
+
+private:
+    bool m_tlsEnabled = false;
+    QSslCertificate m_cert;
+    QSslKey m_key;
+};
+
+QString formatCertFingerprint(const QSslCertificate &cert)
+{
+    if (cert.isNull()) {
+        return QString();
+    }
+    const QByteArray hex = cert.digest(QCryptographicHash::Sha256).toHex().toUpper();
+    QStringList pairs;
+    for (int i = 0; i + 1 < hex.size(); i += 2) {
+        pairs << QString::fromLatin1(hex.mid(i, 2));
+    }
+    return pairs.join(QLatin1Char(':'));
+}
+
+bool generateSelfSignedWithOpenSsl(const QString &certPath, const QString &keyPath, const QString &sanList)
+{
+    const QString opensslBin = QStandardPaths::findExecutable(QStringLiteral("openssl"));
+    if (opensslBin.isEmpty()) {
+        return false;
+    }
+
+    auto runReq = [&](bool withSan) -> bool {
+        QStringList args;
+        args << QStringLiteral("req")
+             << QStringLiteral("-x509")
+             << QStringLiteral("-newkey") << QStringLiteral("rsa:2048")
+             << QStringLiteral("-nodes")
+             << QStringLiteral("-sha256")
+             << QStringLiteral("-days") << QStringLiteral("3650")
+             << QStringLiteral("-keyout") << QDir::toNativeSeparators(keyPath)
+             << QStringLiteral("-out") << QDir::toNativeSeparators(certPath)
+             << QStringLiteral("-subj") << QStringLiteral("/CN=KVision Remote Control");
+        if (withSan && !sanList.isEmpty()) {
+            args << QStringLiteral("-addext") << QStringLiteral("subjectAltName=%1").arg(sanList);
+        }
+        QProcess proc;
+        proc.start(opensslBin, args);
+        if (!proc.waitForFinished(15000)) {
+            proc.kill();
+            return false;
+        }
+        return proc.exitStatus() == QProcess::NormalExit && proc.exitCode() == 0
+               && QFileInfo::exists(certPath) && QFileInfo::exists(keyPath);
+    };
+
+    if (runReq(true)) {
+        return true;
+    }
+    return runReq(false);
+}
+
+#ifdef Q_OS_WIN
+bool generateSelfSignedWithPowerShell(const QString &certPath, const QString &keyPath)
+{
+    const QString psBin = QStandardPaths::findExecutable(QStringLiteral("powershell"));
+    if (psBin.isEmpty()) {
+        return false;
+    }
+    const QString nativeCert = QDir::toNativeSeparators(certPath).replace(QLatin1Char('\''), QStringLiteral("''"));
+    const QString nativeKey = QDir::toNativeSeparators(keyPath).replace(QLatin1Char('\''), QStringLiteral("''"));
+    const QString script = QStringLiteral(
+        "$rsa = [System.Security.Cryptography.RSA]::Create(2048);"
+        "$req = [System.Security.Cryptography.X509Certificates.CertificateRequest]::new('CN=KVision Remote Control', $rsa, [System.Security.Cryptography.HashAlgorithmName]::SHA256, [System.Security.Cryptography.RSASignaturePadding]::Pkcs1);"
+        "$cert = $req.CreateSelfSigned([DateTimeOffset]::UtcNow.AddDays(-1), [DateTimeOffset]::UtcNow.AddYears(10));"
+        "$certPem = \"-----BEGIN CERTIFICATE-----`n\" + [Convert]::ToBase64String($cert.RawData, 'InsertLineBreaks') + \"`n-----END CERTIFICATE-----`n\";"
+        "$keyBytes = $rsa.ExportRSAPrivateKey();"
+        "$keyPem = \"-----BEGIN RSA PRIVATE KEY-----`n\" + [Convert]::ToBase64String($keyBytes, 'InsertLineBreaks') + \"`n-----END RSA PRIVATE KEY-----`n\";"
+        "[IO.File]::WriteAllText('%1', $certPem);"
+        "[IO.File]::WriteAllText('%2', $keyPem);"
+    ).arg(nativeCert, nativeKey);
+
+    QProcess proc;
+    proc.start(psBin, QStringList() << QStringLiteral("-NoProfile") << QStringLiteral("-NonInteractive") << QStringLiteral("-Command") << script);
+    if (!proc.waitForFinished(15000)) {
+        proc.kill();
+        return false;
+    }
+    return proc.exitStatus() == QProcess::NormalExit && proc.exitCode() == 0
+           && QFileInfo::exists(certPath) && QFileInfo::exists(keyPath);
+}
+#endif
+
+bool readCertAndKey(const QString &certPath, const QString &keyPath, QSslCertificate &outCert, QSslKey &outKey, QString &outErr)
+{
+    QFile cf(certPath);
+    if (!cf.open(QIODevice::ReadOnly)) {
+        outErr = QStringLiteral("Cannot open certificate file: %1").arg(certPath);
+        return false;
+    }
+    const QSslCertificate cert(cf.readAll(), QSsl::Pem);
+    cf.close();
+    if (cert.isNull()) {
+        outErr = QStringLiteral("Invalid PEM certificate file: %1").arg(certPath);
+        return false;
+    }
+
+    QFile kf(keyPath);
+    if (!kf.open(QIODevice::ReadOnly)) {
+        outErr = QStringLiteral("Cannot open private key file: %1").arg(keyPath);
+        return false;
+    }
+    const QByteArray keyData = kf.readAll();
+    kf.close();
+
+    QSslKey key(keyData, QSsl::Rsa, QSsl::Pem, QSsl::PrivateKey);
+    if (key.isNull()) {
+        key = QSslKey(keyData, QSsl::Ec, QSsl::Pem, QSsl::PrivateKey);
+    }
+    if (key.isNull()) {
+        outErr = QStringLiteral("Invalid PEM private key file: %1").arg(keyPath);
+        return false;
+    }
+
+    outCert = cert;
+    outKey = key;
+    return true;
+}
+#endif
 }
 
 RemoteControl::RemoteControl(QObject *parent)
     : QObject(parent)
 {
-    connect(&m_server, &QTcpServer::newConnection, this, &RemoteControl::onConnection);
+#ifndef QT_NO_SSL
+    m_server = new TlsTcpServer(this);
+#else
+    m_server = new QTcpServer(this);
+#endif
+    connect(m_server, &QTcpServer::newConnection, this, &RemoteControl::onConnection);
+
+#ifndef QT_NO_SSL
+    const QString defaultCert = QDir(defaultCertDir()).filePath(QStringLiteral("remote_cert.pem"));
+    const QString defaultKey = QDir(defaultCertDir()).filePath(QStringLiteral("remote_key.pem"));
+    if (QFileInfo::exists(defaultCert) && QFileInfo::exists(defaultKey)) {
+        QSslCertificate c;
+        QSslKey k;
+        QString err;
+        if (readCertAndKey(defaultCert, defaultKey, c, k, err)) {
+            m_certPath = defaultCert;
+            m_certFingerprint = formatCertFingerprint(c);
+        }
+    }
+#endif
+}
+
+RemoteControl::~RemoteControl()
+{
+    stop();
+}
+
+bool RemoteControl::running() const
+{
+    return m_server && m_server->isListening();
+}
+
+bool RemoteControl::sslSupported() const
+{
+#ifndef QT_NO_SSL
+    return QSslSocket::supportsSsl();
+#else
+    return false;
+#endif
 }
 
 void RemoteControl::setLastError(const QString &err)
@@ -117,18 +344,116 @@ void RemoteControl::setLastError(const QString &err)
     }
 }
 
+void RemoteControl::setCertInfo(const QString &path, const QString &fingerprint)
+{
+    if (m_certPath != path || m_certFingerprint != fingerprint) {
+        m_certPath = path;
+        m_certFingerprint = fingerprint;
+        emit certInfoChanged();
+    }
+}
+
+QString RemoteControl::defaultCertDir() const
+{
+    QString dir;
+    if (Context::config()) {
+        dir = QFileInfo(Context::config()->fileName()).absolutePath();
+    }
+    if (dir.isEmpty()) {
+        dir = QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation);
+    }
+    QDir().mkpath(dir);
+    return dir;
+}
+
+bool RemoteControl::loadTlsMaterials(const QString &customCertPath, const QString &customKeyPath, bool forceRegenerate)
+{
+#ifdef QT_NO_SSL
+    Q_UNUSED(customCertPath);
+    Q_UNUSED(customKeyPath);
+    Q_UNUSED(forceRegenerate);
+    setLastError(QStringLiteral("Qt was built without SSL/TLS support."));
+    return false;
+#else
+    if (!QSslSocket::supportsSsl()) {
+        setLastError(QStringLiteral("OpenSSL / TLS support is unavailable on this system."));
+        return false;
+    }
+
+    QString certPath = customCertPath.trimmed();
+    QString keyPath = customKeyPath.trimmed();
+    const bool usingCustom = !certPath.isEmpty() || !keyPath.isEmpty();
+
+    if (usingCustom) {
+        if (certPath.isEmpty() || keyPath.isEmpty()) {
+            setLastError(QStringLiteral("Provide both custom certificate (.crt/.pem) and private key (.key/.pem) paths."));
+            return false;
+        }
+    } else {
+        const QString dir = defaultCertDir();
+        certPath = QDir(dir).filePath(QStringLiteral("remote_cert.pem"));
+        keyPath = QDir(dir).filePath(QStringLiteral("remote_key.pem"));
+
+        if (forceRegenerate || !QFileInfo::exists(certPath) || !QFileInfo::exists(keyPath)) {
+            QFile::remove(certPath);
+            QFile::remove(keyPath);
+            const QString sans = collectLanSanEntries().join(QLatin1Char(','));
+            bool generated = generateSelfSignedWithOpenSsl(certPath, keyPath, sans);
+#ifdef Q_OS_WIN
+            if (!generated) {
+                generated = generateSelfSignedWithPowerShell(certPath, keyPath);
+            }
+#endif
+            if (!generated) {
+                setLastError(QStringLiteral("Failed to generate self-signed TLS certificate (install OpenSSL or provide custom cert/key)."));
+                return false;
+            }
+            QFile::setPermissions(keyPath, QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+        }
+    }
+
+    QSslCertificate cert;
+    QSslKey key;
+    QString err;
+    if (!readCertAndKey(certPath, keyPath, cert, key, err)) {
+        setLastError(err);
+        return false;
+    }
+
+    m_sslCert = cert;
+    m_sslKey = key;
+    setCertInfo(certPath, formatCertFingerprint(cert));
+    return true;
+#endif
+}
+
+bool RemoteControl::regenerateSelfSignedCert()
+{
+#ifndef QT_NO_SSL
+    if (loadTlsMaterials(QString(), QString(), true)) {
+        setLastError(QString());
+        qInfo().noquote() << "[Remote] Generated new self-signed TLS certificate:" << m_certPath;
+        return true;
+    }
+    return false;
+#else
+    return false;
+#endif
+}
+
 QStringList RemoteControl::addresses() const
 {
     QStringList result;
     if (running()) {
-        const quint16 port = m_server.serverPort();
+        const QString scheme = m_useHttps ? QStringLiteral("https") : QStringLiteral("http");
+        const quint16 port = m_server->serverPort();
         for (const QHostAddress &address : QNetworkInterface::allAddresses()) {
             if (address.protocol() == QAbstractSocket::IPv4Protocol && !address.isLoopback() && isPrivateNetwork(address)) {
-                result << QStringLiteral("http://%1:%2").arg(address.toString()).arg(port);
+                result << QStringLiteral("%1://%2:%3").arg(scheme, address.toString()).arg(port);
             }
         }
         if (result.isEmpty()) {
-            result << QStringLiteral("http://127.0.0.1:%1").arg(port);
+            result << QStringLiteral("%1://127.0.0.1:%2").arg(scheme).arg(port);
         }
     }
     return result;
@@ -139,23 +464,40 @@ QString RemoteControl::hashPassword(const QString &username, const QString &pass
     return QString::fromLatin1(md5Hex(username.toUtf8() + ':' + kRealm + ':' + password.toUtf8()));
 }
 
-bool RemoteControl::start(int port, const QString &username, const QString &passwordHash)
+bool RemoteControl::start(int port, const QString &username, const QString &passwordHash,
+                          bool useHttps, const QString &customCertPath, const QString &customKeyPath)
 {
     stop();
     if (username.isEmpty() || passwordHash.size() != 32 || port < 1024 || port > 65535) {
         setLastError(QStringLiteral("Invalid username, password, or port (1024-65535)."));
         return false;
     }
+
+    if (useHttps) {
+        if (!loadTlsMaterials(customCertPath, customKeyPath, false)) {
+            return false;
+        }
+#ifndef QT_NO_SSL
+        static_cast<TlsTcpServer *>(m_server)->configureTls(true, m_sslCert, m_sslKey);
+#endif
+    } else {
+#ifndef QT_NO_SSL
+        static_cast<TlsTcpServer *>(m_server)->configureTls(false, QSslCertificate(), QSslKey());
+#endif
+    }
+
+    m_useHttps = useHttps;
     m_username = username;
     m_passwordHash = passwordHash.toLatin1();
-    if (!m_server.listen(QHostAddress::Any, static_cast<quint16>(port))) {
-        const QString err = m_server.errorString();
+
+    if (!m_server->listen(QHostAddress::Any, static_cast<quint16>(port))) {
+        const QString err = m_server->errorString();
         setLastError(err);
         qWarning() << "[Remote] Could not listen on port" << port << err;
         return false;
     }
     setLastError(QString());
-    qInfo() << "[Remote] Listening on port" << port;
+    qInfo().noquote() << "[Remote] Listening on port" << port << (m_useHttps ? "(HTTPS)" : "(HTTP)");
     emit runningChanged();
     return true;
 }
@@ -165,7 +507,7 @@ void RemoteControl::stop()
     if (!running()) {
         return;
     }
-    m_server.close();
+    m_server->close();
     m_nonces.clear();
     m_failures.clear();
     qInfo() << "[Remote] Stopped";
@@ -174,7 +516,7 @@ void RemoteControl::stop()
 
 void RemoteControl::onConnection()
 {
-    while (QTcpSocket *socket = m_server.nextPendingConnection()) {
+    while (QTcpSocket *socket = m_server->nextPendingConnection()) {
         if (m_connections >= kMaxConnections || !isPrivateNetwork(normalized(socket->peerAddress()))) {
             socket->abort();
             socket->deleteLater();
@@ -278,6 +620,10 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
         emit statusRequested();
         respond(socket, 200, "application/json",
                 QJsonDocument(QJsonObject::fromVariantMap(m_status)).toJson(QJsonDocument::Compact));
+    } else if (request.method == "GET" && request.target == "/api/grid") {
+        emit gridRequested();
+        respond(socket, 200, "application/json",
+                QJsonDocument(QJsonObject::fromVariantMap(m_gridStatus)).toJson(QJsonDocument::Compact));
     } else if (request.method == "POST" && request.target == "/api/command") {
         if (request.headers.value("x-kvision") != "1") {
             respond(socket, 403, "text/plain", "Forbidden");

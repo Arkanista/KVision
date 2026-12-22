@@ -38,6 +38,89 @@ FocusScope {
         activeCameraCount = count;
     }
 
+    function getGridSnapshot() {
+        var cols = (root.size && root.size.width > 0) ? root.size.width : 1;
+        var rows = (root.size && root.size.height > 0) ? root.size.height : 1;
+        var cells = [];
+        var total = 0, active = 0, flowing = 0, connecting = 0, error = 0, gpu = 0, cpu = 0, vramMB = 0;
+        if (root.model) {
+            var cnt = root.model.count;
+            for (var i = 0; i < cnt; ++i) {
+                var vItem = root.model.get(i);
+                if (!vItem || vItem.visible === ViewportsLayoutItem.Hidden) continue;
+                total++;
+                var urlStr = String(vItem.url || "").trim();
+                var isEmpty = (urlStr === "");
+                var p = playerPool.activePlayersMap[i];
+                var camName = "";
+                var state = isEmpty ? "empty" : "connecting";
+                var quality = "";
+                var protocol = "";
+                var fps = 0;
+                var bitrate = "";
+                var hw = false;
+                var decoder = "Software";
+                var codec = "";
+                var cellVram = 0;
+                if (!isEmpty) {
+                    active++;
+                    if (p) {
+                        camName = String(p.cameraNameInfo || "");
+                        state = String(p.liveStreamState || "connecting");
+                        quality = String(p.liveQuality || "SUB");
+                        protocol = String(p.liveProtocol || "RTSP");
+                        fps = p.liveFps || 0;
+                        bitrate = String(p.liveBitrateText || "");
+                        hw = !!p.activeHwDecoding;
+                        decoder = String(p.activeDecoderName || "Software");
+                        codec = String(p.activeVideoCodec || "");
+                        cellVram = Math.round((p.activeEstimatedVramMB || 0) * 10) / 10;
+                    }
+                    if (state === "flowing") flowing++;
+                    else if (state === "error") error++;
+                    else if (state === "connecting") connecting++;
+                    if (hw) gpu++; else cpu++;
+                    vramMB += cellVram;
+                }
+                cells.push({
+                    index: i,
+                    col: i % cols,
+                    row: Math.floor(i / cols),
+                    colSpan: Math.max(1, vItem.columnSpan || 1),
+                    rowSpan: Math.max(1, vItem.rowSpan || 1),
+                    empty: isEmpty,
+                    cameraName: camName,
+                    state: state,
+                    quality: quality,
+                    protocol: protocol,
+                    fps: fps,
+                    bitrate: bitrate,
+                    hwDecoding: hw,
+                    decoder: decoder,
+                    codec: codec,
+                    vramMB: cellVram
+                });
+            }
+        }
+        return {
+            layoutName: (root.model && root.model.name) ? String(root.model.name) : "",
+            columns: cols,
+            rows: rows,
+            videoDecodingMode: (root.model && root.model.videoDecodingMode) ? String(root.model.videoDecodingMode) : "",
+            summary: {
+                total: total,
+                active: active,
+                flowing: flowing,
+                connecting: connecting,
+                error: error,
+                gpu: gpu,
+                cpu: cpu,
+                vramMB: Math.round(vramMB * 10) / 10
+            },
+            cells: cells
+        };
+    }
+
     onModelChanged: updateActiveCameraCount()
     onSizeChanged: updateActiveCameraCount()
 

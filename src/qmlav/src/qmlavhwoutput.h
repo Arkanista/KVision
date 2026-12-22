@@ -22,7 +22,7 @@ public:
     static void setMaxActiveDecoders(int maxDecoders);
     static int maxActiveDecoders();
     static int activeDecoders();
-    static bool tryAcquireSlot();
+    static bool tryAcquireSlot(bool priority = false);
     static void releaseSlot();
     static QString displayName(AVHWDeviceType type);
 };
