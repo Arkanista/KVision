@@ -269,8 +269,10 @@ bool QmlAVVideoDecoder::initVideoDecoder(const QmlAVOptions &avOptions)
 
         // NOTE: This field should be set before avcodec_open2() is called and must not be written to thereafter
         m_avCodecCtx->hw_device_ctx = av_buffer_ref(avHWDeviceCtx);
-        // Decoded frames wait in our queue, so the fixed-size GPU frame pool needs room for them
-        m_avCodecCtx->extra_hw_frames = VIDEO_FRAMES_LIMIT + 2;
+        // Keep HW surface queue tight to lower VRAM footprint per live camera
+        constexpr int kHwVideoFramesLimit = 3;
+        m_frameQueueLimit.setLimit(kHwVideoFramesLimit);
+        m_avCodecCtx->extra_hw_frames = kHwVideoFramesLimit + 2;
         m_hwDeviceType = avHWDeviceType;
         {
             QMutexLocker locker(&m_metaMutex);
@@ -286,12 +288,14 @@ bool QmlAVVideoDecoder::initVideoDecoder(const QmlAVOptions &avOptions)
 bool QmlAVVideoDecoder::onHwOpenFailed()
 {
     logWarning() << "[GPU] Failed to open hardware decoder - falling back to software decoding";
+    QmlAVHWDevice::reportAllocationFailure();
     return tryFallbackToSoftware(false);
 }
 
 bool QmlAVVideoDecoder::tryFallbackToSoftware(bool invalidateDevice)
 {
     releaseHwResources(invalidateDevice);
+    m_frameQueueLimit.setLimit(VIDEO_FRAMES_LIMIT);
     if (!reopenSoftwareCodec()) {
         return false;
     }
@@ -307,6 +311,7 @@ void QmlAVVideoDecoder::noteDecodeError()
         const bool invalidateDev = !m_deliveredHwFrame.load(std::memory_order_relaxed);
         logWarning() << "[GPU] Repeated hardware decode errors (" << errs << ") - falling back to CPU decoding"
                      << (invalidateDev ? " and invalidating cached HW device" : "");
+        QmlAVHWDevice::reportAllocationFailure();
         tryFallbackToSoftware(invalidateDev);
     }
 }

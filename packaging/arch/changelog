@@ -1,3 +1,8 @@
+3.3.0beta2
+  * Added an automatic VRAM/RAM safety guard (NVML, Linux DRM sysfs, Windows DXGI, and iGPU RAM headroom) with an in-flight reservation buffer so remaining cameras safely stay on CPU when graphics memory runs low, without slowing down grid startup
+  * Added freeze-free live CPU/GPU layout switching with slot/VRAM pre-check (skipping unnecessary reloads) and gentle per-tile stagger
+  * Reduced per-stream GPU VRAM usage with tighter hardware decoder frame queues, added an automatic 30-second allocation-failure circuit breaker, and added a VRAM limit indicator in Settings and the web remote panel
+
 3.3.0beta1
   * Added opt-in hardware (GPU) video decoding with global, per-layout (Default/GPU/CPU), and auxiliary window settings, shared cross-process GPU slot limits, automatic CPU fallback, detailed decoding badges, and dual-line CPU, GPU, and VRAM usage charts (total system vs. KVision) with integrated GPU support (Intel i915/xe, AMD APU, Windows shared GPU memory)
   * Added a global live stream quality switch (Auto / Main / Sub) for cameras set to Auto mode

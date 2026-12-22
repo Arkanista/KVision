@@ -6127,7 +6127,7 @@ Integrierter Sicherheitsschutz (3 Schichten):
             <source>LNG_00949</source>
             <translation>Behoben: Einfrieren/Abstürze der Desktop-Benutzeroberfläche bei Sprachwechsel, Remote-Neustart-Einzelinstanzkonflikt, integriertes GPU-/proc/&lt;pid&gt;/fdinfo-Statistiklesen, standardmäßige Benennung des NVR-Layouts im Web-Panel und in den Layout- und Raster-Tools, Seitenumbruch in der Einstellungen-Seitenleiste und Persistenz der Fenstergröße bei Vollbild-/Maximierungsübergängen.</translation>
         </message>
-    </context>
+    <message><source>LNG_00950</source><translation>Automatischer VRAM/RAM-Sicherheitsschutz vor der Zuweisung von GPU-Steckplätzen (NVML, Linux sysfs, Windows DXGI und iGPU RAM) – verbleibende Kameras bleiben sicher auf der CPU, wenn der Speicher knapp wird, ohne die Netzlast zu verlangsamen.</translation></message><message><source>LNG_00951</source><translation>Einfrierfreier Live-CPU-/GPU-Layoutwechsel: Kacheln, die keinen GPU-Steckplatz erhalten, bleiben auf der CPU, ohne dass eine erneute Verbindung hergestellt wird oder flackert, während die Wechselkacheln sanft über die Frames hinweg gestaffelt werden.</translation></message><message><source>LNG_00952</source><translation>Geringere VRAM-Nutzung pro GPU-Stream (engere Hardware-Frame-Warteschlange), automatischer 30-Sekunden-Schutzschalter bei Zuordnungsfehlern und eine VRAM-Grenzwertanzeige in den Einstellungen und im Web-Remote-Control-Bedienfeld.</translation></message></context>
     <context>
         <name>SingleInstanceWarning</name>
         <message>

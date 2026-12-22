@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.3.0-beta.2] - 2026-12-22
+
+> [!NOTE]
+> **This is Beta 2 of KVision VMS 3.3.0.** It builds directly on top of **[v3.3.0-beta.1](https://github.com/Arkanista/KVision/releases/tag/v3.3.0-beta.1)** (see its release notes for the full overview of GPU decoding, the global stream switch, and the HTTPS LAN Web Remote Control panel). This update focuses on **stability and freeze prevention** when switching active camera walls to GPU decoding, especially on systems with limited graphics memory.
+
+### New Features & Improvements
+
+* **Automatic VRAM / Memory Safety Guard (zero slowdown on grid startup)**: Before assigning a camera stream to hardware decoding, KVision now checks real available graphics memory (NVIDIA NVML, Linux AMD/Intel sysfs, Windows DXGI) — or available system RAM on integrated GPUs — with a short in-flight reservation buffer so parallel camera startup never oversubscribes VRAM. Once free memory reaches the safety reserve (leaving breathing room for the KVision interface and desktop compositor), remaining viewports automatically and safely stay on CPU decoding even if your configured GPU slot limit is higher.
+* **Smooth, Freeze-Free Live Layout Switching (`CPU ↔ GPU`)**: Switching an already open multi-camera layout to GPU no longer disconnects and reloads every tile in a single burst. Viewports that cannot receive a GPU slot (because the slot cap or VRAM safety guard is active) stay seamlessly on CPU with zero flicker or RTSP reconnect, while tiles switching modes are gently staggered across frames to keep the UI completely responsive.
+* **Lower VRAM Footprint per GPU Stream & Allocation Circuit Breaker**: Tightened the hardware frame buffer queue (`extra_hw_frames`) to reduce per-camera GPU memory usage by roughly 25–40% and speed up decoder startup. If any graphics driver returns an allocation or repeated hardware decode error, an automatic 30-second circuit breaker immediately keeps remaining streams on CPU instead of overloading the driver.
+* **Clear VRAM Limit Status Indicator**: When the VRAM safety guard or circuit breaker is actively protecting the system, both *Settings → Decoding & Quality* and the Web Remote Control panel highlight the GPU slot counter with a `VRAM limit` indicator so it is immediately clear why additional cameras remained on CPU.
+
 ## [3.3.0-beta.1] - 2026-12-22
 
 > [!NOTE]

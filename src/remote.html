@@ -1143,7 +1143,12 @@ function render(s) {
   }
   el("slotsMinusBtn").disabled = currentMaxSlots <= 1;
   el("slotsPlusBtn").disabled = currentMaxSlots >= 64;
-  el("gpuSlotsLivePill").textContent = (s.gpuSlotsUsed || 0) + "/" + currentMaxSlots + (s.hwDecoder ? " \u2022 " + s.hwDecoder : "");
+  const slotsPill = el("gpuSlotsLivePill");
+  slotsPill.textContent = (s.gpuSlotsUsed || 0) + "/" + currentMaxSlots
+    + (s.hwDecoder ? " \u2022 " + s.hwDecoder : "")
+    + (s.vramGuardActive ? " \u2022 VRAM limit" : "");
+  slotsPill.style.color = s.vramGuardActive ? "#ff9f1c" : "";
+  slotsPill.style.borderColor = s.vramGuardActive ? "rgba(255,159,28,0.55)" : "";
   el("allowGpuAuxChk").checked = !!s.allowGpuInAuxiliary;
 
   if (!el("unlockChannel").checked && document.activeElement !== el("channelInput")) {
@@ -1554,7 +1559,12 @@ async function refreshStats() {
 
     el("statsRamPill").textContent = (labels.statsRam || "RAM: ") + Number(s.ram || 0).toFixed(1) + " MB";
     el("statsVramPill").textContent = (labels.statsVram || "VRAM: ") + fmtVram(s.vram);
-    el("statsSlotsPill").textContent = "GPU: " + (s.gpuSlotsUsed || 0) + "/" + (s.gpuSlotsMax || 0) + (s.hwDecoder ? " (" + s.hwDecoder + ")" : "");
+    const statsSlots = el("statsSlotsPill");
+    statsSlots.textContent = "GPU: " + (s.gpuSlotsUsed || 0) + "/" + (s.gpuSlotsMax || 0)
+      + (s.hwDecoder ? " (" + s.hwDecoder + ")" : "")
+      + (s.vramGuardActive ? " \u2022 VRAM limit" : "");
+    statsSlots.style.color = s.vramGuardActive ? "#ff9f1c" : "";
+    statsSlots.style.borderColor = s.vramGuardActive ? "rgba(255,159,28,0.55)" : "";
     const gpuNamePill = el("statsGpuNamePill");
     if (s.gpus && s.gpus.length > 0) {
       gpuNamePill.textContent = s.gpus[0];

@@ -1,3 +1,11 @@
+kvision (3.3.0~beta2-1) unstable; urgency=medium
+
+  * Add an automatic VRAM/RAM safety guard (NVML, Linux DRM sysfs, Windows DXGI, and iGPU RAM headroom) with a virtual in-flight reservation buffer so remaining cameras safely stay on CPU when graphics memory runs low, without slowing down grid startup
+  * Add freeze-free live CPU/GPU layout switching with slot/VRAM pre-check (skipping unnecessary reloads) and gentle per-tile stagger, plus fullscreen GPU pre-check
+  * Reduce per-stream GPU VRAM usage by tightening hardware decoder frame queues, add an automatic 30-second allocation-failure circuit breaker, and show a subtle VRAM limit indicator in Settings and the web remote panel
+
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Tue, 22 Dec 2026 23:00:00 +0100
+
 kvision (3.3.0~beta1-1) unstable; urgency=medium
 
   * Add opt-in hardware (GPU) video decoding with global, per-layout (Default/GPU/CPU), and auxiliary window settings, shared cross-process GPU slot limits, automatic CPU fallback, detailed decoding badges, and dual-line CPU, GPU, and VRAM usage charts (total system vs. KVision) with integrated GPU support (Intel i915/xe, AMD APU, Windows shared GPU memory)

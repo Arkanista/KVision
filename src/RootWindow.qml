@@ -742,6 +742,7 @@ ApplicationWindow {
                 maxGpuSlots: generalSettings.maxGpuSlots,
                 allowGpuInAuxiliary: generalSettings.allowGpuInAuxiliary,
                 gpuSlotsUsed: VideoDecoding.activeHwDecoders,
+                vramGuardActive: VideoDecoding.vramGuardActive,
                 hwDecoder: VideoDecoding.hardwareDecoder || "",
                 fullScreen: Context.config.fullScreen,
                 view: {
@@ -874,6 +875,7 @@ ApplicationWindow {
                 net: SystemStats.netUsage,
                 gpuSlotsUsed: VideoDecoding.activeHwDecoders,
                 gpuSlotsMax: VideoDecoding.maxHwDecoders,
+                vramGuardActive: VideoDecoding.vramGuardActive,
                 hwDecoder: VideoDecoding.hardwareDecoder || "",
                 gpus: VideoDecoding.graphicsCards || []
             });

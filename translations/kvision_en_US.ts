@@ -6131,7 +6131,7 @@ Built-in safety protections (3 layers):
             <source>LNG_00949</source>
             <translation>Fixed desktop UI freezes/crashes on language change, remote restart single-instance conflict, integrated GPU /proc/&lt;pid&gt;/fdinfo stats reading, default NVR layout naming in the web panel and Layout &amp; Grid Tools, Settings sidebar version wrapping, and window size persistence across fullscreen/maximize transitions.</translation>
         </message>
-    </context>
+    <message><source>LNG_00950</source><translation>Automatic VRAM/RAM safety guard before allocating GPU slots (NVML, Linux sysfs, Windows DXGI, and iGPU RAM) — leaves remaining cameras safely on CPU when memory runs low without slowing down grid loading.</translation></message><message><source>LNG_00951</source><translation>Freeze-free live CPU/GPU layout switching: tiles that cannot get a GPU slot stay on CPU without reconnecting or flickering, while switching tiles are gently staggered across frames.</translation></message><message><source>LNG_00952</source><translation>Lower VRAM usage per GPU stream (tighter hardware frame queue), automatic 30-second allocation-failure circuit breaker, and a VRAM limit indicator in Settings and the Web Remote Control panel.</translation></message></context>
     <context>
         <name>SingleInstanceWarning</name>
         <message>

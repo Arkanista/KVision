@@ -6127,7 +6127,7 @@ Beépített biztonsági védelem (3 rétegű):
             <source>LNG_00949</source>
             <translation>Javítva az asztali felhasználói felület lefagyása/összeomlása nyelvváltoztatáskor, távoli újraindítási egypéldányos ütközés, integrált GPU /proc/&lt;pid&gt;/fdinfo statisztikaolvasás, alapértelmezett NVR elrendezés elnevezése a webpanelen és az Elrendezés és rács eszközök, a Beállítások oldalsáv verziójának burkolása, valamint az ablakméret fennmaradása a teljes képernyőn/maximális átmeneteken.</translation>
         </message>
-    </context>
+    <message><source>LNG_00950</source><translation>Automatikus VRAM/RAM biztonsági védelem a GPU-helyek kiosztása előtt (NVML, Linux sysf, Windows DXGI és iGPU RAM) – biztonságosan a CPU-n hagyja a fennmaradó kamerákat, ha a memória kifogy, anélkül, hogy lelassítaná a rács betöltését.</translation></message><message><source>LNG_00951</source><translation>Lefagyásmentes élő CPU/GPU elrendezés váltás: azok a csempék, amelyek nem kaphatnak GPU-nyílást, a CPU-n maradnak anélkül, hogy újracsatlakoznának vagy villognának, míg a váltócsempék finoman el vannak osztva a keretek között.</translation></message><message><source>LNG_00952</source><translation>Alacsonyabb GPU-adatfolyamonkénti VRAM-használat (szűkebb hardveres keretsor), automatikus 30 másodperces kiosztás-hiba-megszakító, valamint VRAM-korlátjelző a Beállításokban és a Web Remote Control panelen.</translation></message></context>
     <context>
         <name>SingleInstanceWarning</name>
         <message>

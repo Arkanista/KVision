@@ -6316,7 +6316,7 @@ Wbudowane 3 warstwy ochrony:
             <source>LNG_00949</source>
             <translation>Naprawiono zawieszanie/crash GUI przy zmianie języka, konflikt ponownego uruchomienia z panelu webowego, odczyt statystyk zintegrowanego GPU z /proc/&lt;pid&gt;/fdinfo, nazewnictwo domyślnych układów NVR w panelu webowym i Narzędziach układu i siatki, zawijanie numeru wersji w Ustawieniach oraz zapamiętywanie rozmiaru okna po pełnym ekranie i maksymalizacji.</translation>
         </message>
-    </context>
+    <message><source>LNG_00950</source><translation>Automatyczny strażnik wolnego VRAM/RAM przed przydzieleniem slotu GPU (NVML, Linux sysfs, Windows DXGI i RAM dla iGPU) — przy małej ilości pamięci reszta kamer bezpiecznie zostaje na CPU bez wydłużania ładowania siatki.</translation></message><message><source>LNG_00951</source><translation>Płynne przełączanie aktywnego widoku CPU/GPU bez zawieszania: kafelki bez dostępnego slotu lub zapasu VRAM zostają na CPU bez mignięcia i ponownego łączenia, a przełączane kafelki startują z minimalnym rozrzutem.</translation></message><message><source>LNG_00952</source><translation>Mniejsze zużycie VRAM na kamerę GPU (oszczędniejsza kolejka klatek sprzętowych), automatyczny 30-sekundowy bezpiecznik po błędach alokacji oraz wskaźnik limitu VRAM w Ustawieniach i panelu webowym.</translation></message></context>
     <context>
         <name>SingleInstanceWarning</name>
         <message>

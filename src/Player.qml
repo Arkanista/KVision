@@ -63,23 +63,45 @@ FocusScope {
     property bool ignoreGlobalAVFormatOptions: false
     property string effectiveHwAccel: "none"
     property string _lastAppliedHwAccel: "none"
+    Timer {
+        id: hwSwitchTimer
+        repeat: false
+        onTriggered: {
+            root.updateSource();
+            var activePlayer = root.activePlayerIndex === 1 ? qmlAvPlayer1 : qmlAvPlayer2;
+            var inactivePlayer = root.activePlayerIndex === 1 ? qmlAvPlayer2 : qmlAvPlayer1;
+            if (root.activeStreamUrl === "" || staggerStartTimer.running || String(inactivePlayer.source) !== "") {
+                return;
+            }
+            var wantHw = (root.effectiveHwAccel === "auto");
+            if (wantHw === activePlayer.hwDecoding || root.useSdkLive || root.isDemoViewport || root.isQuickPlayback || root.pausedForArchive) {
+                return;
+            }
+            if (wantHw && !VideoDecoding.canAllocateGpuSlot(root.isFullScreen)) {
+                return;
+            }
+            root.reload();
+        }
+    }
     onEffectiveHwAccelChanged: {
         if (_lastAppliedHwAccel !== effectiveHwAccel) {
             _lastAppliedHwAccel = effectiveHwAccel;
             if (!root.useSdkLive && !root.isDemoViewport && !root.isQuickPlayback && !root.pausedForArchive
                 && root.activeStreamUrl !== "" && (!root.isHikvision || hikPlayerSettings.useRealStreams)) {
-                Qt.callLater(function() {
-                    root.updateSource();
-                    var activePlayer = root.activePlayerIndex === 1 ? qmlAvPlayer1 : qmlAvPlayer2;
-                    var inactivePlayer = root.activePlayerIndex === 1 ? qmlAvPlayer2 : qmlAvPlayer1;
-                    if (root.activeStreamUrl === "" || staggerStartTimer.running || String(inactivePlayer.source) !== "") {
-                        return;
-                    }
-                    var wantHw = (root.effectiveHwAccel === "auto");
-                    if (wantHw !== activePlayer.hwDecoding && !root.useSdkLive && !root.isDemoViewport && !root.isQuickPlayback && !root.pausedForArchive) {
-                        root.reload();
-                    }
-                });
+                var wantHw = (root.effectiveHwAccel === "auto");
+                var activePlayer = root.activePlayerIndex === 1 ? qmlAvPlayer1 : qmlAvPlayer2;
+                if (wantHw === activePlayer.hwDecoding) {
+                    hwSwitchTimer.stop();
+                    return;
+                }
+                if (wantHw) {
+                    hwSwitchTimer.interval = root.isFullScreen ? 0 : Math.min(root.index * 45, 900);
+                } else {
+                    hwSwitchTimer.interval = root.isFullScreen ? 0 : Math.min(root.index * 30, 600);
+                }
+                hwSwitchTimer.restart();
+            } else {
+                hwSwitchTimer.stop();
             }
         }
     }
@@ -286,6 +308,7 @@ FocusScope {
         if (root.isFullScreen) {
             Qt.callLater(function() {
                 if (!root.isFullScreen || root.effectiveHwAccel !== "auto" || root.activeHwDecoding
+                    || !VideoDecoding.canAllocateGpuSlot(true)
                     || root.useSdkLive || root.isDemoViewport || root.isQuickPlayback || root.pausedForArchive
                     || root.activeStreamUrl === "" || (root.isHikvision && !hikPlayerSettings.useRealStreams)) {
                     return;
@@ -1088,6 +1111,7 @@ FocusScope {
             }
         } else {
             timer.stop();
+            hwSwitchTimer.stop();
             staggerStartTimer.stop();
             staggerStartTimer.pendingUrl = "";
             autoReconnectTimer.stop();
@@ -1229,6 +1253,7 @@ FocusScope {
             console.log("[MEM-TRACK] Destroyed Player.qml component (index: " + index + ")");
         }
         timer.stop();
+        hwSwitchTimer.stop();
         staggerStartTimer.stop();
         staggerStartTimer.pendingUrl = "";
         autoReconnectTimer.stop();
@@ -3267,6 +3292,7 @@ FocusScope {
 //    function pause() { mediaPlayer.pause(); }
 //    function seek(position) { mediaPlayer.seek(position); }
     function stop() {
+        hwSwitchTimer.stop();
         staggerStartTimer.stop();
         staggerStartTimer.pendingUrl = "";
         autoReconnectTimer.stop();

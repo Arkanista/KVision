@@ -90,6 +90,16 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="3.3.0-beta.2" date="2026-12-22" type="development">
+      <description>
+        <p>Stability-focused Beta 2 update building on v3.3.0-beta.1 to prevent UI freezes and VRAM exhaustion when switching active layouts to GPU decoding.</p>
+        <ul>
+          <li>Added an automatic VRAM/RAM safety guard (NVML, Linux DRM sysfs, Windows DXGI, and iGPU RAM headroom) with a short in-flight reservation buffer so remaining cameras stay on CPU when memory runs low, without slowing down grid startup</li>
+          <li>Added freeze-free live CPU/GPU layout switching with slot/VRAM pre-check (skipping unnecessary reloads) and gentle per-tile stagger, plus fullscreen GPU pre-check</li>
+          <li>Reduced per-stream GPU VRAM usage with tighter hardware decoder frame queues, added an automatic 30-second allocation-failure circuit breaker, and added a VRAM limit indicator in Settings and the web remote panel</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.3.0-beta.1" date="2026-12-22" type="development">
       <description>
         <p>Beta preview introducing optional hardware (GPU) video decoding, a global live stream quality switch, and a built-in HTTPS LAN Web Remote Control panel.</p>

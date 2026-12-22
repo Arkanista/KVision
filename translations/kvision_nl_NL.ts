@@ -6127,7 +6127,7 @@ Ingebouwde veiligheidsbeschermingen (3 lagen):
             <source>LNG_00949</source>
             <translation>Probleem opgelost dat de gebruikersinterface van de desktop vastloopt/crasht bij taalverandering, conflicten bij het op afstand herstarten van één exemplaar, geïntegreerde GPU /proc/&lt;pid&gt;/fdinfo statistieken lezen, standaard NVR-indelingsnaamgeving in het webpaneel en lay-out- en rasterhulpmiddelen, versie-inloop in de zijbalk van Instellingen en persistentie van venstergrootte over overgangen op volledig scherm/maximalisatie.</translation>
         </message>
-    </context>
+    <message><source>LNG_00950</source><translation>Automatische VRAM/RAM-beveiliging vóór het toewijzen van GPU-slots (NVML, Linux sysfs, Windows DXGI en iGPU RAM) - laat de resterende camera's veilig op de CPU staan ​​als het geheugen bijna leeg is, zonder de rasterbelasting te vertragen.</translation></message><message><source>LNG_00951</source><translation>Freeze-free live CPU/GPU-indelingswisseling: tegels die geen GPU-slot kunnen krijgen, blijven op de CPU zonder opnieuw verbinding te maken of te flikkeren, terwijl de schakeltegels zachtjes over frames worden gespreid.</translation></message><message><source>LNG_00952</source><translation>Lager VRAM-gebruik per GPU-stream (strakkere wachtrij voor hardwareframes), automatische stroomonderbreker bij toewijzingsfouten van 30 seconden en een VRAM-limietindicator in Instellingen en het paneel Web Remote Control.</translation></message></context>
     <context>
         <name>SingleInstanceWarning</name>
         <message>

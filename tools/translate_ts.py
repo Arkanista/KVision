@@ -147,7 +147,7 @@ def detect_qml_contexts(src_dir: Path | None = None) -> dict[str, list[str]]:
                 continue
             if ext == "*.qml":
                 ctx_name = path.stem
-                for match in re.finditer(r'qsTr\(\s*"(LNG_[A-Za-z0-9_]+)"\s*\)', text):
+                for match in re.finditer(r'(?:qsTr|QT_TR_NOOP)\(\s*"(LNG_[A-Za-z0-9_]+)"\s*\)', text):
                     mapping.setdefault(match.group(1), set()).add(ctx_name)
             else:
                 # Explicit ClassName::tr("LNG_...")

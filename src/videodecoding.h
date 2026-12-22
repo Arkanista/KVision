@@ -17,6 +17,7 @@ class VideoDecoding : public QObject
     Q_PROPERTY(QString hardwareDecoder READ hardwareDecoder NOTIFY checkedChanged)
     Q_PROPERTY(int activeHwDecoders READ activeHwDecoders NOTIFY statsChanged)
     Q_PROPERTY(int maxHwDecoders READ maxHwDecoders WRITE setMaxHwDecoders NOTIFY statsChanged)
+    Q_PROPERTY(bool vramGuardActive READ vramGuardActive NOTIFY statsChanged)
 
 public:
     explicit VideoDecoding(QObject *parent = nullptr);
@@ -31,10 +32,12 @@ public:
     int activeHwDecoders() const;
     int maxHwDecoders() const;
     void setMaxHwDecoders(int maxDecoders);
+    bool vramGuardActive() const;
 
     Q_INVOKABLE void check();
     Q_INVOKABLE QString activity() const;
     Q_INVOKABLE void refreshStats();
+    Q_INVOKABLE bool canAllocateGpuSlot(bool priority = false) const;
 
 signals:
     void checkedChanged();

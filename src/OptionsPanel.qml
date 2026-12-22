@@ -112,6 +112,15 @@ FocusScope {
 
     property var changelogData: [
         {
+            version: "v3.3.0-beta.2",
+            date: "22.12.2026",
+            changes: [
+                QT_TR_NOOP("LNG_00950"),
+                QT_TR_NOOP("LNG_00951"),
+                QT_TR_NOOP("LNG_00952")
+            ]
+        },
+        {
             version: "v3.3.0-beta.1",
             date: "22.12.2026",
             changes: [
@@ -5497,9 +5506,10 @@ FocusScope {
 
                             Text {
                                 Layout.fillWidth: true
-                                color: "#94a3b8"
+                                color: VideoDecoding.vramGuardActive ? "#ff9f1c" : "#94a3b8"
                                 font.pixelSize: 11
                                 text: qsTr("LNG_00847").arg(VideoDecoding.activeHwDecoders).arg(VideoDecoding.maxHwDecoders)
+                                      + (VideoDecoding.vramGuardActive ? " (VRAM limit)" : "")
                                       + "  •  "
                                       + (gpuDecodingGroup.liveActivity === "gpu" ? qsTr("LNG_00848")
                                          : (gpuDecodingGroup.liveActivity === "cpu" ? qsTr("LNG_00849")

@@ -23,8 +23,11 @@ public:
     static void setMaxActiveDecoders(int maxDecoders);
     static int maxActiveDecoders();
     static int activeDecoders();
+    static bool canAcquireSlot(bool priority = false);
     static bool tryAcquireSlot(bool priority = false);
     static void releaseSlot();
+    static void reportAllocationFailure();
+    static bool isVramGuardActive();
     static void setSharedScope(const QString &scopeKey, int auxiliaryId);
     static void cleanupSharedProcess();
     static void updateWindowLayout(int layoutIndex, const QString &layoutName, bool fullScreen = false);

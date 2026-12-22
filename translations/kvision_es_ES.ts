@@ -6127,7 +6127,7 @@ Protecciones de seguridad incorporadas (3 capas):
             <source>LNG_00949</source>
             <translation>Se corrigió que la interfaz de usuario del escritorio se congelara/bloqueara al cambiar de idioma, reinicio remoto por conflicto de instancia única, lectura de estadísticas de GPU /proc/&lt;pid&gt;/fdinfo integrada, nomenclatura de diseño de NVR predeterminada en el panel web y herramientas de diseño y cuadrícula, ajuste de versiones de la barra lateral de configuración y persistencia del tamaño de la ventana en transiciones de pantalla completa/maximizar.</translation>
         </message>
-    </context>
+    <message><source>LNG_00950</source><translation>Protección de seguridad automática de VRAM/RAM antes de asignar ranuras de GPU (NVML, Linux sysfs, Windows DXGI e iGPU RAM): deja las cámaras restantes de forma segura en la CPU cuando la memoria se agota sin ralentizar la carga de la red.</translation></message><message><source>LNG_00951</source><translation>Cambio de diseño de CPU/GPU en vivo sin congelación: los mosaicos que no pueden obtener una ranura de GPU permanecen en la CPU sin volver a conectarse o parpadear, mientras que los mosaicos de cambio se escalonan suavemente a lo largo de los fotogramas.</translation></message><message><source>LNG_00952</source><translation>Menor uso de VRAM por flujo de GPU (cola de cuadros de hardware más estrecha), disyuntor automático de falla de asignación de 30 segundos y un indicador de límite de VRAM en Configuración y el panel de control remoto web.</translation></message></context>
     <context>
         <name>SingleInstanceWarning</name>
         <message>

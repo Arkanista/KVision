@@ -102,6 +102,16 @@ void VideoDecoding::setMaxHwDecoders(int maxDecoders)
     }
 }
 
+bool VideoDecoding::vramGuardActive() const
+{
+    return QmlAVHWDevice::isVramGuardActive();
+}
+
+bool VideoDecoding::canAllocateGpuSlot(bool priority) const
+{
+    return QmlAVHWDevice::canAcquireSlot(priority);
+}
+
 void VideoDecoding::refreshStats()
 {
     QmlAVHWDevice::refreshSharedStats();
