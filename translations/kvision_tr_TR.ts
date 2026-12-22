@@ -3119,7 +3119,7 @@
             <source>LNG_00841</source>
             <translation>Yardımcı pencerelerde GPU kod çözmeye izin ver</translation>
         </message>
-    </context>
+    <message><source>LNG_00942</source><translation>Ana pencere</translation></message><message><source>LNG_00943</source><translation>Temizlemek</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>

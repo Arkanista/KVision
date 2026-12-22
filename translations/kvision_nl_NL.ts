@@ -3119,7 +3119,7 @@
             <source>LNG_00841</source>
             <translation>Laat GPU-decodering toe in hulpvensters</translation>
         </message>
-    </context>
+    <message><source>LNG_00942</source><translation>Hoofdvenster</translation></message><message><source>LNG_00943</source><translation>Duidelijk</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>

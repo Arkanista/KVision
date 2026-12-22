@@ -3119,7 +3119,7 @@
             <source>LNG_00841</source>
             <translation>السماح بفك تشفير GPU في النوافذ المساعدة</translation>
         </message>
-    </context>
+    <message><source>LNG_00942</source><translation>النافذة الرئيسية</translation></message><message><source>LNG_00943</source><translation>واضح</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>

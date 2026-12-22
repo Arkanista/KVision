@@ -3119,7 +3119,7 @@
             <source>LNG_00841</source>
             <translation>Разрешаване на GPU декодиране в спомагателни прозорци</translation>
         </message>
-    </context>
+    <message><source>LNG_00942</source><translation>Главен прозорец</translation></message><message><source>LNG_00943</source><translation>ясно</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>

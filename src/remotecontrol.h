@@ -15,6 +15,8 @@
 #include <QSslKey>
 #endif
 
+class QLocalServer;
+class QLocalSocket;
 class QTcpSocket;
 
 // Disabled-by-default LAN-only HTTP/HTTPS web server for controlling KVision from a browser.
@@ -50,6 +52,7 @@ public:
                            const QString &customCertPath = QString(),
                            const QString &customKeyPath = QString());
     Q_INVOKABLE void stop();
+    Q_INVOKABLE void startAuxiliaryBridge(int auxiliaryId);
     Q_INVOKABLE bool regenerateSelfSignedCert();
     Q_INVOKABLE void setStatus(const QVariantMap &status) { m_status = status; }
     Q_INVOKABLE void setGridStatus(const QVariantMap &grid) { m_gridStatus = grid; }
@@ -94,12 +97,19 @@ private:
     void onConnection();
     void onReadyRead(QTcpSocket *socket);
     void handle(QTcpSocket *socket, const Request &request);
+    void onAuxConnection();
+    void handleAuxSocket(QLocalSocket *socket);
+    void forwardToAuxiliary(int auxId, const QByteArray &jsonLine, int timeoutMs,
+                            const QPointer<QTcpSocket> &httpSocket, bool expectGridFallback);
+    static QString auxPipeName(int auxId);
     Auth authenticate(const Request &request);
     QByteArray challenge(bool stale);
     static void respond(QTcpSocket *socket, int code, const QByteArray &type, const QByteArray &body,
                         const QByteArray &extraHeaders = QByteArray());
 
     QTcpServer *m_server = nullptr;
+    QLocalServer *m_auxServer = nullptr;
+    QString m_auxPipeName;
     bool m_useHttps = true;
     QString m_username;
     QByteArray m_passwordHash;
@@ -120,6 +130,7 @@ private:
     QByteArray m_cachedSnapshotsJson;
     qint64 m_lastSnapshotMs = 0;
     QList<QPointer<QTcpSocket>> m_pendingSnapshotSockets;
+    QList<QPointer<QLocalSocket>> m_pendingAuxSnapshotSockets;
 
 #ifndef QT_NO_SSL
     QSslCertificate m_sslCert;

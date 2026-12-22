@@ -474,6 +474,57 @@
     background: var(--accent);
     letter-spacing: 0.02em;
   }
+  .aux-fieldset {
+    border-color: #214f52;
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #22303c;
+  }
+  .section-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    min-width: 0;
+  }
+  .section-status .active-name {
+    font-weight: 700;
+    color: var(--text);
+  }
+  .section-status .active-name.empty {
+    color: var(--muted);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .section-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .section-actions button {
+    min-height: 30px;
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+  .aux-layouts .aux-layout-btn {
+    flex: 1 1 160px;
+    justify-content: flex-start;
+    min-width: 0;
+  }
+  .aux-layouts .aux-layout-btn span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .layout-main .layout-name {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -542,10 +593,22 @@
   </div>
 
   <fieldset>
-    <legend data-l="layouts">Layouts</legend>
-    <div class="aux-bar" id="auxBar" style="display:none;"></div>
+    <legend><span data-l="layouts">Layouts</span> &bull; <span data-l="mainWindowLabel">Main window</span></legend>
+    <div class="section-head">
+      <div class="section-status">
+        <span class="dot" id="mainDot"></span>
+        <span class="active-name" id="mainActiveName">&hellip;</span>
+        <span class="aux-gpu-pill" id="mainGpuPill" style="display:none;"></span>
+      </div>
+      <div class="section-actions">
+        <button type="button" id="mainFsBtn" aria-pressed="false" data-l="fullScreen">Fullscreen</button>
+        <button type="button" class="primary" id="mainGridBtn" data-l="gridPreview">Live grid preview</button>
+      </div>
+    </div>
     <div class="row" id="layouts"></div>
   </fieldset>
+
+  <div id="auxSections"></div>
 
   <fieldset>
     <legend data-l="streams">Global stream</legend>
@@ -630,6 +693,7 @@
       <div class="modal-title">
         <span class="live-dot"></span>
         <span id="gridTitle">Live grid preview</span>
+        <span class="pill" id="gridWindowPill"></span>
         <span class="pill" id="gridDimPill"></span>
         <span class="pill" id="gridFlowPill"></span>
         <span class="pill" id="gridGpuPill"></span>
@@ -713,6 +777,8 @@ let updatePollCount = 0;
 let lastGridData = null;
 let capturedFrames = {};
 let capturedLayoutName = "";
+let activeGridWindowId = 0;
+let capturedWindowId = -1;
 let currentMaxSlots = 8;
 const STATS_POINTS = 180;
 let statsHist = { cpu: [], gpu: [], vramTotal: [], vramApp: [], net: [] };
@@ -1003,7 +1069,8 @@ function render(s) {
   }
 
   const key = JSON.stringify({
-    layouts: s.layouts, aux: s.auxiliaryWindows, cur: s.currentLayout, stream: s.streamMode,
+    layouts: s.layouts, aux: s.auxiliaryWindows, mainGpu: s.mainGpuActive,
+    cur: s.currentLayout, stream: s.streamMode,
     allowGpuAux: s.allowGpuInAuxiliary, fs: s.fullScreen, view: s.view, cm: s.contextMenu, labels: s.labels
   });
   if (key === shown) return;
@@ -1017,44 +1084,29 @@ function render(s) {
   el("openStatsBtn").textContent = statsClean;
   el("statsTitle").textContent = statsClean;
 
-  const auxList = Array.isArray(s.auxiliaryWindows) ? s.auxiliaryWindows : [];
-  const layoutColorMap = {};
-  (s.layouts || []).forEach(l => { layoutColorMap[l.index] = l.badgeColor || "#00f5d4"; });
-  const auxBar = el("auxBar");
-  if (auxList.length > 0) {
-    auxBar.style.display = "flex";
-    auxBar.replaceChildren(...auxList.map(w => {
-      const chip = document.createElement("div");
-      chip.className = "aux-chip";
-      const idSpan = document.createElement("span");
-      idSpan.className = "aux-chip-id";
-      idSpan.textContent = (labels.auxWindowLabel || "Auxiliary window #%1").replace("%1", String(w.auxId));
-      chip.appendChild(idSpan);
-      const dot = document.createElement("span");
-      dot.className = "dot";
-      dot.style.background = (w.layoutIndex >= 0 && layoutColorMap[w.layoutIndex]) ? layoutColorMap[w.layoutIndex] : "#475569";
-      chip.appendChild(dot);
-      const nameSpan = document.createElement("span");
-      if (w.layoutIndex >= 0 && w.layoutName) {
-        nameSpan.className = "aux-chip-name";
-        nameSpan.textContent = w.layoutName;
-      } else {
-        nameSpan.className = "aux-chip-name empty";
-        nameSpan.textContent = labels.auxNoLayout || "No layout selected";
-      }
-      chip.appendChild(nameSpan);
-      if (w.gpuActive > 0) {
-        const gp = document.createElement("span");
-        gp.className = "aux-gpu-pill";
-        gp.textContent = "GPU: " + w.gpuActive;
-        chip.appendChild(gp);
-      }
-      return chip;
-    }));
+  const layoutMap = {};
+  (s.layouts || []).forEach(l => { layoutMap[l.index] = l; });
+
+  const curLayoutObj = layoutMap[s.currentLayout];
+  el("mainDot").style.background = (curLayoutObj && curLayoutObj.badgeColor) ? curLayoutObj.badgeColor : "#475569";
+  if (curLayoutObj) {
+    el("mainActiveName").textContent = curLayoutObj.name;
+    el("mainActiveName").className = "active-name";
   } else {
-    auxBar.style.display = "none";
-    auxBar.replaceChildren();
+    el("mainActiveName").textContent = labels.auxNoLayout || "No layout selected";
+    el("mainActiveName").className = "active-name empty";
   }
+  const mainGpuPill = el("mainGpuPill");
+  if ((s.mainGpuActive || 0) > 0) {
+    mainGpuPill.textContent = "GPU: " + s.mainGpuActive;
+    mainGpuPill.style.display = "inline-flex";
+  } else {
+    mainGpuPill.style.display = "none";
+  }
+  const mainFsBtn = el("mainFsBtn");
+  mainFsBtn.textContent = labels.fullScreen || "Fullscreen";
+  mainFsBtn.setAttribute("aria-pressed", !!s.fullScreen);
+  mainFsBtn.onclick = () => send("fullscreen", s.fullScreen ? "off" : "on");
 
   el("layouts").replaceChildren(...(s.layouts || []).map(l => {
     const wrap = document.createElement("div");
@@ -1062,12 +1114,6 @@ function render(s) {
     const mainBtn = mkBtn(l.name, l.index === s.currentLayout, () => send("layout", l.index), "layout-main", l.badgeColor || "#00f5d4");
     const nameSpan = mainBtn.querySelector("span:last-child");
     if (nameSpan) nameSpan.className = "layout-name";
-    auxList.filter(w => w.layoutIndex === l.index).forEach(w => {
-      const tag = document.createElement("span");
-      tag.className = "aux-layout-tag";
-      tag.textContent = "AUX #" + w.auxId;
-      mainBtn.appendChild(tag);
-    });
     const mode = l.videoDecodingMode || "";
     const modeBtn = document.createElement("button");
     modeBtn.type = "button";
@@ -1081,6 +1127,67 @@ function render(s) {
     wrap.appendChild(mainBtn);
     wrap.appendChild(modeBtn);
     return wrap;
+  }));
+
+  const auxList = Array.isArray(s.auxiliaryWindows) ? s.auxiliaryWindows : [];
+  el("auxSections").replaceChildren(...auxList.map(w => {
+    const fs = document.createElement("fieldset");
+    fs.className = "aux-fieldset";
+
+    const leg = document.createElement("legend");
+    leg.textContent = (labels.auxWindowLabel || "Auxiliary window #%1").replace("%1", String(w.auxId));
+    fs.appendChild(leg);
+
+    const head = document.createElement("div");
+    head.className = "section-head";
+
+    const status = document.createElement("div");
+    status.className = "section-status";
+    const dot = document.createElement("span");
+    dot.className = "dot";
+    const matched = layoutMap[w.layoutIndex];
+    dot.style.background = (w.layoutIndex >= 0 && matched && matched.badgeColor) ? matched.badgeColor : "#475569";
+    status.appendChild(dot);
+
+    const nameEl = document.createElement("span");
+    if (w.layoutIndex >= 0 && w.layoutName) {
+      nameEl.className = "active-name";
+      nameEl.textContent = w.layoutName;
+    } else {
+      nameEl.className = "active-name empty";
+      nameEl.textContent = labels.auxNoLayout || "No layout selected";
+    }
+    status.appendChild(nameEl);
+
+    if ((w.gpuActive || 0) > 0) {
+      const gp = document.createElement("span");
+      gp.className = "aux-gpu-pill";
+      gp.textContent = "GPU: " + w.gpuActive;
+      status.appendChild(gp);
+    }
+    head.appendChild(status);
+
+    const actions = document.createElement("div");
+    actions.className = "section-actions";
+    if (w.layoutIndex >= 0) {
+      actions.appendChild(mkBtn(labels.clearLayout || "Clear", null, () => send("aux-layout", w.auxId + ":-1")));
+    }
+    actions.appendChild(mkBtn(labels.fullScreen || "Fullscreen", !!w.fullScreen,
+      () => send("aux-fullscreen", w.auxId + ":" + (w.fullScreen ? "off" : "on"))));
+    const gridBtn = mkBtn(labels.gridPreview || "Live grid preview", null, () => openGridModal(w.auxId), "primary");
+    gridBtn.disabled = w.layoutIndex < 0;
+    actions.appendChild(gridBtn);
+    head.appendChild(actions);
+
+    fs.appendChild(head);
+
+    const row = document.createElement("div");
+    row.className = "row aux-layouts";
+    row.replaceChildren(...(s.layouts || []).map(l =>
+      mkBtn(l.name, l.index === w.layoutIndex, () => send("aux-layout", w.auxId + ":" + l.index), "aux-layout-btn", l.badgeColor || "#00f5d4")
+    ));
+    fs.appendChild(row);
+    return fs;
   }));
 
   el("streams").replaceChildren(...["auto", "main", "sub"].map(m =>
@@ -1118,7 +1225,6 @@ function render(s) {
     mkChk(lbl, !!cm[k], on => send("context-menu-toggle", k + ":" + (on ? "on" : "off")), "", !cmMasterOn)));
 
   el("program").replaceChildren(
-    mkBtn(labels.fullScreen || "Fullscreen", !!s.fullScreen, () => send("fullscreen", s.fullScreen ? "off" : "on")),
     mkBtn(labels.checkUpdates || "Check updates", null, () => {
       send("check-updates");
       startUpdatePolling();
@@ -1140,7 +1246,20 @@ async function refresh() {
 }
 
 /* Live Grid Simulation Modal */
-function openGridModal() {
+function openGridModal(windowId) {
+  const nextWin = Number(windowId || 0);
+  if (capturedWindowId !== nextWin) {
+    capturedFrames = {};
+    capturedLayoutName = "";
+    capturedWindowId = -1;
+    el("captureTimePill").style.display = "none";
+    el("captureTimePill").textContent = "";
+    el("clearFramesBtn").style.display = "none";
+  }
+  activeGridWindowId = nextWin;
+  el("gridWindowPill").textContent = nextWin === 0
+    ? (labels.mainWindowLabel || "Main window")
+    : (labels.auxWindowLabel || "Auxiliary window #%1").replace("%1", String(nextWin));
   el("gridModal").classList.add("open");
   refreshGrid();
   if (!gridTimer) gridTimer = setInterval(refreshGrid, 2000);
@@ -1148,6 +1267,7 @@ function openGridModal() {
 function clearCapturedFrames() {
   capturedFrames = {};
   capturedLayoutName = "";
+  capturedWindowId = -1;
   el("captureTimePill").style.display = "none";
   el("captureTimePill").textContent = "";
   el("clearFramesBtn").style.display = "none";
@@ -1162,19 +1282,22 @@ function closeGridModal() {
   clearCapturedFrames();
 }
 async function captureGridFrames() {
+  const reqWin = activeGridWindowId;
   const btn = el("captureFramesBtn");
   btn.disabled = true;
   btn.textContent = labels.capturingFrames || "Capturing...";
   try {
-    const r = await fetch(location.origin + "/api/grid-snapshots", {
+    const r = await fetch(location.origin + "/api/grid-snapshots?window=" + reqWin, {
       method: "POST",
       headers: { "X-KVision": "1" },
       cache: "no-store"
     });
     if (!r.ok) throw new Error(r.status);
+    if (reqWin !== activeGridWindowId) return;
     const data = await r.json();
     capturedFrames = data.frames || {};
     capturedLayoutName = lastGridData ? (lastGridData.layoutName || "") : "";
+    capturedWindowId = reqWin;
     const count = Object.keys(capturedFrames).length;
     if (count > 0) {
       const dt = data.capturedAt ? new Date(data.capturedAt) : new Date();
@@ -1190,7 +1313,8 @@ async function captureGridFrames() {
     btn.textContent = labels.captureFrames || "Capture frames to view";
   }
 }
-el("openGridBtn").addEventListener("click", openGridModal);
+el("openGridBtn").addEventListener("click", () => openGridModal(0));
+el("mainGridBtn").addEventListener("click", () => openGridModal(0));
 el("closeGridBtn").addEventListener("click", closeGridModal);
 el("captureFramesBtn").addEventListener("click", captureGridFrames);
 el("clearFramesBtn").addEventListener("click", clearCapturedFrames);
@@ -1377,9 +1501,10 @@ function renderGrid(g) {
   const rows = Math.max(1, g.rows || 1);
   const sum = g.summary || {};
 
-  if (capturedLayoutName && (g.layoutName || "") !== capturedLayoutName) {
+  if (capturedWindowId !== activeGridWindowId || (capturedLayoutName && (g.layoutName || "") !== capturedLayoutName)) {
     capturedFrames = {};
     capturedLayoutName = "";
+    capturedWindowId = -1;
     el("captureTimePill").style.display = "none";
     el("clearFramesBtn").style.display = "none";
   }
@@ -1482,10 +1607,13 @@ function renderGrid(g) {
 }
 
 async function refreshGrid() {
+  const reqWin = activeGridWindowId;
   try {
-    const r = await fetch(location.origin + "/api/grid", { cache: "no-store" });
+    const r = await fetch(location.origin + "/api/grid?window=" + reqWin, { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
-    renderGrid(await r.json());
+    const data = await r.json();
+    if (reqWin !== activeGridWindowId) return;
+    renderGrid(data);
   } catch (e) {
     setOffline(true);
   }

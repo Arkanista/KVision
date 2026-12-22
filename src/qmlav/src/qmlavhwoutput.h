@@ -27,7 +27,7 @@ public:
     static void releaseSlot();
     static void setSharedScope(const QString &scopeKey, int auxiliaryId);
     static void cleanupSharedProcess();
-    static void updateWindowLayout(int layoutIndex, const QString &layoutName);
+    static void updateWindowLayout(int layoutIndex, const QString &layoutName, bool fullScreen = false);
     static QVariantList activeWindows();
     static int refreshSharedStats();
     static QString displayName(AVHWDeviceType type);

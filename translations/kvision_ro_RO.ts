@@ -3119,7 +3119,7 @@
             <source>LNG_00841</source>
             <translation>Permite decodarea GPU în ferestre auxiliare</translation>
         </message>
-    </context>
+    <message><source>LNG_00942</source><translation>Fereastra principală</translation></message><message><source>LNG_00943</source><translation>Clar</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>

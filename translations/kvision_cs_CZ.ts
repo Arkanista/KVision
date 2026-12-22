@@ -3119,7 +3119,7 @@
             <source>LNG_00841</source>
             <translation>Povolit dekódování GPU v pomocných oknech</translation>
         </message>
-    </context>
+    <message><source>LNG_00942</source><translation>Hlavní okno</translation></message><message><source>LNG_00943</source><translation>Jasný</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>

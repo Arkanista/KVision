@@ -3119,7 +3119,7 @@
             <source>LNG_00841</source>
             <translation>Allow GPU decoding in auxiliary windows</translation>
         </message>
-    </context>
+    <message><source>LNG_00942</source><translation>Main window</translation></message><message><source>LNG_00943</source><translation>Clear</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>

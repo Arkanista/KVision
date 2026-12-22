@@ -1899,7 +1899,7 @@
             <source>LNG_00841</source>
             <translation>Разрешить декодирование GPU во вспомогательных окнах</translation>
         </message>
-    </context>
+    <message><source>LNG_00942</source><translation>Главное окно</translation></message><message><source>LNG_00943</source><translation>Прозрачный</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>

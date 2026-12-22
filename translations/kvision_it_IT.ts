@@ -3119,7 +3119,7 @@
             <source>LNG_00841</source>
             <translation>Consenti la decodifica GPU nelle finestre ausiliarie</translation>
         </message>
-    </context>
+    <message><source>LNG_00942</source><translation>Finestra principale</translation></message><message><source>LNG_00943</source><translation>Chiaro</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>

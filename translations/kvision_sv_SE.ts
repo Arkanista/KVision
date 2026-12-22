@@ -3119,7 +3119,7 @@
             <source>LNG_00841</source>
             <translation>Tillåt GPU-avkodning i extra fönster</translation>
         </message>
-    </context>
+    <message><source>LNG_00942</source><translation>Huvudfönster</translation></message><message><source>LNG_00943</source><translation>Rensa</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>

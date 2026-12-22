@@ -12,6 +12,8 @@
 #include <QHostAddress>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QLocalServer>
+#include <QLocalSocket>
 #include <QNetworkInterface>
 #include <QProcess>
 #include <QRandomGenerator>
@@ -20,7 +22,13 @@
 #include <QTcpSocket>
 #include <QTemporaryFile>
 #include <QTimer>
+#include <QUrlQuery>
 #include <algorithm>
+#include <memory>
+
+#ifndef _WIN32
+#include <unistd.h>
+#endif
 
 #ifndef QT_NO_SSL
 #include <QSslConfiguration>
@@ -94,6 +102,26 @@ QStringList collectLanSanEntries()
         }
     }
     return sans;
+}
+
+int parseWindowParam(const QByteArray &target)
+{
+    const int qPos = target.indexOf('?');
+    if (qPos < 0) {
+        return 0;
+    }
+    const QUrlQuery query(QString::fromUtf8(target.mid(qPos + 1)));
+    bool ok = false;
+    const int win = query.queryItemValue(QStringLiteral("window")).toInt(&ok);
+    return (ok && win > 0) ? win : 0;
+}
+
+QByteArray emptyGridPayload()
+{
+    return QByteArrayLiteral(
+        "{\"layoutName\":\"\",\"columns\":1,\"rows\":1,"
+        "\"summary\":{\"total\":0,\"active\":0,\"flowing\":0,\"connecting\":0,\"error\":0,\"gpu\":0,\"cpu\":0,\"vramMB\":0},"
+        "\"cells\":[]}");
 }
 
 QHash<QByteArray, QByteArray> parseDigest(const QByteArray &header)
@@ -508,6 +536,16 @@ bool RemoteControl::start(int port, const QString &username, const QString &pass
 
 void RemoteControl::stop()
 {
+    m_pendingAuxSnapshotSockets.clear();
+    if (m_auxServer) {
+        m_auxServer->close();
+        delete m_auxServer;
+        m_auxServer = nullptr;
+    }
+    if (!m_auxPipeName.isEmpty()) {
+        QLocalServer::removeServer(m_auxPipeName);
+        m_auxPipeName.clear();
+    }
     if (!running()) {
         return;
     }
@@ -521,6 +559,210 @@ void RemoteControl::stop()
     m_failures.clear();
     qInfo() << "[Remote] Stopped";
     emit runningChanged();
+}
+
+QString RemoteControl::auxPipeName(int auxId)
+{
+    QString userKey;
+#ifdef _WIN32
+    userKey = qEnvironmentVariable("USERNAME");
+    if (userKey.isEmpty()) {
+        userKey = QStringLiteral("winuser");
+    }
+#else
+    userKey = QString::number(static_cast<unsigned long>(::getuid()));
+#endif
+    const QString cfgPath = Context::config() ? Context::config()->fileName() : QSettings().fileName();
+    const QString canonical = userKey + QLatin1Char('|') + QDir::cleanPath(cfgPath);
+    const QByteArray hash = QCryptographicHash::hash(canonical.toUtf8(), QCryptographicHash::Sha256).toHex().left(16);
+    return QStringLiteral("kvision-aux-%1-%2").arg(QString::fromLatin1(hash)).arg(auxId);
+}
+
+void RemoteControl::startAuxiliaryBridge(int auxiliaryId)
+{
+    if (auxiliaryId <= 0) {
+        return;
+    }
+    if (m_auxServer) {
+        m_auxServer->close();
+        delete m_auxServer;
+        m_auxServer = nullptr;
+    }
+    if (!m_auxPipeName.isEmpty()) {
+        QLocalServer::removeServer(m_auxPipeName);
+    }
+    m_auxPipeName = auxPipeName(auxiliaryId);
+    m_auxServer = new QLocalServer(this);
+    m_auxServer->setSocketOptions(QLocalServer::UserAccessOption);
+    QLocalServer::removeServer(m_auxPipeName);
+    if (!m_auxServer->listen(m_auxPipeName)) {
+        qWarning().noquote() << "[Remote] Failed to start aux IPC bridge" << m_auxPipeName << ":" << m_auxServer->errorString();
+        delete m_auxServer;
+        m_auxServer = nullptr;
+        m_auxPipeName.clear();
+        return;
+    }
+    connect(m_auxServer, &QLocalServer::newConnection, this, &RemoteControl::onAuxConnection);
+    qInfo().noquote() << "[Remote] Aux IPC bridge listening on" << m_auxPipeName;
+}
+
+void RemoteControl::onAuxConnection()
+{
+    if (!m_auxServer) {
+        return;
+    }
+    while (QLocalSocket *socket = m_auxServer->nextPendingConnection()) {
+        handleAuxSocket(socket);
+    }
+}
+
+void RemoteControl::handleAuxSocket(QLocalSocket *socket)
+{
+    connect(socket, &QLocalSocket::disconnected, socket, &QObject::deleteLater);
+    auto buf = std::make_shared<QByteArray>();
+    auto handled = std::make_shared<bool>(false);
+    auto *timer = new QTimer(socket);
+    timer->setSingleShot(true);
+    connect(timer, &QTimer::timeout, socket, [socket, handled]() {
+        if (!*handled) {
+            *handled = true;
+            socket->abort();
+        }
+    });
+    timer->start(10000);
+
+    connect(socket, &QLocalSocket::readyRead, this, [this, socket, buf, handled, timer]() {
+        if (*handled) {
+            return;
+        }
+        buf->append(socket->readAll());
+        if (buf->size() > 4096) {
+            *handled = true;
+            timer->stop();
+            socket->abort();
+            return;
+        }
+        const int nl = buf->indexOf('\n');
+        if (nl < 0) {
+            return;
+        }
+        *handled = true;
+        timer->stop();
+        const QJsonObject req = QJsonDocument::fromJson(buf->left(nl)).object();
+        const QString cmd = req.value(QStringLiteral("cmd")).toString();
+        if (cmd == QLatin1String("grid")) {
+            emit gridRequested();
+            const QByteArray body = QJsonDocument(QJsonObject::fromVariantMap(m_gridStatus)).toJson(QJsonDocument::Compact);
+            socket->write(body + '\n');
+            socket->flush();
+            socket->disconnectFromServer();
+        } else if (cmd == QLatin1String("snapshots")) {
+            const qint64 nowMs = QDateTime::currentMSecsSinceEpoch();
+            if (!m_cachedSnapshotsJson.isEmpty() && (nowMs - m_lastSnapshotMs) < 1500) {
+                socket->write(m_cachedSnapshotsJson + '\n');
+                socket->flush();
+                socket->disconnectFromServer();
+                return;
+            }
+            m_pendingAuxSnapshotSockets.append(QPointer<QLocalSocket>(socket));
+            if (!m_snapshotInFlight) {
+                m_snapshotInFlight = true;
+                m_buildingSnapshots.clear();
+                const int reqId = ++m_snapshotRequestId;
+                QTimer::singleShot(4000, this, [this, reqId]() { finishGridSnapshots(reqId); });
+                emit gridSnapshotsRequested(reqId);
+            }
+        } else if (cmd == QLatin1String("layout")) {
+            const int idx = req.value(QStringLiteral("index")).toInt(-1);
+            emit commandReceived(QStringLiteral("layout"), QString::number(idx));
+            socket->write("{\"ok\":true}\n");
+            socket->flush();
+            socket->disconnectFromServer();
+        } else if (cmd == QLatin1String("fullscreen")) {
+            const bool on = req.value(QStringLiteral("on")).toBool();
+            emit commandReceived(QStringLiteral("fullscreen"), on ? QStringLiteral("on") : QStringLiteral("off"));
+            socket->write("{\"ok\":true}\n");
+            socket->flush();
+            socket->disconnectFromServer();
+        } else {
+            socket->write("{\"ok\":false,\"error\":\"unknown_cmd\"}\n");
+            socket->flush();
+            socket->disconnectFromServer();
+        }
+    });
+}
+
+void RemoteControl::forwardToAuxiliary(int auxId, const QByteArray &jsonLine, int timeoutMs,
+                                       const QPointer<QTcpSocket> &httpSocket, bool expectGridFallback)
+{
+    auto *ipc = new QLocalSocket(this);
+    auto *timer = new QTimer(ipc);
+    timer->setSingleShot(true);
+    auto buf = std::make_shared<QByteArray>();
+    auto done = std::make_shared<bool>(false);
+
+    auto finish = [ipc, timer, httpSocket, done](int code, const QByteArray &body) {
+        if (*done) {
+            return;
+        }
+        *done = true;
+        timer->stop();
+        if (httpSocket && httpSocket->state() == QAbstractSocket::ConnectedState
+            && !httpSocket->property("answered").toBool()) {
+            respond(httpSocket.data(), code, "application/json", body);
+        }
+        ipc->abort();
+        ipc->deleteLater();
+    };
+
+    auto fail = [finish, expectGridFallback]() {
+        if (expectGridFallback) {
+            finish(200, emptyGridPayload());
+        } else {
+            finish(503, "{\"ok\":false,\"error\":\"aux_unreachable\"}");
+        }
+    };
+
+    connect(timer, &QTimer::timeout, ipc, fail);
+    connect(ipc, &QLocalSocket::connected, ipc, [ipc, jsonLine]() {
+        ipc->write(jsonLine);
+        ipc->flush();
+    });
+    connect(ipc, &QLocalSocket::readyRead, ipc, [ipc, buf, finish, done]() {
+        if (*done) {
+            return;
+        }
+        buf->append(ipc->readAll());
+        if (buf->size() > 8 * 1024 * 1024) {
+            finish(500, "{\"ok\":false,\"error\":\"response_too_large\"}");
+            return;
+        }
+        const int nl = buf->indexOf('\n');
+        if (nl >= 0) {
+            finish(200, buf->left(nl));
+        }
+    });
+    connect(ipc, &QLocalSocket::disconnected, ipc, [buf, finish, fail, done]() {
+        if (*done) {
+            return;
+        }
+        const QByteArray trimmed = buf->trimmed();
+        if (!trimmed.isEmpty()) {
+            finish(200, trimmed);
+        } else {
+            fail();
+        }
+    });
+#if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
+    connect(ipc, &QLocalSocket::errorOccurred, ipc,
+            [fail](QLocalSocket::LocalSocketError) { fail(); });
+#else
+    connect(ipc, QOverload<QLocalSocket::LocalSocketError>::of(&QLocalSocket::error), ipc,
+            [fail](QLocalSocket::LocalSocketError) { fail(); });
+#endif
+
+    timer->start(timeoutMs);
+    ipc->connectToServer(auxPipeName(auxId));
 }
 
 void RemoteControl::addGridSnapshot(int requestId, int cellIndex, const QImage &image)
@@ -561,6 +803,16 @@ void RemoteControl::finishGridSnapshots(int requestId)
     for (const QPointer<QTcpSocket> &sock : sockets) {
         if (sock && sock->state() == QAbstractSocket::ConnectedState && !sock->property("answered").toBool()) {
             respond(sock.data(), 200, "application/json", m_cachedSnapshotsJson);
+        }
+    }
+
+    const QList<QPointer<QLocalSocket>> auxSockets = m_pendingAuxSnapshotSockets;
+    m_pendingAuxSnapshotSockets.clear();
+    for (const QPointer<QLocalSocket> &auxSock : auxSockets) {
+        if (auxSock && auxSock->state() == QLocalSocket::ConnectedState) {
+            auxSock->write(m_cachedSnapshotsJson + '\n');
+            auxSock->flush();
+            auxSock->disconnectFromServer();
         }
     }
 }
@@ -687,7 +939,12 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
         emit statusRequested();
         respond(socket, 200, "application/json",
                 QJsonDocument(QJsonObject::fromVariantMap(m_status)).toJson(QJsonDocument::Compact));
-    } else if (request.method == "GET" && request.target == "/api/grid") {
+    } else if (request.method == "GET" && cleanPath == "/api/grid") {
+        const int winId = parseWindowParam(request.target);
+        if (winId > 0) {
+            forwardToAuxiliary(winId, "{\"cmd\":\"grid\"}\n", 3000, QPointer<QTcpSocket>(socket), true);
+            return;
+        }
         emit gridRequested();
         respond(socket, 200, "application/json",
                 QJsonDocument(QJsonObject::fromVariantMap(m_gridStatus)).toJson(QJsonDocument::Compact));
@@ -737,9 +994,14 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
         }
         respond(socket, 200, "application/json",
                 restartAfter ? "{\"ok\":true,\"restarting\":true}" : "{\"ok\":true,\"restarting\":false}");
-    } else if (request.method == "POST" && request.target == "/api/grid-snapshots") {
+    } else if (request.method == "POST" && cleanPath == "/api/grid-snapshots") {
         if (request.headers.value("x-kvision") != "1") {
             respond(socket, 403, "text/plain", "Forbidden");
+            return;
+        }
+        const int winId = parseWindowParam(request.target);
+        if (winId > 0) {
+            forwardToAuxiliary(winId, "{\"cmd\":\"snapshots\"}\n", 8000, QPointer<QTcpSocket>(socket), false);
             return;
         }
         const qint64 nowMs = QDateTime::currentMSecsSinceEpoch();
@@ -763,6 +1025,38 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
         const QJsonObject command = QJsonDocument::fromJson(request.body).object();
         const QString name = command.value(QStringLiteral("name")).toString();
         const QString value = command.value(QStringLiteral("value")).toVariant().toString();
+        if (name == QLatin1String("aux-layout")) {
+            const QStringList parts = value.split(QLatin1Char(':'));
+            if (parts.size() == 2) {
+                bool okAux = false, okIdx = false;
+                const int auxId = parts[0].toInt(&okAux);
+                const int layoutIdx = parts[1].toInt(&okIdx);
+                if (okAux && okIdx && auxId > 0 && layoutIdx >= -1) {
+                    qInfo().noquote() << "[Remote] Command" << name << value << "from" << peer;
+                    forwardToAuxiliary(auxId,
+                                       QByteArray("{\"cmd\":\"layout\",\"index\":") + QByteArray::number(layoutIdx) + "}\n",
+                                       2500, QPointer<QTcpSocket>(socket), false);
+                    return;
+                }
+            }
+            respond(socket, 400, "application/json", "{\"ok\":false,\"error\":\"invalid_aux_layout\"}");
+            return;
+        } else if (name == QLatin1String("aux-fullscreen")) {
+            const QStringList parts = value.split(QLatin1Char(':'));
+            if (parts.size() == 2 && (parts[1] == QLatin1String("on") || parts[1] == QLatin1String("off"))) {
+                bool okAux = false;
+                const int auxId = parts[0].toInt(&okAux);
+                if (okAux && auxId > 0) {
+                    qInfo().noquote() << "[Remote] Command" << name << value << "from" << peer;
+                    forwardToAuxiliary(auxId,
+                                       QByteArray("{\"cmd\":\"fullscreen\",\"on\":") + (parts[1] == QLatin1String("on") ? "true" : "false") + "}\n",
+                                       2500, QPointer<QTcpSocket>(socket), false);
+                    return;
+                }
+            }
+            respond(socket, 400, "application/json", "{\"ok\":false,\"error\":\"invalid_aux_fullscreen\"}");
+            return;
+        }
         qInfo().noquote() << "[Remote] Command" << name << value << "from" << peer;
         respond(socket, 200, "application/json", "{\"ok\":true}");
         QTimer::singleShot(100, this, [this, name, value]() { emit commandReceived(name, value); });

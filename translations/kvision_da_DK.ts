@@ -3119,7 +3119,7 @@
             <source>LNG_00841</source>
             <translation>Tillad GPU-afkodning i hjælpevinduer</translation>
         </message>
-    </context>
+    <message><source>LNG_00942</source><translation>Hovedvindue</translation></message><message><source>LNG_00943</source><translation>Klar</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>

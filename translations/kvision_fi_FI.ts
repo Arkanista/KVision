@@ -3119,7 +3119,7 @@
             <source>LNG_00841</source>
             <translation>Salli GPU-dekoodaus lisäikkunoissa</translation>
         </message>
-    </context>
+    <message><source>LNG_00942</source><translation>Pääikkuna</translation></message><message><source>LNG_00943</source><translation>Selkeä</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>

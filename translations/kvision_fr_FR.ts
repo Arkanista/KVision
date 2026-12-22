@@ -3119,7 +3119,7 @@
             <source>LNG_00841</source>
             <translation>Autoriser le décodage GPU dans les fenêtres auxiliaires</translation>
         </message>
-    </context>
+    <message><source>LNG_00942</source><translation>Fenêtre principale</translation></message><message><source>LNG_00943</source><translation>Clair</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>

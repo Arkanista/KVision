@@ -3119,7 +3119,7 @@
             <source>LNG_00841</source>
             <translation>允许在辅助窗口中进行 GPU 解码</translation>
         </message>
-    </context>
+    <message><source>LNG_00942</source><translation>主窗口</translation></message><message><source>LNG_00943</source><translation>清除</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>

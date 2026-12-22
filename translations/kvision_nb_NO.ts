@@ -3119,7 +3119,7 @@
             <source>LNG_00841</source>
             <translation>Tillat GPU-dekoding i tilleggsvinduer</translation>
         </message>
-    </context>
+    <message><source>LNG_00942</source><translation>Hovedvindu</translation></message><message><source>LNG_00943</source><translation>Klar</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>

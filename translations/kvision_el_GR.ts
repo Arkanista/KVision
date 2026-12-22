@@ -3119,7 +3119,7 @@
             <source>LNG_00841</source>
             <translation>Να επιτρέπεται η αποκωδικοποίηση GPU σε βοηθητικά παράθυρα</translation>
         </message>
-    </context>
+    <message><source>LNG_00942</source><translation>Κύριο παράθυρο</translation></message><message><source>LNG_00943</source><translation>Σαφής</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>

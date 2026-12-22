@@ -3119,7 +3119,7 @@
             <source>LNG_00841</source>
             <translation>Дозволити декодування GPU у допоміжних вікнах</translation>
         </message>
-    </context>
+    <message><source>LNG_00942</source><translation>Головне вікно</translation></message><message><source>LNG_00943</source><translation>ясно</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>

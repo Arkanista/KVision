@@ -3119,7 +3119,7 @@
             <source>LNG_00841</source>
             <translation>GPU-dekódolás engedélyezése a kiegészítő ablakokban</translation>
         </message>
-    </context>
+    <message><source>LNG_00942</source><translation>Fő ablak</translation></message><message><source>LNG_00943</source><translation>Világos</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>

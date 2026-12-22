@@ -295,9 +295,9 @@ void Context::startAuxiliaryProcess()
     process->start(exePath, arguments);
 }
 
-void Context::reportActiveLayout(int layoutIndex, const QString &layoutName) const
+void Context::reportActiveLayout(int layoutIndex, const QString &layoutName, bool fullScreen) const
 {
-    QmlAVHWDevice::updateWindowLayout(layoutIndex, layoutName);
+    QmlAVHWDevice::updateWindowLayout(layoutIndex, layoutName, fullScreen);
 }
 
 QVariantList Context::activeWindows() const

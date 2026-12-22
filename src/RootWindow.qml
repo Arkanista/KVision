@@ -116,25 +116,34 @@ ApplicationWindow {
         }
     }
 
-    width: rootWindowSettings.width
-    height: rootWindowSettings.height
+    width: Math.max(320, rootWindowSettings.width)
+    height: Math.max(200, rootWindowSettings.height)
 
     // Right-to-left User Interfaces support
     LayoutMirroring.enabled: Qt.application.layoutDirection == Qt.RightToLeft
     LayoutMirroring.childrenInherit: true
 
-    Binding {
-        target: rootWindowSettings
-        property: "width"
-        value: rootWindow.width
-        when: !Context.config.fullScreen
+    Timer {
+        id: saveWindowSizeTimer
+        interval: 300
+        repeat: false
+        onTriggered: {
+            if (rootWindow.isStartupComplete && rootWindow.visibility === Window.Windowed
+                    && !Context.config.fullScreen && rootWindow.width >= 320 && rootWindow.height >= 200) {
+                rootWindowSettings.width = rootWindow.width;
+                rootWindowSettings.height = rootWindow.height;
+            }
+        }
     }
-
-    Binding {
-        target: rootWindowSettings
-        property: "height"
-        value: rootWindow.height
-        when: !Context.config.fullScreen
+    onWidthChanged: {
+        if (isStartupComplete && visibility === Window.Windowed && !Context.config.fullScreen) {
+            saveWindowSizeTimer.restart();
+        }
+    }
+    onHeightChanged: {
+        if (isStartupComplete && visibility === Window.Windowed && !Context.config.fullScreen) {
+            saveWindowSizeTimer.restart();
+        }
     }
 
     property string hikvisionRecordersJson: Context.readSetting("Hikvision", "recordersJson", "[]")
@@ -542,7 +551,16 @@ ApplicationWindow {
                 name = (m.name && m.name !== "") ? String(m.name) : (qsTr("LNG_00299") + " " + (idx + 1));
             }
         }
-        Context.reportActiveLayout(idx, name);
+        Context.reportActiveLayout(idx, name, Context.config.fullScreen);
+    }
+
+    Connections {
+        target: Context.config
+        function onFullScreenChanged() {
+            if (rootWindow.isStartupComplete) {
+                rootWindow.reportCurrentWindowLayout();
+            }
+        }
     }
 
     function resolveEffectiveHwAccel(layoutModel, isFullScreen) {
@@ -651,7 +669,7 @@ ApplicationWindow {
 
     Connections {
         target: RemoteControl
-        enabled: !Context.isAuxiliary
+        enabled: true
         function onStatusRequested() {
             VideoDecoding.refreshStats();
             var layoutsList = [];
@@ -665,16 +683,22 @@ ApplicationWindow {
                     videoDecodingMode: (m.videoDecodingMode ? String(m.videoDecodingMode) : "")
                 });
             }
+            var mainGpuActive = 0;
             var auxWindows = [];
             var allWins = Context.activeWindows();
             for (var wi = 0; wi < allWins.length; ++wi) {
                 var w = allWins[wi];
-                if (!w || !w.isAuxiliary) continue;
+                if (!w) continue;
+                if (!w.isAuxiliary) {
+                    mainGpuActive = w.activeHwDecoders || 0;
+                    continue;
+                }
                 auxWindows.push({
                     auxId: w.auxId,
                     layoutIndex: (w.layoutIndex !== undefined) ? w.layoutIndex : -1,
                     layoutName: w.layoutName ? String(w.layoutName) : "",
-                    gpuActive: w.activeHwDecoders || 0
+                    gpuActive: w.activeHwDecoders || 0,
+                    fullScreen: !!w.fullScreen
                 });
             }
             RemoteControl.setStatus({
@@ -689,6 +713,7 @@ ApplicationWindow {
                 isCustomUpdateChannel: generalSettings.updateChannel !== "",
                 layouts: layoutsList,
                 auxiliaryWindows: auxWindows,
+                mainGpuActive: mainGpuActive,
                 currentLayout: stackLayout.currentIndex,
                 streamMode: generalSettings.liveStreamMode,
                 videoDecodingMode: generalSettings.videoDecodingMode,
@@ -726,6 +751,8 @@ ApplicationWindow {
                     allowGpuInAux: qsTr("LNG_00841"),
                     auxWindowLabel: qsTr("LNG_00940"),
                     auxNoLayout: qsTr("LNG_00941"),
+                    mainWindowLabel: qsTr("LNG_00942"),
+                    clearLayout: qsTr("LNG_00943"),
                     modeDefault: qsTr("LNG_00856"),
                     modeGpu: qsTr("LNG_00857"),
                     modeCpu: qsTr("LNG_00858"),
@@ -849,7 +876,9 @@ ApplicationWindow {
         function onCommandReceived(name, value) {
             if (name === "layout") {
                 var idx = parseInt(value, 10);
-                if (!isNaN(idx) && idx >= 0 && idx < layoutsCollectionModel.count && rootWindow.isLayoutIndexVisible(idx)) {
+                if (Context.isAuxiliary && idx === -1) {
+                    stackLayout.currentIndex = -1;
+                } else if (!isNaN(idx) && idx >= 0 && idx < layoutsCollectionModel.count && rootWindow.isLayoutIndexVisible(idx)) {
                     stackLayout.currentIndex = idx;
                 }
             } else if (name === "layout-decoding") {
@@ -2342,6 +2371,8 @@ ApplicationWindow {
             if (!Context.isAuxiliary && remoteSettings.enabled && remoteSettings.username !== "" && remoteSettings.passwordHash.length === 32) {
                 RemoteControl.start(remoteSettings.port, remoteSettings.username, remoteSettings.passwordHash,
                                     remoteSettings.useHttps, remoteSettings.certPath, remoteSettings.keyPath);
+            } else if (Context.isAuxiliary && Context.auxiliaryId > 0) {
+                RemoteControl.startAuxiliaryBridge(Context.auxiliaryId);
             }
         }
     }

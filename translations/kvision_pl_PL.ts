@@ -3177,7 +3177,7 @@
             <source>LNG_00841</source>
             <translation>Zezwalaj na dekodowanie GPU w oknach pomocniczych</translation>
         </message>
-    </context>
+    <message><source>LNG_00942</source><translation>Okno główne</translation></message><message><source>LNG_00943</source><translation>Wyczyść</translation></message></context>
     <context>
         <name>SettingsDialog</name>
         <message>

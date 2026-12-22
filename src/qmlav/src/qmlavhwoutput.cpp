@@ -44,6 +44,7 @@ QString s_sharedLockPath;
 int s_auxId = 0;
 int s_layoutIndex = -1;
 QString s_layoutName;
+bool s_fullScreen = false;
 
 bool isProcessAlive(qint64 pid)
 {
@@ -135,6 +136,7 @@ QJsonObject buildSelfEntry(int active)
     entry.insert(QStringLiteral("auxId"), s_auxId);
     entry.insert(QStringLiteral("layoutIndex"), s_layoutIndex);
     entry.insert(QStringLiteral("layoutName"), s_layoutName);
+    entry.insert(QStringLiteral("fullScreen"), s_fullScreen);
     entry.insert(QStringLiteral("updatedMs"), QDateTime::currentMSecsSinceEpoch());
     return entry;
 }
@@ -291,11 +293,12 @@ void QmlAVHWDevice::cleanupSharedProcess()
     }
 }
 
-void QmlAVHWDevice::updateWindowLayout(int layoutIndex, const QString &layoutName)
+void QmlAVHWDevice::updateWindowLayout(int layoutIndex, const QString &layoutName, bool fullScreen)
 {
     std::lock_guard<std::mutex> lock(s_sharedMutex);
     s_layoutIndex = layoutIndex;
     s_layoutName = layoutName;
+    s_fullScreen = fullScreen;
     if (s_sharedStatePath.isEmpty()) {
         return;
     }
@@ -331,6 +334,7 @@ QVariantList QmlAVHWDevice::activeWindows()
             entry.insert(QStringLiteral("activeHwDecoders"), local);
             entry.insert(QStringLiteral("layoutIndex"), s_layoutIndex);
             entry.insert(QStringLiteral("layoutName"), s_layoutName);
+            entry.insert(QStringLiteral("fullScreen"), s_fullScreen);
             result.append(entry);
         }
         return result;
@@ -362,6 +366,7 @@ QVariantList QmlAVHWDevice::activeWindows()
         entry.insert(QStringLiteral("activeHwDecoders"), active);
         entry.insert(QStringLiteral("layoutIndex"), obj.value(QStringLiteral("layoutIndex")).toInt(-1));
         entry.insert(QStringLiteral("layoutName"), obj.value(QStringLiteral("layoutName")).toString());
+        entry.insert(QStringLiteral("fullScreen"), obj.value(QStringLiteral("fullScreen")).toBool(false));
         result.append(entry);
     }
     std::sort(result.begin(), result.end(), [](const QVariant &a, const QVariant &b) {
