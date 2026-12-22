@@ -1,41 +1,42 @@
 # KVision Architecture & Technical Specification
 
-KVision is a multi-monitor, high-performance Video Management System (VMS) client designed for Linux, built with **Qt 5.15+ (Quick/QML)**, **C++17**, **FFmpeg**, and **Hikvision HCNetSDK / ISAPI**.
+KVision is a cross-platform (**Linux** and **Windows x64**), multi-monitor Video Management System (VMS) client built with **Qt 5.15+ (Quick/QML)**, **C++17**, **FFmpeg**, and **Hikvision HCNetSDK / ISAPI**. It is packaged for Arch (`.pkg.tar.zst`), Debian/Ubuntu (`.deb`), Fedora/EL (`.rpm`), AppImage, Flatpak (Flathub-compatible), Nix Flakes, and Windows x64 (`MSVC 2022` installer & portable `.zip`).
 
 ---
 
 ## 1. System Technology Stack
 
-```
+```text
 +---------------------------------------------------------------------------------------+
 |                                    User Interface                                     |
 |                       Qt Quick 2.12 / QML / Qt Graphical Effects                      |
-|      (RootWindow, AuxiliaryWindow, PlaybackWindow, ViewportsLayout, Player OSD)        |
+|     (RootWindow, AuxiliaryWindow, PlaybackWindow, ToolsWindow, ViewportsLayout)       |
 +---------------------------------------------------------------------------------------+
                                            |
                                 QML / C++ MetaObject Bridge
                                            |
 +---------------------------------------------------------------------------------------+
 |                                      C++ Core                                         |
-|   Context (Singleton) | SingleApplication (IPC) | SystemStats | NvrStatusManager      |
-|   ViewportsLayoutModel | ViewportsLayoutsCollectionModel | ThumbnailProvider           |
+|  Context | SingleApplication | SystemStats | SystemIntegration | DemoMode             |
+|  NvrStatusManager | ViewportsLayoutModel | ViewportsLayoutsCollectionModel            |
+|  ThumbnailProvider (image://thumbnail/...)                                            |
 +---------------------------------------------------------------------------------------+
                 |                                                  |
                 v                                                  v
 +--------------------------------------+   +--------------------------------------------+
 |        QmlAV Multimedia Engine       |   |       Hikvision Subsystem (SDK & ISAPI)    |
-| - QmlAVDemuxer (libavformat)         |   | - HikvisionManager (Session pooling & PTZ) |
-| - QmlAVDecoder (libavcodec / HW)     |   | - HikvisionPlayer (Live SDK stream)        |
-| - QmlAVAudioIODevice (QAudioOutput)  |   | - HikvisionArchivePlayer (DecCallBack YV12)|
-| - QmlAVHWOutput (VAAPI / GLX / CUDA) |   | - HikvisionISAPI (Digest Auth REST Search) |
-| - Frame Queues & Zero-Latency Sync   |   | - HikvisionDownloader (SDK GetFileByTime)  |
+| - QmlAVDemuxer (libavformat)         |   | - HikvisionManager (Session pool & PTZ)    |
+| - QmlAVDecoder (libavcodec)          |   | - HikvisionPlayer / ArchivePlayer (SDK)    |
+| - QmlAVAudioIODevice (QAudioOutput)  |   | - HikvisionISAPI (Digest REST & PTZ probe) |
+| - QmlAVHWOutput (VAAPI / GLX)        |   | - HikvisionDownloader (GetFile / transcode)|
+| - Bounded queues & low-latency sync  |   | - hikvisionsdkopenssl.h & utils.h          |
 +--------------------------------------+   +--------------------------------------------+
                 |                                                  |
                 v                                                  v
 +--------------------------------------+   +--------------------------------------------+
-|         FFmpeg 4.x / 5.x / 6.x       |   |             libhcnetsdk.so Core            |
-|       (libavformat, libavcodec,      |   |            (libHCCore.so, libssl,          |
-|        libavutil, libswscale)        |   |             libPlayCtrl.so)                |
+|         FFmpeg (4.x–7.x+)            |   |     libhcnetsdk.so / HCNetSDK.dll          |
+|  (libavformat, libavcodec, libavutil |   |  (libHCCore, libPlayCtrl, private          |
+|   libswscale, libswresample)         |   |   hik-openssl/ libcrypto/libssl 1.1)       |
 +--------------------------------------+   +--------------------------------------------+
 ```
 
@@ -43,147 +44,75 @@ KVision is a multi-monitor, high-performance Video Management System (VMS) clien
 
 ## 2. Multi-Process Architecture & IPC
 
-KVision employs a multi-process architecture to support multi-monitor installations with complete window isolation and native Wayland/X11 window manager independence:
+KVision uses a multi-process model so each monitor gets an independent QML engine and graphics context:
 
-```
-                  +----------------------------------------------+
-                  |                 Linux OS                     |
-                  +----------------------------------------------+
-                                         |
-                 +-----------------------+-----------------------+
-                 |                                               |
-                 v                                               v
-   +---------------------------+                   +---------------------------+
-   |   Primary Process (GUI)   |                   | Auxiliary Process 1 (GUI) |
-   | - SingleApplication Lock  |                   | - Launched: --auxiliary 1 |
-   | - LocalSocket Server Host |                   | - Displays AuxiliaryWindow|
-   | - Displays RootWindow     |                   | - Direct OpenGL rendering |
-   +---------------------------+                   +---------------------------+
-                 |                                               |
-                 +-----------------------+-----------------------+
-                                         |
-                                         v
-                      +-------------------------------------+
-                      |    ~/.config/KVision/KVision.conf   |
-                      |   (Shared INI Config with inotify)  |
-                      +-------------------------------------+
-                                         ^
-                                         |
-                            +--------------------------+
-                            |   QFileSystemWatcher     |
-                            | (Monitors file mutation) |
-                            +--------------------------+
-```
-
-### Process Roles:
 1. **Primary Instance**:
-   * Initializes [`SingleApplication`](../src/singleapplication.h), binding to a Unix domain socket `kvision-kvision-socket-<UID>`.
-   * Hosts main controls, NVR camera tree (`OptionsPanel.qml`), and primary video viewport matrix.
-   * On shutdown or crash, cleans stale socket descriptors.
-2. **Auxiliary Windows (`--auxiliary <id>`)**:
+   * Acquires [`SingleApplication`](../src/singleapplication.h) lock scoped to the resolved config path (so `--demo` and custom `--config` instances stay isolated).
+   * Hosts main controls, `OptionsPanel.qml`, `PlaybackWindow.qml`, `NvrStatusManager`, and primary grid matrix.
+2. **Auxiliary Windows (`--auxiliary [--auxiliary-id <id>]`)**:
    * Spawned via `Context::startAuxiliaryProcess()`.
-   * Bypasses the `SingleApplication` primary mutex check.
-   * Spawns independent QML engine and OpenGL context, allowing dedicated GPU scheduling across separate physical displays.
-   * Monitored via `/proc` in `main.cpp::countAuxiliaryProcesses()` against `auxiliaryLimit` (max 3).
-3. **Cross-Process Hot-Reloading**:
-   * Both primary and auxiliary processes register `~/.config/KVision/KVision.conf` with [`QFileSystemWatcher`](../src/context.cpp#L25).
-   * File writes trigger debounced signal `Context::configFileChanged()`. All active processes reload models and camera matrices dynamically without dropped frames.
+   * Acquires one of `auxiliaryLimit` (0–3) slot lock files via `QLockFile` in `main.cpp::acquireAuxiliarySlot()` (cross-platform on Linux and Windows; no `/proc` process counting).
+   * If no slot is available, loads `AuxiliaryLimitWarning.qml`.
+3. **Cross-Process Configuration & State Sync**:
+   * All instances share the INI config file (`~/.config/KVision/KVision.conf` on Linux, `%APPDATA%\KVision\KVision.ini` on Windows, or temp INI in `--demo` mode) using `QSettings::IniFormat`.
+   * [`QFileSystemWatcher`](../src/context.cpp) detects edits and emits debounced `Context::configFileChanged()` so open windows hot-reload models and settings.
+   * Shared cross-process GPU & window registry (`QmlAVHWDevice` in [`qmlavhwoutput.cpp`](../src/qmlav/src/qmlavhwoutput.cpp)): `<temp>/kvision-hwstate-<sha256_16>.json` + `.lock` tracks active HW decoders, active layout index/name, fullscreen state, and dead-PID reaping across main + all auxiliary processes.
+   * Auxiliary IPC bridge (`RemoteControl`): each auxiliary window runs a `QLocalServer` on `kvision-aux-<sha256_16>-<auxId>` so the web panel can query per-window grids/snapshots and toggle layout/fullscreen on specific auxiliary monitors.
 
 ---
 
-## 3. Multimedia Subsystem Deep Dive
+## 3. Multimedia & Desktop Integration Subsystems
 
-### 3.1. `QmlAV` Engine Architecture (RTSP & FFmpeg)
-The `QmlAV` engine is a dedicated multithreaded audio/video pipeline built on top of FFmpeg:
-
-```
-[ RTSP Stream URL ]
-       |
-       v
-+------------------+     av_read_frame()     +--------------------+
-|   QmlAVDemuxer   | ----------------------> |   AVPacket Queue   | (Limit: 64 packets)
-|  (Loader Thread) |                         +--------------------+
-+------------------+                                   |
-       |                                               v
-       | Interrupt timeout: 5000ms           +--------------------+
-       |                                     |    QmlAVDecoder    | (Thread Count: 1)
-       |                                     +--------------------+
-       |                                               |
-       +-----------------------------------------------+
-                               |
-               +---------------+---------------+
-               | Video                         | Audio
-               v                               v
-       +---------------+               +---------------+
-       | AVFrame Queue | (Limit: 8)    | AVFrame Queue | (Limit: 32)
-       +---------------+               +---------------+
-               |                               |
-               v                               v
-       +---------------+               +---------------+
-       | QmlAVHWOutput | (VAAPI/GLX)   |  QAudioOutput | (PCM Sample Format)
-       +---------------+               +---------------+
-               |
-               v
-       [ Qt Video Surface / OpenGL Scene Graph ]
-```
-
-#### Key Design Decisions in `QmlAV`:
-* **Zero-Latency Realtime Pacing**: When streaming RTSP (`m_context->clock.realTime = true`), presentation time delays are bypassed to eliminate streaming lag. Frames are rendered immediately upon decode.
-* **Bounded Packet Queues**:
+### 3.1. `QmlAV` Engine (RTSP & FFmpeg)
+* **Zero-Latency Realtime Pacing**: For live RTSP (`m_context->clock.realTime = true`), presentation delays are bypassed.
+* **Bounded Queues**:
   * Packet queue limit: `PACKETS_LIMIT = 64`.
   * Video frame queue limit: `VIDEO_FRAMES_LIMIT = 8`.
   * Audio frame queue limit: `AUDIO_FRAMES_LIMIT = 32`.
-  * If a decoder lags behind network delivery, overflowing frames are dropped (`m_counters.framesDiscarded++`) to prevent runaway RAM growth.
-* **Hardware Acceleration Auto-Negotiation**:
-  * Supported types: `AV_HWDEVICE_TYPE_VAAPI`, `AV_HWDEVICE_TYPE_CUDA`, `AV_HWDEVICE_TYPE_VDPAU`.
-  * `QmlAVVideoDecoder::negotiatePixelFormatCb()` checks hardware contexts. If HW decoding fails or format is unsupported, it falls back to native Qt pixel formats without interrupting playback.
-* **Single Thread per Decoder**: `m_avCodecCtx->thread_count = 1` prevents thread explosion on high-core-count machines when rendering 16 or 36 camera grids simultaneously.
+  * Dropping overflowing frames (`m_counters.framesDiscarded++`) prevents unbounded RAM growth.
+* **Single Thread per Decoder**: `m_avCodecCtx->thread_count = 1` prevents thread explosion on 16–36 camera walls.
+* **3-Layer Opt-In Hardware (GPU) Decoding Safety** (default: `"cpu"`):
+  1. **Crash-isolated subprocess probe**: `VideoDecoding::check()` spawns `kvision --probe-gpu` with a 5s timeout before GPU decoding is ever activated (protecting native, AppImage, and Flatpak builds). If it crashes or times out, GPU decoding stays disabled for the session.
+  2. **Shared `AVHWDeviceContext` & cross-process slot cap**: `QmlAVHWDevice` opens one HW device per type (`VA-API`/`CUDA` on Linux, `D3D11VA`/`DXVA2` on Windows) and enforces `maxGpuSlots` globally across main + auxiliary processes via `kvision-hwstate-<hash>.json`. Fullscreen viewports get `hwAccelPriority` (`limit + 1`).
+  3. **Automatic CPU fallback & readback**: `QmlAVVideoDecoder` falls back to software decoding on `avcodec_open2` failure or 12 consecutive HW decode errors. Because Qt 5 uses no zero-copy EGL/DMABuf output here, `QmlAVVideoBuffer_GPU::map()` in [`qmlavvideobuffer.cpp`](../src/qmlav/src/qmlavvideobuffer.cpp) transfers decoded frames from VRAM back to RAM (`av_hwframe_transfer_data`) for Qt texture upload.
 
----
+### 3.1b. LAN Web Remote Control ([`RemoteControl`](../src/remotecontrol.h) + [`remote.html`](../src/remote.html))
+* Disabled by default; binds strictly to local/private networks (loopback + RFC1918/ULA) with 5-attempt / 60s IP lockout.
+* Defaults to **HTTPS (TLS 1.2+)** using an auto-generated self-signed certificate (or user-provided `.crt`/`.key`), with HTTP Digest auth so plaintext passwords are never stored or sent.
+* Exposes REST endpoints for status, layout switching (main & auxiliary), per-window fullscreen, live grid preview & on-demand snapshots, global stream/decoding controls, dual-line system stats, config export/import, update checks, and clean restart.
 
-### 3.2. Hikvision HCNetSDK & ISAPI Subsystem
+### 3.1c. System Telemetry ([`SystemStats`](../src/systemstats.h))
+* Reports both **total system** and **KVision-only** metrics for CPU %, GPU %, and VRAM (`totalCpuUsage`/`cpuUsage`, `totalGpuUsage`/`gpuUsage`, `totalVramUsage`/`vramUsage`/`vramCapacity`).
+* Sources: NVIDIA NVML (`nvmlDeviceGetUtilizationRates` + per-process stats when supported), Windows PDH (`Dedicated`/`Local`/`Shared` memory + engine buckets), Linux `/proc/stat`, `/sys/class/drm`, and Linux DRM `/proc/<pid>/fdinfo` (`i915`, `xe`, `amdgpu`, including `drm-resident-system*` and `xe` `drm-cycles-*`/`drm-total-cycles-*`).
 
-For native Hikvision archive search, playback, PTZ, and diagnostic telemetry, KVision integrates directly with the Hikvision C SDK (`libhcnetsdk.so`) and HTTP ISAPI:
+### 3.2. Hikvision HCNetSDK, OpenSSL 1.1 Isolation & ISAPI
+* **Private OpenSSL 1.1 Isolation ([`hikvisionsdkopenssl.h`](../src/hikvisionsdkopenssl.h))**:
+  * On Linux, Hikvision's bundled `libcrypto.so.1.1` / `libssl.so.1.1` live under `hik-openssl/` next to `libhcnetsdk.so`, NOT beside it.
+  * `main.cpp` triggers `QSslSocket::supportsSsl()` **before** SDK initialization so Qt binds system OpenSSL 3.
+  * `hikvisionConfigureSdkOpenSsl()` preloads `hik-openssl/libcrypto.so.1.1` with `RTLD_LOCAL` and points the SDK at both `.1.1` files via `NET_DVR_SetSDKInitCfg`.
+* **Encrypted Stream Support (`streamKey`, BETA)**:
+  * Recorders with Hikvision Stream Encryption configured route live view through `HikvisionArchivePlayer::playLive()`, archive playback through `HikvisionArchivePlayer::playAtTime()`, thumbnails through `ThumbnailFetchWorker::fetchFrameSdk()`, and downloads through `HikvisionDownloader`'s on-the-fly `EncryptedTranscodeSession`.
+  * All call `hikvisionApplyStreamKey()` (`PlayM4_SetSecretKey`, AES-128, buffer wiped immediately after use).
+* **Shared Session Pool ([`HikvisionManager`](../src/hikvisionmanager.h))**:
+  * `loginShared()` reuses authenticated `lUserID` sessions across archive players, status polling, and downloads.
+  * A background `ptzWorkerLoop` serializes PTZ pan/tilt/zoom commands (`ptzMove`, `ptzZoom`) and `forceIFrame()` calls off the GUI thread.
+* **ISAPI Subsystem ([`HikvisionISAPI`](../src/hikvisionisapi.h))**:
+  * Performs Digest-authenticated searches for recordings, monthly availability, daily distribution, motion events, recorder retention, NVR clock-drift offset (`queryRecorderClockOffset`), and per-port PTZ capability probing (`ptzCapability`).
+  * Automatically falls back to SDK searches when HTTP ISAPI is unavailable or unsupported.
 
-```
-+-------------------------------------------------------------------------------+
-|                             Hikvision Subsystem                               |
-+-------------------------------------------------------------------------------+
-           |                                     |                     |
-           v                                     v                     v
-   [ HikvisionISAPI ]                  [ HikvisionArchivePlayer ]  [ NvrStatusManager ]
-   (HTTP REST / XML)                   (NET_DVR_PlayBackByTime)    (NET_DVR_GetDVRWorkState)
-           |                                     |                     |
-           v                                     v                     v
-- Search 24h recordings                - Stream DecCallBack (YV12) - HDD status / bad sectors
-- Search monthly calendar marks        - AudioCallBack (PCM)       - CPU & hardware load
-- Digest Auth session management       - Speed control (-8x..+8x)  - Offline channel alerts
-```
+### 3.3. Desktop Integration ([`SystemIntegration`](../src/systemintegration.h))
+* **Keep Awake & Prevent Screen Blanking**: Enabled by default (`preventSleep = true`, `preventScreenBlanking = true`).
+  * Linux: D-Bus inhibitors (`org.freedesktop.ScreenSaver`, `org.gnome.SessionManager`, `org.freedesktop.PowerManagement.Inhibit`) + `systemd-logind` inhibitor FD.
+  * Windows: `SetThreadExecutionState`.
+* **Start at Login**: XDG `.desktop` autostart entry on Linux (outside Flatpak) or `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` on Windows, launching fullscreen.
 
-#### Shared Session Pool ([`HikvisionManager`](../src/hikvisionmanager.h)):
-* NVR hardware limits concurrent user logins (typically max 128 connections).
-* `HikvisionManager::loginShared()` caches `lUserID` sessions by `IP:Port:User:Pass`. Multiple archive players and status monitors querying the same NVR share a single authenticated socket.
-
-#### Zero-Copy Frame Buffering ([`HikvisionArchivePlayer`](../src/hikvisionarchiveplayer.h)):
-* `DecCallBack` outputs decoded frames in `YV12` pixel format.
-* A custom `FrameBufferPool` allocates reusable memory blocks.
-* `YV12ToRGBTask` converts pixels to `QImage::Format_RGB32` in a background worker thread, scheduling a lightweight `QQuickPaintedItem::update()` call on the GUI thread.
+### 3.4. Isolated Demo Mode ([`DemoMode`](../src/demomode.h))
+* Launching with `--demo` redirects config storage to an OS temp INI file, downloads CC0/public-domain sample feeds asynchronously, and simulates 6 virtual PTZ cameras without touching the user's real configuration.
 
 ---
 
 ## 4. Memory Management & Garbage Collection
 
-CCTV applications streaming multiple high-resolution video feeds are prone to heap fragmentation:
-
-1. **Explicit glibc Memory Purging (`trimMemory()`)**:
-   * When closing windows, changing grid layouts, or leaving fullscreen, [`Context::trimMemory()`](../src/context.cpp#L46) executes:
-     ```cpp
-     #if defined(Q_OS_LINUX) && defined(__GLIBC__)
-         malloc_trim(0);
-     #endif
-     ```
-   * This forces glibc to release cached, freed arena pages back to the Linux kernel immediately.
-2. **Deferred QML Garbage Collection**:
-   * Modal dialogs (`NvrCamerasWindow.qml`, `DownloadDialog.qml`) trigger `gc()` and `rootWindow.triggerGcDeferred()` upon closure, reclaiming JavaScript heap objects.
-3. **Thumbnail Cleanup**:
-   * [`ThumbnailProvider`](../src/thumbnailprovider.h) limits cached camera thumbnails to active channels and evicts expired snapshots from RAM.
+1. **Explicit glibc Memory Purging (`Context::trimMemory()`)**: Calls `malloc_trim(0)` on Linux glibc (guarded with `#if defined(Q_OS_LINUX) && defined(__GLIBC__)`) when closing windows, switching layouts, or leaving fullscreen.
+2. **Deferred QML GC**: Heavy modals (`NvrCamerasWindow.qml`, `DownloadDialog.qml`) trigger deferred `gc()` on close.
+3. **Bounded Thumbnail & Frame Caches**: `ThumbnailProvider` fetches sequentially on one worker thread and caches active channel snapshots on disk/RAM; `HikvisionArchivePlayer` uses reusable frame buffers and background `YV12ToRGBTask` conversion.
