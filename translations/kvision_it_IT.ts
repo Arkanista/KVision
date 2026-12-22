@@ -125,7 +125,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Decodifica video hardware (GPU) opzionale con controlli globali, per layout (predefinito/GPU/CPU) e finestre ausiliarie, limiti di slot GPU simultanei condivisi, fallback automatico della CPU, badge di decodifica dettagliati e un grafico di utilizzo della VRAM a doppia linea.</translation>
+            <translation>Decodifica video hardware (GPU) opzionale con controlli globali, per layout (Default/GPU/CPU) e finestre ausiliarie, limiti di slot GPU simultanei condivisi, fallback automatico della CPU, badge di decodifica dettagliati e grafici di utilizzo di CPU e VRAM a doppia linea (sistema totale rispetto a KVision).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -141,7 +141,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Risolti i problemi relativi al blocco/arresto anomalo dell'interfaccia utente desktop al cambio di lingua, al conflitto di istanza singola di riavvio remoto e alla persistenza delle dimensioni della finestra durante le transizioni a schermo intero/massimizzazione.</translation>
+            <translation>Risolti i problemi relativi al blocco/arresto anomalo dell'interfaccia utente desktop in seguito al cambio di lingua, al conflitto di istanza singola di riavvio remoto, al wrapper della versione della barra laterale delle Impostazioni e alla persistenza delle dimensioni della finestra durante le transizioni a schermo intero/massimizzazione.</translation>
         </message>
     </context>
     <context>
@@ -6109,7 +6109,7 @@ Protezioni di sicurezza integrate (3 strati):
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Decodifica video hardware (GPU) opzionale con controlli globali, per layout (predefinito/GPU/CPU) e finestre ausiliarie, limiti di slot GPU simultanei condivisi, fallback automatico della CPU, badge di decodifica dettagliati e un grafico di utilizzo della VRAM a doppia linea.</translation>
+            <translation>Decodifica video hardware (GPU) opzionale con controlli globali, per layout (Default/GPU/CPU) e finestre ausiliarie, limiti di slot GPU simultanei condivisi, fallback automatico della CPU, badge di decodifica dettagliati e grafici di utilizzo di CPU e VRAM a doppia linea (sistema totale rispetto a KVision).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6125,7 +6125,7 @@ Protezioni di sicurezza integrate (3 strati):
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Risolti i problemi relativi al blocco/arresto anomalo dell'interfaccia utente desktop al cambio di lingua, al conflitto di istanza singola di riavvio remoto e alla persistenza delle dimensioni della finestra durante le transizioni a schermo intero/massimizzazione.</translation>
+            <translation>Risolti i problemi relativi al blocco/arresto anomalo dell'interfaccia utente desktop in seguito al cambio di lingua, al conflitto di istanza singola di riavvio remoto, al wrapper della versione della barra laterale delle Impostazioni e alla persistenza delle dimensioni della finestra durante le transizioni a schermo intero/massimizzazione.</translation>
         </message>
     </context>
     <context>

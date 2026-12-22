@@ -125,7 +125,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Valfri hårdvara (GPU) videoavkodning med global, per-layout (Standard/GPU/CPU) och extra fönsterkontroller, delade samtidiga GPU-platsgränser, automatisk CPU-återgång, detaljerade avkodningsmärken och ett VRAM-användningsdiagram med dubbla linjer.</translation>
+            <translation>Valfri hårdvara (GPU) videoavkodning med global, per-layout (Standard/GPU/CPU) och extra fönsterkontroller, delade samtidiga GPU-platsgränser, automatisk CPU reserv, detaljerade avkodningsmärken och dubbla linjer CPU och VRAM användningsdiagram (totalt system kontra KVision).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -141,7 +141,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Fixat skrivbordsgränssnitt fryser/kraschar vid språkändring, fjärrstart av en instanskonflikt och fönsterstorleksbeständighet över helskärms-/maximeringsövergångar.</translation>
+            <translation>Fixat skrivbordsgränssnittet fryser/kraschar vid språkbyte, fjärrstart av en instanskonflikt, inställningar för sidofältsversioner och fönsterstorleksbeständighet över helskärms-/maximeringsövergångar.</translation>
         </message>
     </context>
     <context>
@@ -6109,7 +6109,7 @@ Inbyggda säkerhetsskydd (3 lager):
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Valfri hårdvara (GPU) videoavkodning med global, per-layout (Standard/GPU/CPU) och extra fönsterkontroller, delade samtidiga GPU-platsgränser, automatisk CPU-återgång, detaljerade avkodningsmärken och ett VRAM-användningsdiagram med dubbla linjer.</translation>
+            <translation>Valfri hårdvara (GPU) videoavkodning med global, per-layout (Standard/GPU/CPU) och extra fönsterkontroller, delade samtidiga GPU-platsgränser, automatisk CPU reserv, detaljerade avkodningsmärken och dubbla linjer CPU och VRAM användningsdiagram (totalt system kontra KVision).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6125,7 +6125,7 @@ Inbyggda säkerhetsskydd (3 lager):
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Fixat skrivbordsgränssnitt fryser/kraschar vid språkändring, fjärrstart av en instanskonflikt och fönsterstorleksbeständighet över helskärms-/maximeringsövergångar.</translation>
+            <translation>Fixat skrivbordsgränssnittet fryser/kraschar vid språkbyte, fjärrstart av en instanskonflikt, inställningar för sidofältsversioner och fönsterstorleksbeständighet över helskärms-/maximeringsövergångar.</translation>
         </message>
     </context>
     <context>

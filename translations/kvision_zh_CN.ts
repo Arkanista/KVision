@@ -125,7 +125,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>可选硬件 (GPU) 视频解码，具有全局、按布局（默认/GPU/CPU）和辅助窗口控制、共享并发 GPU 插槽限制、自动 CPU 回退、详细解码标记和双线 VRAM 使用图表。</translation>
+            <translation>可选硬件 (GPU) 视频解码，具有全局、按布局（默认/GPU/CPU）和辅助窗口控制、共享并发 GPU 插槽限制、自动 CPU 回退、详细解码标记以及双线 CPU 和 VRAM 使用图表（整个系统与 KVision）。</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -141,7 +141,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>修复了桌面 UI 在语言更改时冻结/崩溃、远程重启单实例冲突以及全屏/最大化转换时窗口大小持续存在的问题。</translation>
+            <translation>修复了桌面 UI 在语言更改时冻结/崩溃、远程重启单实例冲突、设置侧边栏版本换行以及全屏/最大化转换期间窗口大小持久性的问题。</translation>
         </message>
     </context>
     <context>
@@ -6109,7 +6109,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>可选硬件 (GPU) 视频解码，具有全局、按布局（默认/GPU/CPU）和辅助窗口控制、共享并发 GPU 插槽限制、自动 CPU 回退、详细解码标记和双线 VRAM 使用图表。</translation>
+            <translation>可选硬件 (GPU) 视频解码，具有全局、按布局（默认/GPU/CPU）和辅助窗口控制、共享并发 GPU 插槽限制、自动 CPU 回退、详细解码标记以及双线 CPU 和 VRAM 使用图表（整个系统与 KVision）。</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6125,7 +6125,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>修复了桌面 UI 在语言更改时冻结/崩溃、远程重启单实例冲突以及全屏/最大化转换时窗口大小持续存在的问题。</translation>
+            <translation>修复了桌面 UI 在语言更改时冻结/崩溃、远程重启单实例冲突、设置侧边栏版本换行以及全屏/最大化转换期间窗口大小持久性的问题。</translation>
         </message>
     </context>
     <context>

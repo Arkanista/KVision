@@ -125,7 +125,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Optional hardware (GPU) video decoding with global, per-layout (Default/GPU/CPU), and auxiliary window controls, shared concurrent GPU slot limits, automatic CPU fallback, detailed decoding badges, and a dual-line VRAM usage chart.</translation>
+            <translation>Optional hardware (GPU) video decoding with global, per-layout (Default/GPU/CPU), and auxiliary window controls, shared concurrent GPU slot limits, automatic CPU fallback, detailed decoding badges, and dual-line CPU and VRAM usage charts (total system vs. KVision).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -141,7 +141,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Fixed desktop UI freezes/crashes on language change, remote restart single-instance conflict, and window size persistence across fullscreen/maximize transitions.</translation>
+            <translation>Fixed desktop UI freezes/crashes on language change, remote restart single-instance conflict, Settings sidebar version wrapping, and window size persistence across fullscreen/maximize transitions.</translation>
         </message>
     </context>
     <context>
@@ -6113,7 +6113,7 @@ Built-in safety protections (3 layers):
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Optional hardware (GPU) video decoding with global, per-layout (Default/GPU/CPU), and auxiliary window controls, shared concurrent GPU slot limits, automatic CPU fallback, detailed decoding badges, and a dual-line VRAM usage chart.</translation>
+            <translation>Optional hardware (GPU) video decoding with global, per-layout (Default/GPU/CPU), and auxiliary window controls, shared concurrent GPU slot limits, automatic CPU fallback, detailed decoding badges, and dual-line CPU and VRAM usage charts (total system vs. KVision).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6129,7 +6129,7 @@ Built-in safety protections (3 layers):
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Fixed desktop UI freezes/crashes on language change, remote restart single-instance conflict, and window size persistence across fullscreen/maximize transitions.</translation>
+            <translation>Fixed desktop UI freezes/crashes on language change, remote restart single-instance conflict, Settings sidebar version wrapping, and window size persistence across fullscreen/maximize transitions.</translation>
         </message>
     </context>
     <context>

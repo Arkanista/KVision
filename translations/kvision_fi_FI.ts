@@ -125,7 +125,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Valinnainen laitteisto (GPU) -videon dekoodaus globaaleilla, asettelukohtaisilla (oletus/GPU/CPU) ja apuikkunasäätimillä, jaetuilla samanaikaisten GPU-paikkojen rajoituksilla, automaattisella prosessorilla, yksityiskohtaisella dekoodausmerkillä ja kaksirivisellä VRAM-käyttökaaviolla.</translation>
+            <translation>Valinnainen laitteiston (GPU) videodekoodaus globaaleilla, asettelukohtaisilla (oletus/GPU/CPU) ja apuikkunasäätimillä, jaetuilla samanaikaisten GPU-paikkojen rajoituksilla, automaattisella prosessorin varauksella, yksityiskohtaisella dekoodausmerkillä ja kaksirivisillä suorittimen ja VRAM:n käyttökaavioilla (koko järjestelmä vs. KVision).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -141,7 +141,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Korjattu työpöydän käyttöliittymä jumiutuu/kaatuu kielen vaihdon yhteydessä, etäkäynnistyksen yksittäistapauksen ristiriita ja ikkunan koon pysyvyys koko näytön/maksimoinnin aikana.</translation>
+            <translation>Korjattu työpöydän käyttöliittymä jumittuu/kaatuu kielen vaihdon yhteydessä, etäkäynnistyksen yhden esiintymän ristiriita, Asetukset-sivupalkin version rivittäminen ja ikkunan koon pysyminen koko näytön/maksimoinnin aikana.</translation>
         </message>
     </context>
     <context>
@@ -6109,7 +6109,7 @@ Sisäänrakennetut turvasuojat (3 kerrosta):
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Valinnainen laitteisto (GPU) -videon dekoodaus globaaleilla, asettelukohtaisilla (oletus/GPU/CPU) ja apuikkunasäätimillä, jaetuilla samanaikaisten GPU-paikkojen rajoituksilla, automaattisella prosessorilla, yksityiskohtaisella dekoodausmerkillä ja kaksirivisellä VRAM-käyttökaaviolla.</translation>
+            <translation>Valinnainen laitteiston (GPU) videodekoodaus globaaleilla, asettelukohtaisilla (oletus/GPU/CPU) ja apuikkunasäätimillä, jaetuilla samanaikaisten GPU-paikkojen rajoituksilla, automaattisella prosessorin varauksella, yksityiskohtaisella dekoodausmerkillä ja kaksirivisillä suorittimen ja VRAM:n käyttökaavioilla (koko järjestelmä vs. KVision).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6125,7 +6125,7 @@ Sisäänrakennetut turvasuojat (3 kerrosta):
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Korjattu työpöydän käyttöliittymä jumiutuu/kaatuu kielen vaihdon yhteydessä, etäkäynnistyksen yksittäistapauksen ristiriita ja ikkunan koon pysyvyys koko näytön/maksimoinnin aikana.</translation>
+            <translation>Korjattu työpöydän käyttöliittymä jumittuu/kaatuu kielen vaihdon yhteydessä, etäkäynnistyksen yhden esiintymän ristiriita, Asetukset-sivupalkin version rivittäminen ja ikkunan koon pysyminen koko näytön/maksimoinnin aikana.</translation>
         </message>
     </context>
     <context>

@@ -125,7 +125,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Optionale Hardware-Videodekodierung (GPU) mit globaler, Layout-spezifischer (Standard/GPU/CPU) und zusätzlicher Fenstersteuerung, gemeinsamen Grenzwerten für gleichzeitige GPU-Steckplätze, automatischem CPU-Fallback, detaillierten Dekodierungsausweisen und einem zweizeiligen VRAM-Nutzungsdiagramm.</translation>
+            <translation>Optionale Hardware-Videodekodierung (GPU) mit globaler, Layout-spezifischer (Standard/GPU/CPU) und zusätzlicher Fenstersteuerung, gemeinsamen Grenzwerten für gleichzeitige GPU-Steckplätze, automatischem CPU-Fallback, detaillierten Dekodierungsausweisen und zweizeiligen CPU- und VRAM-Nutzungsdiagrammen (Gesamtsystem vs. KVision).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -141,7 +141,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Ein Problem mit dem Einfrieren/Abstürzen der Desktop-Benutzeroberfläche bei Sprachwechsel, dem Remote-Neustart bei Einzelinstanzkonflikten und der Beibehaltung der Fenstergröße bei Vollbild-/Maximierungsübergängen wurde behoben.</translation>
+            <translation>Ein Problem mit dem Einfrieren/Abstürzen der Desktop-Benutzeroberfläche bei Sprachwechsel, dem Remote-Neustart bei Einzelinstanzkonflikten, dem Umbrechen der Seitenleiste in den Einstellungen und dem Beibehalten der Fenstergröße bei Vollbild-/Maximierungsübergängen wurde behoben.</translation>
         </message>
     </context>
     <context>
@@ -6109,7 +6109,7 @@ Integrierter Sicherheitsschutz (3 Schichten):
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Optionale Hardware-Videodekodierung (GPU) mit globaler, Layout-spezifischer (Standard/GPU/CPU) und zusätzlicher Fenstersteuerung, gemeinsamen Grenzwerten für gleichzeitige GPU-Steckplätze, automatischem CPU-Fallback, detaillierten Dekodierungsausweisen und einem zweizeiligen VRAM-Nutzungsdiagramm.</translation>
+            <translation>Optionale Hardware-Videodekodierung (GPU) mit globaler, Layout-spezifischer (Standard/GPU/CPU) und zusätzlicher Fenstersteuerung, gemeinsamen Grenzwerten für gleichzeitige GPU-Steckplätze, automatischem CPU-Fallback, detaillierten Dekodierungsausweisen und zweizeiligen CPU- und VRAM-Nutzungsdiagrammen (Gesamtsystem vs. KVision).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6125,7 +6125,7 @@ Integrierter Sicherheitsschutz (3 Schichten):
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Ein Problem mit dem Einfrieren/Abstürzen der Desktop-Benutzeroberfläche bei Sprachwechsel, dem Remote-Neustart bei Einzelinstanzkonflikten und der Beibehaltung der Fenstergröße bei Vollbild-/Maximierungsübergängen wurde behoben.</translation>
+            <translation>Ein Problem mit dem Einfrieren/Abstürzen der Desktop-Benutzeroberfläche bei Sprachwechsel, dem Remote-Neustart bei Einzelinstanzkonflikten, dem Umbrechen der Seitenleiste in den Einstellungen und dem Beibehalten der Fenstergröße bei Vollbild-/Maximierungsübergängen wurde behoben.</translation>
         </message>
     </context>
     <context>

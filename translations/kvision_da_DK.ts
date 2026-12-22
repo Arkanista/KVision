@@ -125,7 +125,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Valgfri hardware (GPU) videoafkodning med global, per-layout (Standard/GPU/CPU) og hjælpevinduekontroller, delte samtidige GPU-slotgrænser, automatisk CPU-tilbagefald, detaljerede afkodningsbadges og et dual-line VRAM-brugsdiagram.</translation>
+            <translation>Valgfri hardware (GPU) videoafkodning med global, per-layout (Standard/GPU/CPU) og hjælpevinduekontroller, delte samtidige GPU-slotgrænser, automatisk CPU-faldback, detaljerede afkodningsbadges og dual-line CPU- og VRAM-brugsdiagrammer (samlet system vs. KVision).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -141,7 +141,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Fixet desktop-brugergrænseflade fryser/nedbrud ved sprogændring, fjerngenstart af enkeltforekomstkonflikt og vedvarende vinduesstørrelse på tværs af fuldskærms-/maksimeringsovergange.</translation>
+            <translation>Rettet desktop-brugergrænseflade fryser/nedbrud ved sprogændring, fjerngenstart af enkeltforekomstkonflikt, indpakning af sidebjælkeversion af Indstillinger og vedvarende vinduesstørrelse på tværs af fuldskærms-/maksimeringsovergange.</translation>
         </message>
     </context>
     <context>
@@ -6109,7 +6109,7 @@ Indbygget sikkerhedsbeskyttelse (3 lag):
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Valgfri hardware (GPU) videoafkodning med global, per-layout (Standard/GPU/CPU) og hjælpevinduekontroller, delte samtidige GPU-slotgrænser, automatisk CPU-tilbagefald, detaljerede afkodningsbadges og et dual-line VRAM-brugsdiagram.</translation>
+            <translation>Valgfri hardware (GPU) videoafkodning med global, per-layout (Standard/GPU/CPU) og hjælpevinduekontroller, delte samtidige GPU-slotgrænser, automatisk CPU-faldback, detaljerede afkodningsbadges og dual-line CPU- og VRAM-brugsdiagrammer (samlet system vs. KVision).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6125,7 +6125,7 @@ Indbygget sikkerhedsbeskyttelse (3 lag):
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Fixet desktop-brugergrænseflade fryser/nedbrud ved sprogændring, fjerngenstart af enkeltforekomstkonflikt og vedvarende vinduesstørrelse på tværs af fuldskærms-/maksimeringsovergange.</translation>
+            <translation>Rettet desktop-brugergrænseflade fryser/nedbrud ved sprogændring, fjerngenstart af enkeltforekomstkonflikt, indpakning af sidebjælkeversion af Indstillinger og vedvarende vinduesstørrelse på tværs af fuldskærms-/maksimeringsovergange.</translation>
         </message>
     </context>
     <context>

@@ -129,7 +129,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Opcjonalne sprzętowe dekodowanie wideo (GPU) z ustawieniami globalnymi, per układ (Domyślne/GPU/CPU) i dla okien pomocniczych, współdzielonym limitem slotów GPU, automatycznym powrotem na CPU, szczegółowymi plakietkami dekodowania oraz wykresem zużycia VRAM.</translation>
+            <translation>Opcjonalne sprzętowe dekodowanie wideo (GPU) z ustawieniami globalnymi, per układ (Domyślne/GPU/CPU) i dla okien pomocniczych, współdzielonym limitem slotów GPU, automatycznym powrotem na CPU, szczegółowymi plakietkami dekodowania oraz dwuliniowymi wykresami CPU i VRAM (cały system vs KVision).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -145,7 +145,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Naprawiono zawieszanie/crash GUI przy zmianie języka, konflikt ponownego uruchomienia z panelu webowego oraz zapamiętywanie rozmiaru okna po pełnym ekranie i maksymalizacji.</translation>
+            <translation>Naprawiono zawieszanie/crash GUI przy zmianie języka, konflikt ponownego uruchomienia z panelu webowego, zawijanie numeru wersji w Ustawieniach oraz zapamiętywanie rozmiaru okna po pełnym ekranie i maksymalizacji.</translation>
         </message>
     </context>
     <context>
@@ -6298,7 +6298,7 @@ Wbudowane 3 warstwy ochrony:
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Opcjonalne sprzętowe dekodowanie wideo (GPU) z ustawieniami globalnymi, per układ (Domyślne/GPU/CPU) i dla okien pomocniczych, współdzielonym limitem slotów GPU, automatycznym powrotem na CPU, szczegółowymi plakietkami dekodowania oraz wykresem zużycia VRAM.</translation>
+            <translation>Opcjonalne sprzętowe dekodowanie wideo (GPU) z ustawieniami globalnymi, per układ (Domyślne/GPU/CPU) i dla okien pomocniczych, współdzielonym limitem slotów GPU, automatycznym powrotem na CPU, szczegółowymi plakietkami dekodowania oraz dwuliniowymi wykresami CPU i VRAM (cały system vs KVision).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6314,7 +6314,7 @@ Wbudowane 3 warstwy ochrony:
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Naprawiono zawieszanie/crash GUI przy zmianie języka, konflikt ponownego uruchomienia z panelu webowego oraz zapamiętywanie rozmiaru okna po pełnym ekranie i maksymalizacji.</translation>
+            <translation>Naprawiono zawieszanie/crash GUI przy zmianie języka, konflikt ponownego uruchomienia z panelu webowego, zawijanie numeru wersji w Ustawieniach oraz zapamiętywanie rozmiaru okna po pełnym ekranie i maksymalizacji.</translation>
         </message>
     </context>
     <context>

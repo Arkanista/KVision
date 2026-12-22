@@ -125,7 +125,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Genel, düzen başına (Varsayılan/GPU/CPU) ve yardımcı pencere kontrolleriyle isteğe bağlı donanım (GPU) video kod çözme, paylaşılan eşzamanlı GPU yuvası sınırları, otomatik CPU geri dönüşü, ayrıntılı kod çözme işaretleri ve çift hatlı VRAM kullanım tablosu.</translation>
+            <translation>Genel, düzen başına (Varsayılan/GPU/CPU) ve yardımcı pencere kontrolleri, paylaşılan eşzamanlı GPU yuvası sınırları, otomatik CPU geri dönüşü, ayrıntılı kod çözme etiketleri ve çift hatlı CPU ve VRAM kullanım tabloları (toplam sistem ve KVision) ile isteğe bağlı donanım (GPU) video kod çözme.</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -141,7 +141,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Dil değişikliği, uzaktan yeniden başlatma tek örnek çakışması ve tam ekran/en üst düzeye çıkarma geçişlerinde pencere boyutunun kalıcı olması nedeniyle masaüstü kullanıcı arayüzünün donması/çökmesi düzeltildi.</translation>
+            <translation>Dil değişikliği sırasında masaüstü kullanıcı arayüzünün donması/çökmesi, uzaktan yeniden başlatma tek örnek çakışması, Ayarlar kenar çubuğu sürüm sarma ve tam ekran/en üst düzeye çıkarma geçişlerinde pencere boyutunun kalıcılığı düzeltildi.</translation>
         </message>
     </context>
     <context>
@@ -6109,7 +6109,7 @@ Dahili güvenlik korumaları (3 katman):
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Genel, düzen başına (Varsayılan/GPU/CPU) ve yardımcı pencere kontrolleriyle isteğe bağlı donanım (GPU) video kod çözme, paylaşılan eşzamanlı GPU yuvası sınırları, otomatik CPU geri dönüşü, ayrıntılı kod çözme işaretleri ve çift hatlı VRAM kullanım tablosu.</translation>
+            <translation>Genel, düzen başına (Varsayılan/GPU/CPU) ve yardımcı pencere kontrolleri, paylaşılan eşzamanlı GPU yuvası sınırları, otomatik CPU geri dönüşü, ayrıntılı kod çözme etiketleri ve çift hatlı CPU ve VRAM kullanım tabloları (toplam sistem ve KVision) ile isteğe bağlı donanım (GPU) video kod çözme.</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6125,7 +6125,7 @@ Dahili güvenlik korumaları (3 katman):
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Dil değişikliği, uzaktan yeniden başlatma tek örnek çakışması ve tam ekran/en üst düzeye çıkarma geçişlerinde pencere boyutunun kalıcı olması nedeniyle masaüstü kullanıcı arayüzünün donması/çökmesi düzeltildi.</translation>
+            <translation>Dil değişikliği sırasında masaüstü kullanıcı arayüzünün donması/çökmesi, uzaktan yeniden başlatma tek örnek çakışması, Ayarlar kenar çubuğu sürüm sarma ve tam ekran/en üst düzeye çıkarma geçişlerinde pencere boyutunun kalıcılığı düzeltildi.</translation>
         </message>
     </context>
     <context>

@@ -125,7 +125,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Opcionális hardveres (GPU) videódekódolás globális, elrendezésenkénti (alapértelmezett/GPU/CPU) és kiegészítő ablakvezérlőkkel, megosztott egyidejű GPU-helykorlátokkal, automatikus CPU-visszaállítással, részletes dekódolási jelvényekkel és kétsoros VRAM-használati diagrammal.</translation>
+            <translation>Opcionális hardveres (GPU) videódekódolás globális, elrendezésenkénti (Alapértelmezett/GPU/CPU) és kiegészítő ablakvezérlőkkel, megosztott egyidejű GPU-helykorlátokkal, automatikus CPU-visszaállítással, részletes dekódolási jelvényekkel és kétsoros CPU- és VRAM-használati diagramokkal (teljes rendszer és KVision).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -141,7 +141,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Javítva az asztali felhasználói felület lefagyása/összeomlása a nyelvváltáskor, a távoli újraindítás egypéldányos ütközése és az ablakméret megmaradása a teljes képernyős/maximális átmenetek során.</translation>
+            <translation>Javítva az asztali felhasználói felület lefagyása/összeomlása a nyelvváltáskor, a távoli újraindítás egypéldányos ütközése, a Beállítások oldalsáv verziójának tördelése és az ablakméret megmaradása a teljes képernyős/maximális átmenetek során.</translation>
         </message>
     </context>
     <context>
@@ -6109,7 +6109,7 @@ Beépített biztonsági védelem (3 rétegű):
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Opcionális hardveres (GPU) videódekódolás globális, elrendezésenkénti (alapértelmezett/GPU/CPU) és kiegészítő ablakvezérlőkkel, megosztott egyidejű GPU-helykorlátokkal, automatikus CPU-visszaállítással, részletes dekódolási jelvényekkel és kétsoros VRAM-használati diagrammal.</translation>
+            <translation>Opcionális hardveres (GPU) videódekódolás globális, elrendezésenkénti (Alapértelmezett/GPU/CPU) és kiegészítő ablakvezérlőkkel, megosztott egyidejű GPU-helykorlátokkal, automatikus CPU-visszaállítással, részletes dekódolási jelvényekkel és kétsoros CPU- és VRAM-használati diagramokkal (teljes rendszer és KVision).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6125,7 +6125,7 @@ Beépített biztonsági védelem (3 rétegű):
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Javítva az asztali felhasználói felület lefagyása/összeomlása a nyelvváltáskor, a távoli újraindítás egypéldányos ütközése és az ablakméret megmaradása a teljes képernyős/maximális átmenetek során.</translation>
+            <translation>Javítva az asztali felhasználói felület lefagyása/összeomlása a nyelvváltáskor, a távoli újraindítás egypéldányos ütközése, a Beállítások oldalsáv verziójának tördelése és az ablakméret megmaradása a teljes képernyős/maximális átmenetek során.</translation>
         </message>
     </context>
     <context>

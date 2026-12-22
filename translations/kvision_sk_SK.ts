@@ -125,7 +125,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Voliteľné hardvérové ​​dekódovanie videa (GPU) s globálnym, pre jednotlivé rozloženie (predvolené/GPU/CPU) a pomocnými ovládacími prvkami okien, zdieľané limity súbežných slotov GPU, automatický núdzový režim CPU, podrobné odznaky dekódovania a dvojriadkový graf využitia VRAM.</translation>
+            <translation>Voliteľné hardvérové ​​(GPU) dekódovanie videa s globálnym, podľa rozloženia (predvolené/GPU/CPU) a pomocnými ovládacími prvkami okien, zdieľané limity súbežných GPU slotov, automatická núdza CPU, podrobné odznaky dekódovania a dvojriadkové grafy využitia CPU a VRAM (celkový systém vs. KVision).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -141,7 +141,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Opravené zamrznutie/zrútenie používateľského rozhrania pracovnej plochy pri zmene jazyka, konflikt pri vzdialenom reštarte v jednej inštancii a pretrvávanie veľkosti okna pri prechodoch na celú obrazovku/maximalizáciu.</translation>
+            <translation>Opravené zamrznutie/zrútenie používateľského rozhrania pracovnej plochy pri zmene jazyka, konflikt s jednou inštanciou vzdialeného reštartu, zalomenie verzie bočného panela nastavení a pretrvávanie veľkosti okna pri prechodoch na celú obrazovku/maximalizáciu.</translation>
         </message>
     </context>
     <context>
@@ -6109,7 +6109,7 @@ Zabudované bezpečnostné ochrany (3 vrstvy):
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Voliteľné hardvérové ​​dekódovanie videa (GPU) s globálnym, pre jednotlivé rozloženie (predvolené/GPU/CPU) a pomocnými ovládacími prvkami okien, zdieľané limity súbežných slotov GPU, automatický núdzový režim CPU, podrobné odznaky dekódovania a dvojriadkový graf využitia VRAM.</translation>
+            <translation>Voliteľné hardvérové ​​(GPU) dekódovanie videa s globálnym, podľa rozloženia (predvolené/GPU/CPU) a pomocnými ovládacími prvkami okien, zdieľané limity súbežných GPU slotov, automatická núdza CPU, podrobné odznaky dekódovania a dvojriadkové grafy využitia CPU a VRAM (celkový systém vs. KVision).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6125,7 +6125,7 @@ Zabudované bezpečnostné ochrany (3 vrstvy):
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Opravené zamrznutie/zrútenie používateľského rozhrania pracovnej plochy pri zmene jazyka, konflikt pri vzdialenom reštarte v jednej inštancii a pretrvávanie veľkosti okna pri prechodoch na celú obrazovku/maximalizáciu.</translation>
+            <translation>Opravené zamrznutie/zrútenie používateľského rozhrania pracovnej plochy pri zmene jazyka, konflikt s jednou inštanciou vzdialeného reštartu, zalomenie verzie bočného panela nastavení a pretrvávanie veľkosti okna pri prechodoch na celú obrazovku/maximalizáciu.</translation>
         </message>
     </context>
     <context>
