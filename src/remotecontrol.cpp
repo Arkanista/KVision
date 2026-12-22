@@ -672,6 +672,10 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
         emit gridRequested();
         respond(socket, 200, "application/json",
                 QJsonDocument(QJsonObject::fromVariantMap(m_gridStatus)).toJson(QJsonDocument::Compact));
+    } else if (request.method == "GET" && request.target == "/api/stats") {
+        emit statsRequested();
+        respond(socket, 200, "application/json",
+                QJsonDocument(QJsonObject::fromVariantMap(m_statsStatus)).toJson(QJsonDocument::Compact));
     } else if (request.method == "POST" && request.target == "/api/grid-snapshots") {
         if (request.headers.value("x-kvision") != "1") {
             respond(socket, 403, "text/plain", "Forbidden");

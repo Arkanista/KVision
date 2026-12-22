@@ -5077,22 +5077,85 @@ FocusScope {
             ScrollView {
                 id: pageDecodingScrollView
                 clip: true
-                contentWidth: availableWidth
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+
                 ScrollBar.vertical: StyledScrollBar {
-                    parent: pageDecodingScrollView
-                    x: pageDecodingScrollView.width - width
-                    y: 0
-                    height: pageDecodingScrollView.height
+                    id: pageDecodingScrollBar
+                    scrollView: pageDecodingScrollView
+                }
+
+                Popup {
+                    id: gpuInfoPopup
+                    parent: Overlay.overlay
+                    anchors.centerIn: parent
+                    width: Math.min(540, parent ? parent.width - 40 : 500)
+                    modal: true
+                    focus: true
+                    closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+                    padding: 18
+
+                    background: Rectangle {
+                        color: "#141a21"
+                        border.color: "#00f5d4"
+                        border.width: 1
+                        radius: 10
+                    }
+
+                    contentItem: ColumnLayout {
+                        spacing: 12
+
+                        Text {
+                            text: qsTr("LNG_00854")
+                            color: "#00f5d4"
+                            font.pixelSize: 14
+                            font.bold: true
+                            Layout.fillWidth: true
+                        }
+
+                        Text {
+                            text: qsTr("LNG_00855")
+                            color: "#e2e8f0"
+                            font.pixelSize: 12
+                            lineHeight: 1.35
+                            wrapMode: Text.WordWrap
+                            Layout.fillWidth: true
+                        }
+
+                        Button {
+                            text: qsTr("LNG_00886")
+                            Layout.alignment: Qt.AlignRight
+                            implicitWidth: 96
+                            implicitHeight: 30
+                            contentItem: Text {
+                                text: parent.text
+                                color: "#eeeeee"
+                                font.pixelSize: 12
+                                font.bold: true
+                                horizontalAlignment: Text.AlignHCenter
+                                verticalAlignment: Text.AlignVCenter
+                            }
+                            background: Rectangle {
+                                color: parent.hovered ? "#2a3540" : "#1c242c"
+                                border.color: "#00f5d4"
+                                border.width: 1
+                                radius: 6
+                            }
+                            onClicked: gpuInfoPopup.close()
+                        }
+                    }
                 }
 
                 ColumnLayout {
-                    width: pageDecodingScrollView.availableWidth - 20
-                    spacing: 16
+                    id: decodingPageLayout
+                    x: 24
+                    width: pageDecodingScrollView.width - 48
+                    spacing: 20
 
                     Text {
                         text: qsTr("LNG_00889")
                         color: "#00f5d4"
-                        font.pixelSize: 18
+                        font.pixelSize: 16
                         font.bold: true
                     }
 
@@ -5156,67 +5219,6 @@ FocusScope {
                                 ToolTip.timeout: Compact.toolTipTimeout
                                 ToolTip.visible: gpuInfoBtn.hovered
                                 ToolTip.text: qsTr("LNG_00854")
-                            }
-                        }
-
-                        Popup {
-                            id: gpuInfoPopup
-                            parent: Overlay.overlay
-                            anchors.centerIn: parent
-                            width: Math.min(540, parent ? parent.width - 40 : 500)
-                            modal: true
-                            focus: true
-                            closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
-                            padding: 18
-
-                            background: Rectangle {
-                                color: "#141a21"
-                                border.color: "#00f5d4"
-                                border.width: 1
-                                radius: 10
-                            }
-
-                            contentItem: ColumnLayout {
-                                spacing: 12
-
-                                Text {
-                                    text: qsTr("LNG_00854")
-                                    color: "#00f5d4"
-                                    font.pixelSize: 14
-                                    font.bold: true
-                                    Layout.fillWidth: true
-                                }
-
-                                Text {
-                                    text: qsTr("LNG_00855")
-                                    color: "#e2e8f0"
-                                    font.pixelSize: 12
-                                    lineHeight: 1.35
-                                    wrapMode: Text.WordWrap
-                                    Layout.fillWidth: true
-                                }
-
-                                Button {
-                                    text: qsTr("LNG_00886")
-                                    Layout.alignment: Qt.AlignRight
-                                    implicitWidth: 96
-                                    implicitHeight: 30
-                                    contentItem: Text {
-                                        text: parent.text
-                                        color: "#eeeeee"
-                                        font.pixelSize: 12
-                                        font.bold: true
-                                        horizontalAlignment: Text.AlignHCenter
-                                        verticalAlignment: Text.AlignVCenter
-                                    }
-                                    background: Rectangle {
-                                        color: parent.hovered ? "#2a3540" : "#1c242c"
-                                        border.color: "#00f5d4"
-                                        border.width: 1
-                                        radius: 6
-                                    }
-                                    onClicked: gpuInfoPopup.close()
-                                }
                             }
                         }
 
@@ -5648,18 +5650,19 @@ FocusScope {
             ScrollView {
                 id: pageRemoteScrollView
                 clip: true
-                contentWidth: availableWidth
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+
                 ScrollBar.vertical: StyledScrollBar {
-                    parent: pageRemoteScrollView
-                    x: pageRemoteScrollView.width - width
-                    y: 0
-                    height: pageRemoteScrollView.height
+                    id: pageRemoteScrollBar
+                    scrollView: pageRemoteScrollView
                 }
 
                 ColumnLayout {
                     id: remotePageCol
-                    width: pageRemoteScrollView.availableWidth - 20
-                    spacing: 16
+                    x: 24
+                    width: pageRemoteScrollView.width - 48
+                    spacing: 20
 
                     property bool selectedUseHttps: rootWindow.remoteSettings.useHttps
                     property bool showPassword: false
@@ -5685,7 +5688,7 @@ FocusScope {
                         Text {
                             text: qsTr("LNG_00890")
                             color: "#00f5d4"
-                            font.pixelSize: 18
+                            font.pixelSize: 16
                             font.bold: true
                         }
 

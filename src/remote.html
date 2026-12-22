@@ -219,6 +219,67 @@
     object-fit: cover; opacity: 0.88; z-index: 0; pointer-events: none;
   }
   .tile.has-frame .flow-center { opacity: 0; pointer-events: none; }
+  .header-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  }
+  .stats-modal {
+    width: min(820px, 96vw);
+    height: auto;
+    max-height: 92vh;
+  }
+  .stats-body {
+    padding: 14px 16px;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #0a0e12;
+  }
+  .stat-card {
+    background: #10161d;
+    border: 1px solid #1f332c;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .stat-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #00ff66;
+  }
+  .stat-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .stat-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .stat-canvas {
+    width: 100%;
+    height: 76px;
+    display: block;
+    border-radius: 4px;
+    background: #0c1216;
+  }
   .modal-toolbar {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 10px; padding: 8px 16px;
@@ -245,7 +306,10 @@
         <span class="pill offline" id="offlinePill" style="display:none;"></span>
       </div>
     </div>
-    <button type="button" class="primary" id="openGridBtn" data-l="gridPreview">Live grid preview</button>
+    <div class="header-actions">
+      <button type="button" class="primary" id="openGridBtn" data-l="gridPreview">Live grid preview</button>
+      <button type="button" id="openStatsBtn">System statistics</button>
+    </div>
   </div>
 
   <fieldset>
@@ -303,14 +367,84 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="statsModal" role="dialog" aria-modal="true">
+  <div class="modal stats-modal">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span class="live-dot"></span>
+        <span id="statsTitle">System statistics</span>
+        <span class="pill" id="statsRamPill">RAM: --</span>
+        <span class="pill" id="statsVramPill">VRAM: --</span>
+        <span class="pill" id="statsSlotsPill">GPU: --</span>
+        <span class="pill" id="statsGpuNamePill" style="display:none;"></span>
+      </div>
+      <button type="button" id="closeStatsBtn" data-l="close">Close</button>
+    </div>
+    <div class="stats-body">
+      <div class="stat-card">
+        <div class="stat-head">
+          <span id="statCpuLabel">CPU: 0.0%</span>
+        </div>
+        <canvas class="stat-canvas" id="cpuChart"></canvas>
+      </div>
+      <div class="stat-card">
+        <div class="stat-head">
+          <span id="statGpuLabel">GPU: 0.0%</span>
+        </div>
+        <canvas class="stat-canvas" id="gpuChart"></canvas>
+      </div>
+      <div class="stat-card">
+        <div class="stat-head">
+          <span id="statVramLabel">VRAM:</span>
+          <div class="stat-legend">
+            <span class="stat-legend-item" style="color:#ff9f1c;">
+              <span class="swatch" style="background:#ff9f1c;"></span>
+              <span id="statVramTotalVal">Total: 0 MB</span>
+            </span>
+            <span class="stat-legend-item" style="color:#00ff66;">
+              <span class="swatch" style="background:#00ff66;"></span>
+              <span id="statVramAppVal">KVision: 0 MB</span>
+            </span>
+          </div>
+        </div>
+        <canvas class="stat-canvas" id="vramChart"></canvas>
+      </div>
+      <div class="stat-card">
+        <div class="stat-head">
+          <span id="statNetLabel">NET: 0 kbps</span>
+        </div>
+        <canvas class="stat-canvas" id="netChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 "use strict";
 let labels = {};
 let shown = "";
 let gridTimer = null;
+let statsTimer = null;
+let statsFollowupTimer = null;
 let lastGridData = null;
 let capturedFrames = {};
 let capturedLayoutName = "";
+const STATS_POINTS = 180;
+let statsHist = { cpu: [], gpu: [], vramTotal: [], vramApp: [], net: [] };
+function stripIconPrefix(s, fallback) {
+  const cleaned = String(s || "").replace(/^[^\p{L}\p{N}]+/u, "").trim();
+  return cleaned || fallback;
+}
+function fmtVram(mb) {
+  const v = Number(mb || 0);
+  if (v >= 1024) return (v / 1024).toFixed(2) + " GB";
+  return v.toFixed(0) + " MB";
+}
+function fmtNet(mbps) {
+  const v = Number(mbps || 0);
+  if (v >= 1.0) return v.toFixed(1) + " Mbps";
+  return (v * 1000.0).toFixed(0) + " kbps";
+}
 const el = id => document.getElementById(id);
 
 async function send(name, value) {
@@ -428,6 +562,9 @@ function render(s) {
   document.querySelectorAll("[data-l]").forEach(n => {
     if (labels[n.dataset.l]) n.textContent = labels[n.dataset.l];
   });
+  const statsClean = stripIconPrefix(labels.systemStats, "System statistics");
+  el("openStatsBtn").textContent = statsClean;
+  el("statsTitle").textContent = statsClean;
 
   el("layouts").replaceChildren(...(s.layouts || []).map(l =>
     mkBtn(l.name, l.index === s.currentLayout, () => send("layout", l.index), "", l.badgeColor || "#00f5d4")));
@@ -510,7 +647,181 @@ el("closeGridBtn").addEventListener("click", closeGridModal);
 el("captureFramesBtn").addEventListener("click", captureGridFrames);
 el("clearFramesBtn").addEventListener("click", clearCapturedFrames);
 el("gridModal").addEventListener("click", e => { if (e.target === el("gridModal")) closeGridModal(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && el("gridModal").classList.contains("open")) closeGridModal(); });
+
+/* System Statistics Modal */
+function resetStatsHistory() {
+  statsHist = {
+    cpu: new Array(STATS_POINTS).fill(0),
+    gpu: new Array(STATS_POINTS).fill(0),
+    vramTotal: new Array(STATS_POINTS).fill(0),
+    vramApp: new Array(STATS_POINTS).fill(0),
+    net: new Array(STATS_POINTS).fill(0)
+  };
+}
+function drawChartGrid(ctx, w, h) {
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = "rgba(0, 255, 102, 0.55)";
+  ctx.lineWidth = 0.8;
+  ctx.strokeRect(0.5, 0.5, w - 1, h - 1);
+  ctx.beginPath();
+  ctx.strokeStyle = "rgba(0, 255, 102, 0.14)";
+  ctx.lineWidth = 0.8;
+  for (let r = 1; r < 4; r++) {
+    const y = (h / 4) * r;
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y);
+  }
+  for (let c = 1; c < 6; c++) {
+    const x = (w / 6) * c;
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, h);
+  }
+  ctx.stroke();
+}
+function prepCanvas(canvas) {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  const w = Math.max(100, Math.round(rect.width));
+  const h = Math.max(40, Math.round(rect.height));
+  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+  }
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+function drawSeries(ctx, w, h, data, maxVal, stroke, fillTop, fillBottom) {
+  if (!data || data.length <= 1) return;
+  const step = w / (STATS_POINTS - 1);
+  const startX = w - (data.length - 1) * step;
+  const toY = v => Math.max(1, Math.min(h - 1, h - (v / maxVal) * h));
+
+  ctx.beginPath();
+  ctx.moveTo(startX, h);
+  for (let i = 0; i < data.length; i++) ctx.lineTo(startX + i * step, toY(data[i]));
+  ctx.lineTo(w, h);
+  ctx.closePath();
+  const grad = ctx.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, fillTop);
+  grad.addColorStop(1, fillBottom);
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.strokeStyle = stroke;
+  ctx.lineWidth = 1.8;
+  ctx.moveTo(startX, toY(data[0]));
+  for (let i = 1; i < data.length; i++) ctx.lineTo(startX + i * step, toY(data[i]));
+  ctx.stroke();
+}
+function renderStatsCharts(vramCap) {
+  {
+    const { ctx, w, h } = prepCanvas(el("cpuChart"));
+    drawChartGrid(ctx, w, h);
+    drawSeries(ctx, w, h, statsHist.cpu, 100, "#00ff66", "rgba(0,255,102,0.34)", "rgba(0,255,102,0.03)");
+  }
+  {
+    const { ctx, w, h } = prepCanvas(el("gpuChart"));
+    drawChartGrid(ctx, w, h);
+    drawSeries(ctx, w, h, statsHist.gpu, 100, "#00ff66", "rgba(0,255,102,0.34)", "rgba(0,255,102,0.03)");
+  }
+  {
+    const { ctx, w, h } = prepCanvas(el("vramChart"));
+    drawChartGrid(ctx, w, h);
+    let peak = 0;
+    for (const v of statsHist.vramTotal) if (v > peak) peak = v;
+    for (const v of statsHist.vramApp) if (v > peak) peak = v;
+    let maxVal = Math.max(256, peak * 1.15);
+    if (vramCap > 0 && maxVal > vramCap) maxVal = vramCap;
+    drawSeries(ctx, w, h, statsHist.vramTotal, maxVal, "#ff9f1c", "rgba(255,159,28,0.22)", "rgba(255,159,28,0.02)");
+    drawSeries(ctx, w, h, statsHist.vramApp, maxVal, "#00ff66", "rgba(0,255,102,0.30)", "rgba(0,255,102,0.03)");
+    ctx.fillStyle = "rgba(255,255,255,0.6)";
+    ctx.font = "9px sans-serif";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "top";
+    ctx.fillText(fmtVram(maxVal), w - 4, 2);
+  }
+  {
+    const { ctx, w, h } = prepCanvas(el("netChart"));
+    drawChartGrid(ctx, w, h);
+    let maxNet = 4.0;
+    for (const v of statsHist.net) if (v > maxNet) maxNet = v;
+    drawSeries(ctx, w, h, statsHist.net, maxNet, "#00ff66", "rgba(0,255,102,0.34)", "rgba(0,255,102,0.03)");
+    ctx.fillStyle = "rgba(255,255,255,0.6)";
+    ctx.font = "9px sans-serif";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "top";
+    ctx.fillText(fmtNet(maxNet), w - 4, 2);
+  }
+}
+function pushStat(arr, v) {
+  arr.push(Number(v || 0));
+  if (arr.length > STATS_POINTS) arr.shift();
+}
+async function refreshStats() {
+  try {
+    const r = await fetch(location.origin + "/api/stats", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const s = await r.json();
+    pushStat(statsHist.cpu, s.cpu);
+    pushStat(statsHist.gpu, s.gpu);
+    pushStat(statsHist.vramTotal, s.totalVram);
+    pushStat(statsHist.vramApp, s.vram);
+    pushStat(statsHist.net, s.net);
+
+    el("statsRamPill").textContent = (labels.statsRam || "RAM: ") + Number(s.ram || 0).toFixed(1) + " MB";
+    el("statsVramPill").textContent = (labels.statsVram || "VRAM: ") + fmtVram(s.vram);
+    el("statsSlotsPill").textContent = "GPU: " + (s.gpuSlotsUsed || 0) + "/" + (s.gpuSlotsMax || 0) + (s.hwDecoder ? " (" + s.hwDecoder + ")" : "");
+    const gpuNamePill = el("statsGpuNamePill");
+    if (s.gpus && s.gpus.length > 0) {
+      gpuNamePill.textContent = s.gpus[0];
+      gpuNamePill.style.display = "inline-flex";
+    } else {
+      gpuNamePill.style.display = "none";
+    }
+
+    el("statCpuLabel").textContent = (labels.statsCpu || "CPU: ") + Number(s.cpu || 0).toFixed(1) + "%";
+    el("statGpuLabel").textContent = (labels.statsGpu || "GPU: ") + Number(s.gpu || 0).toFixed(1) + "%";
+    el("statVramLabel").textContent = labels.statsVram || "VRAM: ";
+    const cap = Number(s.vramCapacity || 0);
+    el("statVramTotalVal").textContent = (labels.statsTotal || "Total") + ": " + fmtVram(s.totalVram) + (cap > 0 ? " / " + fmtVram(cap) : "");
+    el("statVramAppVal").textContent = "KVision: " + fmtVram(s.vram);
+    el("statNetLabel").textContent = (labels.statsNet || "NET: ") + fmtNet(s.net);
+
+    renderStatsCharts(cap);
+  } catch (e) {
+    setOffline(true);
+  }
+}
+function openStatsModal() {
+  resetStatsHistory();
+  el("statsModal").classList.add("open");
+  refreshStats();
+  if (statsFollowupTimer) clearTimeout(statsFollowupTimer);
+  statsFollowupTimer = setTimeout(refreshStats, 350);
+  if (!statsTimer) statsTimer = setInterval(refreshStats, 1000);
+}
+function closeStatsModal() {
+  el("statsModal").classList.remove("open");
+  if (statsFollowupTimer) {
+    clearTimeout(statsFollowupTimer);
+    statsFollowupTimer = null;
+  }
+  if (statsTimer) {
+    clearInterval(statsTimer);
+    statsTimer = null;
+  }
+}
+el("openStatsBtn").addEventListener("click", openStatsModal);
+el("closeStatsBtn").addEventListener("click", closeStatsModal);
+el("statsModal").addEventListener("click", e => { if (e.target === el("statsModal")) closeStatsModal(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    if (el("gridModal").classList.contains("open")) closeGridModal();
+    if (el("statsModal").classList.contains("open")) closeStatsModal();
+  }
+});
 
 function renderGrid(g) {
   lastGridData = g;

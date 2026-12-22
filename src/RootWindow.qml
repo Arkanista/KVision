@@ -589,6 +589,19 @@ ApplicationWindow {
         Context.writeSetting("RemoteControl", "enabled", false);
     }
 
+    property bool remoteStatsActive: false
+    onRemoteStatsActiveChanged: updateSystemStatsActive()
+    function updateSystemStatsActive() {
+        SystemStats.active = statsPanel.visible || rootWindow.remoteStatsActive;
+    }
+
+    Timer {
+        id: remoteStatsLeaseTimer
+        interval: 8000
+        repeat: false
+        onTriggered: rootWindow.remoteStatsActive = false
+    }
+
     Connections {
         target: RemoteControl
         enabled: !Context.isAuxiliary
@@ -639,6 +652,13 @@ ApplicationWindow {
                     captureFrames: qsTr("LNG_00927"),
                     capturingFrames: qsTr("LNG_00928"),
                     clearFrames: qsTr("LNG_00929"),
+                    systemStats: qsTr("LNG_00208"),
+                    statsRam: qsTr("LNG_00206"),
+                    statsVram: qsTr("LNG_00205"),
+                    statsCpu: qsTr("LNG_00204"),
+                    statsGpu: qsTr("LNG_00203"),
+                    statsNet: qsTr("LNG_00202"),
+                    statsTotal: qsTr("LNG_00925"),
                     unlockChannel: qsTr("LNG_00893"),
                     channelHint: qsTr("LNG_00894"),
                     save: qsTr("LNG_00895"),
@@ -666,6 +686,24 @@ ApplicationWindow {
                     cells: []
                 });
             }
+        }
+        function onStatsRequested() {
+            rootWindow.remoteStatsActive = true;
+            remoteStatsLeaseTimer.restart();
+            VideoDecoding.refreshStats();
+            RemoteControl.setStatsStatus({
+                cpu: SystemStats.cpuUsage,
+                gpu: SystemStats.gpuUsage,
+                ram: SystemStats.ramUsage,
+                vram: SystemStats.vramUsage,
+                totalVram: SystemStats.totalVramUsage,
+                vramCapacity: SystemStats.vramCapacity,
+                net: SystemStats.netUsage,
+                gpuSlotsUsed: VideoDecoding.activeHwDecoders,
+                gpuSlotsMax: VideoDecoding.maxHwDecoders,
+                hwDecoder: VideoDecoding.hardwareDecoder || "",
+                gpus: VideoDecoding.graphicsCards || []
+            });
         }
         function onGridSnapshotsRequested(requestId) {
             var activeView = (stackLayout.currentIndex >= 0 && stackLayout.currentIndex < layoutRepeater.count)
@@ -3920,11 +3958,11 @@ ApplicationWindow {
 
         Component.onCompleted: {
             resetData();
-            SystemStats.active = visible;
+            rootWindow.updateSystemStatsActive();
         }
 
         onVisibleChanged: {
-            SystemStats.active = visible;
+            rootWindow.updateSystemStatsActive();
             if (!visible) {
                 resetData();
                 gc(); // Optionally trigger garbage collection to free memory immediately

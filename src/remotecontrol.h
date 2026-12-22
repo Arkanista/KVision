@@ -53,6 +53,7 @@ public:
     Q_INVOKABLE bool regenerateSelfSignedCert();
     Q_INVOKABLE void setStatus(const QVariantMap &status) { m_status = status; }
     Q_INVOKABLE void setGridStatus(const QVariantMap &grid) { m_gridStatus = grid; }
+    Q_INVOKABLE void setStatsStatus(const QVariantMap &stats) { m_statsStatus = stats; }
     Q_INVOKABLE void addGridSnapshot(int requestId, int cellIndex, const QImage &image);
     Q_INVOKABLE void finishGridSnapshots(int requestId);
 
@@ -62,6 +63,7 @@ signals:
     void certInfoChanged();
     void statusRequested();
     void gridRequested();
+    void statsRequested();
     void gridSnapshotsRequested(int requestId);
     void commandReceived(const QString &name, const QString &value);
 
@@ -103,6 +105,7 @@ private:
     QString m_certFingerprint;
     QVariantMap m_status;
     QVariantMap m_gridStatus;
+    QVariantMap m_statsStatus;
     QHash<QByteArray, Nonce> m_nonces;
     QHash<QString, Failures> m_failures;
     int m_connections = 0;
