@@ -125,7 +125,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Décodage vidéo matériel (GPU) en option avec commandes de fenêtre globales, par mise en page (par défaut/GPU/CPU) et auxiliaires, limites d'emplacements GPU simultanés partagés, repli automatique du processeur, badges de décodage détaillés et graphiques d'utilisation du processeur et de la VRAM sur deux lignes (système total par rapport à KVision).</translation>
+            <translation>Décodage vidéo matériel (GPU) en option avec commandes de fenêtre globales, par mise en page (par défaut/GPU/CPU) et auxiliaires, limites d'emplacements GPU simultanés partagés, repli automatique du processeur, badges de décodage détaillés et graphiques d'utilisation du processeur, du GPU et de la VRAM sur deux lignes (système total par rapport à KVision) avec prise en charge GPU intégrée (Intel i915/xe, AMD APU, mémoire GPU partagée Windows).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -141,7 +141,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Correction du blocage/plantage de l'interface utilisateur du bureau lors d'un changement de langue, d'un conflit d'instance unique lors du redémarrage à distance, de l'habillage de la version de la barre latérale des paramètres et de la persistance de la taille de la fenêtre lors des transitions plein écran/agrandissement.</translation>
+            <translation>Correction du blocage/plantage de l'interface utilisateur du bureau lors d'un changement de langue, d'un conflit d'instance unique lors du redémarrage à distance, de la lecture des statistiques du GPU /proc/&lt;pid&gt;/fdinfo intégré, de la dénomination de la disposition NVR par défaut dans le panneau Web et des outils de mise en page et de grille, de l'habillage de la version de la barre latérale des paramètres et de la persistance de la taille de la fenêtre lors des transitions plein écran/agrandissement.</translation>
         </message>
     </context>
     <context>
@@ -6109,7 +6109,7 @@ Protections de sécurité intégrées (3 couches) :
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Décodage vidéo matériel (GPU) en option avec commandes de fenêtre globales, par mise en page (par défaut/GPU/CPU) et auxiliaires, limites d'emplacements GPU simultanés partagés, repli automatique du processeur, badges de décodage détaillés et graphiques d'utilisation du processeur et de la VRAM sur deux lignes (système total par rapport à KVision).</translation>
+            <translation>Décodage vidéo matériel (GPU) en option avec commandes de fenêtre globales, par mise en page (par défaut/GPU/CPU) et auxiliaires, limites d'emplacements GPU simultanés partagés, repli automatique du processeur, badges de décodage détaillés et graphiques d'utilisation du processeur, du GPU et de la VRAM sur deux lignes (système total par rapport à KVision) avec prise en charge GPU intégrée (Intel i915/xe, AMD APU, mémoire GPU partagée Windows).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6125,7 +6125,7 @@ Protections de sécurité intégrées (3 couches) :
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Correction du blocage/plantage de l'interface utilisateur du bureau lors d'un changement de langue, d'un conflit d'instance unique lors du redémarrage à distance, de l'habillage de la version de la barre latérale des paramètres et de la persistance de la taille de la fenêtre lors des transitions plein écran/agrandissement.</translation>
+            <translation>Correction du blocage/plantage de l'interface utilisateur du bureau lors d'un changement de langue, d'un conflit d'instance unique lors du redémarrage à distance, de la lecture des statistiques du GPU /proc/&lt;pid&gt;/fdinfo intégré, de la dénomination de la disposition NVR par défaut dans le panneau Web et des outils de mise en page et de grille, de l'habillage de la version de la barre latérale des paramètres et de la persistance de la taille de la fenêtre lors des transitions plein écran/agrandissement.</translation>
         </message>
     </context>
     <context>

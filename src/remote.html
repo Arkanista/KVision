@@ -807,7 +807,17 @@
       </div>
       <div class="stat-card">
         <div class="stat-head">
-          <span id="statGpuLabel">GPU: 0.0%</span>
+          <span id="statGpuLabel">GPU:</span>
+          <div class="stat-legend">
+            <span class="stat-legend-item" style="color:#ff9f1c;">
+              <span class="swatch" style="background:#ff9f1c;"></span>
+              <span id="statGpuTotalVal">Total: 0.0%</span>
+            </span>
+            <span class="stat-legend-item" style="color:#00ff66;">
+              <span class="swatch" style="background:#00ff66;"></span>
+              <span id="statGpuAppVal">KVision: 0.0%</span>
+            </span>
+          </div>
         </div>
         <canvas class="stat-canvas" id="gpuChart"></canvas>
       </div>
@@ -853,7 +863,7 @@ let activeGridWindowId = 0;
 let capturedWindowId = -1;
 let currentMaxSlots = 8;
 const STATS_POINTS = 180;
-let statsHist = { cpuTotal: [], cpuApp: [], gpu: [], vramTotal: [], vramApp: [], net: [] };
+let statsHist = { cpuTotal: [], cpuApp: [], gpuTotal: [], gpuApp: [], vramTotal: [], vramApp: [], net: [] };
 function stripIconPrefix(s, fallback) {
   const cleaned = String(s || "").replace(/^[^\p{L}\p{N}]+/u, "").trim();
   return cleaned || fallback;
@@ -1160,9 +1170,11 @@ function render(s) {
   (s.layouts || []).forEach(l => { layoutMap[l.index] = l; });
 
   const curLayoutObj = layoutMap[s.currentLayout];
-  el("mainDot").style.background = (curLayoutObj && curLayoutObj.badgeColor) ? curLayoutObj.badgeColor : "#475569";
-  if (curLayoutObj) {
-    el("mainActiveName").textContent = curLayoutObj.name;
+  const curName = curLayoutObj ? curLayoutObj.name : (s.currentLayoutName || "");
+  const curColor = (curLayoutObj && curLayoutObj.badgeColor) ? curLayoutObj.badgeColor : (s.currentLayoutBadgeColor || "#475569");
+  el("mainDot").style.background = curName ? curColor : "#475569";
+  if (curName) {
+    el("mainActiveName").textContent = curName;
     el("mainActiveName").className = "active-name";
   } else {
     el("mainActiveName").textContent = labels.auxNoLayout || "No layout selected";
@@ -1417,7 +1429,8 @@ function resetStatsHistory() {
   statsHist = {
     cpuTotal: new Array(STATS_POINTS).fill(0),
     cpuApp: new Array(STATS_POINTS).fill(0),
-    gpu: new Array(STATS_POINTS).fill(0),
+    gpuTotal: new Array(STATS_POINTS).fill(0),
+    gpuApp: new Array(STATS_POINTS).fill(0),
     vramTotal: new Array(STATS_POINTS).fill(0),
     vramApp: new Array(STATS_POINTS).fill(0),
     net: new Array(STATS_POINTS).fill(0)
@@ -1490,7 +1503,8 @@ function renderStatsCharts(vramCap) {
   {
     const { ctx, w, h } = prepCanvas(el("gpuChart"));
     drawChartGrid(ctx, w, h);
-    drawSeries(ctx, w, h, statsHist.gpu, 100, "#00ff66", "rgba(0,255,102,0.34)", "rgba(0,255,102,0.03)");
+    drawSeries(ctx, w, h, statsHist.gpuTotal, 100, "#ff9f1c", "rgba(255,159,28,0.22)", "rgba(255,159,28,0.02)");
+    drawSeries(ctx, w, h, statsHist.gpuApp, 100, "#00ff66", "rgba(0,255,102,0.34)", "rgba(0,255,102,0.03)");
   }
   {
     const { ctx, w, h } = prepCanvas(el("vramChart"));
@@ -1532,7 +1546,8 @@ async function refreshStats() {
     const s = await r.json();
     pushStat(statsHist.cpuTotal, s.totalCpu);
     pushStat(statsHist.cpuApp, s.cpu);
-    pushStat(statsHist.gpu, s.gpu);
+    pushStat(statsHist.gpuTotal, s.totalGpu);
+    pushStat(statsHist.gpuApp, s.gpu);
     pushStat(statsHist.vramTotal, s.totalVram);
     pushStat(statsHist.vramApp, s.vram);
     pushStat(statsHist.net, s.net);
@@ -1551,7 +1566,9 @@ async function refreshStats() {
     el("statCpuLabel").textContent = labels.statsCpu || "CPU:";
     el("statCpuTotalVal").textContent = (labels.statsTotal || "Total") + ": " + Number(s.totalCpu || 0).toFixed(1) + "%";
     el("statCpuAppVal").textContent = "KVision: " + Number(s.cpu || 0).toFixed(1) + "%";
-    el("statGpuLabel").textContent = (labels.statsGpu || "GPU: ") + Number(s.gpu || 0).toFixed(1) + "%";
+    el("statGpuLabel").textContent = labels.statsGpu || "GPU:";
+    el("statGpuTotalVal").textContent = (labels.statsTotal || "Total") + ": " + Number(s.totalGpu || 0).toFixed(1) + "%";
+    el("statGpuAppVal").textContent = "KVision: " + Number(s.gpu || 0).toFixed(1) + "%";
     el("statVramLabel").textContent = labels.statsVram || "VRAM: ";
     const cap = Number(s.vramCapacity || 0);
     el("statVramTotalVal").textContent = (labels.statsTotal || "Total") + ": " + fmtVram(s.totalVram) + (cap > 0 ? " / " + fmtVram(cap) : "");

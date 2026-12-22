@@ -1,9 +1,9 @@
 3.3.0beta1
-  * Added opt-in hardware (GPU) video decoding with global, per-layout (Default/GPU/CPU), and auxiliary window settings, shared cross-process GPU slot limits, automatic CPU fallback, detailed decoding badges, and dual-line CPU and VRAM usage charts (total system vs. KVision)
+  * Added opt-in hardware (GPU) video decoding with global, per-layout (Default/GPU/CPU), and auxiliary window settings, shared cross-process GPU slot limits, automatic CPU fallback, detailed decoding badges, and dual-line CPU, GPU, and VRAM usage charts (total system vs. KVision) with integrated GPU support (Intel i915/xe, AMD APU, Windows shared GPU memory)
   * Added a global live stream quality switch (Auto / Main / Sub) for cameras set to Auto mode
   * Added a built-in, disabled-by-default HTTPS LAN Web Remote Control panel with separate sections for the main window and each auxiliary window, per-window fullscreen and live grid preview with on-demand frame capture, per-layout decoding controls, live system statistics charts, overlay/context-menu checkboxes, config export/import, update checks, and remote restart
   * Added dedicated Decoding & Quality and Remote Control tabs in Settings, plus a protected custom update channel field
-  * Fixed desktop UI freezes/crashes on language change, remote restart single-instance conflicts, auxiliary window GPU startup race, Settings sidebar version wrapping, and window size persistence across fullscreen/maximize transitions
+  * Fixed desktop UI freezes/crashes on language change, remote restart single-instance conflicts, auxiliary window GPU startup race, integrated GPU /proc/<pid>/fdinfo stats reading, default NVR layout naming in the web panel and Tools window, Settings sidebar version wrapping, and window size persistence across fullscreen/maximize transitions
 
 3.2.0
   * Added video fit / aspect ratio controls (Keep aspect ratio, Fill / Crop, Stretch) globally, per camera (with bulk toggle), and per viewport (right-click submenu and Layout & Grid Tools), plus a Reset viewports action

@@ -125,7 +125,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Optionele hardware (GPU) videodecodering met globale, per lay-out (standaard/GPU/CPU) en hulpvensterbedieningen, gedeelde gelijktijdige GPU-slotlimieten, automatische CPU-fallback, gedetailleerde decoderingsbadges en dual-line CPU- en VRAM-gebruiksgrafieken (totaal systeem vs. KVision).</translation>
+            <translation>Optionele hardware (GPU) videodecodering met globale, per lay-out (standaard/GPU/CPU) en hulpvensterbedieningen, gedeelde gelijktijdige GPU-slotlimieten, automatische CPU-fallback, gedetailleerde decoderingsbadges en dual-line CPU-, GPU- en VRAM-gebruikstabellen (totaal systeem vs. KVision) met geïntegreerde GPU-ondersteuning (Intel i915/xe, AMD APU, Windows gedeeld GPU-geheugen).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -141,7 +141,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Probleem opgelost waarbij de gebruikersinterface van het bureaublad vastloopt/crasht bij taalverandering, conflicten bij het op afstand herstarten van één exemplaar, versieverloop in de zijbalk van de instellingen en persistentie van de venstergrootte op volledig scherm/maximale overgangen.</translation>
+            <translation>Probleem opgelost dat de gebruikersinterface van de desktop vastloopt/crasht bij taalverandering, conflicten bij het op afstand herstarten van één exemplaar, geïntegreerde GPU /proc/&lt;pid&gt;/fdinfo statistieken lezen, standaard NVR-indelingsnaamgeving in het webpaneel en lay-out- en rasterhulpmiddelen, versie-inloop in de zijbalk van Instellingen en persistentie van venstergrootte over overgangen op volledig scherm/maximalisatie.</translation>
         </message>
     </context>
     <context>
@@ -6109,7 +6109,7 @@ Ingebouwde veiligheidsbeschermingen (3 lagen):
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Optionele hardware (GPU) videodecodering met globale, per lay-out (standaard/GPU/CPU) en hulpvensterbedieningen, gedeelde gelijktijdige GPU-slotlimieten, automatische CPU-fallback, gedetailleerde decoderingsbadges en dual-line CPU- en VRAM-gebruiksgrafieken (totaal systeem vs. KVision).</translation>
+            <translation>Optionele hardware (GPU) videodecodering met globale, per lay-out (standaard/GPU/CPU) en hulpvensterbedieningen, gedeelde gelijktijdige GPU-slotlimieten, automatische CPU-fallback, gedetailleerde decoderingsbadges en dual-line CPU-, GPU- en VRAM-gebruikstabellen (totaal systeem vs. KVision) met geïntegreerde GPU-ondersteuning (Intel i915/xe, AMD APU, Windows gedeeld GPU-geheugen).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6125,7 +6125,7 @@ Ingebouwde veiligheidsbeschermingen (3 lagen):
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Probleem opgelost waarbij de gebruikersinterface van het bureaublad vastloopt/crasht bij taalverandering, conflicten bij het op afstand herstarten van één exemplaar, versieverloop in de zijbalk van de instellingen en persistentie van de venstergrootte op volledig scherm/maximale overgangen.</translation>
+            <translation>Probleem opgelost dat de gebruikersinterface van de desktop vastloopt/crasht bij taalverandering, conflicten bij het op afstand herstarten van één exemplaar, geïntegreerde GPU /proc/&lt;pid&gt;/fdinfo statistieken lezen, standaard NVR-indelingsnaamgeving in het webpaneel en lay-out- en rasterhulpmiddelen, versie-inloop in de zijbalk van Instellingen en persistentie van venstergrootte over overgangen op volledig scherm/maximalisatie.</translation>
         </message>
     </context>
     <context>

@@ -157,6 +157,9 @@ ApplicationWindow {
         HikvisionISAPI.clearPtzCapabilityCache();
         NvrStatusManager.onRecordersChanged(hikvisionRecordersJson);
         Qt.callLater(rootWindow.rebuildTopBarEntries);
+        if (rootWindow.isStartupComplete) {
+            rootWindow.reportCurrentWindowLayout();
+        }
     }
     property alias viewGroupOrderJson: layoutsCollectionSettings.groupOrder
     property alias viewGroupMetaJson: layoutsCollectionSettings.groupMeta
@@ -548,7 +551,7 @@ ApplicationWindow {
         if (idx >= 0 && idx < layoutsCollectionModel.count) {
             var m = layoutsCollectionModel.get(idx);
             if (m) {
-                name = (m.name && m.name !== "") ? String(m.name) : (qsTr("LNG_00299") + " " + (idx + 1));
+                name = rootWindow.formatLayoutViewLabel(idx, m);
             }
         }
         Context.reportActiveLayout(idx, name, Context.config.fullScreen);
@@ -678,10 +681,19 @@ ApplicationWindow {
                 if (!m || !m.visible) continue;
                 layoutsList.push({
                     index: i,
-                    name: (m.name && m.name !== "") ? m.name : (qsTr("LNG_00299") + " " + (i + 1)),
+                    name: rootWindow.formatLayoutViewLabel(i, m),
                     badgeColor: (m.badgeColor && m.badgeColor !== "") ? String(m.badgeColor) : "#00f5d4",
                     videoDecodingMode: (m.videoDecodingMode ? String(m.videoDecodingMode) : "")
                 });
+            }
+            var mainCurrentLayoutName = "";
+            var mainCurrentLayoutBadgeColor = "#00f5d4";
+            if (stackLayout.currentIndex >= 0 && stackLayout.currentIndex < layoutsCollectionModel.count) {
+                var curM = layoutsCollectionModel.get(stackLayout.currentIndex);
+                if (curM) {
+                    mainCurrentLayoutName = rootWindow.formatLayoutViewLabel(stackLayout.currentIndex, curM);
+                    mainCurrentLayoutBadgeColor = (curM.badgeColor && curM.badgeColor !== "") ? String(curM.badgeColor) : "#00f5d4";
+                }
             }
             var mainGpuActive = 0;
             var auxWindows = [];
@@ -693,10 +705,18 @@ ApplicationWindow {
                     mainGpuActive = w.activeHwDecoders || 0;
                     continue;
                 }
+                var auxLayoutIdx = (w.layoutIndex !== undefined) ? w.layoutIndex : -1;
+                var auxLayoutName = w.layoutName ? String(w.layoutName) : "";
+                if (auxLayoutIdx >= 0 && auxLayoutIdx < layoutsCollectionModel.count) {
+                    var auxM = layoutsCollectionModel.get(auxLayoutIdx);
+                    if (auxM) {
+                        auxLayoutName = rootWindow.formatLayoutViewLabel(auxLayoutIdx, auxM);
+                    }
+                }
                 auxWindows.push({
                     auxId: w.auxId,
-                    layoutIndex: (w.layoutIndex !== undefined) ? w.layoutIndex : -1,
-                    layoutName: w.layoutName ? String(w.layoutName) : "",
+                    layoutIndex: auxLayoutIdx,
+                    layoutName: auxLayoutName,
                     gpuActive: w.activeHwDecoders || 0,
                     fullScreen: !!w.fullScreen
                 });
@@ -715,6 +735,8 @@ ApplicationWindow {
                 auxiliaryWindows: auxWindows,
                 mainGpuActive: mainGpuActive,
                 currentLayout: stackLayout.currentIndex,
+                currentLayoutName: mainCurrentLayoutName,
+                currentLayoutBadgeColor: mainCurrentLayoutBadgeColor,
                 streamMode: generalSettings.liveStreamMode,
                 videoDecodingMode: generalSettings.videoDecodingMode,
                 maxGpuSlots: generalSettings.maxGpuSlots,
@@ -844,6 +866,7 @@ ApplicationWindow {
                 cpu: SystemStats.cpuUsage,
                 totalCpu: SystemStats.totalCpuUsage,
                 gpu: SystemStats.gpuUsage,
+                totalGpu: SystemStats.totalGpuUsage,
                 ram: SystemStats.ramUsage,
                 vram: SystemStats.vramUsage,
                 totalVram: SystemStats.totalVramUsage,
@@ -1471,7 +1494,7 @@ ApplicationWindow {
                 if (layout.name && layout.name.trim() !== "" && layout.name.trim() !== nvrIp) {
                     return layout.name;
                 }
-                return recName;
+                return recName || nvrIp || ("NVR " + (layoutIndex + 1));
             }
             if (layout.name && layout.name.trim() !== "") {
                 return layout.name;
@@ -4144,6 +4167,7 @@ ApplicationWindow {
         property var cpuHistory: []
         property var cpuTotalHistory: []
         property var gpuHistory: []
+        property var gpuTotalHistory: []
         property var vramTotalHistory: []
         property var vramAppHistory: []
         property var netHistory: []
@@ -4161,6 +4185,7 @@ ApplicationWindow {
             statsPanel.cpuHistory = arr.slice();
             statsPanel.cpuTotalHistory = arr.slice();
             statsPanel.gpuHistory = arr.slice();
+            statsPanel.gpuTotalHistory = arr.slice();
             statsPanel.vramTotalHistory = arr.slice();
             statsPanel.vramAppHistory = arr.slice();
             statsPanel.netHistory = arr.slice();
@@ -4189,6 +4214,7 @@ ApplicationWindow {
                 var cpu = SystemStats.cpuUsage;
                 var cpuTotal = SystemStats.totalCpuUsage;
                 var gpu = SystemStats.gpuUsage;
+                var gpuTotal = SystemStats.totalGpuUsage;
                 var vramTotal = SystemStats.totalVramUsage;
                 var vramApp = SystemStats.vramUsage;
                 var net = SystemStats.netUsage;
@@ -4207,6 +4233,11 @@ ApplicationWindow {
                 newGpu.push(gpu);
                 if (newGpu.length > 360) newGpu.shift();
                 statsPanel.gpuHistory = newGpu;
+
+                var newGpuTotal = statsPanel.gpuTotalHistory.slice();
+                newGpuTotal.push(gpuTotal);
+                if (newGpuTotal.length > 360) newGpuTotal.shift();
+                statsPanel.gpuTotalHistory = newGpuTotal;
 
                 var newVramTotal = statsPanel.vramTotalHistory.slice();
                 newVramTotal.push(vramTotal);
@@ -4423,11 +4454,47 @@ ApplicationWindow {
                 }
             }
 
-            Text {
-                text: qsTr("LNG_00203") + SystemStats.gpuUsage.toFixed(1) + "%"
-                color: "#00ff66"
-                font.pixelSize: 11
-                font.bold: true
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 8
+
+                Text {
+                    text: qsTr("LNG_00203")
+                    color: "#00ff66"
+                    font.pixelSize: 11
+                    font.bold: true
+                }
+
+                Item { Layout.fillWidth: true }
+
+                Rectangle {
+                    width: 7
+                    height: 7
+                    radius: 3.5
+                    color: "#ff9f1c"
+                }
+
+                Text {
+                    text: qsTr("LNG_00925") + ": " + SystemStats.totalGpuUsage.toFixed(1) + "%"
+                    color: "#ff9f1c"
+                    font.pixelSize: 10
+                    font.bold: true
+                }
+
+                Rectangle {
+                    width: 7
+                    height: 7
+                    radius: 3.5
+                    color: "#00ff66"
+                    Layout.leftMargin: 6
+                }
+
+                Text {
+                    text: "KVision: " + SystemStats.gpuUsage.toFixed(1) + "%"
+                    color: "#00ff66"
+                    font.pixelSize: 10
+                    font.bold: true
+                }
             }
 
             Canvas {
@@ -4466,42 +4533,44 @@ ApplicationWindow {
                     }
                     ctx.stroke();
 
-                    // Draw GPU line & fill
-                    if (statsPanel.gpuHistory && statsPanel.gpuHistory.length > 1) {
+                    function drawGpuSeries(series, strokeColor, gradTop, gradBottom) {
+                        if (!series || series.length <= 1) return;
                         var step = width / (360 - 1);
-                        var startX = width - (statsPanel.gpuHistory.length - 1) * step;
+                        var startX = width - (series.length - 1) * step;
 
-                        // 1. Draw gradient area under the curve
                         ctx.beginPath();
                         ctx.moveTo(startX, height);
-                        for (var i = 0; i < statsPanel.gpuHistory.length; i++) {
+                        for (var i = 0; i < series.length; i++) {
                             var x = startX + i * step;
-                            var yVal = height - (statsPanel.gpuHistory[i] / 100.0) * height;
+                            var yVal = height - (series[i] / 100.0) * height;
                             yVal = Math.max(1, Math.min(height - 1, yVal));
                             ctx.lineTo(x, yVal);
                         }
                         ctx.lineTo(width, height);
                         ctx.closePath();
-                        
+
                         var gradient = ctx.createLinearGradient(0, 0, 0, height);
-                        gradient.addColorStop(0, "rgba(0, 255, 102, 0.35)");
-                        gradient.addColorStop(1, "rgba(0, 255, 102, 0.03)");
+                        gradient.addColorStop(0, gradTop);
+                        gradient.addColorStop(1, gradBottom);
                         ctx.fillStyle = gradient;
                         ctx.fill();
 
-                        // 2. Stroke graph line on top
                         ctx.beginPath();
-                        ctx.strokeStyle = "#00ff66";
-                        ctx.lineWidth = 1.8; // thicker line for visibility
-                        ctx.moveTo(startX, height - (statsPanel.gpuHistory[0] / 100.0) * height);
-                        for (var i = 1; i < statsPanel.gpuHistory.length; i++) {
-                            var x = startX + i * step;
-                            var yVal = height - (statsPanel.gpuHistory[i] / 100.0) * height;
-                            yVal = Math.max(1, Math.min(height - 1, yVal));
-                            ctx.lineTo(x, yVal);
+                        ctx.strokeStyle = strokeColor;
+                        ctx.lineWidth = 1.8;
+                        ctx.moveTo(startX, Math.max(1, Math.min(height - 1, height - (series[0] / 100.0) * height)));
+                        for (var j = 1; j < series.length; j++) {
+                            var xj = startX + j * step;
+                            var yj = height - (series[j] / 100.0) * height;
+                            yj = Math.max(1, Math.min(height - 1, yj));
+                            ctx.lineTo(xj, yj);
                         }
                         ctx.stroke();
                     }
+
+                    // Global system GPU (orange) behind KVision GPU (green)
+                    drawGpuSeries(statsPanel.gpuTotalHistory, "#ff9f1c", "rgba(255, 159, 28, 0.22)", "rgba(255, 159, 28, 0.02)");
+                    drawGpuSeries(statsPanel.gpuHistory, "#00ff66", "rgba(0, 255, 102, 0.35)", "rgba(0, 255, 102, 0.03)");
                 }
             }
 

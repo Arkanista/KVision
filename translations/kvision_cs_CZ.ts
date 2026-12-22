@@ -125,7 +125,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Volitelné hardwarové dekódování videa (GPU) s globálním, podle rozvržení (Výchozí/GPU/CPU) a pomocným ovládáním oken, sdílené limity slotů pro souběžné GPU, automatický záložní procesor, podrobné odznaky dekódování a dvouřádkové grafy využití CPU a VRAM (celkový systém vs. KVision).</translation>
+            <translation>Volitelné hardwarové dekódování videa (GPU) s globálním, podle rozvržení (výchozí/GPU/CPU) a pomocnými ovládacími prvky okna, sdílené limity souběžných slotů GPU, automatický záložní procesor, podrobné odznaky dekódování a dvouřádkové grafy využití CPU, GPU a VRAM (celkový systém vs. KVision) s integrovanou podporou GPU (Intel i915, sdílená paměť GPU, Windows, xe).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -141,7 +141,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Opraveno zamrzání/selhání uživatelského rozhraní pracovní plochy při změně jazyka, konflikt jedné instance vzdáleného restartu, zalamování verzí postranního panelu Nastavení a přetrvávání velikosti okna přes celou obrazovku/maximalizace přechodů.</translation>
+            <translation>Opraveno zamrzání/selhání uživatelského rozhraní desktopu při změně jazyka, konflikt při vzdáleném restartu v jedné instanci, integrované čtení statistik GPU /proc/&lt;pid&gt;/fdinfo, výchozí pojmenování rozvržení NVR na webovém panelu a nástrojích pro rozložení a mřížku, zalamování verzí postranního panelu Nastavení a zachování velikosti okna přes přechody na celou obrazovku/maximalizace.</translation>
         </message>
     </context>
     <context>
@@ -6109,7 +6109,7 @@ Vestavěné bezpečnostní ochrany (3 vrstvy):
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Volitelné hardwarové dekódování videa (GPU) s globálním, podle rozvržení (Výchozí/GPU/CPU) a pomocným ovládáním oken, sdílené limity slotů pro souběžné GPU, automatický záložní procesor, podrobné odznaky dekódování a dvouřádkové grafy využití CPU a VRAM (celkový systém vs. KVision).</translation>
+            <translation>Volitelné hardwarové dekódování videa (GPU) s globálním, podle rozvržení (výchozí/GPU/CPU) a pomocnými ovládacími prvky okna, sdílené limity souběžných slotů GPU, automatický záložní procesor, podrobné odznaky dekódování a dvouřádkové grafy využití CPU, GPU a VRAM (celkový systém vs. KVision) s integrovanou podporou GPU (Intel i915, sdílená paměť GPU, Windows, xe).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6125,7 +6125,7 @@ Vestavěné bezpečnostní ochrany (3 vrstvy):
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Opraveno zamrzání/selhání uživatelského rozhraní pracovní plochy při změně jazyka, konflikt jedné instance vzdáleného restartu, zalamování verzí postranního panelu Nastavení a přetrvávání velikosti okna přes celou obrazovku/maximalizace přechodů.</translation>
+            <translation>Opraveno zamrzání/selhání uživatelského rozhraní desktopu při změně jazyka, konflikt při vzdáleném restartu v jedné instanci, integrované čtení statistik GPU /proc/&lt;pid&gt;/fdinfo, výchozí pojmenování rozvržení NVR na webovém panelu a nástrojích pro rozložení a mřížku, zalamování verzí postranního panelu Nastavení a zachování velikosti okna přes přechody na celou obrazovku/maximalizace.</translation>
         </message>
     </context>
     <context>

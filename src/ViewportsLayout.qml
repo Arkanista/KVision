@@ -102,8 +102,21 @@ FocusScope {
                 });
             }
         }
+        var resolvedLayoutName = (root.model && root.model.name) ? String(root.model.name) : "";
+        if (root.model && typeof rootWindow !== "undefined" && rootWindow && rootWindow.formatLayoutViewLabel) {
+            var foundIdx = -1;
+            if (typeof layoutsCollectionModel !== "undefined" && layoutsCollectionModel) {
+                for (var li = 0; li < layoutsCollectionModel.count; ++li) {
+                    if (layoutsCollectionModel.get(li) === root.model) {
+                        foundIdx = li;
+                        break;
+                    }
+                }
+            }
+            resolvedLayoutName = rootWindow.formatLayoutViewLabel(foundIdx, root.model);
+        }
         return {
-            layoutName: (root.model && root.model.name) ? String(root.model.name) : "",
+            layoutName: resolvedLayoutName,
             columns: cols,
             rows: rows,
             videoDecodingMode: (root.model && root.model.videoDecodingMode) ? String(root.model.videoDecodingMode) : "",

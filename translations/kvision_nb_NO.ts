@@ -125,7 +125,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Valgfri maskinvare (GPU) videodekoding med global, per-layout (Standard/GPU/CPU) og ekstra vinduskontroller, delte samtidige GPU-sporgrenser, automatisk CPU-reservering, detaljerte dekodingsmerker og dual-line CPU- og VRAM-bruksdiagrammer (totalt system vs. KVision).</translation>
+            <translation>Valgfri maskinvare (GPU) videodekoding med global, per-layout (Standard/GPU/CPU) og ekstra vinduskontroller, delte samtidige GPU-sporgrenser, automatisk CPU-reservering, detaljerte dekodingsmerker og dual-line CPU-, GPU- og VRAM-bruksdiagrammer (totalt system vs. KVision) med integrert GPUd AMD, Windows-støtte (Intele AMD, Windows). GPU-minne).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -141,7 +141,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Fikset skrivebordsgrensesnittet fryser/krasjer ved språkendring, ekstern omstart av enkeltforekomstkonflikt, innpakning av sidefeltversjon for Innstillinger og vedvarende vindusstørrelse på tvers av fullskjerms-/maksimeringsoverganger.</translation>
+            <translation>Fikset skrivebordsgrensesnittet fryser/krasjer ved språkendring, ekstern omstart av enkeltforekomstkonflikt, integrert GPU /proc/&lt;pid&gt;/fdinfo-statistikklesing, standard NVR-layoutnavn i nettpanelet og layout- og rutenettverktøy, innpakning av sidefeltversjon for innstillinger og vedvarende vindusstørrelse på tvers av fullskjerms-/maksimeringsoverganger.</translation>
         </message>
     </context>
     <context>
@@ -6109,7 +6109,7 @@ Innebygd sikkerhetsbeskyttelse (3 lag):
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Valgfri maskinvare (GPU) videodekoding med global, per-layout (Standard/GPU/CPU) og ekstra vinduskontroller, delte samtidige GPU-sporgrenser, automatisk CPU-reservering, detaljerte dekodingsmerker og dual-line CPU- og VRAM-bruksdiagrammer (totalt system vs. KVision).</translation>
+            <translation>Valgfri maskinvare (GPU) videodekoding med global, per-layout (Standard/GPU/CPU) og ekstra vinduskontroller, delte samtidige GPU-sporgrenser, automatisk CPU-reservering, detaljerte dekodingsmerker og dual-line CPU-, GPU- og VRAM-bruksdiagrammer (totalt system vs. KVision) med integrert GPUd AMD, Windows-støtte (Intele AMD, Windows). GPU-minne).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6125,7 +6125,7 @@ Innebygd sikkerhetsbeskyttelse (3 lag):
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Fikset skrivebordsgrensesnittet fryser/krasjer ved språkendring, ekstern omstart av enkeltforekomstkonflikt, innpakning av sidefeltversjon for Innstillinger og vedvarende vindusstørrelse på tvers av fullskjerms-/maksimeringsoverganger.</translation>
+            <translation>Fikset skrivebordsgrensesnittet fryser/krasjer ved språkendring, ekstern omstart av enkeltforekomstkonflikt, integrert GPU /proc/&lt;pid&gt;/fdinfo-statistikklesing, standard NVR-layoutnavn i nettpanelet og layout- og rutenettverktøy, innpakning av sidefeltversjon for innstillinger og vedvarende vindusstørrelse på tvers av fullskjerms-/maksimeringsoverganger.</translation>
         </message>
     </context>
     <context>

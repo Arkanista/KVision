@@ -125,7 +125,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Valinnainen laitteiston (GPU) videodekoodaus globaaleilla, asettelukohtaisilla (oletus/GPU/CPU) ja apuikkunasäätimillä, jaetuilla samanaikaisten GPU-paikkojen rajoituksilla, automaattisella prosessorin varauksella, yksityiskohtaisella dekoodausmerkillä ja kaksirivisillä suorittimen ja VRAM:n käyttökaavioilla (koko järjestelmä vs. KVision).</translation>
+            <translation>Valinnainen laitteisto (GPU) videodekoodaus maailmanlaajuisilla, asettelukohtaisilla (oletus/GPU/CPU) ja apuikkunasäätimillä, jaetuilla samanaikaisten GPU-paikkojen rajoituksilla, automaattisella prosessorin varauksella, yksityiskohtaisella dekoodausmerkillä ja kaksirivisillä prosessorin, grafiikkasuorittimen ja VRAM-käyttökaavioilla (koko järjestelmä vs. KVision) integroidulla GPU9:n, APUMD:n (/Intel) kanssa integroidulla GPU9:n, A5:n tuella GPU-muisti).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -141,7 +141,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Korjattu työpöydän käyttöliittymä jumittuu/kaatuu kielen vaihdon yhteydessä, etäkäynnistyksen yhden esiintymän ristiriita, Asetukset-sivupalkin version rivittäminen ja ikkunan koon pysyminen koko näytön/maksimoinnin aikana.</translation>
+            <translation>Korjattu työpöydän käyttöliittymä jumiutuu/kaatuu kielen vaihdon yhteydessä, etäkäynnistyksen yksittäistapausristiriita, integroitu GPU /proc/&lt;pid&gt;/fdinfo tilastojen lukeminen, oletusarvoinen NVR-asettelun nimeäminen verkkopaneelissa ja Layout &amp; Grid Tools -työkaluissa, Asetukset-sivupalkin version kääre ja ikkunan koon pysyvyys koko näytössä / maksimoi siirtymät.</translation>
         </message>
     </context>
     <context>
@@ -6109,7 +6109,7 @@ Sisäänrakennetut turvasuojat (3 kerrosta):
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Valinnainen laitteiston (GPU) videodekoodaus globaaleilla, asettelukohtaisilla (oletus/GPU/CPU) ja apuikkunasäätimillä, jaetuilla samanaikaisten GPU-paikkojen rajoituksilla, automaattisella prosessorin varauksella, yksityiskohtaisella dekoodausmerkillä ja kaksirivisillä suorittimen ja VRAM:n käyttökaavioilla (koko järjestelmä vs. KVision).</translation>
+            <translation>Valinnainen laitteisto (GPU) videodekoodaus maailmanlaajuisilla, asettelukohtaisilla (oletus/GPU/CPU) ja apuikkunasäätimillä, jaetuilla samanaikaisten GPU-paikkojen rajoituksilla, automaattisella prosessorin varauksella, yksityiskohtaisella dekoodausmerkillä ja kaksirivisillä prosessorin, grafiikkasuorittimen ja VRAM-käyttökaavioilla (koko järjestelmä vs. KVision) integroidulla GPU9:n, APUMD:n (/Intel) kanssa integroidulla GPU9:n, A5:n tuella GPU-muisti).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6125,7 +6125,7 @@ Sisäänrakennetut turvasuojat (3 kerrosta):
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Korjattu työpöydän käyttöliittymä jumittuu/kaatuu kielen vaihdon yhteydessä, etäkäynnistyksen yhden esiintymän ristiriita, Asetukset-sivupalkin version rivittäminen ja ikkunan koon pysyminen koko näytön/maksimoinnin aikana.</translation>
+            <translation>Korjattu työpöydän käyttöliittymä jumiutuu/kaatuu kielen vaihdon yhteydessä, etäkäynnistyksen yksittäistapausristiriita, integroitu GPU /proc/&lt;pid&gt;/fdinfo tilastojen lukeminen, oletusarvoinen NVR-asettelun nimeäminen verkkopaneelissa ja Layout &amp; Grid Tools -työkaluissa, Asetukset-sivupalkin version kääre ja ikkunan koon pysyvyys koko näytössä / maksimoi siirtymät.</translation>
         </message>
     </context>
     <context>

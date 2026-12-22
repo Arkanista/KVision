@@ -125,7 +125,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Valfri hårdvara (GPU) videoavkodning med global, per-layout (Standard/GPU/CPU) och extra fönsterkontroller, delade samtidiga GPU-platsgränser, automatisk CPU reserv, detaljerade avkodningsmärken och dubbla linjer CPU och VRAM användningsdiagram (totalt system kontra KVision).</translation>
+            <translation>Valfri hårdvara (GPU) videoavkodning med globala, per-layout (Standard/GPU/CPU) och extra fönsterkontroller, delade samtidiga GPU-kortplatsgränser, automatisk CPU reserv, detaljerade avkodningsmärken och dual-line CPU, GPU och VRAM användningsdiagram (totalt system kontra KVision) med integrerat GPUd AMD, Windows-stöd (Intele Share AMD, Windows) GPU-minne).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -141,7 +141,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Fixat skrivbordsgränssnittet fryser/kraschar vid språkbyte, fjärrstart av en instanskonflikt, inställningar för sidofältsversioner och fönsterstorleksbeständighet över helskärms-/maximeringsövergångar.</translation>
+            <translation>Fast skrivbordsgränssnitt fryser/kraschar vid språkändring, fjärrstart av en instans konflikt, integrerad GPU /proc/&lt;pid&gt;/fdinfo statistikläsning, namngivning av standard NVR-layout i webbpanelen och Layout &amp; Grid Tools, Inställningars sidofältsversioner och fönsterstorleksbeständighet över helskärms-/maximera övergångar.</translation>
         </message>
     </context>
     <context>
@@ -6109,7 +6109,7 @@ Inbyggda säkerhetsskydd (3 lager):
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Valfri hårdvara (GPU) videoavkodning med global, per-layout (Standard/GPU/CPU) och extra fönsterkontroller, delade samtidiga GPU-platsgränser, automatisk CPU reserv, detaljerade avkodningsmärken och dubbla linjer CPU och VRAM användningsdiagram (totalt system kontra KVision).</translation>
+            <translation>Valfri hårdvara (GPU) videoavkodning med globala, per-layout (Standard/GPU/CPU) och extra fönsterkontroller, delade samtidiga GPU-kortplatsgränser, automatisk CPU reserv, detaljerade avkodningsmärken och dual-line CPU, GPU och VRAM användningsdiagram (totalt system kontra KVision) med integrerat GPUd AMD, Windows-stöd (Intele Share AMD, Windows) GPU-minne).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6125,7 +6125,7 @@ Inbyggda säkerhetsskydd (3 lager):
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Fixat skrivbordsgränssnittet fryser/kraschar vid språkbyte, fjärrstart av en instanskonflikt, inställningar för sidofältsversioner och fönsterstorleksbeständighet över helskärms-/maximeringsövergångar.</translation>
+            <translation>Fast skrivbordsgränssnitt fryser/kraschar vid språkändring, fjärrstart av en instans konflikt, integrerad GPU /proc/&lt;pid&gt;/fdinfo statistikläsning, namngivning av standard NVR-layout i webbpanelen och Layout &amp; Grid Tools, Inställningars sidofältsversioner och fönsterstorleksbeständighet över helskärms-/maximera övergångar.</translation>
         </message>
     </context>
     <context>

@@ -28,6 +28,7 @@ typedef void* nvmlDevice_t;
 typedef enum nvmlReturn_enum {
     NVML_SUCCESS = 0,
     NVML_ERROR_NOT_SUPPORTED = 3,
+    NVML_ERROR_NOT_FOUND = 6,
 } nvmlReturn_t;
 
 typedef struct nvmlUtilization_st {
@@ -267,7 +268,7 @@ struct StatsWorker::WinPdhContext {
         return true;
     }
 
-    bool queryProcessGpuAndVram(qint64 targetPid, double &gpuOut, double &vramOut, double &totalVramOut) {
+    bool queryProcessGpuAndVram(qint64 targetPid, double &gpuOut, double &totalGpuOut, double &vramOut, double &totalVramOut) {
         if (!ensureInitialized()) return false;
         if (PdhCollectQueryData(query) != 0) return false;
 
@@ -282,18 +283,36 @@ struct StatsWorker::WinPdhContext {
                 QByteArray buf(static_cast<int>(bufSize), 0);
                 auto *items = reinterpret_cast<KvPdhFmtCounterValueItemW *>(buf.data());
                 if (PdhGetFormattedCounterArrayW(gpuEngineCounter, KV_PDH_FMT_DOUBLE, &bufSize, &itemCount, items) == 0) {
+                    static const QRegularExpression pidPrefixRe(QStringLiteral("^pid_\\d+_"), QRegularExpression::CaseInsensitiveOption);
                     double sumGpu = 0.0;
+                    QHash<QString, double> engineBucketSums;
                     for (DWORD i = 0; i < itemCount; ++i) {
                         if (items[i].szName && items[i].FmtValue.CStatus == 0) {
                             QString name = QString::fromWCharArray(items[i].szName);
+                            const double val = items[i].FmtValue.doubleValue;
+                            if (val > 0.0) {
+                                QString bucket = name.toLower();
+                                bucket.remove(pidPrefixRe);
+                                engineBucketSums[bucket] += val;
+                                gotAny = true;
+                            }
                             if (name.contains(pidPrefix, Qt::CaseInsensitive)) {
-                                sumGpu += items[i].FmtValue.doubleValue;
+                                sumGpu += val;
                                 gotAny = true;
                             }
                         }
                     }
                     if (sumGpu > 100.0) sumGpu = 100.0;
                     gpuOut = sumGpu;
+
+                    double maxBucket = 0.0;
+                    for (auto it = engineBucketSums.constBegin(); it != engineBucketSums.constEnd(); ++it) {
+                        if (it.value() > maxBucket) {
+                            maxBucket = it.value();
+                        }
+                    }
+                    if (maxBucket > 100.0) maxBucket = 100.0;
+                    totalGpuOut = maxBucket;
                 }
             }
         }
@@ -360,6 +379,7 @@ StatsWorker::StatsWorker(QObject *parent)
 {
     m_netTimer.start();
     m_gpuTimer.start();
+    m_sysGpuTimer.start();
     m_nvml = new NvmlContext();
 #ifdef _WIN32
     m_winPdh = new WinPdhContext();
@@ -405,18 +425,20 @@ void StatsWorker::doWork()
     double totalCpu = 0.0;
     double ram = 0.0;
     double gpu = 0.0;
+    double totalGpu = 0.0;
     double vram = 0.0;
     double totalVram = 0.0;
     double vramCapacity = 0.0;
     double net = 0.0;
 
     calculateCpuAndRam(pids, cpu, totalCpu, ram);
-    calculateGpuAndVram(targetPids, gpu, vram, totalVram, vramCapacity);
+    calculateGpuAndVram(targetPids, gpu, totalGpu, vram, totalVram, vramCapacity);
     calculateNetUsage(targetPids, net);
 
     m_lastCpu = cpu;
     m_lastTotalCpu = totalCpu;
     m_lastGpu = gpu;
+    m_lastTotalGpu = totalGpu;
     m_lastRam = ram;
     m_lastVram = vram;
     m_lastTotalVram = totalVram;
@@ -424,13 +446,13 @@ void StatsWorker::doWork()
     m_lastNet = net;
 
     if (active) {
-        emit workDone(cpu, totalCpu, gpu, ram, vram, totalVram, vramCapacity, net);
+        emit workDone(cpu, totalCpu, gpu, totalGpu, ram, vram, totalVram, vramCapacity, net);
     }
 }
 
 void StatsWorker::emitLatest()
 {
-    emit workDone(m_lastCpu, m_lastTotalCpu, m_lastGpu, m_lastRam, m_lastVram, m_lastTotalVram, m_lastVramCapacity, m_lastNet);
+    emit workDone(m_lastCpu, m_lastTotalCpu, m_lastGpu, m_lastTotalGpu, m_lastRam, m_lastVram, m_lastTotalVram, m_lastVramCapacity, m_lastNet);
 }
 
 SystemStats::SystemStats(QObject *parent)
@@ -458,11 +480,12 @@ SystemStats::~SystemStats()
     m_workerThread->wait();
 }
 
-void SystemStats::onWorkDone(double cpu, double totalCpu, double gpu, double ram, double vram, double totalVram, double vramCapacity, double net)
+void SystemStats::onWorkDone(double cpu, double totalCpu, double gpu, double totalGpu, double ram, double vram, double totalVram, double vramCapacity, double net)
 {
     m_cpuUsage = cpu;
     m_totalCpuUsage = totalCpu;
     m_gpuUsage = gpu;
+    m_totalGpuUsage = totalGpu;
     m_ramUsage = ram;
     m_vramUsage = vram;
     m_totalVramUsage = totalVram;
@@ -490,6 +513,7 @@ void SystemStats::setActive(bool active)
         m_cpuUsage = 0.0;
         m_totalCpuUsage = 0.0;
         m_gpuUsage = 0.0;
+        m_totalGpuUsage = 0.0;
         m_ramUsage = 0.0;
         m_vramUsage = 0.0;
         m_totalVramUsage = 0.0;
@@ -1053,9 +1077,10 @@ static void scanPidDrmFdInfo(qint64 pid,
 }
 #endif
 
-void StatsWorker::calculateGpuAndVram(const QVector<qint64> &pids, double &gpu, double &vram, double &totalVram, double &vramCapacity)
+void StatsWorker::calculateGpuAndVram(const QVector<qint64> &pids, double &gpu, double &totalGpu, double &vram, double &totalVram, double &vramCapacity)
 {
     gpu = 0.0;
+    totalGpu = 0.0;
     vram = 0.0;
     totalVram = 0.0;
     vramCapacity = 0.0;
@@ -1067,13 +1092,16 @@ void StatsWorker::calculateGpuAndVram(const QVector<qint64> &pids, double &gpu, 
         shmDir = QDir::tempPath();
     }
 
-    // Step A: Calculate OWN GPU and VRAM plus system-wide VRAM
+    // Step A: Calculate OWN GPU and VRAM plus system-wide GPU and VRAM
     double ownGpu = 0.0;
+    double sysTotalGpu = 0.0;
     double ownVram = 0.0;
     double sysTotalVram = 0.0;
     double vramCap = 0.0;
+    bool processUtilApiSupported = false;
+    bool hasSelfDrmClients = false;
 
-    // 1. Try Nvidia NVML first for selfPid and total memory info
+    // 1. Try Nvidia NVML first for selfPid and total memory/utilization info
     if (m_nvml && m_nvml->ensureInitialized()) {
         unsigned int devCount = 0;
         if (m_nvml->nvmlDeviceGetCount(&devCount) == NVML_SUCCESS && devCount > 0) {
@@ -1084,6 +1112,17 @@ void StatsWorker::calculateGpuAndVram(const QVector<qint64> &pids, double &gpu, 
             for (unsigned int i = 0; i < devCount; ++i) {
                 nvmlDevice_t device = nullptr;
                 if (m_nvml->nvmlDeviceGetHandleByIndex(i, &device) != NVML_SUCCESS) continue;
+
+                // Total device GPU utilization
+                if (m_nvml->nvmlDeviceGetUtilizationRates) {
+                    nvmlUtilization_t utilization;
+                    std::memset(&utilization, 0, sizeof(utilization));
+                    if (m_nvml->nvmlDeviceGetUtilizationRates(device, &utilization) == NVML_SUCCESS) {
+                        if (static_cast<double>(utilization.gpu) > sysTotalGpu) {
+                            sysTotalGpu = static_cast<double>(utilization.gpu);
+                        }
+                    }
+                }
 
                 // Total device VRAM (used / capacity)
                 if (m_nvml->nvmlDeviceGetMemoryInfo) {
@@ -1126,7 +1165,11 @@ void StatsWorker::calculateGpuAndVram(const QVector<qint64> &pids, double &gpu, 
                 if (m_nvml->nvmlDeviceGetProcessUtilization) {
                     unsigned int sampleCount = 128;
                     nvmlProcessUtilizationSample_t samples[128];
-                    if (m_nvml->nvmlDeviceGetProcessUtilization(device, samples, &sampleCount, 0) == NVML_SUCCESS) {
+                    nvmlReturn_t ret = m_nvml->nvmlDeviceGetProcessUtilization(device, samples, &sampleCount, 0);
+                    if (ret == NVML_SUCCESS || ret == NVML_ERROR_NOT_FOUND) {
+                        processUtilApiSupported = true;
+                    }
+                    if (ret == NVML_SUCCESS) {
                         double devGpuSum = 0.0;
                         int selfSamplesCount = 0;
                         for (unsigned int s = 0; s < sampleCount; ++s) {
@@ -1154,13 +1197,17 @@ void StatsWorker::calculateGpuAndVram(const QVector<qint64> &pids, double &gpu, 
 
 #ifdef _WIN32
     // 2. Try Windows PDH (GPU Engine & GPU Process/Adapter Memory) for NVIDIA, AMD, and Intel on Windows
-    if ((ownGpu <= 0.0 || ownVram <= 0.0 || sysTotalVram <= 0.0) && m_winPdh) {
+    if ((ownGpu <= 0.0 || sysTotalGpu <= 0.0 || ownVram <= 0.0 || sysTotalVram <= 0.0) && m_winPdh) {
         double pdhGpu = 0.0;
+        double pdhTotalGpu = 0.0;
         double pdhVram = 0.0;
         double pdhTotalVram = 0.0;
-        if (m_winPdh->queryProcessGpuAndVram(selfPid, pdhGpu, pdhVram, pdhTotalVram)) {
+        if (m_winPdh->queryProcessGpuAndVram(selfPid, pdhGpu, pdhTotalGpu, pdhVram, pdhTotalVram)) {
             if (ownGpu <= 0.0 && pdhGpu > 0.0) {
                 ownGpu = pdhGpu;
+            }
+            if (sysTotalGpu <= 0.0 && pdhTotalGpu > 0.0) {
+                sysTotalGpu = pdhTotalGpu;
             }
             if (ownVram <= 0.0 && pdhVram > 0.0) {
                 ownVram = pdhVram;
@@ -1198,6 +1245,7 @@ void StatsWorker::calculateGpuAndVram(const QVector<qint64> &pids, double &gpu, 
         m_prevDrmCycleStats = nextDrmCycleStats;
 
         if (!selfSeenClients.isEmpty()) {
+            hasSelfDrmClients = true;
             if (ownVram <= 0.0) {
                 ownVram = drmVramSum;
             }
@@ -1216,23 +1264,14 @@ void StatsWorker::calculateGpuAndVram(const QVector<qint64> &pids, double &gpu, 
     }
 #endif
 
-    // 3. Try System-wide NVML Fallback (if we are Nvidia but have no process stats)
-    if (ownGpu <= 0.0 && m_nvml && m_nvml->initialized) {
-        unsigned int devCount = 0;
-        if (m_nvml->nvmlDeviceGetCount(&devCount) == NVML_SUCCESS && devCount > 0) {
-            nvmlDevice_t device = nullptr;
-            if (m_nvml->nvmlDeviceGetHandleByIndex(0, &device) == NVML_SUCCESS) {
-                nvmlUtilization_t utilization;
-                if (m_nvml->nvmlDeviceGetUtilizationRates(device, &utilization) == NVML_SUCCESS) {
-                    ownGpu = utilization.gpu;
-                }
-            }
-        }
+    // 3. Fallback to system-wide NVML only when per-process utilization API is unavailable
+    if (ownGpu <= 0.0 && !processUtilApiSupported && sysTotalGpu > 0.0) {
+        ownGpu = sysTotalGpu;
     }
 
 #ifndef _WIN32
     // 4. Try AMD/Intel System-wide sysfs fallback (GPU busy + total VRAM used/capacity)
-    if (ownGpu <= 0.0 || sysTotalVram <= 0.0) {
+    if (sysTotalGpu <= 0.0 || sysTotalVram <= 0.0) {
         QDir drmDir("/sys/class/drm");
         const QStringList cards = drmDir.entryList(QStringList() << "card*", QDir::Dirs | QDir::NoDotAndDotDot);
         auto readSysfsBytesMb = [](const QString &path) -> double {
@@ -1245,15 +1284,19 @@ void StatsWorker::calculateGpuAndVram(const QVector<qint64> &pids, double &gpu, 
         };
         double sysfsUsedSum = 0.0;
         double sysfsCapSum = 0.0;
+        double sysfsMaxGpu = 0.0;
         for (const QString &card : cards) {
             if (card.contains('-')) continue;
             const QString devPath = drmDir.absoluteFilePath(card + "/device");
-            if (ownGpu <= 0.0) {
+            if (sysTotalGpu <= 0.0) {
                 QFile amdGpuBusy(devPath + "/gpu_busy_percent");
                 if (amdGpuBusy.exists() && amdGpuBusy.open(QIODevice::ReadOnly)) {
                     QTextStream stream(&amdGpuBusy);
-                    ownGpu = stream.readAll().trimmed().toDouble();
+                    const double busy = stream.readAll().trimmed().toDouble();
                     amdGpuBusy.close();
+                    if (busy > sysfsMaxGpu) {
+                        sysfsMaxGpu = busy;
+                    }
                 }
             }
             if (sysTotalVram <= 0.0) {
@@ -1271,6 +1314,12 @@ void StatsWorker::calculateGpuAndVram(const QVector<qint64> &pids, double &gpu, 
                 sysfsCapSum += capMb;
             }
         }
+        if (sysTotalGpu <= 0.0 && sysfsMaxGpu > 0.0) {
+            sysTotalGpu = sysfsMaxGpu;
+            if (ownGpu <= 0.0 && !hasSelfDrmClients) {
+                ownGpu = sysTotalGpu;
+            }
+        }
         if (sysTotalVram <= 0.0 && sysfsUsedSum > 0.0) {
             sysTotalVram = sysfsUsedSum;
         }
@@ -1279,8 +1328,8 @@ void StatsWorker::calculateGpuAndVram(const QVector<qint64> &pids, double &gpu, 
         }
     }
 
-    // 4b. System-wide iGPU DRM memory fallback across current user's DRM clients
-    if (sysTotalVram <= 0.0 && m_uiActive.load(std::memory_order_relaxed)) {
+    // 4b. System-wide iGPU DRM memory & utilization fallback across current user's DRM clients
+    if ((sysTotalVram <= 0.0 || sysTotalGpu <= 0.0) && m_uiActive.load(std::memory_order_relaxed)) {
         if (m_drmPidCacheTicks <= 0) {
             QVector<qint64> drmPids;
             QDir procDir("/proc");
@@ -1314,23 +1363,42 @@ void StatsWorker::calculateGpuAndVram(const QVector<qint64> &pids, double &gpu, 
         for (qint64 pid : m_cachedDrmPids) combinedPids.insert(pid);
         for (qint64 pid : pids) combinedPids.insert(pid);
 
+        const bool needSysGpu = (sysTotalGpu <= 0.0);
         QSet<QString> sysSeenClients;
         double sysDrmMemSum = 0.0;
-        qint64 unusedEngineDeltaNs = 0;
-        double unusedCycleUtilPct = 0.0;
+        qint64 sysEngineDeltaNs = 0;
+        double sysCycleUtilPct = 0.0;
+        QHash<QString, qint64> nextSysDrmEngineTimes;
+        QHash<QString, DrmCycleSample> nextSysDrmCycleStats;
         for (qint64 pid : combinedPids) {
             scanPidDrmFdInfo(pid,
                              sysSeenClients,
                              sysDrmMemSum,
-                             false,
-                             nullptr,
-                             nullptr,
-                             nullptr,
-                             nullptr,
-                             unusedEngineDeltaNs,
-                             unusedCycleUtilPct);
+                             needSysGpu,
+                             needSysGpu ? &nextSysDrmEngineTimes : nullptr,
+                             needSysGpu ? &nextSysDrmCycleStats : nullptr,
+                             needSysGpu ? &m_prevSysDrmEngineTimes : nullptr,
+                             needSysGpu ? &m_prevSysDrmCycleStats : nullptr,
+                             sysEngineDeltaNs,
+                             sysCycleUtilPct);
         }
-        if (!sysSeenClients.isEmpty() && sysDrmMemSum > 0.0) {
+        if (needSysGpu) {
+            qint64 sysElapsedMs = m_sysGpuTimer.restart();
+            if (sysElapsedMs <= 0) sysElapsedMs = 1000;
+            m_prevSysDrmEngineTimes = nextSysDrmEngineTimes;
+            m_prevSysDrmCycleStats = nextSysDrmCycleStats;
+            double sysDrmGpu = 0.0;
+            if (sysEngineDeltaNs > 0) {
+                sysDrmGpu = (static_cast<double>(sysEngineDeltaNs) / (sysElapsedMs * 1000000.0)) * 100.0;
+            } else if (sysCycleUtilPct > 0.0) {
+                sysDrmGpu = sysCycleUtilPct;
+            }
+            if (sysDrmGpu > 100.0) sysDrmGpu = 100.0;
+            if (sysDrmGpu > 0.0) {
+                sysTotalGpu = sysDrmGpu;
+            }
+        }
+        if (sysTotalVram <= 0.0 && !sysSeenClients.isEmpty() && sysDrmMemSum > 0.0) {
             sysTotalVram = sysDrmMemSum;
         }
     }
@@ -1354,12 +1422,12 @@ void StatsWorker::calculateGpuAndVram(const QVector<qint64> &pids, double &gpu, 
     }
 
     // Step C: Sum GPU and VRAM of all active PIDs
-    double totalGpu = 0.0;
+    double appGpuSum = 0.0;
     double appVramSum = 0.0;
 
     for (qint64 pid : pids) {
         if (pid == selfPid) {
-            totalGpu += ownGpu;
+            appGpuSum += ownGpu;
             appVramSum += ownVram;
         } else {
             QString otherGpuFile = QString("%1/kvision-gpu-%2-%3").arg(shmDir).arg(myUid).arg(pid);
@@ -1368,7 +1436,7 @@ void StatsWorker::calculateGpuAndVram(const QVector<qint64> &pids, double &gpu, 
                 double otherGpu = 0.0;
                 QTextStream streamOther(&fOtherGpu);
                 streamOther >> otherGpu;
-                totalGpu += otherGpu;
+                appGpuSum += otherGpu;
                 fOtherGpu.close();
             }
 
@@ -1384,8 +1452,13 @@ void StatsWorker::calculateGpuAndVram(const QVector<qint64> &pids, double &gpu, 
         }
     }
 
-    if (totalGpu > 100.0) totalGpu = 100.0;
-    gpu = totalGpu;
+    if (appGpuSum < 0.0) appGpuSum = 0.0;
+    if (appGpuSum > 100.0) appGpuSum = 100.0;
+    gpu = appGpuSum;
+    if (sysTotalGpu < 0.0) sysTotalGpu = 0.0;
+    if (sysTotalGpu > 100.0) sysTotalGpu = 100.0;
+    if (sysTotalGpu < gpu) sysTotalGpu = gpu;
+    totalGpu = sysTotalGpu;
     vram = appVramSum;
     if (sysTotalVram < vram) {
         sysTotalVram = vram;

@@ -125,7 +125,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Optionale Hardware-Videodekodierung (GPU) mit globaler, Layout-spezifischer (Standard/GPU/CPU) und zusätzlicher Fenstersteuerung, gemeinsamen Grenzwerten für gleichzeitige GPU-Steckplätze, automatischem CPU-Fallback, detaillierten Dekodierungsausweisen und zweizeiligen CPU- und VRAM-Nutzungsdiagrammen (Gesamtsystem vs. KVision).</translation>
+            <translation>Optionale Hardware-Videodekodierung (GPU) mit globaler, Layout-spezifischer (Standard/GPU/CPU) und zusätzlicher Fenstersteuerung, gemeinsamen Grenzwerten für gleichzeitige GPU-Steckplätze, automatischem CPU-Fallback, detaillierten Dekodierungsausweisen und zweizeiligen CPU-, GPU- und VRAM-Nutzungsdiagrammen (Gesamtsystem vs. KVision) mit integrierter GPU-Unterstützung (Intel i915/xe, AMD APU, gemeinsam genutzter Windows-GPU-Speicher).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -141,7 +141,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Ein Problem mit dem Einfrieren/Abstürzen der Desktop-Benutzeroberfläche bei Sprachwechsel, dem Remote-Neustart bei Einzelinstanzkonflikten, dem Umbrechen der Seitenleiste in den Einstellungen und dem Beibehalten der Fenstergröße bei Vollbild-/Maximierungsübergängen wurde behoben.</translation>
+            <translation>Behoben: Einfrieren/Abstürze der Desktop-Benutzeroberfläche bei Sprachwechsel, Remote-Neustart-Einzelinstanzkonflikt, integriertes GPU-/proc/&lt;pid&gt;/fdinfo-Statistiklesen, standardmäßige Benennung des NVR-Layouts im Web-Panel und in den Layout- und Raster-Tools, Seitenumbruch in der Einstellungen-Seitenleiste und Persistenz der Fenstergröße bei Vollbild-/Maximierungsübergängen.</translation>
         </message>
     </context>
     <context>
@@ -6109,7 +6109,7 @@ Integrierter Sicherheitsschutz (3 Schichten):
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Optionale Hardware-Videodekodierung (GPU) mit globaler, Layout-spezifischer (Standard/GPU/CPU) und zusätzlicher Fenstersteuerung, gemeinsamen Grenzwerten für gleichzeitige GPU-Steckplätze, automatischem CPU-Fallback, detaillierten Dekodierungsausweisen und zweizeiligen CPU- und VRAM-Nutzungsdiagrammen (Gesamtsystem vs. KVision).</translation>
+            <translation>Optionale Hardware-Videodekodierung (GPU) mit globaler, Layout-spezifischer (Standard/GPU/CPU) und zusätzlicher Fenstersteuerung, gemeinsamen Grenzwerten für gleichzeitige GPU-Steckplätze, automatischem CPU-Fallback, detaillierten Dekodierungsausweisen und zweizeiligen CPU-, GPU- und VRAM-Nutzungsdiagrammen (Gesamtsystem vs. KVision) mit integrierter GPU-Unterstützung (Intel i915/xe, AMD APU, gemeinsam genutzter Windows-GPU-Speicher).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6125,7 +6125,7 @@ Integrierter Sicherheitsschutz (3 Schichten):
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Ein Problem mit dem Einfrieren/Abstürzen der Desktop-Benutzeroberfläche bei Sprachwechsel, dem Remote-Neustart bei Einzelinstanzkonflikten, dem Umbrechen der Seitenleiste in den Einstellungen und dem Beibehalten der Fenstergröße bei Vollbild-/Maximierungsübergängen wurde behoben.</translation>
+            <translation>Behoben: Einfrieren/Abstürze der Desktop-Benutzeroberfläche bei Sprachwechsel, Remote-Neustart-Einzelinstanzkonflikt, integriertes GPU-/proc/&lt;pid&gt;/fdinfo-Statistiklesen, standardmäßige Benennung des NVR-Layouts im Web-Panel und in den Layout- und Raster-Tools, Seitenumbruch in der Einstellungen-Seitenleiste und Persistenz der Fenstergröße bei Vollbild-/Maximierungsübergängen.</translation>
         </message>
     </context>
     <context>

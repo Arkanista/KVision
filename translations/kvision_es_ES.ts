@@ -125,7 +125,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Decodificación de video por hardware (GPU) opcional con controles de ventana auxiliares, globales, por diseño (predeterminado/GPU/CPU) y auxiliares, límites de ranuras de GPU simultáneas compartidas, respaldo automático de CPU, insignias de decodificación detalladas y gráficos de uso de CPU y VRAM de doble línea (sistema total frente a KVision).</translation>
+            <translation>Decodificación de video por hardware (GPU) opcional con controles de ventana auxiliares, globales, por diseño (predeterminado/GPU/CPU) y auxiliares, límites de ranuras de GPU simultáneas compartidas, respaldo automático de CPU, insignias de decodificación detalladas y gráficos de uso de CPU, GPU y VRAM de doble línea (sistema total versus KVision) con soporte de GPU integrado (Intel i915/xe, APU AMD, memoria GPU compartida de Windows).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -141,7 +141,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Se corrigió que la interfaz de usuario del escritorio se congela/bloquea al cambiar de idioma, reinicio remoto por conflicto de instancia única, ajuste de versión de la barra lateral de Configuración y persistencia del tamaño de la ventana en transiciones de pantalla completa/maximizar.</translation>
+            <translation>Se corrigió que la interfaz de usuario del escritorio se congelara/bloqueara al cambiar de idioma, reinicio remoto por conflicto de instancia única, lectura de estadísticas de GPU /proc/&lt;pid&gt;/fdinfo integrada, nomenclatura de diseño de NVR predeterminada en el panel web y herramientas de diseño y cuadrícula, ajuste de versiones de la barra lateral de configuración y persistencia del tamaño de la ventana en transiciones de pantalla completa/maximizar.</translation>
         </message>
     </context>
     <context>
@@ -6109,7 +6109,7 @@ Protecciones de seguridad incorporadas (3 capas):
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Decodificación de video por hardware (GPU) opcional con controles de ventana auxiliares, globales, por diseño (predeterminado/GPU/CPU) y auxiliares, límites de ranuras de GPU simultáneas compartidas, respaldo automático de CPU, insignias de decodificación detalladas y gráficos de uso de CPU y VRAM de doble línea (sistema total frente a KVision).</translation>
+            <translation>Decodificación de video por hardware (GPU) opcional con controles de ventana auxiliares, globales, por diseño (predeterminado/GPU/CPU) y auxiliares, límites de ranuras de GPU simultáneas compartidas, respaldo automático de CPU, insignias de decodificación detalladas y gráficos de uso de CPU, GPU y VRAM de doble línea (sistema total versus KVision) con soporte de GPU integrado (Intel i915/xe, APU AMD, memoria GPU compartida de Windows).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6125,7 +6125,7 @@ Protecciones de seguridad incorporadas (3 capas):
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Se corrigió que la interfaz de usuario del escritorio se congela/bloquea al cambiar de idioma, reinicio remoto por conflicto de instancia única, ajuste de versión de la barra lateral de Configuración y persistencia del tamaño de la ventana en transiciones de pantalla completa/maximizar.</translation>
+            <translation>Se corrigió que la interfaz de usuario del escritorio se congelara/bloqueara al cambiar de idioma, reinicio remoto por conflicto de instancia única, lectura de estadísticas de GPU /proc/&lt;pid&gt;/fdinfo integrada, nomenclatura de diseño de NVR predeterminada en el panel web y herramientas de diseño y cuadrícula, ajuste de versiones de la barra lateral de configuración y persistencia del tamaño de la ventana en transiciones de pantalla completa/maximizar.</translation>
         </message>
     </context>
     <context>

@@ -120,10 +120,24 @@ Window {
 
                         Text {
                             Layout.fillWidth: true
-                            text: toolsWindow.activeModel
-                                  ? ((toolsWindow.activeModel.name && toolsWindow.activeModel.name !== "" ? toolsWindow.activeModel.name : qsTr("LNG_00299"))
-                                     + "  •  " + toolsWindow.activeModel.size.width + "×" + toolsWindow.activeModel.size.height)
-                                  : qsTr("LNG_00817")
+                            text: {
+                                if (!toolsWindow.activeModel) return qsTr("LNG_00817");
+                                var modelName = (toolsWindow.activeModel.name && toolsWindow.activeModel.name !== "")
+                                    ? toolsWindow.activeModel.name : qsTr("LNG_00299");
+                                if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.formatLayoutViewLabel) {
+                                    var foundIdx = -1;
+                                    if (typeof layoutsCollectionModel !== "undefined" && layoutsCollectionModel) {
+                                        for (var li = 0; li < layoutsCollectionModel.count; ++li) {
+                                            if (layoutsCollectionModel.get(li) === toolsWindow.activeModel) {
+                                                foundIdx = li;
+                                                break;
+                                            }
+                                        }
+                                    }
+                                    modelName = rootWindow.formatLayoutViewLabel(foundIdx, toolsWindow.activeModel);
+                                }
+                                return modelName + "  •  " + toolsWindow.activeModel.size.width + "×" + toolsWindow.activeModel.size.height;
+                            }
                             color: toolsWindow.activeModel ? "#e2e8f0" : "#8898a6"
                             font.pixelSize: 12
                             font.bold: toolsWindow.activeModel !== null

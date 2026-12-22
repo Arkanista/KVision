@@ -125,7 +125,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Decodificação de vídeo de hardware (GPU) opcional com controles globais, por layout (Padrão/GPU/CPU) e de janela auxiliar, limites de slot de GPU simultâneos compartilhados, fallback automático de CPU, emblemas de decodificação detalhados e gráficos de uso de CPU e VRAM de linha dupla (sistema total vs. KVision).</translation>
+            <translation>Decodificação de vídeo de hardware (GPU) opcional com controles globais, por layout (Padrão/GPU/CPU) e de janela auxiliar, limites de slot de GPU simultâneos compartilhados, fallback automático de CPU, emblemas de decodificação detalhados e gráficos de uso de CPU, GPU e VRAM de linha dupla (sistema total vs. KVision) com suporte de GPU integrado (Intel i915/xe, AMD APU, memória de GPU compartilhada do Windows).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -141,7 +141,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Corrigidos congelamentos/travamentos da interface de usuário da área de trabalho na mudança de idioma, conflito de instância única de reinicialização remota, ajuste de versão da barra lateral de configurações e persistência do tamanho da janela em transições de tela cheia/maximização.</translation>
+            <translation>Corrigidos congelamentos/travamentos da interface de usuário da área de trabalho na mudança de idioma, conflito de instância única de reinicialização remota, leitura integrada de estatísticas de GPU /proc/&lt;pid&gt;/fdinfo, nomenclatura de layout NVR padrão no painel da web e ferramentas de layout e grade, ajuste de versão da barra lateral de configurações e persistência de tamanho de janela em transições de tela cheia/maximização.</translation>
         </message>
     </context>
     <context>
@@ -6109,7 +6109,7 @@ Proteções de segurança integradas (3 camadas):
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Decodificação de vídeo de hardware (GPU) opcional com controles globais, por layout (Padrão/GPU/CPU) e de janela auxiliar, limites de slot de GPU simultâneos compartilhados, fallback automático de CPU, emblemas de decodificação detalhados e gráficos de uso de CPU e VRAM de linha dupla (sistema total vs. KVision).</translation>
+            <translation>Decodificação de vídeo de hardware (GPU) opcional com controles globais, por layout (Padrão/GPU/CPU) e de janela auxiliar, limites de slot de GPU simultâneos compartilhados, fallback automático de CPU, emblemas de decodificação detalhados e gráficos de uso de CPU, GPU e VRAM de linha dupla (sistema total vs. KVision) com suporte de GPU integrado (Intel i915/xe, AMD APU, memória de GPU compartilhada do Windows).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6125,7 +6125,7 @@ Proteções de segurança integradas (3 camadas):
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>Corrigidos congelamentos/travamentos da interface de usuário da área de trabalho na mudança de idioma, conflito de instância única de reinicialização remota, ajuste de versão da barra lateral de configurações e persistência do tamanho da janela em transições de tela cheia/maximização.</translation>
+            <translation>Corrigidos congelamentos/travamentos da interface de usuário da área de trabalho na mudança de idioma, conflito de instância única de reinicialização remota, leitura integrada de estatísticas de GPU /proc/&lt;pid&gt;/fdinfo, nomenclatura de layout NVR padrão no painel da web e ferramentas de layout e grade, ajuste de versão da barra lateral de configurações e persistência de tamanho de janela em transições de tela cheia/maximização.</translation>
         </message>
     </context>
     <context>

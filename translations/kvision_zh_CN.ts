@@ -125,7 +125,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>可选硬件 (GPU) 视频解码，具有全局、按布局（默认/GPU/CPU）和辅助窗口控制、共享并发 GPU 插槽限制、自动 CPU 回退、详细解码标记以及双线 CPU 和 VRAM 使用图表（整个系统与 KVision）。</translation>
+            <translation>可选硬件 (GPU) 视频解码，具有全局、按布局（默认/GPU/CPU）和辅助窗口控制、共享并发 GPU 插槽限制、自动 CPU 回退、详细解码标记以及双线 CPU、GPU 和 VRAM 使用图表（总体系统与 KVision），并具有集成 GPU 支持（Intel i915/xe、AMD APU、Windows 共享 GPU 内存）。</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -141,7 +141,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>修复了桌面 UI 在语言更改时冻结/崩溃、远程重启单实例冲突、设置侧边栏版本换行以及全屏/最大化转换期间窗口大小持久性的问题。</translation>
+            <translation>修复了语言更改时桌面 UI 冻结/崩溃、远程重启单实例冲突、集成 GPU /proc/&lt;pid&gt;/fdinfo 统计信息读取、Web 面板中的默认 NVR 布局命名以及布局和网格工具、设置侧边栏版本换行以及全屏/最大化转换中的窗口大小持久性。</translation>
         </message>
     </context>
     <context>
@@ -6109,7 +6109,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>可选硬件 (GPU) 视频解码，具有全局、按布局（默认/GPU/CPU）和辅助窗口控制、共享并发 GPU 插槽限制、自动 CPU 回退、详细解码标记以及双线 CPU 和 VRAM 使用图表（整个系统与 KVision）。</translation>
+            <translation>可选硬件 (GPU) 视频解码，具有全局、按布局（默认/GPU/CPU）和辅助窗口控制、共享并发 GPU 插槽限制、自动 CPU 回退、详细解码标记以及双线 CPU、GPU 和 VRAM 使用图表（总体系统与 KVision），并具有集成 GPU 支持（Intel i915/xe、AMD APU、Windows 共享 GPU 内存）。</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6125,7 +6125,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>修复了桌面 UI 在语言更改时冻结/崩溃、远程重启单实例冲突、设置侧边栏版本换行以及全屏/最大化转换期间窗口大小持久性的问题。</translation>
+            <translation>修复了语言更改时桌面 UI 冻结/崩溃、远程重启单实例冲突、集成 GPU /proc/&lt;pid&gt;/fdinfo 统计信息读取、Web 面板中的默认 NVR 布局命名以及布局和网格工具、设置侧边栏版本换行以及全屏/最大化转换中的窗口大小持久性。</translation>
         </message>
     </context>
     <context>

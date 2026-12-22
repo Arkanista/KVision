@@ -125,7 +125,7 @@
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Decodare video hardware opțională (GPU) cu comenzi globale, per-aspect (implicit/GPU/CPU) și comenzi auxiliare ale ferestrei, limite partajate de sloturi GPU simultane, fallback automat pentru CPU, insigne detaliate de decodare și diagrame de utilizare a CPU și VRAM cu două linii (sistem total vs. KVision).</translation>
+            <translation>Decodificare video hardware opțională (GPU) cu controale globale, per-aspect (implicit/GPU/CPU) și auxiliare pentru ferestre, limite partajate de sloturi GPU simultane, fallback automat pentru procesor, insigne detaliate de decodare și diagrame de utilizare a CPU, GPU și VRAM cu două linii (sistem total vs. KVision) cu suport GPU integrat (memorie Intel xe, AMD AMD AMD / Intel i915).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -141,7 +141,7 @@
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>S-au remediat blocarea/blocarea interfeței de utilizare pentru desktop la schimbarea limbii, conflictul cu o singură instanță de repornire de la distanță, împachetarea versiunii din bara laterală Setări și persistența dimensiunii ferestrei pe ecran complet/tranziții de maximizare.</translation>
+            <translation>S-au remediat blocarea/blocarea interfeței de utilizare pentru desktop la schimbarea limbii, conflictul de repornire de la distanță cu o singură instanță, citirea statisticilor GPU integrată /proc/&lt;pid&gt;/fdinfo, denumirea implicită a aspectului NVR în panoul web și Instrumente de aspect și grilă, împachetarea versiunii din bara laterală de setări și persistența dimensiunii ferestrei pe tot ecranul/tranzițiile de maximizare.</translation>
         </message>
     </context>
     <context>
@@ -6109,7 +6109,7 @@ Protecții de siguranță încorporate (3 straturi):
         </message>
         <message>
             <source>LNG_00945</source>
-            <translation>Decodare video hardware opțională (GPU) cu comenzi globale, per-aspect (implicit/GPU/CPU) și comenzi auxiliare ale ferestrei, limite partajate de sloturi GPU simultane, fallback automat pentru CPU, insigne detaliate de decodare și diagrame de utilizare a CPU și VRAM cu două linii (sistem total vs. KVision).</translation>
+            <translation>Decodificare video hardware opțională (GPU) cu controale globale, per-aspect (implicit/GPU/CPU) și auxiliare pentru ferestre, limite partajate de sloturi GPU simultane, fallback automat pentru procesor, insigne detaliate de decodare și diagrame de utilizare a CPU, GPU și VRAM cu două linii (sistem total vs. KVision) cu suport GPU integrat (memorie Intel xe, AMD AMD AMD / Intel i915).</translation>
         </message>
         <message>
             <source>LNG_00946</source>
@@ -6125,7 +6125,7 @@ Protecții de siguranță încorporate (3 straturi):
         </message>
         <message>
             <source>LNG_00949</source>
-            <translation>S-au remediat blocarea/blocarea interfeței de utilizare pentru desktop la schimbarea limbii, conflictul cu o singură instanță de repornire de la distanță, împachetarea versiunii din bara laterală Setări și persistența dimensiunii ferestrei pe ecran complet/tranziții de maximizare.</translation>
+            <translation>S-au remediat blocarea/blocarea interfeței de utilizare pentru desktop la schimbarea limbii, conflictul de repornire de la distanță cu o singură instanță, citirea statisticilor GPU integrată /proc/&lt;pid&gt;/fdinfo, denumirea implicită a aspectului NVR în panoul web și Instrumente de aspect și grilă, împachetarea versiunii din bara laterală de setări și persistența dimensiunii ferestrei pe tot ecranul/tranzițiile de maximizare.</translation>
         </message>
     </context>
     <context>

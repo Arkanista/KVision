@@ -1,10 +1,10 @@
 kvision (3.3.0~beta1-1) unstable; urgency=medium
 
-  * Add opt-in hardware (GPU) video decoding with global, per-layout (Default/GPU/CPU), and auxiliary window settings, shared cross-process GPU slot limits, automatic CPU fallback, detailed decoding badges, and dual-line CPU and VRAM usage charts (total system vs. KVision)
+  * Add opt-in hardware (GPU) video decoding with global, per-layout (Default/GPU/CPU), and auxiliary window settings, shared cross-process GPU slot limits, automatic CPU fallback, detailed decoding badges, and dual-line CPU, GPU, and VRAM usage charts (total system vs. KVision) with integrated GPU support (Intel i915/xe, AMD APU, Windows shared GPU memory)
   * Add a global live stream quality switch (Auto / Main / Sub) for cameras set to Auto mode
   * Add a built-in, disabled-by-default HTTPS LAN Web Remote Control panel with separate sections for the main window and each auxiliary window, per-window fullscreen and live grid preview with on-demand frame capture, per-layout decoding controls, live system statistics charts, overlay/context-menu checkboxes, config export/import, update checks, and remote restart
   * Add dedicated Decoding & Quality and Remote Control tabs in Settings, plus a protected custom update channel field
-  * Fix desktop UI freezes/crashes on language change, remote restart single-instance conflicts, auxiliary window GPU startup race, Settings sidebar version wrapping, and window size persistence across fullscreen/maximize transitions
+  * Fix desktop UI freezes/crashes on language change, remote restart single-instance conflicts, auxiliary window GPU startup race, integrated GPU /proc/<pid>/fdinfo stats reading, default NVR layout naming in the web panel and Tools window, Settings sidebar version wrapping, and window size persistence across fullscreen/maximize transitions
 
  -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Tue, 22 Dec 2026 15:15:00 +0100
 
