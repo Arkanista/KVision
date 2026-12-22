@@ -22,6 +22,7 @@
 #include <QPen>
 #include <QFontMetrics>
 #include <QPolygonF>
+#include <QPointer>
 #include <QQuickItem>
 #include <QQuickWindow>
 #include "context.h"
@@ -478,6 +479,9 @@ void Context::setLanguage(const QString &lang)
     if (normalizedLang.isEmpty()) {
         normalizedLang = QStringLiteral("system");
     }
+    if (m_language == normalizedLang && (m_translator || m_fallbackTranslator)) {
+        return;
+    }
     m_language = normalizedLang;
 
     installLanguageTranslators(getTransFileForLang(normalizedLang));
@@ -485,10 +489,16 @@ void Context::setLanguage(const QString &lang)
     QSettings settings(m_config ? m_config->fileName() : QSettings().fileName(), QSettings::IniFormat);
     settings.setValue("language", normalizedLang);
 
-    if (m_engine) {
-        m_engine->retranslate();
-    }
-    emit languageChanged();
+    QPointer<QQmlEngine> enginePtr(m_engine);
+    QPointer<Context> selfPtr(this);
+    QTimer::singleShot(0, QCoreApplication::instance(), [enginePtr, selfPtr]() {
+        if (enginePtr) {
+            enginePtr->retranslate();
+        }
+        if (selfPtr) {
+            emit selfPtr->languageChanged();
+        }
+    });
 }
 
 QString Context::getLanguage() const

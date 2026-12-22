@@ -3838,7 +3838,7 @@ FocusScope {
                                 id: optionsLanguageCombo
                                 Layout.fillWidth: true
                                 model: [
-                                    { text: qsTr("LNG_00251"), value: "system" },
+                                    { text: "", value: "system" },
                                     { text: "English", value: "en" },
                                     { text: "Polski", value: "pl" },
                                     { text: "العربية (AI)", value: "ar" },
@@ -3874,7 +3874,10 @@ FocusScope {
                                 }
 
                                 contentItem: Text {
-                                    text: optionsLanguageCombo.displayText
+                                    text: (optionsLanguageCombo.currentIndex >= 0
+                                           && optionsLanguageCombo.model[optionsLanguageCombo.currentIndex].value === "system")
+                                        ? qsTr("LNG_00251")
+                                        : optionsLanguageCombo.displayText
                                     color: "#eeeeee"
                                     font {
                                         pixelSize: 11
@@ -3902,7 +3905,7 @@ FocusScope {
                                     width: optionsLanguageCombo.width
                                     height: 32
                                     contentItem: Text {
-                                        text: modelData.text
+                                        text: modelData.value === "system" ? qsTr("LNG_00251") : modelData.text
                                         color: hovered ? "#00f5d4" : "#eeeeee"
                                         font {
                                             pixelSize: 11
@@ -3954,7 +3957,8 @@ FocusScope {
                                 
                                 onActivated: {
                                     var selectedLang = model[currentIndex].value;
-                                    Context.setLanguage(selectedLang);
+                                    optionsLanguageCombo.popup.close();
+                                    Qt.callLater(function() { Context.setLanguage(selectedLang); });
                                 }
 
                                 Connections {
@@ -5085,67 +5089,6 @@ FocusScope {
                     scrollView: pageDecodingScrollView
                 }
 
-                Popup {
-                    id: gpuInfoPopup
-                    parent: Overlay.overlay
-                    anchors.centerIn: parent
-                    width: Math.min(540, parent ? parent.width - 40 : 500)
-                    modal: true
-                    focus: true
-                    closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
-                    padding: 18
-
-                    background: Rectangle {
-                        color: "#141a21"
-                        border.color: "#00f5d4"
-                        border.width: 1
-                        radius: 10
-                    }
-
-                    contentItem: ColumnLayout {
-                        spacing: 12
-
-                        Text {
-                            text: qsTr("LNG_00854")
-                            color: "#00f5d4"
-                            font.pixelSize: 14
-                            font.bold: true
-                            Layout.fillWidth: true
-                        }
-
-                        Text {
-                            text: qsTr("LNG_00855")
-                            color: "#e2e8f0"
-                            font.pixelSize: 12
-                            lineHeight: 1.35
-                            wrapMode: Text.WordWrap
-                            Layout.fillWidth: true
-                        }
-
-                        Button {
-                            text: qsTr("LNG_00886")
-                            Layout.alignment: Qt.AlignRight
-                            implicitWidth: 96
-                            implicitHeight: 30
-                            contentItem: Text {
-                                text: parent.text
-                                color: "#eeeeee"
-                                font.pixelSize: 12
-                                font.bold: true
-                                horizontalAlignment: Text.AlignHCenter
-                                verticalAlignment: Text.AlignVCenter
-                            }
-                            background: Rectangle {
-                                color: parent.hovered ? "#2a3540" : "#1c242c"
-                                border.color: "#00f5d4"
-                                border.width: 1
-                                radius: 6
-                            }
-                            onClicked: gpuInfoPopup.close()
-                        }
-                    }
-                }
-
                 ColumnLayout {
                     id: decodingPageLayout
                     x: 24
@@ -5231,20 +5174,17 @@ FocusScope {
                                 spacing: 8
 
                                 Repeater {
-                                    model: [
-                                        { mode: "cpu", label: qsTr("LNG_00838") },
-                                        { mode: "auto", label: qsTr("LNG_00839") }
-                                    ]
+                                    model: ["cpu", "auto"]
                                     delegate: Button {
                                         id: gpuModeBtn
-                                        text: modelData.label
-                                        highlighted: generalSettings.videoDecodingMode === modelData.mode
+                                        text: modelData === "cpu" ? qsTr("LNG_00838") : qsTr("LNG_00839")
+                                        highlighted: generalSettings.videoDecodingMode === modelData
                                         Layout.fillWidth: true
                                         Layout.preferredWidth: 1
                                         implicitHeight: 34
                                         contentItem: Text {
                                             text: gpuModeBtn.text
-                                            color: gpuModeBtn.highlighted ? (modelData.mode === "auto" ? "#22c55e" : "#00f5d4") : "#cfd8dc"
+                                            color: gpuModeBtn.highlighted ? (modelData === "auto" ? "#22c55e" : "#00f5d4") : "#cfd8dc"
                                             font.bold: gpuModeBtn.highlighted
                                             font.pixelSize: 12
                                             elide: Text.ElideRight
@@ -5253,13 +5193,13 @@ FocusScope {
                                         }
                                         background: Rectangle {
                                             radius: 6
-                                            color: gpuModeBtn.down ? "#cc121214" : (gpuModeBtn.highlighted ? (modelData.mode === "auto" ? "#102819" : "#122b2e") : (gpuModeBtn.hovered ? "#2a3540" : "#1c242c"))
-                                            border.color: gpuModeBtn.highlighted ? (modelData.mode === "auto" ? "#22c55e" : "#00f5d4") : "#2a3540"
+                                            color: gpuModeBtn.down ? "#cc121214" : (gpuModeBtn.highlighted ? (modelData === "auto" ? "#102819" : "#122b2e") : (gpuModeBtn.hovered ? "#2a3540" : "#1c242c"))
+                                            border.color: gpuModeBtn.highlighted ? (modelData === "auto" ? "#22c55e" : "#00f5d4") : "#2a3540"
                                             border.width: gpuModeBtn.highlighted ? 1.5 : 1
                                         }
                                         onClicked: {
-                                            setPersistedSetting(generalSettings, "", "videoDecodingMode", modelData.mode);
-                                            if (modelData.mode === "auto" && !VideoDecoding.checked && !VideoDecoding.checking) {
+                                            setPersistedSetting(generalSettings, "", "videoDecodingMode", modelData);
+                                            if (modelData === "auto" && !VideoDecoding.checked && !VideoDecoding.checking) {
                                                 VideoDecoding.check();
                                             }
                                         }
@@ -5602,15 +5542,11 @@ FocusScope {
                                 spacing: 8
 
                                 Repeater {
-                                    model: [
-                                        { mode: "auto", label: qsTr("LNG_00862") },
-                                        { mode: "main", label: qsTr("LNG_00863") },
-                                        { mode: "sub", label: qsTr("LNG_00864") }
-                                    ]
+                                    model: ["auto", "main", "sub"]
                                     delegate: Button {
                                         id: gStreamBtn
-                                        text: modelData.label
-                                        highlighted: generalSettings.liveStreamMode === modelData.mode
+                                        text: modelData === "auto" ? qsTr("LNG_00862") : (modelData === "main" ? qsTr("LNG_00863") : qsTr("LNG_00864"))
+                                        highlighted: generalSettings.liveStreamMode === modelData
                                         Layout.fillWidth: true
                                         Layout.preferredWidth: 1
                                         implicitHeight: 34
@@ -5629,7 +5565,7 @@ FocusScope {
                                             border.color: gStreamBtn.highlighted ? "#00f5d4" : "#2a3540"
                                             border.width: gStreamBtn.highlighted ? 1.5 : 1
                                         }
-                                        onClicked: rootWindow.setLiveStreamModeForAll(modelData.mode)
+                                        onClicked: rootWindow.setLiveStreamModeForAll(modelData)
                                     }
                                 }
                             }
@@ -5763,22 +5699,19 @@ FocusScope {
                                 spacing: 8
 
                                 Repeater {
-                                    model: [
-                                        { https: true, label: qsTr("LNG_00900") },
-                                        { https: false, label: qsTr("LNG_00901") }
-                                    ]
+                                    model: [true, false]
                                     delegate: Button {
                                         id: protoBtn
-                                        text: modelData.label
+                                        text: modelData ? qsTr("LNG_00900") : qsTr("LNG_00901")
                                         enabled: !RemoteControl.running
-                                        highlighted: remotePageCol.selectedUseHttps === modelData.https
+                                        highlighted: remotePageCol.selectedUseHttps === modelData
                                         Layout.fillWidth: true
                                         Layout.preferredWidth: 1
                                         implicitHeight: 34
                                         contentItem: Text {
                                             text: protoBtn.text
                                             color: !protoBtn.enabled && !protoBtn.highlighted ? "#55606d"
-                                                   : (protoBtn.highlighted ? (modelData.https ? "#22c55e" : "#f59e0b") : "#cfd8dc")
+                                                   : (protoBtn.highlighted ? (modelData ? "#22c55e" : "#f59e0b") : "#cfd8dc")
                                             font.bold: protoBtn.highlighted
                                             font.pixelSize: 12
                                             elide: Text.ElideRight
@@ -5787,12 +5720,12 @@ FocusScope {
                                         }
                                         background: Rectangle {
                                             radius: 6
-                                            color: protoBtn.highlighted ? (modelData.https ? "#102819" : "#261b12")
+                                            color: protoBtn.highlighted ? (modelData ? "#102819" : "#261b12")
                                                    : (protoBtn.hovered && protoBtn.enabled ? "#2a3540" : "#1c242c")
-                                            border.color: protoBtn.highlighted ? (modelData.https ? "#22c55e" : "#f59e0b") : "#2a3540"
+                                            border.color: protoBtn.highlighted ? (modelData ? "#22c55e" : "#f59e0b") : "#2a3540"
                                             border.width: protoBtn.highlighted ? 1.5 : 1
                                         }
-                                        onClicked: remotePageCol.selectedUseHttps = modelData.https
+                                        onClicked: remotePageCol.selectedUseHttps = modelData
                                     }
                                 }
                             }
@@ -6177,6 +6110,67 @@ FocusScope {
     }
 
     // Modal dialogs declared safely at root scope
+    Popup {
+        id: gpuInfoPopup
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        width: Math.min(540, parent ? parent.width - 40 : 500)
+        modal: true
+        focus: true
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+        padding: 18
+
+        background: Rectangle {
+            color: "#141a21"
+            border.color: "#00f5d4"
+            border.width: 1
+            radius: 10
+        }
+
+        contentItem: ColumnLayout {
+            spacing: 12
+
+            Text {
+                text: qsTr("LNG_00854")
+                color: "#00f5d4"
+                font.pixelSize: 14
+                font.bold: true
+                Layout.fillWidth: true
+            }
+
+            Text {
+                text: qsTr("LNG_00855")
+                color: "#e2e8f0"
+                font.pixelSize: 12
+                lineHeight: 1.35
+                wrapMode: Text.WordWrap
+                Layout.fillWidth: true
+            }
+
+            Button {
+                text: qsTr("LNG_00886")
+                Layout.alignment: Qt.AlignRight
+                implicitWidth: 96
+                implicitHeight: 30
+                contentItem: Text {
+                    text: parent.text
+                    color: "#eeeeee"
+                    font.pixelSize: 12
+                    font.bold: true
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                }
+                background: Rectangle {
+                    color: parent.hovered ? "#2a3540" : "#1c242c"
+                    border.color: "#00f5d4"
+                    border.width: 1
+                    radius: 6
+                }
+                onClicked: gpuInfoPopup.close()
+            }
+        }
+    }
+
     ConfirmDialog {
         id: resetViewportFillOverridesDialog
         title: qsTr("LNG_00827")
