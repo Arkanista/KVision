@@ -943,9 +943,11 @@ static void scanPidDrmFdInfo(qint64 pid,
         QHash<QString, qint64> fdCycles;
         QHash<QString, qint64> fdTotalCycles;
 
-        QTextStream stream(&f);
-        while (!stream.atEnd()) {
-            const QString line = stream.readLine().trimmed();
+        const QByteArray content = f.readAll();
+        f.close();
+        const QList<QByteArray> rawLines = content.split('\n');
+        for (const QByteArray &rawLine : rawLines) {
+            const QString line = QString::fromUtf8(rawLine).trimmed();
             const int colonIdx = line.indexOf(':');
             if (colonIdx == -1) continue;
 
@@ -1004,7 +1006,6 @@ static void scanPidDrmFdInfo(qint64 pid,
                 }
             }
         }
-        f.close();
 
         if (driver.isEmpty()) continue;
 
