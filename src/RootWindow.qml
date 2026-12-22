@@ -331,6 +331,7 @@ ApplicationWindow {
             updateCheckStatus = "up_to_date";
         }
         isCheckingUpdates = false;
+        lastUpdateCheckMs = Date.now();
         return true;
     }
 
@@ -340,6 +341,7 @@ ApplicationWindow {
         if (endpoints.legacyApiUrl === "") {
             updateCheckStatus = "error";
             isCheckingUpdates = false;
+            lastUpdateCheckMs = Date.now();
             return;
         }
         if (Context.mockCurrentVersion !== "" || Context.enableLogs) {
@@ -356,11 +358,13 @@ ApplicationWindow {
                         if (!applyUpdateCheckResult(response.tag_name, response.html_url)) {
                             updateCheckStatus = "error";
                             isCheckingUpdates = false;
+                            lastUpdateCheckMs = Date.now();
                         }
                     } catch (e) {
                         console.error("[Update] Failed to parse legacy GitHub API update response:", e);
                         updateCheckStatus = "error";
                         isCheckingUpdates = false;
+                        lastUpdateCheckMs = Date.now();
                     }
                 } else {
                     if (Context.mockCurrentVersion !== "" || Context.enableLogs || isManual) {
@@ -368,6 +372,7 @@ ApplicationWindow {
                     }
                     updateCheckStatus = "error";
                     isCheckingUpdates = false;
+                    lastUpdateCheckMs = Date.now();
                 }
             }
         };
@@ -590,9 +595,17 @@ ApplicationWindow {
     }
 
     property bool remoteStatsActive: false
+    property double lastUpdateCheckMs: 0
     onRemoteStatsActiveChanged: updateSystemStatsActive()
     function updateSystemStatsActive() {
         SystemStats.active = statsPanel.visible || rootWindow.remoteStatsActive;
+    }
+
+    Timer {
+        id: remoteRestartTimer
+        interval: 250
+        repeat: false
+        onTriggered: Context.restartApplication()
     }
 
     Timer {
@@ -613,7 +626,8 @@ ApplicationWindow {
                 layoutsList.push({
                     index: i,
                     name: (m.name && m.name !== "") ? m.name : (qsTr("LNG_00299") + " " + (i + 1)),
-                    badgeColor: (m.badgeColor && m.badgeColor !== "") ? String(m.badgeColor) : "#00f5d4"
+                    badgeColor: (m.badgeColor && m.badgeColor !== "") ? String(m.badgeColor) : "#00f5d4",
+                    videoDecodingMode: (m.videoDecodingMode ? String(m.videoDecodingMode) : "")
                 });
             }
             RemoteControl.setStatus({
@@ -622,18 +636,50 @@ ApplicationWindow {
                 protocol: RemoteControl.useHttps ? "HTTPS" : "HTTP",
                 updateText: rootWindow.hasNewVersion ? qsTr("LNG_00885").arg(rootWindow.newVersionString) : "",
                 updateStatus: rootWindow.updateCheckStatus,
+                updateUrl: rootWindow.newVersionUrl,
+                lastUpdateCheckMs: rootWindow.lastUpdateCheckMs,
                 updateChannel: generalSettings.updateChannel !== "" ? generalSettings.updateChannel : "Arkanista/KVision",
                 isCustomUpdateChannel: generalSettings.updateChannel !== "",
                 layouts: layoutsList,
                 currentLayout: stackLayout.currentIndex,
                 streamMode: generalSettings.liveStreamMode,
+                videoDecodingMode: generalSettings.videoDecodingMode,
+                maxGpuSlots: generalSettings.maxGpuSlots,
+                gpuSlotsUsed: VideoDecoding.activeHwDecoders,
+                hwDecoder: VideoDecoding.hardwareDecoder || "",
                 fullScreen: Context.config.fullScreen,
+                view: {
+                    showTopBarByDefault: viewSettings.showTopBarByDefault,
+                    showChannelStatus: viewSettings.showChannelStatus,
+                    showCameraInfo: viewSettings.showCameraInfo,
+                    showDecodingDetails: viewSettings.showDecodingDetails,
+                    hoverControlIcons: viewSettings.hoverControlIcons,
+                    showInfoOnHoverOnly: viewSettings.showInfoOnHoverOnly
+                },
                 labels: {
                     layouts: qsTr("LNG_00878"),
                     streams: qsTr("LNG_00861"),
                     auto: qsTr("LNG_00862"),
                     main: qsTr("LNG_00863"),
                     sub: qsTr("LNG_00864"),
+                    maxGpuSlots: qsTr("LNG_00891"),
+                    modeDefault: qsTr("LNG_00856"),
+                    modeGpu: qsTr("LNG_00857"),
+                    modeCpu: qsTr("LNG_00858"),
+                    displaySection: qsTr("LNG_00930"),
+                    showTopBar: qsTr("LNG_00255"),
+                    showChannelStatus: qsTr("LNG_00259"),
+                    showCameraInfo: qsTr("LNG_00258"),
+                    showDecodingDetails: qsTr("LNG_00860"),
+                    hoverControlIcons: qsTr("LNG_00257"),
+                    showInfoOnHoverOnly: qsTr("LNG_00256"),
+                    configSection: qsTr("LNG_00931"),
+                    exportConfig: qsTr("LNG_00932"),
+                    importConfig: qsTr("LNG_00933"),
+                    restartAfterImport: qsTr("LNG_00934"),
+                    importConfirm: qsTr("LNG_00935"),
+                    importSuccess: qsTr("LNG_00936"),
+                    importError: qsTr("LNG_00937"),
                     program: qsTr("LNG_00879"),
                     fullScreen: qsTr("LNG_00880"),
                     checkUpdates: qsTr("LNG_00881"),
@@ -715,11 +761,57 @@ ApplicationWindow {
                 RemoteControl.finishGridSnapshots(requestId);
             }
         }
+        function onConfigExportRequested() {
+            rootWindow.flushSettingsToDisk();
+        }
+        function onConfigImportRequested(tempFilePath, restartAfter) {
+            var ok = Context.importSettings(tempFilePath);
+            RemoteControl.setConfigImportResult(ok);
+            if (ok && restartAfter) {
+                remoteRestartTimer.restart();
+            }
+        }
         function onCommandReceived(name, value) {
             if (name === "layout") {
                 var idx = parseInt(value, 10);
                 if (!isNaN(idx) && idx >= 0 && idx < layoutsCollectionModel.count && rootWindow.isLayoutIndexVisible(idx)) {
                     stackLayout.currentIndex = idx;
+                }
+            } else if (name === "layout-decoding") {
+                var parts = String(value || "").split(":");
+                if (parts.length === 2) {
+                    var lIdx = parseInt(parts[0], 10);
+                    var lMode = parts[1];
+                    if (!isNaN(lIdx) && lIdx >= 0 && lIdx < layoutsCollectionModel.count
+                        && (lMode === "" || lMode === "gpu" || lMode === "cpu")) {
+                        var lm = layoutsCollectionModel.get(lIdx);
+                        if (lm) {
+                            lm.videoDecodingMode = lMode;
+                            if (lMode === "gpu" && !VideoDecoding.checked && !VideoDecoding.checking) {
+                                VideoDecoding.check();
+                            }
+                        }
+                    }
+                }
+            } else if (name === "max-gpu-slots") {
+                var slots = parseInt(value, 10);
+                if (!isNaN(slots)) {
+                    slots = Math.max(1, Math.min(64, slots));
+                    generalSettings.maxGpuSlots = slots;
+                    Context.writeSetting("", "maxGpuSlots", slots);
+                    VideoDecoding.maxHwDecoders = slots;
+                }
+            } else if (name === "view-toggle") {
+                var vParts = String(value || "").split(":");
+                if (vParts.length === 2) {
+                    var vKey = vParts[0];
+                    var vOn = (vParts[1] === "on");
+                    var allowed = ["showTopBarByDefault", "showChannelStatus", "showCameraInfo",
+                                   "showDecodingDetails", "hoverControlIcons", "showInfoOnHoverOnly"];
+                    if (allowed.indexOf(vKey) !== -1) {
+                        viewSettings[vKey] = vOn;
+                        Context.writeSetting("View", vKey, vOn);
+                    }
                 }
             } else if (name === "stream") {
                 if (value === "auto" || value === "main" || value === "sub") {

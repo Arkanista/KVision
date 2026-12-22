@@ -2987,6 +2987,78 @@
             <source>LNG_00925</source>
             <translation>Toplam</translation>
         </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Ekran ve Görüntü Alanı Kaplamaları</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Yapılandırma (İçe / Dışa Aktarma)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Yapılandırmayı dışa aktar</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Yapılandırmayı içe aktar</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>İçe aktarmanın ardından KVision'ı otomatik olarak yeniden başlatın</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Yapılandırma içe aktarılsın ve mevcut ayarların üzerine yazılsın mı?</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Yapılandırma içe aktarıldı.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>Yapılandırmanın içe aktarımı başarısız oldu.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>Pencereyi açarken üst çubuğu varsayılan olarak göster</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Bilgi alanlarını yalnızca fareyle üzerine gelindiğinde göster</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>Kontrol simgelerini yalnızca fareyle üzerine gelindiğinde görünümün sağ alt köşesinde göster</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>Kamera bilgilerini görünümün sol alt köşesinde göster</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Görünüm alanının sol üst köşesinde kanal durumunu göster</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Varsayılan (genel)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>GPU'yu zorla</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>CPU'yu zorla</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Görünüm rozetinde kod çözme ayrıntılarını göster</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Maksimum eşzamanlı GPU yuvaları</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

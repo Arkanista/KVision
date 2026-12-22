@@ -2987,6 +2987,78 @@
             <source>LNG_00925</source>
             <translation>Teljes</translation>
         </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Megjelenítési és nézetablak fedvények</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Konfiguráció (importálás/exportálás)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Konfiguráció exportálása</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Konfiguráció importálása</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>A KVision automatikus újraindítása az importálás után</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Importálja a konfigurációt és felülírja a jelenlegi beállításokat?</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Konfiguráció importálva.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>A konfiguráció importálása sikertelen.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>Alapértelmezés szerint a felső sáv megjelenítése ablak megnyitásakor</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Az információs mezők csak akkor jelenjenek meg, amikor az egérmutatót lebegteti</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>A vezérlőikonok megjelenítése a nézetablak jobb alsó sarkában csak akkor, ha lebeg</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>A kameraadatok megjelenítése a nézetablak bal alsó sarkában</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Csatorna állapotának megjelenítése a nézetablak bal felső sarkában</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Alapértelmezett (globális)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>GPU kényszerítése</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>CPU kényszerítése</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>A dekódolás részleteinek megjelenítése a nézetablak jelvényében</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Maximális egyidejű GPU bővítőhelyek</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

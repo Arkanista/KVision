@@ -2987,6 +2987,78 @@
             <source>LNG_00925</source>
             <translation>Total</translation>
         </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Sobreposições de exibição e viewport</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Configuração (Importação/Exportação)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Exportar configuração</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Configuração de importação</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>Reinicie o KVision automaticamente após a importação</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Importar configuração e substituir as configurações atuais?</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Configuração importada.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>Falha na importação da configuração.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>Mostrar barra superior por padrão ao abrir a janela</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Mostrar campos de informações apenas ao passar o mouse</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>Mostrar ícones de controle no canto inferior direito da janela de visualização somente ao passar o mouse</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>Mostrar informações da câmera no canto inferior esquerdo da janela de visualização</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Mostrar o status do canal no canto superior esquerdo da janela de visualização</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Padrão (global)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Forçar GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Forçar CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Mostrar detalhes de decodificação no emblema da janela de visualização</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Máximo de slots de GPU simultâneos</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

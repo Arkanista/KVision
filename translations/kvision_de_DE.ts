@@ -2987,6 +2987,78 @@
             <source>LNG_00925</source>
             <translation>Gesamt</translation>
         </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Anzeige- und Ansichtsfenster-Overlays</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Konfiguration (Import / Export)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Konfiguration exportieren</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Konfiguration importieren</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>Starten Sie KVision nach dem Import automatisch neu</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Konfiguration importieren und aktuelle Einstellungen überschreiben?</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Konfiguration importiert.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>Der Konfigurationsimport ist fehlgeschlagen.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>Beim Öffnen des Fensters standardmäßig die obere Leiste anzeigen</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Infofelder nur anzeigen, wenn Sie mit der Maus darüber fahren</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>Steuersymbole werden in der unteren rechten Ecke des Ansichtsfensters nur angezeigt, wenn Sie den Mauszeiger darüber bewegen</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>Kamerainformationen in der unteren linken Ecke des Ansichtsfensters anzeigen</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Zeigen Sie den Kanalstatus in der oberen linken Ecke des Ansichtsfensters an</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Standard (global)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>GPU erzwingen</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>CPU erzwingen</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Dekodierungsdetails im Ansichtsfenster-Badge anzeigen</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Max. gleichzeitige GPU-Steckplätze</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

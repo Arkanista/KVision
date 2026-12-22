@@ -2987,6 +2987,78 @@
             <source>LNG_00925</source>
             <translation>Total</translation>
         </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Skjerm- og visningsportoverlegg</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Konfigurasjon (import/eksport)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Eksporter konfigurasjon</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Importer konfigurasjon</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>Start KVision på nytt automatisk etter import</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Importere konfigurasjon og overskrive gjeldende innstillinger?</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Konfigurasjon importert.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>Konfigurasjonsimport mislyktes.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>Vis topplinjen som standard når du åpner vinduet</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Vis infofelt kun når du holder musepekeren</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>Vis kontrollikoner i nedre høyre hjørne av visningsporten bare når du svever</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>Vis kamerainformasjon nederst til venstre i visningsporten</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Vis kanalstatus øverst til venstre i visningsporten</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Standard (global)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Tving GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Tving CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Vis dekodingsdetaljer i viewport-merket</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Maks samtidige GPU-spor</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

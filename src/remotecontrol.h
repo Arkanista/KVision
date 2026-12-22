@@ -54,6 +54,7 @@ public:
     Q_INVOKABLE void setStatus(const QVariantMap &status) { m_status = status; }
     Q_INVOKABLE void setGridStatus(const QVariantMap &grid) { m_gridStatus = grid; }
     Q_INVOKABLE void setStatsStatus(const QVariantMap &stats) { m_statsStatus = stats; }
+    Q_INVOKABLE void setConfigImportResult(bool ok) { m_configImportOk = ok; }
     Q_INVOKABLE void addGridSnapshot(int requestId, int cellIndex, const QImage &image);
     Q_INVOKABLE void finishGridSnapshots(int requestId);
 
@@ -64,6 +65,8 @@ signals:
     void statusRequested();
     void gridRequested();
     void statsRequested();
+    void configExportRequested();
+    void configImportRequested(const QString &tempFilePath, bool restartAfter);
     void gridSnapshotsRequested(int requestId);
     void commandReceived(const QString &name, const QString &value);
 
@@ -109,6 +112,7 @@ private:
     QHash<QByteArray, Nonce> m_nonces;
     QHash<QString, Failures> m_failures;
     int m_connections = 0;
+    bool m_configImportOk = false;
 
     int m_snapshotRequestId = 0;
     bool m_snapshotInFlight = false;

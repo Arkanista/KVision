@@ -2987,6 +2987,78 @@
             <source>LNG_00925</source>
             <translation>Всього</translation>
         </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Відображення та накладання вікна перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Конфігурація (імпорт/експорт)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Конфігурація експорту</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Імпорт конфігурації</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>Автоматично перезапустіть KVision після імпортування</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Імпортувати конфігурацію та перезаписати поточні налаштування?</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Конфігурацію імпортовано.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>Не вдалося імпортувати конфігурацію.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>Показувати верхню панель за умовчанням під час відкриття вікна</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Відображати інформаційні поля лише при наведенні</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>Показувати значки керування в нижньому правому куті вікна перегляду лише під час наведення курсора</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>Показати інформацію про камеру в нижньому лівому куті вікна перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Показати стан каналу у верхньому лівому куті вікна перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>За замовчуванням (глобальний)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Примусовий графічний процесор</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Примусовий процесор</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Показати деталі декодування на значку вікна перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Максимальна кількість одночасних слотів GPU</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

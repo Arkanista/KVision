@@ -219,6 +219,54 @@
     object-fit: cover; opacity: 0.88; z-index: 0; pointer-events: none;
   }
   .tile.has-frame .flow-center { opacity: 0; pointer-events: none; }
+  .layout-item {
+    display: flex; align-items: stretch; gap: 4px; flex: 1 1 220px;
+  }
+  .layout-item > .layout-main {
+    flex: 1 1 auto; justify-content: flex-start; min-width: 0;
+  }
+  .layout-item > .layout-main span:last-child {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .mode-pill {
+    flex: 0 0 60px; padding: 4px 6px; font-size: 10px; font-weight: 700; gap: 4px;
+    border-radius: 6px;
+  }
+  .mode-pill.gpu {
+    color: #22c55e; border-color: #22c55e; background: #102819;
+  }
+  .mode-pill.gpu:hover:not(:disabled) { background: #173d25; color: #4ade80; border-color: #4ade80; }
+  .mode-pill.def {
+    color: #38bdf8; border-color: #2b6b8f; background: #0f2230;
+  }
+  .mode-pill.def:hover:not(:disabled) { background: #173245; color: #7dd3fc; border-color: #38bdf8; }
+  .mode-pill.cpu {
+    color: #94a3b8; border-color: #475569; background: #1a2027;
+  }
+  .mode-pill.cpu:hover:not(:disabled) { background: #242d37; color: #cbd5e1; border-color: #64748b; }
+  .mode-pill svg { width: 13px; height: 13px; flex: 0 0 auto; }
+  .stepper-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .stepper-label { font-size: 12px; color: #e2e8f0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .stepper { display: inline-flex; align-items: center; gap: 4px; }
+  .stepper button { min-height: 30px; width: 30px; padding: 0; font-size: 14px; }
+  .stepper input[type="number"] {
+    width: 56px; min-height: 30px; padding: 4px 6px; text-align: center;
+    font: inherit; font-size: 12px; color: var(--text);
+    background: var(--bg); border: 1px solid var(--border); border-radius: 4px;
+    -moz-appearance: textfield;
+  }
+  .stepper input[type="number"]:focus { outline: none; border-color: var(--warn); }
+  .stepper input[type="number"]::-webkit-outer-spin-button,
+  .stepper input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .file-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .file-row input[type="file"] {
+    flex: 1 1 220px; font: inherit; font-size: 11px; color: var(--muted);
+    background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 5px 8px;
+  }
+  .status-line a { color: var(--accent); text-decoration: underline; }
+  .status-line.checking { color: var(--accent); }
   .header-actions {
     display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
   }
@@ -314,12 +362,46 @@
 
   <fieldset>
     <legend data-l="layouts">Layouts</legend>
-    <div class="row stack-mobile" id="layouts"></div>
+    <div class="row" id="layouts"></div>
   </fieldset>
 
   <fieldset>
     <legend data-l="streams">Global stream</legend>
     <div class="row stack-mobile" id="streams"></div>
+    <div class="divider"></div>
+    <div class="stepper-row">
+      <div class="stepper-label">
+        <span data-l="maxGpuSlots">Max concurrent GPU slots</span>
+        <span class="pill" id="gpuSlotsLivePill">0/8</span>
+      </div>
+      <div class="stepper">
+        <button type="button" id="slotsMinusBtn">&minus;</button>
+        <input type="number" id="slotsInput" min="1" max="64" value="8">
+        <button type="button" id="slotsPlusBtn">+</button>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend data-l="displaySection">Display &amp; Viewport Overlays</legend>
+    <div class="row stack-mobile" id="displayToggles"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend data-l="configSection">Configuration (Import / Export)</legend>
+    <div class="row stack-mobile">
+      <button type="button" class="primary" id="exportConfigBtn" data-l="exportConfig">Export configuration</button>
+    </div>
+    <div class="divider"></div>
+    <div class="file-row">
+      <input type="file" id="importFileInput" accept=".conf,.ini">
+      <button type="button" class="warn" id="importConfigBtn" disabled data-l="importConfig">Import configuration</button>
+    </div>
+    <label class="unlock-row" style="margin-top:8px; margin-bottom:0;">
+      <input type="checkbox" id="restartAfterImport" checked>
+      <span data-l="restartAfterImport">Restart KVision automatically after import</span>
+    </label>
+    <div class="status-line" id="configMsg"></div>
   </fieldset>
 
   <fieldset>
@@ -426,9 +508,12 @@ let shown = "";
 let gridTimer = null;
 let statsTimer = null;
 let statsFollowupTimer = null;
+let updatePollTimer = null;
+let updatePollCount = 0;
 let lastGridData = null;
 let capturedFrames = {};
 let capturedLayoutName = "";
+let currentMaxSlots = 8;
 const STATS_POINTS = 180;
 let statsHist = { cpu: [], gpu: [], vramTotal: [], vramApp: [], net: [] };
 function stripIconPrefix(s, fallback) {
@@ -521,6 +606,99 @@ el("resetChannelBtn").addEventListener("click", async () => {
   }
 });
 
+function startUpdatePolling() {
+  if (updatePollTimer) clearInterval(updatePollTimer);
+  updatePollCount = 0;
+  const updLine = el("updateStatusLine");
+  updLine.textContent = labels.updChecking || "Checking...";
+  updLine.className = "status-line checking";
+  updatePollTimer = setInterval(async () => {
+    updatePollCount++;
+    await refresh();
+    if (updatePollCount >= 20) {
+      clearInterval(updatePollTimer);
+      updatePollTimer = null;
+    }
+  }, 500);
+}
+
+function modeIconSvg(mode) {
+  if (mode === "gpu") {
+    return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg>";
+  }
+  if (mode === "cpu") {
+    return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='6' y='6' width='12' height='12' rx='2'/><rect x='9.5' y='9.5' width='5' height='5' rx='0.5'/><path d='M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4'/></svg>";
+  }
+  return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 12a9 9 0 1 1-2.64-6.36'/><polyline points='21 3 21 9 15 9'/><circle cx='12' cy='12' r='2.2'/></svg>";
+}
+
+function setGpuSlots(val) {
+  const n = Math.max(1, Math.min(64, parseInt(val, 10) || currentMaxSlots));
+  currentMaxSlots = n;
+  el("slotsInput").value = n;
+  send("max-gpu-slots", n);
+}
+el("slotsMinusBtn").addEventListener("click", () => setGpuSlots(currentMaxSlots - 1));
+el("slotsPlusBtn").addEventListener("click", () => setGpuSlots(currentMaxSlots + 1));
+el("slotsInput").addEventListener("change", () => setGpuSlots(el("slotsInput").value));
+
+el("exportConfigBtn").addEventListener("click", async () => {
+  const msg = el("configMsg");
+  try {
+    const r = await fetch(location.origin + "/api/config/export", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const blob = await r.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "KVision.conf";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    msg.textContent = "KVision.conf";
+    msg.className = "status-line ok";
+  } catch (e) {
+    msg.textContent = labels.importError || "Error";
+    msg.className = "status-line err";
+  }
+});
+
+el("importFileInput").addEventListener("change", () => {
+  el("importConfigBtn").disabled = !(el("importFileInput").files && el("importFileInput").files.length > 0);
+});
+
+el("importConfigBtn").addEventListener("click", async () => {
+  const files = el("importFileInput").files;
+  if (!files || !files.length) return;
+  if (!confirm(labels.importConfirm || "Import configuration and overwrite current settings?")) return;
+  const msg = el("configMsg");
+  const btn = el("importConfigBtn");
+  btn.disabled = true;
+  try {
+    const text = await files[0].text();
+    const restart = el("restartAfterImport").checked;
+    const r = await fetch(location.origin + "/api/config/import", {
+      method: "POST",
+      headers: {
+        "X-KVision": "1",
+        "X-KVision-Restart": restart ? "1" : "0",
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      body: text
+    });
+    if (!r.ok) throw new Error(r.status);
+    msg.textContent = labels.importSuccess || "Configuration imported.";
+    msg.className = "status-line ok";
+    el("importFileInput").value = "";
+    setTimeout(refresh, restart ? 3000 : 500);
+  } catch (e) {
+    msg.textContent = labels.importError || "Configuration import failed.";
+    msg.className = "status-line err";
+    btn.disabled = false;
+  }
+});
+
 function render(s) {
   setOffline(false);
   labels = s.labels || {};
@@ -543,18 +721,54 @@ function render(s) {
 
   const updLine = el("updateStatusLine");
   const ust = s.updateStatus || "";
-  if (ust === "checking") updLine.textContent = labels.updChecking || "Checking...";
-  else if (ust === "up_to_date") updLine.textContent = labels.updLatest || "Up to date";
-  else if (ust === "error") updLine.textContent = labels.updError || "Update check failed";
-  else if (ust === "available") updLine.textContent = s.updateText || "";
-  else updLine.textContent = "";
+  const timeStr = s.lastUpdateCheckMs ? (" (" + new Date(s.lastUpdateCheckMs).toLocaleTimeString() + ")") : "";
+  if (ust === "checking") {
+    updLine.textContent = labels.updChecking || "Checking...";
+    updLine.className = "status-line checking";
+  } else {
+    if (updatePollTimer) {
+      clearInterval(updatePollTimer);
+      updatePollTimer = null;
+    }
+    if (ust === "up_to_date") {
+      updLine.textContent = (labels.updLatest || "Up to date") + timeStr;
+      updLine.className = "status-line ok";
+    } else if (ust === "error") {
+      updLine.textContent = (labels.updError || "Update check failed") + timeStr;
+      updLine.className = "status-line err";
+    } else if (ust === "available") {
+      updLine.replaceChildren();
+      const txt = document.createTextNode((s.updateText || "Update available") + timeStr + " ");
+      updLine.appendChild(txt);
+      if (s.updateUrl) {
+        const a = document.createElement("a");
+        a.href = s.updateUrl;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = s.updateUrl;
+        updLine.appendChild(a);
+      }
+      updLine.className = "status-line ok";
+    } else {
+      updLine.textContent = "";
+      updLine.className = "status-line";
+    }
+  }
+
+  currentMaxSlots = Number(s.maxGpuSlots || 8);
+  if (document.activeElement !== el("slotsInput")) {
+    el("slotsInput").value = currentMaxSlots;
+  }
+  el("slotsMinusBtn").disabled = currentMaxSlots <= 1;
+  el("slotsPlusBtn").disabled = currentMaxSlots >= 64;
+  el("gpuSlotsLivePill").textContent = (s.gpuSlotsUsed || 0) + "/" + currentMaxSlots + (s.hwDecoder ? " \u2022 " + s.hwDecoder : "");
 
   if (!el("unlockChannel").checked && document.activeElement !== el("channelInput")) {
     el("channelInput").value = s.isCustomUpdateChannel ? (s.updateChannel || "") : "";
   }
 
   const key = JSON.stringify({
-    layouts: s.layouts, cur: s.currentLayout, stream: s.streamMode, fs: s.fullScreen, labels: s.labels
+    layouts: s.layouts, cur: s.currentLayout, stream: s.streamMode, fs: s.fullScreen, view: s.view, labels: s.labels
   });
   if (key === shown) return;
   shown = key;
@@ -566,15 +780,46 @@ function render(s) {
   el("openStatsBtn").textContent = statsClean;
   el("statsTitle").textContent = statsClean;
 
-  el("layouts").replaceChildren(...(s.layouts || []).map(l =>
-    mkBtn(l.name, l.index === s.currentLayout, () => send("layout", l.index), "", l.badgeColor || "#00f5d4")));
+  el("layouts").replaceChildren(...(s.layouts || []).map(l => {
+    const wrap = document.createElement("div");
+    wrap.className = "layout-item";
+    const mainBtn = mkBtn(l.name, l.index === s.currentLayout, () => send("layout", l.index), "layout-main", l.badgeColor || "#00f5d4");
+    const mode = l.videoDecodingMode || "";
+    const modeBtn = document.createElement("button");
+    modeBtn.type = "button";
+    modeBtn.className = "mode-pill " + (mode === "gpu" ? "gpu" : (mode === "cpu" ? "cpu" : "def"));
+    modeBtn.innerHTML = modeIconSvg(mode) + "<span>" + (mode === "cpu" ? "CPU" : "GPU") + "</span>";
+    modeBtn.title = mode === "gpu" ? (labels.modeGpu || "GPU") : (mode === "cpu" ? (labels.modeCpu || "CPU") : (labels.modeDefault || "Default"));
+    modeBtn.onclick = () => {
+      const next = mode === "" ? "gpu" : (mode === "gpu" ? "cpu" : "");
+      send("layout-decoding", l.index + ":" + next);
+    };
+    wrap.appendChild(mainBtn);
+    wrap.appendChild(modeBtn);
+    return wrap;
+  }));
 
   el("streams").replaceChildren(...["auto", "main", "sub"].map(m =>
     mkBtn(labels[m] || m, m === s.streamMode, () => send("stream", m))));
 
+  const v = s.view || {};
+  const viewItems = [
+    ["showTopBarByDefault", labels.showTopBar || "Top bar"],
+    ["showChannelStatus", labels.showChannelStatus || "Stream badge"],
+    ["showCameraInfo", labels.showCameraInfo || "Camera info"],
+    ["showDecodingDetails", labels.showDecodingDetails || "Decoding details"],
+    ["hoverControlIcons", labels.hoverControlIcons || "Hover control icons"],
+    ["showInfoOnHoverOnly", labels.showInfoOnHoverOnly || "Info on hover only"]
+  ];
+  el("displayToggles").replaceChildren(...viewItems.map(([k, lbl]) =>
+    mkBtn(lbl, !!v[k], () => send("view-toggle", k + ":" + (v[k] ? "off" : "on")))));
+
   el("program").replaceChildren(
     mkBtn(labels.fullScreen || "Fullscreen", !!s.fullScreen, () => send("fullscreen", s.fullScreen ? "off" : "on")),
-    mkBtn(labels.checkUpdates || "Check updates", null, () => send("check-updates")),
+    mkBtn(labels.checkUpdates || "Check updates", null, () => {
+      send("check-updates");
+      startUpdatePolling();
+    }),
     mkBtn(labels.restart || "Restart", null, () => {
       if (confirm(labels.restartConfirm || "Restart KVision?")) send("restart");
     }, "warn")

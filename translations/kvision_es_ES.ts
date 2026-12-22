@@ -2987,6 +2987,78 @@
             <source>LNG_00925</source>
             <translation>Total</translation>
         </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Superposiciones de pantalla y ventana gráfica</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Configuración (Importar/Exportar)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Exportar configuración</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Importar configuración</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>Reinicie KVision automáticamente después de la importación</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>¿Importar configuración y sobrescribir la configuración actual?</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Configuración importada.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>Error al importar la configuración.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>Mostrar la barra superior de forma predeterminada al abrir la ventana</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Mostrar campos de información solo al pasar el cursor</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>Mostrar íconos de control en la esquina inferior derecha de la ventana gráfica solo al pasar el cursor</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>Mostrar información de la cámara en la esquina inferior izquierda de la ventana gráfica</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Mostrar el estado del canal en la esquina superior izquierda de la ventana gráfica</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Predeterminado (global)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Forzar GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Forzar CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Mostrar detalles de decodificación en la insignia de la ventana gráfica</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Máximo de ranuras de GPU simultáneas</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

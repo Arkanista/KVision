@@ -3045,6 +3045,78 @@
             <source>LNG_00925</source>
             <translation>Całość</translation>
         </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Wyświetlanie i nakładki viewportów</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Konfiguracja (Import / Eksport)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Eksportuj konfigurację</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Importuj konfigurację</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>Automatycznie uruchom ponownie KVision po imporcie</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Czy zaimportować konfigurację i nadpisać bieżące ustawienia?</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Konfiguracja została zaimportowana.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>Import konfiguracji nie powiódł się.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>Domyślnie pokazuj pasek górny po otwarciu okna</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Pokazuj pola informacyjne tylko po najechaniu kursorem</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>Pokazuj ikony sterowania w dolnym prawym rogu viewportu tylko po najechaniu kursorem na viewport</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>Pokazuj informację o kamerze w dolnym lewym rogu viewportu</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Pokazuj status kanału w lewym górnym rogu viewportu</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Domyślne (globalne)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Wymuś GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Wymuś CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Pokazuj szczegóły dekodowania w plakietce</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Maks. liczba równoczesnych slotów GPU</translation>
+        </message>
     </context>
     <context>
         <name>SettingsDialog</name>

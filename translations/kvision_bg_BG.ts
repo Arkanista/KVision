@@ -2987,6 +2987,78 @@
             <source>LNG_00925</source>
             <translation>Общо</translation>
         </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Наслагвания на дисплея и прозореца за изглед</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Конфигурация (импорт/експорт)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Експортиране на конфигурация</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Импортиране на конфигурация</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>Рестартирайте KVision автоматично след импортиране</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Импортиране на конфигурация и презаписване на текущите настройки?</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Конфигурацията е импортирана.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>Импортирането на конфигурацията е неуспешно.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>Показване на горната лента по подразбиране при отваряне на прозорец</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Показване на информационни полета само при задържане</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>Показване на контролни икони в долния десен ъгъл на прозореца за изглед само при задържане</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>Показване на информация за камерата в долния ляв ъгъл на прозореца за изглед</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Показване на състоянието на канала в горния ляв ъгъл на прозореца за изглед</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>По подразбиране (глобално)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Force GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Принудително CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Показване на подробности за декодирането в значката на прозореца за изглед</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Макс. едновременни слотове за GPU</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

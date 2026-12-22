@@ -2987,6 +2987,78 @@
             <source>LNG_00925</source>
             <translation>المجموع</translation>
         </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>تراكبات العرض وإطار العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>التكوين (استيراد / تصدير)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>تكوين التصدير</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>تكوين الاستيراد</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>أعد تشغيل KVision تلقائيًا بعد الاستيراد</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>هل تريد استيراد التكوين والكتابة فوق الإعدادات الحالية؟</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>تم استيراد التكوين.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>فشل استيراد التكوين.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>إظهار الشريط العلوي بشكل افتراضي عند فتح النافذة</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>إظهار حقول المعلومات فقط عند التمرير</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>إظهار أيقونات التحكم في الركن الأيمن السفلي من إطار العرض فقط عند التمرير</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>اعرض معلومات الكاميرا في الركن الأيسر السفلي من إطار العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>إظهار حالة القناة في الزاوية العلوية اليسرى من إطار العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>الافتراضي (العالمي)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>قوة GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>قوة وحدة المعالجة المركزية</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>إظهار تفاصيل فك التشفير في شارة منفذ العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>الحد الأقصى لفتحات GPU المتزامنة</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

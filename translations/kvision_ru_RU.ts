@@ -1767,6 +1767,78 @@
             <source>LNG_00925</source>
             <translation>Общий</translation>
         </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Наложения дисплея и видового экрана</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Конфигурация (Импорт/Экспорт)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Экспортировать конфигурацию</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Импортировать конфигурацию</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>Автоматический перезапуск KVision после импорта</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Импортировать конфигурацию и перезаписать текущие настройки?</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Конфигурация импортирована.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>Импорт конфигурации не удался.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>По умолчанию показывать верхнюю панель при открытии окна</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Показывать информационные поля только при наведении</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>Показывать значки управления в правом нижнем углу окна просмотра только при наведении курсора</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>Показывать сведения о камере в левом нижнем углу окна просмотра</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Показывать состояние канала в левом верхнем углу области просмотра</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>По умолчанию (глобальный)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Принудительно использовать графический процессор</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Принудительный процессор</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Показывать детали декодирования на значке области просмотра</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Максимальное количество одновременных слотов графического процессора</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

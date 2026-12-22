@@ -2987,6 +2987,78 @@
             <source>LNG_00925</source>
             <translation>Totale</translation>
         </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Sovrapposizioni di visualizzazione e visualizzazione</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Configurazione (Importa/Esporta)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Esporta configurazione</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Importa configurazione</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>Riavvia KVision automaticamente dopo l'importazione</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Importare la configurazione e sovrascrivere le impostazioni correnti?</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Configurazione importata.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>L'importazione della configurazione non è riuscita.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>Mostra la barra superiore per impostazione predefinita all'apertura della finestra</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Mostra i campi informativi solo al passaggio del mouse</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>Mostra le icone di controllo nell'angolo in basso a destra della finestra solo quando si passa con il mouse</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>Mostra le informazioni sulla fotocamera nell'angolo in basso a sinistra del viewport</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Mostra lo stato del canale nell'angolo in alto a sinistra del viewport</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Predefinito (globale)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Forza GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Forza CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Mostra i dettagli di decodifica nel badge del viewport</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Numero massimo di slot GPU simultanei</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

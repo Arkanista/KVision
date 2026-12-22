@@ -2126,6 +2126,83 @@
             <source>LNG_00925</source>
             <translation>Total</translation>
         </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Display &amp; Viewport Overlays</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Configuration (Import / Export)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Export configuration</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Import configuration</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>Restart KVision automatically after import</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Import configuration and overwrite current settings?</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Configuration imported.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>Configuration import failed.</translation>
+        </message>
+        <message>
+            <location filename="../src/SideBar.qml" line="2257" />
+            <source>LNG_00255</source>
+            <translation>Show top bar by default when opening window</translation>
+        </message>
+        <message>
+            <location filename="../src/SideBar.qml" line="2250" />
+            <source>LNG_00256</source>
+            <translation>Show info fields only when hovering</translation>
+        </message>
+        <message>
+            <location filename="../src/SideBar.qml" line="2243" />
+            <source>LNG_00257</source>
+            <translation>Show control icons in the bottom right corner of the viewport only when hovering</translation>
+        </message>
+        <message>
+            <location filename="../src/SideBar.qml" line="2236" />
+            <source>LNG_00258</source>
+            <translation>Show camera info in the bottom left corner of the viewport</translation>
+        </message>
+        <message>
+            <location filename="../src/SideBar.qml" line="2229" />
+            <source>LNG_00259</source>
+            <translation>Show channel status in the top left corner of the viewport</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Default (global)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Force GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Force CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Show decoding details in viewport badge</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Max concurrent GPU slots</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

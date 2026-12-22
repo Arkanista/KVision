@@ -2987,6 +2987,78 @@
             <source>LNG_00925</source>
             <translation>Total</translation>
         </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Superpositions d'affichage et de fenêtre</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Configuration (Importer/Exporter)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Exporter la configuration</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Importer la configuration</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>Redémarrez KVision automatiquement après l'importation</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Importer la configuration et écraser les paramètres actuels ?</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Configuration importée.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>L'importation de la configuration a échoué.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>Afficher la barre supérieure par défaut lors de l'ouverture de la fenêtre</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Afficher les champs d'informations uniquement lors du survol</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>Afficher les icônes de contrôle dans le coin inférieur droit de la fenêtre uniquement lors du survol</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>Afficher les informations de la caméra dans le coin inférieur gauche de la fenêtre</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Afficher l'état du canal dans le coin supérieur gauche de la fenêtre</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Par défaut (global)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Forcer le processeur graphique</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Forcer le processeur</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Afficher les détails de décodage dans le badge de la fenêtre</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Nombre maximum d'emplacements GPU simultanés</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

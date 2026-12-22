@@ -2987,6 +2987,78 @@
             <source>LNG_00925</source>
             <translation>全部的</translation>
         </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>显示和视口叠加</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>配置（导入/导出）</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>导出配置</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>导入配置</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>导入后自动重启KVision</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>导入配置并覆盖当前设置？</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>配置已导入。</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>配置导入失败。</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>打开窗口时默认显示顶栏</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>仅悬停时显示信息栏</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>仅悬停时显示窗格右下角控制图标</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>在窗格左下角显示摄像机信息</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>在窗格左上角显示通道状态</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>默认（全局）</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>强制 GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>强制CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>在视口徽章中显示解码详细信息</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>最大并发 GPU 插槽数</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

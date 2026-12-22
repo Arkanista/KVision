@@ -2987,6 +2987,78 @@
             <source>LNG_00925</source>
             <translation>Kokonais</translation>
         </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Näyttö- ja näkymäpeittokuvat</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Kokoonpano (tuonti / vienti)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Vie kokoonpano</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Tuo kokoonpano</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>Käynnistä KVision uudelleen automaattisesti tuonnin jälkeen</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Tuodaanko asetukset ja korvataanko nykyiset asetukset?</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Määritykset tuotu.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>Määritysten tuonti epäonnistui.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>Näytä yläpalkki oletuksena ikkunaa avattaessa</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Näytä tietokentät vain vietäessä hiiren osoitinta</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>Näytä ohjauskuvakkeet näkymän oikeassa alakulmassa vain, kun osoitinta pidetään</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>Näytä kameran tiedot kuvaportin vasemmassa alakulmassa</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Näytä kanavan tila näkymän vasemmassa yläkulmassa</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Oletus (maailmanlaajuinen)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Pakota GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Pakota CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Näytä dekoodauksen tiedot näyttöikkunassa</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Max samanaikaiset GPU-paikat</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

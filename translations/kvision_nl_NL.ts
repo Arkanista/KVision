@@ -2987,6 +2987,78 @@
             <source>LNG_00925</source>
             <translation>Totaal</translation>
         </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Display- en viewport-overlays</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Configuratie (importeren / exporteren)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Configuratie exporteren</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Configuratie importeren</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>Start KVision automatisch opnieuw na het importeren</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Configuratie importeren en huidige instellingen overschrijven?</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Configuratie geïmporteerd.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>Configuratie-import mislukt.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>Toon standaard de bovenste balk bij het openen van een venster</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Toon informatievelden alleen wanneer u zweeft</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>Toon bedieningspictogrammen in de rechterbenedenhoek van het kijkvenster alleen wanneer u zweeft</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>Toon camera-informatie in de linkerbenedenhoek van de viewport</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Toon de kanaalstatus in de linkerbovenhoek van de viewport</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Standaard (algemeen)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>GPU forceren</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>CPU forceren</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Toon decoderingsdetails in de viewport-badge</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Maximaal gelijktijdige GPU-slots</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

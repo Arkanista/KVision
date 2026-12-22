@@ -2987,6 +2987,78 @@
             <source>LNG_00925</source>
             <translation>Total</translation>
         </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Suprapuneri de afișare și ferestre</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Configurare (Import / Export)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Exportați configurația</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Importați configurația</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>Reporniți automat KVision după import</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Importați configurația și suprascrieți setările curente?</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Configurație importată.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>Importul configurației a eșuat.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>Afișați bara de sus în mod implicit la deschiderea ferestrei</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Afișați câmpurile de informații numai când treceți cu mouse-ul</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>Afișați pictogramele de control în colțul din dreapta jos al ferestrei de vizualizare numai când treceți cu mouse-ul</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>Afișați informațiile despre cameră în colțul din stânga jos al ferestrei de vizualizare</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Afișează starea canalului în colțul din stânga sus al ferestrei de vizualizare</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Implicit (global)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Forțați GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Forța CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Afișați detaliile de decodare în insigna de vizualizare</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Sloturi GPU concurente maxime</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

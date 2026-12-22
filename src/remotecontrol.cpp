@@ -15,8 +15,10 @@
 #include <QNetworkInterface>
 #include <QProcess>
 #include <QRandomGenerator>
+#include <QSettings>
 #include <QStandardPaths>
 #include <QTcpSocket>
+#include <QTemporaryFile>
 #include <QTimer>
 #include <algorithm>
 
@@ -28,8 +30,9 @@
 namespace {
 const char kRealm[] = "KVision";
 const int kMaxRequestBytes = 16 * 1024;
+const int kMaxConfigUploadBytes = 2 * 1024 * 1024;
 const int kMaxConnections = 32;
-const int kRequestTimeoutMs = 10000;
+const int kRequestTimeoutMs = 20000;
 const int kMaxNonces = 1000;
 const qint64 kNonceLifetimeMs = 10 * 60 * 1000;
 const int kMaxFailures = 5;
@@ -614,15 +617,18 @@ void RemoteControl::onReadyRead(QTcpSocket *socket)
     bool validLength = true;
     const QByteArray lengthHeader = request.headers.value("content-length", "0");
     const int length = lengthHeader.toInt(&validLength);
-    if (!validLength || length < 0 || headerEnd + 4 + length > kMaxRequestBytes) {
+    const int maxBody = (request.method == "POST" && request.target == "/api/config/import")
+                        ? kMaxConfigUploadBytes
+                        : kMaxRequestBytes;
+    if (!validLength || length < 0 || length > maxBody) {
         respond(socket, 413, "text/plain", "Request too large");
         return;
     }
-    if (data.size() < headerEnd + 4 + length) {
+    if (socket->bytesAvailable() < headerEnd + 4 + length) {
         return;
     }
-    request.body = data.mid(headerEnd + 4, length);
-    socket->readAll();
+    const QByteArray full = socket->read(headerEnd + 4 + length);
+    request.body = full.mid(headerEnd + 4, length);
     handle(socket, request);
 }
 
@@ -676,6 +682,48 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
         emit statsRequested();
         respond(socket, 200, "application/json",
                 QJsonDocument(QJsonObject::fromVariantMap(m_statsStatus)).toJson(QJsonDocument::Compact));
+    } else if (request.method == "GET" && request.target == "/api/config/export") {
+        emit configExportRequested();
+        const QString cfgPath = Context::config() ? Context::config()->fileName() : QSettings().fileName();
+        QFile cfgFile(cfgPath);
+        if (!cfgFile.open(QIODevice::ReadOnly)) {
+            respond(socket, 500, "text/plain", "Could not read configuration file");
+            return;
+        }
+        respond(socket, 200, "text/plain; charset=utf-8", cfgFile.readAll(),
+                "Content-Disposition: attachment; filename=\"KVision.conf\"\r\n");
+    } else if (request.method == "POST" && request.target == "/api/config/import") {
+        if (request.headers.value("x-kvision") != "1") {
+            respond(socket, 403, "text/plain", "Forbidden");
+            return;
+        }
+        if (request.body.trimmed().isEmpty()) {
+            respond(socket, 400, "application/json", "{\"ok\":false,\"error\":\"empty\"}");
+            return;
+        }
+        QTemporaryFile tmp(QDir::tempPath() + QStringLiteral("/kvision-remote-import-XXXXXX.conf"));
+        if (!tmp.open() || tmp.write(request.body) != request.body.size()) {
+            respond(socket, 500, "application/json", "{\"ok\":false,\"error\":\"io\"}");
+            return;
+        }
+        tmp.flush();
+        {
+            QSettings check(tmp.fileName(), QSettings::IniFormat);
+            check.sync();
+            if (check.status() != QSettings::NoError || check.allKeys().isEmpty()) {
+                respond(socket, 400, "application/json", "{\"ok\":false,\"error\":\"invalid_config\"}");
+                return;
+            }
+        }
+        const bool restartAfter = (request.headers.value("x-kvision-restart") == "1");
+        m_configImportOk = false;
+        emit configImportRequested(tmp.fileName(), restartAfter);
+        if (!m_configImportOk) {
+            respond(socket, 500, "application/json", "{\"ok\":false}");
+            return;
+        }
+        respond(socket, 200, "application/json",
+                restartAfter ? "{\"ok\":true,\"restarting\":true}" : "{\"ok\":true,\"restarting\":false}");
     } else if (request.method == "POST" && request.target == "/api/grid-snapshots") {
         if (request.headers.value("x-kvision") != "1") {
             respond(socket, 403, "text/plain", "Forbidden");

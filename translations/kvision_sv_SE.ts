@@ -2987,6 +2987,78 @@
             <source>LNG_00925</source>
             <translation>Total</translation>
         </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Display &amp; Viewport-överlägg</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Konfiguration (Importera/Exportera)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Exportera konfiguration</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Importera konfiguration</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>Starta om KVision automatiskt efter import</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Importera konfiguration och skriva över nuvarande inställningar?</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Konfiguration importerad.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>Konfigurationsimport misslyckades.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>Visa toppfältet som standard när fönstret öppnas</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Visa informationsfält endast när du håller muspekaren</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>Visa kontrollikoner i det nedre högra hörnet av visningsporten endast när du håller muspekaren</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>Visa kamerainformation i det nedre vänstra hörnet av visningsporten</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Visa kanalstatus i det övre vänstra hörnet av visningsporten</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Standard (global)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Forcera GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Forcera CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Visa avkodningsdetaljer i viewport-märket</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Max samtidiga GPU-platser</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

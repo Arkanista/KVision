@@ -2987,6 +2987,78 @@
             <source>LNG_00925</source>
             <translation>Σύνολο</translation>
         </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Επικαλύψεις οθόνης και θυρών προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Διαμόρφωση (Εισαγωγή / Εξαγωγή)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Εξαγωγή διαμόρφωσης</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Εισαγωγή διαμόρφωσης</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>Επανεκκινήστε το KVision αυτόματα μετά την εισαγωγή</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Εισαγωγή διαμόρφωσης και αντικατάσταση των τρεχουσών ρυθμίσεων;</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Η διαμόρφωση εισήχθη.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>Η εισαγωγή διαμόρφωσης απέτυχε.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>Εμφάνιση της επάνω γραμμής από προεπιλογή κατά το άνοιγμα του παραθύρου</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Εμφάνιση πεδίων πληροφοριών μόνο όταν τοποθετείτε το δείκτη του ποντικιού</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>Εμφάνιση εικονιδίων ελέγχου στην κάτω δεξιά γωνία της θύρας προβολής μόνο όταν τοποθετείτε το δείκτη του ποντικιού</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>Εμφάνιση πληροφοριών κάμερας στην κάτω αριστερή γωνία της θύρας προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Εμφάνιση της κατάστασης του καναλιού στην επάνω αριστερή γωνία της θύρας προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Προεπιλογή (καθολική)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Αναγκαστική GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Αναγκαστική CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Εμφάνιση λεπτομερειών αποκωδικοποίησης στο σήμα της θύρας προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Μέγιστες ταυτόχρονες υποδοχές GPU</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

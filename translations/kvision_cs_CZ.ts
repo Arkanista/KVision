@@ -2987,6 +2987,78 @@
             <source>LNG_00925</source>
             <translation>Celkový</translation>
         </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Display &amp; Viewport Overlay</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Konfigurace (import / export)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Export konfigurace</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Import konfigurace</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>Po importu automaticky restartujte KVision</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Importovat konfiguraci a přepsat aktuální nastavení?</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Konfigurace importována.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>Import konfigurace se nezdařil.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>Při otevírání okna ve výchozím nastavení zobrazit horní lištu</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Zobrazit informační pole pouze při umístění kurzoru myši</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>Zobrazovat ovládací ikony v pravém dolním rohu výřezu pouze při najetí myší</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>Zobrazit informace o kameře v levém dolním rohu výřezu</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Zobrazit stav kanálu v levém horním rohu zobrazované oblasti</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Výchozí (globální)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Vynutit GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Vynutit CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Zobrazit podrobnosti dekódování na odznaku výřezu</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Maximální počet souběžných slotů GPU</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>
