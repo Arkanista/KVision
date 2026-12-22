@@ -3059,6 +3059,54 @@
             <source>LNG_00891</source>
             <translation>Max concurrent GPU slots</translation>
         </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Choose file...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>No file selected</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Enable 'Stream selection' option</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>Allow changing viewport settings</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Enable 'Remove camera' option</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>Allow swapping viewport places</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Enable right-click context menu</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Context Menu Settings</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Enable merging and splitting viewports</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Enable 'Add camera' in context menu</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Enable 'Rename' option</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Allow changing viewport aspect ratio</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

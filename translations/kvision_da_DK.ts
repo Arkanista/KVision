@@ -3059,6 +3059,54 @@
             <source>LNG_00891</source>
             <translation>Maks. samtidige GPU-slots</translation>
         </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Vælg fil...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Ingen fil valgt</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Aktiver muligheden 'Strømvalg'</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>Tillad ændring af viewport-indstillinger</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Aktiver muligheden 'Fjern kamera'</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>Tillad udskiftning af udsigtspladser</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Aktiver højreklik kontekstmenu</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Indstillinger for kontekstmenu</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Aktiver fletning og opdeling af visningsporte</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Aktiver 'Tilføj kamera' i kontekstmenuen</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Aktiver muligheden 'Omdøb'</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Tillad ændring af viewport-formatforhold</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

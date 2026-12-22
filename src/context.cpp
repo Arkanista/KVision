@@ -491,7 +491,7 @@ void Context::setLanguage(const QString &lang)
 
     QPointer<QQmlEngine> enginePtr(m_engine);
     QPointer<Context> selfPtr(this);
-    QTimer::singleShot(0, QCoreApplication::instance(), [enginePtr, selfPtr]() {
+    QTimer::singleShot(60, QCoreApplication::instance(), [enginePtr, selfPtr]() {
         if (enginePtr) {
             enginePtr->retranslate();
         }

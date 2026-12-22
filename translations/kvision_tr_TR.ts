@@ -3059,6 +3059,54 @@
             <source>LNG_00891</source>
             <translation>Maksimum eşzamanlı GPU yuvaları</translation>
         </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Dosya seç...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Hiçbir dosya seçilmedi</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>'Yayın seçimi' seçeneğini etkinleştirin</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>Görüntü alanı ayarlarının değiştirilmesine izin ver</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>'Kamerayı kaldır' seçeneğini etkinleştirin</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>Görüntü alanı yerlerinin değiştirilmesine izin ver</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Sağ tıklama içerik menüsünü etkinleştir</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>İçerik Menüsü Ayarları</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Görünüm pencerelerini birleştirmeyi ve bölmeyi etkinleştir</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Bağlam menüsünde 'Kamera ekle'yi etkinleştirin</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>'Yeniden Adlandır' seçeneğini etkinleştirin</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Görüntü alanı en boy oranının değiştirilmesine izin ver</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

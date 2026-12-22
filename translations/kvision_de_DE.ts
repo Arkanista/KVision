@@ -3059,6 +3059,54 @@
             <source>LNG_00891</source>
             <translation>Max. gleichzeitige GPU-Steckplätze</translation>
         </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Datei auswählen...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Keine Datei ausgewählt</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Aktivieren Sie die Option „Stream-Auswahl“.</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>Ändern der Ansichtsfenstereinstellungen zulassen</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Aktivieren Sie die Option „Kamera entfernen“.</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>Erlauben Sie den Austausch von Ansichtsfensterplätzen</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Aktivieren Sie das Kontextmenü mit der rechten Maustaste</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Kontextmenüeinstellungen</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Aktivieren Sie das Zusammenführen und Teilen von Ansichtsfenstern</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Aktivieren Sie „Kamera hinzufügen“ im Kontextmenü</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Aktivieren Sie die Option „Umbenennen“.</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Ändern des Seitenverhältnisses des Ansichtsfensters zulassen</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

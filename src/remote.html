@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KVision VMS</title>
+<link rel="icon" type="image/png" sizes="128x128" href="/icon.png">
+<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/icon.png">
 <style>
   :root {
     --bg: #0f151b;
@@ -41,6 +44,22 @@
     border-radius: 8px;
     padding: 14px 18px;
     margin-bottom: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .app-icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 8px;
+    object-fit: contain;
+    background: #0d1218;
+    border: 1px solid var(--border);
+    padding: 3px;
   }
   h1 { font-size: 18px; margin: 0; color: var(--accent); letter-spacing: 0.02em; }
   .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; color: var(--muted); font-size: 12px; }
@@ -261,9 +280,76 @@
   .stepper input[type="number"]::-webkit-outer-spin-button,
   .stepper input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   .file-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .file-row input[type="file"] {
-    flex: 1 1 220px; font: inherit; font-size: 11px; color: var(--muted);
-    background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 5px 8px;
+  .file-input-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .file-picker {
+    flex: 1 1 260px;
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    min-width: 0;
+  }
+  .file-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: #cfd8dc;
+    background: var(--ctrl);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    flex: 0 0 auto;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
+  }
+  .file-btn:hover {
+    background: var(--ctrl-hover);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .file-btn svg {
+    width: 15px;
+    height: 15px;
+    color: var(--accent);
+    flex: 0 0 auto;
+  }
+  .file-input-hidden:focus-visible + .file-btn {
+    outline: 2px solid var(--warn);
+    outline-offset: 2px;
+  }
+  .file-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    padding: 6px 10px;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .file-name.selected {
+    color: var(--accent);
+    border-color: #214f52;
   }
   .status-line a { color: var(--accent); text-decoration: underline; }
   .status-line.checking { color: var(--accent); }
@@ -345,13 +431,16 @@
 <body>
 <main>
   <div class="header-card">
-    <div>
-      <h1 id="title">KVision VMS</h1>
-      <div class="meta">
-        <span id="versionText">&hellip;</span>
-        <span class="pill" id="protoPill">HTTPS</span>
-        <span class="pill update" id="updatePill" style="display:none;"></span>
-        <span class="pill offline" id="offlinePill" style="display:none;"></span>
+    <div class="brand">
+      <img class="app-icon" src="/icon.png" alt="KVision" width="38" height="38">
+      <div>
+        <h1 id="title">KVision VMS</h1>
+        <div class="meta">
+          <span id="versionText">&hellip;</span>
+          <span class="pill" id="protoPill">HTTPS</span>
+          <span class="pill update" id="updatePill" style="display:none;"></span>
+          <span class="pill offline" id="offlinePill" style="display:none;"></span>
+        </div>
       </div>
     </div>
     <div class="header-actions">
@@ -388,13 +477,27 @@
   </fieldset>
 
   <fieldset>
+    <legend data-l="contextMenuSection">Right-click context menu</legend>
+    <div class="row stack-mobile" id="cmMasterRow"></div>
+    <div class="divider"></div>
+    <div class="row stack-mobile" id="cmItems"></div>
+  </fieldset>
+
+  <fieldset>
     <legend data-l="configSection">Configuration (Import / Export)</legend>
     <div class="row stack-mobile">
       <button type="button" class="primary" id="exportConfigBtn" data-l="exportConfig">Export configuration</button>
     </div>
     <div class="divider"></div>
     <div class="file-row">
-      <input type="file" id="importFileInput" accept=".conf,.ini">
+      <div class="file-picker">
+        <input type="file" id="importFileInput" class="file-input-hidden" accept=".conf,.ini">
+        <label for="importFileInput" class="file-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span data-l="chooseFile">Choose file...</span>
+        </label>
+        <div class="file-name" id="importFileName" data-l="noFileSelected">No file selected</div>
+      </div>
       <button type="button" class="warn" id="importConfigBtn" disabled data-l="importConfig">Import configuration</button>
     </div>
     <label class="unlock-row" style="margin-top:8px; margin-bottom:0;">
@@ -664,9 +767,24 @@ el("exportConfigBtn").addEventListener("click", async () => {
   }
 });
 
-el("importFileInput").addEventListener("change", () => {
-  el("importConfigBtn").disabled = !(el("importFileInput").files && el("importFileInput").files.length > 0);
-});
+function updateImportFileDisplay() {
+  const input = el("importFileInput");
+  const nameBox = el("importFileName");
+  const files = input.files;
+  const hasFile = !!(files && files.length > 0);
+  el("importConfigBtn").disabled = !hasFile;
+  if (hasFile) {
+    nameBox.textContent = files[0].name;
+    nameBox.title = files[0].name;
+    nameBox.classList.add("selected");
+  } else {
+    nameBox.textContent = labels.noFileSelected || "No file selected";
+    nameBox.title = "";
+    nameBox.classList.remove("selected");
+  }
+}
+
+el("importFileInput").addEventListener("change", updateImportFileDisplay);
 
 el("importConfigBtn").addEventListener("click", async () => {
   const files = el("importFileInput").files;
@@ -691,6 +809,7 @@ el("importConfigBtn").addEventListener("click", async () => {
     msg.textContent = labels.importSuccess || "Configuration imported.";
     msg.className = "status-line ok";
     el("importFileInput").value = "";
+    updateImportFileDisplay();
     setTimeout(refresh, restart ? 3000 : 500);
   } catch (e) {
     msg.textContent = labels.importError || "Configuration import failed.";
@@ -768,12 +887,13 @@ function render(s) {
   }
 
   const key = JSON.stringify({
-    layouts: s.layouts, cur: s.currentLayout, stream: s.streamMode, fs: s.fullScreen, view: s.view, labels: s.labels
+    layouts: s.layouts, cur: s.currentLayout, stream: s.streamMode, fs: s.fullScreen, view: s.view, cm: s.contextMenu, labels: s.labels
   });
   if (key === shown) return;
   shown = key;
 
   document.querySelectorAll("[data-l]").forEach(n => {
+    if (n.id === "importFileName" && el("importFileInput").files && el("importFileInput").files.length > 0) return;
     if (labels[n.dataset.l]) n.textContent = labels[n.dataset.l];
   });
   const statsClean = stripIconPrefix(labels.systemStats, "System statistics");
@@ -813,6 +933,28 @@ function render(s) {
   ];
   el("displayToggles").replaceChildren(...viewItems.map(([k, lbl]) =>
     mkBtn(lbl, !!v[k], () => send("view-toggle", k + ":" + (v[k] ? "off" : "on")))));
+
+  const cm = s.contextMenu || {};
+  const cmMasterOn = cm.enableContextMenu !== false;
+  el("cmMasterRow").replaceChildren(
+    mkBtn(labels.cmEnable || "Enable right-click context menu", cmMasterOn,
+          () => send("context-menu-toggle", "enableContextMenu:" + (cmMasterOn ? "off" : "on")))
+  );
+  const cmSubItems = [
+    ["allowSwappingViewports", labels.cmSwap || "Swap viewports"],
+    ["enableRemoveCamera", labels.cmRemove || "Remove camera"],
+    ["enableRenameCamera", labels.cmRename || "Rename camera"],
+    ["enableChangeViewportSettings", labels.cmViewportSettings || "Viewport settings"],
+    ["enableStreamSelection", labels.cmStreamSelect || "Stream selection"],
+    ["enableVideoFillMenu", labels.cmVideoFill || "Video scaling"],
+    ["enableMergeViewports", labels.cmMerge || "Merge / split viewports"],
+    ["enableAddCamera", labels.cmAddCamera || "Add camera"]
+  ];
+  el("cmItems").replaceChildren(...cmSubItems.map(([k, lbl]) => {
+    const b = mkBtn(lbl, !!cm[k], () => send("context-menu-toggle", k + ":" + (cm[k] ? "off" : "on")));
+    b.disabled = !cmMasterOn;
+    return b;
+  }));
 
   el("program").replaceChildren(
     mkBtn(labels.fullScreen || "Fullscreen", !!s.fullScreen, () => send("fullscreen", s.fullScreen ? "off" : "on")),

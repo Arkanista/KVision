@@ -3059,6 +3059,54 @@
             <source>LNG_00891</source>
             <translation>Μέγιστες ταυτόχρονες υποδοχές GPU</translation>
         </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Επιλέξτε αρχείο...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Δεν έχει επιλεγεί αρχείο</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Ενεργοποιήστε την επιλογή «Επιλογή ροής».</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>Να επιτρέπεται η αλλαγή των ρυθμίσεων της θύρας προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Ενεργοποιήστε την επιλογή "Κατάργηση κάμερας".</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>Να επιτρέπεται η εναλλαγή θέσεων θυρών προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Ενεργοποίηση μενού περιβάλλοντος με δεξί κλικ</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Ρυθμίσεις μενού περιβάλλοντος</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Ενεργοποίηση συγχώνευσης και διαχωρισμού θυρών προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Ενεργοποιήστε την "Προσθήκη κάμερας" στο μενού περιβάλλοντος</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Ενεργοποιήστε την επιλογή «Μετονομασία».</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Να επιτρέπεται η αλλαγή του λόγου διαστάσεων της θύρας προβολής</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

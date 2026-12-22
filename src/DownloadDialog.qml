@@ -478,9 +478,9 @@ Dialog {
                 Layout.alignment: Qt.AlignHCenter
                 
                 Repeater {
-                    model: [qsTr("LNG_00172"), qsTr("LNG_00171"), qsTr("LNG_00170"), qsTr("LNG_00169"), qsTr("LNG_00168"), qsTr("LNG_00167"), qsTr("LNG_00166")]
+                    model: [QT_TR_NOOP("LNG_00172"), QT_TR_NOOP("LNG_00171"), QT_TR_NOOP("LNG_00170"), QT_TR_NOOP("LNG_00169"), QT_TR_NOOP("LNG_00168"), QT_TR_NOOP("LNG_00167"), QT_TR_NOOP("LNG_00166")]
                     Text { 
-                        text: modelData; color: "#8898a6"; font.bold: true; 
+                        text: qsTr(modelData); color: "#8898a6"; font.bold: true; 
                         horizontalAlignment: Text.AlignHCenter; 
                         Layout.preferredWidth: 36 
                     }

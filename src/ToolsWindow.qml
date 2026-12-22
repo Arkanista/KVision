@@ -173,13 +173,13 @@ Window {
 
                             Repeater {
                                 model: [
-                                    { mode: "fill", label: qsTr("LNG_00786") },
-                                    { mode: "fit", label: qsTr("LNG_00787") },
-                                    { mode: "stretch", label: qsTr("LNG_00788") }
+                                    { mode: "fill", label: QT_TR_NOOP("LNG_00786") },
+                                    { mode: "fit", label: QT_TR_NOOP("LNG_00787") },
+                                    { mode: "stretch", label: QT_TR_NOOP("LNG_00788") }
                                 ]
                                 delegate: Button {
                                     id: globalFillBtn
-                                    text: modelData.label
+                                    text: qsTr(modelData.label)
                                     highlighted: generalSettings.videoFillMode === modelData.mode
                                     Layout.fillWidth: true
                                     Layout.preferredWidth: 1
@@ -238,14 +238,14 @@ Window {
 
                             Repeater {
                                 model: [
-                                    { mode: "", label: qsTr("LNG_00821") },
-                                    { mode: "fill", label: qsTr("LNG_00786") },
-                                    { mode: "fit", label: qsTr("LNG_00787") },
-                                    { mode: "stretch", label: qsTr("LNG_00788") }
+                                    { mode: "", label: QT_TR_NOOP("LNG_00821") },
+                                    { mode: "fill", label: QT_TR_NOOP("LNG_00786") },
+                                    { mode: "fit", label: QT_TR_NOOP("LNG_00787") },
+                                    { mode: "stretch", label: QT_TR_NOOP("LNG_00788") }
                                 ]
                                 delegate: Button {
                                     id: vpFillBtn
-                                    text: modelData.label
+                                    text: qsTr(modelData.label)
                                     enabled: toolsWindow.activeItem !== null
                                     highlighted: toolsWindow.activeItem !== null && (String(toolsWindow.activeItem.videoFillMode || "") === modelData.mode)
                                     Layout.fillWidth: true
@@ -337,13 +337,13 @@ Window {
 
                             Repeater {
                                 model: [
-                                    { mode: "", label: qsTr("LNG_00856") },
-                                    { mode: "gpu", label: qsTr("LNG_00857") },
-                                    { mode: "cpu", label: qsTr("LNG_00858") }
+                                    { mode: "", label: QT_TR_NOOP("LNG_00856") },
+                                    { mode: "gpu", label: QT_TR_NOOP("LNG_00857") },
+                                    { mode: "cpu", label: QT_TR_NOOP("LNG_00858") }
                                 ]
                                 delegate: Button {
                                     id: layoutHwBtn
-                                    text: modelData.label
+                                    text: qsTr(modelData.label)
                                     enabled: toolsWindow.activeModel !== null
                                     highlighted: toolsWindow.activeModel !== null && (String(toolsWindow.activeModel.videoDecodingMode || "") === modelData.mode)
                                     Layout.fillWidth: true

@@ -3059,6 +3059,54 @@
             <source>LNG_00891</source>
             <translation>Nombre maximum d'emplacements GPU simultanés</translation>
         </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Choisissez le fichier...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Aucun fichier sélectionné</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Activer l'option « Sélection du flux »</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>Autoriser la modification des paramètres de la fenêtre</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Activer l'option « Supprimer la caméra »</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>Autoriser l'échange d'emplacements de fenêtre</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Activer le menu contextuel du clic droit</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Paramètres du menu contextuel</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Activer la fusion et le fractionnement des fenêtres</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Activer « Ajouter une caméra » dans le menu contextuel</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Activer l'option « Renommer »</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Autoriser la modification du rapport hauteur/largeur de la fenêtre</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

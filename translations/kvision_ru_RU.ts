@@ -1839,6 +1839,54 @@
             <source>LNG_00891</source>
             <translation>Максимальное количество одновременных слотов графического процессора</translation>
         </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Выбрать файл...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Файл не выбран</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Включить параметр «Выбор потока»</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>Разрешить изменять настройки окна просмотра</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Включить пункт «Удалить камеру»</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>Разрешить менять области просмотра местами</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Включить контекстное меню по правому щелчку</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Настройки контекстного меню</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Включить объединение и разделение видовых экранов</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Включите «Добавить камеру» в контекстном меню.</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Включить опцию «Переименовать»</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Разрешить изменение соотношения сторон области просмотра</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

@@ -3059,6 +3059,54 @@
             <source>LNG_00891</source>
             <translation>Maximális egyidejű GPU bővítőhelyek</translation>
         </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Válasszon fájlt...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Nincs kiválasztva fájl</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Engedélyezze a „Streamválasztás” opciót</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>A nézetablak beállításainak módosításának engedélyezése</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Engedélyezze a „Kamera eltávolítása” opciót</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>A nézetablak helyeinek cseréjének engedélyezése</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Jobb gombbal kattintson a helyi menüre</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Helyi menü beállításai</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>A nézetablakok egyesítésének és felosztásának engedélyezése</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Engedélyezze a „Kamera hozzáadása” lehetőséget a helyi menüben</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Engedélyezze az „Átnevezés” opciót</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>A nézetablak képarányának módosításának engedélyezése</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

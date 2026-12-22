@@ -3059,6 +3059,54 @@
             <source>LNG_00891</source>
             <translation>Máximo de ranuras de GPU simultáneas</translation>
         </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Elija archivo...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Ningún archivo seleccionado</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Habilite la opción 'Selección de transmisión'</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>Permitir cambiar la configuración de la ventana gráfica</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Habilite la opción 'Eliminar cámara'</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>Permitir intercambiar lugares de ventana gráfica</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Habilitar el menú contextual del botón derecho</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Configuración del menú contextual</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Habilitar la fusión y división de ventanas gráficas</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Habilite 'Agregar cámara' en el menú contextual</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Habilitar la opción 'Cambiar nombre'</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Permitir cambiar la relación de aspecto de la ventana gráfica</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

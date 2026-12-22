@@ -641,6 +641,19 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
         return;
     }
 
+    const int qPos = request.target.indexOf('?');
+    const QByteArray cleanPath = qPos >= 0 ? request.target.left(qPos) : request.target;
+    if (request.method == "GET" && (cleanPath == "/favicon.ico" || cleanPath == "/icon.png")) {
+        const bool isIco = (cleanPath == "/favicon.ico");
+        QFile iconFile(isIco ? QStringLiteral(":/images/kvision.ico") : QStringLiteral(":/images/128.png"));
+        if (!iconFile.open(QIODevice::ReadOnly)) {
+            respond(socket, 404, "text/plain", "Icon not found");
+            return;
+        }
+        respond(socket, 200, isIco ? "image/x-icon" : "image/png", iconFile.readAll());
+        return;
+    }
+
     switch (authenticate(request)) {
     case Auth::Ok:
         m_failures.remove(peer);

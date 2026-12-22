@@ -233,14 +233,14 @@ Dialog {
 
                         Repeater {
                             model: [
-                                { mode: "", label: qsTr("LNG_00821") },
-                                { mode: "fill", label: qsTr("LNG_00786") },
-                                { mode: "fit", label: qsTr("LNG_00787") },
-                                { mode: "stretch", label: qsTr("LNG_00788") }
+                                { mode: "", label: QT_TR_NOOP("LNG_00821") },
+                                { mode: "fill", label: QT_TR_NOOP("LNG_00786") },
+                                { mode: "fit", label: QT_TR_NOOP("LNG_00787") },
+                                { mode: "stretch", label: QT_TR_NOOP("LNG_00788") }
                             ]
                             delegate: Button {
                                 id: vpFillModeBtn
-                                text: modelData.label
+                                text: qsTr(modelData.label)
                                 highlighted: viewportSettingsDialog.selectedVideoFillMode === modelData.mode
                                 Layout.fillWidth: true
                                 Layout.preferredWidth: 1

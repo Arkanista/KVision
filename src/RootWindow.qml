@@ -656,6 +656,17 @@ ApplicationWindow {
                     hoverControlIcons: viewSettings.hoverControlIcons,
                     showInfoOnHoverOnly: viewSettings.showInfoOnHoverOnly
                 },
+                contextMenu: {
+                    enableContextMenu: generalSettings.enableContextMenu,
+                    allowSwappingViewports: generalSettings.allowSwappingViewports,
+                    enableRemoveCamera: generalSettings.enableRemoveCamera,
+                    enableRenameCamera: generalSettings.enableRenameCamera,
+                    enableChangeViewportSettings: generalSettings.enableChangeViewportSettings,
+                    enableStreamSelection: generalSettings.enableStreamSelection,
+                    enableVideoFillMenu: generalSettings.enableVideoFillMenu,
+                    enableMergeViewports: generalSettings.enableMergeViewports,
+                    enableAddCamera: generalSettings.enableAddCamera
+                },
                 labels: {
                     layouts: qsTr("LNG_00878"),
                     streams: qsTr("LNG_00861"),
@@ -680,6 +691,18 @@ ApplicationWindow {
                     importConfirm: qsTr("LNG_00935"),
                     importSuccess: qsTr("LNG_00936"),
                     importError: qsTr("LNG_00937"),
+                    chooseFile: qsTr("LNG_00938"),
+                    noFileSelected: qsTr("LNG_00939"),
+                    contextMenuSection: qsTr("LNG_00266"),
+                    cmEnable: qsTr("LNG_00265"),
+                    cmSwap: qsTr("LNG_00264"),
+                    cmRemove: qsTr("LNG_00263"),
+                    cmRename: qsTr("LNG_00675"),
+                    cmViewportSettings: qsTr("LNG_00262"),
+                    cmStreamSelect: qsTr("LNG_00261"),
+                    cmVideoFill: qsTr("LNG_00814"),
+                    cmMerge: qsTr("LNG_00591"),
+                    cmAddCamera: qsTr("LNG_00643"),
                     program: qsTr("LNG_00879"),
                     fullScreen: qsTr("LNG_00880"),
                     checkUpdates: qsTr("LNG_00881"),
@@ -811,6 +834,19 @@ ApplicationWindow {
                     if (allowed.indexOf(vKey) !== -1) {
                         viewSettings[vKey] = vOn;
                         Context.writeSetting("View", vKey, vOn);
+                    }
+                }
+            } else if (name === "context-menu-toggle") {
+                var cmParts = String(value || "").split(":");
+                if (cmParts.length === 2) {
+                    var cmKey = cmParts[0];
+                    var cmOn = (cmParts[1] === "on");
+                    var cmAllowed = ["enableContextMenu", "allowSwappingViewports", "enableRemoveCamera",
+                                     "enableRenameCamera", "enableChangeViewportSettings", "enableStreamSelection",
+                                     "enableVideoFillMenu", "enableMergeViewports", "enableAddCamera"];
+                    if (cmAllowed.indexOf(cmKey) !== -1) {
+                        generalSettings[cmKey] = cmOn;
+                        Context.writeSetting("", cmKey, cmOn);
                     }
                 }
             } else if (name === "stream") {

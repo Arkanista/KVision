@@ -3117,6 +3117,54 @@
             <source>LNG_00891</source>
             <translation>Maks. liczba równoczesnych slotów GPU</translation>
         </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Wybierz plik...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Nie wybrano pliku</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Włącz opcję „Wybór strumienia”</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>Zezwalaj na zmianę ustawień viewportów</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Włącz opcję „Usuń kamerę”</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>Zezwalaj na zamianę miejsc viewportów</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Włącz menu podręczne prawego przycisku myszy</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Ustawienia menu podręcznego</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Włącz łączenie i rozłączanie viewportów</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Włącz „Dodaj kamerę” w menu podręcznym</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Włącz opcję 'Zmień nazwę'</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Zezwalaj na zmianę proporcji okna (viewportu)</translation>
+        </message>
     </context>
     <context>
         <name>SettingsDialog</name>

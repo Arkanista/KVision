@@ -115,688 +115,688 @@ FocusScope {
             version: "v3.2.0",
             date: "21.12.2026",
             changes: [
-                qsTr("LNG_00831"),
-                qsTr("LNG_00832"),
-                qsTr("LNG_00833"),
-                qsTr("LNG_00834"),
-                qsTr("LNG_00835"),
-                qsTr("LNG_00836")
+                QT_TR_NOOP("LNG_00831"),
+                QT_TR_NOOP("LNG_00832"),
+                QT_TR_NOOP("LNG_00833"),
+                QT_TR_NOOP("LNG_00834"),
+                QT_TR_NOOP("LNG_00835"),
+                QT_TR_NOOP("LNG_00836")
             ]
         },
         {
             version: "v3.1.1",
             date: "19.12.2026",
             changes: [
-                qsTr("LNG_00781")
+                QT_TR_NOOP("LNG_00781")
             ]
         },
         {
             version: "v3.1.0",
             date: "15.12.2026",
             changes: [
-                qsTr("LNG_00777"),
-                qsTr("LNG_00778"),
-                qsTr("LNG_00779"),
-                qsTr("LNG_00780")
+                QT_TR_NOOP("LNG_00777"),
+                QT_TR_NOOP("LNG_00778"),
+                QT_TR_NOOP("LNG_00779"),
+                QT_TR_NOOP("LNG_00780")
             ]
         },
         {
             version: "v3.0.4",
             date: "10.12.2026",
             changes: [
-                qsTr("LNG_00768"),
-                qsTr("LNG_00769"),
-                qsTr("LNG_00770")
+                QT_TR_NOOP("LNG_00768"),
+                QT_TR_NOOP("LNG_00769"),
+                QT_TR_NOOP("LNG_00770")
             ]
         },
         {
             version: "v3.0.3",
             date: "10.12.2026",
             changes: [
-                qsTr("LNG_00755"),
-                qsTr("LNG_00756"),
-                qsTr("LNG_00757"),
-                qsTr("LNG_00758"),
-                qsTr("LNG_00759")
+                QT_TR_NOOP("LNG_00755"),
+                QT_TR_NOOP("LNG_00756"),
+                QT_TR_NOOP("LNG_00757"),
+                QT_TR_NOOP("LNG_00758"),
+                QT_TR_NOOP("LNG_00759")
             ]
         },
         {
             version: "v3.0.2",
             date: "09.12.2026",
             changes: [
-                qsTr("LNG_00749"),
-                qsTr("LNG_00750"),
-                qsTr("LNG_00747"),
-                qsTr("LNG_00748")
+                QT_TR_NOOP("LNG_00749"),
+                QT_TR_NOOP("LNG_00750"),
+                QT_TR_NOOP("LNG_00747"),
+                QT_TR_NOOP("LNG_00748")
             ]
         },
         {
             version: "v3.0.0",
             date: "08.12.2026",
             changes: [
-                qsTr("LNG_00740"),
-                qsTr("LNG_00741"),
-                qsTr("LNG_00742"),
-                qsTr("LNG_00743"),
-                qsTr("LNG_00744"),
-                qsTr("LNG_00745"),
-                qsTr("LNG_00746")
+                QT_TR_NOOP("LNG_00740"),
+                QT_TR_NOOP("LNG_00741"),
+                QT_TR_NOOP("LNG_00742"),
+                QT_TR_NOOP("LNG_00743"),
+                QT_TR_NOOP("LNG_00744"),
+                QT_TR_NOOP("LNG_00745"),
+                QT_TR_NOOP("LNG_00746")
             ]
         },
         {
             version: "v2.9.0",
             date: "05.12.2026",
             changes: [
-                qsTr("LNG_00721"),
-                qsTr("LNG_00722"),
-                qsTr("LNG_00723"),
-                qsTr("LNG_00724"),
-                qsTr("LNG_00726")
+                QT_TR_NOOP("LNG_00721"),
+                QT_TR_NOOP("LNG_00722"),
+                QT_TR_NOOP("LNG_00723"),
+                QT_TR_NOOP("LNG_00724"),
+                QT_TR_NOOP("LNG_00726")
             ]
         },
         {
             version: "v2.8.7",
             date: "04.12.2026",
             changes: [
-                qsTr("LNG_00720")
+                QT_TR_NOOP("LNG_00720")
             ]
         },
         {
             version: "v2.8.6",
             date: "03.12.2026",
             changes: [
-                qsTr("LNG_00717"),
-                qsTr("LNG_00718"),
-                qsTr("LNG_00719")
+                QT_TR_NOOP("LNG_00717"),
+                QT_TR_NOOP("LNG_00718"),
+                QT_TR_NOOP("LNG_00719")
             ]
         },
         {
             version: "v2.8.5",
             date: "27.11.2026",
             changes: [
-                qsTr("LNG_00712"),
-                qsTr("LNG_00713"),
-                qsTr("LNG_00714"),
-                qsTr("LNG_00715"),
-                qsTr("LNG_00716")
+                QT_TR_NOOP("LNG_00712"),
+                QT_TR_NOOP("LNG_00713"),
+                QT_TR_NOOP("LNG_00714"),
+                QT_TR_NOOP("LNG_00715"),
+                QT_TR_NOOP("LNG_00716")
             ]
         },
         {
             version: "v2.8.4",
             date: "26.11.2026",
             changes: [
-                qsTr("LNG_00687"),
-                qsTr("LNG_00688"),
-                qsTr("LNG_00689"),
-                qsTr("LNG_00690"),
-                qsTr("LNG_00691"),
-                qsTr("LNG_00692"),
-                qsTr("LNG_00693"),
-                qsTr("LNG_00694")
+                QT_TR_NOOP("LNG_00687"),
+                QT_TR_NOOP("LNG_00688"),
+                QT_TR_NOOP("LNG_00689"),
+                QT_TR_NOOP("LNG_00690"),
+                QT_TR_NOOP("LNG_00691"),
+                QT_TR_NOOP("LNG_00692"),
+                QT_TR_NOOP("LNG_00693"),
+                QT_TR_NOOP("LNG_00694")
             ]
         },
         {
             version: "v2.8.3",
             date: "25.11.2026",
             changes: [
-                qsTr("LNG_00685"),
-                qsTr("LNG_00686")
+                QT_TR_NOOP("LNG_00685"),
+                QT_TR_NOOP("LNG_00686")
             ]
         },
         {
             version: "v2.8.2",
             date: "24.11.2026",
             changes: [
-                qsTr("LNG_00684")
+                QT_TR_NOOP("LNG_00684")
             ]
         },
         {
             version: "v2.8.1",
             date: "24.11.2026",
             changes: [
-                qsTr("LNG_00679"),
-                qsTr("LNG_00680"),
-                qsTr("LNG_00681"),
-                qsTr("LNG_00682"),
-                qsTr("LNG_00683")
+                QT_TR_NOOP("LNG_00679"),
+                QT_TR_NOOP("LNG_00680"),
+                QT_TR_NOOP("LNG_00681"),
+                QT_TR_NOOP("LNG_00682"),
+                QT_TR_NOOP("LNG_00683")
             ]
         },
         {
             version: "v2.8.0",
             date: "23.11.2026",
             changes: [
-                qsTr("LNG_00666"),
-                qsTr("LNG_00667"),
-                qsTr("LNG_00668"),
-                qsTr("LNG_00669")
+                QT_TR_NOOP("LNG_00666"),
+                QT_TR_NOOP("LNG_00667"),
+                QT_TR_NOOP("LNG_00668"),
+                QT_TR_NOOP("LNG_00669")
             ]
         },
         {
             version: "v2.7.14",
             date: "22.11.2026",
             changes: [
-                qsTr("LNG_00652")
+                QT_TR_NOOP("LNG_00652")
             ]
         },
         {
             version: "v2.7.13",
             date: "22.11.2026",
             changes: [
-                qsTr("LNG_00651")
+                QT_TR_NOOP("LNG_00651")
             ]
         },
         {
             version: "v2.7.12",
             date: "19.11.2026",
             changes: [
-                qsTr("LNG_00650")
+                QT_TR_NOOP("LNG_00650")
             ]
         },
         {
             version: "v2.7.11",
             date: "18.11.2026",
             changes: [
-                qsTr("LNG_00649")
+                QT_TR_NOOP("LNG_00649")
             ]
         },
         {
             version: "v2.7.10",
             date: "18.11.2026",
             changes: [
-                qsTr("LNG_00641")
+                QT_TR_NOOP("LNG_00641")
             ]
         },
         {
             version: "v2.7.9",
             date: "17.11.2026",
             changes: [
-                qsTr("LNG_00635"),
-                qsTr("LNG_00636"),
-                qsTr("LNG_00637"),
-                qsTr("LNG_00638")
+                QT_TR_NOOP("LNG_00635"),
+                QT_TR_NOOP("LNG_00636"),
+                QT_TR_NOOP("LNG_00637"),
+                QT_TR_NOOP("LNG_00638")
             ]
         },
         {
             version: "v2.7.8-3",
             date: "16.11.2026",
             changes: [
-                qsTr("LNG_00599")
+                QT_TR_NOOP("LNG_00599")
             ]
         },
         {
             version: "v2.7.8-2",
             date: "16.11.2026",
             changes: [
-                qsTr("LNG_00598")
+                QT_TR_NOOP("LNG_00598")
             ]
         },
         {
             version: "v2.7.8",
             date: "16.11.2026",
             changes: [
-                qsTr("LNG_00595"),
-                qsTr("LNG_00596"),
-                qsTr("LNG_00597")
+                QT_TR_NOOP("LNG_00595"),
+                QT_TR_NOOP("LNG_00596"),
+                QT_TR_NOOP("LNG_00597")
             ]
         },
         {
             version: "v2.7.7",
             date: "16.11.2026",
             changes: [
-                qsTr("LNG_00585"),
-                qsTr("LNG_00586")
+                QT_TR_NOOP("LNG_00585"),
+                QT_TR_NOOP("LNG_00586")
             ]
         },
         {
             version: "v2.7.6",
             date: "13.11.2026",
             changes: [
-                qsTr("LNG_00582"),
-                qsTr("LNG_00583")
+                QT_TR_NOOP("LNG_00582"),
+                QT_TR_NOOP("LNG_00583")
             ]
         },
         {
             version: "v2.7.5",
             date: "29.10.2026",
             changes: [
-                qsTr("LNG_00568")
+                QT_TR_NOOP("LNG_00568")
             ]
         },
         {
             version: "v2.7.4",
             date: "29.10.2026",
             changes: [
-                qsTr("LNG_00565"),
-                qsTr("LNG_00566"),
-                qsTr("LNG_00567")
+                QT_TR_NOOP("LNG_00565"),
+                QT_TR_NOOP("LNG_00566"),
+                QT_TR_NOOP("LNG_00567")
             ]
         },
         {
             version: "v2.7.3",
             date: "28.10.2026",
             changes: [
-                qsTr("LNG_00564")
+                QT_TR_NOOP("LNG_00564")
             ]
         },
         {
             version: "v2.7.2",
             date: "27.10.2026",
             changes: [
-                qsTr("LNG_00547"),
-                qsTr("LNG_00548"),
-                qsTr("LNG_00550")
+                QT_TR_NOOP("LNG_00547"),
+                QT_TR_NOOP("LNG_00548"),
+                QT_TR_NOOP("LNG_00550")
             ]
         },
         {
             version: "v2.7.1-rc5",
             date: "27.08.2026",
             changes: [
-                qsTr("LNG_00544"),
-                qsTr("LNG_00545")
+                QT_TR_NOOP("LNG_00544"),
+                QT_TR_NOOP("LNG_00545")
             ]
         },
         {
             version: "v2.7.1-rc4",
             date: "07.08.2026",
             changes: [
-                qsTr("LNG_00542")
+                QT_TR_NOOP("LNG_00542")
             ]
         },
         {
             version: "v2.7.1-rc3",
             date: "07.08.2026",
             changes: [
-                qsTr("LNG_00540"),
-                qsTr("LNG_00541")
+                QT_TR_NOOP("LNG_00540"),
+                QT_TR_NOOP("LNG_00541")
             ]
         },
         {
             version: "v2.7.1-rc2",
             date: "07.08.2026",
             changes: [
-                qsTr("LNG_00543")
+                QT_TR_NOOP("LNG_00543")
             ]
         },
         {
             version: "v2.7.1-rc1",
             date: "04.08.2026",
             changes: [
-                qsTr("LNG_00538"),
-                qsTr("LNG_00539")
+                QT_TR_NOOP("LNG_00538"),
+                QT_TR_NOOP("LNG_00539")
             ]
         },
         {
             version: "v2.7.0",
             date: "27.07.2026",
             changes: [
-                qsTr("LNG_00535"),
-                qsTr("LNG_00536"),
-                qsTr("LNG_00537")
+                QT_TR_NOOP("LNG_00535"),
+                QT_TR_NOOP("LNG_00536"),
+                QT_TR_NOOP("LNG_00537")
             ]
         },
         {
             version: "v2.6.3",
             date: "08.07.2026",
             changes: [
-                qsTr("LNG_00546")
+                QT_TR_NOOP("LNG_00546")
             ]
         },
         {
             version: "v2.6.2",
             date: "08.07.2026",
             changes: [
-                qsTr("LNG_00527"),
-                qsTr("LNG_00528"),
-                qsTr("LNG_00531")
+                QT_TR_NOOP("LNG_00527"),
+                QT_TR_NOOP("LNG_00528"),
+                QT_TR_NOOP("LNG_00531")
             ]
         },
         {
             version: "v2.6.1",
             date: "07.07.2026",
             changes: [
-                qsTr("LNG_00529"),
-                qsTr("LNG_00530")
+                QT_TR_NOOP("LNG_00529"),
+                QT_TR_NOOP("LNG_00530")
             ]
         },
         {
             version: "v2.6.0",
             date: "03.07.2026",
             changes: [
-                qsTr("LNG_00517"),
-                qsTr("LNG_00518")
+                QT_TR_NOOP("LNG_00517"),
+                QT_TR_NOOP("LNG_00518")
             ]
         },
         {
             version: "v2.5.0",
             date: "03.07.2026",
             changes: [
-                qsTr("LNG_00519"),
-                qsTr("LNG_00520"),
-                qsTr("LNG_00521"),
-                qsTr("LNG_00522"),
-                qsTr("LNG_00523"),
-                qsTr("LNG_00524"),
-                qsTr("LNG_00525"),
-                qsTr("LNG_00526")
+                QT_TR_NOOP("LNG_00519"),
+                QT_TR_NOOP("LNG_00520"),
+                QT_TR_NOOP("LNG_00521"),
+                QT_TR_NOOP("LNG_00522"),
+                QT_TR_NOOP("LNG_00523"),
+                QT_TR_NOOP("LNG_00524"),
+                QT_TR_NOOP("LNG_00525"),
+                QT_TR_NOOP("LNG_00526")
             ]
         },
         {
             version: "v2.4.6",
             date: "02.07.2026",
             changes: [
-                qsTr("LNG_00452"),
-                qsTr("LNG_00451")
+                QT_TR_NOOP("LNG_00452"),
+                QT_TR_NOOP("LNG_00451")
             ]
         },
         {
             version: "v2.4.5",
             date: "02.07.2026",
             changes: [
-                qsTr("LNG_00450"),
-                qsTr("LNG_00449"),
-                qsTr("LNG_00448"),
-                qsTr("LNG_00447"),
-                qsTr("LNG_00446")
+                QT_TR_NOOP("LNG_00450"),
+                QT_TR_NOOP("LNG_00449"),
+                QT_TR_NOOP("LNG_00448"),
+                QT_TR_NOOP("LNG_00447"),
+                QT_TR_NOOP("LNG_00446")
             ]
         },
         {
             version: "v2.4.4",
             date: "02.07.2026",
             changes: [
-                qsTr("LNG_00445")
+                QT_TR_NOOP("LNG_00445")
             ]
         },
         {
             version: "v2.4.3",
             date: "01.07.2026",
             changes: [
-                qsTr("LNG_00444"),
-                qsTr("LNG_00443")
+                QT_TR_NOOP("LNG_00444"),
+                QT_TR_NOOP("LNG_00443")
             ]
         },
         {
             version: "v2.4.2",
             date: "01.07.2026",
             changes: [
-                qsTr("LNG_00442"),
-                qsTr("LNG_00441")
+                QT_TR_NOOP("LNG_00442"),
+                QT_TR_NOOP("LNG_00441")
             ]
         },
         {
             version: "v2.4.1",
             date: "01.07.2026",
             changes: [
-                qsTr("LNG_00440"),
-                qsTr("LNG_00439"),
-                qsTr("LNG_00438"),
-                qsTr("LNG_00437")
+                QT_TR_NOOP("LNG_00440"),
+                QT_TR_NOOP("LNG_00439"),
+                QT_TR_NOOP("LNG_00438"),
+                QT_TR_NOOP("LNG_00437")
             ]
         },
         {
             version: "v2.4.0",
             date: "30.06.2026",
             changes: [
-                qsTr("LNG_00436")
+                QT_TR_NOOP("LNG_00436")
             ]
         },
         {
             version: "v2.3.0",
             date: "30.06.2026",
             changes: [
-                qsTr("LNG_00435"),
-                qsTr("LNG_00434"),
-                qsTr("LNG_00433"),
-                qsTr("LNG_00432"),
-                qsTr("LNG_00431"),
-                qsTr("LNG_00430"),
-                qsTr("LNG_00429")
+                QT_TR_NOOP("LNG_00435"),
+                QT_TR_NOOP("LNG_00434"),
+                QT_TR_NOOP("LNG_00433"),
+                QT_TR_NOOP("LNG_00432"),
+                QT_TR_NOOP("LNG_00431"),
+                QT_TR_NOOP("LNG_00430"),
+                QT_TR_NOOP("LNG_00429")
             ]
         },
         {
             version: "v2.2.8-2",
             date: "29.06.2026",
             changes: [
-                qsTr("LNG_00428"),
-                qsTr("LNG_00427")
+                QT_TR_NOOP("LNG_00428"),
+                QT_TR_NOOP("LNG_00427")
             ]
         },
         {
             version: "v2.2.8-1",
             date: "29.06.2026",
             changes: [
-                qsTr("LNG_00426"),
-                qsTr("LNG_00425"),
-                qsTr("LNG_00424"),
-                qsTr("LNG_00423"),
-                qsTr("LNG_00422"),
-                qsTr("LNG_00421"),
-                qsTr("LNG_00420"),
-                qsTr("LNG_00419")
+                QT_TR_NOOP("LNG_00426"),
+                QT_TR_NOOP("LNG_00425"),
+                QT_TR_NOOP("LNG_00424"),
+                QT_TR_NOOP("LNG_00423"),
+                QT_TR_NOOP("LNG_00422"),
+                QT_TR_NOOP("LNG_00421"),
+                QT_TR_NOOP("LNG_00420"),
+                QT_TR_NOOP("LNG_00419")
             ]
         },
         {
             version: "v2.2.7-5",
             date: "29.06.2026",
             changes: [
-                qsTr("LNG_00418")
+                QT_TR_NOOP("LNG_00418")
             ]
         },
         {
             version: "v2.2.7-4",
             date: "29.06.2026",
             changes: [
-                qsTr("LNG_00417")
+                QT_TR_NOOP("LNG_00417")
             ]
         },
         {
             version: "v2.2.7-3",
             date: "29.06.2026",
             changes: [
-                qsTr("LNG_00416"),
-                qsTr("LNG_00415"),
-                qsTr("LNG_00414"),
-                qsTr("LNG_00413"),
-                qsTr("LNG_00412"),
-                qsTr("LNG_00411"),
-                qsTr("LNG_00410"),
-                qsTr("LNG_00409"),
-                qsTr("LNG_00408"),
-                qsTr("LNG_00407")
+                QT_TR_NOOP("LNG_00416"),
+                QT_TR_NOOP("LNG_00415"),
+                QT_TR_NOOP("LNG_00414"),
+                QT_TR_NOOP("LNG_00413"),
+                QT_TR_NOOP("LNG_00412"),
+                QT_TR_NOOP("LNG_00411"),
+                QT_TR_NOOP("LNG_00410"),
+                QT_TR_NOOP("LNG_00409"),
+                QT_TR_NOOP("LNG_00408"),
+                QT_TR_NOOP("LNG_00407")
             ]
         },
         {
             version: "v2.2.6-3",
             date: "27.06.2026",
             changes: [
-                qsTr("LNG_00406"),
-                qsTr("LNG_00405"),
-                qsTr("LNG_00404"),
-                qsTr("LNG_00403"),
-                qsTr("LNG_00402"),
-                qsTr("LNG_00401"),
-                qsTr("LNG_00400"),
-                qsTr("LNG_00399"),
-                qsTr("LNG_00398"),
-                qsTr("LNG_00397"),
-                qsTr("LNG_00396"),
-                qsTr("LNG_00395")
+                QT_TR_NOOP("LNG_00406"),
+                QT_TR_NOOP("LNG_00405"),
+                QT_TR_NOOP("LNG_00404"),
+                QT_TR_NOOP("LNG_00403"),
+                QT_TR_NOOP("LNG_00402"),
+                QT_TR_NOOP("LNG_00401"),
+                QT_TR_NOOP("LNG_00400"),
+                QT_TR_NOOP("LNG_00399"),
+                QT_TR_NOOP("LNG_00398"),
+                QT_TR_NOOP("LNG_00397"),
+                QT_TR_NOOP("LNG_00396"),
+                QT_TR_NOOP("LNG_00395")
             ]
         },
         {
             version: "v2.2.5",
             date: "25.06.2026",
             changes: [
-                qsTr("LNG_00394"),
-                qsTr("LNG_00393"),
-                qsTr("LNG_00392"),
-                qsTr("LNG_00391"),
-                qsTr("LNG_00390"),
-                qsTr("LNG_00389"),
-                qsTr("LNG_00388"),
-                qsTr("LNG_00387"),
-                qsTr("LNG_00386")
+                QT_TR_NOOP("LNG_00394"),
+                QT_TR_NOOP("LNG_00393"),
+                QT_TR_NOOP("LNG_00392"),
+                QT_TR_NOOP("LNG_00391"),
+                QT_TR_NOOP("LNG_00390"),
+                QT_TR_NOOP("LNG_00389"),
+                QT_TR_NOOP("LNG_00388"),
+                QT_TR_NOOP("LNG_00387"),
+                QT_TR_NOOP("LNG_00386")
             ]
         },
         {
             version: "v2.2.0",
             date: "24.06.2026",
             changes: [
-                qsTr("LNG_00385"),
-                qsTr("LNG_00384"),
-                qsTr("LNG_00383"),
-                qsTr("LNG_00382"),
-                qsTr("LNG_00381")
+                QT_TR_NOOP("LNG_00385"),
+                QT_TR_NOOP("LNG_00384"),
+                QT_TR_NOOP("LNG_00383"),
+                QT_TR_NOOP("LNG_00382"),
+                QT_TR_NOOP("LNG_00381")
             ]
         },
         {
             version: "v2.1.9",
             date: "23.06.2026",
             changes: [
-                qsTr("LNG_00380"),
-                qsTr("LNG_00379"),
-                qsTr("LNG_00378"),
-                qsTr("LNG_00377"),
-                qsTr("LNG_00376"),
-                qsTr("LNG_00375"),
-                qsTr("LNG_00374"),
-                qsTr("LNG_00373"),
-                qsTr("LNG_00372")
+                QT_TR_NOOP("LNG_00380"),
+                QT_TR_NOOP("LNG_00379"),
+                QT_TR_NOOP("LNG_00378"),
+                QT_TR_NOOP("LNG_00377"),
+                QT_TR_NOOP("LNG_00376"),
+                QT_TR_NOOP("LNG_00375"),
+                QT_TR_NOOP("LNG_00374"),
+                QT_TR_NOOP("LNG_00373"),
+                QT_TR_NOOP("LNG_00372")
             ]
         },
         {
             version: "v2.1.8",
             date: "23.06.2026",
             changes: [
-                qsTr("LNG_00371"),
-                qsTr("LNG_00370"),
-                qsTr("LNG_00369")
+                QT_TR_NOOP("LNG_00371"),
+                QT_TR_NOOP("LNG_00370"),
+                QT_TR_NOOP("LNG_00369")
             ]
         },
         {
             version: "v2.1.7",
             date: "23.06.2026",
             changes: [
-                qsTr("LNG_00368")
+                QT_TR_NOOP("LNG_00368")
             ]
         },
         {
             version: "v2.1.6",
             date: "23.06.2026",
             changes: [
-                qsTr("LNG_00367")
+                QT_TR_NOOP("LNG_00367")
             ]
         },
         {
             version: "v2.1.5",
             date: "23.06.2026",
             changes: [
-                qsTr("LNG_00366"),
-                qsTr("LNG_00365"),
-                qsTr("LNG_00364")
+                QT_TR_NOOP("LNG_00366"),
+                QT_TR_NOOP("LNG_00365"),
+                QT_TR_NOOP("LNG_00364")
             ]
         },
         {
             version: "v2.1.4",
             date: "23.06.2026",
             changes: [
-                qsTr("LNG_00363"),
-                qsTr("LNG_00362"),
-                qsTr("LNG_00361"),
-                qsTr("LNG_00360")
+                QT_TR_NOOP("LNG_00363"),
+                QT_TR_NOOP("LNG_00362"),
+                QT_TR_NOOP("LNG_00361"),
+                QT_TR_NOOP("LNG_00360")
             ]
         },
         {
             version: "v2.1.3",
             date: "22.06.2026",
             changes: [
-                qsTr("LNG_00359"),
-                qsTr("LNG_00358"),
-                qsTr("LNG_00357")
+                QT_TR_NOOP("LNG_00359"),
+                QT_TR_NOOP("LNG_00358"),
+                QT_TR_NOOP("LNG_00357")
             ]
         },
         {
             version: "v2.1.2",
             date: "19.06.2026",
             changes: [
-                qsTr("LNG_00356")
+                QT_TR_NOOP("LNG_00356")
             ]
         },
         {
             version: "v2.1.1",
             date: "19.06.2026",
             changes: [
-                qsTr("LNG_00355"),
-                qsTr("LNG_00354"),
-                qsTr("LNG_00353")
+                QT_TR_NOOP("LNG_00355"),
+                QT_TR_NOOP("LNG_00354"),
+                QT_TR_NOOP("LNG_00353")
             ]
         },
         {
             version: "v2.1.0",
             date: "19.06.2026",
             changes: [
-                qsTr("LNG_00352"),
-                qsTr("LNG_00351"),
-                qsTr("LNG_00350"),
-                qsTr("LNG_00349"),
-                qsTr("LNG_00348"),
-                qsTr("LNG_00347"),
-                qsTr("LNG_00346"),
-                qsTr("LNG_00345"),
-                qsTr("LNG_00344"),
-                qsTr("LNG_00343")
+                QT_TR_NOOP("LNG_00352"),
+                QT_TR_NOOP("LNG_00351"),
+                QT_TR_NOOP("LNG_00350"),
+                QT_TR_NOOP("LNG_00349"),
+                QT_TR_NOOP("LNG_00348"),
+                QT_TR_NOOP("LNG_00347"),
+                QT_TR_NOOP("LNG_00346"),
+                QT_TR_NOOP("LNG_00345"),
+                QT_TR_NOOP("LNG_00344"),
+                QT_TR_NOOP("LNG_00343")
             ]
         },
         {
             version: "v2.0.9-2 (Patch)",
             date: "19.06.2026",
             changes: [
-                qsTr("LNG_00342"),
-                qsTr("LNG_00341")
+                QT_TR_NOOP("LNG_00342"),
+                QT_TR_NOOP("LNG_00341")
             ]
         },
         {
             version: "v2.0.9",
             date: "19.06.2026",
             changes: [
-                qsTr("LNG_00340"),
-                qsTr("LNG_00339"),
-                qsTr("LNG_00338"),
-                qsTr("LNG_00337")
+                QT_TR_NOOP("LNG_00340"),
+                QT_TR_NOOP("LNG_00339"),
+                QT_TR_NOOP("LNG_00338"),
+                QT_TR_NOOP("LNG_00337")
             ]
         },
         {
             version: "v2.0.7-8",
             date: "17.06.2026",
             changes: [
-                qsTr("LNG_00336"),
-                qsTr("LNG_00335")
+                QT_TR_NOOP("LNG_00336"),
+                QT_TR_NOOP("LNG_00335")
             ]
         },
         {
             version: "v2.0.6",
             date: "15.06.2026",
             changes: [
-                qsTr("LNG_00334"),
-                qsTr("LNG_00333"),
-                qsTr("LNG_00332"),
-                qsTr("LNG_00331"),
-                qsTr("LNG_00330"),
-                qsTr("LNG_00329"),
-                qsTr("LNG_00328"),
-                qsTr("LNG_00327"),
-                qsTr("LNG_00326")
+                QT_TR_NOOP("LNG_00334"),
+                QT_TR_NOOP("LNG_00333"),
+                QT_TR_NOOP("LNG_00332"),
+                QT_TR_NOOP("LNG_00331"),
+                QT_TR_NOOP("LNG_00330"),
+                QT_TR_NOOP("LNG_00329"),
+                QT_TR_NOOP("LNG_00328"),
+                QT_TR_NOOP("LNG_00327"),
+                QT_TR_NOOP("LNG_00326")
             ]
         },
         {
             version: "v2.0.0",
             date: "05.06.2026",
             changes: [
-                qsTr("LNG_00325"),
-                qsTr("LNG_00324"),
-                qsTr("LNG_00323"),
-                qsTr("LNG_00322"),
-                qsTr("LNG_00321"),
-                qsTr("LNG_00320")
+                QT_TR_NOOP("LNG_00325"),
+                QT_TR_NOOP("LNG_00324"),
+                QT_TR_NOOP("LNG_00323"),
+                QT_TR_NOOP("LNG_00322"),
+                QT_TR_NOOP("LNG_00321"),
+                QT_TR_NOOP("LNG_00320")
             ]
         }
     ]
@@ -3562,12 +3562,12 @@ FocusScope {
 
                                         Repeater {
                                             model: [
-                                                { mode: "default", label: qsTr("LNG_00809") },
-                                                { mode: "custom", label: qsTr("LNG_00810") }
+                                                { mode: "default", label: QT_TR_NOOP("LNG_00809") },
+                                                { mode: "custom", label: QT_TR_NOOP("LNG_00810") }
                                             ]
                                             delegate: Button {
                                                 id: tempModeBtn
-                                                text: modelData.label
+                                                text: qsTr(modelData.label)
                                                 highlighted: generalSettings.downloadTempMode === modelData.mode
                                                 Layout.fillWidth: true
                                                 Layout.preferredWidth: 1
@@ -4136,13 +4136,13 @@ FocusScope {
 
                                     Repeater {
                                         model: [
-                                            { mode: "fill", label: qsTr("LNG_00786") },
-                                            { mode: "fit", label: qsTr("LNG_00787") },
-                                            { mode: "stretch", label: qsTr("LNG_00788") }
+                                            { mode: "fill", label: QT_TR_NOOP("LNG_00786") },
+                                            { mode: "fit", label: QT_TR_NOOP("LNG_00787") },
+                                            { mode: "stretch", label: QT_TR_NOOP("LNG_00788") }
                                         ]
                                         delegate: Button {
                                             id: fillModeBtn
-                                            text: modelData.label
+                                            text: qsTr(modelData.label)
                                             highlighted: generalSettings.videoFillMode === modelData.mode
                                             Layout.fillWidth: true
                                             Layout.preferredWidth: 1
@@ -5063,7 +5063,7 @@ FocusScope {
                                             Layout.alignment: Qt.AlignTop
                                         }
                                         Text {
-                                            text: modelData
+                                            text: qsTr(modelData)
                                             color: "#eeeeee"
                                             font.pixelSize: 12
                                             wrapMode: Text.WordWrap

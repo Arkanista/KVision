@@ -3059,6 +3059,54 @@
             <source>LNG_00891</source>
             <translation>الحد الأقصى لفتحات GPU المتزامنة</translation>
         </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>اختر ملف...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>لم يتم تحديد أي ملف</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>تمكين خيار "تحديد الدفق".</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>السماح بتغيير إعدادات إطار العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>تمكين خيار "إزالة الكاميرا".</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>السماح بتبديل أماكن إطار العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>تمكين قائمة سياق النقر بزر الماوس الأيمن</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>إعدادات قائمة السياق</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>تمكين دمج وتقسيم إطارات العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>تمكين "إضافة كاميرا" في قائمة السياق</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>تمكين خيار "إعادة التسمية".</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>السماح بتغيير نسبة العرض إلى الارتفاع لإطار العرض</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

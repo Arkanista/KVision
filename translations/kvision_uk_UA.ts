@@ -3059,6 +3059,54 @@
             <source>LNG_00891</source>
             <translation>Максимальна кількість одночасних слотів GPU</translation>
         </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Виберіть файл...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Файл не вибрано</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Увімкніть опцію «Вибір потоку».</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>Дозволити змінювати налаштування вікна перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Увімкніть опцію «Видалити камеру».</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>Дозволити міняти місця вікна перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Увімкнути контекстне меню правої кнопки миші</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Параметри контекстного меню</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Увімкнути об’єднання та розділення вікон перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Увімкніть «Додати камеру» в контекстному меню</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Увімкніть параметр «Перейменувати».</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Дозволити змінювати співвідношення сторін вікна перегляду</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

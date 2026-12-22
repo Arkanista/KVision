@@ -3059,6 +3059,54 @@
             <source>LNG_00891</source>
             <translation>Max samtidiga GPU-platser</translation>
         </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Välj fil...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Ingen fil har valts</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Aktivera alternativet "Strömval".</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>Tillåt ändring av visningsportinställningar</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Aktivera alternativet "Ta bort kamera".</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>Tillåt byte av visningsportplatser</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Aktivera högerklicksmeny</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Inställningar för snabbmeny</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Aktivera sammanslagning och delning av visningsportar</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Aktivera "Lägg till kamera" i snabbmenyn</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Aktivera alternativet "Byt namn".</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Tillåt att vyportens bildförhållande ändras</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

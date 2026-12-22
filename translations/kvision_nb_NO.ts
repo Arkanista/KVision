@@ -3059,6 +3059,54 @@
             <source>LNG_00891</source>
             <translation>Maks samtidige GPU-spor</translation>
         </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Velg fil...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Ingen fil er valgt</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Aktiver alternativet Strømvalg</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>Tillat endring av viewport-innstillinger</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Aktiver alternativet "Fjern kamera".</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>Tillat bytting av visningsportplasser</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Aktiver høyreklikk kontekstmeny</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Innstillinger for kontekstmeny</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Aktiver sammenslåing og deling av visningsporter</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Aktiver "Legg til kamera" i kontekstmenyen</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Aktiver alternativet "Gi nytt navn".</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Tillat endring av sideforhold for visningsporten</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

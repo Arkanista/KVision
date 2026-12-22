@@ -3059,6 +3059,54 @@
             <source>LNG_00891</source>
             <translation>Max samanaikaiset GPU-paikat</translation>
         </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Valitse tiedosto...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Tiedostoa ei ole valittu</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Ota 'Striimin valinta' -vaihtoehto käyttöön</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>Salli näkymän asetusten muuttaminen</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Ota käyttöön "Poista kamera" -vaihtoehto</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>Salli näkymän paikkojen vaihtaminen</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Ota käyttöön hiiren kakkospainikkeella pikavalikko</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Kontekstivalikon asetukset</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Ota käyttöön näkymäporttien yhdistäminen ja jakaminen</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Ota käyttöön "Lisää kamera" kontekstivalikossa</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Ota 'Nimeä uudelleen' -vaihtoehto käyttöön</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Salli näkymän kuvasuhteen muuttaminen</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

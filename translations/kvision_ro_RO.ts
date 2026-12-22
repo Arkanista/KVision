@@ -3059,6 +3059,54 @@
             <source>LNG_00891</source>
             <translation>Sloturi GPU concurente maxime</translation>
         </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Alegeți fișierul...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Niciun fișier selectat</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Activați opțiunea „Selectare flux”.</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>Permite modificarea setărilor ferestrei de vizualizare</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Activați opțiunea „Eliminați camera”.</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>Permite schimbarea locurilor de vizualizare</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Activați meniul contextual pentru clic dreapta</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Setări meniului contextual</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Activați îmbinarea și împărțirea ferestrelor de vizualizare</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Activați „Adăugați cameră” în meniul contextual</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Activați opțiunea „Redenumire”.</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Permite modificarea raportului de aspect al feței de vizualizare</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

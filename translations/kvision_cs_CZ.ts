@@ -3059,6 +3059,54 @@
             <source>LNG_00891</source>
             <translation>Maximální počet souběžných slotů GPU</translation>
         </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Vyberte soubor...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Nebyl vybrán žádný soubor</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Povolte možnost „Výběr streamu“.</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>Povolit změnu nastavení výřezu</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Povolit možnost „Odebrat kameru“</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>Povolit výměnu výřezů</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Povolit kontextovou nabídku kliknutím pravým tlačítkem myši</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Nastavení kontextové nabídky</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Povolit sloučení a rozdělení výřezů</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Povolit možnost „Přidat kameru“ v kontextové nabídce</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Povolte možnost „Přejmenovat“.</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Povolit změnu poměru stran zobrazované oblasti</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

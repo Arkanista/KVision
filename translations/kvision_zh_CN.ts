@@ -3059,6 +3059,54 @@
             <source>LNG_00891</source>
             <translation>最大并发 GPU 插槽数</translation>
         </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>选择文件...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>未选择文件</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>启用“码流选择”功能</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>允许修改窗格设置</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>启用“移除摄像机”功能</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>允许交换窗格位置</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>启用右键菜单</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>右键菜单设置</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>启用合并和分割视口</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>在上下文菜单中启用“添加摄像头”</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>启用“重命名”选项</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>允许更改视口纵横比</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

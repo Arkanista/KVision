@@ -3059,6 +3059,54 @@
             <source>LNG_00891</source>
             <translation>Макс. едновременни слотове за GPU</translation>
         </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Изберете файл...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Няма избран файл</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Активирайте опцията „Избор на поток“.</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>Разрешете промяна на настройките на прозореца за изглед</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Активирайте опцията „Премахване на камерата“.</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>Разрешаване на размяна на местата на прозореца за изглед</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Активирайте контекстното меню с десен бутон</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Настройки на контекстното меню</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Разрешете обединяването и разделянето на прозорците</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Активирайте „Добавяне на камера“ в контекстното меню</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Активирайте опцията „Преименуване“.</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Разрешаване на промяна на съотношението на прозореца за изглед</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

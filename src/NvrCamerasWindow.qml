@@ -637,10 +637,10 @@ Window {
 
                         Repeater {
                             model: [
-                                { mode: "", label: qsTr("LNG_00806"), color: "#8898a6", svgColor: "%238898a6" },
-                                { mode: "fill", label: qsTr("LNG_00786"), color: "#00f5d4", svgColor: "%2300f5d4" },
-                                { mode: "fit", label: qsTr("LNG_00787"), color: "#56b4f5", svgColor: "%2356b4f5" },
-                                { mode: "stretch", label: qsTr("LNG_00788"), color: "#f59e42", svgColor: "%23f59e42" }
+                                { mode: "", label: QT_TR_NOOP("LNG_00806"), color: "#8898a6", svgColor: "%238898a6" },
+                                { mode: "fill", label: QT_TR_NOOP("LNG_00786"), color: "#00f5d4", svgColor: "%2300f5d4" },
+                                { mode: "fit", label: QT_TR_NOOP("LNG_00787"), color: "#56b4f5", svgColor: "%2356b4f5" },
+                                { mode: "stretch", label: QT_TR_NOOP("LNG_00788"), color: "#f59e42", svgColor: "%23f59e42" }
                             ]
                             delegate: Button {
                                 id: bulkModeOptionBtn
@@ -673,7 +673,7 @@ Window {
                                     }
 
                                     Text {
-                                        text: modelData.label
+                                        text: qsTr(modelData.label)
                                         color: bulkModeOptionBtn.hovered ? "white" : "#cfd8dc"
                                         font.pixelSize: 11
                                         font.bold: bulkModeOptionBtn.hovered

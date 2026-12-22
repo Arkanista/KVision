@@ -3059,6 +3059,54 @@
             <source>LNG_00891</source>
             <translation>Numero massimo di slot GPU simultanei</translation>
         </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Scegli file...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Nessun file selezionato</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Abilita l'opzione "Selezione streaming".</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>Consenti la modifica delle impostazioni della visualizzazione</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Abilita l'opzione "Rimuovi fotocamera".</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>Consenti lo scambio delle posizioni della vista</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Abilita il menu contestuale del tasto destro</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Impostazioni del menu contestuale</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Abilita l'unione e la divisione delle finestre</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Abilita "Aggiungi telecamera" nel menu contestuale</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Abilita l'opzione 'Rinomina'</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Consenti la modifica delle proporzioni della visualizzazione</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

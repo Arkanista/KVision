@@ -3059,6 +3059,54 @@
             <source>LNG_00891</source>
             <translation>Maximaal gelijktijdige GPU-slots</translation>
         </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Kies bestand...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Geen bestand geselecteerd</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Schakel de optie 'Streamselectie' in</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>Sta het wijzigen van de viewport-instellingen toe</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Schakel de optie 'Camera verwijderen' in</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>Sta het wisselen van viewportplaatsen toe</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Schakel het contextmenu met de rechtermuisknop in</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Contextmenu-instellingen</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Schakel het samenvoegen en splitsen van vensters in</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Schakel 'Camera toevoegen' in het contextmenu in</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Schakel de optie 'Hernoemen' in</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Sta het wijzigen van de beeldverhouding van de viewport toe</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>
