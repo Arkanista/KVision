@@ -3107,6 +3107,18 @@
             <source>LNG_00814</source>
             <translation>Ändern des Seitenverhältnisses des Ansichtsfensters zulassen</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Hilfsfenster #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Kein Layout ausgewählt</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>GPU-Dekodierung in Hilfsfenstern zulassen</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

@@ -3107,6 +3107,18 @@
             <source>LNG_00814</source>
             <translation>السماح بتغيير نسبة العرض إلى الارتفاع لإطار العرض</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>النافذة المساعدة #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>لم يتم تحديد أي تخطيط</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>السماح بفك تشفير GPU في النوافذ المساعدة</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

@@ -3107,6 +3107,18 @@
             <source>LNG_00814</source>
             <translation>允许更改视口纵横比</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>辅助窗口 #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>未选择布局</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>允许在辅助窗口中进行 GPU 解码</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

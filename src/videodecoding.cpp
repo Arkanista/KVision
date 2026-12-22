@@ -104,6 +104,7 @@ void VideoDecoding::setMaxHwDecoders(int maxDecoders)
 
 void VideoDecoding::refreshStats()
 {
+    QmlAVHWDevice::refreshSharedStats();
     emit statsChanged();
 }
 

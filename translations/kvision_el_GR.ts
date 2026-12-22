@@ -3107,6 +3107,18 @@
             <source>LNG_00814</source>
             <translation>Να επιτρέπεται η αλλαγή του λόγου διαστάσεων της θύρας προβολής</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Βοηθητικό παράθυρο #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Δεν έχει επιλεγεί διάταξη</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Να επιτρέπεται η αποκωδικοποίηση GPU σε βοηθητικά παράθυρα</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

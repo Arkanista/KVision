@@ -3107,6 +3107,18 @@
             <source>LNG_00814</source>
             <translation>Görüntü alanı en boy oranının değiştirilmesine izin ver</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Yardımcı pencere #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Düzen seçilmedi</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Yardımcı pencerelerde GPU kod çözmeye izin ver</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

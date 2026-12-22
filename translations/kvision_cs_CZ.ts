@@ -3107,6 +3107,18 @@
             <source>LNG_00814</source>
             <translation>Povolit změnu poměru stran zobrazované oblasti</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Pomocné okno #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Není vybráno žádné rozvržení</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Povolit dekódování GPU v pomocných oknech</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

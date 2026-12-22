@@ -3107,6 +3107,18 @@
             <source>LNG_00814</source>
             <translation>Tillad ændring af viewport-formatforhold</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Hjælpevindue #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Intet layout valgt</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Tillad GPU-afkodning i hjælpevinduer</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

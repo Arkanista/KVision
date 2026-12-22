@@ -3107,6 +3107,18 @@
             <source>LNG_00814</source>
             <translation>Tillat endring av sideforhold for visningsporten</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Hjelpevindu #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Ingen layout er valgt</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Tillat GPU-dekoding i tilleggsvinduer</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

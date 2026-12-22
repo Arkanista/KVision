@@ -3107,6 +3107,18 @@
             <source>LNG_00814</source>
             <translation>Povoliť zmenu pomeru strán výrezu</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Pomocné okno #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Nie je vybraté žiadne rozloženie</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Povoliť dekódovanie GPU v pomocných oknách</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

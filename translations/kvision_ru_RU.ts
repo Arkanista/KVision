@@ -1887,6 +1887,18 @@
             <source>LNG_00814</source>
             <translation>Разрешить изменение соотношения сторон области просмотра</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Вспомогательное окно #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Макет не выбран</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Разрешить декодирование GPU во вспомогательных окнах</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

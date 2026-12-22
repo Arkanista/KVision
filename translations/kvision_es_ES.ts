@@ -3107,6 +3107,18 @@
             <source>LNG_00814</source>
             <translation>Permitir cambiar la relación de aspecto de la ventana gráfica</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Ventana auxiliar #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>No se seleccionó ningún diseño</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Permitir la decodificación de GPU en ventanas auxiliares</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

@@ -439,6 +439,7 @@ int main(int argc, char *argv[])
 
         exitCode = app.exec();
         remoteControl->stop();
+        QmlAVHWDevice::cleanupSharedProcess();
     }
 
     if (Context::restartRequested()) {

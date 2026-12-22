@@ -3107,6 +3107,18 @@
             <source>LNG_00814</source>
             <translation>Sta het wijzigen van de beeldverhouding van de viewport toe</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Hulpvenster #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Geen lay-out geselecteerd</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Laat GPU-decodering toe in hulpvensters</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

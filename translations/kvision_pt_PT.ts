@@ -3107,6 +3107,18 @@
             <source>LNG_00814</source>
             <translation>Permitir alterar a proporção da janela de visualização</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Janela auxiliar #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Nenhum layout selecionado</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Permitir decodificação de GPU em janelas auxiliares</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

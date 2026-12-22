@@ -72,7 +72,7 @@ FocusScope {
                     root.updateSource();
                     var activePlayer = root.activePlayerIndex === 1 ? qmlAvPlayer1 : qmlAvPlayer2;
                     var inactivePlayer = root.activePlayerIndex === 1 ? qmlAvPlayer2 : qmlAvPlayer1;
-                    if (root.activeStreamUrl === "" || String(inactivePlayer.source) !== "") {
+                    if (root.activeStreamUrl === "" || staggerStartTimer.running || String(inactivePlayer.source) !== "") {
                         return;
                     }
                     var wantHw = (root.effectiveHwAccel === "auto");

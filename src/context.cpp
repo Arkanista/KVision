@@ -27,6 +27,11 @@
 #include <QQuickWindow>
 #include "context.h"
 #include "demomode.h"
+// After Qt headers: qmlavhwoutput.h pulls in X11 headers on Linux.
+#include "qmlavhwoutput.h"
+#ifdef Bool
+#undef Bool
+#endif
 
 Context::Context(QObject *parent) : QObject(parent)
 {
@@ -199,6 +204,7 @@ void Context::init()
 
     // Ensure the config file exists so we can watch it
     QString configPath = m_config->fileName();
+    QmlAVHWDevice::setSharedScope(configPath, m_isAuxiliary ? m_auxiliaryId : 0);
     QFile file(configPath);
     if (!file.exists()) {
         QFileInfo fileInfo(configPath);
@@ -287,6 +293,16 @@ void Context::startAuxiliaryProcess()
     m_childProcesses.append(process);
     process->setProcessChannelMode(QProcess::ForwardedChannels);
     process->start(exePath, arguments);
+}
+
+void Context::reportActiveLayout(int layoutIndex, const QString &layoutName) const
+{
+    QmlAVHWDevice::updateWindowLayout(layoutIndex, layoutName);
+}
+
+QVariantList Context::activeWindows() const
+{
+    return QmlAVHWDevice::activeWindows();
 }
 
 static bool s_restartRequested = false;

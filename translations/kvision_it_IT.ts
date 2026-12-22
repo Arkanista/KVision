@@ -3107,6 +3107,18 @@
             <source>LNG_00814</source>
             <translation>Consenti la modifica delle proporzioni della visualizzazione</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Finestra ausiliaria #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Nessun layout selezionato</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Consenti la decodifica GPU nelle finestre ausiliarie</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

@@ -3165,6 +3165,18 @@
             <source>LNG_00814</source>
             <translation>Zezwalaj na zmianę proporcji okna (viewportu)</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Okno pomocnicze #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Brak wybranego układu</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Zezwalaj na dekodowanie GPU w oknach pomocniczych</translation>
+        </message>
     </context>
     <context>
         <name>SettingsDialog</name>

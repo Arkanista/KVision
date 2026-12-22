@@ -3107,6 +3107,18 @@
             <source>LNG_00814</source>
             <translation>Allow changing viewport aspect ratio</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Auxiliary window #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>No layout selected</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Allow GPU decoding in auxiliary windows</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

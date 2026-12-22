@@ -511,6 +511,40 @@ ApplicationWindow {
         return active;
     }
 
+    function maybeStartGpuProbe() {
+        if (VideoDecoding.checked || VideoDecoding.checking || VideoDecoding.probeCrashed) {
+            return;
+        }
+        if (Context.isAuxiliary && !generalSettings.allowGpuInAuxiliary) {
+            return;
+        }
+        var needsProbe = (generalSettings.videoDecodingMode === "auto");
+        if (!needsProbe) {
+            for (var gi = 0; gi < layoutsCollectionModel.count; ++gi) {
+                var gm = layoutsCollectionModel.get(gi);
+                if (gm && gm.videoDecodingMode === "gpu") {
+                    needsProbe = true;
+                    break;
+                }
+            }
+        }
+        if (needsProbe) {
+            VideoDecoding.check();
+        }
+    }
+
+    function reportCurrentWindowLayout() {
+        var idx = stackLayout.currentIndex;
+        var name = "";
+        if (idx >= 0 && idx < layoutsCollectionModel.count) {
+            var m = layoutsCollectionModel.get(idx);
+            if (m) {
+                name = (m.name && m.name !== "") ? String(m.name) : (qsTr("LNG_00299") + " " + (idx + 1));
+            }
+        }
+        Context.reportActiveLayout(idx, name);
+    }
+
     function resolveEffectiveHwAccel(layoutModel, isFullScreen) {
         if (VideoDecoding.probeCrashed) {
             return "none";
@@ -619,6 +653,7 @@ ApplicationWindow {
         target: RemoteControl
         enabled: !Context.isAuxiliary
         function onStatusRequested() {
+            VideoDecoding.refreshStats();
             var layoutsList = [];
             for (var i = 0; i < layoutsCollectionModel.count; ++i) {
                 var m = layoutsCollectionModel.get(i);
@@ -628,6 +663,18 @@ ApplicationWindow {
                     name: (m.name && m.name !== "") ? m.name : (qsTr("LNG_00299") + " " + (i + 1)),
                     badgeColor: (m.badgeColor && m.badgeColor !== "") ? String(m.badgeColor) : "#00f5d4",
                     videoDecodingMode: (m.videoDecodingMode ? String(m.videoDecodingMode) : "")
+                });
+            }
+            var auxWindows = [];
+            var allWins = Context.activeWindows();
+            for (var wi = 0; wi < allWins.length; ++wi) {
+                var w = allWins[wi];
+                if (!w || !w.isAuxiliary) continue;
+                auxWindows.push({
+                    auxId: w.auxId,
+                    layoutIndex: (w.layoutIndex !== undefined) ? w.layoutIndex : -1,
+                    layoutName: w.layoutName ? String(w.layoutName) : "",
+                    gpuActive: w.activeHwDecoders || 0
                 });
             }
             RemoteControl.setStatus({
@@ -641,10 +688,12 @@ ApplicationWindow {
                 updateChannel: generalSettings.updateChannel !== "" ? generalSettings.updateChannel : "Arkanista/KVision",
                 isCustomUpdateChannel: generalSettings.updateChannel !== "",
                 layouts: layoutsList,
+                auxiliaryWindows: auxWindows,
                 currentLayout: stackLayout.currentIndex,
                 streamMode: generalSettings.liveStreamMode,
                 videoDecodingMode: generalSettings.videoDecodingMode,
                 maxGpuSlots: generalSettings.maxGpuSlots,
+                allowGpuInAuxiliary: generalSettings.allowGpuInAuxiliary,
                 gpuSlotsUsed: VideoDecoding.activeHwDecoders,
                 hwDecoder: VideoDecoding.hardwareDecoder || "",
                 fullScreen: Context.config.fullScreen,
@@ -674,6 +723,9 @@ ApplicationWindow {
                     main: qsTr("LNG_00863"),
                     sub: qsTr("LNG_00864"),
                     maxGpuSlots: qsTr("LNG_00891"),
+                    allowGpuInAux: qsTr("LNG_00841"),
+                    auxWindowLabel: qsTr("LNG_00940"),
+                    auxNoLayout: qsTr("LNG_00941"),
                     modeDefault: qsTr("LNG_00856"),
                     modeGpu: qsTr("LNG_00857"),
                     modeCpu: qsTr("LNG_00858"),
@@ -824,6 +876,10 @@ ApplicationWindow {
                     Context.writeSetting("", "maxGpuSlots", slots);
                     VideoDecoding.maxHwDecoders = slots;
                 }
+            } else if (name === "allow-gpu-aux") {
+                var onAux = (value === "on");
+                generalSettings.allowGpuInAuxiliary = onAux;
+                Context.writeSetting("", "allowGpuInAuxiliary", onAux);
             } else if (name === "view-toggle") {
                 var vParts = String(value || "").split(":");
                 if (vParts.length === 2) {
@@ -1039,6 +1095,7 @@ ApplicationWindow {
         if (generalSettings.updateChannel !== diskUpdateChannel) {
             generalSettings.updateChannel = diskUpdateChannel;
         }
+        rootWindow.maybeStartGpuProbe();
     }
 
     function loadViewSettings() {
@@ -2242,11 +2299,13 @@ ApplicationWindow {
 
             layoutsCollectionModel.changed.connect(function () {
                 Qt.callLater(rootWindow.rebuildTopBarEntries);
+                Qt.callLater(rootWindow.reportCurrentWindowLayout);
                 if (rootWindow.isSyncing) return;
                 rootWindow.ensureActiveLayoutIsVisible();
                 saveTimer.restart();
             });
             rootWindow.rebuildTopBarEntries();
+            rootWindow.loadGeneralSettings();
 
             if (Context.isAuxiliary) {
                 stackLayout.currentIndex = -1;
@@ -2276,20 +2335,9 @@ ApplicationWindow {
                 Context.writeSetting("MainLayout", "currentIndex", finalIndex);
             }
             rootWindow.isStartupComplete = true;
+            rootWindow.reportCurrentWindowLayout();
             // Only probe GPU on startup if the user explicitly opted into GPU decoding
-            var needsGpuProbe = (!Context.isAuxiliary || generalSettings.allowGpuInAuxiliary) && (generalSettings.videoDecodingMode === "auto");
-            if (!needsGpuProbe && (!Context.isAuxiliary || generalSettings.allowGpuInAuxiliary)) {
-                for (var gi = 0; gi < layoutsCollectionModel.count; ++gi) {
-                    var gm = layoutsCollectionModel.get(gi);
-                    if (gm && gm.videoDecodingMode === "gpu") {
-                        needsGpuProbe = true;
-                        break;
-                    }
-                }
-            }
-            if (needsGpuProbe && !VideoDecoding.checked && !VideoDecoding.checking) {
-                VideoDecoding.check();
-            }
+            rootWindow.maybeStartGpuProbe();
             // Start LAN remote control ONLY if explicitly enabled by the user
             if (!Context.isAuxiliary && remoteSettings.enabled && remoteSettings.username !== "" && remoteSettings.passwordHash.length === 32) {
                 RemoteControl.start(remoteSettings.port, remoteSettings.username, remoteSettings.passwordHash,
@@ -3628,6 +3676,9 @@ ApplicationWindow {
             anchors.fill: parent
 
             onCurrentIndexChanged: {
+                if (rootWindow.isStartupComplete && !rootWindow.isMovingLayout) {
+                    rootWindow.reportCurrentWindowLayout();
+                }
                 if (!rootWindow.isStartupComplete || rootWindow.isMovingLayout || rootWindow.isSyncing || Context.isAuxiliary) {
                     return;
                 }

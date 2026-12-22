@@ -426,6 +426,98 @@
   .modal-actions {
     display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
   }
+  .aux-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #22303c;
+  }
+  .aux-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    background: #10161d;
+    border: 1px solid #2a3540;
+    color: var(--text);
+  }
+  .aux-chip-id {
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .aux-chip-name.empty {
+    color: var(--muted);
+    font-style: italic;
+  }
+  .aux-gpu-pill {
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ok);
+    background: var(--ok-bg);
+    border: 1px solid var(--ok);
+  }
+  .aux-layout-tag {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #0b0f13;
+    background: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .layout-main .layout-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .chk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 6px 14px;
+  }
+  .chk-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #e2e8f0;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.12s;
+  }
+  .chk-row:hover:not(.disabled) {
+    background: var(--ctrl);
+  }
+  .chk-row.master {
+    font-weight: 700;
+    color: var(--text);
+  }
+  .chk-row.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .chk-row input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    margin: 0;
+    cursor: pointer;
+  }
+  .chk-row.disabled input[type="checkbox"] {
+    cursor: not-allowed;
+  }
 </style>
 </head>
 <body>
@@ -451,6 +543,7 @@
 
   <fieldset>
     <legend data-l="layouts">Layouts</legend>
+    <div class="aux-bar" id="auxBar" style="display:none;"></div>
     <div class="row" id="layouts"></div>
   </fieldset>
 
@@ -469,18 +562,22 @@
         <button type="button" id="slotsPlusBtn">+</button>
       </div>
     </div>
+    <label class="chk-row" style="margin-top:8px;">
+      <input type="checkbox" id="allowGpuAuxChk">
+      <span data-l="allowGpuInAux">Allow GPU decoding in auxiliary windows</span>
+    </label>
   </fieldset>
 
   <fieldset>
     <legend data-l="displaySection">Display &amp; Viewport Overlays</legend>
-    <div class="row stack-mobile" id="displayToggles"></div>
+    <div class="chk-grid" id="displayToggles"></div>
   </fieldset>
 
   <fieldset>
     <legend data-l="contextMenuSection">Right-click context menu</legend>
-    <div class="row stack-mobile" id="cmMasterRow"></div>
+    <div id="cmMasterRow"></div>
     <div class="divider"></div>
-    <div class="row stack-mobile" id="cmItems"></div>
+    <div class="chk-grid" id="cmItems"></div>
   </fieldset>
 
   <fieldset>
@@ -744,6 +841,24 @@ function setGpuSlots(val) {
 el("slotsMinusBtn").addEventListener("click", () => setGpuSlots(currentMaxSlots - 1));
 el("slotsPlusBtn").addEventListener("click", () => setGpuSlots(currentMaxSlots + 1));
 el("slotsInput").addEventListener("change", () => setGpuSlots(el("slotsInput").value));
+el("allowGpuAuxChk").addEventListener("change", () => {
+  send("allow-gpu-aux", el("allowGpuAuxChk").checked ? "on" : "off");
+});
+
+function mkChk(text, checked, onchange, extraClass, disabled) {
+  const lbl = document.createElement("label");
+  lbl.className = "chk-row" + (extraClass ? " " + extraClass : "") + (disabled ? " disabled" : "");
+  const cb = document.createElement("input");
+  cb.type = "checkbox";
+  cb.checked = !!checked;
+  cb.disabled = !!disabled;
+  cb.addEventListener("change", () => onchange(cb.checked));
+  const sp = document.createElement("span");
+  sp.textContent = text;
+  lbl.appendChild(cb);
+  lbl.appendChild(sp);
+  return lbl;
+}
 
 el("exportConfigBtn").addEventListener("click", async () => {
   const msg = el("configMsg");
@@ -881,13 +996,15 @@ function render(s) {
   el("slotsMinusBtn").disabled = currentMaxSlots <= 1;
   el("slotsPlusBtn").disabled = currentMaxSlots >= 64;
   el("gpuSlotsLivePill").textContent = (s.gpuSlotsUsed || 0) + "/" + currentMaxSlots + (s.hwDecoder ? " \u2022 " + s.hwDecoder : "");
+  el("allowGpuAuxChk").checked = !!s.allowGpuInAuxiliary;
 
   if (!el("unlockChannel").checked && document.activeElement !== el("channelInput")) {
     el("channelInput").value = s.isCustomUpdateChannel ? (s.updateChannel || "") : "";
   }
 
   const key = JSON.stringify({
-    layouts: s.layouts, cur: s.currentLayout, stream: s.streamMode, fs: s.fullScreen, view: s.view, cm: s.contextMenu, labels: s.labels
+    layouts: s.layouts, aux: s.auxiliaryWindows, cur: s.currentLayout, stream: s.streamMode,
+    allowGpuAux: s.allowGpuInAuxiliary, fs: s.fullScreen, view: s.view, cm: s.contextMenu, labels: s.labels
   });
   if (key === shown) return;
   shown = key;
@@ -900,10 +1017,57 @@ function render(s) {
   el("openStatsBtn").textContent = statsClean;
   el("statsTitle").textContent = statsClean;
 
+  const auxList = Array.isArray(s.auxiliaryWindows) ? s.auxiliaryWindows : [];
+  const layoutColorMap = {};
+  (s.layouts || []).forEach(l => { layoutColorMap[l.index] = l.badgeColor || "#00f5d4"; });
+  const auxBar = el("auxBar");
+  if (auxList.length > 0) {
+    auxBar.style.display = "flex";
+    auxBar.replaceChildren(...auxList.map(w => {
+      const chip = document.createElement("div");
+      chip.className = "aux-chip";
+      const idSpan = document.createElement("span");
+      idSpan.className = "aux-chip-id";
+      idSpan.textContent = (labels.auxWindowLabel || "Auxiliary window #%1").replace("%1", String(w.auxId));
+      chip.appendChild(idSpan);
+      const dot = document.createElement("span");
+      dot.className = "dot";
+      dot.style.background = (w.layoutIndex >= 0 && layoutColorMap[w.layoutIndex]) ? layoutColorMap[w.layoutIndex] : "#475569";
+      chip.appendChild(dot);
+      const nameSpan = document.createElement("span");
+      if (w.layoutIndex >= 0 && w.layoutName) {
+        nameSpan.className = "aux-chip-name";
+        nameSpan.textContent = w.layoutName;
+      } else {
+        nameSpan.className = "aux-chip-name empty";
+        nameSpan.textContent = labels.auxNoLayout || "No layout selected";
+      }
+      chip.appendChild(nameSpan);
+      if (w.gpuActive > 0) {
+        const gp = document.createElement("span");
+        gp.className = "aux-gpu-pill";
+        gp.textContent = "GPU: " + w.gpuActive;
+        chip.appendChild(gp);
+      }
+      return chip;
+    }));
+  } else {
+    auxBar.style.display = "none";
+    auxBar.replaceChildren();
+  }
+
   el("layouts").replaceChildren(...(s.layouts || []).map(l => {
     const wrap = document.createElement("div");
     wrap.className = "layout-item";
     const mainBtn = mkBtn(l.name, l.index === s.currentLayout, () => send("layout", l.index), "layout-main", l.badgeColor || "#00f5d4");
+    const nameSpan = mainBtn.querySelector("span:last-child");
+    if (nameSpan) nameSpan.className = "layout-name";
+    auxList.filter(w => w.layoutIndex === l.index).forEach(w => {
+      const tag = document.createElement("span");
+      tag.className = "aux-layout-tag";
+      tag.textContent = "AUX #" + w.auxId;
+      mainBtn.appendChild(tag);
+    });
     const mode = l.videoDecodingMode || "";
     const modeBtn = document.createElement("button");
     modeBtn.type = "button";
@@ -932,13 +1096,13 @@ function render(s) {
     ["showInfoOnHoverOnly", labels.showInfoOnHoverOnly || "Info on hover only"]
   ];
   el("displayToggles").replaceChildren(...viewItems.map(([k, lbl]) =>
-    mkBtn(lbl, !!v[k], () => send("view-toggle", k + ":" + (v[k] ? "off" : "on")))));
+    mkChk(lbl, !!v[k], on => send("view-toggle", k + ":" + (on ? "on" : "off")))));
 
   const cm = s.contextMenu || {};
   const cmMasterOn = cm.enableContextMenu !== false;
   el("cmMasterRow").replaceChildren(
-    mkBtn(labels.cmEnable || "Enable right-click context menu", cmMasterOn,
-          () => send("context-menu-toggle", "enableContextMenu:" + (cmMasterOn ? "off" : "on")))
+    mkChk(labels.cmEnable || "Enable right-click context menu", cmMasterOn,
+          on => send("context-menu-toggle", "enableContextMenu:" + (on ? "on" : "off")), "master", false)
   );
   const cmSubItems = [
     ["allowSwappingViewports", labels.cmSwap || "Swap viewports"],
@@ -950,11 +1114,8 @@ function render(s) {
     ["enableMergeViewports", labels.cmMerge || "Merge / split viewports"],
     ["enableAddCamera", labels.cmAddCamera || "Add camera"]
   ];
-  el("cmItems").replaceChildren(...cmSubItems.map(([k, lbl]) => {
-    const b = mkBtn(lbl, !!cm[k], () => send("context-menu-toggle", k + ":" + (cm[k] ? "off" : "on")));
-    b.disabled = !cmMasterOn;
-    return b;
-  }));
+  el("cmItems").replaceChildren(...cmSubItems.map(([k, lbl]) =>
+    mkChk(lbl, !!cm[k], on => send("context-menu-toggle", k + ":" + (on ? "on" : "off")), "", !cmMasterOn)));
 
   el("program").replaceChildren(
     mkBtn(labels.fullScreen || "Fullscreen", !!s.fullScreen, () => send("fullscreen", s.fullScreen ? "off" : "on")),

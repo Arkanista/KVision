@@ -3107,6 +3107,18 @@
             <source>LNG_00814</source>
             <translation>Autoriser la modification du rapport hauteur/largeur de la fenêtre</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Fenêtre auxiliaire #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Aucune mise en page sélectionnée</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Autoriser le décodage GPU dans les fenêtres auxiliaires</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

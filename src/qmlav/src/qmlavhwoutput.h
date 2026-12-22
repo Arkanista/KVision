@@ -2,6 +2,7 @@
 #define QMLAVHWOUTPUT_H
 
 #include <QAbstractVideoBuffer>
+#include <QVariantList>
 
 #include "qmlavutils.h"
 #include "qmlavformat.h"
@@ -24,6 +25,11 @@ public:
     static int activeDecoders();
     static bool tryAcquireSlot(bool priority = false);
     static void releaseSlot();
+    static void setSharedScope(const QString &scopeKey, int auxiliaryId);
+    static void cleanupSharedProcess();
+    static void updateWindowLayout(int layoutIndex, const QString &layoutName);
+    static QVariantList activeWindows();
+    static int refreshSharedStats();
     static QString displayName(AVHWDeviceType type);
 };
 

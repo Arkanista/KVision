@@ -399,6 +399,8 @@ FocusScope {
                 player.volume = 0;
                 player.avOptions = ({});
                 player.viewportVideoFillMode = "";
+                player.effectiveHwAccel = "none";
+                player._lastAppliedHwAccel = "none";
                 player.source = "";
                 player.isSubStream = false;
                 player.scale = 1.0;

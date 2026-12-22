@@ -3107,6 +3107,18 @@
             <source>LNG_00814</source>
             <translation>Permite modificarea raportului de aspect al feței de vizualizare</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Fereastra auxiliară #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Niciun aspect selectat</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Permite decodarea GPU în ferestre auxiliare</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

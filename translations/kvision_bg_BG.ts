@@ -3107,6 +3107,18 @@
             <source>LNG_00814</source>
             <translation>Разрешаване на промяна на съотношението на прозореца за изглед</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Допълнителен прозорец #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Няма избрано оформление</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Разрешаване на GPU декодиране в спомагателни прозорци</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

@@ -3107,6 +3107,18 @@
             <source>LNG_00814</source>
             <translation>Salli näkymän kuvasuhteen muuttaminen</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Apuikkuna #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Asettelua ei ole valittu</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Salli GPU-dekoodaus lisäikkunoissa</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

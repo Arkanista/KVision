@@ -3107,6 +3107,18 @@
             <source>LNG_00814</source>
             <translation>Tillåt att vyportens bildförhållande ändras</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Hjälpfönster #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Ingen layout har valts</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Tillåt GPU-avkodning i extra fönster</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

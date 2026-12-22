@@ -3107,6 +3107,18 @@
             <source>LNG_00814</source>
             <translation>A nézetablak képarányának módosításának engedélyezése</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Segédablak #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Nincs kiválasztva elrendezés</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>GPU-dekódolás engedélyezése a kiegészítő ablakokban</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>

@@ -3107,6 +3107,18 @@
             <source>LNG_00814</source>
             <translation>Дозволити змінювати співвідношення сторін вікна перегляду</translation>
         </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Допоміжне вікно #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Макет не вибрано</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Дозволити декодування GPU у допоміжних вікнах</translation>
+        </message>
     </context>
     <context>
         <name>OptionsPanel</name>
