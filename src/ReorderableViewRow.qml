@@ -405,11 +405,11 @@ Item {
         // Per-layout GPU / CPU decoding override (cycles: "" default -> "gpu" -> "cpu")
         Button {
             id: hwDecodeBtn
-            implicitWidth: 60
+            implicitWidth: 64
             implicitHeight: 28
             readonly property string mode: (root.layout && root.layout.videoDecodingMode) ? String(root.layout.videoDecodingMode) : ""
-            readonly property string accentHex: mode === "gpu" ? "#22c55e" : (mode === "cpu" ? "#f59e0b" : "#8898a6")
-            readonly property string strokeEnc: mode === "gpu" ? "%2322c55e" : (mode === "cpu" ? "%23f59e0b" : "%238898a6")
+            readonly property string accentHex: mode === "gpu" ? "#22c55e" : (mode === "cpu" ? "#94a3b8" : "#38bdf8")
+            readonly property string strokeEnc: mode === "gpu" ? "%2322c55e" : (mode === "cpu" ? "%2394a3b8" : "%2338bdf8")
             contentItem: RowLayout {
                 anchors.centerIn: parent
                 spacing: 4
@@ -423,13 +423,10 @@ Item {
                     source: {
                         var c = hwDecodeBtn.strokeEnc;
                         if (hwDecodeBtn.mode === "gpu") {
-                            // Graphics card icon (body + cooling fan + PCIe connector)
+                            // Checkmark icon (GPU explicitly enabled)
                             return "data:image/svg+xml;utf8," +
-                                   "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
-                                   "<rect x='3' y='6' width='18' height='11' rx='2'/>" +
-                                   "<circle cx='9.5' cy='11.5' r='2.6'/>" +
-                                   "<circle cx='16.5' cy='11.5' r='1.6'/>" +
-                                   "<path d='M3 5v14'/><path d='M7 17v2h4v-2'/></svg>";
+                                   "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'>" +
+                                   "<polyline points='20 6 9 17 4 12'/></svg>";
                         }
                         if (hwDecodeBtn.mode === "cpu") {
                             // CPU microchip icon (die + pins on all sides)
@@ -449,7 +446,7 @@ Item {
                 }
 
                 Text {
-                    text: hwDecodeBtn.mode === "gpu" ? "GPU" : (hwDecodeBtn.mode === "cpu" ? "CPU" : "DEF")
+                    text: hwDecodeBtn.mode === "cpu" ? "CPU" : "GPU"
                     color: hwDecodeBtn.accentHex
                     font.pixelSize: 10
                     font.bold: true
@@ -459,12 +456,14 @@ Item {
                 color: hwDecodeBtn.mode === "gpu"
                     ? (hwDecodeBtn.hovered ? "#173d25" : "#102819")
                     : (hwDecodeBtn.mode === "cpu"
-                        ? (hwDecodeBtn.hovered ? "#352a18" : "#231d14")
-                        : (hwDecodeBtn.hovered ? "#222c36" : "#141a21"))
+                        ? (hwDecodeBtn.hovered ? "#242d37" : "#1a2027")
+                        : (hwDecodeBtn.hovered ? "#173245" : "#0f2230"))
                 radius: 6
                 border.color: hwDecodeBtn.mode === "gpu"
                     ? "#22c55e"
-                    : (hwDecodeBtn.mode === "cpu" ? "#f59e0b" : (hwDecodeBtn.hovered ? "#4f6272" : "#2a3540"))
+                    : (hwDecodeBtn.mode === "cpu"
+                        ? (hwDecodeBtn.hovered ? "#64748b" : "#475569")
+                        : (hwDecodeBtn.hovered ? "#38bdf8" : "#2b6b8f"))
                 border.width: hwDecodeBtn.mode === "" ? 1 : 1.2
             }
             onClicked: {

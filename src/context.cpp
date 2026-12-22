@@ -288,15 +288,17 @@ void Context::startAuxiliaryProcess()
     process->start(exePath, arguments);
 }
 
+static bool s_restartRequested = false;
+
 void Context::restartApplication() const
 {
-    QStringList args = QCoreApplication::arguments();
-    if (!args.isEmpty()) {
-        args.removeFirst();
-    }
-    args.removeAll(QStringLiteral("--probe-gpu"));
-    QProcess::startDetached(QCoreApplication::applicationFilePath(), args);
+    s_restartRequested = true;
     QCoreApplication::quit();
+}
+
+bool Context::restartRequested()
+{
+    return s_restartRequested;
 }
 
 void Context::scheduleConfigFileChanged(const QString &configPath)

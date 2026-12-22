@@ -27,7 +27,103 @@
             <source>LNG_00001</source>
             <translation>SULJE</translation>
         </message>
-    <message><source>LNG_00889</source><translation>Dekoodaus ja laatu</translation></message><message><source>LNG_00890</source><translation>Kaukosäädin</translation></message><message><source>LNG_00891</source><translation>Max samanaikaiset GPU-paikat</translation></message><message><source>LNG_00892</source><translation>Samanaikaisten laitteistodekooderien tiukka raja kaikissa näyttöporteissa (jopa Force GPU -asetteluissa). Suurenna tätä arvoa (esim. 25), jos grafiikkasuorittimessasi on tarpeeksi VRAM-muistia.</translation></message><message><source>LNG_00899</source><translation>Protokolla &amp; TLS-suojaus</translation></message><message><source>LNG_00900</source><translation>HTTPS (SSL/TLS – suositeltu)</translation></message><message><source>LNG_00901</source><translation>HTTP (salaamaton, vain LAN)</translation></message><message><source>LNG_00902</source><translation>Todennus ja verkko</translation></message><message><source>LNG_00903</source><translation>Sertifikaatti SHA-256: %1</translation></message><message><source>LNG_00904</source><translation>Luo itse allekirjoitettu varmenne uudelleen</translation></message><message><source>LNG_00905</source><translation>Muokattu varmenne (.crt / .pem)</translation></message><message><source>LNG_00906</source><translation>Muokattu yksityinen avain (.key / .pem)</translation></message><message><source>LNG_00907</source><translation>Jätä tyhjäksi, jos haluat käyttää automaattisesti luotua itse allekirjoitettua varmennetta. Selaimesi pyytää luottamaan siihen kerran ensimmäisellä käynnillä.</translation></message><message><source>LNG_00908</source><translation>TLS / OpenSSL ei ole käytettävissä tässä järjestelmässä. Vaihda HTTP:hen tai asenna OpenSSL.</translation></message><message><source>LNG_00909</source><translation>Kopioi URL-osoite</translation></message><message><source>LNG_00910</source><translation>Kopioitu!</translation></message><message><source>LNG_00911</source><translation>Kaukosäädin on käytettävissä vain KVisionin pääikkunassa (ei apuikkunoissa).</translation></message><message><source>LNG_00919</source><translation>AKTIIVINEN</translation></message><message><source>LNG_00920</source><translation>POIS PÄÄLTÄ</translation></message><message><source>LNG_00921</source><translation>Varmenteen uudelleen luominen onnistui.</translation></message><message><source>LNG_00922</source><translation>Näytä / piilota salasana</translation></message><message><source>LNG_00923</source><translation>Jätä tyhjäksi oletuksena (Arkanista/KVision)</translation></message><message><source>LNG_00924</source><translation>Valinnaiset mukautetut TLS-varmennepolut</translation></message><message><source>LNG_00925</source><translation>Kokonais</translation></message></context>
+        <message>
+            <source>LNG_00889</source>
+            <translation>Dekoodaus ja laatu</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>Kaukosäädin</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Max samanaikaiset GPU-paikat</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>Samanaikaisten laitteistodekooderien tiukka raja kaikissa näyttöporteissa (jopa Force GPU -asetteluissa). Suurenna tätä arvoa (esim. 25), jos grafiikkasuorittimessasi on tarpeeksi VRAM-muistia.</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>Protokolla &amp; TLS-suojaus</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS (SSL/TLS – suositeltu)</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP (salaamaton, vain LAN)</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>Todennus ja verkko</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>Sertifikaatti SHA-256: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>Luo itse allekirjoitettu varmenne uudelleen</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>Muokattu varmenne (.crt / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>Muokattu yksityinen avain (.key / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>Jätä tyhjäksi, jos haluat käyttää automaattisesti luotua itse allekirjoitettua varmennetta. Selaimesi pyytää luottamaan siihen kerran ensimmäisellä käynnillä.</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>TLS / OpenSSL ei ole käytettävissä tässä järjestelmässä. Vaihda HTTP:hen tai asenna OpenSSL.</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>Kopioi URL-osoite</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>Kopioitu!</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>Kaukosäädin on käytettävissä vain KVisionin pääikkunassa (ei apuikkunoissa).</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>AKTIIVINEN</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>POIS PÄÄLTÄ</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>Varmenteen uudelleen luominen onnistui.</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>Näytä / piilota salasana</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>Jätä tyhjäksi oletuksena (Arkanista/KVision)</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>Valinnaiset mukautetut TLS-varmennepolut</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>Kokonais</translation>
+        </message>
+    </context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>
@@ -150,7 +246,15 @@
             <source>LNG_00004</source>
             <translation>EI</translation>
         </message>
-    <message><source>LNG_00588</source><translation>Lukitusruudukon vaihtoehdot</translation></message><message><source>LNG_00589</source><translation>Avaa ruudukkovaihtoehdot</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>Lukitusruudukon vaihtoehdot</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>Avaa ruudukkovaihtoehdot</translation>
+        </message>
+    </context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -575,7 +679,39 @@
             <source>LNG_00021</source>
             <translation>Lataa</translation>
         </message>
-    <message><source>LNG_00727</source><translation>Vie valitut kanavat MP4-tiedostoiksi</translation></message><message><source>LNG_00728</source><translation>Vie aikaväli</translation></message><message><source>LNG_00729</source><translation>Kesto:</translation></message><message><source>LNG_00730</source><translation>Kamerat ja tulostustiedostot</translation></message><message><source>LNG_00731</source><translation>Valitse kaikki</translation></message><message><source>LNG_00732</source><translation>Poista valinta</translation></message><message><source>LNG_00733</source><translation>Valittu: %1 / %2</translation></message><message><source>LNG_00734</source><translation>Aloita lataaminen valitsemalla vähintään yksi kamera</translation></message></context>
+        <message>
+            <source>LNG_00727</source>
+            <translation>Vie valitut kanavat MP4-tiedostoiksi</translation>
+        </message>
+        <message>
+            <source>LNG_00728</source>
+            <translation>Vie aikaväli</translation>
+        </message>
+        <message>
+            <source>LNG_00729</source>
+            <translation>Kesto:</translation>
+        </message>
+        <message>
+            <source>LNG_00730</source>
+            <translation>Kamerat ja tulostustiedostot</translation>
+        </message>
+        <message>
+            <source>LNG_00731</source>
+            <translation>Valitse kaikki</translation>
+        </message>
+        <message>
+            <source>LNG_00732</source>
+            <translation>Poista valinta</translation>
+        </message>
+        <message>
+            <source>LNG_00733</source>
+            <translation>Valittu: %1 / %2</translation>
+        </message>
+        <message>
+            <source>LNG_00734</source>
+            <translation>Aloita lataaminen valitsemalla vähintään yksi kamera</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionDownloader</name>
         <message>
@@ -720,7 +856,15 @@
             <source>LNG_00489</source>
             <translation>Osan %1 muuntaminen MP4:ksi epäonnistui: %2</translation>
         </message>
-    <message><source>LNG_00815</source><translation>Ladataan ja puretaan segmenttiä %1/%2...</translation></message><message><source>LNG_00816</source><translation>Salatun virran purkaminen ei onnistunut (vahvista streamavain)</translation></message></context>
+        <message>
+            <source>LNG_00815</source>
+            <translation>Ladataan ja puretaan segmenttiä %1/%2...</translation>
+        </message>
+        <message>
+            <source>LNG_00816</source>
+            <translation>Salatun virran purkaminen ei onnistunut (vahvista streamavain)</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionManager</name>
         <message>
@@ -897,7 +1041,103 @@
             <source>LNG_00058</source>
             <translation>Tallenna</translation>
         </message>
-    <message><source>LNG_00644</source><translation>Lisää kaikki kanavat aktiiviseen asetteluun</translation></message><message><source>LNG_00645</source><translation>Lisää valitut kanavat aktiiviseen asetteluun</translation></message><message><source>LNG_00647</source><translation>Valitse kamera</translation></message><message><source>LNG_00648</source><translation>%1 kameraa lisättiin aktiiviseen asetteluun</translation></message><message><source>LNG_00760</source><translation>Poista kanava käytöstä (piilota arkistosta ja hausta)</translation></message><message><source>LNG_00761</source><translation>Ota kanava käyttöön (näytä arkistossa ja haussa)</translation></message><message><source>LNG_00762</source><translation>POIS KÄYTÖSTÄ</translation></message><message><source>LNG_00763</source><translation>Poista valitut kanavat käytöstä</translation></message><message><source>LNG_00764</source><translation>Ota valitut kanavat käyttöön</translation></message><message><source>LNG_00765</source><translation>Näytä käytöstä poistetut kanavat</translation></message><message><source>LNG_00766</source><translation>IP: %1 | Portti: %2 | %3/%4 aktiivista kanavaa</translation></message><message><source>LNG_00767</source><translation>Valitse / poista kaikki näkyvät kanavat</translation></message><message><source>LNG_00774</source><translation>PTZ poistettu käytöstä tässä tallentimessa (ota käyttöön napsauttamalla)</translation></message><message><source>LNG_00775</source><translation>PTZ käytössä tässä kamerassa (poista käytöstä napsauttamalla)</translation></message><message><source>LNG_00776</source><translation>PTZ ei käytössä tässä kamerassa (ota käyttöön napsauttamalla)</translation></message><message><source>LNG_00786</source><translation>Täytä (rajaa)</translation></message><message><source>LNG_00787</source><translation>Sopivuus (tangot)</translation></message><message><source>LNG_00788</source><translation>Venyttää</translation></message><message><source>LNG_00801</source><translation>Videon sovitus: Maailmanlaajuinen (klikkaa selataksesi)</translation></message><message><source>LNG_00802</source><translation>Videon sovitus: Täytä (klikkaa selataksesi)</translation></message><message><source>LNG_00803</source><translation>Videon sovitus: Sovita (klikkaa selataksesi)</translation></message><message><source>LNG_00804</source><translation>Videon sovitus: Venytä (klikkaa selataksesi)</translation></message><message><source>LNG_00805</source><translation>Aseta videon sopivuus valituille kameroille</translation></message><message><source>LNG_00806</source><translation>Maailmanlaajuinen (oletus)</translation></message></context>
+        <message>
+            <source>LNG_00644</source>
+            <translation>Lisää kaikki kanavat aktiiviseen asetteluun</translation>
+        </message>
+        <message>
+            <source>LNG_00645</source>
+            <translation>Lisää valitut kanavat aktiiviseen asetteluun</translation>
+        </message>
+        <message>
+            <source>LNG_00647</source>
+            <translation>Valitse kamera</translation>
+        </message>
+        <message>
+            <source>LNG_00648</source>
+            <translation>%1 kameraa lisättiin aktiiviseen asetteluun</translation>
+        </message>
+        <message>
+            <source>LNG_00760</source>
+            <translation>Poista kanava käytöstä (piilota arkistosta ja hausta)</translation>
+        </message>
+        <message>
+            <source>LNG_00761</source>
+            <translation>Ota kanava käyttöön (näytä arkistossa ja haussa)</translation>
+        </message>
+        <message>
+            <source>LNG_00762</source>
+            <translation>POIS KÄYTÖSTÄ</translation>
+        </message>
+        <message>
+            <source>LNG_00763</source>
+            <translation>Poista valitut kanavat käytöstä</translation>
+        </message>
+        <message>
+            <source>LNG_00764</source>
+            <translation>Ota valitut kanavat käyttöön</translation>
+        </message>
+        <message>
+            <source>LNG_00765</source>
+            <translation>Näytä käytöstä poistetut kanavat</translation>
+        </message>
+        <message>
+            <source>LNG_00766</source>
+            <translation>IP: %1 | Portti: %2 | %3/%4 aktiivista kanavaa</translation>
+        </message>
+        <message>
+            <source>LNG_00767</source>
+            <translation>Valitse / poista kaikki näkyvät kanavat</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>PTZ poistettu käytöstä tässä tallentimessa (ota käyttöön napsauttamalla)</translation>
+        </message>
+        <message>
+            <source>LNG_00775</source>
+            <translation>PTZ käytössä tässä kamerassa (poista käytöstä napsauttamalla)</translation>
+        </message>
+        <message>
+            <source>LNG_00776</source>
+            <translation>PTZ ei käytössä tässä kamerassa (ota käyttöön napsauttamalla)</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Täytä (rajaa)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Sopivuus (tangot)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Venyttää</translation>
+        </message>
+        <message>
+            <source>LNG_00801</source>
+            <translation>Videon sovitus: Maailmanlaajuinen (klikkaa selataksesi)</translation>
+        </message>
+        <message>
+            <source>LNG_00802</source>
+            <translation>Videon sovitus: Täytä (klikkaa selataksesi)</translation>
+        </message>
+        <message>
+            <source>LNG_00803</source>
+            <translation>Videon sovitus: Sovita (klikkaa selataksesi)</translation>
+        </message>
+        <message>
+            <source>LNG_00804</source>
+            <translation>Videon sovitus: Venytä (klikkaa selataksesi)</translation>
+        </message>
+        <message>
+            <source>LNG_00805</source>
+            <translation>Aseta videon sopivuus valituille kameroille</translation>
+        </message>
+        <message>
+            <source>LNG_00806</source>
+            <translation>Maailmanlaajuinen (oletus)</translation>
+        </message>
+    </context>
     <context>
         <name>NvrSettingsPanel</name>
         <message>
@@ -1124,7 +1364,107 @@
             <source>LNG_00534</source>
             <translation>RTSP-portti (554)</translation>
         </message>
-    <message><source>LNG_00569</source><translation>Etätallennin (WAN / NAT)</translation></message><message><source>LNG_00570</source><translation>Optimoi suoratoiston internetin/NATin yli: kasvattaa FFmpegin analyysipuskureita ja aikakatkaisuja, pakottaa TCP-kuljetuksen, käyttää sivuvirtaa (Sub) ruudukossa ja vaihtaa päävirtaan (Main) suurennettaessa (ellei Sub ole pakotettu), porrastaa kameroiden käynnistyksen ja ohittaa saavuttamattomat HTTP-portit.</translation></message><message><source>LNG_00571</source><translation>Testaa portit</translation></message><message><source>LNG_00572</source><translation>Testataan portteja...</translation></message><message><source>LNG_00573</source><translation>Syötä tallentimen IP-osoite porttien testaamiseksi.</translation></message><message><source>LNG_00574</source><translation>Avoin (%1 ms) — kirjautuminen, tila ja arkisto</translation></message><message><source>LNG_00575</source><translation>Ei tavoitettavissa — vaaditaan SDK-kirjautumiseen ja arkistoon</translation></message><message><source>LNG_00576</source><translation>Avoin (%1 ms) — Live View -suoratoisto</translation></message><message><source>LNG_00577</source><translation>Ei tavoitettavissa — PAKOLLINEN Live View -näkymään (ohjaa portti reitittimessä!)</translation></message><message><source>LNG_00578</source><translation>Avoin (%1 ms) — nopea ISAPI-haku</translation></message><message><source>LNG_00579</source><translation>Ei tavoitettavissa — valinnainen, kun SDK-portti on auki</translation></message><message><source>LNG_00580</source><translation>Kamerat löydettiin SDK:n kautta, mutta RTSP-portti (%1) ei ole tavoitettavissa — Live View vaatii RTSP-portin ohjauksen!</translation></message><message><source>LNG_00632</source><translation>Tallenna muutokset</translation></message><message><source>LNG_00646</source><translation>Pikkukuvat: %1/%2 (%3%)</translation></message><message><source>LNG_00773</source><translation>PTZ käytössä (napsauta poistaaksesi PTZ:n käytöstä tässä tallentimessa)</translation></message><message><source>LNG_00774</source><translation>PTZ poistettu käytöstä tässä tallentimessa (ota käyttöön napsauttamalla)</translation></message><message><source>LNG_00782</source><translation>NVR-asettelu on jo olemassa</translation></message><message><source>LNG_00783</source><translation>Palauta NVR-asettelu</translation></message><message><source>LNG_00784</source><translation>Ei aktiivisia kameroita NVR-asettelun luomiseen</translation></message><message><source>LNG_00795</source><translation>Striimausavain (valinnainen)</translation></message><message><source>LNG_00796</source><translation>Vahvistuskoodi (jos streamin salaus on käytössä)</translation></message><message><source>LNG_00797</source><translation>Kirjainkoon erottuva Hik-Connect-vahvistuskoodi tallentimille, joissa Stream Encryption on käytössä. Jätä tyhjäksi salaamattomille tallentimille (käyttää GPU-kiihdytettyä RTSP:tä).</translation></message><message><source>LNG_00800</source><translation>Näytä/piilota suoratoistoavain</translation></message><message><source>LNG_00807</source><translation>Kun suoratoistoavain on asetettu, suora näkymä, toisto, pikkukuvat ja lataukset käyttävät Hikvision SDK:ta (PlayM4) RTSP/FFmpegin sijaan. Videon salaus ja koodi puretaan suorittimella ilman GPU-laitteistokiihdytystä (suurempi suorittimen käyttö suurilla gridillä), ja salatut lataukset koodataan uudelleen MP4-muotoon lennossa. Jätä tyhjäksi, ellei Stream Encryption ole käytössä tallentimessa.</translation></message><message><source>LNG_00826</source><translation>BETA-ominaisuus – ei ehkä toimi odotetulla tavalla tai ei toimi ollenkaan.</translation></message></context>
+        <message>
+            <source>LNG_00569</source>
+            <translation>Etätallennin (WAN / NAT)</translation>
+        </message>
+        <message>
+            <source>LNG_00570</source>
+            <translation>Optimoi suoratoiston internetin/NATin yli: kasvattaa FFmpegin analyysipuskureita ja aikakatkaisuja, pakottaa TCP-kuljetuksen, käyttää sivuvirtaa (Sub) ruudukossa ja vaihtaa päävirtaan (Main) suurennettaessa (ellei Sub ole pakotettu), porrastaa kameroiden käynnistyksen ja ohittaa saavuttamattomat HTTP-portit.</translation>
+        </message>
+        <message>
+            <source>LNG_00571</source>
+            <translation>Testaa portit</translation>
+        </message>
+        <message>
+            <source>LNG_00572</source>
+            <translation>Testataan portteja...</translation>
+        </message>
+        <message>
+            <source>LNG_00573</source>
+            <translation>Syötä tallentimen IP-osoite porttien testaamiseksi.</translation>
+        </message>
+        <message>
+            <source>LNG_00574</source>
+            <translation>Avoin (%1 ms) — kirjautuminen, tila ja arkisto</translation>
+        </message>
+        <message>
+            <source>LNG_00575</source>
+            <translation>Ei tavoitettavissa — vaaditaan SDK-kirjautumiseen ja arkistoon</translation>
+        </message>
+        <message>
+            <source>LNG_00576</source>
+            <translation>Avoin (%1 ms) — Live View -suoratoisto</translation>
+        </message>
+        <message>
+            <source>LNG_00577</source>
+            <translation>Ei tavoitettavissa — PAKOLLINEN Live View -näkymään (ohjaa portti reitittimessä!)</translation>
+        </message>
+        <message>
+            <source>LNG_00578</source>
+            <translation>Avoin (%1 ms) — nopea ISAPI-haku</translation>
+        </message>
+        <message>
+            <source>LNG_00579</source>
+            <translation>Ei tavoitettavissa — valinnainen, kun SDK-portti on auki</translation>
+        </message>
+        <message>
+            <source>LNG_00580</source>
+            <translation>Kamerat löydettiin SDK:n kautta, mutta RTSP-portti (%1) ei ole tavoitettavissa — Live View vaatii RTSP-portin ohjauksen!</translation>
+        </message>
+        <message>
+            <source>LNG_00632</source>
+            <translation>Tallenna muutokset</translation>
+        </message>
+        <message>
+            <source>LNG_00646</source>
+            <translation>Pikkukuvat: %1/%2 (%3%)</translation>
+        </message>
+        <message>
+            <source>LNG_00773</source>
+            <translation>PTZ käytössä (napsauta poistaaksesi PTZ:n käytöstä tässä tallentimessa)</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>PTZ poistettu käytöstä tässä tallentimessa (ota käyttöön napsauttamalla)</translation>
+        </message>
+        <message>
+            <source>LNG_00782</source>
+            <translation>NVR-asettelu on jo olemassa</translation>
+        </message>
+        <message>
+            <source>LNG_00783</source>
+            <translation>Palauta NVR-asettelu</translation>
+        </message>
+        <message>
+            <source>LNG_00784</source>
+            <translation>Ei aktiivisia kameroita NVR-asettelun luomiseen</translation>
+        </message>
+        <message>
+            <source>LNG_00795</source>
+            <translation>Striimausavain (valinnainen)</translation>
+        </message>
+        <message>
+            <source>LNG_00796</source>
+            <translation>Vahvistuskoodi (jos streamin salaus on käytössä)</translation>
+        </message>
+        <message>
+            <source>LNG_00797</source>
+            <translation>Kirjainkoon erottuva Hik-Connect-vahvistuskoodi tallentimille, joissa Stream Encryption on käytössä. Jätä tyhjäksi salaamattomille tallentimille (käyttää GPU-kiihdytettyä RTSP:tä).</translation>
+        </message>
+        <message>
+            <source>LNG_00800</source>
+            <translation>Näytä/piilota suoratoistoavain</translation>
+        </message>
+        <message>
+            <source>LNG_00807</source>
+            <translation>Kun suoratoistoavain on asetettu, suora näkymä, toisto, pikkukuvat ja lataukset käyttävät Hikvision SDK:ta (PlayM4) RTSP/FFmpegin sijaan. Videon salaus ja koodi puretaan suorittimella ilman GPU-laitteistokiihdytystä (suurempi suorittimen käyttö suurilla gridillä), ja salatut lataukset koodataan uudelleen MP4-muotoon lennossa. Jätä tyhjäksi, ellei Stream Encryption ole käytössä tallentimessa.</translation>
+        </message>
+        <message>
+            <source>LNG_00826</source>
+            <translation>BETA-ominaisuus – ei ehkä toimi odotetulla tavalla tai ei toimi ollenkaan.</translation>
+        </message>
+    </context>
     <context>
         <name>NvrStatusDialog</name>
         <message>
@@ -1957,7 +2297,35 @@
             <source>LNG_00111</source>
             <translation>Avaa Snapshots-kansio</translation>
         </message>
-    <message><source>LNG_00068</source><translation>Liitä aktiiviseen näkymään</translation></message><message><source>LNG_00725</source><translation>SDK-kirjautuminen tallentimeen vaaditaan – tallennustietoja ei voi ladata.</translation></message><message><source>LNG_00736</source><translation>Piilota liiketunnistus aikajanalla</translation></message><message><source>LNG_00737</source><translation>Näytä liiketunnistus aikajanalla</translation></message><message><source>LNG_00738</source><translation>Liiketunnistus aktiivinen</translation></message><message><source>LNG_00739</source><translation>Tallentimen säilytys: %1</translation></message><message><source>LNG_00751</source><translation>Siirry aikaan (HH:mm), paina Enter</translation></message></context>
+        <message>
+            <source>LNG_00068</source>
+            <translation>Liitä aktiiviseen näkymään</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>SDK-kirjautuminen tallentimeen vaaditaan – tallennustietoja ei voi ladata.</translation>
+        </message>
+        <message>
+            <source>LNG_00736</source>
+            <translation>Piilota liiketunnistus aikajanalla</translation>
+        </message>
+        <message>
+            <source>LNG_00737</source>
+            <translation>Näytä liiketunnistus aikajanalla</translation>
+        </message>
+        <message>
+            <source>LNG_00738</source>
+            <translation>Liiketunnistus aktiivinen</translation>
+        </message>
+        <message>
+            <source>LNG_00739</source>
+            <translation>Tallentimen säilytys: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00751</source>
+            <translation>Siirry aikaan (HH:mm), paina Enter</translation>
+        </message>
+    </context>
     <context>
         <name>Player</name>
         <message>
@@ -2144,7 +2512,43 @@
             <source>LNG_00187</source>
             <translation>Sulje kelausnäkymä</translation>
         </message>
-    <message><source>LNG_00581</source><translation>RTSP-portti (%1) ei tavoitettavissa</translation></message><message><source>LNG_00754</source><translation>Live-näkymä keskeytetty (arkisto auki)</translation></message><message><source>LNG_00771</source><translation>PTZ-ohjaus (nuolinäppäimet liikuttavat kameraa koko näytön tilassa)</translation></message><message><source>LNG_00772</source><translation>PTZ-nopeus (napsautus: nopeammin, hiiren kakkospainikkeella: hitaampi)</translation></message><message><source>LNG_00100</source><translation>Sulje</translation></message><message><source>LNG_00798</source><translation>Ei vastaanotettu salausta purettua videota – tarkista Stream key</translation></message><message><source>LNG_00799</source><translation>Yhdistetään suoratoistoon...</translation></message><message><source>LNG_00725</source><translation>SDK-kirjautuminen tallentimeen vaaditaan – tallennustietoja ei voi ladata.</translation></message><message><source>LNG_00888</source><translation>(Arvioitu teksti)</translation></message></context>
+        <message>
+            <source>LNG_00581</source>
+            <translation>RTSP-portti (%1) ei tavoitettavissa</translation>
+        </message>
+        <message>
+            <source>LNG_00754</source>
+            <translation>Live-näkymä keskeytetty (arkisto auki)</translation>
+        </message>
+        <message>
+            <source>LNG_00771</source>
+            <translation>PTZ-ohjaus (nuolinäppäimet liikuttavat kameraa koko näytön tilassa)</translation>
+        </message>
+        <message>
+            <source>LNG_00772</source>
+            <translation>PTZ-nopeus (napsautus: nopeammin, hiiren kakkospainikkeella: hitaampi)</translation>
+        </message>
+        <message>
+            <source>LNG_00100</source>
+            <translation>Sulje</translation>
+        </message>
+        <message>
+            <source>LNG_00798</source>
+            <translation>Ei vastaanotettu salausta purettua videota – tarkista Stream key</translation>
+        </message>
+        <message>
+            <source>LNG_00799</source>
+            <translation>Yhdistetään suoratoistoon...</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>SDK-kirjautuminen tallentimeen vaaditaan – tallennustietoja ei voi ladata.</translation>
+        </message>
+        <message>
+            <source>LNG_00888</source>
+            <translation>(Arvioitu teksti)</translation>
+        </message>
+    </context>
     <context>
         <name>RootWindow</name>
         <message>
@@ -2427,7 +2831,163 @@
             <source>LNG_00201</source>
             <translation>Ladataan uutta ikkunaa...</translation>
         </message>
-    <message><source>LNG_00588</source><translation>Lukitusruudukon vaihtoehdot</translation></message><message><source>LNG_00589</source><translation>Avaa ruudukkovaihtoehdot</translation></message><message><source>LNG_00656</source><translation>Etsi kamerasta</translation></message><message><source>LNG_00309</source><translation>Saatavilla oleva versio: %1</translation></message><message><source>LNG_00861</source><translation>Maailmanlaajuinen kameravirta</translation></message><message><source>LNG_00862</source><translation>Automaattinen (ruudukon kokoa kohti)</translation></message><message><source>LNG_00863</source><translation>Päävirta</translation></message><message><source>LNG_00864</source><translation>Alavirta</translation></message><message><source>LNG_00878</source><translation>Asettelut</translation></message><message><source>LNG_00879</source><translation>Ohjelmoida</translation></message><message><source>LNG_00880</source><translation>Koko näyttö</translation></message><message><source>LNG_00881</source><translation>Tarkista päivitykset</translation></message><message><source>LNG_00882</source><translation>Käynnistä uudelleen</translation></message><message><source>LNG_00883</source><translation>Käynnistetäänkö KVision uudelleen?</translation></message><message><source>LNG_00884</source><translation>Yhteys katkesi</translation></message><message><source>LNG_00885</source><translation>Päivitys saatavilla: %1</translation></message><message><source>LNG_00893</source><translation>Avaa mukautettu päivityskanava</translation></message><message><source>LNG_00894</source><translation>Oletus: Arkanista/KVision. Hyväksyy omistajan/repon tai täydellisen https:// URL-osoitteen version.json-tiedostoon.</translation></message><message><source>LNG_00895</source><translation>Tallentaa</translation></message><message><source>LNG_00896</source><translation>Oletus</translation></message><message><source>LNG_00897</source><translation>Päivitys kanava tallennettu.</translation></message><message><source>LNG_00898</source><translation>Virheellinen muoto (käytä omistaja/repo tai https://...).</translation></message><message><source>LNG_00912</source><translation>Live-ruudukon esikatselu</translation></message><message><source>LNG_00913</source><translation>Virtaava</translation></message><message><source>LNG_00914</source><translation>Striimaa aktiivinen ja virtaava</translation></message><message><source>LNG_00915</source><translation>Yhdistetään…</translation></message><message><source>LNG_00916</source><translation>Offline / virhe</translation></message><message><source>LNG_00917</source><translation>Keskeytetty</translation></message><message><source>LNG_00918</source><translation>Tyhjä paikka</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>Lukitusruudukon vaihtoehdot</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>Avaa ruudukkovaihtoehdot</translation>
+        </message>
+        <message>
+            <source>LNG_00656</source>
+            <translation>Etsi kamerasta</translation>
+        </message>
+        <message>
+            <source>LNG_00309</source>
+            <translation>Saatavilla oleva versio: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>Maailmanlaajuinen kameravirta</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>Automaattinen (ruudukon kokoa kohti)</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>Päävirta</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>Alavirta</translation>
+        </message>
+        <message>
+            <source>LNG_00878</source>
+            <translation>Asettelut</translation>
+        </message>
+        <message>
+            <source>LNG_00879</source>
+            <translation>Ohjelmoida</translation>
+        </message>
+        <message>
+            <source>LNG_00880</source>
+            <translation>Koko näyttö</translation>
+        </message>
+        <message>
+            <source>LNG_00881</source>
+            <translation>Tarkista päivitykset</translation>
+        </message>
+        <message>
+            <source>LNG_00882</source>
+            <translation>Käynnistä uudelleen</translation>
+        </message>
+        <message>
+            <source>LNG_00883</source>
+            <translation>Käynnistetäänkö KVision uudelleen?</translation>
+        </message>
+        <message>
+            <source>LNG_00884</source>
+            <translation>Yhteys katkesi</translation>
+        </message>
+        <message>
+            <source>LNG_00885</source>
+            <translation>Päivitys saatavilla: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>Avaa mukautettu päivityskanava</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>Oletus: Arkanista/KVision. Hyväksyy omistajan/repon tai täydellisen https:// URL-osoitteen version.json-tiedostoon.</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>Tallentaa</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>Oletus</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>Päivitys kanava tallennettu.</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>Virheellinen muoto (käytä omistaja/repo tai https://...).</translation>
+        </message>
+        <message>
+            <source>LNG_00912</source>
+            <translation>Live-ruudukon esikatselu</translation>
+        </message>
+        <message>
+            <source>LNG_00913</source>
+            <translation>Virtaava</translation>
+        </message>
+        <message>
+            <source>LNG_00914</source>
+            <translation>Striimaa aktiivinen ja virtaava</translation>
+        </message>
+        <message>
+            <source>LNG_00915</source>
+            <translation>Yhdistetään…</translation>
+        </message>
+        <message>
+            <source>LNG_00916</source>
+            <translation>Offline / virhe</translation>
+        </message>
+        <message>
+            <source>LNG_00917</source>
+            <translation>Keskeytetty</translation>
+        </message>
+        <message>
+            <source>LNG_00918</source>
+            <translation>Tyhjä paikka</translation>
+        </message>
+        <message>
+            <source>LNG_00926</source>
+            <translation>Live-video on tarkoituksella jätetty pois prosessorin, grafiikkasuorittimen ja verkkoresurssien säästämiseksi.</translation>
+        </message>
+        <message>
+            <source>LNG_00927</source>
+            <translation>Kaappaa kehyksiä katseltavaksi</translation>
+        </message>
+        <message>
+            <source>LNG_00928</source>
+            <translation>Tallennetaan...</translation>
+        </message>
+        <message>
+            <source>LNG_00929</source>
+            <translation>Selkeät kehykset</translation>
+        </message>
+        <message>
+            <source>LNG_00299</source>
+            <translation>Asettelu- ja ruudukkotyökalut</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>Tarkistetaan päivityksiä...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>Käytät uusinta versiota.</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>Päivityksiä ei voitu tarkistaa.</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>Lähellä</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>Kokonais</translation>
+        </message>
+    </context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -4434,7 +4994,7 @@
             <source>LNG_00537</source>
             <translation>Kieli ja lokalisointi: Täydellinen monikielinen tuki uusille porttivaihtoehdoille.</translation>
         </message>
-            <message>
+        <message>
             <source>LNG_00538</source>
             <translation>RTSP-siirto NVR-kohtaisesti: Vaihtoehto RTSP-siirtoprotokollan (Auto/TCP/UDP) valitsemiseen tallenninkohtaisesti paremman WAN/NAT-yhteensopivuuden saavuttamiseksi.</translation>
         </message>
@@ -4442,7 +5002,741 @@
             <source>LNG_00539</source>
             <translation>Käyttöliittymän synkronointi: Katseluruudun asetussivu näyttää nyt tallenninkohtaiset RTSP-siirron ohitukset.</translation>
         </message>
-<message><source>LNG_00540</source><translation>Yksinkertaistetut sisäiset URI-osoitteet: Puhdistettu sisäiset hikvision://-osoitteet poistamalla tarpeettomat portti- ja tunnistetiedot.</translation></message><message><source>LNG_00541</source><translation>Mukautettujen porttien käsittely: Korjattu HTTP ISAPI -tallenteiden haku mukautetuilla porteilla.</translation></message><message><source>LNG_00542</source><translation>URI-migraatio: Lisätty automaattinen käynnistyksen siirto vanhojen tallennettujen hikvision://-osoitteiden puhdistamiseksi ja tunnistetietojen sekä porttien poistamiseksi käyttöliittymästä.</translation></message><message><source>LNG_00543</source><translation>Diagnostiikkalokit: Lisätty asetuksiin vaihtoehto kattavien FFmpeg- ja QML-diagnostiikkalokien kirjoittamiseksi tiedostoon kvision_diagnostic.log.</translation></message><message><source>LNG_00544</source><translation>Mukautettujen porttien suoratoistokorjaus: Korjattu suoratoisto käytettäessä mukautettuja HTTP/RTSP-portteja, lisätty näkymien reaktiiviset päivitykset ja tunnistetietojen oikea URL-koodaus.</translation></message><message><source>LNG_00545</source><translation>ISAPI-tunnistusarkkitehtuuri: Uudistettu kameroiden tunnistus skannaamaan IP-välityspalvelin-, analogiset ja suoratoistokanavat itsenäisesti automaattisella Digest/Basic-neuvottelulla.</translation></message><message><source>LNG_00546</source><translation>Konsolin muistiraportointi: Kirjaa lokiin järjestelmän ytimelle palautetun RAM-muistin tarkan määrän jokaisen säännöllisen muistin vapauttamisen jälkeen.</translation></message><message><source>LNG_00547</source><translation>Kiinan (zh_CN) käännöksen uudistus: Kaikki kiinankieliset käyttöliittymätekstit kirjoitettiin uudelleen käyttäen ammattimaista videovalvontatermistöä (PR #6, @kunxiang1).</translation></message><message><source>LNG_00548</source><translation>Ubuntu/Debian-asennusohjelma ja vianmääritys: Lisätty automaattinen asennusskripti (tools/install_ubuntu.sh) sekä RTSP/QtMultimedia-vianmääritysopas kaikkiin 22 käyttöohjeeseen.</translation></message><message><source>LNG_00549</source><translation>Luo täydelliset diagnostiikkalokit (vaatii uudelleenkäynnistyksen)</translation></message><message><source>LNG_00550</source><translation>Vakaus- ja suoratoistokorjaukset: Automaattinen siirtyminen ohjelmistopurkuun laitteistokiihdytyksen epäonnistuessa, korjattu Auto/Sub-suoratoiston vaihto hikvision://-kanaville ilman toissijaista URL-osoitetta, lokalisoitu diagnostiikkalokiasetus, kriittisten QML-käynnistysvirheiden säilytys stderr-tulosteessa ja eksplisiittinen C++17 AVDictionary -poistajan tyypitys.</translation></message><message><source>LNG_00551</source><translation>Tuo / Vie</translation></message><message><source>LNG_00552</source><translation>Varmuuskopioi ja siirrä tallentimet, kameraasettelut ja sovellusasetukset saumattomasti Linuxin ja Windowsin välillä.</translation></message><message><source>LNG_00553</source><translation>Vie kokoonpano</translation></message><message><source>LNG_00554</source><translation>Tallenna nykyiset asetukset (tallentimet, kameran asettelut, asetukset) asetustiedostoon, joka on yhteensopiva sekä Linuxin että Windowsin kanssa.</translation></message><message><source>LNG_00555</source><translation>Vie asetukset tiedostoon...</translation></message><message><source>LNG_00556</source><translation>Tuo kokoonpano</translation></message><message><source>LNG_00557</source><translation>Lataa asetukset asetustiedostosta (.conf / .ini). Snapshot- ja videotallennuspolut mukautuvat automaattisesti nykyiseen käyttöjärjestelmään.</translation></message><message><source>LNG_00558</source><translation>Tuo asetukset tiedostosta...</translation></message><message><source>LNG_00559</source><translation>Aktiivinen määritystiedosto</translation></message><message><source>LNG_00560</source><translation>Avaa asetuskansio</translation></message><message><source>LNG_00561</source><translation>Asetukset vietiin onnistuneesti kohteeseen: %1</translation></message><message><source>LNG_00562</source><translation>Asetukset tuotu onnistuneesti kohteesta: %1</translation></message><message><source>LNG_00563</source><translation>Virhe luettaessa tai kirjoitettaessa asetustiedostoa.</translation></message><message><source>LNG_00564</source><translation>Lisätty tuki sovelluksen rakentamiseen 64-bittiselle Windowsille (PR #7, @kunxiang1). Uusi asetusten tuonti- ja vientivälilehti siirtää määritystiedostoja Linuxin ja Windowsin välillä ja säätää polkuja automaattisesti (.conf / .ini). Windowsissa kokoonpano tallennetaan INI-muodossa (%APPDATA%\KVision\KVision.ini). Korjattu vinoviiva tilannekuva- ja videokansioiden poluissa Windowsissa.</translation></message><message><source>LNG_00565</source><translation>Arkistolatauksen ja MP4-muunnoksen korjaus: Korjattu .pspart–.mp4-muunnosvirheet Windowsissa sisällyttämällä ffmpeg.exe pakettiin, lisäämällä 3-vaiheinen muunnosputki (ffmpeg CLI AAC-äänellä, uudelleenyritys ilman ääntä -an ja sisäinen libavformat-remukseri), suora NTFS-tiedostokoon luku sekä latauksen hallittu päätös ennen SDK-aikakatkaisua.</translation></message><message><source>LNG_00566</source><translation>Kuvakaappauskansion selauksen korjaus: Korjattu 'Selaa'-painike pikakuvakaappausikkunassa (SnapshotSavedDialog) sekä lataus- ja asetusnäkymissä Windowsissa Context.openLocalFolder()-metodilla ja explorer.exe-varmistuksella.</translation></message><message><source>LNG_00567</source><translation>Windows-sovelluskuvake (.exe) ja ulkoasun viimeistely: Upotettu moniresoluutiokuvake (kvision.ico) ja versiotiedot (kvision.rc) suoraan kvision.exe-tiedostoon sekä viimeistelty tumman Compact-teeman CheckBox-valintaruutujen ulkoasu.</translation></message><message><source>LNG_00568</source><translation>Windowsin järjestelmätilastopaneelin korjaus: lisätty natiivi Win32-suoritin- ja muistiseuranta, aliprosessien tunnistus Toolhelp32:lla, GPU- ja VRAM-seuranta nvml.dll:n ja Windows PDH -laskureiden kautta (NVIDIA, AMD, Intel) sekä vakautettu verkkonopeuden (Mbps) mittaus.</translation></message><message><source>LNG_00582</source><translation>”Etätallennin (WAN / NAT)” -tila ja porttitarkistin: Lisätty sisäänrakennettu TCP-porttitestain (SDK, RTSP, HTTP) ja tallenninkohtainen WAN/NAT-optimointiprofiili (laajennetut FFmpeg-puskurit ja aikakatkaisut, automaattinen TCP, Sub-virta ruudukossa ja vaihto Main-virtaan suurennettaessa, porrastettu kameroiden käynnistys ja eksponentiaalinen uudelleenyhdistäminen) sekä OSD-ilmoitus, kun RTSP-portti ei ole tavoitettavissa.</translation></message><message><source>LNG_00583</source><translation>Kamerahaun ja etäsuoratoiston korjaukset (Issue #9): Korjattu analogisten (BNC/koaksiaali) ja IP-kanavien tunnistus hybridi-DVR- ja NVR-tallentimissa HTTP-portin ollessa suljettu (tarkka RTSP-kanavamääritys, OSD-kameranimet SDK:n kautta ja arkiston aikajanan varahaku SDK:n NET_DVR_FindFile_V40-kutsulla), korvattu ulkoinen curl Qt:n omalla verkkokerroksella, ratkaistu FFmpeg 4.x / 5.0+ timeout/stimeout-ristiriita, lisätty MakeKeyFrameSub ja korjattu automaattinen vaihto Sub-virrasta Main-virtaan.</translation></message><message><source>LNG_00584</source><translation>FFmpeg-parametreja hallitaan automaattisesti ”Etätallennin (WAN / NAT)” -tilassa.</translation></message><message><source>LNG_00587</source><translation>Yläpalkin aktivointivyöhykkeen korkeus (px)</translation></message><message><source>LNG_00585</source><translation>Yläpalkin näkymien dynaaminen rivitys: Yläpalkki rakennettiin uudelleen siten, että näkymä- ja tallenninpainikkeet rivittyvät dynaamisesti usealle riville (Flow-asettelu) ikkunan leveyden ja nimien pituuden mukaan, pystysuoralla reunalla, yhtenäisillä pyöristyksillä ja ikkunatason osoitinseurannalla.</translation></message><message><source>LNG_00586</source><translation>Korkeakontrastiset pystysuorat vierityspalkit: Lisätty selkeästi erottuva pystysuora vierityspalkki NVR-tiladialogin tallenninluetteloon sekä korjattu vierityspalkkien sijainti ja näkyvyys kaikilla sivupaneelin asetusvälilehdillä selkein reunuksin ja syaanikorostuksin.</translation></message><message><source>LNG_00590</source><translation>Yläpalkin pysyvyysaika (ms)</translation></message><message><source>LNG_00591</source><translation>Ota käyttöön näkymäporttien yhdistäminen ja jakaminen</translation></message><message><source>LNG_00595</source><translation>Yläpalkin ruudukon laajennus ja automaattisen piilotuksen viritys: Vaihdettiin ruudukon lukituskytkin kompaktiin nuolilaajentimeen, jossa on dynaamiset lukitus-/lukituksen avaus-työkaluvihjeet, järjestetty ruudukon kokopainikkeet 3x3-matriisiin 4-rivisen ulkoneman sisällä vaihtoehtopainikkeella rivillä 1, oikealle kohdistetut esiasetetut näkymän painikkeet (oletusviiveen korkeus ja lisätty liipaisimen korkeuspysyvyysalue) 500 ms) synkronoitu livenä ikkunoiden välillä.</translation></message><message><source>LNG_00596</source><translation>Pysyvät yhdistettyjen näkymäporttien ja kontekstivalikon yhdistäminen/jakaminen: Säilytetty yhdistettyjen näkymäporttien jännevälit (savedColumnSpan/savedRowSpan) vaihdettaessa suurempien ja pienempien ruudukoiden välillä (esim. 4x4 -&gt; 2x2 -&gt; 4x4), korjattu koonmuutosallokoinnin segfault (Viewports-LayoutModelin ergonominen yhdistäminen2 kontekstivalikko+xx-tuki LayoutModel, lisätty tuki syaani solujen esikatselu ja älykäs reunaankkurointi) ja jakaminen yhdellä napsautuksella sekä Asetukset-kytkin ottaaksesi sen käyttöön/poistaaksesi sen.</translation></message><message><source>LNG_00597</source><translation>Lokalisointikontekstit ja tunnisteiden julkaisuautomaatio: Päivitetty translate_ts.py sijoittaa käännösavaimet automaattisesti niiden täsmällisiin QML-konteksteihin, siirretty viimeisimmät avaimet (LNG_00585–LNG_00594) kaikille 23 kielelle ja yhtenäiset tunnisteiden julkaisutyönkulut, jotta v*-julkaisut odottavat Debianin/Ubuntun, App-version atomimage- ja Windows-versioiden julkaisua.</translation></message><message><source>LNG_00598</source><translation>Välitön asetusten pysyvyyden korjaus: Ratkaistiin kilpailutilanne QML-asetusten (500 ms ajastin) ja konfiguraatiotiedostojen tarkkailuohjelman uudelleenlatausten välillä, mikä voi palauttaa "Poista katseluportin zoomausanimaatio käytöstä" ja muut valintaruutuasetukset takaisin aiempaan levytilaan. säilytti kaikki sivupalkin valintaruudut ja lockGridSize välittömästi Context.writeSetting(:n) avulla, palautti reaktiiviset CheckBox-sidokset ja huuhtoi asetukset sovelluksen sulkeuduttua.</translation></message><message><source>LNG_00599</source><translation>Venäjän lokalisointi (PR #10): Lisätty venäjän käyttöliittymän käännösluettelo (Русский (ИИ)), jonka PR #10 on lisännyt @demon-5656, rekisteröinyt sen Contextissä, SideBarissa ja translate_ts.py:ssä ja käännetty kaikki 30 uudempaa PR-jälkeistä merkkijonoa (LNG_00569–LNG_05).</translation></message><message><source>LNG_00600</source><translation>Asetteluryhmät</translation></message><message><source>LNG_00621</source><translation>Yläpalkin taustan läpinäkyvyys</translation></message><message><source>LNG_00622</source><translation>0% = läpinäkymätön tausta, 100% = täysin läpinäkyvä</translation></message><message><source>LNG_00635</source><translation>Näytä ryhmät ja kokoontaitettavat yläpalkkilaatikot: Lisätty Asetteluryhmät-välilehti mukautettujen näkymien, NVR-näkymien ja NVR-ruudukoiden ryhmittelyä varten kehystettyihin telakointiruutuihin, joissa on verkkokuvake, pysyvät tyhjiä ryhmiä, kunnes ne poistetaan, aktiivisen näkymän tekstitykset tiivistetyissä ryhmäpainikkeissa, otsikkorivi Kiinnityksen vaihdot synkronoidaan "Kutistaa oletuksena, kun palkki" ja klikkaa rivin ulkopuolelle jättämistä tai kutistamista. rivinvaihtoerottimet.</translation></message><message><source>LNG_00636</source><translation>Vedä ja pudota -uudelleenjärjestys ilman streamin keskeytystä: Lisätty reaaliaikainen vedä ja pudota -uudelleenjärjestys esiasetusten ja asetteluryhmien välillä (yläpalkin pääjärjestys, ryhmäjärjestys ja ryhmän jäsenet) sekä 'Näytä myös ryhmittämättömänä' -valitsimet, samalla kun aktiiviset suorat kameravirrat toimivat siististi ja synkronoidaan apuikkunoiden välillä.</translation></message><message><source>LNG_00637</source><translation>Yläpalkin läpinäkyvyys ja asetukset / NVR-kameraluettelon käyttöliittymän puola: Lisätty live-yläpalkin taustan läpinäkyvyys (0%-100 %), joka on synkronoitu ikkunoiden välillä, suora "Tallenna muutokset" -toiminto NVR-muokkauksessa ilman pakollista uudelleenhakua, yhtenäiset kulman säteet kaikissa Asetukset-välilehdissä ja NVR-kameraluetteloikkuna (mukaan lukien yksityiskohtaiset NVR-kameraluettelo-ikkunat, ruutukuvake ja vektorikuvakegeneraattori ja vektorikuvake). Ryhmien dokumentaatio.</translation></message><message><source>LNG_00638</source><translation>Resurssien ja vakauden vahvistus: Tarkastettu dynaamisen ryhmän laajennus/kutistuminen, uudelleenjärjestys- ja NVR-muokkauspolut varmistaakseen pelaajien oikeanlaisen yhdistämisen ja nollamuistin kasvun.</translation></message><message><source>LNG_00641</source><translation>Käynnistysnäkymän palautus ja piilotetut näkymät -korjaus: Palauttaa aina viimeisen aktiivisen näkymän käynnistyksen yhteydessä ilman tallennettujen valintojen päällekirjoittamista, estää tiukasti piilotettujen näkymien aktivoimisen tai ehdottamisen (palaa ensimmäiseen näkyvään näkymään tai ei yhtään, jos kaikki ovat piilotettuja) ja vaihtaa korjausversion versiointiin (v2.7.10).</translation></message><message><source>LNG_00643</source><translation>Ota käyttöön "Lisää kamera" kontekstivalikossa</translation></message><message><source>LNG_00649</source><translation>NVR-tallentimen Vedä ja pudota -uudelleenjärjestys, Lisää kameran kontekstivalikko ja eräasettelun valinta: Lisätty animoitu vedä ja pudota -uudelleenjärjestys NVR-tallenteille asetuksissa, joissa on reaaliaikaiset työntövälit, synkronoitu näkymän kanssa, napsauta hiiren kakkospainikkeella Lisää kamera -alivalikkoa. Lisätty kameraruudukon monivalinta ja joukkolisäys aktiivisiin asetteluihin tyhjien paikkojen prioriteetilla, automaattinen pikkukuvien luominen reaaliaikaisilla edistymismerkeillä, peräkkäinen tallentimen poistojen puhdistus ja ratkaistu NVR-asetusten pysyvyyskilpailut ja päällekkäisten asettelujen luominen.</translation></message><message><source>LNG_00650</source><translation>Puhtaan asennuksen käynnistyksen kaatuminen ja siirrettävyyden korjaus: Korjattiin loputon konfiguraatiosynkronoinnin kaatuminen (SIGSEGV) uusille asennuksille ilman olemassa olevaa asetustiedostoa lykkäämällä configFileChanged-ilmoituksia ja säilyttämällä AV-muodon siirtolippuja ennen valintojen kirjoittamista ja poistanut käyttämättömän libav-laiteriippuvuuden, jotta KVision-jakelu toimii siististi ilman Ilibja-sovellusympäristöä.</translation></message><message><source>LNG_00651</source><translation>AppImage: Korjattu RTSP SHA-256 Digest -todennus Hikvision NVR:illä (401 luvaton)</translation></message><message><source>LNG_00652</source><translation>Korjattu puuttuvat, sekakieliset ja rikkinäiset paikkamerkkikäännösmerkinnät kaikissa 23 kieliluettelossa</translation></message><message><source>LNG_00653</source><translation>Käyttöliittymä</translation></message><message><source>LNG_00654</source><translation>Näkymäportin tietomerkin kirjasinkoko</translation></message><message><source>LNG_00666</source><translation>Lisätty pikakamerahaku (Ctrl+F / Ctrl+S) yläpalkista ja näkymän kontekstivalikosta, joka näyttää pikkukuvat, määritetyt näkymät ja toiminnot, jotka on korostettava asettelussa, toistettava 1x1-arkistossa tai määritettävä valittuun näkymäporttiin.</translation></message><message><source>LNG_00667</source><translation>Layoutsissa on lisätty värivalitsin, jolla voit mukauttaa yläpalkin, asetteluryhmien ja kameran hakutulosten asettelupainikkeiden väriä.</translation></message><message><source>LNG_00668</source><translation>Kontekstivalikon ja käyttöliittymän asetukset siirrettiin Asetukset-kohdassa olevaan käyttöliittymä-alivälilehteen, lisättiin konfiguroitavissa oleva Viewport-tietomerkin fonttikoko (1–72 px) ja yhtenäiset vaihtoehtotarrojen fonttikoot.</translation></message><message><source>LNG_00669</source><translation>Päivitettiin arkistoikkunan yläpalkki taustan läpinäkyvyyttä kunnioittaen, modernisoitiin arkistokameraluettelo + -painike ja lisättiin kuvakkeet kaikkiin näkymän kontekstivalikon kohtiin.</translation></message><message><source>LNG_00670</source><translation>Näillä näkymillä on rajoitettu toiminnallisuus, ja ne on tarkoitettu mielivaltaisten kameroiden lisäämiseen suoraan ONVIF/RTSP:n kautta tai yksittäisten ONVIF/RTSP-kanavien kautta muista tallentimista.</translation></message><message><source>LNG_00671</source><translation>Nämä asettelut ovat Hikvision NVR -tallentimien oletusruudukot.</translation></message><message><source>LNG_00672</source><translation>SUOSITELTU</translation></message><message><source>LNG_00673</source><translation>Nämä ovat käyttäjän luomia näkymiä, jotka koostuvat eri NVR-tallentimien käytettävissä olevista konfiguroiduista kameroista.</translation></message><message><source>LNG_00675</source><translation>Ota 'Nimeä uudelleen' -vaihtoehto käyttöön</translation></message><message><source>LNG_00679</source><translation>Nimeä kamerat uudelleen reaaliaikanäkymästä: Lisätty Nimeä uudelleen -vaihtoehto kameran hiiren kakkospainikkeen valikkoon (Hikvision-kameroita varten), jossa on puhdas ponnahdusikkuna ja kytkin kontekstivalikon asetuksissa.</translation></message><message><source>LNG_00680</source><translation>Selkeämmät käytöstä poistetut valikon vaihtoehdot: Paranneltu näkymän hiiren kakkospainikkeella olevaa valikkoa, jotta käytettävissä olevat vaihtoehdot pysyvät selvästi luettavissa himmennetyssä harmaan sävyssä ja yhtenäistetyissä korostusväreissä.</translation></message><message><source>LNG_00681</source><translation>Parannettu asetteluorganisaatio: Asetteluryhmät on siirretty Layouts-kohdan alivälilehdelle ja NVR Views Layouts (ruudukkonäkymät) asetettiin Layouts-sivun yläosaan.</translation></message><message><source>LNG_00682</source><translation>Käännetty kameramäärän tarra: Lokalisoi kameramäärän tunnisteen Lisää kamera -alivalikossa kaikilla tuetuilla kielillä.</translation></message><message><source>LNG_00683</source><translation>Yhdenmukaiset valintaikkunan alatunnisteet ja mukautuvat painikkeet: Yhdistetyt alatunnistepalkit ja mukautuvat painikkeiden leveydet Kameran uudelleennimeäminen-, Näkymäikkuna-asetukset-, NVR-tila- ja Snapshot Saved -valintaikkunoissa, lisätty tallentimen nimi kohtaan Nimeä kamera uudelleen ja tehty Reset-esikatselu ennen vahvistamista.</translation></message><message><source>LNG_00684</source><translation>Luotettava asetusten tallentaminen: Korjattu ongelma, jossa vaihtoehdot, kuten Poista äänenkäsittely käytöstä kokonaan ja Disable viewport zoom-animaatio, saattoivat nollata lisäikkunoiden sulkemisen tai päivityksen jälkeen. Missä tahansa ikkunassa muutetut asetukset pysyvät nyt tallennettuina ja synkronoituina.</translation></message><message><source>LNG_00685</source><translation>Pikkukuvien luomisen vakaus: Korjattu kaatuminen (etenkin Windowsissa), kun kameran pikkukuvia luodaan live-näkymän ollessa käynnissä taustalla.</translation></message><message><source>LNG_00686</source><translation>Clean App Startup: Esti paneeli-ikkunaa avautumasta tyhjäksi käynnistettäessä ennen kuin pääikkuna on latautunut kaatumisen jälkeen.</translation></message><message><source>LNG_00687</source><translation>Arkiston toiston kaatumiskorjaus: Aiemmin vioittuneet tai epätavallisen kokoiset kehykset NVR-dekooderista saattoivat täyttää muistin ja kaataa arkiston toiston. Nyt mitat ja puskurin koot tarkistetaan tarkasti ennen kehysten kopioimista.</translation></message><message><source>LNG_00688</source><translation>Usean kameran arkistoistunnot: Aiemmin useiden arkistokameroiden avaaminen yhdestä tallentimesta saattoi kopioida kirjautumiset tai irrottaa muut ikkunat virheen sattuessa. Nyt samanaikaiset kirjautumiset jakavat yhden istunnon puhtaasti ja virheet ovat eristettyjä.</translation></message><message><source>LNG_00689</source><translation>Välittömät valtuustietojen muutokset: Aiemmin tallentimen käyttäjänimen tai salasanan vaihtaminen käytti uudelleen IP/portin välimuistissa olevaa vanhaa istuntoa uudelleenkäynnistykseen asti. Nyt myös tunnistetiedot tarkistetaan, joten muutokset tulevat voimaan heti.</translation></message><message><source>LNG_00690</source><translation>Tallennuksen vientivirhetarkistukset: Aiemmin yli 4 kt:n osittaiset tiedostot verkko-/SDK-virheen jälkeen voitiin merkitä onnistuneiksi MP4-latauksiksi. Nyt virheet poistavat epätäydelliset tiedostot oikein, odottavat SDK:n käynnistystä ja vahvistavat hakupäivämäärät.</translation></message><message><source>LNG_00691</source><translation>Ikkunarajoitus Windowsissa ja mukautetuissa määrityksissä: Aiemmin lisäikkunoiden rajoitus ei toiminut Windowsissa (/proc oli vain Linux) ja mukautetut -c-konfiguraatiot jätettiin huomiotta käynnistettäessä. Nyt cross-platform-lukot valvovat rajaa kaikkialla ja -c:tä kunnioitetaan.</translation></message><message><source>LNG_00692</source><translation>Pehmeämpi arkiston säätimet ja tilabanneri: Aikaisemmin nopea usean kameran arkiston käynnistys saattoi vilkkua hetken punaisena Ei tallennusta koskeva varoitus ja FPS/toistotila aiheutti säikeitä. Nyt tilapäivitykset ovat valtavia ja toiston käynnistys ei enää vilku punaisena.</translation></message><message><source>LNG_00693</source><translation>Alhainen tyhjäkäynnin suorittimen käyttö suorassa näkymässä: Aiemmin piilotettu vanha pilasoitin rastitti 25 Hz:llä jokaisessa kameraruudussa. Nyt se latautuu vain, kun se on erikseen käytössä, ja pysäyttää ajastimen, kun se on piilotettu.</translation></message><message><source>LNG_00694</source><translation>Flatpak &amp; RPM Linux -korjaukset: Kiinteät kirjastohakupolut (INSTALL_RPATH) Hikvision SDK:lle Flatpak- ja RPM-paketeissa ja Flatpakissa mukana FFmpeg 9.1 H.265 (HEVC) -toistoa ja SHA-256 RTSP Digest -todennusta varten.</translation></message><message><source>LNG_00695</source><translation>Tarkista päivitykset automaattisesti</translation></message><message><source>LNG_00696</source><translation>Tarkista päivitykset</translation></message><message><source>LNG_00697</source><translation>Tarkistetaan päivityksiä...</translation></message><message><source>LNG_00698</source><translation>Käytät uusinta versiota.</translation></message><message><source>LNG_00699</source><translation>Päivityksiä ei voitu tarkistaa.</translation></message><message><source>LNG_00700</source><translation>Mykistä sykkivä päivityksen hehkun ilmaisin</translation></message><message><source>LNG_00701</source><translation>Tuo kokoonpano — tallennuspolut</translation></message><message><source>LNG_00702</source><translation>Valitse, mihin tilannekuvat ja viedyt videot tallennetaan tälle tietokoneelle:</translation></message><message><source>LNG_00703</source><translation>Snapshots-kansio (kuvat):</translation></message><message><source>LNG_00704</source><translation>Tallennekansio (videot):</translation></message><message><source>LNG_00705</source><translation>Selaa...</translation></message><message><source>LNG_00706</source><translation>Pidä ajan tasalla</translation></message><message><source>LNG_00707</source><translation>Järjestelmän oletusasetukset</translation></message><message><source>LNG_00708</source><translation>Tuodussa tiedostossa: %1 (säädetty tälle järjestelmälle)</translation></message><message><source>LNG_00709</source><translation>Tuodussa tiedostossa: %1</translation></message><message><source>LNG_00710</source><translation>Tuoda</translation></message><message><source>LNG_00711</source><translation>Peruuttaa</translation></message><message><source>LNG_00712</source><translation>Parannetut päivitysilmoitukset: Päivitystarkistukset käyttävät nyt staattista version.json-julkaisutiedostoa (vanhalla API-varasolla) ja suoritetaan 12 tunnin välein pääikkunassa. Asetukset-painikkeessa ja yläreunassa on vihreä vilkkuva hehku sekä asetukset manuaalista tarkistusta varten, automaattisten tarkistusten vaihtamista tai hehkun mykistämistä varten.</translation></message><message><source>LNG_00713</source><translation>Yläpalkin visuaaliset parannukset: Arkisto-painike suunniteltiin uudelleen modernilla tummalla tyylillä ja videohistorian toistokuvakkeella ja korvattiin NVR-virheilmaisimen huutomerkki suuremmalla litteällä SVG-varoituskolmiolla.</translation></message><message><source>LNG_00714</source><translation>Tallennuspolun vahvistus asetusten tuonnissa: Määritystiedoston tuominen avaa nyt modaalisen valintaikkunan, jossa voit vahvistaa tai valita tilannekuva- ja videokansiot. Se havaitsee automaattisesti yhteensopimattomat polut toisesta käyttöjärjestelmästä, käyttäjätilistä tai puuttuvasta asemasta.</translation></message><message><source>LNG_00715</source><translation>Asetukset-paneelin puhdistus: Nimettiin sisäinen SideBar-moduuli uudelleen OptionsPaneliksi, poistettiin vanhat sivupalkin jäännökset ja päivitettiin Asetukset-työkaluvihje pitäen samalla nykyiset käyttäjäasetukset täysin yhteensopivina.</translation></message><message><source>LNG_00716</source><translation>NixOS / Nix Flakes &amp; KVision VMS -brändäys: Lisätty vahvistettu Nix Flakes -tuki NixOS:lle (x86_64-linux) ja päivitetty käyttäjäkohtaisten sovellusten brändäys KVision VMS:ään.</translation></message><message><source>LNG_00717</source><translation>Erillinen esittelytila ​​(--demo): Käynnistä KVision esimerkki Internet-kameroista, esikonfiguroiduista asetteluista, pikkukuvista ja arkistointitoistosta väliaikaisessa kokoonpanossa koskematta paikallisiin asetuksiin.</translation></message><message><source>LNG_00718</source><translation>Flatpak- ja Flathub-valmius: Päivitetty KDE-ajoaika 5.15-25.08:aan, lisätty AppStream-metatiedot ja Flathub-luettelo, vaihdettu vara-x11:een ja arvo -DBUILD_TESTING=OFF CMakessa.</translation></message><message><source>LNG_00719</source><translation>Pikkukuvapolun johdonmukaisuus: Apuikkunat ratkaisevat nyt kameran pikkukuvat aktiivisesta määrityshakemistosta (-c / --demo) johdonmukaisesti.</translation></message><message><source>LNG_00720</source><translation>Koko näytön poistumisvalinnan korjaus: Estetty useiden kameroiden vahingossa valitseminen, kun poistutaan koko näytön näkymästä kaksoisnapsauttamalla, pitäen Vaihto+Klikkaus, Vaihto+Nuoli ja ruudukon alueen valinta toiminnassa normaalisti.</translation></message><message><source>LNG_00721</source><translation>Live View Vedä ja pudota: Vedä mikä tahansa kameraruutu toiseen paikkaan vaihtaaksesi paikkoja tai pudota kameroita suoraan Tallennin- ja Kamerahaku-ikkunoista.</translation></message><message><source>LNG_00722</source><translation>Arkisto Vedä ja pudota: Vedä kamerat arkiston sivupalkista mihin tahansa pelaajapaikkaan tai vetämällä paikkojen välillä vaihtaaksesi ja järjestelläksesi näkymiä.</translation></message><message><source>LNG_00723</source><translation>Pehmeämpi usean kameran toisto: Uuden kameran lisääminen arkiston toistoruudukkoon ei enää keskeytä tai lataa uudelleen jo toistavia kameroita.</translation></message><message><source>LNG_00724</source><translation>Toiston käynnistyksen korjaus: Ratkaistiin ongelma, jossa tietyt Hikvision-kameran tallenteet saattoivat juuttua latautuessaan Arkiston toisto -ikkunaan.</translation></message><message><source>LNG_00726</source><translation>Tyhjennä arkiston kirjautumisvirheilmoitus: Kun SDK-kirjautuminen tallentimeen epäonnistuu tai tallennustietoja ei voida ladata, arkistosoitin näyttää nyt selkeän varoitusviestin.</translation></message><message><source>LNG_00735</source><translation>Kieli</translation></message><message><source>LNG_00740</source><translation>Klassiset liikkeentunnistuksen aikajanamerkit: Lisätty ohut neonkeltainen viiva tallennuspalkkien yläpuolelle Arkistotoistossa ja Pikatoistossa kaikissa Hikvision NVR -tallennustiloissa, nopealla kanavan esitarkistuksella ja aikajanan vaihtopainikkeella.</translation></message><message><source>LNG_00741</source><translation>Arkiston sivupalkin merkit: Kameraruuduissa näkyy nyt keltainen liikemerkki, kun klassinen liikkeentunnistus on aktiivinen, ja kokoontaitettavat tallentimen otsikot näyttävät säilytysmerkin, jossa on aikaisin tallennuspäivämäärä.</translation></message><message><source>LNG_00742</source><translation>Usean kameran värikoodaus ja kalenterin pisteet: Ladatun arkiston kuvaportit käyttävät 1 pikselin värireunuksia, jotka vastaavat niiden aikajanan palkkeja, kalenterissa näkyy värillisiä pisteitä kameraa kohti tallennepäiviltä ja kalenterin otsikossa näkyy kunkin kameran säilytysikä.</translation></message><message><source>LNG_00743</source><translation>Uudelleensuunniteltu tallennuksen latausikkuna: rakennettiin uudelleen vientiikkuna yhtenäisillä tummilla pyöristetyillä osioilla, nopealla keston esiasetuksella (+15m, +30m, +1t, +2h), live-kestomerkillä, kohdistetuilla polkukentillä ja yhtenäisillä painikkeilla.</translation></message><message><source>LNG_00744</source><translation>Nopeampi aikajanan lataus ja keskiyön panorointi: Nopeutettu kuukausittainen kalenterin ja segmenttien lataus (ISAPI dailyDistribution, SDK MRD, pikahaku) ja kiinteä usean kameran panorointi puolenyön yli (00:00) sulavilla päivityksillä.</translation></message><message><source>LNG_00745</source><translation>Quick Playback Close Highlight: Lisätty korkeakontrastinen punainen pillerikorostus Quick Playbackin sulkemispainikkeeseen, jotta se pysyy selvästi näkyvissä tummissa tai kirkkaissa videokohtauksissa.</translation></message><message><source>LNG_00746</source><translation>Näkyvät kieliasetukset ja englanninkielinen varoitus: Siirsi kielenvalitsimen omaan ylätason osioon käyttöliittymäasetuksissa, paransi käyttöjärjestelmän kielen tunnistusta ja lisäsi pysyvän näppäinkohtaisen englannin vaihtoehdon.</translation></message><message><source>LNG_00747</source><translation>Nopea toisto Viimeaikaisen materiaalin korjaus: Laajensi Quick Playback -tallennushakuikkunaa (-6 h - +2 h), joten Hikvision NVR:t palauttavat aina aktiiviset usean tunnin jatkuvat tallennusosat ja kohdistavat toiston automaattisesti, vaikka NVR-kello jää jäljessä PC:stä.</translation></message><message><source>LNG_00748</source><translation>ISAPI paikallisen aikavyöhykehaun korjaus: Hikvisionin ISAPI-tallennus- ja liikehakukyselyn aikaleimat vaihdettiin UTC:stä paikalliseen seinäkellon aikaan vastaamaan NVR-semantiikkaa kaikilla aikavyöhykkeillä.</translation></message><message><source>LNG_00749</source><translation>Automaattinen NVR:n kellon poikkeaman kompensointi: Tunnistaa automaattisesti jokaisen tallentimen kellon poikkeaman (SDK/ISAPI), joten sekä pikatoiston että arkiston tallennus- ja liikeaikajanapalkit kohdistetaan nykyiseen PC-aikaan, kun taas toistohaut ja -lataukset kääntävät aikaleimat takaisin NVR:n kelloon.</translation></message><message><source>LNG_00750</source><translation>Pikatoiston aloitussiirtymäasetus: Quick Playback noudattaa nyt määritettyä Aloita toisto sekunneilla -vaihtoehtoa (kiinnitetty 30 minuutin palkkiikkunaan) sen sijaan, että käytettäisiin kovakoodattua 60 sekunnin siirtymää.</translation></message><message><source>LNG_00752</source><translation>Keskeytä suurten ruudukoiden live-näkymä, kun arkistointitoisto on auki</translation></message><message><source>LNG_00753</source><translation>Vähimmäismäärä aktiivisia kameroita ruudukossa</translation></message><message><source>LNG_00755</source><translation>Arkiston aikajanan toistopään vetäminen ja HH:mm Aikahyppy: Vedä punaista toistopaikkaa suoraan arkiston aikajanalle (vaakasuuntaisella koonmuutoskohdistimella ja keskiyön ylityksellä) tai syötä HH:mm aika työkalupalkkiin hypätäksesi välittömästi.</translation></message><message><source>LNG_00756</source><translation>Keskeytä reaaliaikainen näkymä suurille ruudukoille arkistotoiston aikana: Lisätty Yleiset asetukset -vaihtoehto (konfiguroitava aktiivisen kameran kynnysarvo 1–64, oletusarvo 24), joka keskeyttää kameran suorat lähetykset ja näyttää taukopeittokuvan, kun arkistotoisto on auki.</translation></message><message><source>LNG_00757</source><translation>Nopeampi arkiston dekoodaus ja alempi tyhjäkäynnin suorittimen käyttö: vaihdettu arkiston YV12-BGRA-muunnos SIMD-kiihdytetyksi libswscaleksi, esilämmitetty PlayM4 SDK:n alustuksen aikana ja lyhennetty järjestelmätilastojen kysely 1 sekunnista 10 sekuntiin.</translation></message><message><source>LNG_00758</source><translation>Arkiston alkuhaun aikakatkaisun vartija: Lisätty 6 sekunnin varaajastin, jotta alkuperäinen arkiston toiston kohdistus ei pysähdy, kun NVR:n kellonsiirron vastaus viivästyy tai katoaa.</translation></message><message><source>LNG_00759</source><translation>Yksinkertaistettu kiinalainen Windows Installer: Lisätty yksinkertaistetun kiinan kielen tuki (ChineseSimplified.isl) Windows Inno Setup -asennusohjelmaan.</translation></message><message><source>LNG_00768</source><translation>Poista ei-aktiiviset NVR/DVR-kanavat (#18): Lisätty kanavakohtaiset ja joukkokäyttöön/pois käytöstä Tallentimen kamerat -ikkunassa. Käytöstä poistetut kanavat pysyvät piilossa arkistotoistolta (säilytyksen ja liikeskannauksen ohittaminen), kamerahausta, pikkukuvien luomisesta ja NVR-esiasetusruudukoista.</translation></message><message><source>LNG_00769</source><translation>Nopeampi arkiston väritilan muunnos: määritä libswscale-väriavaruuden tiedot uudelleen vain, kun SwsContext- tai videon mitat muuttuvat sen sijaan, että toistaisit sen jokaisessa kehyksessä.</translation></message><message><source>LNG_00770</source><translation>Puhdas Hikvision SDK -taustasäie: korvattiin irrotettu SDK-aloitussäie liitettävissä olevalla kierteellä, joka on liitetty ~HikvisionManager() -sovellukseen, ja HikvisionManager on ylhäällä QApplicationiin.</translation></message><message><source>LNG_00777</source><translation>PTZ Pan / Tilt / Zoom Control (#19): Lisätty täysi Hikvision PTZ -ohjaus (8 suuntaa, nopeus 1-7, optinen zoom) reagoivalla, vedettävällä näytöllä olevalla D-levyllä (nollaus kaksoisnapsauttamalla) ja virheettömällä liikkeen pysäytyksellä.</translation></message><message><source>LNG_00778</source><translation>Näppäimistön PTZ ja tarkennuksen korjaukset: Ohjaa PTZ:tä nuolinäppäimillä koko näytössä, 1x1-näkymässä tai aina, kun PTZ-näppäin on auki (Esc sulkee sen), käytä yhtenäistä +/- optista zoomia (varmistuksella vain zoomausta sisältäville kameroille) ja nauti parannetusta näppäimistön tarkennuksen säilymisestä.</translation></message><message><source>LNG_00779</source><translation>Automaattinen PTZ-tunnistus ja tallennin-/kamerakohtaiset vaihdot: Tunnistaa automaattisesti PTZ-ominaisuuden HTTP-porttia kohden ja piilottaa muiden kuin PTZ-kanavien ohjaimet nopealla PTZ-poistokytkimellä Tallenninasetuksissa ja Tallenninkameroissa sekä suurennetuilla kameraruuduilla ja kiinteillä kuvakkeiden kuvasuhteilla.</translation></message><message><source>LNG_00780</source><translation>Demotila Virtual PTZ (--demo): Lisätty interaktiivinen virtuaalinen panorointi-, kallistus-, diagonaali-, nopeus- ja zoomaussimulaatio reaaliaikaisella telemetrian lukemalla 6 ulkona esittelykanavalla.</translation></message><message><source>LNG_00781</source><translation>PTZ Padin sulkemispainike: Lisätty sulkemispainike (x) näytön PTZ-tyynyn oikeaan yläkulmaan, joka peilaa vetokahvaa. Se pysäyttää kaiken liikkeen, piilottaa näppäimistön ja palauttaa näppäimistön tarkennuksen katseluporttiin.</translation></message><message><source>LNG_00785</source><translation>Video sopii</translation></message><message><source>LNG_00786</source><translation>Täytä (rajaa)</translation></message><message><source>LNG_00787</source><translation>Sopivuus (tangot)</translation></message><message><source>LNG_00788</source><translation>Venyttää</translation></message><message><source>LNG_00789</source><translation>Ohjaa, kuinka live-kameraruudut skaalautuvat, kun kameran kuvasuhde eroaa ruudusta. Täytä viljan reunat ilman vääristymiä; Fit näyttää koko kuvan mustilla palkkeilla; Stretch täyttää laatan venyttämällä kuvaa.</translation></message><message><source>LNG_00790</source><translation>Kameraasema</translation></message><message><source>LNG_00791</source><translation>Estä tietokoneen lepotila, kun KVision on auki</translation></message><message><source>LNG_00792</source><translation>Estä näytön sammuminen ja näytönsäästäjä KVisionin ollessa auki</translation></message><message><source>LNG_00793</source><translation>Käynnistä KVision koko näytöllä, kun kirjaudun sisään</translation></message><message><source>LNG_00794</source><translation>Käynnistää KVisionin automaattisesti koko näytön tilassa käyttäjän kirjautuessa sisään.</translation></message><message><source>LNG_00808</source><translation>Väliaikainen latauskansio</translation></message><message><source>LNG_00809</source><translation>Oletus (kohdekansio)</translation></message><message><source>LNG_00810</source><translation>Mukautettu</translation></message><message><source>LNG_00811</source><translation>Valitse väliaikainen latauskansio</translation></message><message><source>LNG_00812</source><translation>Tallentaa välivaiheen .pspart-tiedostoja latauksen aikana (mukaan lukien salauksen purku). Valitse nopea paikallinen SSD/NVMe, kun viet USB-asemille, verkko-osuuksille tai pilvisynkronoituihin kansioihin.</translation></message><message><source>LNG_00814</source><translation>Salli näkymän kuvasuhteen muuttaminen</translation></message><message><source>LNG_00827</source><translation>Nollaa kuvaportit</translation></message><message><source>LNG_00828</source><translation>Nollataanko manuaalisesti ohitetut kuvasuhdeasetukset kaikissa näkymäporteissa kaikissa asetteluissa (%1)? Tallentimen asetusten kamerakohtaiset asetukset pysyvät ennallaan.</translation></message><message><source>LNG_00829</source><translation>Tällä hetkellä yhdelläkään kuvaportilla ei ole manuaalista kuvasuhteen ohitusta.</translation></message><message><source>LNG_00831</source><translation>Videon sovitus-/kuvasuhteen säätimet (säilytä kuvasuhde, täyttö/rajaa, venytä) maailmanlaajuisesti, kamerakohtaisesti (joukkovalinnalla) ja näkymäkohtaisesti hiiren kakkospainikkeen valikon ja Asettelu- ja ruudukkotyökalujen kautta sekä vahvistussuojattu Palauta näyttöportit -toiminto</translation></message><message><source>LNG_00832</source><translation>Pidä järjestelmä hereillä ja Estä näytön tyhjennys -asetukset Yleisissä asetuksissa (oletusarvoisesti käytössä, Windows ja Linux/Flatpak), sekä automaattinen käynnistys kirjautumisen yhteydessä ja aloita koko näytön tilassa</translation></message><message><source>LNG_00833</source><translation>Salatun Hikvision-suoratoiston tuki (BETA) Stream Encryption Key -avaimen (streamKey) kautta tallentimen asetuksissa reaaliaikaista näkymää, arkiston toistoa, kameran pikkukuvia ja MP4-tallenteiden latauksia varten lennossa (salaamattomat tallentimet pysyvät ennallaan)</translation></message><message><source>LNG_00834</source><translation>Mukautettu väliaikainen kansiovaihtoehto (oletus / mukautettu) latausten tallentamiseen automaattisella varauksella sekä yhdellä napsautuksella Palauta NVR-näkymätoiminto tallentimen asetuksissa</translation></message><message><source>LNG_00835</source><translation>Uudelleensuunniteltu Layout &amp; Grid Tools -ikkuna, jossa on oikea koko/vieritys, aktiivinen asettelumerkki, Split Selected Cell ja apuikkunatuki; Sulje Esc-näppäin asetuksissa, tallenninkameroissa ja asettelu- ja ruudukkotyökaluissa; värilliset toimintakuvakkeet ja kiinteä kameraruudun leijuva välkkyminen</translation></message><message><source>LNG_00836</source><translation>Eristetyt Hikvision SDK OpenSSL 1.1 -kirjastot yksityisessä hik-openssl/-hakemistossa Linuxissa TLS-ristiriitojen estämiseksi, parannettu RTSP-pikkukuvien dekoodaus automaattisella alivirran varatoiminnolla ja kiinteä NVR-asettelun näkyvyys Ei ryhmää -suodattimessa ja &gt;256-kanavainen SDK-indeksointi</translation></message><message><source>LNG_00837</source><translation>Videon dekoodaus (GPU / CPU)</translation></message><message><source>LNG_00838</source><translation>Vain CPU (oletus)</translation></message><message><source>LNG_00839</source><translation>Automaattinen (GPU)</translation></message><message><source>LNG_00840</source><translation>Max kameroita GPU-dekoodaukseen</translation></message><message><source>LNG_00841</source><translation>Salli GPU-dekoodaus lisäikkunoissa</translation></message><message><source>LNG_00842</source><translation>Näytönohjaimet: %1</translation></message><message><source>LNG_00843</source><translation>Ei havaittu</translation></message><message><source>LNG_00844</source><translation>Tarkistetaan laitteistodekooderia...</translation></message><message><source>LNG_00845</source><translation>Laitteistodekooderi: %1</translation></message><message><source>LNG_00846</source><translation>Ei laitteistodekooderia saatavilla (käyttäen suoritinta)</translation></message><message><source>LNG_00847</source><translation>Aktiiviset GPU-paikat: %1 / %2</translation></message><message><source>LNG_00848</source><translation>Live-dekoodaus: GPU</translation></message><message><source>LNG_00849</source><translation>Live-dekoodaus: CPU</translation></message><message><source>LNG_00850</source><translation>Live-dekoodaus: Mixed (GPU + CPU)</translation></message><message><source>LNG_00851</source><translation>Live-dekoodaus: Idle</translation></message><message><source>LNG_00852</source><translation>GPU-anturi kaatui tai aikakatkaistiin – GPU-dekoodaus on poistettu käytöstä turvallisuuden vuoksi tässä istunnossa.</translation></message><message><source>LNG_00853</source><translation>Varoitus: Laitteiston dekoodaus lisää VRAM-muistin käyttöä suurissa kameraruudukoissa ja useissa ikkunoissa. Jos huomaat mustia laattoja, esineitä tai epävakautta, alenna GPU-kameran rajaa tai vaihda takaisin prosessoriin.</translation></message><message><source>LNG_00854</source><translation>Tietoja GPU/CPU-videon dekoodauksesta</translation></message><message><source>LNG_00855</source><translation>Miten se toimii:
+        <message>
+            <source>LNG_00540</source>
+            <translation>Yksinkertaistetut sisäiset URI-osoitteet: Puhdistettu sisäiset hikvision://-osoitteet poistamalla tarpeettomat portti- ja tunnistetiedot.</translation>
+        </message>
+        <message>
+            <source>LNG_00541</source>
+            <translation>Mukautettujen porttien käsittely: Korjattu HTTP ISAPI -tallenteiden haku mukautetuilla porteilla.</translation>
+        </message>
+        <message>
+            <source>LNG_00542</source>
+            <translation>URI-migraatio: Lisätty automaattinen käynnistyksen siirto vanhojen tallennettujen hikvision://-osoitteiden puhdistamiseksi ja tunnistetietojen sekä porttien poistamiseksi käyttöliittymästä.</translation>
+        </message>
+        <message>
+            <source>LNG_00543</source>
+            <translation>Diagnostiikkalokit: Lisätty asetuksiin vaihtoehto kattavien FFmpeg- ja QML-diagnostiikkalokien kirjoittamiseksi tiedostoon kvision_diagnostic.log.</translation>
+        </message>
+        <message>
+            <source>LNG_00544</source>
+            <translation>Mukautettujen porttien suoratoistokorjaus: Korjattu suoratoisto käytettäessä mukautettuja HTTP/RTSP-portteja, lisätty näkymien reaktiiviset päivitykset ja tunnistetietojen oikea URL-koodaus.</translation>
+        </message>
+        <message>
+            <source>LNG_00545</source>
+            <translation>ISAPI-tunnistusarkkitehtuuri: Uudistettu kameroiden tunnistus skannaamaan IP-välityspalvelin-, analogiset ja suoratoistokanavat itsenäisesti automaattisella Digest/Basic-neuvottelulla.</translation>
+        </message>
+        <message>
+            <source>LNG_00546</source>
+            <translation>Konsolin muistiraportointi: Kirjaa lokiin järjestelmän ytimelle palautetun RAM-muistin tarkan määrän jokaisen säännöllisen muistin vapauttamisen jälkeen.</translation>
+        </message>
+        <message>
+            <source>LNG_00547</source>
+            <translation>Kiinan (zh_CN) käännöksen uudistus: Kaikki kiinankieliset käyttöliittymätekstit kirjoitettiin uudelleen käyttäen ammattimaista videovalvontatermistöä (PR #6, @kunxiang1).</translation>
+        </message>
+        <message>
+            <source>LNG_00548</source>
+            <translation>Ubuntu/Debian-asennusohjelma ja vianmääritys: Lisätty automaattinen asennusskripti (tools/install_ubuntu.sh) sekä RTSP/QtMultimedia-vianmääritysopas kaikkiin 22 käyttöohjeeseen.</translation>
+        </message>
+        <message>
+            <source>LNG_00549</source>
+            <translation>Luo täydelliset diagnostiikkalokit (vaatii uudelleenkäynnistyksen)</translation>
+        </message>
+        <message>
+            <source>LNG_00550</source>
+            <translation>Vakaus- ja suoratoistokorjaukset: Automaattinen siirtyminen ohjelmistopurkuun laitteistokiihdytyksen epäonnistuessa, korjattu Auto/Sub-suoratoiston vaihto hikvision://-kanaville ilman toissijaista URL-osoitetta, lokalisoitu diagnostiikkalokiasetus, kriittisten QML-käynnistysvirheiden säilytys stderr-tulosteessa ja eksplisiittinen C++17 AVDictionary -poistajan tyypitys.</translation>
+        </message>
+        <message>
+            <source>LNG_00551</source>
+            <translation>Tuo / Vie</translation>
+        </message>
+        <message>
+            <source>LNG_00552</source>
+            <translation>Varmuuskopioi ja siirrä tallentimet, kameraasettelut ja sovellusasetukset saumattomasti Linuxin ja Windowsin välillä.</translation>
+        </message>
+        <message>
+            <source>LNG_00553</source>
+            <translation>Vie kokoonpano</translation>
+        </message>
+        <message>
+            <source>LNG_00554</source>
+            <translation>Tallenna nykyiset asetukset (tallentimet, kameran asettelut, asetukset) asetustiedostoon, joka on yhteensopiva sekä Linuxin että Windowsin kanssa.</translation>
+        </message>
+        <message>
+            <source>LNG_00555</source>
+            <translation>Vie asetukset tiedostoon...</translation>
+        </message>
+        <message>
+            <source>LNG_00556</source>
+            <translation>Tuo kokoonpano</translation>
+        </message>
+        <message>
+            <source>LNG_00557</source>
+            <translation>Lataa asetukset asetustiedostosta (.conf / .ini). Snapshot- ja videotallennuspolut mukautuvat automaattisesti nykyiseen käyttöjärjestelmään.</translation>
+        </message>
+        <message>
+            <source>LNG_00558</source>
+            <translation>Tuo asetukset tiedostosta...</translation>
+        </message>
+        <message>
+            <source>LNG_00559</source>
+            <translation>Aktiivinen määritystiedosto</translation>
+        </message>
+        <message>
+            <source>LNG_00560</source>
+            <translation>Avaa asetuskansio</translation>
+        </message>
+        <message>
+            <source>LNG_00561</source>
+            <translation>Asetukset vietiin onnistuneesti kohteeseen: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00562</source>
+            <translation>Asetukset tuotu onnistuneesti kohteesta: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00563</source>
+            <translation>Virhe luettaessa tai kirjoitettaessa asetustiedostoa.</translation>
+        </message>
+        <message>
+            <source>LNG_00564</source>
+            <translation>Lisätty tuki sovelluksen rakentamiseen 64-bittiselle Windowsille (PR #7, @kunxiang1). Uusi asetusten tuonti- ja vientivälilehti siirtää määritystiedostoja Linuxin ja Windowsin välillä ja säätää polkuja automaattisesti (.conf / .ini). Windowsissa kokoonpano tallennetaan INI-muodossa (%APPDATA%\KVision\KVision.ini). Korjattu vinoviiva tilannekuva- ja videokansioiden poluissa Windowsissa.</translation>
+        </message>
+        <message>
+            <source>LNG_00565</source>
+            <translation>Arkistolatauksen ja MP4-muunnoksen korjaus: Korjattu .pspart–.mp4-muunnosvirheet Windowsissa sisällyttämällä ffmpeg.exe pakettiin, lisäämällä 3-vaiheinen muunnosputki (ffmpeg CLI AAC-äänellä, uudelleenyritys ilman ääntä -an ja sisäinen libavformat-remukseri), suora NTFS-tiedostokoon luku sekä latauksen hallittu päätös ennen SDK-aikakatkaisua.</translation>
+        </message>
+        <message>
+            <source>LNG_00566</source>
+            <translation>Kuvakaappauskansion selauksen korjaus: Korjattu 'Selaa'-painike pikakuvakaappausikkunassa (SnapshotSavedDialog) sekä lataus- ja asetusnäkymissä Windowsissa Context.openLocalFolder()-metodilla ja explorer.exe-varmistuksella.</translation>
+        </message>
+        <message>
+            <source>LNG_00567</source>
+            <translation>Windows-sovelluskuvake (.exe) ja ulkoasun viimeistely: Upotettu moniresoluutiokuvake (kvision.ico) ja versiotiedot (kvision.rc) suoraan kvision.exe-tiedostoon sekä viimeistelty tumman Compact-teeman CheckBox-valintaruutujen ulkoasu.</translation>
+        </message>
+        <message>
+            <source>LNG_00568</source>
+            <translation>Windowsin järjestelmätilastopaneelin korjaus: lisätty natiivi Win32-suoritin- ja muistiseuranta, aliprosessien tunnistus Toolhelp32:lla, GPU- ja VRAM-seuranta nvml.dll:n ja Windows PDH -laskureiden kautta (NVIDIA, AMD, Intel) sekä vakautettu verkkonopeuden (Mbps) mittaus.</translation>
+        </message>
+        <message>
+            <source>LNG_00582</source>
+            <translation>”Etätallennin (WAN / NAT)” -tila ja porttitarkistin: Lisätty sisäänrakennettu TCP-porttitestain (SDK, RTSP, HTTP) ja tallenninkohtainen WAN/NAT-optimointiprofiili (laajennetut FFmpeg-puskurit ja aikakatkaisut, automaattinen TCP, Sub-virta ruudukossa ja vaihto Main-virtaan suurennettaessa, porrastettu kameroiden käynnistys ja eksponentiaalinen uudelleenyhdistäminen) sekä OSD-ilmoitus, kun RTSP-portti ei ole tavoitettavissa.</translation>
+        </message>
+        <message>
+            <source>LNG_00583</source>
+            <translation>Kamerahaun ja etäsuoratoiston korjaukset (Issue #9): Korjattu analogisten (BNC/koaksiaali) ja IP-kanavien tunnistus hybridi-DVR- ja NVR-tallentimissa HTTP-portin ollessa suljettu (tarkka RTSP-kanavamääritys, OSD-kameranimet SDK:n kautta ja arkiston aikajanan varahaku SDK:n NET_DVR_FindFile_V40-kutsulla), korvattu ulkoinen curl Qt:n omalla verkkokerroksella, ratkaistu FFmpeg 4.x / 5.0+ timeout/stimeout-ristiriita, lisätty MakeKeyFrameSub ja korjattu automaattinen vaihto Sub-virrasta Main-virtaan.</translation>
+        </message>
+        <message>
+            <source>LNG_00584</source>
+            <translation>FFmpeg-parametreja hallitaan automaattisesti ”Etätallennin (WAN / NAT)” -tilassa.</translation>
+        </message>
+        <message>
+            <source>LNG_00587</source>
+            <translation>Yläpalkin aktivointivyöhykkeen korkeus (px)</translation>
+        </message>
+        <message>
+            <source>LNG_00585</source>
+            <translation>Yläpalkin näkymien dynaaminen rivitys: Yläpalkki rakennettiin uudelleen siten, että näkymä- ja tallenninpainikkeet rivittyvät dynaamisesti usealle riville (Flow-asettelu) ikkunan leveyden ja nimien pituuden mukaan, pystysuoralla reunalla, yhtenäisillä pyöristyksillä ja ikkunatason osoitinseurannalla.</translation>
+        </message>
+        <message>
+            <source>LNG_00586</source>
+            <translation>Korkeakontrastiset pystysuorat vierityspalkit: Lisätty selkeästi erottuva pystysuora vierityspalkki NVR-tiladialogin tallenninluetteloon sekä korjattu vierityspalkkien sijainti ja näkyvyys kaikilla sivupaneelin asetusvälilehdillä selkein reunuksin ja syaanikorostuksin.</translation>
+        </message>
+        <message>
+            <source>LNG_00590</source>
+            <translation>Yläpalkin pysyvyysaika (ms)</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Ota käyttöön näkymäporttien yhdistäminen ja jakaminen</translation>
+        </message>
+        <message>
+            <source>LNG_00595</source>
+            <translation>Yläpalkin ruudukon laajennus ja automaattisen piilotuksen viritys: Vaihdettiin ruudukon lukituskytkin kompaktiin nuolilaajentimeen, jossa on dynaamiset lukitus-/lukituksen avaus-työkaluvihjeet, järjestetty ruudukon kokopainikkeet 3x3-matriisiin 4-rivisen ulkoneman sisällä vaihtoehtopainikkeella rivillä 1, oikealle kohdistetut esiasetetut näkymän painikkeet (oletusviiveen korkeus ja lisätty liipaisimen korkeuspysyvyysalue) 500 ms) synkronoitu livenä ikkunoiden välillä.</translation>
+        </message>
+        <message>
+            <source>LNG_00596</source>
+            <translation>Pysyvät yhdistettyjen näkymäporttien ja kontekstivalikon yhdistäminen/jakaminen: Säilytetty yhdistettyjen näkymäporttien jännevälit (savedColumnSpan/savedRowSpan) vaihdettaessa suurempien ja pienempien ruudukoiden välillä (esim. 4x4 -&gt; 2x2 -&gt; 4x4), korjattu koonmuutosallokoinnin segfault (Viewports-LayoutModelin ergonominen yhdistäminen2 kontekstivalikko+xx-tuki LayoutModel, lisätty tuki syaani solujen esikatselu ja älykäs reunaankkurointi) ja jakaminen yhdellä napsautuksella sekä Asetukset-kytkin ottaaksesi sen käyttöön/poistaaksesi sen.</translation>
+        </message>
+        <message>
+            <source>LNG_00597</source>
+            <translation>Lokalisointikontekstit ja tunnisteiden julkaisuautomaatio: Päivitetty translate_ts.py sijoittaa käännösavaimet automaattisesti niiden täsmällisiin QML-konteksteihin, siirretty viimeisimmät avaimet (LNG_00585–LNG_00594) kaikille 23 kielelle ja yhtenäiset tunnisteiden julkaisutyönkulut, jotta v*-julkaisut odottavat Debianin/Ubuntun, App-version atomimage- ja Windows-versioiden julkaisua.</translation>
+        </message>
+        <message>
+            <source>LNG_00598</source>
+            <translation>Välitön asetusten pysyvyyden korjaus: Ratkaistiin kilpailutilanne QML-asetusten (500 ms ajastin) ja konfiguraatiotiedostojen tarkkailuohjelman uudelleenlatausten välillä, mikä voi palauttaa "Poista katseluportin zoomausanimaatio käytöstä" ja muut valintaruutuasetukset takaisin aiempaan levytilaan. säilytti kaikki sivupalkin valintaruudut ja lockGridSize välittömästi Context.writeSetting(:n) avulla, palautti reaktiiviset CheckBox-sidokset ja huuhtoi asetukset sovelluksen sulkeuduttua.</translation>
+        </message>
+        <message>
+            <source>LNG_00599</source>
+            <translation>Venäjän lokalisointi (PR #10): Lisätty venäjän käyttöliittymän käännösluettelo (Русский (ИИ)), jonka PR #10 on lisännyt @demon-5656, rekisteröinyt sen Contextissä, SideBarissa ja translate_ts.py:ssä ja käännetty kaikki 30 uudempaa PR-jälkeistä merkkijonoa (LNG_00569–LNG_05).</translation>
+        </message>
+        <message>
+            <source>LNG_00600</source>
+            <translation>Asetteluryhmät</translation>
+        </message>
+        <message>
+            <source>LNG_00621</source>
+            <translation>Yläpalkin taustan läpinäkyvyys</translation>
+        </message>
+        <message>
+            <source>LNG_00622</source>
+            <translation>0% = läpinäkymätön tausta, 100% = täysin läpinäkyvä</translation>
+        </message>
+        <message>
+            <source>LNG_00635</source>
+            <translation>Näytä ryhmät ja kokoontaitettavat yläpalkkilaatikot: Lisätty Asetteluryhmät-välilehti mukautettujen näkymien, NVR-näkymien ja NVR-ruudukoiden ryhmittelyä varten kehystettyihin telakointiruutuihin, joissa on verkkokuvake, pysyvät tyhjiä ryhmiä, kunnes ne poistetaan, aktiivisen näkymän tekstitykset tiivistetyissä ryhmäpainikkeissa, otsikkorivi Kiinnityksen vaihdot synkronoidaan "Kutistaa oletuksena, kun palkki" ja klikkaa rivin ulkopuolelle jättämistä tai kutistamista. rivinvaihtoerottimet.</translation>
+        </message>
+        <message>
+            <source>LNG_00636</source>
+            <translation>Vedä ja pudota -uudelleenjärjestys ilman streamin keskeytystä: Lisätty reaaliaikainen vedä ja pudota -uudelleenjärjestys esiasetusten ja asetteluryhmien välillä (yläpalkin pääjärjestys, ryhmäjärjestys ja ryhmän jäsenet) sekä 'Näytä myös ryhmittämättömänä' -valitsimet, samalla kun aktiiviset suorat kameravirrat toimivat siististi ja synkronoidaan apuikkunoiden välillä.</translation>
+        </message>
+        <message>
+            <source>LNG_00637</source>
+            <translation>Yläpalkin läpinäkyvyys ja asetukset / NVR-kameraluettelon käyttöliittymän puola: Lisätty live-yläpalkin taustan läpinäkyvyys (0%-100 %), joka on synkronoitu ikkunoiden välillä, suora "Tallenna muutokset" -toiminto NVR-muokkauksessa ilman pakollista uudelleenhakua, yhtenäiset kulman säteet kaikissa Asetukset-välilehdissä ja NVR-kameraluetteloikkuna (mukaan lukien yksityiskohtaiset NVR-kameraluettelo-ikkunat, ruutukuvake ja vektorikuvakegeneraattori ja vektorikuvake). Ryhmien dokumentaatio.</translation>
+        </message>
+        <message>
+            <source>LNG_00638</source>
+            <translation>Resurssien ja vakauden vahvistus: Tarkastettu dynaamisen ryhmän laajennus/kutistuminen, uudelleenjärjestys- ja NVR-muokkauspolut varmistaakseen pelaajien oikeanlaisen yhdistämisen ja nollamuistin kasvun.</translation>
+        </message>
+        <message>
+            <source>LNG_00641</source>
+            <translation>Käynnistysnäkymän palautus ja piilotetut näkymät -korjaus: Palauttaa aina viimeisen aktiivisen näkymän käynnistyksen yhteydessä ilman tallennettujen valintojen päällekirjoittamista, estää tiukasti piilotettujen näkymien aktivoimisen tai ehdottamisen (palaa ensimmäiseen näkyvään näkymään tai ei yhtään, jos kaikki ovat piilotettuja) ja vaihtaa korjausversion versiointiin (v2.7.10).</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Ota käyttöön "Lisää kamera" kontekstivalikossa</translation>
+        </message>
+        <message>
+            <source>LNG_00649</source>
+            <translation>NVR-tallentimen Vedä ja pudota -uudelleenjärjestys, Lisää kameran kontekstivalikko ja eräasettelun valinta: Lisätty animoitu vedä ja pudota -uudelleenjärjestys NVR-tallenteille asetuksissa, joissa on reaaliaikaiset työntövälit, synkronoitu näkymän kanssa, napsauta hiiren kakkospainikkeella Lisää kamera -alivalikkoa. Lisätty kameraruudukon monivalinta ja joukkolisäys aktiivisiin asetteluihin tyhjien paikkojen prioriteetilla, automaattinen pikkukuvien luominen reaaliaikaisilla edistymismerkeillä, peräkkäinen tallentimen poistojen puhdistus ja ratkaistu NVR-asetusten pysyvyyskilpailut ja päällekkäisten asettelujen luominen.</translation>
+        </message>
+        <message>
+            <source>LNG_00650</source>
+            <translation>Puhtaan asennuksen käynnistyksen kaatuminen ja siirrettävyyden korjaus: Korjattiin loputon konfiguraatiosynkronoinnin kaatuminen (SIGSEGV) uusille asennuksille ilman olemassa olevaa asetustiedostoa lykkäämällä configFileChanged-ilmoituksia ja säilyttämällä AV-muodon siirtolippuja ennen valintojen kirjoittamista ja poistanut käyttämättömän libav-laiteriippuvuuden, jotta KVision-jakelu toimii siististi ilman Ilibja-sovellusympäristöä.</translation>
+        </message>
+        <message>
+            <source>LNG_00651</source>
+            <translation>AppImage: Korjattu RTSP SHA-256 Digest -todennus Hikvision NVR:illä (401 luvaton)</translation>
+        </message>
+        <message>
+            <source>LNG_00652</source>
+            <translation>Korjattu puuttuvat, sekakieliset ja rikkinäiset paikkamerkkikäännösmerkinnät kaikissa 23 kieliluettelossa</translation>
+        </message>
+        <message>
+            <source>LNG_00653</source>
+            <translation>Käyttöliittymä</translation>
+        </message>
+        <message>
+            <source>LNG_00654</source>
+            <translation>Näkymäportin tietomerkin kirjasinkoko</translation>
+        </message>
+        <message>
+            <source>LNG_00666</source>
+            <translation>Lisätty pikakamerahaku (Ctrl+F / Ctrl+S) yläpalkista ja näkymän kontekstivalikosta, joka näyttää pikkukuvat, määritetyt näkymät ja toiminnot, jotka on korostettava asettelussa, toistettava 1x1-arkistossa tai määritettävä valittuun näkymäporttiin.</translation>
+        </message>
+        <message>
+            <source>LNG_00667</source>
+            <translation>Layoutsissa on lisätty värivalitsin, jolla voit mukauttaa yläpalkin, asetteluryhmien ja kameran hakutulosten asettelupainikkeiden väriä.</translation>
+        </message>
+        <message>
+            <source>LNG_00668</source>
+            <translation>Kontekstivalikon ja käyttöliittymän asetukset siirrettiin Asetukset-kohdassa olevaan käyttöliittymä-alivälilehteen, lisättiin konfiguroitavissa oleva Viewport-tietomerkin fonttikoko (1–72 px) ja yhtenäiset vaihtoehtotarrojen fonttikoot.</translation>
+        </message>
+        <message>
+            <source>LNG_00669</source>
+            <translation>Päivitettiin arkistoikkunan yläpalkki taustan läpinäkyvyyttä kunnioittaen, modernisoitiin arkistokameraluettelo + -painike ja lisättiin kuvakkeet kaikkiin näkymän kontekstivalikon kohtiin.</translation>
+        </message>
+        <message>
+            <source>LNG_00670</source>
+            <translation>Näillä näkymillä on rajoitettu toiminnallisuus, ja ne on tarkoitettu mielivaltaisten kameroiden lisäämiseen suoraan ONVIF/RTSP:n kautta tai yksittäisten ONVIF/RTSP-kanavien kautta muista tallentimista.</translation>
+        </message>
+        <message>
+            <source>LNG_00671</source>
+            <translation>Nämä asettelut ovat Hikvision NVR -tallentimien oletusruudukot.</translation>
+        </message>
+        <message>
+            <source>LNG_00672</source>
+            <translation>SUOSITELTU</translation>
+        </message>
+        <message>
+            <source>LNG_00673</source>
+            <translation>Nämä ovat käyttäjän luomia näkymiä, jotka koostuvat eri NVR-tallentimien käytettävissä olevista konfiguroiduista kameroista.</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Ota 'Nimeä uudelleen' -vaihtoehto käyttöön</translation>
+        </message>
+        <message>
+            <source>LNG_00679</source>
+            <translation>Nimeä kamerat uudelleen reaaliaikanäkymästä: Lisätty Nimeä uudelleen -vaihtoehto kameran hiiren kakkospainikkeen valikkoon (Hikvision-kameroita varten), jossa on puhdas ponnahdusikkuna ja kytkin kontekstivalikon asetuksissa.</translation>
+        </message>
+        <message>
+            <source>LNG_00680</source>
+            <translation>Selkeämmät käytöstä poistetut valikon vaihtoehdot: Paranneltu näkymän hiiren kakkospainikkeella olevaa valikkoa, jotta käytettävissä olevat vaihtoehdot pysyvät selvästi luettavissa himmennetyssä harmaan sävyssä ja yhtenäistetyissä korostusväreissä.</translation>
+        </message>
+        <message>
+            <source>LNG_00681</source>
+            <translation>Parannettu asetteluorganisaatio: Asetteluryhmät on siirretty Layouts-kohdan alivälilehdelle ja NVR Views Layouts (ruudukkonäkymät) asetettiin Layouts-sivun yläosaan.</translation>
+        </message>
+        <message>
+            <source>LNG_00682</source>
+            <translation>Käännetty kameramäärän tarra: Lokalisoi kameramäärän tunnisteen Lisää kamera -alivalikossa kaikilla tuetuilla kielillä.</translation>
+        </message>
+        <message>
+            <source>LNG_00683</source>
+            <translation>Yhdenmukaiset valintaikkunan alatunnisteet ja mukautuvat painikkeet: Yhdistetyt alatunnistepalkit ja mukautuvat painikkeiden leveydet Kameran uudelleennimeäminen-, Näkymäikkuna-asetukset-, NVR-tila- ja Snapshot Saved -valintaikkunoissa, lisätty tallentimen nimi kohtaan Nimeä kamera uudelleen ja tehty Reset-esikatselu ennen vahvistamista.</translation>
+        </message>
+        <message>
+            <source>LNG_00684</source>
+            <translation>Luotettava asetusten tallentaminen: Korjattu ongelma, jossa vaihtoehdot, kuten Poista äänenkäsittely käytöstä kokonaan ja Disable viewport zoom-animaatio, saattoivat nollata lisäikkunoiden sulkemisen tai päivityksen jälkeen. Missä tahansa ikkunassa muutetut asetukset pysyvät nyt tallennettuina ja synkronoituina.</translation>
+        </message>
+        <message>
+            <source>LNG_00685</source>
+            <translation>Pikkukuvien luomisen vakaus: Korjattu kaatuminen (etenkin Windowsissa), kun kameran pikkukuvia luodaan live-näkymän ollessa käynnissä taustalla.</translation>
+        </message>
+        <message>
+            <source>LNG_00686</source>
+            <translation>Clean App Startup: Esti paneeli-ikkunaa avautumasta tyhjäksi käynnistettäessä ennen kuin pääikkuna on latautunut kaatumisen jälkeen.</translation>
+        </message>
+        <message>
+            <source>LNG_00687</source>
+            <translation>Arkiston toiston kaatumiskorjaus: Aiemmin vioittuneet tai epätavallisen kokoiset kehykset NVR-dekooderista saattoivat täyttää muistin ja kaataa arkiston toiston. Nyt mitat ja puskurin koot tarkistetaan tarkasti ennen kehysten kopioimista.</translation>
+        </message>
+        <message>
+            <source>LNG_00688</source>
+            <translation>Usean kameran arkistoistunnot: Aiemmin useiden arkistokameroiden avaaminen yhdestä tallentimesta saattoi kopioida kirjautumiset tai irrottaa muut ikkunat virheen sattuessa. Nyt samanaikaiset kirjautumiset jakavat yhden istunnon puhtaasti ja virheet ovat eristettyjä.</translation>
+        </message>
+        <message>
+            <source>LNG_00689</source>
+            <translation>Välittömät valtuustietojen muutokset: Aiemmin tallentimen käyttäjänimen tai salasanan vaihtaminen käytti uudelleen IP/portin välimuistissa olevaa vanhaa istuntoa uudelleenkäynnistykseen asti. Nyt myös tunnistetiedot tarkistetaan, joten muutokset tulevat voimaan heti.</translation>
+        </message>
+        <message>
+            <source>LNG_00690</source>
+            <translation>Tallennuksen vientivirhetarkistukset: Aiemmin yli 4 kt:n osittaiset tiedostot verkko-/SDK-virheen jälkeen voitiin merkitä onnistuneiksi MP4-latauksiksi. Nyt virheet poistavat epätäydelliset tiedostot oikein, odottavat SDK:n käynnistystä ja vahvistavat hakupäivämäärät.</translation>
+        </message>
+        <message>
+            <source>LNG_00691</source>
+            <translation>Ikkunarajoitus Windowsissa ja mukautetuissa määrityksissä: Aiemmin lisäikkunoiden rajoitus ei toiminut Windowsissa (/proc oli vain Linux) ja mukautetut -c-konfiguraatiot jätettiin huomiotta käynnistettäessä. Nyt cross-platform-lukot valvovat rajaa kaikkialla ja -c:tä kunnioitetaan.</translation>
+        </message>
+        <message>
+            <source>LNG_00692</source>
+            <translation>Pehmeämpi arkiston säätimet ja tilabanneri: Aikaisemmin nopea usean kameran arkiston käynnistys saattoi vilkkua hetken punaisena Ei tallennusta koskeva varoitus ja FPS/toistotila aiheutti säikeitä. Nyt tilapäivitykset ovat valtavia ja toiston käynnistys ei enää vilku punaisena.</translation>
+        </message>
+        <message>
+            <source>LNG_00693</source>
+            <translation>Alhainen tyhjäkäynnin suorittimen käyttö suorassa näkymässä: Aiemmin piilotettu vanha pilasoitin rastitti 25 Hz:llä jokaisessa kameraruudussa. Nyt se latautuu vain, kun se on erikseen käytössä, ja pysäyttää ajastimen, kun se on piilotettu.</translation>
+        </message>
+        <message>
+            <source>LNG_00694</source>
+            <translation>Flatpak &amp; RPM Linux -korjaukset: Kiinteät kirjastohakupolut (INSTALL_RPATH) Hikvision SDK:lle Flatpak- ja RPM-paketeissa ja Flatpakissa mukana FFmpeg 9.1 H.265 (HEVC) -toistoa ja SHA-256 RTSP Digest -todennusta varten.</translation>
+        </message>
+        <message>
+            <source>LNG_00695</source>
+            <translation>Tarkista päivitykset automaattisesti</translation>
+        </message>
+        <message>
+            <source>LNG_00696</source>
+            <translation>Tarkista päivitykset</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>Tarkistetaan päivityksiä...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>Käytät uusinta versiota.</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>Päivityksiä ei voitu tarkistaa.</translation>
+        </message>
+        <message>
+            <source>LNG_00700</source>
+            <translation>Mykistä sykkivä päivityksen hehkun ilmaisin</translation>
+        </message>
+        <message>
+            <source>LNG_00701</source>
+            <translation>Tuo kokoonpano — tallennuspolut</translation>
+        </message>
+        <message>
+            <source>LNG_00702</source>
+            <translation>Valitse, mihin tilannekuvat ja viedyt videot tallennetaan tälle tietokoneelle:</translation>
+        </message>
+        <message>
+            <source>LNG_00703</source>
+            <translation>Snapshots-kansio (kuvat):</translation>
+        </message>
+        <message>
+            <source>LNG_00704</source>
+            <translation>Tallennekansio (videot):</translation>
+        </message>
+        <message>
+            <source>LNG_00705</source>
+            <translation>Selaa...</translation>
+        </message>
+        <message>
+            <source>LNG_00706</source>
+            <translation>Pidä ajan tasalla</translation>
+        </message>
+        <message>
+            <source>LNG_00707</source>
+            <translation>Järjestelmän oletusasetukset</translation>
+        </message>
+        <message>
+            <source>LNG_00708</source>
+            <translation>Tuodussa tiedostossa: %1 (säädetty tälle järjestelmälle)</translation>
+        </message>
+        <message>
+            <source>LNG_00709</source>
+            <translation>Tuodussa tiedostossa: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00710</source>
+            <translation>Tuoda</translation>
+        </message>
+        <message>
+            <source>LNG_00711</source>
+            <translation>Peruuttaa</translation>
+        </message>
+        <message>
+            <source>LNG_00712</source>
+            <translation>Parannetut päivitysilmoitukset: Päivitystarkistukset käyttävät nyt staattista version.json-julkaisutiedostoa (vanhalla API-varasolla) ja suoritetaan 12 tunnin välein pääikkunassa. Asetukset-painikkeessa ja yläreunassa on vihreä vilkkuva hehku sekä asetukset manuaalista tarkistusta varten, automaattisten tarkistusten vaihtamista tai hehkun mykistämistä varten.</translation>
+        </message>
+        <message>
+            <source>LNG_00713</source>
+            <translation>Yläpalkin visuaaliset parannukset: Arkisto-painike suunniteltiin uudelleen modernilla tummalla tyylillä ja videohistorian toistokuvakkeella ja korvattiin NVR-virheilmaisimen huutomerkki suuremmalla litteällä SVG-varoituskolmiolla.</translation>
+        </message>
+        <message>
+            <source>LNG_00714</source>
+            <translation>Tallennuspolun vahvistus asetusten tuonnissa: Määritystiedoston tuominen avaa nyt modaalisen valintaikkunan, jossa voit vahvistaa tai valita tilannekuva- ja videokansiot. Se havaitsee automaattisesti yhteensopimattomat polut toisesta käyttöjärjestelmästä, käyttäjätilistä tai puuttuvasta asemasta.</translation>
+        </message>
+        <message>
+            <source>LNG_00715</source>
+            <translation>Asetukset-paneelin puhdistus: Nimettiin sisäinen SideBar-moduuli uudelleen OptionsPaneliksi, poistettiin vanhat sivupalkin jäännökset ja päivitettiin Asetukset-työkaluvihje pitäen samalla nykyiset käyttäjäasetukset täysin yhteensopivina.</translation>
+        </message>
+        <message>
+            <source>LNG_00716</source>
+            <translation>NixOS / Nix Flakes &amp; KVision VMS -brändäys: Lisätty vahvistettu Nix Flakes -tuki NixOS:lle (x86_64-linux) ja päivitetty käyttäjäkohtaisten sovellusten brändäys KVision VMS:ään.</translation>
+        </message>
+        <message>
+            <source>LNG_00717</source>
+            <translation>Erillinen esittelytila ​​(--demo): Käynnistä KVision esimerkki Internet-kameroista, esikonfiguroiduista asetteluista, pikkukuvista ja arkistointitoistosta väliaikaisessa kokoonpanossa koskematta paikallisiin asetuksiin.</translation>
+        </message>
+        <message>
+            <source>LNG_00718</source>
+            <translation>Flatpak- ja Flathub-valmius: Päivitetty KDE-ajoaika 5.15-25.08:aan, lisätty AppStream-metatiedot ja Flathub-luettelo, vaihdettu vara-x11:een ja arvo -DBUILD_TESTING=OFF CMakessa.</translation>
+        </message>
+        <message>
+            <source>LNG_00719</source>
+            <translation>Pikkukuvapolun johdonmukaisuus: Apuikkunat ratkaisevat nyt kameran pikkukuvat aktiivisesta määrityshakemistosta (-c / --demo) johdonmukaisesti.</translation>
+        </message>
+        <message>
+            <source>LNG_00720</source>
+            <translation>Koko näytön poistumisvalinnan korjaus: Estetty useiden kameroiden vahingossa valitseminen, kun poistutaan koko näytön näkymästä kaksoisnapsauttamalla, pitäen Vaihto+Klikkaus, Vaihto+Nuoli ja ruudukon alueen valinta toiminnassa normaalisti.</translation>
+        </message>
+        <message>
+            <source>LNG_00721</source>
+            <translation>Live View Vedä ja pudota: Vedä mikä tahansa kameraruutu toiseen paikkaan vaihtaaksesi paikkoja tai pudota kameroita suoraan Tallennin- ja Kamerahaku-ikkunoista.</translation>
+        </message>
+        <message>
+            <source>LNG_00722</source>
+            <translation>Arkisto Vedä ja pudota: Vedä kamerat arkiston sivupalkista mihin tahansa pelaajapaikkaan tai vetämällä paikkojen välillä vaihtaaksesi ja järjestelläksesi näkymiä.</translation>
+        </message>
+        <message>
+            <source>LNG_00723</source>
+            <translation>Pehmeämpi usean kameran toisto: Uuden kameran lisääminen arkiston toistoruudukkoon ei enää keskeytä tai lataa uudelleen jo toistavia kameroita.</translation>
+        </message>
+        <message>
+            <source>LNG_00724</source>
+            <translation>Toiston käynnistyksen korjaus: Ratkaistiin ongelma, jossa tietyt Hikvision-kameran tallenteet saattoivat juuttua latautuessaan Arkiston toisto -ikkunaan.</translation>
+        </message>
+        <message>
+            <source>LNG_00726</source>
+            <translation>Tyhjennä arkiston kirjautumisvirheilmoitus: Kun SDK-kirjautuminen tallentimeen epäonnistuu tai tallennustietoja ei voida ladata, arkistosoitin näyttää nyt selkeän varoitusviestin.</translation>
+        </message>
+        <message>
+            <source>LNG_00735</source>
+            <translation>Kieli</translation>
+        </message>
+        <message>
+            <source>LNG_00740</source>
+            <translation>Klassiset liikkeentunnistuksen aikajanamerkit: Lisätty ohut neonkeltainen viiva tallennuspalkkien yläpuolelle Arkistotoistossa ja Pikatoistossa kaikissa Hikvision NVR -tallennustiloissa, nopealla kanavan esitarkistuksella ja aikajanan vaihtopainikkeella.</translation>
+        </message>
+        <message>
+            <source>LNG_00741</source>
+            <translation>Arkiston sivupalkin merkit: Kameraruuduissa näkyy nyt keltainen liikemerkki, kun klassinen liikkeentunnistus on aktiivinen, ja kokoontaitettavat tallentimen otsikot näyttävät säilytysmerkin, jossa on aikaisin tallennuspäivämäärä.</translation>
+        </message>
+        <message>
+            <source>LNG_00742</source>
+            <translation>Usean kameran värikoodaus ja kalenterin pisteet: Ladatun arkiston kuvaportit käyttävät 1 pikselin värireunuksia, jotka vastaavat niiden aikajanan palkkeja, kalenterissa näkyy värillisiä pisteitä kameraa kohti tallennepäiviltä ja kalenterin otsikossa näkyy kunkin kameran säilytysikä.</translation>
+        </message>
+        <message>
+            <source>LNG_00743</source>
+            <translation>Uudelleensuunniteltu tallennuksen latausikkuna: rakennettiin uudelleen vientiikkuna yhtenäisillä tummilla pyöristetyillä osioilla, nopealla keston esiasetuksella (+15m, +30m, +1t, +2h), live-kestomerkillä, kohdistetuilla polkukentillä ja yhtenäisillä painikkeilla.</translation>
+        </message>
+        <message>
+            <source>LNG_00744</source>
+            <translation>Nopeampi aikajanan lataus ja keskiyön panorointi: Nopeutettu kuukausittainen kalenterin ja segmenttien lataus (ISAPI dailyDistribution, SDK MRD, pikahaku) ja kiinteä usean kameran panorointi puolenyön yli (00:00) sulavilla päivityksillä.</translation>
+        </message>
+        <message>
+            <source>LNG_00745</source>
+            <translation>Quick Playback Close Highlight: Lisätty korkeakontrastinen punainen pillerikorostus Quick Playbackin sulkemispainikkeeseen, jotta se pysyy selvästi näkyvissä tummissa tai kirkkaissa videokohtauksissa.</translation>
+        </message>
+        <message>
+            <source>LNG_00746</source>
+            <translation>Näkyvät kieliasetukset ja englanninkielinen varoitus: Siirsi kielenvalitsimen omaan ylätason osioon käyttöliittymäasetuksissa, paransi käyttöjärjestelmän kielen tunnistusta ja lisäsi pysyvän näppäinkohtaisen englannin vaihtoehdon.</translation>
+        </message>
+        <message>
+            <source>LNG_00747</source>
+            <translation>Nopea toisto Viimeaikaisen materiaalin korjaus: Laajensi Quick Playback -tallennushakuikkunaa (-6 h - +2 h), joten Hikvision NVR:t palauttavat aina aktiiviset usean tunnin jatkuvat tallennusosat ja kohdistavat toiston automaattisesti, vaikka NVR-kello jää jäljessä PC:stä.</translation>
+        </message>
+        <message>
+            <source>LNG_00748</source>
+            <translation>ISAPI paikallisen aikavyöhykehaun korjaus: Hikvisionin ISAPI-tallennus- ja liikehakukyselyn aikaleimat vaihdettiin UTC:stä paikalliseen seinäkellon aikaan vastaamaan NVR-semantiikkaa kaikilla aikavyöhykkeillä.</translation>
+        </message>
+        <message>
+            <source>LNG_00749</source>
+            <translation>Automaattinen NVR:n kellon poikkeaman kompensointi: Tunnistaa automaattisesti jokaisen tallentimen kellon poikkeaman (SDK/ISAPI), joten sekä pikatoiston että arkiston tallennus- ja liikeaikajanapalkit kohdistetaan nykyiseen PC-aikaan, kun taas toistohaut ja -lataukset kääntävät aikaleimat takaisin NVR:n kelloon.</translation>
+        </message>
+        <message>
+            <source>LNG_00750</source>
+            <translation>Pikatoiston aloitussiirtymäasetus: Quick Playback noudattaa nyt määritettyä Aloita toisto sekunneilla -vaihtoehtoa (kiinnitetty 30 minuutin palkkiikkunaan) sen sijaan, että käytettäisiin kovakoodattua 60 sekunnin siirtymää.</translation>
+        </message>
+        <message>
+            <source>LNG_00752</source>
+            <translation>Keskeytä suurten ruudukoiden live-näkymä, kun arkistointitoisto on auki</translation>
+        </message>
+        <message>
+            <source>LNG_00753</source>
+            <translation>Vähimmäismäärä aktiivisia kameroita ruudukossa</translation>
+        </message>
+        <message>
+            <source>LNG_00755</source>
+            <translation>Arkiston aikajanan toistopään vetäminen ja HH:mm Aikahyppy: Vedä punaista toistopaikkaa suoraan arkiston aikajanalle (vaakasuuntaisella koonmuutoskohdistimella ja keskiyön ylityksellä) tai syötä HH:mm aika työkalupalkkiin hypätäksesi välittömästi.</translation>
+        </message>
+        <message>
+            <source>LNG_00756</source>
+            <translation>Keskeytä reaaliaikainen näkymä suurille ruudukoille arkistotoiston aikana: Lisätty Yleiset asetukset -vaihtoehto (konfiguroitava aktiivisen kameran kynnysarvo 1–64, oletusarvo 24), joka keskeyttää kameran suorat lähetykset ja näyttää taukopeittokuvan, kun arkistotoisto on auki.</translation>
+        </message>
+        <message>
+            <source>LNG_00757</source>
+            <translation>Nopeampi arkiston dekoodaus ja alempi tyhjäkäynnin suorittimen käyttö: vaihdettu arkiston YV12-BGRA-muunnos SIMD-kiihdytetyksi libswscaleksi, esilämmitetty PlayM4 SDK:n alustuksen aikana ja lyhennetty järjestelmätilastojen kysely 1 sekunnista 10 sekuntiin.</translation>
+        </message>
+        <message>
+            <source>LNG_00758</source>
+            <translation>Arkiston alkuhaun aikakatkaisun vartija: Lisätty 6 sekunnin varaajastin, jotta alkuperäinen arkiston toiston kohdistus ei pysähdy, kun NVR:n kellonsiirron vastaus viivästyy tai katoaa.</translation>
+        </message>
+        <message>
+            <source>LNG_00759</source>
+            <translation>Yksinkertaistettu kiinalainen Windows Installer: Lisätty yksinkertaistetun kiinan kielen tuki (ChineseSimplified.isl) Windows Inno Setup -asennusohjelmaan.</translation>
+        </message>
+        <message>
+            <source>LNG_00768</source>
+            <translation>Poista ei-aktiiviset NVR/DVR-kanavat (#18): Lisätty kanavakohtaiset ja joukkokäyttöön/pois käytöstä Tallentimen kamerat -ikkunassa. Käytöstä poistetut kanavat pysyvät piilossa arkistotoistolta (säilytyksen ja liikeskannauksen ohittaminen), kamerahausta, pikkukuvien luomisesta ja NVR-esiasetusruudukoista.</translation>
+        </message>
+        <message>
+            <source>LNG_00769</source>
+            <translation>Nopeampi arkiston väritilan muunnos: määritä libswscale-väriavaruuden tiedot uudelleen vain, kun SwsContext- tai videon mitat muuttuvat sen sijaan, että toistaisit sen jokaisessa kehyksessä.</translation>
+        </message>
+        <message>
+            <source>LNG_00770</source>
+            <translation>Puhdas Hikvision SDK -taustasäie: korvattiin irrotettu SDK-aloitussäie liitettävissä olevalla kierteellä, joka on liitetty ~HikvisionManager() -sovellukseen, ja HikvisionManager on ylhäällä QApplicationiin.</translation>
+        </message>
+        <message>
+            <source>LNG_00777</source>
+            <translation>PTZ Pan / Tilt / Zoom Control (#19): Lisätty täysi Hikvision PTZ -ohjaus (8 suuntaa, nopeus 1-7, optinen zoom) reagoivalla, vedettävällä näytöllä olevalla D-levyllä (nollaus kaksoisnapsauttamalla) ja virheettömällä liikkeen pysäytyksellä.</translation>
+        </message>
+        <message>
+            <source>LNG_00778</source>
+            <translation>Näppäimistön PTZ ja tarkennuksen korjaukset: Ohjaa PTZ:tä nuolinäppäimillä koko näytössä, 1x1-näkymässä tai aina, kun PTZ-näppäin on auki (Esc sulkee sen), käytä yhtenäistä +/- optista zoomia (varmistuksella vain zoomausta sisältäville kameroille) ja nauti parannetusta näppäimistön tarkennuksen säilymisestä.</translation>
+        </message>
+        <message>
+            <source>LNG_00779</source>
+            <translation>Automaattinen PTZ-tunnistus ja tallennin-/kamerakohtaiset vaihdot: Tunnistaa automaattisesti PTZ-ominaisuuden HTTP-porttia kohden ja piilottaa muiden kuin PTZ-kanavien ohjaimet nopealla PTZ-poistokytkimellä Tallenninasetuksissa ja Tallenninkameroissa sekä suurennetuilla kameraruuduilla ja kiinteillä kuvakkeiden kuvasuhteilla.</translation>
+        </message>
+        <message>
+            <source>LNG_00780</source>
+            <translation>Demotila Virtual PTZ (--demo): Lisätty interaktiivinen virtuaalinen panorointi-, kallistus-, diagonaali-, nopeus- ja zoomaussimulaatio reaaliaikaisella telemetrian lukemalla 6 ulkona esittelykanavalla.</translation>
+        </message>
+        <message>
+            <source>LNG_00781</source>
+            <translation>PTZ Padin sulkemispainike: Lisätty sulkemispainike (x) näytön PTZ-tyynyn oikeaan yläkulmaan, joka peilaa vetokahvaa. Se pysäyttää kaiken liikkeen, piilottaa näppäimistön ja palauttaa näppäimistön tarkennuksen katseluporttiin.</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Video sopii</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Täytä (rajaa)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Sopivuus (tangot)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Venyttää</translation>
+        </message>
+        <message>
+            <source>LNG_00789</source>
+            <translation>Ohjaa, kuinka live-kameraruudut skaalautuvat, kun kameran kuvasuhde eroaa ruudusta. Täytä viljan reunat ilman vääristymiä; Fit näyttää koko kuvan mustilla palkkeilla; Stretch täyttää laatan venyttämällä kuvaa.</translation>
+        </message>
+        <message>
+            <source>LNG_00790</source>
+            <translation>Kameraasema</translation>
+        </message>
+        <message>
+            <source>LNG_00791</source>
+            <translation>Estä tietokoneen lepotila, kun KVision on auki</translation>
+        </message>
+        <message>
+            <source>LNG_00792</source>
+            <translation>Estä näytön sammuminen ja näytönsäästäjä KVisionin ollessa auki</translation>
+        </message>
+        <message>
+            <source>LNG_00793</source>
+            <translation>Käynnistä KVision koko näytöllä, kun kirjaudun sisään</translation>
+        </message>
+        <message>
+            <source>LNG_00794</source>
+            <translation>Käynnistää KVisionin automaattisesti koko näytön tilassa käyttäjän kirjautuessa sisään.</translation>
+        </message>
+        <message>
+            <source>LNG_00808</source>
+            <translation>Väliaikainen latauskansio</translation>
+        </message>
+        <message>
+            <source>LNG_00809</source>
+            <translation>Oletus (kohdekansio)</translation>
+        </message>
+        <message>
+            <source>LNG_00810</source>
+            <translation>Mukautettu</translation>
+        </message>
+        <message>
+            <source>LNG_00811</source>
+            <translation>Valitse väliaikainen latauskansio</translation>
+        </message>
+        <message>
+            <source>LNG_00812</source>
+            <translation>Tallentaa välivaiheen .pspart-tiedostoja latauksen aikana (mukaan lukien salauksen purku). Valitse nopea paikallinen SSD/NVMe, kun viet USB-asemille, verkko-osuuksille tai pilvisynkronoituihin kansioihin.</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Salli näkymän kuvasuhteen muuttaminen</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>Nollaa kuvaportit</translation>
+        </message>
+        <message>
+            <source>LNG_00828</source>
+            <translation>Nollataanko manuaalisesti ohitetut kuvasuhdeasetukset kaikissa näkymäporteissa kaikissa asetteluissa (%1)? Tallentimen asetusten kamerakohtaiset asetukset pysyvät ennallaan.</translation>
+        </message>
+        <message>
+            <source>LNG_00829</source>
+            <translation>Tällä hetkellä yhdelläkään kuvaportilla ei ole manuaalista kuvasuhteen ohitusta.</translation>
+        </message>
+        <message>
+            <source>LNG_00831</source>
+            <translation>Videon sovitus-/kuvasuhteen säätimet (säilytä kuvasuhde, täyttö/rajaa, venytä) maailmanlaajuisesti, kamerakohtaisesti (joukkovalinnalla) ja näkymäkohtaisesti hiiren kakkospainikkeen valikon ja Asettelu- ja ruudukkotyökalujen kautta sekä vahvistussuojattu Palauta näyttöportit -toiminto</translation>
+        </message>
+        <message>
+            <source>LNG_00832</source>
+            <translation>Pidä järjestelmä hereillä ja Estä näytön tyhjennys -asetukset Yleisissä asetuksissa (oletusarvoisesti käytössä, Windows ja Linux/Flatpak), sekä automaattinen käynnistys kirjautumisen yhteydessä ja aloita koko näytön tilassa</translation>
+        </message>
+        <message>
+            <source>LNG_00833</source>
+            <translation>Salatun Hikvision-suoratoiston tuki (BETA) Stream Encryption Key -avaimen (streamKey) kautta tallentimen asetuksissa reaaliaikaista näkymää, arkiston toistoa, kameran pikkukuvia ja MP4-tallenteiden latauksia varten lennossa (salaamattomat tallentimet pysyvät ennallaan)</translation>
+        </message>
+        <message>
+            <source>LNG_00834</source>
+            <translation>Mukautettu väliaikainen kansiovaihtoehto (oletus / mukautettu) latausten tallentamiseen automaattisella varauksella sekä yhdellä napsautuksella Palauta NVR-näkymätoiminto tallentimen asetuksissa</translation>
+        </message>
+        <message>
+            <source>LNG_00835</source>
+            <translation>Uudelleensuunniteltu Layout &amp; Grid Tools -ikkuna, jossa on oikea koko/vieritys, aktiivinen asettelumerkki, Split Selected Cell ja apuikkunatuki; Sulje Esc-näppäin asetuksissa, tallenninkameroissa ja asettelu- ja ruudukkotyökaluissa; värilliset toimintakuvakkeet ja kiinteä kameraruudun leijuva välkkyminen</translation>
+        </message>
+        <message>
+            <source>LNG_00836</source>
+            <translation>Eristetyt Hikvision SDK OpenSSL 1.1 -kirjastot yksityisessä hik-openssl/-hakemistossa Linuxissa TLS-ristiriitojen estämiseksi, parannettu RTSP-pikkukuvien dekoodaus automaattisella alivirran varatoiminnolla ja kiinteä NVR-asettelun näkyvyys Ei ryhmää -suodattimessa ja &gt;256-kanavainen SDK-indeksointi</translation>
+        </message>
+        <message>
+            <source>LNG_00837</source>
+            <translation>Videon dekoodaus (GPU / CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00838</source>
+            <translation>Vain CPU (oletus)</translation>
+        </message>
+        <message>
+            <source>LNG_00839</source>
+            <translation>Automaattinen (GPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00840</source>
+            <translation>Max kameroita GPU-dekoodaukseen</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Salli GPU-dekoodaus lisäikkunoissa</translation>
+        </message>
+        <message>
+            <source>LNG_00842</source>
+            <translation>Näytönohjaimet: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00843</source>
+            <translation>Ei havaittu</translation>
+        </message>
+        <message>
+            <source>LNG_00844</source>
+            <translation>Tarkistetaan laitteistodekooderia...</translation>
+        </message>
+        <message>
+            <source>LNG_00845</source>
+            <translation>Laitteistodekooderi: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00846</source>
+            <translation>Ei laitteistodekooderia saatavilla (käyttäen suoritinta)</translation>
+        </message>
+        <message>
+            <source>LNG_00847</source>
+            <translation>Aktiiviset GPU-paikat: %1 / %2</translation>
+        </message>
+        <message>
+            <source>LNG_00848</source>
+            <translation>Live-dekoodaus: GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00849</source>
+            <translation>Live-dekoodaus: CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00850</source>
+            <translation>Live-dekoodaus: Mixed (GPU + CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00851</source>
+            <translation>Live-dekoodaus: Idle</translation>
+        </message>
+        <message>
+            <source>LNG_00852</source>
+            <translation>GPU-anturi kaatui tai aikakatkaistiin – GPU-dekoodaus on poistettu käytöstä turvallisuuden vuoksi tässä istunnossa.</translation>
+        </message>
+        <message>
+            <source>LNG_00853</source>
+            <translation>Varoitus: Laitteiston dekoodaus lisää VRAM-muistin käyttöä suurissa kameraruudukoissa ja useissa ikkunoissa. Jos huomaat mustia laattoja, esineitä tai epävakautta, alenna GPU-kameran rajaa tai vaihda takaisin prosessoriin.</translation>
+        </message>
+        <message>
+            <source>LNG_00854</source>
+            <translation>Tietoja GPU/CPU-videon dekoodauksesta</translation>
+        </message>
+        <message>
+            <source>LNG_00855</source>
+            <translation>Miten se toimii:
 Oletuksena KVision purkaa H.264/H.265-virrat CPU:ssa, kun taas GPU piirtää videoruudut näytölle. Automaattinen (GPU) -toiminto siirtää videon dekoodauksen GPU:n omaan videomoottoriin (VA-API / CUDA Linuxissa, D3D11VA / DXVA2 Windowsissa) käyttämällä yhtä jaettua laitteistokontekstia virtojen välillä.
 
 Seuraukset:
@@ -4455,7 +5749,201 @@ Seuraukset:
 Sisäänrakennetut turvasuojat (3 kerrosta):
 1. Kynnys ja ohitukset: GPU on ehdottomasti valittavissa (CPU pysyy oletuksena päivitysten jälkeen), se koskee vain määritettyä kameran rajaa (plus koko näyttö), pysyy pois päältä lisäikkunoissa, ellei sitä ole käytössä, ja se voidaan ohittaa asettelun mukaan (oletus / GPU / CPU).
 2. Kovapaikan suojus ja automaattinen palautus: Ylimääräiset streamit tai epäonnistuneet GPU-koodekit palautuvat automaattisesti CPU:lle kaatumatta tai jättämättä mustia ruutuja; rikkinäinen GPU-konteksti mitätöidään ja nollataan.
-3. Eristetty anturi (AppImage / Flatpak-turvallinen): Laitteiston tunnistus suoritetaan erillisessä --probe-gpu-aliprosessissa, jossa on 5 sekunnin aikakatkaisu, jotta vialliset ajurit eivät voi koskaan kaataa KVisionia.</translation></message><message><source>LNG_00860</source><translation>Näytä dekoodauksen tiedot näyttöikkunassa</translation></message><message><source>LNG_00861</source><translation>Maailmanlaajuinen kameravirta</translation></message><message><source>LNG_00862</source><translation>Automaattinen (ruudukon kokoa kohti)</translation></message><message><source>LNG_00863</source><translation>Päävirta</translation></message><message><source>LNG_00864</source><translation>Alavirta</translation></message><message><source>LNG_00865</source><translation>Koskee kaikkia kameroita, jotka on asetettu automaattiseen suoratoistotilaan. Kamerakohtaisia ​​ohituksia kunnioitetaan.</translation></message><message><source>LNG_00866</source><translation>Kaukosäädin (LAN-verkkopaneeli)</translation></message><message><source>LNG_00867</source><translation>Ohjaa KVisionia paikallisverkon selaimesta. Ei käytössä oletuksena. Käyttää HTTP Digest -todennusta (salasana tallennetaan vain hashina) ja hylkää ei-LAN-yhteydet.</translation></message><message><source>LNG_00868</source><translation>Käyttäjätunnus</translation></message><message><source>LNG_00869</source><translation>Salasana</translation></message><message><source>LNG_00870</source><translation>Säilytä olemassa oleva salasana</translation></message><message><source>LNG_00871</source><translation>Min. %1 merkkiä</translation></message><message><source>LNG_00872</source><translation>Portti</translation></message><message><source>LNG_00873</source><translation>Ota kaukosäädin käyttöön</translation></message><message><source>LNG_00874</source><translation>Poista kaukosäädin käytöstä</translation></message><message><source>LNG_00875</source><translation>Etäohjauspalvelinta ei voitu käynnistää: %1</translation></message><message><source>LNG_00876</source><translation>Avaa selaimessa (vain LAN): %1</translation></message><message><source>LNG_00877</source><translation>Huomautus: Saatat joutua sallimaan tämän TCP-portin käyttöjärjestelmän palomuurissa, jotta LAN-laitteet voivat muodostaa yhteyden.</translation></message><message><source>LNG_00886</source><translation>Lähellä</translation></message></context>
+3. Eristetty anturi (AppImage / Flatpak-turvallinen): Laitteiston tunnistus suoritetaan erillisessä --probe-gpu-aliprosessissa, jossa on 5 sekunnin aikakatkaisu, jotta vialliset ajurit eivät voi koskaan kaataa KVisionia.</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Näytä dekoodauksen tiedot näyttöikkunassa</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>Maailmanlaajuinen kameravirta</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>Automaattinen (ruudukon kokoa kohti)</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>Päävirta</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>Alavirta</translation>
+        </message>
+        <message>
+            <source>LNG_00865</source>
+            <translation>Koskee kaikkia kameroita, jotka on asetettu automaattiseen suoratoistotilaan. Kamerakohtaisia ​​ohituksia kunnioitetaan.</translation>
+        </message>
+        <message>
+            <source>LNG_00866</source>
+            <translation>Kaukosäädin (LAN-verkkopaneeli)</translation>
+        </message>
+        <message>
+            <source>LNG_00867</source>
+            <translation>Ohjaa KVisionia paikallisverkon selaimesta. Ei käytössä oletuksena. Käyttää HTTP Digest -todennusta (salasana tallennetaan vain hashina) ja hylkää ei-LAN-yhteydet.</translation>
+        </message>
+        <message>
+            <source>LNG_00868</source>
+            <translation>Käyttäjätunnus</translation>
+        </message>
+        <message>
+            <source>LNG_00869</source>
+            <translation>Salasana</translation>
+        </message>
+        <message>
+            <source>LNG_00870</source>
+            <translation>Säilytä olemassa oleva salasana</translation>
+        </message>
+        <message>
+            <source>LNG_00871</source>
+            <translation>Min. %1 merkkiä</translation>
+        </message>
+        <message>
+            <source>LNG_00872</source>
+            <translation>Portti</translation>
+        </message>
+        <message>
+            <source>LNG_00873</source>
+            <translation>Ota kaukosäädin käyttöön</translation>
+        </message>
+        <message>
+            <source>LNG_00874</source>
+            <translation>Poista kaukosäädin käytöstä</translation>
+        </message>
+        <message>
+            <source>LNG_00875</source>
+            <translation>Etäohjauspalvelinta ei voitu käynnistää: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00876</source>
+            <translation>Avaa selaimessa (vain LAN): %1</translation>
+        </message>
+        <message>
+            <source>LNG_00877</source>
+            <translation>Huomautus: Saatat joutua sallimaan tämän TCP-portin käyttöjärjestelmän palomuurissa, jotta LAN-laitteet voivat muodostaa yhteyden.</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>Lähellä</translation>
+        </message>
+        <message>
+            <source>LNG_00889</source>
+            <translation>Dekoodaus ja laatu</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>Kaukosäädin</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Max samanaikaiset GPU-paikat</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>Samanaikaisten laitteistodekooderien tiukka raja kaikissa näyttöporteissa (jopa Force GPU -asetteluissa). Suurenna tätä arvoa (esim. 25), jos grafiikkasuorittimessasi on tarpeeksi VRAM-muistia.</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>Avaa mukautettu päivityskanava</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>Oletus: Arkanista/KVision. Hyväksyy omistajan/repon tai täydellisen https:// URL-osoitteen version.json-tiedostoon.</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>Tallentaa</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>Oletus</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>Päivitys kanava tallennettu.</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>Virheellinen muoto (käytä omistaja/repo tai https://...).</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>Protokolla &amp; TLS-suojaus</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS (SSL/TLS – suositeltu)</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP (salaamaton, vain LAN)</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>Todennus ja verkko</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>Sertifikaatti SHA-256: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>Luo itse allekirjoitettu varmenne uudelleen</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>Muokattu varmenne (.crt / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>Muokattu yksityinen avain (.key / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>Jätä tyhjäksi, jos haluat käyttää automaattisesti luotua itse allekirjoitettua varmennetta. Selaimesi pyytää luottamaan siihen kerran ensimmäisellä käynnillä.</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>TLS / OpenSSL ei ole käytettävissä tässä järjestelmässä. Vaihda HTTP:hen tai asenna OpenSSL.</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>Kopioi URL-osoite</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>Kopioitu!</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>Kaukosäädin on käytettävissä vain KVisionin pääikkunassa (ei apuikkunoissa).</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>AKTIIVINEN</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>POIS PÄÄLTÄ</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>Varmenteen uudelleen luominen onnistui.</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>Näytä / piilota salasana</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>Jätä tyhjäksi oletuksena (Arkanista/KVision)</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>Valinnaiset mukautetut TLS-varmennepolut</translation>
+        </message>
+    </context>
     <context>
         <name>SingleInstanceWarning</name>
         <message>
@@ -4616,7 +6104,83 @@ Sisäänrakennetut turvasuojat (3 kerrosta):
             <source>LNG_00292</source>
             <translation>Yhdistä korostetut solut</translation>
         </message>
-    <message><source>LNG_00817</source><translation>Ei aktiivista asettelua</translation></message><message><source>LNG_00818</source><translation>Globaali oletus</translation></message><message><source>LNG_00819</source><translation>Valittu näkymä (#%1)</translation></message><message><source>LNG_00820</source><translation>Napsauta ruudukon näkymää ohittaaksesi sen kuvasuhteen</translation></message><message><source>LNG_00821</source><translation>Oletus</translation></message><message><source>LNG_00822</source><translation>Palauta asettelun ohitukset (%1)</translation></message><message><source>LNG_00823</source><translation>Avaa ruudukon koon muutokset</translation></message><message><source>LNG_00824</source><translation>Jaa valittu solu</translation></message><message><source>LNG_00825</source><translation>Valitse useita vierekkäisiä soluja (Vaihto + napsautus) yhdistääksesi ne tai napsauta yhdistettyä solua jakaaksesi sen takaisin.</translation></message><message><source>LNG_00786</source><translation>Täytä (rajaa)</translation></message><message><source>LNG_00787</source><translation>Sopivuus (tangot)</translation></message><message><source>LNG_00788</source><translation>Venyttää</translation></message><message><source>LNG_00785</source><translation>Video sopii</translation></message><message><source>LNG_00830</source><translation>Nollataanko manuaalisesti ohitetut kuvasuhdeasetukset nykyisessä asettelussa (%1)? Tallentimen asetusten kamerakohtaiset asetukset pysyvät ennallaan.</translation></message><message><source>LNG_00827</source><translation>Nollaa kuvaportit</translation></message><message><source>LNG_00856</source><translation>Oletus (maailmanlaajuinen)</translation></message><message><source>LNG_00857</source><translation>Pakota GPU</translation></message><message><source>LNG_00858</source><translation>Pakota CPU</translation></message><message><source>LNG_00887</source><translation>Videon dekoodaus tälle asettelulle</translation></message></context>
+        <message>
+            <source>LNG_00817</source>
+            <translation>Ei aktiivista asettelua</translation>
+        </message>
+        <message>
+            <source>LNG_00818</source>
+            <translation>Globaali oletus</translation>
+        </message>
+        <message>
+            <source>LNG_00819</source>
+            <translation>Valittu näkymä (#%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00820</source>
+            <translation>Napsauta ruudukon näkymää ohittaaksesi sen kuvasuhteen</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>Oletus</translation>
+        </message>
+        <message>
+            <source>LNG_00822</source>
+            <translation>Palauta asettelun ohitukset (%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00823</source>
+            <translation>Avaa ruudukon koon muutokset</translation>
+        </message>
+        <message>
+            <source>LNG_00824</source>
+            <translation>Jaa valittu solu</translation>
+        </message>
+        <message>
+            <source>LNG_00825</source>
+            <translation>Valitse useita vierekkäisiä soluja (Vaihto + napsautus) yhdistääksesi ne tai napsauta yhdistettyä solua jakaaksesi sen takaisin.</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Täytä (rajaa)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Sopivuus (tangot)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Venyttää</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Video sopii</translation>
+        </message>
+        <message>
+            <source>LNG_00830</source>
+            <translation>Nollataanko manuaalisesti ohitetut kuvasuhdeasetukset nykyisessä asettelussa (%1)? Tallentimen asetusten kamerakohtaiset asetukset pysyvät ennallaan.</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>Nollaa kuvaportit</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Oletus (maailmanlaajuinen)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Pakota GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Pakota CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00887</source>
+            <translation>Videon dekoodaus tälle asettelulle</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportSettingsDialog</name>
         <message>
@@ -4691,7 +6255,31 @@ Sisäänrakennetut turvasuojat (3 kerrosta):
             <source>LNG_00058</source>
             <translation>Tallenna</translation>
         </message>
-    <message><source>LNG_00584</source><translation>FFmpeg-parametreja hallitaan automaattisesti ”Etätallennin (WAN / NAT)” -tilassa.</translation></message><message><source>LNG_00821</source><translation>Oletus</translation></message><message><source>LNG_00786</source><translation>Täytä (rajaa)</translation></message><message><source>LNG_00787</source><translation>Sopivuus (tangot)</translation></message><message><source>LNG_00788</source><translation>Venyttää</translation></message><message><source>LNG_00785</source><translation>Video sopii</translation></message></context>
+        <message>
+            <source>LNG_00584</source>
+            <translation>FFmpeg-parametreja hallitaan automaattisesti ”Etätallennin (WAN / NAT)” -tilassa.</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>Oletus</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Täytä (rajaa)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Sopivuus (tangot)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Venyttää</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Video sopii</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportsLayout</name>
         <message>
@@ -4795,5 +6383,373 @@ Sisäänrakennetut turvasuojat (3 kerrosta):
             <source>LNG_00464</source>
             <translation>Haluatko varmasti poistaa kameran tästä kuvaportista?</translation>
         </message>
-    <message><source>LNG_00592</source><translation>Yhdistä kuvaportit</translation></message><message><source>LNG_00593</source><translation>Yhdistä valittu (%1×%1)</translation></message><message><source>LNG_00594</source><translation>Jaa näyttöportit (%1×%1)</translation></message><message><source>LNG_00642</source><translation>Lisää kamera</translation></message><message><source>LNG_00655</source><translation>Haku...</translation></message><message><source>LNG_00674</source><translation>Nimeä uudelleen</translation></message><message><source>LNG_00678</source><translation>kamerat</translation></message><message><source>LNG_00813</source><translation>Kuvasuhde</translation></message><message><source>LNG_00786</source><translation>Täytä (rajaa)</translation></message><message><source>LNG_00787</source><translation>Sopivuus (tangot)</translation></message><message><source>LNG_00788</source><translation>Venyttää</translation></message></context>
-<context><name>ReorderableViewRow</name><message><source>LNG_00278</source><translation>Näkyy</translation></message><message><source>LNG_00631</source><translation>Järjestä uudelleen vetämällä</translation></message><message><source>LNG_00660</source><translation>Väri</translation></message><message><source>LNG_00661</source><translation>Oletus</translation></message><message><source>LNG_00662</source><translation>Mukautettu...</translation></message><message><source>LNG_00856</source><translation>Oletus (maailmanlaajuinen)</translation></message><message><source>LNG_00857</source><translation>Pakota GPU</translation></message><message><source>LNG_00858</source><translation>Pakota CPU</translation></message><message><source>LNG_00859</source><translation>Asettelukohtainen videon dekoodauksen ohitus (klikkaa vaihtaaksesi: Oletus / GPU / CPU)</translation></message></context><context><name>RecorderGroupsPanel</name></context><context><name>ViewGroupsPanel</name><message><source>LNG_00601</source><translation>Ryhmittele mahdolliset asettelut (muokatut asettelut, NVR-näkymät, NVR-ruudukot) kehystämään ja merkitsemään ne yhteen yläpalkissa ja valitse järjestys vetämällä ja pudottamalla.</translation></message><message><source>LNG_00607</source><translation>Kaikki asettelut</translation></message><message><source>LNG_00608</source><translation>Asetteluja ei ole vielä määritetty.</translation></message><message><source>LNG_00609</source><translation>Tälle ryhmälle ei ole vielä määritetty asetteluja.</translation></message><message><source>LNG_00610</source><translation>Siirrä ryhmä ylös</translation></message><message><source>LNG_00611</source><translation>Siirrä ryhmä alas</translation></message><message><source>LNG_00612</source><translation>Layout</translation></message><message><source>LNG_00613</source><translation>NVR-verkko</translation></message><message><source>LNG_00614</source><translation>Määrätty ryhmiin:</translation></message><message><source>LNG_00615</source><translation>Määritä ryhmiin:</translation></message><message><source>LNG_00616</source><translation>Yläpalkin näyttöjärjestys (vedä järjestääksesi ryhmiä ja ryhmittämättömiä asetteluja)</translation></message><message><source>LNG_00617</source><translation>Näytä myös ryhmittämättömänä</translation></message><message><source>LNG_00618</source><translation>Yhtään asettelua ei näytetä ryhmittämättöminä.</translation></message><message><source>LNG_00278</source><translation>Näkyy</translation></message><message><source>LNG_00602</source><translation>Ryhmän uusi nimi...</translation></message><message><source>LNG_00603</source><translation>Luo ryhmä</translation></message><message><source>LNG_00604</source><translation>Ryhmittelemätön</translation></message><message><source>LNG_00605</source><translation>Pura kaikki ryhmät</translation></message><message><source>LNG_00606</source><translation>Poista ryhmästä</translation></message><message><source>LNG_00619</source><translation>NVR-näkymä</translation></message><message><source>LNG_00620</source><translation>Napsauta laajentaaksesi/kutistaaksesi ryhmäasetteluja vetämällä ja pudottamalla uudelleenjärjestämistä varten</translation></message><message><source>LNG_00623</source><translation>Tiivistetty oletuksena</translation></message><message><source>LNG_00626</source><translation>Haluatko varmasti poistaa ryhmän "%1"? Asettelut pysyvät ennallaan.</translation></message><message><source>LNG_00627</source><translation>Yläpalkin pääjärjestys (ryhmittämättömät näkymät ja ryhmät – järjestä uudelleen vetämällä)</translation></message><message><source>LNG_00628</source><translation>Ryhmät (vetämällä pystysuoraan järjestääksesi uudelleen, laajentamalla järjestääksesi asettelut uudelleen)</translation></message><message><source>LNG_00629</source><translation>Lisää erotin</translation></message><message><source>LNG_00630</source><translation>Rivinvaihto</translation></message><message><source>LNG_00631</source><translation>Järjestä uudelleen vetämällä</translation></message><message><source>LNG_00639</source><translation>Piilotetut asettelut</translation></message><message><source>LNG_00640</source><translation>Ei piilotettuja asetteluja.</translation></message></context><context><name>TopBarViewDelegate</name><message><source>LNG_00624</source><translation>Tiivistä ryhmä napsauttamalla</translation></message><message><source>LNG_00633</source><translation>Pin-ryhmä auki</translation></message><message><source>LNG_00634</source><translation>Irrota ryhmä (tiivistää oletuksena)</translation></message><message><source>LNG_00625</source><translation>Laajenna ryhmä napsauttamalla</translation></message></context><context><name>TopBarViewsArea</name></context><context><name>CameraSearchWindow</name><message><source>LNG_00656</source><translation>Etsi kamerasta</translation></message><message><source>LNG_00657</source><translation>Hae kameran tai tallentimen nimellä...</translation></message><message><source>LNG_00658</source><translation>Vastaavia kameroita ei löytynyt</translation></message><message><source>LNG_00659</source><translation>Ei määritetty mihinkään näkymään</translation></message><message><source>LNG_00069</source><translation>Määritetty kamera %1 Ch. %2 näyttöporttiin %3</translation></message><message><source>LNG_00068</source><translation>Liitä aktiiviseen näkymään</translation></message><message><source>LNG_00663</source><translation>Osoitettu näkymiin:</translation></message><message><source>LNG_00469</source><translation>Toisto</translation></message><message><source>LNG_00664</source><translation>Liitä valittuun kuvaporttiin</translation></message><message><source>LNG_00665</source><translation>Korosta asettelussa</translation></message></context><context><name>CameraRenameWindow</name><message><source>LNG_00004</source><translation>EI</translation></message><message><source>LNG_00065</source><translation>Vaihda kameran nimi</translation></message><message><source>LNG_00064</source><translation>Kanava: %1</translation></message><message><source>LNG_00063</source><translation>Alkuperäinen nimi: %1</translation></message><message><source>LNG_00062</source><translation>Ei mitään</translation></message><message><source>LNG_00061</source><translation>Anna uusi kameran nimi...</translation></message><message><source>LNG_00060</source><translation>Nollaa</translation></message><message><source>LNG_00059</source><translation>Peruuta</translation></message><message><source>LNG_00676</source><translation>Vahvistaa</translation></message><message><source>LNG_00677</source><translation>Peruuttaa</translation></message></context><context><name>NvrStatusManager</name><message><source>LNG_00516</source><translation>Simuloitu NVR</translation></message><message><source>LNG_00515</source><translation>Levy 1</translation></message><message><source>LNG_00514</source><translation>Kriittinen levyvirhe/virhe (simulaatio)</translation></message><message><source>LNG_00513</source><translation>Ei yhteyttä tai kirjautumisvirhe (simulaatio)</translation></message><message><source>LNG_00512</source><translation>Ei yhteyttä tai kirjautumisvirhettä</translation></message><message><source>LNG_00511</source><translation>Virhe NVR-tilan (SDK) lukemisessa</translation></message><message><source>LNG_00510</source><translation>Suuri suorittimen kuormitus (&gt; 85 %)</translation></message><message><source>LNG_00509</source><translation>Laitteen laitteistovirhe</translation></message><message><source>LNG_00508</source><translation>Levy %1</translation></message><message><source>LNG_00507</source><translation>Kriittinen levyvirhe/virhe</translation></message><message><source>LNG_00506</source><translation>Levy formatoimaton</translation></message><message><source>LNG_00505</source><translation>Levy täynnä (korvaus pois käytöstä)</translation></message></context></TS>
+        <message>
+            <source>LNG_00592</source>
+            <translation>Yhdistä kuvaportit</translation>
+        </message>
+        <message>
+            <source>LNG_00593</source>
+            <translation>Yhdistä valittu (%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00594</source>
+            <translation>Jaa näyttöportit (%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00642</source>
+            <translation>Lisää kamera</translation>
+        </message>
+        <message>
+            <source>LNG_00655</source>
+            <translation>Haku...</translation>
+        </message>
+        <message>
+            <source>LNG_00674</source>
+            <translation>Nimeä uudelleen</translation>
+        </message>
+        <message>
+            <source>LNG_00678</source>
+            <translation>kamerat</translation>
+        </message>
+        <message>
+            <source>LNG_00813</source>
+            <translation>Kuvasuhde</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Täytä (rajaa)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Sopivuus (tangot)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Venyttää</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReorderableViewRow</name>
+        <message>
+            <source>LNG_00278</source>
+            <translation>Näkyy</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>Järjestä uudelleen vetämällä</translation>
+        </message>
+        <message>
+            <source>LNG_00660</source>
+            <translation>Väri</translation>
+        </message>
+        <message>
+            <source>LNG_00661</source>
+            <translation>Oletus</translation>
+        </message>
+        <message>
+            <source>LNG_00662</source>
+            <translation>Mukautettu...</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Oletus (maailmanlaajuinen)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Pakota GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Pakota CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00859</source>
+            <translation>Asettelukohtainen videon dekoodauksen ohitus (klikkaa vaihtaaksesi: Oletus / GPU / CPU)</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecorderGroupsPanel</name>
+    </context>
+    <context>
+        <name>ViewGroupsPanel</name>
+        <message>
+            <source>LNG_00601</source>
+            <translation>Ryhmittele mahdolliset asettelut (muokatut asettelut, NVR-näkymät, NVR-ruudukot) kehystämään ja merkitsemään ne yhteen yläpalkissa ja valitse järjestys vetämällä ja pudottamalla.</translation>
+        </message>
+        <message>
+            <source>LNG_00607</source>
+            <translation>Kaikki asettelut</translation>
+        </message>
+        <message>
+            <source>LNG_00608</source>
+            <translation>Asetteluja ei ole vielä määritetty.</translation>
+        </message>
+        <message>
+            <source>LNG_00609</source>
+            <translation>Tälle ryhmälle ei ole vielä määritetty asetteluja.</translation>
+        </message>
+        <message>
+            <source>LNG_00610</source>
+            <translation>Siirrä ryhmä ylös</translation>
+        </message>
+        <message>
+            <source>LNG_00611</source>
+            <translation>Siirrä ryhmä alas</translation>
+        </message>
+        <message>
+            <source>LNG_00612</source>
+            <translation>Layout</translation>
+        </message>
+        <message>
+            <source>LNG_00613</source>
+            <translation>NVR-verkko</translation>
+        </message>
+        <message>
+            <source>LNG_00614</source>
+            <translation>Määrätty ryhmiin:</translation>
+        </message>
+        <message>
+            <source>LNG_00615</source>
+            <translation>Määritä ryhmiin:</translation>
+        </message>
+        <message>
+            <source>LNG_00616</source>
+            <translation>Yläpalkin näyttöjärjestys (vedä järjestääksesi ryhmiä ja ryhmittämättömiä asetteluja)</translation>
+        </message>
+        <message>
+            <source>LNG_00617</source>
+            <translation>Näytä myös ryhmittämättömänä</translation>
+        </message>
+        <message>
+            <source>LNG_00618</source>
+            <translation>Yhtään asettelua ei näytetä ryhmittämättöminä.</translation>
+        </message>
+        <message>
+            <source>LNG_00278</source>
+            <translation>Näkyy</translation>
+        </message>
+        <message>
+            <source>LNG_00602</source>
+            <translation>Ryhmän uusi nimi...</translation>
+        </message>
+        <message>
+            <source>LNG_00603</source>
+            <translation>Luo ryhmä</translation>
+        </message>
+        <message>
+            <source>LNG_00604</source>
+            <translation>Ryhmittelemätön</translation>
+        </message>
+        <message>
+            <source>LNG_00605</source>
+            <translation>Pura kaikki ryhmät</translation>
+        </message>
+        <message>
+            <source>LNG_00606</source>
+            <translation>Poista ryhmästä</translation>
+        </message>
+        <message>
+            <source>LNG_00619</source>
+            <translation>NVR-näkymä</translation>
+        </message>
+        <message>
+            <source>LNG_00620</source>
+            <translation>Napsauta laajentaaksesi/kutistaaksesi ryhmäasetteluja vetämällä ja pudottamalla uudelleenjärjestämistä varten</translation>
+        </message>
+        <message>
+            <source>LNG_00623</source>
+            <translation>Tiivistetty oletuksena</translation>
+        </message>
+        <message>
+            <source>LNG_00626</source>
+            <translation>Haluatko varmasti poistaa ryhmän "%1"? Asettelut pysyvät ennallaan.</translation>
+        </message>
+        <message>
+            <source>LNG_00627</source>
+            <translation>Yläpalkin pääjärjestys (ryhmittämättömät näkymät ja ryhmät – järjestä uudelleen vetämällä)</translation>
+        </message>
+        <message>
+            <source>LNG_00628</source>
+            <translation>Ryhmät (vetämällä pystysuoraan järjestääksesi uudelleen, laajentamalla järjestääksesi asettelut uudelleen)</translation>
+        </message>
+        <message>
+            <source>LNG_00629</source>
+            <translation>Lisää erotin</translation>
+        </message>
+        <message>
+            <source>LNG_00630</source>
+            <translation>Rivinvaihto</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>Järjestä uudelleen vetämällä</translation>
+        </message>
+        <message>
+            <source>LNG_00639</source>
+            <translation>Piilotetut asettelut</translation>
+        </message>
+        <message>
+            <source>LNG_00640</source>
+            <translation>Ei piilotettuja asetteluja.</translation>
+        </message>
+    </context>
+    <context>
+        <name>TopBarViewDelegate</name>
+        <message>
+            <source>LNG_00624</source>
+            <translation>Tiivistä ryhmä napsauttamalla</translation>
+        </message>
+        <message>
+            <source>LNG_00633</source>
+            <translation>Pin-ryhmä auki</translation>
+        </message>
+        <message>
+            <source>LNG_00634</source>
+            <translation>Irrota ryhmä (tiivistää oletuksena)</translation>
+        </message>
+        <message>
+            <source>LNG_00625</source>
+            <translation>Laajenna ryhmä napsauttamalla</translation>
+        </message>
+    </context>
+    <context>
+        <name>TopBarViewsArea</name>
+    </context>
+    <context>
+        <name>CameraSearchWindow</name>
+        <message>
+            <source>LNG_00656</source>
+            <translation>Etsi kamerasta</translation>
+        </message>
+        <message>
+            <source>LNG_00657</source>
+            <translation>Hae kameran tai tallentimen nimellä...</translation>
+        </message>
+        <message>
+            <source>LNG_00658</source>
+            <translation>Vastaavia kameroita ei löytynyt</translation>
+        </message>
+        <message>
+            <source>LNG_00659</source>
+            <translation>Ei määritetty mihinkään näkymään</translation>
+        </message>
+        <message>
+            <source>LNG_00069</source>
+            <translation>Määritetty kamera %1 Ch. %2 näyttöporttiin %3</translation>
+        </message>
+        <message>
+            <source>LNG_00068</source>
+            <translation>Liitä aktiiviseen näkymään</translation>
+        </message>
+        <message>
+            <source>LNG_00663</source>
+            <translation>Osoitettu näkymiin:</translation>
+        </message>
+        <message>
+            <source>LNG_00469</source>
+            <translation>Toisto</translation>
+        </message>
+        <message>
+            <source>LNG_00664</source>
+            <translation>Liitä valittuun kuvaporttiin</translation>
+        </message>
+        <message>
+            <source>LNG_00665</source>
+            <translation>Korosta asettelussa</translation>
+        </message>
+    </context>
+    <context>
+        <name>CameraRenameWindow</name>
+        <message>
+            <source>LNG_00004</source>
+            <translation>EI</translation>
+        </message>
+        <message>
+            <source>LNG_00065</source>
+            <translation>Vaihda kameran nimi</translation>
+        </message>
+        <message>
+            <source>LNG_00064</source>
+            <translation>Kanava: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00063</source>
+            <translation>Alkuperäinen nimi: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00062</source>
+            <translation>Ei mitään</translation>
+        </message>
+        <message>
+            <source>LNG_00061</source>
+            <translation>Anna uusi kameran nimi...</translation>
+        </message>
+        <message>
+            <source>LNG_00060</source>
+            <translation>Nollaa</translation>
+        </message>
+        <message>
+            <source>LNG_00059</source>
+            <translation>Peruuta</translation>
+        </message>
+        <message>
+            <source>LNG_00676</source>
+            <translation>Vahvistaa</translation>
+        </message>
+        <message>
+            <source>LNG_00677</source>
+            <translation>Peruuttaa</translation>
+        </message>
+    </context>
+    <context>
+        <name>NvrStatusManager</name>
+        <message>
+            <source>LNG_00516</source>
+            <translation>Simuloitu NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00515</source>
+            <translation>Levy 1</translation>
+        </message>
+        <message>
+            <source>LNG_00514</source>
+            <translation>Kriittinen levyvirhe/virhe (simulaatio)</translation>
+        </message>
+        <message>
+            <source>LNG_00513</source>
+            <translation>Ei yhteyttä tai kirjautumisvirhe (simulaatio)</translation>
+        </message>
+        <message>
+            <source>LNG_00512</source>
+            <translation>Ei yhteyttä tai kirjautumisvirhettä</translation>
+        </message>
+        <message>
+            <source>LNG_00511</source>
+            <translation>Virhe NVR-tilan (SDK) lukemisessa</translation>
+        </message>
+        <message>
+            <source>LNG_00510</source>
+            <translation>Suuri suorittimen kuormitus (&gt; 85 %)</translation>
+        </message>
+        <message>
+            <source>LNG_00509</source>
+            <translation>Laitteen laitteistovirhe</translation>
+        </message>
+        <message>
+            <source>LNG_00508</source>
+            <translation>Levy %1</translation>
+        </message>
+        <message>
+            <source>LNG_00507</source>
+            <translation>Kriittinen levyvirhe/virhe</translation>
+        </message>
+        <message>
+            <source>LNG_00506</source>
+            <translation>Levy formatoimaton</translation>
+        </message>
+        <message>
+            <source>LNG_00505</source>
+            <translation>Levy täynnä (korvaus pois käytöstä)</translation>
+        </message>
+    </context>
+</TS>

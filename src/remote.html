@@ -203,6 +203,7 @@
   .tile.error .state-label { color: #fca5a5; }
   .tile.paused .state-label, .tile.empty .state-label { color: #64748b; }
   .cam-badge {
+    position: relative; z-index: 1;
     align-self: flex-start;
     max-width: 100%;
     padding: 2px 6px;
@@ -212,6 +213,23 @@
     border: 1px solid var(--warn);
     color: var(--text);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .tile-frame {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.88; z-index: 0; pointer-events: none;
+  }
+  .tile.has-frame .flow-center { opacity: 0; pointer-events: none; }
+  .modal-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 8px 16px;
+    background: #10161d;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-notice {
+    margin: 0; font-size: 11px; color: var(--muted); flex: 1 1 240px;
+  }
+  .modal-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
   }
 </style>
 </head>
@@ -273,6 +291,14 @@
       </div>
       <button type="button" id="closeGridBtn" data-l="close">Close</button>
     </div>
+    <div class="modal-toolbar">
+      <p class="modal-notice" data-l="gridNoVideoNotice">Live video is intentionally omitted to save CPU, GPU, and network resources.</p>
+      <div class="modal-actions">
+        <span class="pill" id="captureTimePill" style="display:none;"></span>
+        <button type="button" class="primary" id="captureFramesBtn" data-l="captureFrames">Capture frames to view</button>
+        <button type="button" id="clearFramesBtn" style="display:none;" data-l="clearFrames">Clear frames</button>
+      </div>
+    </div>
     <div class="grid-stage" id="gridStage"></div>
   </div>
 </div>
@@ -282,6 +308,9 @@
 let labels = {};
 let shown = "";
 let gridTimer = null;
+let lastGridData = null;
+let capturedFrames = {};
+let capturedLayoutName = "";
 const el = id => document.getElementById(id);
 
 async function send(name, value) {
@@ -431,22 +460,70 @@ function openGridModal() {
   refreshGrid();
   if (!gridTimer) gridTimer = setInterval(refreshGrid, 2000);
 }
+function clearCapturedFrames() {
+  capturedFrames = {};
+  capturedLayoutName = "";
+  el("captureTimePill").style.display = "none";
+  el("captureTimePill").textContent = "";
+  el("clearFramesBtn").style.display = "none";
+  if (lastGridData) renderGrid(lastGridData);
+}
 function closeGridModal() {
   el("gridModal").classList.remove("open");
   if (gridTimer) {
     clearInterval(gridTimer);
     gridTimer = null;
   }
+  clearCapturedFrames();
+}
+async function captureGridFrames() {
+  const btn = el("captureFramesBtn");
+  btn.disabled = true;
+  btn.textContent = labels.capturingFrames || "Capturing...";
+  try {
+    const r = await fetch(location.origin + "/api/grid-snapshots", {
+      method: "POST",
+      headers: { "X-KVision": "1" },
+      cache: "no-store"
+    });
+    if (!r.ok) throw new Error(r.status);
+    const data = await r.json();
+    capturedFrames = data.frames || {};
+    capturedLayoutName = lastGridData ? (lastGridData.layoutName || "") : "";
+    const count = Object.keys(capturedFrames).length;
+    if (count > 0) {
+      const dt = data.capturedAt ? new Date(data.capturedAt) : new Date();
+      el("captureTimePill").textContent = dt.toLocaleTimeString();
+      el("captureTimePill").style.display = "inline-flex";
+      el("clearFramesBtn").style.display = "inline-flex";
+    }
+    if (lastGridData) renderGrid(lastGridData);
+  } catch (e) {
+    setOffline(true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = labels.captureFrames || "Capture frames to view";
+  }
 }
 el("openGridBtn").addEventListener("click", openGridModal);
 el("closeGridBtn").addEventListener("click", closeGridModal);
+el("captureFramesBtn").addEventListener("click", captureGridFrames);
+el("clearFramesBtn").addEventListener("click", clearCapturedFrames);
 el("gridModal").addEventListener("click", e => { if (e.target === el("gridModal")) closeGridModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && el("gridModal").classList.contains("open")) closeGridModal(); });
 
 function renderGrid(g) {
+  lastGridData = g;
   const cols = Math.max(1, g.columns || 1);
   const rows = Math.max(1, g.rows || 1);
   const sum = g.summary || {};
+
+  if (capturedLayoutName && (g.layoutName || "") !== capturedLayoutName) {
+    capturedFrames = {};
+    capturedLayoutName = "";
+    el("captureTimePill").style.display = "none";
+    el("clearFramesBtn").style.display = "none";
+  }
 
   el("gridTitle").textContent = (g.layoutName || (labels.gridPreview || "Live grid preview"));
   el("gridDimPill").textContent = cols + "\u00d7" + rows;
@@ -460,10 +537,19 @@ function renderGrid(g) {
 
   const frag = document.createDocumentFragment();
   for (const c of (g.cells || [])) {
+    const frameSrc = (!c.empty && capturedFrames) ? capturedFrames[String(c.index)] : "";
     const tile = document.createElement("div");
-    tile.className = "tile " + (c.state || "empty");
+    tile.className = "tile " + (c.state || "empty") + (frameSrc ? " has-frame" : "");
     if (c.colSpan > 1) tile.style.gridColumn = "span " + c.colSpan;
     if (c.rowSpan > 1) tile.style.gridRow = "span " + c.rowSpan;
+
+    if (frameSrc) {
+      const img = document.createElement("img");
+      img.className = "tile-frame";
+      img.src = frameSrc;
+      img.alt = c.cameraName || "";
+      tile.appendChild(img);
+    }
 
     if (!c.empty) {
       const top = document.createElement("div");

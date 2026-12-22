@@ -121,6 +121,46 @@ FocusScope {
         };
     }
 
+    function captureGridSnapshots(requestId) {
+        if (!root.model || !root.effectiveVisible) {
+            RemoteControl.finishGridSnapshots(requestId);
+            return;
+        }
+        var total = Math.min(root.model.count, 36);
+        var targets = [];
+        for (var i = 0; i < total; ++i) {
+            var vItem = root.model.get(i);
+            if (!vItem || vItem.visible === ViewportsLayoutItem.Hidden) continue;
+            if (String(vItem.url || "").trim() === "") continue;
+            var p = playerPool.activePlayersMap[i];
+            if (p && typeof p.captureRemoteFrame === "function") {
+                targets.push({ idx: i, player: p });
+            }
+        }
+        if (targets.length === 0) {
+            RemoteControl.finishGridSnapshots(requestId);
+            return;
+        }
+        var remaining = targets.length;
+        function captureOne(target) {
+            var started = target.player.captureRemoteFrame(function(img) {
+                if (img) {
+                    RemoteControl.addGridSnapshot(requestId, target.idx, img);
+                }
+                remaining--;
+                if (remaining <= 0) {
+                    RemoteControl.finishGridSnapshots(requestId);
+                }
+            });
+            if (!started) {
+                // callback(null) already decremented remaining if captureRemoteFrame returned false
+            }
+        }
+        for (var t = 0; t < targets.length; ++t) {
+            captureOne(targets[t]);
+        }
+    }
+
     onModelChanged: updateActiveCameraCount()
     onSizeChanged: updateActiveCameraCount()
 

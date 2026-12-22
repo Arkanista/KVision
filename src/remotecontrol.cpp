@@ -1,6 +1,7 @@
 #include "remotecontrol.h"
 #include "context.h"
 
+#include <QBuffer>
 #include <QCryptographicHash>
 #include <QDateTime>
 #include <QDebug>
@@ -507,11 +508,58 @@ void RemoteControl::stop()
     if (!running()) {
         return;
     }
+    m_pendingSnapshotSockets.clear();
+    m_buildingSnapshots.clear();
+    m_cachedSnapshotsJson.clear();
+    m_lastSnapshotMs = 0;
+    m_snapshotInFlight = false;
     m_server->close();
     m_nonces.clear();
     m_failures.clear();
     qInfo() << "[Remote] Stopped";
     emit runningChanged();
+}
+
+void RemoteControl::addGridSnapshot(int requestId, int cellIndex, const QImage &image)
+{
+    if (!m_snapshotInFlight || requestId != m_snapshotRequestId || image.isNull()) {
+        return;
+    }
+    QImage scaled = (image.width() > 320) ? image.scaledToWidth(320, Qt::SmoothTransformation) : image;
+    QByteArray jpegBytes;
+    QBuffer buf(&jpegBytes);
+    if (!buf.open(QIODevice::WriteOnly)) {
+        return;
+    }
+    if (!scaled.save(&buf, "JPEG", 62)) {
+        return;
+    }
+    m_buildingSnapshots.insert(QString::number(cellIndex),
+                               QStringLiteral("data:image/jpeg;base64,") + QString::fromLatin1(jpegBytes.toBase64()));
+}
+
+void RemoteControl::finishGridSnapshots(int requestId)
+{
+    if (!m_snapshotInFlight || requestId != m_snapshotRequestId) {
+        return;
+    }
+    const qint64 nowMs = QDateTime::currentMSecsSinceEpoch();
+    QJsonObject payload;
+    payload.insert(QStringLiteral("ok"), true);
+    payload.insert(QStringLiteral("capturedAt"), nowMs);
+    payload.insert(QStringLiteral("frames"), QJsonObject::fromVariantMap(m_buildingSnapshots));
+    m_cachedSnapshotsJson = QJsonDocument(payload).toJson(QJsonDocument::Compact);
+    m_lastSnapshotMs = nowMs;
+    m_snapshotInFlight = false;
+    m_buildingSnapshots.clear();
+
+    const QList<QPointer<QTcpSocket>> sockets = m_pendingSnapshotSockets;
+    m_pendingSnapshotSockets.clear();
+    for (const QPointer<QTcpSocket> &sock : sockets) {
+        if (sock && sock->state() == QAbstractSocket::ConnectedState && !sock->property("answered").toBool()) {
+            respond(sock.data(), 200, "application/json", m_cachedSnapshotsJson);
+        }
+    }
 }
 
 void RemoteControl::onConnection()
@@ -624,6 +672,24 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
         emit gridRequested();
         respond(socket, 200, "application/json",
                 QJsonDocument(QJsonObject::fromVariantMap(m_gridStatus)).toJson(QJsonDocument::Compact));
+    } else if (request.method == "POST" && request.target == "/api/grid-snapshots") {
+        if (request.headers.value("x-kvision") != "1") {
+            respond(socket, 403, "text/plain", "Forbidden");
+            return;
+        }
+        const qint64 nowMs = QDateTime::currentMSecsSinceEpoch();
+        if (!m_cachedSnapshotsJson.isEmpty() && (nowMs - m_lastSnapshotMs) < 1500) {
+            respond(socket, 200, "application/json", m_cachedSnapshotsJson);
+            return;
+        }
+        m_pendingSnapshotSockets.append(QPointer<QTcpSocket>(socket));
+        if (!m_snapshotInFlight) {
+            m_snapshotInFlight = true;
+            m_buildingSnapshots.clear();
+            const int reqId = ++m_snapshotRequestId;
+            QTimer::singleShot(4000, this, [this, reqId]() { finishGridSnapshots(reqId); });
+            emit gridSnapshotsRequested(reqId);
+        }
     } else if (request.method == "POST" && request.target == "/api/command") {
         if (request.headers.value("x-kvision") != "1") {
             respond(socket, 403, "text/plain", "Forbidden");
@@ -697,7 +763,7 @@ void RemoteControl::respond(QTcpSocket *socket, int code, const QByteArray &type
                   "Cache-Control: no-store\r\n"
                   "X-Content-Type-Options: nosniff\r\n"
                   "X-Frame-Options: DENY\r\n"
-                  "Content-Security-Policy: default-src 'self' 'unsafe-inline'; frame-ancestors 'none'\r\n"
+                  "Content-Security-Policy: default-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'\r\n"
                   + extraHeaders + "\r\n" + body);
     socket->disconnectFromHost();
 }

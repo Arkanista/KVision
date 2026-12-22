@@ -635,6 +635,10 @@ ApplicationWindow {
                     statePaused: qsTr("LNG_00917"),
                     stateEmpty: qsTr("LNG_00918"),
                     close: qsTr("LNG_00886"),
+                    gridNoVideoNotice: qsTr("LNG_00926"),
+                    captureFrames: qsTr("LNG_00927"),
+                    capturingFrames: qsTr("LNG_00928"),
+                    clearFrames: qsTr("LNG_00929"),
                     unlockChannel: qsTr("LNG_00893"),
                     channelHint: qsTr("LNG_00894"),
                     save: qsTr("LNG_00895"),
@@ -663,6 +667,16 @@ ApplicationWindow {
                 });
             }
         }
+        function onGridSnapshotsRequested(requestId) {
+            var activeView = (stackLayout.currentIndex >= 0 && stackLayout.currentIndex < layoutRepeater.count)
+                ? layoutRepeater.itemAt(stackLayout.currentIndex)
+                : null;
+            if (activeView && typeof activeView.captureGridSnapshots === "function") {
+                activeView.captureGridSnapshots(requestId);
+            } else {
+                RemoteControl.finishGridSnapshots(requestId);
+            }
+        }
         function onCommandReceived(name, value) {
             if (name === "layout") {
                 var idx = parseInt(value, 10);
@@ -680,6 +694,7 @@ ApplicationWindow {
             } else if (name === "set-update-channel") {
                 rootWindow.setUpdateChannel(value);
             } else if (name === "restart") {
+                rootWindow.flushSettingsToDisk();
                 Context.restartApplication();
             }
         }

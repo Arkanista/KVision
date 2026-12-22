@@ -82,6 +82,7 @@ public:
     Q_INVOKABLE bool startCameraDrag(QObject *source, const QString &cameraUrl, const QString &cameraName = QString()) const;
     Q_INVOKABLE void setDragCursorActive(bool active) const;
     Q_INVOKABLE void restartApplication() const;
+    static bool restartRequested();
 
 signals:
     void languageChanged();

@@ -1116,6 +1116,21 @@ FocusScope {
         localSnapshotSavedDialog.open();
     }
 
+    function captureRemoteFrame(callback) {
+        if (!root.visible || videoContainer.width <= 4 || videoContainer.height <= 4
+                || String(root.source || "").trim() === "" || root.pausedForArchive) {
+            if (callback) callback(null);
+            return false;
+        }
+        var ok = videoContainer.grabToImage(function(result) {
+            if (callback) callback(result ? result.image : null);
+        }, Qt.size(320, 180));
+        if (!ok && callback) {
+            callback(null);
+        }
+        return ok;
+    }
+
     function takeSnapshot(forceHD) {
         var typeStr = root.isQuickPlayback ? "QUICK_PLAYBACK" : "LIVE";
         captureCurrentFrameAndNotify(typeStr);

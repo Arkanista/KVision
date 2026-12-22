@@ -27,7 +27,103 @@
             <source>LNG_00001</source>
             <translation>LUKK</translation>
         </message>
-    <message><source>LNG_00889</source><translation>Dekoding og kvalitet</translation></message><message><source>LNG_00890</source><translation>Fjernkontroll</translation></message><message><source>LNG_00891</source><translation>Maks samtidige GPU-spor</translation></message><message><source>LNG_00892</source><translation>Hard grense for samtidige maskinvaredekodere på tvers av alle visningsporter (selv på Force GPU-oppsett). Øk denne verdien (f.eks. 25) hvis GPUen din har nok VRAM.</translation></message><message><source>LNG_00899</source><translation>Protokoll og TLS-sikkerhet</translation></message><message><source>LNG_00900</source><translation>HTTPS (SSL/TLS – anbefalt)</translation></message><message><source>LNG_00901</source><translation>HTTP (ukryptert, kun LAN)</translation></message><message><source>LNG_00902</source><translation>Autentisering og nettverk</translation></message><message><source>LNG_00903</source><translation>Sertifikat SHA-256: %1</translation></message><message><source>LNG_00904</source><translation>Regenerer selvsignert sertifikat</translation></message><message><source>LNG_00905</source><translation>Egendefinert sertifikat (.crt / .pem)</translation></message><message><source>LNG_00906</source><translation>Egendefinert privat nøkkel (.key / .pem)</translation></message><message><source>LNG_00907</source><translation>La stå tomt for å bruke det automatisk genererte selvsignerte sertifikatet. Nettleseren din vil be om å stole på den én gang ved første besøk.</translation></message><message><source>LNG_00908</source><translation>TLS / OpenSSL er utilgjengelig på dette systemet. Bytt til HTTP eller installer OpenSSL.</translation></message><message><source>LNG_00909</source><translation>Kopier URL</translation></message><message><source>LNG_00910</source><translation>Kopiert!</translation></message><message><source>LNG_00911</source><translation>Fjernkontroll er kun tilgjengelig i hovedvinduet i KVision (ikke tilleggsvinduer).</translation></message><message><source>LNG_00919</source><translation>AKTIV</translation></message><message><source>LNG_00920</source><translation>FUNKSJONSHEMMET</translation></message><message><source>LNG_00921</source><translation>Sertifikatet ble regenerert.</translation></message><message><source>LNG_00922</source><translation>Vis/skjul passord</translation></message><message><source>LNG_00923</source><translation>La stå tomt for standard (Arkanista/KVision)</translation></message><message><source>LNG_00924</source><translation>Valgfrie tilpassede TLS-sertifikatbaner</translation></message><message><source>LNG_00925</source><translation>Total</translation></message></context>
+        <message>
+            <source>LNG_00889</source>
+            <translation>Dekoding og kvalitet</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>Fjernkontroll</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Maks samtidige GPU-spor</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>Hard grense for samtidige maskinvaredekodere på tvers av alle visningsporter (selv på Force GPU-oppsett). Øk denne verdien (f.eks. 25) hvis GPUen din har nok VRAM.</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>Protokoll og TLS-sikkerhet</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS (SSL/TLS – anbefalt)</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP (ukryptert, kun LAN)</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>Autentisering og nettverk</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>Sertifikat SHA-256: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>Regenerer selvsignert sertifikat</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>Egendefinert sertifikat (.crt / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>Egendefinert privat nøkkel (.key / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>La stå tomt for å bruke det automatisk genererte selvsignerte sertifikatet. Nettleseren din vil be om å stole på den én gang ved første besøk.</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>TLS / OpenSSL er utilgjengelig på dette systemet. Bytt til HTTP eller installer OpenSSL.</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>Kopier URL</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>Kopiert!</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>Fjernkontroll er kun tilgjengelig i hovedvinduet i KVision (ikke tilleggsvinduer).</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>AKTIV</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>FUNKSJONSHEMMET</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>Sertifikatet ble regenerert.</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>Vis/skjul passord</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>La stå tomt for standard (Arkanista/KVision)</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>Valgfrie tilpassede TLS-sertifikatbaner</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>Total</translation>
+        </message>
+    </context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>
@@ -150,7 +246,15 @@
             <source>LNG_00004</source>
             <translation>NEI</translation>
         </message>
-    <message><source>LNG_00588</source><translation>Lås rutenettalternativer</translation></message><message><source>LNG_00589</source><translation>Lås opp rutenettalternativer</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>Lås rutenettalternativer</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>Lås opp rutenettalternativer</translation>
+        </message>
+    </context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -575,7 +679,39 @@
             <source>LNG_00021</source>
             <translation>Last ned</translation>
         </message>
-    <message><source>LNG_00727</source><translation>Eksporter valgte kanaler til MP4-filer</translation></message><message><source>LNG_00728</source><translation>Eksporter tidsperiode</translation></message><message><source>LNG_00729</source><translation>Varighet:</translation></message><message><source>LNG_00730</source><translation>Kameraer og utdatafiler</translation></message><message><source>LNG_00731</source><translation>Velg alle</translation></message><message><source>LNG_00732</source><translation>Fjern markeringen</translation></message><message><source>LNG_00733</source><translation>Valgt: %1 / %2</translation></message><message><source>LNG_00734</source><translation>Velg minst ett kamera for å starte nedlastingen</translation></message></context>
+        <message>
+            <source>LNG_00727</source>
+            <translation>Eksporter valgte kanaler til MP4-filer</translation>
+        </message>
+        <message>
+            <source>LNG_00728</source>
+            <translation>Eksporter tidsperiode</translation>
+        </message>
+        <message>
+            <source>LNG_00729</source>
+            <translation>Varighet:</translation>
+        </message>
+        <message>
+            <source>LNG_00730</source>
+            <translation>Kameraer og utdatafiler</translation>
+        </message>
+        <message>
+            <source>LNG_00731</source>
+            <translation>Velg alle</translation>
+        </message>
+        <message>
+            <source>LNG_00732</source>
+            <translation>Fjern markeringen</translation>
+        </message>
+        <message>
+            <source>LNG_00733</source>
+            <translation>Valgt: %1 / %2</translation>
+        </message>
+        <message>
+            <source>LNG_00734</source>
+            <translation>Velg minst ett kamera for å starte nedlastingen</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionDownloader</name>
         <message>
@@ -720,7 +856,15 @@
             <source>LNG_00489</source>
             <translation>Konvertering av del %1 til MP4 mislyktes: %2</translation>
         </message>
-    <message><source>LNG_00815</source><translation>Laster ned og dekrypterer segment %1/%2...</translation></message><message><source>LNG_00816</source><translation>Kunne ikke dekode kryptert strøm (bekreft strømnøkkelen)</translation></message></context>
+        <message>
+            <source>LNG_00815</source>
+            <translation>Laster ned og dekrypterer segment %1/%2...</translation>
+        </message>
+        <message>
+            <source>LNG_00816</source>
+            <translation>Kunne ikke dekode kryptert strøm (bekreft strømnøkkelen)</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionManager</name>
         <message>
@@ -897,7 +1041,103 @@
             <source>LNG_00058</source>
             <translation>Lagre</translation>
         </message>
-    <message><source>LNG_00644</source><translation>Legg til alle kanaler i aktiv layout</translation></message><message><source>LNG_00645</source><translation>Legg til valgte kanaler i aktiv layout</translation></message><message><source>LNG_00647</source><translation>Velg kamera</translation></message><message><source>LNG_00648</source><translation>Lagt til %1 kameraer i aktiv layout</translation></message><message><source>LNG_00760</source><translation>Deaktiver kanal (skjul fra Arkiv og søk)</translation></message><message><source>LNG_00761</source><translation>Aktiver kanal (vis i Arkiv og søk)</translation></message><message><source>LNG_00762</source><translation>FUNKSJONSHEMMET</translation></message><message><source>LNG_00763</source><translation>Deaktiver valgte kanaler</translation></message><message><source>LNG_00764</source><translation>Aktiver valgte kanaler</translation></message><message><source>LNG_00765</source><translation>Vis deaktiverte kanaler</translation></message><message><source>LNG_00766</source><translation>IP: %1 | Port: %2 | %3/%4 aktive kanaler</translation></message><message><source>LNG_00767</source><translation>Velg / fjern merket for alle synlige kanaler</translation></message><message><source>LNG_00774</source><translation>PTZ deaktivert for denne opptakeren (klikk for å aktivere)</translation></message><message><source>LNG_00775</source><translation>PTZ aktivert for dette kameraet (klikk for å deaktivere)</translation></message><message><source>LNG_00776</source><translation>PTZ deaktivert for dette kameraet (klikk for å aktivere)</translation></message><message><source>LNG_00786</source><translation>Fyll (beskjær)</translation></message><message><source>LNG_00787</source><translation>Fit (stenger)</translation></message><message><source>LNG_00788</source><translation>Strekke</translation></message><message><source>LNG_00801</source><translation>Videotilpasning: Global (klikk for å bla)</translation></message><message><source>LNG_00802</source><translation>Videotilpasning: Fyll (klikk for å bla)</translation></message><message><source>LNG_00803</source><translation>Videotilpasning: Fit (klikk for å bla)</translation></message><message><source>LNG_00804</source><translation>Videotilpasning: Stretch (klikk for å sykle)</translation></message><message><source>LNG_00805</source><translation>Angi videotilpasning for utvalgte kameraer</translation></message><message><source>LNG_00806</source><translation>Globalt (standard)</translation></message></context>
+        <message>
+            <source>LNG_00644</source>
+            <translation>Legg til alle kanaler i aktiv layout</translation>
+        </message>
+        <message>
+            <source>LNG_00645</source>
+            <translation>Legg til valgte kanaler i aktiv layout</translation>
+        </message>
+        <message>
+            <source>LNG_00647</source>
+            <translation>Velg kamera</translation>
+        </message>
+        <message>
+            <source>LNG_00648</source>
+            <translation>Lagt til %1 kameraer i aktiv layout</translation>
+        </message>
+        <message>
+            <source>LNG_00760</source>
+            <translation>Deaktiver kanal (skjul fra Arkiv og søk)</translation>
+        </message>
+        <message>
+            <source>LNG_00761</source>
+            <translation>Aktiver kanal (vis i Arkiv og søk)</translation>
+        </message>
+        <message>
+            <source>LNG_00762</source>
+            <translation>FUNKSJONSHEMMET</translation>
+        </message>
+        <message>
+            <source>LNG_00763</source>
+            <translation>Deaktiver valgte kanaler</translation>
+        </message>
+        <message>
+            <source>LNG_00764</source>
+            <translation>Aktiver valgte kanaler</translation>
+        </message>
+        <message>
+            <source>LNG_00765</source>
+            <translation>Vis deaktiverte kanaler</translation>
+        </message>
+        <message>
+            <source>LNG_00766</source>
+            <translation>IP: %1 | Port: %2 | %3/%4 aktive kanaler</translation>
+        </message>
+        <message>
+            <source>LNG_00767</source>
+            <translation>Velg / fjern merket for alle synlige kanaler</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>PTZ deaktivert for denne opptakeren (klikk for å aktivere)</translation>
+        </message>
+        <message>
+            <source>LNG_00775</source>
+            <translation>PTZ aktivert for dette kameraet (klikk for å deaktivere)</translation>
+        </message>
+        <message>
+            <source>LNG_00776</source>
+            <translation>PTZ deaktivert for dette kameraet (klikk for å aktivere)</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Fyll (beskjær)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (stenger)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Strekke</translation>
+        </message>
+        <message>
+            <source>LNG_00801</source>
+            <translation>Videotilpasning: Global (klikk for å bla)</translation>
+        </message>
+        <message>
+            <source>LNG_00802</source>
+            <translation>Videotilpasning: Fyll (klikk for å bla)</translation>
+        </message>
+        <message>
+            <source>LNG_00803</source>
+            <translation>Videotilpasning: Fit (klikk for å bla)</translation>
+        </message>
+        <message>
+            <source>LNG_00804</source>
+            <translation>Videotilpasning: Stretch (klikk for å sykle)</translation>
+        </message>
+        <message>
+            <source>LNG_00805</source>
+            <translation>Angi videotilpasning for utvalgte kameraer</translation>
+        </message>
+        <message>
+            <source>LNG_00806</source>
+            <translation>Globalt (standard)</translation>
+        </message>
+    </context>
     <context>
         <name>NvrSettingsPanel</name>
         <message>
@@ -1124,7 +1364,107 @@
             <source>LNG_00534</source>
             <translation>RTSP-port (554)</translation>
         </message>
-    <message><source>LNG_00569</source><translation>Ekstern opptaker (WAN / NAT)</translation></message><message><source>LNG_00570</source><translation>Optimaliserer strømming over internett/NAT: utvider FFmpeg-analysebuffere og tidsavbrudd, tvinger TCP-transport, bruker understrøm (Sub) i rutenett og bytter til hovedstrøm (Main) ved forstørring (med mindre Sub er tvunget), starter kameraer trinnvis og hopper over utilgjengelige HTTP-porter.</translation></message><message><source>LNG_00571</source><translation>Test porter</translation></message><message><source>LNG_00572</source><translation>Tester porter...</translation></message><message><source>LNG_00573</source><translation>Skriv inn opptakerens IP-adresse for å teste portene.</translation></message><message><source>LNG_00574</source><translation>Åpen (%1 ms) — innlogging, status og arkiv</translation></message><message><source>LNG_00575</source><translation>Utilgjengelig — kreves for SDK-innlogging og arkiv</translation></message><message><source>LNG_00576</source><translation>Åpen (%1 ms) — Live View-strømming</translation></message><message><source>LNG_00577</source><translation>Utilgjengelig — PÅKREVD for Live View (videresend denne porten i ruteren!)</translation></message><message><source>LNG_00578</source><translation>Åpen (%1 ms) — rask ISAPI-oppdagelse</translation></message><message><source>LNG_00579</source><translation>Utilgjengelig — valgfri når SDK-porten er åpen</translation></message><message><source>LNG_00580</source><translation>Kameraer funnet via SDK, men RTSP-porten (%1) er utilgjengelig — Live View krever portvideresending av RTSP-porten!</translation></message><message><source>LNG_00632</source><translation>Lagre endringer</translation></message><message><source>LNG_00646</source><translation>Miniatyrbilder: %1/%2 (%3%)</translation></message><message><source>LNG_00773</source><translation>PTZ aktivert (klikk for å deaktivere PTZ for denne opptakeren)</translation></message><message><source>LNG_00774</source><translation>PTZ deaktivert for denne opptakeren (klikk for å aktivere)</translation></message><message><source>LNG_00782</source><translation>NVR-oppsettet eksisterer allerede</translation></message><message><source>LNG_00783</source><translation>Gjenopprett NVR-layout</translation></message><message><source>LNG_00784</source><translation>Ingen aktive kameraer for å lage NVR-layout</translation></message><message><source>LNG_00795</source><translation>Strømnøkkel (valgfritt)</translation></message><message><source>LNG_00796</source><translation>Bekreftelseskode (hvis strømkryptering er aktivert)</translation></message><message><source>LNG_00797</source><translation>Skill mellom store og små bokstaver Hik-Connect-verifiseringskode for opptakere med strømkryptering aktivert. La stå tomt for ukrypterte opptakere (bruker GPU-akselerert RTSP).</translation></message><message><source>LNG_00800</source><translation>Vis/skjul strømnøkkel</translation></message><message><source>LNG_00807</source><translation>Når en strømnøkkel er angitt, bruker Live View, Playback, Thumbnails og Nedlastinger Hikvision SDK (PlayM4) i stedet for RTSP/FFmpeg. Video dekrypteres og dekodes på CPU-en uten GPU-maskinvareakselerasjon (høyere CPU-bruk på store rutenett), og krypterte nedlastinger blir omkodet til MP4 på flukt. La stå tomt med mindre strømkryptering er aktivert på opptakeren.</translation></message><message><source>LNG_00826</source><translation>BETA-funksjon – fungerer kanskje ikke som forventet eller i det hele tatt.</translation></message></context>
+        <message>
+            <source>LNG_00569</source>
+            <translation>Ekstern opptaker (WAN / NAT)</translation>
+        </message>
+        <message>
+            <source>LNG_00570</source>
+            <translation>Optimaliserer strømming over internett/NAT: utvider FFmpeg-analysebuffere og tidsavbrudd, tvinger TCP-transport, bruker understrøm (Sub) i rutenett og bytter til hovedstrøm (Main) ved forstørring (med mindre Sub er tvunget), starter kameraer trinnvis og hopper over utilgjengelige HTTP-porter.</translation>
+        </message>
+        <message>
+            <source>LNG_00571</source>
+            <translation>Test porter</translation>
+        </message>
+        <message>
+            <source>LNG_00572</source>
+            <translation>Tester porter...</translation>
+        </message>
+        <message>
+            <source>LNG_00573</source>
+            <translation>Skriv inn opptakerens IP-adresse for å teste portene.</translation>
+        </message>
+        <message>
+            <source>LNG_00574</source>
+            <translation>Åpen (%1 ms) — innlogging, status og arkiv</translation>
+        </message>
+        <message>
+            <source>LNG_00575</source>
+            <translation>Utilgjengelig — kreves for SDK-innlogging og arkiv</translation>
+        </message>
+        <message>
+            <source>LNG_00576</source>
+            <translation>Åpen (%1 ms) — Live View-strømming</translation>
+        </message>
+        <message>
+            <source>LNG_00577</source>
+            <translation>Utilgjengelig — PÅKREVD for Live View (videresend denne porten i ruteren!)</translation>
+        </message>
+        <message>
+            <source>LNG_00578</source>
+            <translation>Åpen (%1 ms) — rask ISAPI-oppdagelse</translation>
+        </message>
+        <message>
+            <source>LNG_00579</source>
+            <translation>Utilgjengelig — valgfri når SDK-porten er åpen</translation>
+        </message>
+        <message>
+            <source>LNG_00580</source>
+            <translation>Kameraer funnet via SDK, men RTSP-porten (%1) er utilgjengelig — Live View krever portvideresending av RTSP-porten!</translation>
+        </message>
+        <message>
+            <source>LNG_00632</source>
+            <translation>Lagre endringer</translation>
+        </message>
+        <message>
+            <source>LNG_00646</source>
+            <translation>Miniatyrbilder: %1/%2 (%3%)</translation>
+        </message>
+        <message>
+            <source>LNG_00773</source>
+            <translation>PTZ aktivert (klikk for å deaktivere PTZ for denne opptakeren)</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>PTZ deaktivert for denne opptakeren (klikk for å aktivere)</translation>
+        </message>
+        <message>
+            <source>LNG_00782</source>
+            <translation>NVR-oppsettet eksisterer allerede</translation>
+        </message>
+        <message>
+            <source>LNG_00783</source>
+            <translation>Gjenopprett NVR-layout</translation>
+        </message>
+        <message>
+            <source>LNG_00784</source>
+            <translation>Ingen aktive kameraer for å lage NVR-layout</translation>
+        </message>
+        <message>
+            <source>LNG_00795</source>
+            <translation>Strømnøkkel (valgfritt)</translation>
+        </message>
+        <message>
+            <source>LNG_00796</source>
+            <translation>Bekreftelseskode (hvis strømkryptering er aktivert)</translation>
+        </message>
+        <message>
+            <source>LNG_00797</source>
+            <translation>Skill mellom store og små bokstaver Hik-Connect-verifiseringskode for opptakere med strømkryptering aktivert. La stå tomt for ukrypterte opptakere (bruker GPU-akselerert RTSP).</translation>
+        </message>
+        <message>
+            <source>LNG_00800</source>
+            <translation>Vis/skjul strømnøkkel</translation>
+        </message>
+        <message>
+            <source>LNG_00807</source>
+            <translation>Når en strømnøkkel er angitt, bruker Live View, Playback, Thumbnails og Nedlastinger Hikvision SDK (PlayM4) i stedet for RTSP/FFmpeg. Video dekrypteres og dekodes på CPU-en uten GPU-maskinvareakselerasjon (høyere CPU-bruk på store rutenett), og krypterte nedlastinger blir omkodet til MP4 på flukt. La stå tomt med mindre strømkryptering er aktivert på opptakeren.</translation>
+        </message>
+        <message>
+            <source>LNG_00826</source>
+            <translation>BETA-funksjon – fungerer kanskje ikke som forventet eller i det hele tatt.</translation>
+        </message>
+    </context>
     <context>
         <name>NvrStatusDialog</name>
         <message>
@@ -1957,7 +2297,35 @@
             <source>LNG_00111</source>
             <translation>Åpne øyeblikksbilder-mappen</translation>
         </message>
-    <message><source>LNG_00068</source><translation>Tilordne til aktiv visningsport</translation></message><message><source>LNG_00725</source><translation>SDK-pålogging til opptakeren er nødvendig – kan ikke laste inn opptaksinformasjon.</translation></message><message><source>LNG_00736</source><translation>Skjul bevegelsesdeteksjon på tidslinjen</translation></message><message><source>LNG_00737</source><translation>Vis bevegelsesdeteksjon på tidslinjen</translation></message><message><source>LNG_00738</source><translation>Bevegelsesdeteksjon aktiv</translation></message><message><source>LNG_00739</source><translation>Oppbevaring av opptaker: %1</translation></message><message><source>LNG_00751</source><translation>Hopp til tid (TT:mm), trykk Enter</translation></message></context>
+        <message>
+            <source>LNG_00068</source>
+            <translation>Tilordne til aktiv visningsport</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>SDK-pålogging til opptakeren er nødvendig – kan ikke laste inn opptaksinformasjon.</translation>
+        </message>
+        <message>
+            <source>LNG_00736</source>
+            <translation>Skjul bevegelsesdeteksjon på tidslinjen</translation>
+        </message>
+        <message>
+            <source>LNG_00737</source>
+            <translation>Vis bevegelsesdeteksjon på tidslinjen</translation>
+        </message>
+        <message>
+            <source>LNG_00738</source>
+            <translation>Bevegelsesdeteksjon aktiv</translation>
+        </message>
+        <message>
+            <source>LNG_00739</source>
+            <translation>Oppbevaring av opptaker: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00751</source>
+            <translation>Hopp til tid (TT:mm), trykk Enter</translation>
+        </message>
+    </context>
     <context>
         <name>Player</name>
         <message>
@@ -2144,7 +2512,43 @@
             <source>LNG_00187</source>
             <translation>Lukk tilbakespoling</translation>
         </message>
-    <message><source>LNG_00581</source><translation>RTSP-port (%1) utilgjengelig</translation></message><message><source>LNG_00754</source><translation>Direktevisning satt på pause (arkivet er åpent)</translation></message><message><source>LNG_00771</source><translation>PTZ-kontroll (piltastene flytter kameraet i fullskjerm)</translation></message><message><source>LNG_00772</source><translation>PTZ-hastighet (klikk: raskere, høyreklikk: langsommere)</translation></message><message><source>LNG_00100</source><translation>Lukk</translation></message><message><source>LNG_00798</source><translation>Ingen dekryptert video mottatt — sjekk Strømnøkkel</translation></message><message><source>LNG_00799</source><translation>Kobler til direktesending ...</translation></message><message><source>LNG_00725</source><translation>SDK-pålogging til opptakeren er nødvendig – kan ikke laste inn opptaksinformasjon.</translation></message><message><source>LNG_00888</source><translation>(Anslått tekst)</translation></message></context>
+        <message>
+            <source>LNG_00581</source>
+            <translation>RTSP-port (%1) utilgjengelig</translation>
+        </message>
+        <message>
+            <source>LNG_00754</source>
+            <translation>Direktevisning satt på pause (arkivet er åpent)</translation>
+        </message>
+        <message>
+            <source>LNG_00771</source>
+            <translation>PTZ-kontroll (piltastene flytter kameraet i fullskjerm)</translation>
+        </message>
+        <message>
+            <source>LNG_00772</source>
+            <translation>PTZ-hastighet (klikk: raskere, høyreklikk: langsommere)</translation>
+        </message>
+        <message>
+            <source>LNG_00100</source>
+            <translation>Lukk</translation>
+        </message>
+        <message>
+            <source>LNG_00798</source>
+            <translation>Ingen dekryptert video mottatt — sjekk Strømnøkkel</translation>
+        </message>
+        <message>
+            <source>LNG_00799</source>
+            <translation>Kobler til direktesending ...</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>SDK-pålogging til opptakeren er nødvendig – kan ikke laste inn opptaksinformasjon.</translation>
+        </message>
+        <message>
+            <source>LNG_00888</source>
+            <translation>(Anslått tekst)</translation>
+        </message>
+    </context>
     <context>
         <name>RootWindow</name>
         <message>
@@ -2427,7 +2831,163 @@
             <source>LNG_00201</source>
             <translation>Laster inn nytt vindu...</translation>
         </message>
-    <message><source>LNG_00588</source><translation>Lås rutenettalternativer</translation></message><message><source>LNG_00589</source><translation>Lås opp rutenettalternativer</translation></message><message><source>LNG_00656</source><translation>Søk kamera</translation></message><message><source>LNG_00309</source><translation>Tilgjengelig versjon: %1</translation></message><message><source>LNG_00861</source><translation>Global Camera Stream</translation></message><message><source>LNG_00862</source><translation>Auto (per rutenettstørrelse)</translation></message><message><source>LNG_00863</source><translation>Hovedstrøm</translation></message><message><source>LNG_00864</source><translation>Understrøm</translation></message><message><source>LNG_00878</source><translation>Oppsett</translation></message><message><source>LNG_00879</source><translation>Program</translation></message><message><source>LNG_00880</source><translation>Fullskjerm</translation></message><message><source>LNG_00881</source><translation>Sjekk oppdateringer</translation></message><message><source>LNG_00882</source><translation>Start på nytt</translation></message><message><source>LNG_00883</source><translation>Vil du starte KVision på nytt?</translation></message><message><source>LNG_00884</source><translation>Forbindelsen mistet</translation></message><message><source>LNG_00885</source><translation>Oppdatering tilgjengelig: %1</translation></message><message><source>LNG_00893</source><translation>Lås opp egendefinert oppdateringskanal</translation></message><message><source>LNG_00894</source><translation>Standard: Arkanista/KVision. Godtar eier/repo eller en full https:// URL til version.json.</translation></message><message><source>LNG_00895</source><translation>Spare</translation></message><message><source>LNG_00896</source><translation>Misligholde</translation></message><message><source>LNG_00897</source><translation>Oppdater kanalen lagret.</translation></message><message><source>LNG_00898</source><translation>Ugyldig format (bruk eier/repo eller https://...).</translation></message><message><source>LNG_00912</source><translation>Live rutenett forhåndsvisning</translation></message><message><source>LNG_00913</source><translation>Flytende</translation></message><message><source>LNG_00914</source><translation>Strømmen er aktiv og flytende</translation></message><message><source>LNG_00915</source><translation>Kobler til …</translation></message><message><source>LNG_00916</source><translation>Frakoblet / feil</translation></message><message><source>LNG_00917</source><translation>Pause</translation></message><message><source>LNG_00918</source><translation>Tomt spor</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>Lås rutenettalternativer</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>Lås opp rutenettalternativer</translation>
+        </message>
+        <message>
+            <source>LNG_00656</source>
+            <translation>Søk kamera</translation>
+        </message>
+        <message>
+            <source>LNG_00309</source>
+            <translation>Tilgjengelig versjon: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>Global Camera Stream</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>Auto (per rutenettstørrelse)</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>Hovedstrøm</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>Understrøm</translation>
+        </message>
+        <message>
+            <source>LNG_00878</source>
+            <translation>Oppsett</translation>
+        </message>
+        <message>
+            <source>LNG_00879</source>
+            <translation>Program</translation>
+        </message>
+        <message>
+            <source>LNG_00880</source>
+            <translation>Fullskjerm</translation>
+        </message>
+        <message>
+            <source>LNG_00881</source>
+            <translation>Sjekk oppdateringer</translation>
+        </message>
+        <message>
+            <source>LNG_00882</source>
+            <translation>Start på nytt</translation>
+        </message>
+        <message>
+            <source>LNG_00883</source>
+            <translation>Vil du starte KVision på nytt?</translation>
+        </message>
+        <message>
+            <source>LNG_00884</source>
+            <translation>Forbindelsen mistet</translation>
+        </message>
+        <message>
+            <source>LNG_00885</source>
+            <translation>Oppdatering tilgjengelig: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>Lås opp egendefinert oppdateringskanal</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>Standard: Arkanista/KVision. Godtar eier/repo eller en full https:// URL til version.json.</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>Spare</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>Misligholde</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>Oppdater kanalen lagret.</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>Ugyldig format (bruk eier/repo eller https://...).</translation>
+        </message>
+        <message>
+            <source>LNG_00912</source>
+            <translation>Live rutenett forhåndsvisning</translation>
+        </message>
+        <message>
+            <source>LNG_00913</source>
+            <translation>Flytende</translation>
+        </message>
+        <message>
+            <source>LNG_00914</source>
+            <translation>Strømmen er aktiv og flytende</translation>
+        </message>
+        <message>
+            <source>LNG_00915</source>
+            <translation>Kobler til …</translation>
+        </message>
+        <message>
+            <source>LNG_00916</source>
+            <translation>Frakoblet / feil</translation>
+        </message>
+        <message>
+            <source>LNG_00917</source>
+            <translation>Pause</translation>
+        </message>
+        <message>
+            <source>LNG_00918</source>
+            <translation>Tomt spor</translation>
+        </message>
+        <message>
+            <source>LNG_00926</source>
+            <translation>Live video er med vilje utelatt for å spare CPU, GPU og nettverksressurser.</translation>
+        </message>
+        <message>
+            <source>LNG_00927</source>
+            <translation>Ta bilder for å se</translation>
+        </message>
+        <message>
+            <source>LNG_00928</source>
+            <translation>Tar opp ...</translation>
+        </message>
+        <message>
+            <source>LNG_00929</source>
+            <translation>Tydelige rammer</translation>
+        </message>
+        <message>
+            <source>LNG_00299</source>
+            <translation>Oppsett og rutenettverktøy</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>Ser etter oppdateringer...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>Du bruker den nyeste versjonen.</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>Kunne ikke se etter oppdateringer.</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>Lukke</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>Total</translation>
+        </message>
+    </context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -4434,7 +4994,7 @@
             <source>LNG_00537</source>
             <translation>Språk og lokalisering: Komplett flerspråklig støtte for nye portalternativer.</translation>
         </message>
-            <message>
+        <message>
             <source>LNG_00538</source>
             <translation>RTSP-transport per NVR: Alternativ for å velge RTSP-transportprotokoll (Auto/TCP/UDP) per opptaker for bedre WAN/NAT-kompatibilitet.</translation>
         </message>
@@ -4442,7 +5002,741 @@
             <source>LNG_00539</source>
             <translation>UI-synkronisering: Dialogen for visningsinnstillinger gjenspeiler nå opptakerspesifikke RTSP-transportoverstyringer.</translation>
         </message>
-<message><source>LNG_00540</source><translation>Forenklede interne URI-er: Ryddet opp i interne hikvision://-URI-er ved å fjerne unødvendige port- og påloggingsparametere.</translation></message><message><source>LNG_00541</source><translation>Håndtering av egendefinerte porter: Rettet søk etter HTTP ISAPI-opptak på egendefinerte porter.</translation></message><message><source>LNG_00542</source><translation>URI-migrering: Lagt til automatisk oppstartsmigrering for å rydde opp i gamle lagrede hikvision://-URI-er og fjerne påloggingsinformasjon og porter fra grensesnittet.</translation></message><message><source>LNG_00543</source><translation>Diagnostiske logger: Lagt til et alternativ i innstillingene for å skrive omfattende FFmpeg- og QML-diagnoselogger til kvision_diagnostic.log.</translation></message><message><source>LNG_00544</source><translation>Feilretting for direktesending på egendefinerte porter: Rettet direkteavspilling ved bruk av egendefinerte HTTP/RTSP-porter, lagt til reaktive visningsoppdateringer og riktig URL-koding av påloggingsinformasjon.</translation></message><message><source>LNG_00545</source><translation>ISAPI-oppdagelsesarkitektur: Omgjort kameraoppdagelse for uavhengig skanning av IP-proxy, analoge og strømmekanaler med automatisk Digest/Basic-forhandling.</translation></message><message><source>LNG_00546</source><translation>Konsollminnerapportering: Logger nøyaktig mengde RAM som returneres til systemkjernen etter hver periodiske minnefrigjøring.</translation></message><message><source>LNG_00547</source><translation>Revidering av kinesisk (zh_CN) oversettelse: Alle kinesiske grensesnittmeldinger er skrevet om med korrekt videoovervåkningsterminologi (PR #6 av @kunxiang1).</translation></message><message><source>LNG_00548</source><translation>Ubuntu/Debian-installasjon og feilsøking: Lagt til automatisk installasjonsskript (tools/install_ubuntu.sh) og RTSP/QtMultimedia-feilsøkingsveiledning i alle 22 manualer.</translation></message><message><source>LNG_00549</source><translation>Generer fulle diagnostiske logger (krever omstart)</translation></message><message><source>LNG_00550</source><translation>Stabilitets- og strømfeilrettinger: Automatisk tilbakefall til programvaredekoding ved feil på maskinvareakselerasjon, rettet Auto/Sub-strømbytte for hikvision://-kanaler uten sekundær URL, lokalisert valg for diagnostiske logger, bevaring av kritiske QML-oppstartsfeil på stderr og eksplisitt C++17 AVDictionary-deletertyping.</translation></message><message><source>LNG_00551</source><translation>Import/eksport</translation></message><message><source>LNG_00552</source><translation>Sikkerhetskopier og overfør opptakere, kameraoppsett og applikasjonsinnstillinger sømløst mellom Linux og Windows.</translation></message><message><source>LNG_00553</source><translation>Eksporter konfigurasjon</translation></message><message><source>LNG_00554</source><translation>Lagre gjeldende innstillinger (opptakere, kameraoppsett, preferanser) til en konfigurasjonsfil som er kompatibel med både Linux og Windows.</translation></message><message><source>LNG_00555</source><translation>Eksporter innstillinger til fil...</translation></message><message><source>LNG_00556</source><translation>Importer konfigurasjon</translation></message><message><source>LNG_00557</source><translation>Last inn innstillinger fra en konfigurasjonsfil (.conf / .ini). Øyeblikks- og videoopptaksbaner tilpasses automatisk til gjeldende operativsystem.</translation></message><message><source>LNG_00558</source><translation>Importer innstillinger fra fil...</translation></message><message><source>LNG_00559</source><translation>Aktiv konfigurasjonsfil</translation></message><message><source>LNG_00560</source><translation>Åpne konfigurasjonsmappen</translation></message><message><source>LNG_00561</source><translation>Innstillinger ble eksportert til: %1</translation></message><message><source>LNG_00562</source><translation>Innstillinger ble importert fra: %1</translation></message><message><source>LNG_00563</source><translation>Det oppstod en feil under lesing eller skriving av konfigurasjonsfilen.</translation></message><message><source>LNG_00564</source><translation>Lagt til støtte for å bygge applikasjonen for 64-bits Windows (PR #7, @kunxiang1). Den nye import- og eksportfanen for konfigurasjon overfører konfigurasjonsfiler mellom Linux og Windows og justerer banene automatisk (.conf / .ini). På Windows lagres konfigurasjonen i INI-format (%APPDATA%\KVision\KVision.ini). Rettet den ledende skråstreken i banene til øyeblikksbilde- og videomappene på Windows.</translation></message><message><source>LNG_00565</source><translation>Feilretting for arkivnedlasting og MP4-konvertering: Løste konverteringsfeil fra .pspart til .mp4 på Windows ved å inkludere ffmpeg.exe, legge til en 3-trinns konverteringspipeline (ffmpeg CLI med AAC, nytt forsøk uten lyd -an og innebygd libavformat-remukser), direkte NTFS-filstørrelseslesing og ryddig avslutning før SDK-tidsavbrudd.</translation></message><message><source>LNG_00566</source><translation>Feilretting for mappevisning ved øyeblikksbilder: Fikset «Bla gjennom»-knappen i dialogen for raskt øyeblikksbilde (SnapshotSavedDialog) og i nedlastings-/innstillingsvisninger på Windows via Context.openLocalFolder() med explorer.exe-reserve.</translation></message><message><source>LNG_00567</source><translation>Windows-programikon (.exe) og visuell finpuss: Bygde inn ikonet (kvision.ico) og versjonsmetadata (kvision.rc) direkte i kvision.exe, og forbedret det mørke Compact-temaet for CheckBox-avkrysningsbokser.</translation></message><message><source>LNG_00568</source><translation>Rettet systemstatistikkpanelet i Windows: la til innebygd Win32 CPU- og RAM-overvåking, registrering av underprosesser via Toolhelp32, GPU- og VRAM-overvåking via nvml.dll og universelle Windows PDH-tellere (NVIDIA, AMD, Intel) samt stabilisert nettverksmåling (Mbps).</translation></message><message><source>LNG_00582</source><translation>Modus «Ekstern opptaker (WAN / NAT)» og portkontroll: Lagt til innebygd TCP-porttester (SDK, RTSP, HTTP) og WAN/NAT-optimaliseringsprofil per opptaker (utvidede FFmpeg-buffere og tidsavbrudd, automatisk TCP, understrøm i rutenett med bytte til Main ved forstørring, trinnvis kamerastart og eksponentiell gjenoppkobling) samt OSD-varsel ved utilgjengelig RTSP-port.</translation></message><message><source>LNG_00583</source><translation>Feilrettinger for kamerasøk og ekstern strømming (Issue #9): Rettet søk etter analoge (BNC/koaks) og IP-kanaler på hybride DVR-er og NVR-er når HTTP-porten er stengt (nøyaktig RTSP-kanaltilordning, OSD-kameranavn via SDK og arkivsøk via SDK NET_DVR_FindFile_V40), erstattet ekstern curl med innebygd Qt-nettverk, løste FFmpeg 4.x/5.0+ timeout/stimeout-konflikter, la til MakeKeyFrameSub og rettet automatisk bytte fra Sub til Main.</translation></message><message><source>LNG_00584</source><translation>FFmpeg-parametere styres automatisk av modusen «Ekstern opptaker (WAN / NAT)».</translation></message><message><source>LNG_00587</source><translation>Høyde for aktiveringssone på øverste bjelke (px)</translation></message><message><source>LNG_00585</source><translation>Dynamisk linjebryting av visninger i topplinjen: Topplinjen er bygget om slik at visnings- og opptakerknapper dynamisk brytes over flere rader (Flow-oppsett) etter vindusbredde og navnelengde, med vertikal kant, ensartede avrundede hjørner og pekersporing på vindusnivå for stabil automatisk skjuling.</translation></message><message><source>LNG_00586</source><translation>Vertikale rullefelt med høy kontrast: Lagt til et tydelig vertikalt rullefelt i opptakerlisten i NVR-statusdialogen, og fikset plassering og synlighet for vertikale rullefelt i alle innstillingsfaner i sidepanelet med tydelige kanter og cyan-fremheving.</translation></message><message><source>LNG_00590</source><translation>Utholdenhetstid for topplinjen (ms)</translation></message><message><source>LNG_00591</source><translation>Aktiver sammenslåing og deling av visningsporter</translation></message><message><source>LNG_00595</source><translation>Topplinjeutvidelse og automatisk skjuljustering: Byttet ut rutenettlåsebryteren med en kompakt chevron-utvider med dynamiske låse-/opplåsningsverktøytips, arrangerte rutenettstørrelsesknapper i en 3x3-matrise inne i en 4-raders fremspring med alternativknappen i rad 1, høyrejusterte forhåndsinnstilte visningsknapper, og lagt til standard konfigurerbar topplinje for utløser- og utløsersone (deplay) 500 ms) synkronisert live på tvers av vinduer.</translation></message><message><source>LNG_00596</source><translation>Vedvarende sammenslåtte visningsporter og kontekstmeny flette/delte: Bevarte sammenslåtte visningsportspenn (savedColumnSpan/savedRowSpan) ved veksling mellom større og mindre rutenett (f.eks. 4x4 -&gt; 2x2 -&gt; 4x4), fikset en endringsstørrelsestildelings-segfeil i ViewportsLayout-støtte for merclick2 med direktemeny-støtte for merc-klikk2 (ergonomisk meny2) cyan celle forhåndsvisning og smart kantforankring) og splitting med ett klikk, pluss en innstillingsbryter for å aktivere/deaktivere den.</translation></message><message><source>LNG_00597</source><translation>Lokaliseringskontekster og automatisering av tagutgivelse: Oppgradert translate_ts.py for automatisk å plassere oversettelsesnøkler i deres eksakte QML-kontekster, flyttet nylige nøkler (LNG_00585–LNG_00594) på ​​tvers av alle 23 språk, og enhetlige arbeidsflyter for tagutgivelser, slik at v*-utgivelser venter på at Debian/Ubuntu, AppImage publiserer alle og Windows-elementer.</translation></message><message><source>LNG_00598</source><translation>Umiddelbar innstillingsutholdenhet: Løste en løpstilstand mellom QML-innstillinger (500 ms timer) og opplasting av konfigurasjonsfilovervåker som kunne tilbakestille "Deaktiver viewport-zoomanimasjon" og andre avkrysningsboksalternativer tilbake til sin forrige disktilstand; vedvarte alle sidefelt-avmerkingsbokser og lockGridSize umiddelbart via Context.writeSetting(), gjenopprettet reaktive CheckBox-bindinger og tømte innstillinger ved applikasjonsavslutning.</translation></message><message><source>LNG_00599</source><translation>Russisk lokalisering (PR #10): Lagt til russisk UI-oversettelseskatalog (Русский (ИИ)) bidro i PR #10 av @demon-5656, registrerte den i Context, SideBar og translate_ts.py, og oversatte alle 30 nyere post-PR-strenger (LNG_00505–LNG_08_0).</translation></message><message><source>LNG_00600</source><translation>Layoutgrupper</translation></message><message><source>LNG_00621</source><translation>Gjennomsiktig bakgrunn i topplinjen</translation></message><message><source>LNG_00622</source><translation>0 % = ugjennomsiktig bakgrunn, 100 % = helt gjennomsiktig</translation></message><message><source>LNG_00635</source><translation>Vis grupper og sammenleggbare topplinjebokser: Lagt til en Layout Groups-fane for å gruppere egendefinerte visninger, NVR-visninger og NVR-rutenett i innrammede dokkingbokser med et nettverksikon, vedvarende tomme grupper til de er slettet, aktivvisningsundertekster på kollapsede gruppeknapper, tittellinje Pin-veksler synkronisert med 'Skjulet som standard', auto-kollaps utenfor eller skjul linjen i toppen av linjen, linjeskiftskillere.</translation></message><message><source>LNG_00636</source><translation>Dra-og-slipp-omorganisering uten strømavbrudd: Lagt til direkte dra-og-slipp-omorganisering på tvers av forhåndsinnstillinger og layoutgrupper (topplinje-hovedsekvens, grupperekkefølge og gruppemedlemmer) pluss "Vis også som ugruppert" veksler samtidig som aktive live kamerastrømmer kjører rent og synkroniseres på tvers av tilleggsvinduer.</translation></message><message><source>LNG_00637</source><translation>Topplinje-gjennomsiktighet og innstillinger / NVR-kameraliste UI Polsk: Lagt til en direkte topplinje-bakgrunnsgjennomsiktighet (0%-100%)-glidebryter synkronisert på tvers av vinduer, en direkte "Lagre endringer"-handling i NVR-redigering uten obligatorisk gjenoppdagelse, enhetlige hjørneradier på tvers av alle Innstillinger-faner og NVR-kameralistevinduet (inkludert tile-vektor-knapper og generator), Se dokumentasjon for grupper.</translation></message><message><source>LNG_00638</source><translation>Ressurs- og stabilitetsverifisering: Revidert dynamisk gruppeutvidelse/-kollaps, vis omorganisering og NVR-redigeringsbaner for å sikre riktig sammenslåing av spillere og null minnevekst.</translation></message><message><source>LNG_00641</source><translation>Reparasjon av oppstartsvisning og skjulte visninger: Gjenoppretter alltid den siste aktive visningen ved oppstart uten å overskrive lagret valg, forhindrer strengt aktivering eller forslag til skjulte visninger (faller tilbake til den første synlige visningen eller ingen hvis alle er skjult), og bytter til oppdateringsversjon (v2.7.10).</translation></message><message><source>LNG_00643</source><translation>Aktiver "Legg til kamera" i kontekstmenyen</translation></message><message><source>LNG_00649</source><translation>NVR-opptaker Dra-og-slipp-omorganisering, Legg til kamerakontekstmeny og satsvis oppsettvalg: Lagt til animert dra-og-slipp-omorganisering for NVR-opptakere i Innstillinger med direkte push-apart-avstand, synkronisert med visningsportens høyreklikk på 'Legg til kamera'-undermenyen. Lagt til multivalg for kameranett og batch-tilføyelse til aktive oppsett med prioritet for tomme spor, automatisk generering av miniatyrbilder med fremdriftsmerker for live-fremdrift, opprydding i gjennomgripende sletting av opptaker, og løste NVR-innstillinger-utholdenhetsløp og oppretting av duplikatoppsett.</translation></message><message><source>LNG_00650</source><translation>Clean Install Startup Crash &amp; Portability Fix: Rettet en uendelig konfigurasjonssynkroniseringsrekursjonskrasj (SIGSEGV) på ferske installasjoner uten en eksisterende konfigurasjonsfil ved å utsette configFileChanged-varslinger og vedvarende AV-formatmigrasjonsflagg før skriving av alternativer, og fjernet den ubrukte libavenhetsavhengigheten slik at AppI Linux-distribusjonen kjører minimalt med Linuxlibmage-miljøet uten å kjøre rent.</translation></message><message><source>LNG_00651</source><translation>AppImage: Fixed RTSP SHA-256 Digest-autentisering med Hikvision NVR-er (401 Uautorisert)</translation></message><message><source>LNG_00652</source><translation>Rettet manglende, blandede språk og ødelagte plassholderoversettelsesoppføringer på tvers av alle 23 språkkatalogene</translation></message><message><source>LNG_00653</source><translation>Brukergrensesnitt</translation></message><message><source>LNG_00654</source><translation>Skriftstørrelse for Viewport info-merke</translation></message><message><source>LNG_00666</source><translation>Lagt til hurtigkamerasøk (Ctrl+F / Ctrl+S) fra den øverste linjen og visningsportens kontekstmeny, som viser miniatyrbilder, tilordnede visninger og handlinger for å markere på layout, spille av i 1x1-arkiv eller tilordne til den valgte visningsporten.</translation></message><message><source>LNG_00667</source><translation>Lagt til en fargevelger i Layouts for å tilpasse fargen på layoutknappene på topplinjen, i Layout Groups og i kameraets søkeresultater.</translation></message><message><source>LNG_00668</source><translation>Flyttet innstillinger for kontekstmeny og brukergrensesnitt til en dedikert underfane for brukergrensesnitt under Innstillinger, la til en konfigurerbar skriftstørrelse for Viewport info-merke (1-72 px), og enhetlige skriftstørrelser for alternativetiketter.</translation></message><message><source>LNG_00669</source><translation>Oppdaterte arkivvinduets topplinje for å respektere bakgrunnsgjennomsiktighet, moderniserte arkivkameralisten +-knappen og la til ikoner til alle visningsportens kontekstmenyelementer.</translation></message><message><source>LNG_00670</source><translation>Disse visningene har begrenset funksjonalitet og er ment for å legge til vilkårlige kameraer direkte via ONVIF/RTSP eller individuelle ONVIF/RTSP-kanaler fra andre typer opptakere.</translation></message><message><source>LNG_00671</source><translation>Disse layoutene er standardnettene fra Hikvision NVR-opptakere.</translation></message><message><source>LNG_00672</source><translation>ANBEFALT</translation></message><message><source>LNG_00673</source><translation>Dette er brukerbygde visninger sammensatt av tilgjengelige konfigurerte kameraer fra forskjellige NVR-opptakere.</translation></message><message><source>LNG_00675</source><translation>Aktiver alternativet "Gi nytt navn".</translation></message><message><source>LNG_00679</source><translation>Gi nytt navn til kameraer fra Live View: Lagt til et Gi nytt navn til kameraets høyreklikk-meny (for Hikvision-kameraer) med en ren popup-dialogboks og en bryter i Innstillinger for kontekstmeny.</translation></message><message><source>LNG_00680</source><translation>Tydeligere deaktiverte menyalternativer: Forbedret viewport-høyreklikkmenyen slik at utilgjengelige alternativer forblir tydelig lesbare i en nedtonet grå nyanse og enhetlige hover-høydelysfarger.</translation></message><message><source>LNG_00681</source><translation>Forbedret oppsettorganisering: Flyttet oppsettgrupper til en underfane under Layouter og plasserte NVR-visningsoppsett (rutenettvisninger) øverst på Layoutsiden.</translation></message><message><source>LNG_00682</source><translation>Oversatt kameratellingsetikett: Lokaliserte kameratellingsetiketten i undermenyen Legg til kamera på tvers av alle støttede språk.</translation></message><message><source>LNG_00683</source><translation>Konsekvente dialogbunntekster og adaptive knapper: Samlede bunntekstlinjer og adaptive knappebredder på tvers av dialogboksene Gi nytt navn til kamera, visningsportinnstillinger, NVR-status og Lagrede øyeblikksbilde, la til opptakernavnet til Gi nytt navn til kamera og gjorde Tilbakestill forhåndsvisning før du bekreftet.</translation></message><message><source>LNG_00684</source><translation>Lagring av pålitelige innstillinger: Rettet et problem der alternativer som Deaktiver lydhåndtering fullstendig og Deaktiver zoom-animasjon i visningsporten kunne tilbakestilles etter lukking av tilleggsvinduer eller oppdatering. Innstillinger endret i et hvilket som helst vindu forblir nå lagret og synkronisert.</translation></message><message><source>LNG_00685</source><translation>Stabilitet for generering av miniatyrbilder: Fikset et krasj (spesielt på Windows) ved generering av kameraminiatyrbilder mens live view kjører i bakgrunnen.</translation></message><message><source>LNG_00686</source><translation>Clean App Startup: Hindret panelvinduet fra å åpne tomt ved oppstart før hovedvinduet er ferdig lastet etter en krasj.</translation></message><message><source>LNG_00687</source><translation>Arkivavspilling Crash Fix: Tidligere kunne ødelagte eller uvanlig store rammer fra NVR-dekoderen flyte over minne og krasje arkivavspilling. Nå er dimensjoner og bufferstørrelser strengt verifisert før kopiering av rammer.</translation></message><message><source>LNG_00688</source><translation>Arkivøkter med flere kameraer: Tidligere kunne åpning av flere arkivkameraer fra én opptaker duplisere pålogginger eller koble fra andre vinduer ved feil. Nå deler samtidige pålogginger én økt rent og feil er isolert.</translation></message><message><source>LNG_00689</source><translation>Umiddelbare legitimasjonsendringer: Tidligere fortsatte endring av et brukernavn eller passord for en opptaker ved å gjenbruke den gamle økten som ble bufret av IP/port til omstart. Nå kontrolleres legitimasjonen også, så endringer gjelder umiddelbart.</translation></message><message><source>LNG_00690</source><translation>Opptak av eksportfeilkontroller: Tidligere kunne deler av filer over 4 KB etter en nettverks-/SDK-feil bli merket som vellykkede MP4-nedlastinger. Nå fjerner feil ufullstendige filer på riktig måte, venter på oppstart av SDK og validerer søkedatoer.</translation></message><message><source>LNG_00691</source><translation>Vindusgrense på Windows og egendefinerte konfigurasjoner: Tidligere fungerte ikke grensen for ekstravinduer på Windows (/proc var kun for Linux) og tilpassede -c-konfigurasjoner ble ignorert ved oppstart. Nå tverrplattformlåser håndhever grensen overalt og -c respekteres.</translation></message><message><source>LNG_00692</source><translation>Jevnere arkivkontroller og statusbanner: Tidligere kunne rask arkivstart med flere kameraer blinke kort rødt. Ingen opptaksadvarsel og FPS/avspillingstilstand hadde trådløp. Nå er tilstandsoppdateringer atomære og oppstart av avspilling blinker ikke lenger rødt.</translation></message><message><source>LNG_00693</source><translation>Lavere inaktiv CPU-bruk i Live View: Tidligere merket en skjult gammel mock-spiller ved 25 Hz på hver kamerabrikke. Nå laster den bare når den er eksplisitt aktivert og stopper tidtakeren når den er skjult.</translation></message><message><source>LNG_00694</source><translation>Flatpak &amp; RPM Linux-fikser: Rettet biblioteksøkestier (INSTALL_RPATH) for Hikvision SDK i Flatpak og RPM-pakker, og buntet FFmpeg 9.1 inne i Flatpak for H.265 (HEVC)-avspilling og SHA-256 RTSP Digest-autentisering.</translation></message><message><source>LNG_00695</source><translation>Se etter oppdateringer automatisk</translation></message><message><source>LNG_00696</source><translation>Se etter oppdateringer</translation></message><message><source>LNG_00697</source><translation>Ser etter oppdateringer...</translation></message><message><source>LNG_00698</source><translation>Du bruker den nyeste versjonen.</translation></message><message><source>LNG_00699</source><translation>Kunne ikke se etter oppdateringer.</translation></message><message><source>LNG_00700</source><translation>Demp pulserende oppdateringsglødeindikator</translation></message><message><source>LNG_00701</source><translation>Importer konfigurasjon — lagringsbaner</translation></message><message><source>LNG_00702</source><translation>Velg hvor øyeblikksbilder og eksporterte videoer skal lagres på denne datamaskinen:</translation></message><message><source>LNG_00703</source><translation>Snapshotsmappe (bilder):</translation></message><message><source>LNG_00704</source><translation>Opptaksmappe (videoer):</translation></message><message><source>LNG_00705</source><translation>Bla gjennom...</translation></message><message><source>LNG_00706</source><translation>Hold deg oppdatert</translation></message><message><source>LNG_00707</source><translation>Systemstandarder</translation></message><message><source>LNG_00708</source><translation>I importert fil: %1 (justert for dette systemet)</translation></message><message><source>LNG_00709</source><translation>I importert fil: %1</translation></message><message><source>LNG_00710</source><translation>Import</translation></message><message><source>LNG_00711</source><translation>Kansellere</translation></message><message><source>LNG_00712</source><translation>Forbedrede oppdateringsvarsler: Oppdateringssjekker bruker nå en statisk versjon.json-utgivelsesfil (med eldre API-reserve) og kjøres hver 12. time i hovedvinduet, med en grønn pulserende glød på Alternativer-knappen og øverste kant, pluss innstillinger for å sjekke manuelt, veksle mellom automatiske kontroller eller dempe gløden.</translation></message><message><source>LNG_00713</source><translation>Visuelle forbedringer på topplinjen: Redesignet Arkiv-knappen med en moderne mørk stil og videohistorieavspillingsikon, og erstattet utropstegnet på NVR-feilindikatoren med en større flat SVG-varseltrekant.</translation></message><message><source>LNG_00714</source><translation>Lagringsbanebekreftelse ved konfigurasjonsimport: Import av en konfigurasjonsfil åpner nå en modal dialog for å bekrefte eller velge øyeblikksbilde- og videomapper, og automatisk oppdage inkompatible baner fra et annet operativsystem, brukerkonto eller manglende stasjon.</translation></message><message><source>LNG_00715</source><translation>Options Panel Cleanup: Omdøpte den interne SideBar-modulen til OptionsPanel, fjernet eldre sidebarrester og oppdaterte Options-verktøytipset samtidig som eksisterende brukerinnstillinger var fullstendig kompatible.</translation></message><message><source>LNG_00716</source><translation>NixOS / Nix Flakes &amp; KVision VMS-merkevarebygging: Lagt til bekreftet Nix Flakes-støtte for NixOS (x86_64-linux) og oppdatert brukervendt applikasjonsmerking til KVision VMS.</translation></message><message><source>LNG_00717</source><translation>Isolert demomodus (--demo): Start KVision med eksempler på internettkameraer, forhåndskonfigurerte oppsett, miniatyrbilder og arkivavspilling i en midlertidig konfigurasjon uten å berøre dine lokale innstillinger.</translation></message><message><source>LNG_00718</source><translation>Flatpak &amp; Flathub-beredskap: Oppdaterte KDE-kjøretid til 5.15-25.08, la til AppStream-metadata og Flathub-manifest, byttet til fallback-x11, og hedret -DBUILD_TESTING=OFF i CMake.</translation></message><message><source>LNG_00719</source><translation>Miniatyrbanekonsistens: Hjelpevinduer løser nå kameraminiatyrbilder fra den aktive konfigurasjonskatalogen (-c / --demo) konsekvent.</translation></message><message><source>LNG_00720</source><translation>Full-Screen Exit Selection Fix: Forhindret utilsiktet valg av flere kameraer når du avslutter fullskjermvisning via dobbeltklikk, mens Shift+Click, Shift+Pil og rutenettvalg fungerer normalt.</translation></message><message><source>LNG_00721</source><translation>Live View Dra og slipp: Dra en hvilken som helst kamerabrikke til et annet spor for å bytte posisjoner, eller slipp kameraer direkte fra opptaker- og kamerasøk-vinduene.</translation></message><message><source>LNG_00722</source><translation>Arkiver Dra og slipp: Dra kameraer fra arkivsidepanelet til en hvilken som helst spillerspor, eller dra mellom sporene for å bytte og omorganisere visninger.</translation></message><message><source>LNG_00723</source><translation>Mykere avspilling av flere kameraer: Hvis du legger til et nytt kamera i arkivavspillingsrutenettet, avbrytes eller lastes ikke lenger inn kameraer som allerede spiller.</translation></message><message><source>LNG_00724</source><translation>Oppstartsretting for avspilling: Løste et problem der visse Hikvision-kameraopptak kunne sette seg fast ved lasting i arkivavspillingsvinduet.</translation></message><message><source>LNG_00726</source><translation>Feilmelding ved sletting av arkivpålogging: Når SDK-pålogging til en opptaker mislykkes eller opptaksdetaljer ikke kan lastes, viser arkivspilleren en klar advarselsmelding.</translation></message><message><source>LNG_00735</source><translation>Språk</translation></message><message><source>LNG_00740</source><translation>Klassiske tidslinjemarkører for bevegelsesdeteksjon: Lagt til en tynn neon-gul linje over opptaksfeltene i arkivavspilling og hurtigavspilling for alle Hikvision NVR-opptaksmoduser, med rask forhåndskontroll av kanaler og en tidslinjebryterknapp.</translation></message><message><source>LNG_00741</source><translation>Arkiver sidefeltmerker: Kamerafliser viser nå et gult bevegelsesmerke når klassisk bevegelsesdeteksjon er aktiv, og sammenleggbare opptakerhoder viser et oppbevaringsmerke med den tidligste opptaksdatoen når du peker.</translation></message><message><source>LNG_00742</source><translation>Flerkamerafargekoding og kalenderprikker: Lastede arkivvisningsporter bruker 1 px fargekanter som matcher tidslinjelinjene, kalenderen viser fargede prikker per kamera i dager med opptak, og kalenderoverskriften viser hvert kameras oppbevaringsalder.</translation></message><message><source>LNG_00743</source><translation>Redesignet nedlastingsdialog for opptak: Gjenoppbygget eksportvinduet med enhetlige mørke, avrundede seksjoner, forhåndsinnstillinger for rask varighet (+15m, +30m, +1t, +2t), et direktevarighetsmerke, justerte banefelt og konsekvente knapper.</translation></message><message><source>LNG_00744</source><translation>Raskere tidslinjeinnlasting og midnattpanorering: Akselerert månedlig kalender- og segmentinnlasting (ISAPI dailyDistribution, SDK MRD, hurtigsøk) og fast panorering med flere kameraer over midnatt (00:00) med jevne avviste oppdateringer.</translation></message><message><source>LNG_00745</source><translation>Hurtigavspilling Lukk Høydepunkt: Lagt til et rødt pillehøydepunkt med høy kontrast til Hurtigavspillingslukkeknappen slik at det forblir godt synlig over mørke eller lyse videoscener.</translation></message><message><source>LNG_00746</source><translation>Fremtredende språkinnstillinger og engelsk fallback: Flyttet språkvelgeren til sin egen toppnivåseksjon i brukergrensesnittinnstillinger, forbedret OS-språkdeteksjon og la til en permanent per-tast engelsk reserve.</translation></message><message><source>LNG_00747</source><translation>Hurtigavspilling Nylig opptaksretting: Utvidet opptakssøkevinduet for hurtigavspilling (-6t til +2t) slik at Hikvision NVR-er alltid returnerer aktive multi-timers kontinuerlige opptaksbiter og autojusterer avspilling selv når NVR-klokken henger etter PC-en.</translation></message><message><source>LNG_00748</source><translation>ISAPI Local Timezone Search Fix: Byttet Hikvision ISAPI-opptak og tidsstempler for bevegelsessøk fra UTC til lokal veggklokketid for å matche NVR-semantikk på tvers av alle tidssoner.</translation></message><message><source>LNG_00749</source><translation>Automatisk NVR Clock Drift Compensation: Detekterer automatisk hver opptakers klokkeforskyvning (SDK/ISAPI) slik at opptaks- og bevegelsestidslinjelinjer i både hurtigavspilling og arkiv tilpasses gjeldende PC-tid, mens avspillingssøk og nedlasting oversetter tidsstempler tilbake til NVR-klokken.</translation></message><message><source>LNG_00750</source><translation>Hurtigavspillingsstartforskyvning: Hurtigavspilling følger nå det konfigurerte alternativet "Start avspilling med sekunder" (klemt til 30-minutters strekvindu) i stedet for å bruke en hardkodet 60-sekunders forskyvning.</translation></message><message><source>LNG_00752</source><translation>Sett direktevisning av store rutenett på pause mens Arkivavspilling er åpen</translation></message><message><source>LNG_00753</source><translation>Minimum antall aktive kameraer i rutenettet</translation></message><message><source>LNG_00755</source><translation>Arkiver tidslinjespillehode Dra og TT:mm tidshopp: Dra det røde spillehodet direkte på arkivtidslinjen (med horisontal endring av størrelsesmarkør og midnattskryss) eller skriv inn en TT:mm-tid i verktøylinjen for å hoppe umiddelbart.</translation></message><message><source>LNG_00756</source><translation>Pause Live View for store rutenett under arkivavspilling: Lagt til et alternativ for generelle innstillinger (med konfigurerbar terskel for aktivt kamera 1-64, standard 24) som pauser direkte kamerastrømmer og viser et pauseoverlegg mens arkivavspilling er åpen.</translation></message><message><source>LNG_00757</source><translation>Raskere arkivdekoding og lavere inaktiv CPU-bruk: Byttet arkiv YV12-til-BGRA-konvertering til SIMD-akselerert libswscale, forhåndsoppvarmet PlayM4 under SDK-initialisering, og redusert inaktiv systemstatistikk polling fra 1 s til 10 s.</translation></message><message><source>LNG_00758</source><translation>Tidsavbruddsvakt for innledende arkivsøk: Lagt til en 6-sekunders fallback-timer slik at den innledende arkivavspillingsjusteringen ikke stopper når et NVR-klokkeforskyvningssvar blir forsinket eller tapt.</translation></message><message><source>LNG_00759</source><translation>Forenklet kinesisk Windows Installer: Lagt til støtte for forenklet kinesisk språk (ChineseSimplified.isl) til installasjonsprogrammet for Windows Inno Setup.</translation></message><message><source>LNG_00768</source><translation>Deaktiver inaktive NVR/DVR-kanaler (#18): Lagt til per-kanal og bulkaktivering/deaktivering av kontroller i opptakskameravinduet. Deaktiverte kanaler forblir skjult fra arkivavspilling (hoppe over oppbevaring og bevegelsesskanninger), kamerasøk, generering av miniatyrbilder og forhåndsinnstilte rutenett for NVR.</translation></message><message><source>LNG_00769</source><translation>Raskere arkivfargeromkonvertering: Konfigurer kun libswscale-fargeromsdetaljer på nytt når SwsContext- eller videodimensjonene endres i stedet for å gjenta det på hvert bilde.</translation></message><message><source>LNG_00770</source><translation>Rengjør Hikvision SDK-bakgrunnstrådavslutning: Erstattet den frakoblede SDK-init-tråden med en sammenføybar tråd koblet sammen i ~HikvisionManager() og overordnet HikvisionManager til QApplication.</translation></message><message><source>LNG_00777</source><translation>PTZ Pan / Tilt / Zoom Control (#19): Lagt til full Hikvision PTZ-kontroll (8 retninger, hastighet 1-7, optisk zoom) med en responsiv, drabar D-pad på skjermen (dobbeltklikk for å tilbakestille) og feilsikker bevegelsesstopp.</translation></message><message><source>LNG_00778</source><translation>Tastatur PTZ og fokusfikser: Kontroller PTZ med piltaster i fullskjerm, 1x1-visning, eller når PTZ-puten er åpen (Esc lukker den), bruk enhetlig +/- optisk zoom (med tilbakekobling for kameraer med kun zoom), og nyt forbedret tastaturfokusoppbevaring.</translation></message><message><source>LNG_00779</source><translation>Automatisk PTZ-deteksjon og veksler per opptaker / per kamera: Undersøker automatisk PTZ-kapasitet per HTTP-port og skjuler kontroller på ikke-PTZ-kanaler, med raske PTZ-deaktiveringsbrytere i opptakerinnstillinger og opptakerkameraer pluss forstørrede kamerafliser og faste ikonstørrelsesforhold.</translation></message><message><source>LNG_00780</source><translation>Demomodus Virtual PTZ (--demo): Lagt til interaktiv virtuell panorering, tilt, diagonal, hastighet og zoomsimulering med en live telemetriavlesning over 6 utendørs demokanaler.</translation></message><message><source>LNG_00781</source><translation>Lukkknapp for PTZ Pad: Lagt til en lukkeknapp (x) i øverste høyre hjørne av PTZ-puten på skjermen, som speiler drahåndtaket. Den stopper enhver bevegelse, skjuler puten og returnerer tastaturfokus til visningsporten.</translation></message><message><source>LNG_00785</source><translation>Videotilpasning</translation></message><message><source>LNG_00786</source><translation>Fyll (beskjær)</translation></message><message><source>LNG_00787</source><translation>Fit (stenger)</translation></message><message><source>LNG_00788</source><translation>Strekke</translation></message><message><source>LNG_00789</source><translation>Kontrollerer hvordan live kamerafliser skaleres når kameraets sideforhold er forskjellig fra flisen. Fyll avlingens kanter uten forvrengning; Fit viser hele bildet med svarte søyler; Strekk fyller flisen ved å strekke bildet.</translation></message><message><source>LNG_00790</source><translation>Kamerastasjon</translation></message><message><source>LNG_00791</source><translation>Hindre datamaskinens hvilemodus mens KVision er åpen</translation></message><message><source>LNG_00792</source><translation>Forhindre skjermblanking og skjermsparer mens KVision er åpen</translation></message><message><source>LNG_00793</source><translation>Start KVision fullskjerm når jeg logger på</translation></message><message><source>LNG_00794</source><translation>Starter KVision automatisk i fullskjermmodus ved brukerpålogging.</translation></message><message><source>LNG_00808</source><translation>Midlertidig nedlastingsmappe</translation></message><message><source>LNG_00809</source><translation>Standard (destinasjonsmappe)</translation></message><message><source>LNG_00810</source><translation>Skikk</translation></message><message><source>LNG_00811</source><translation>Velg midlertidig nedlastingsmappe</translation></message><message><source>LNG_00812</source><translation>Lagrer mellomliggende .pspart-filer under nedlasting (inkludert on-the-fly dekryptering). Velg en rask lokal SSD/NVMe når du eksporterer til USB-stasjoner, nettverksdelinger eller skysynkroniserte mapper.</translation></message><message><source>LNG_00814</source><translation>Tillat endring av sideforhold for visningsporten</translation></message><message><source>LNG_00827</source><translation>Tilbakestill visningsporter</translation></message><message><source>LNG_00828</source><translation>Vil du tilbakestille manuelt overstyrte sideforholdsinnstillinger på alle visningsporter på tvers av alle oppsett (%1)? Innstillinger per kamera i opptakeralternativer forblir uendret.</translation></message><message><source>LNG_00829</source><translation>Ingen visningsporter har for øyeblikket en manuell sideforholdsoverstyring.</translation></message><message><source>LNG_00831</source><translation>Kontroller for videotilpasning/sideforhold (Behold sideforhold, Fyll/Beskjær, Strekk) globalt, per kamera (med bulkvalg) og per visningsport via høyreklikkmenyen og Layout &amp; Grid Tools, pluss en bekreftelsesbeskyttet Tilbakestill viewports-handling</translation></message><message><source>LNG_00832</source><translation>Hold systemet våkent og forhindre skjermblanking i generelle innstillinger (aktivert som standard, Windows og Linux/Flatpak), pluss automatisk start ved pålogging og start i fullskjermmodus</translation></message><message><source>LNG_00833</source><translation>Kryptert Hikvision-strømstøtte (BETA) via Stream Encryption Key (streamKey) i opptakerinnstillinger for live view, arkivavspilling, kameraminiatyrbilder og dekrypterte MP4-opptaksnedlastinger (ukrypterte opptakere forblir uendret)</translation></message><message><source>LNG_00834</source><translation>Egendefinert midlertidig mappealternativ (standard / egendefinert) for opptak av nedlastinger med automatisk fallback, pluss en ett-klikks Gjenopprett NVR-visningshandling i opptakerinnstillinger</translation></message><message><source>LNG_00835</source><translation>Redesignet Layout &amp; Grid Tools-vindu med riktig størrelse/rulling, aktiv layoutmerke, Split Selected Cell og støtte for ekstra vindu; Esc-til-lukk på innstillinger, opptakerkameraer og layout- og rutenettverktøy; fargede handlingsikoner og flimring av fast kameraflis</translation></message><message><source>LNG_00836</source><translation>Isolerte Hikvision SDK OpenSSL 1.1-biblioteker i en privat hik-openssl/-katalog på Linux for å forhindre TLS-konflikter, forbedret RTSP-miniatyrbildeavkoding med automatisk sub-stream fallback, og fast NVR-layoutsynlighet i No group-filteret og &gt;256-kanals SDK-indeksering</translation></message><message><source>LNG_00837</source><translation>Videodekoding (GPU / CPU)</translation></message><message><source>LNG_00838</source><translation>Bare CPU (standard)</translation></message><message><source>LNG_00839</source><translation>Auto (GPU)</translation></message><message><source>LNG_00840</source><translation>Maks kameraer for GPU-dekoding</translation></message><message><source>LNG_00841</source><translation>Tillat GPU-dekoding i tilleggsvinduer</translation></message><message><source>LNG_00842</source><translation>Grafikkort: %1</translation></message><message><source>LNG_00843</source><translation>Ikke oppdaget</translation></message><message><source>LNG_00844</source><translation>Sjekker maskinvaredekoder...</translation></message><message><source>LNG_00845</source><translation>Maskinvaredekoder: %1</translation></message><message><source>LNG_00846</source><translation>Ingen maskinvaredekoder tilgjengelig (bruker CPU)</translation></message><message><source>LNG_00847</source><translation>Aktive GPU-spor: %1 / %2</translation></message><message><source>LNG_00848</source><translation>Live dekoding: GPU</translation></message><message><source>LNG_00849</source><translation>Live dekoding: CPU</translation></message><message><source>LNG_00850</source><translation>Live dekoding: Blandet (GPU + CPU)</translation></message><message><source>LNG_00851</source><translation>Live dekoding: Inaktiv</translation></message><message><source>LNG_00852</source><translation>GPU-sonde krasjet eller ble tidsavbrutt — GPU-dekoding deaktivert for sikkerhet i denne økten.</translation></message><message><source>LNG_00853</source><translation>Advarsel: Maskinvaredekoding øker VRAM-bruken på store kameranett og flere vinduer. Hvis du legger merke til svarte fliser, artefakter eller ustabilitet, senk GPU-kameragrensen eller bytt tilbake til CPU.</translation></message><message><source>LNG_00854</source><translation>Om GPU / CPU-videodekoding</translation></message><message><source>LNG_00855</source><translation>Slik fungerer det:
+        <message>
+            <source>LNG_00540</source>
+            <translation>Forenklede interne URI-er: Ryddet opp i interne hikvision://-URI-er ved å fjerne unødvendige port- og påloggingsparametere.</translation>
+        </message>
+        <message>
+            <source>LNG_00541</source>
+            <translation>Håndtering av egendefinerte porter: Rettet søk etter HTTP ISAPI-opptak på egendefinerte porter.</translation>
+        </message>
+        <message>
+            <source>LNG_00542</source>
+            <translation>URI-migrering: Lagt til automatisk oppstartsmigrering for å rydde opp i gamle lagrede hikvision://-URI-er og fjerne påloggingsinformasjon og porter fra grensesnittet.</translation>
+        </message>
+        <message>
+            <source>LNG_00543</source>
+            <translation>Diagnostiske logger: Lagt til et alternativ i innstillingene for å skrive omfattende FFmpeg- og QML-diagnoselogger til kvision_diagnostic.log.</translation>
+        </message>
+        <message>
+            <source>LNG_00544</source>
+            <translation>Feilretting for direktesending på egendefinerte porter: Rettet direkteavspilling ved bruk av egendefinerte HTTP/RTSP-porter, lagt til reaktive visningsoppdateringer og riktig URL-koding av påloggingsinformasjon.</translation>
+        </message>
+        <message>
+            <source>LNG_00545</source>
+            <translation>ISAPI-oppdagelsesarkitektur: Omgjort kameraoppdagelse for uavhengig skanning av IP-proxy, analoge og strømmekanaler med automatisk Digest/Basic-forhandling.</translation>
+        </message>
+        <message>
+            <source>LNG_00546</source>
+            <translation>Konsollminnerapportering: Logger nøyaktig mengde RAM som returneres til systemkjernen etter hver periodiske minnefrigjøring.</translation>
+        </message>
+        <message>
+            <source>LNG_00547</source>
+            <translation>Revidering av kinesisk (zh_CN) oversettelse: Alle kinesiske grensesnittmeldinger er skrevet om med korrekt videoovervåkningsterminologi (PR #6 av @kunxiang1).</translation>
+        </message>
+        <message>
+            <source>LNG_00548</source>
+            <translation>Ubuntu/Debian-installasjon og feilsøking: Lagt til automatisk installasjonsskript (tools/install_ubuntu.sh) og RTSP/QtMultimedia-feilsøkingsveiledning i alle 22 manualer.</translation>
+        </message>
+        <message>
+            <source>LNG_00549</source>
+            <translation>Generer fulle diagnostiske logger (krever omstart)</translation>
+        </message>
+        <message>
+            <source>LNG_00550</source>
+            <translation>Stabilitets- og strømfeilrettinger: Automatisk tilbakefall til programvaredekoding ved feil på maskinvareakselerasjon, rettet Auto/Sub-strømbytte for hikvision://-kanaler uten sekundær URL, lokalisert valg for diagnostiske logger, bevaring av kritiske QML-oppstartsfeil på stderr og eksplisitt C++17 AVDictionary-deletertyping.</translation>
+        </message>
+        <message>
+            <source>LNG_00551</source>
+            <translation>Import/eksport</translation>
+        </message>
+        <message>
+            <source>LNG_00552</source>
+            <translation>Sikkerhetskopier og overfør opptakere, kameraoppsett og applikasjonsinnstillinger sømløst mellom Linux og Windows.</translation>
+        </message>
+        <message>
+            <source>LNG_00553</source>
+            <translation>Eksporter konfigurasjon</translation>
+        </message>
+        <message>
+            <source>LNG_00554</source>
+            <translation>Lagre gjeldende innstillinger (opptakere, kameraoppsett, preferanser) til en konfigurasjonsfil som er kompatibel med både Linux og Windows.</translation>
+        </message>
+        <message>
+            <source>LNG_00555</source>
+            <translation>Eksporter innstillinger til fil...</translation>
+        </message>
+        <message>
+            <source>LNG_00556</source>
+            <translation>Importer konfigurasjon</translation>
+        </message>
+        <message>
+            <source>LNG_00557</source>
+            <translation>Last inn innstillinger fra en konfigurasjonsfil (.conf / .ini). Øyeblikks- og videoopptaksbaner tilpasses automatisk til gjeldende operativsystem.</translation>
+        </message>
+        <message>
+            <source>LNG_00558</source>
+            <translation>Importer innstillinger fra fil...</translation>
+        </message>
+        <message>
+            <source>LNG_00559</source>
+            <translation>Aktiv konfigurasjonsfil</translation>
+        </message>
+        <message>
+            <source>LNG_00560</source>
+            <translation>Åpne konfigurasjonsmappen</translation>
+        </message>
+        <message>
+            <source>LNG_00561</source>
+            <translation>Innstillinger ble eksportert til: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00562</source>
+            <translation>Innstillinger ble importert fra: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00563</source>
+            <translation>Det oppstod en feil under lesing eller skriving av konfigurasjonsfilen.</translation>
+        </message>
+        <message>
+            <source>LNG_00564</source>
+            <translation>Lagt til støtte for å bygge applikasjonen for 64-bits Windows (PR #7, @kunxiang1). Den nye import- og eksportfanen for konfigurasjon overfører konfigurasjonsfiler mellom Linux og Windows og justerer banene automatisk (.conf / .ini). På Windows lagres konfigurasjonen i INI-format (%APPDATA%\KVision\KVision.ini). Rettet den ledende skråstreken i banene til øyeblikksbilde- og videomappene på Windows.</translation>
+        </message>
+        <message>
+            <source>LNG_00565</source>
+            <translation>Feilretting for arkivnedlasting og MP4-konvertering: Løste konverteringsfeil fra .pspart til .mp4 på Windows ved å inkludere ffmpeg.exe, legge til en 3-trinns konverteringspipeline (ffmpeg CLI med AAC, nytt forsøk uten lyd -an og innebygd libavformat-remukser), direkte NTFS-filstørrelseslesing og ryddig avslutning før SDK-tidsavbrudd.</translation>
+        </message>
+        <message>
+            <source>LNG_00566</source>
+            <translation>Feilretting for mappevisning ved øyeblikksbilder: Fikset «Bla gjennom»-knappen i dialogen for raskt øyeblikksbilde (SnapshotSavedDialog) og i nedlastings-/innstillingsvisninger på Windows via Context.openLocalFolder() med explorer.exe-reserve.</translation>
+        </message>
+        <message>
+            <source>LNG_00567</source>
+            <translation>Windows-programikon (.exe) og visuell finpuss: Bygde inn ikonet (kvision.ico) og versjonsmetadata (kvision.rc) direkte i kvision.exe, og forbedret det mørke Compact-temaet for CheckBox-avkrysningsbokser.</translation>
+        </message>
+        <message>
+            <source>LNG_00568</source>
+            <translation>Rettet systemstatistikkpanelet i Windows: la til innebygd Win32 CPU- og RAM-overvåking, registrering av underprosesser via Toolhelp32, GPU- og VRAM-overvåking via nvml.dll og universelle Windows PDH-tellere (NVIDIA, AMD, Intel) samt stabilisert nettverksmåling (Mbps).</translation>
+        </message>
+        <message>
+            <source>LNG_00582</source>
+            <translation>Modus «Ekstern opptaker (WAN / NAT)» og portkontroll: Lagt til innebygd TCP-porttester (SDK, RTSP, HTTP) og WAN/NAT-optimaliseringsprofil per opptaker (utvidede FFmpeg-buffere og tidsavbrudd, automatisk TCP, understrøm i rutenett med bytte til Main ved forstørring, trinnvis kamerastart og eksponentiell gjenoppkobling) samt OSD-varsel ved utilgjengelig RTSP-port.</translation>
+        </message>
+        <message>
+            <source>LNG_00583</source>
+            <translation>Feilrettinger for kamerasøk og ekstern strømming (Issue #9): Rettet søk etter analoge (BNC/koaks) og IP-kanaler på hybride DVR-er og NVR-er når HTTP-porten er stengt (nøyaktig RTSP-kanaltilordning, OSD-kameranavn via SDK og arkivsøk via SDK NET_DVR_FindFile_V40), erstattet ekstern curl med innebygd Qt-nettverk, løste FFmpeg 4.x/5.0+ timeout/stimeout-konflikter, la til MakeKeyFrameSub og rettet automatisk bytte fra Sub til Main.</translation>
+        </message>
+        <message>
+            <source>LNG_00584</source>
+            <translation>FFmpeg-parametere styres automatisk av modusen «Ekstern opptaker (WAN / NAT)».</translation>
+        </message>
+        <message>
+            <source>LNG_00587</source>
+            <translation>Høyde for aktiveringssone på øverste bjelke (px)</translation>
+        </message>
+        <message>
+            <source>LNG_00585</source>
+            <translation>Dynamisk linjebryting av visninger i topplinjen: Topplinjen er bygget om slik at visnings- og opptakerknapper dynamisk brytes over flere rader (Flow-oppsett) etter vindusbredde og navnelengde, med vertikal kant, ensartede avrundede hjørner og pekersporing på vindusnivå for stabil automatisk skjuling.</translation>
+        </message>
+        <message>
+            <source>LNG_00586</source>
+            <translation>Vertikale rullefelt med høy kontrast: Lagt til et tydelig vertikalt rullefelt i opptakerlisten i NVR-statusdialogen, og fikset plassering og synlighet for vertikale rullefelt i alle innstillingsfaner i sidepanelet med tydelige kanter og cyan-fremheving.</translation>
+        </message>
+        <message>
+            <source>LNG_00590</source>
+            <translation>Utholdenhetstid for topplinjen (ms)</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Aktiver sammenslåing og deling av visningsporter</translation>
+        </message>
+        <message>
+            <source>LNG_00595</source>
+            <translation>Topplinjeutvidelse og automatisk skjuljustering: Byttet ut rutenettlåsebryteren med en kompakt chevron-utvider med dynamiske låse-/opplåsningsverktøytips, arrangerte rutenettstørrelsesknapper i en 3x3-matrise inne i en 4-raders fremspring med alternativknappen i rad 1, høyrejusterte forhåndsinnstilte visningsknapper, og lagt til standard konfigurerbar topplinje for utløser- og utløsersone (deplay) 500 ms) synkronisert live på tvers av vinduer.</translation>
+        </message>
+        <message>
+            <source>LNG_00596</source>
+            <translation>Vedvarende sammenslåtte visningsporter og kontekstmeny flette/delte: Bevarte sammenslåtte visningsportspenn (savedColumnSpan/savedRowSpan) ved veksling mellom større og mindre rutenett (f.eks. 4x4 -&gt; 2x2 -&gt; 4x4), fikset en endringsstørrelsestildelings-segfeil i ViewportsLayout-støtte for merclick2 med direktemeny-støtte for merc-klikk2 (ergonomisk meny2) cyan celle forhåndsvisning og smart kantforankring) og splitting med ett klikk, pluss en innstillingsbryter for å aktivere/deaktivere den.</translation>
+        </message>
+        <message>
+            <source>LNG_00597</source>
+            <translation>Lokaliseringskontekster og automatisering av tagutgivelse: Oppgradert translate_ts.py for automatisk å plassere oversettelsesnøkler i deres eksakte QML-kontekster, flyttet nylige nøkler (LNG_00585–LNG_00594) på ​​tvers av alle 23 språk, og enhetlige arbeidsflyter for tagutgivelser, slik at v*-utgivelser venter på at Debian/Ubuntu, AppImage publiserer alle og Windows-elementer.</translation>
+        </message>
+        <message>
+            <source>LNG_00598</source>
+            <translation>Umiddelbar innstillingsutholdenhet: Løste en løpstilstand mellom QML-innstillinger (500 ms timer) og opplasting av konfigurasjonsfilovervåker som kunne tilbakestille "Deaktiver viewport-zoomanimasjon" og andre avkrysningsboksalternativer tilbake til sin forrige disktilstand; vedvarte alle sidefelt-avmerkingsbokser og lockGridSize umiddelbart via Context.writeSetting(), gjenopprettet reaktive CheckBox-bindinger og tømte innstillinger ved applikasjonsavslutning.</translation>
+        </message>
+        <message>
+            <source>LNG_00599</source>
+            <translation>Russisk lokalisering (PR #10): Lagt til russisk UI-oversettelseskatalog (Русский (ИИ)) bidro i PR #10 av @demon-5656, registrerte den i Context, SideBar og translate_ts.py, og oversatte alle 30 nyere post-PR-strenger (LNG_00505–LNG_08_0).</translation>
+        </message>
+        <message>
+            <source>LNG_00600</source>
+            <translation>Layoutgrupper</translation>
+        </message>
+        <message>
+            <source>LNG_00621</source>
+            <translation>Gjennomsiktig bakgrunn i topplinjen</translation>
+        </message>
+        <message>
+            <source>LNG_00622</source>
+            <translation>0 % = ugjennomsiktig bakgrunn, 100 % = helt gjennomsiktig</translation>
+        </message>
+        <message>
+            <source>LNG_00635</source>
+            <translation>Vis grupper og sammenleggbare topplinjebokser: Lagt til en Layout Groups-fane for å gruppere egendefinerte visninger, NVR-visninger og NVR-rutenett i innrammede dokkingbokser med et nettverksikon, vedvarende tomme grupper til de er slettet, aktivvisningsundertekster på kollapsede gruppeknapper, tittellinje Pin-veksler synkronisert med 'Skjulet som standard', auto-kollaps utenfor eller skjul linjen i toppen av linjen, linjeskiftskillere.</translation>
+        </message>
+        <message>
+            <source>LNG_00636</source>
+            <translation>Dra-og-slipp-omorganisering uten strømavbrudd: Lagt til direkte dra-og-slipp-omorganisering på tvers av forhåndsinnstillinger og layoutgrupper (topplinje-hovedsekvens, grupperekkefølge og gruppemedlemmer) pluss "Vis også som ugruppert" veksler samtidig som aktive live kamerastrømmer kjører rent og synkroniseres på tvers av tilleggsvinduer.</translation>
+        </message>
+        <message>
+            <source>LNG_00637</source>
+            <translation>Topplinje-gjennomsiktighet og innstillinger / NVR-kameraliste UI Polsk: Lagt til en direkte topplinje-bakgrunnsgjennomsiktighet (0%-100%)-glidebryter synkronisert på tvers av vinduer, en direkte "Lagre endringer"-handling i NVR-redigering uten obligatorisk gjenoppdagelse, enhetlige hjørneradier på tvers av alle Innstillinger-faner og NVR-kameralistevinduet (inkludert tile-vektor-knapper og generator), Se dokumentasjon for grupper.</translation>
+        </message>
+        <message>
+            <source>LNG_00638</source>
+            <translation>Ressurs- og stabilitetsverifisering: Revidert dynamisk gruppeutvidelse/-kollaps, vis omorganisering og NVR-redigeringsbaner for å sikre riktig sammenslåing av spillere og null minnevekst.</translation>
+        </message>
+        <message>
+            <source>LNG_00641</source>
+            <translation>Reparasjon av oppstartsvisning og skjulte visninger: Gjenoppretter alltid den siste aktive visningen ved oppstart uten å overskrive lagret valg, forhindrer strengt aktivering eller forslag til skjulte visninger (faller tilbake til den første synlige visningen eller ingen hvis alle er skjult), og bytter til oppdateringsversjon (v2.7.10).</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Aktiver "Legg til kamera" i kontekstmenyen</translation>
+        </message>
+        <message>
+            <source>LNG_00649</source>
+            <translation>NVR-opptaker Dra-og-slipp-omorganisering, Legg til kamerakontekstmeny og satsvis oppsettvalg: Lagt til animert dra-og-slipp-omorganisering for NVR-opptakere i Innstillinger med direkte push-apart-avstand, synkronisert med visningsportens høyreklikk på 'Legg til kamera'-undermenyen. Lagt til multivalg for kameranett og batch-tilføyelse til aktive oppsett med prioritet for tomme spor, automatisk generering av miniatyrbilder med fremdriftsmerker for live-fremdrift, opprydding i gjennomgripende sletting av opptaker, og løste NVR-innstillinger-utholdenhetsløp og oppretting av duplikatoppsett.</translation>
+        </message>
+        <message>
+            <source>LNG_00650</source>
+            <translation>Clean Install Startup Crash &amp; Portability Fix: Rettet en uendelig konfigurasjonssynkroniseringsrekursjonskrasj (SIGSEGV) på ferske installasjoner uten en eksisterende konfigurasjonsfil ved å utsette configFileChanged-varslinger og vedvarende AV-formatmigrasjonsflagg før skriving av alternativer, og fjernet den ubrukte libavenhetsavhengigheten slik at AppI Linux-distribusjonen kjører minimalt med Linuxlibmage-miljøet uten å kjøre rent.</translation>
+        </message>
+        <message>
+            <source>LNG_00651</source>
+            <translation>AppImage: Fixed RTSP SHA-256 Digest-autentisering med Hikvision NVR-er (401 Uautorisert)</translation>
+        </message>
+        <message>
+            <source>LNG_00652</source>
+            <translation>Rettet manglende, blandede språk og ødelagte plassholderoversettelsesoppføringer på tvers av alle 23 språkkatalogene</translation>
+        </message>
+        <message>
+            <source>LNG_00653</source>
+            <translation>Brukergrensesnitt</translation>
+        </message>
+        <message>
+            <source>LNG_00654</source>
+            <translation>Skriftstørrelse for Viewport info-merke</translation>
+        </message>
+        <message>
+            <source>LNG_00666</source>
+            <translation>Lagt til hurtigkamerasøk (Ctrl+F / Ctrl+S) fra den øverste linjen og visningsportens kontekstmeny, som viser miniatyrbilder, tilordnede visninger og handlinger for å markere på layout, spille av i 1x1-arkiv eller tilordne til den valgte visningsporten.</translation>
+        </message>
+        <message>
+            <source>LNG_00667</source>
+            <translation>Lagt til en fargevelger i Layouts for å tilpasse fargen på layoutknappene på topplinjen, i Layout Groups og i kameraets søkeresultater.</translation>
+        </message>
+        <message>
+            <source>LNG_00668</source>
+            <translation>Flyttet innstillinger for kontekstmeny og brukergrensesnitt til en dedikert underfane for brukergrensesnitt under Innstillinger, la til en konfigurerbar skriftstørrelse for Viewport info-merke (1-72 px), og enhetlige skriftstørrelser for alternativetiketter.</translation>
+        </message>
+        <message>
+            <source>LNG_00669</source>
+            <translation>Oppdaterte arkivvinduets topplinje for å respektere bakgrunnsgjennomsiktighet, moderniserte arkivkameralisten +-knappen og la til ikoner til alle visningsportens kontekstmenyelementer.</translation>
+        </message>
+        <message>
+            <source>LNG_00670</source>
+            <translation>Disse visningene har begrenset funksjonalitet og er ment for å legge til vilkårlige kameraer direkte via ONVIF/RTSP eller individuelle ONVIF/RTSP-kanaler fra andre typer opptakere.</translation>
+        </message>
+        <message>
+            <source>LNG_00671</source>
+            <translation>Disse layoutene er standardnettene fra Hikvision NVR-opptakere.</translation>
+        </message>
+        <message>
+            <source>LNG_00672</source>
+            <translation>ANBEFALT</translation>
+        </message>
+        <message>
+            <source>LNG_00673</source>
+            <translation>Dette er brukerbygde visninger sammensatt av tilgjengelige konfigurerte kameraer fra forskjellige NVR-opptakere.</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Aktiver alternativet "Gi nytt navn".</translation>
+        </message>
+        <message>
+            <source>LNG_00679</source>
+            <translation>Gi nytt navn til kameraer fra Live View: Lagt til et Gi nytt navn til kameraets høyreklikk-meny (for Hikvision-kameraer) med en ren popup-dialogboks og en bryter i Innstillinger for kontekstmeny.</translation>
+        </message>
+        <message>
+            <source>LNG_00680</source>
+            <translation>Tydeligere deaktiverte menyalternativer: Forbedret viewport-høyreklikkmenyen slik at utilgjengelige alternativer forblir tydelig lesbare i en nedtonet grå nyanse og enhetlige hover-høydelysfarger.</translation>
+        </message>
+        <message>
+            <source>LNG_00681</source>
+            <translation>Forbedret oppsettorganisering: Flyttet oppsettgrupper til en underfane under Layouter og plasserte NVR-visningsoppsett (rutenettvisninger) øverst på Layoutsiden.</translation>
+        </message>
+        <message>
+            <source>LNG_00682</source>
+            <translation>Oversatt kameratellingsetikett: Lokaliserte kameratellingsetiketten i undermenyen Legg til kamera på tvers av alle støttede språk.</translation>
+        </message>
+        <message>
+            <source>LNG_00683</source>
+            <translation>Konsekvente dialogbunntekster og adaptive knapper: Samlede bunntekstlinjer og adaptive knappebredder på tvers av dialogboksene Gi nytt navn til kamera, visningsportinnstillinger, NVR-status og Lagrede øyeblikksbilde, la til opptakernavnet til Gi nytt navn til kamera og gjorde Tilbakestill forhåndsvisning før du bekreftet.</translation>
+        </message>
+        <message>
+            <source>LNG_00684</source>
+            <translation>Lagring av pålitelige innstillinger: Rettet et problem der alternativer som Deaktiver lydhåndtering fullstendig og Deaktiver zoom-animasjon i visningsporten kunne tilbakestilles etter lukking av tilleggsvinduer eller oppdatering. Innstillinger endret i et hvilket som helst vindu forblir nå lagret og synkronisert.</translation>
+        </message>
+        <message>
+            <source>LNG_00685</source>
+            <translation>Stabilitet for generering av miniatyrbilder: Fikset et krasj (spesielt på Windows) ved generering av kameraminiatyrbilder mens live view kjører i bakgrunnen.</translation>
+        </message>
+        <message>
+            <source>LNG_00686</source>
+            <translation>Clean App Startup: Hindret panelvinduet fra å åpne tomt ved oppstart før hovedvinduet er ferdig lastet etter en krasj.</translation>
+        </message>
+        <message>
+            <source>LNG_00687</source>
+            <translation>Arkivavspilling Crash Fix: Tidligere kunne ødelagte eller uvanlig store rammer fra NVR-dekoderen flyte over minne og krasje arkivavspilling. Nå er dimensjoner og bufferstørrelser strengt verifisert før kopiering av rammer.</translation>
+        </message>
+        <message>
+            <source>LNG_00688</source>
+            <translation>Arkivøkter med flere kameraer: Tidligere kunne åpning av flere arkivkameraer fra én opptaker duplisere pålogginger eller koble fra andre vinduer ved feil. Nå deler samtidige pålogginger én økt rent og feil er isolert.</translation>
+        </message>
+        <message>
+            <source>LNG_00689</source>
+            <translation>Umiddelbare legitimasjonsendringer: Tidligere fortsatte endring av et brukernavn eller passord for en opptaker ved å gjenbruke den gamle økten som ble bufret av IP/port til omstart. Nå kontrolleres legitimasjonen også, så endringer gjelder umiddelbart.</translation>
+        </message>
+        <message>
+            <source>LNG_00690</source>
+            <translation>Opptak av eksportfeilkontroller: Tidligere kunne deler av filer over 4 KB etter en nettverks-/SDK-feil bli merket som vellykkede MP4-nedlastinger. Nå fjerner feil ufullstendige filer på riktig måte, venter på oppstart av SDK og validerer søkedatoer.</translation>
+        </message>
+        <message>
+            <source>LNG_00691</source>
+            <translation>Vindusgrense på Windows og egendefinerte konfigurasjoner: Tidligere fungerte ikke grensen for ekstravinduer på Windows (/proc var kun for Linux) og tilpassede -c-konfigurasjoner ble ignorert ved oppstart. Nå tverrplattformlåser håndhever grensen overalt og -c respekteres.</translation>
+        </message>
+        <message>
+            <source>LNG_00692</source>
+            <translation>Jevnere arkivkontroller og statusbanner: Tidligere kunne rask arkivstart med flere kameraer blinke kort rødt. Ingen opptaksadvarsel og FPS/avspillingstilstand hadde trådløp. Nå er tilstandsoppdateringer atomære og oppstart av avspilling blinker ikke lenger rødt.</translation>
+        </message>
+        <message>
+            <source>LNG_00693</source>
+            <translation>Lavere inaktiv CPU-bruk i Live View: Tidligere merket en skjult gammel mock-spiller ved 25 Hz på hver kamerabrikke. Nå laster den bare når den er eksplisitt aktivert og stopper tidtakeren når den er skjult.</translation>
+        </message>
+        <message>
+            <source>LNG_00694</source>
+            <translation>Flatpak &amp; RPM Linux-fikser: Rettet biblioteksøkestier (INSTALL_RPATH) for Hikvision SDK i Flatpak og RPM-pakker, og buntet FFmpeg 9.1 inne i Flatpak for H.265 (HEVC)-avspilling og SHA-256 RTSP Digest-autentisering.</translation>
+        </message>
+        <message>
+            <source>LNG_00695</source>
+            <translation>Se etter oppdateringer automatisk</translation>
+        </message>
+        <message>
+            <source>LNG_00696</source>
+            <translation>Se etter oppdateringer</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>Ser etter oppdateringer...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>Du bruker den nyeste versjonen.</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>Kunne ikke se etter oppdateringer.</translation>
+        </message>
+        <message>
+            <source>LNG_00700</source>
+            <translation>Demp pulserende oppdateringsglødeindikator</translation>
+        </message>
+        <message>
+            <source>LNG_00701</source>
+            <translation>Importer konfigurasjon — lagringsbaner</translation>
+        </message>
+        <message>
+            <source>LNG_00702</source>
+            <translation>Velg hvor øyeblikksbilder og eksporterte videoer skal lagres på denne datamaskinen:</translation>
+        </message>
+        <message>
+            <source>LNG_00703</source>
+            <translation>Snapshotsmappe (bilder):</translation>
+        </message>
+        <message>
+            <source>LNG_00704</source>
+            <translation>Opptaksmappe (videoer):</translation>
+        </message>
+        <message>
+            <source>LNG_00705</source>
+            <translation>Bla gjennom...</translation>
+        </message>
+        <message>
+            <source>LNG_00706</source>
+            <translation>Hold deg oppdatert</translation>
+        </message>
+        <message>
+            <source>LNG_00707</source>
+            <translation>Systemstandarder</translation>
+        </message>
+        <message>
+            <source>LNG_00708</source>
+            <translation>I importert fil: %1 (justert for dette systemet)</translation>
+        </message>
+        <message>
+            <source>LNG_00709</source>
+            <translation>I importert fil: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00710</source>
+            <translation>Import</translation>
+        </message>
+        <message>
+            <source>LNG_00711</source>
+            <translation>Kansellere</translation>
+        </message>
+        <message>
+            <source>LNG_00712</source>
+            <translation>Forbedrede oppdateringsvarsler: Oppdateringssjekker bruker nå en statisk versjon.json-utgivelsesfil (med eldre API-reserve) og kjøres hver 12. time i hovedvinduet, med en grønn pulserende glød på Alternativer-knappen og øverste kant, pluss innstillinger for å sjekke manuelt, veksle mellom automatiske kontroller eller dempe gløden.</translation>
+        </message>
+        <message>
+            <source>LNG_00713</source>
+            <translation>Visuelle forbedringer på topplinjen: Redesignet Arkiv-knappen med en moderne mørk stil og videohistorieavspillingsikon, og erstattet utropstegnet på NVR-feilindikatoren med en større flat SVG-varseltrekant.</translation>
+        </message>
+        <message>
+            <source>LNG_00714</source>
+            <translation>Lagringsbanebekreftelse ved konfigurasjonsimport: Import av en konfigurasjonsfil åpner nå en modal dialog for å bekrefte eller velge øyeblikksbilde- og videomapper, og automatisk oppdage inkompatible baner fra et annet operativsystem, brukerkonto eller manglende stasjon.</translation>
+        </message>
+        <message>
+            <source>LNG_00715</source>
+            <translation>Options Panel Cleanup: Omdøpte den interne SideBar-modulen til OptionsPanel, fjernet eldre sidebarrester og oppdaterte Options-verktøytipset samtidig som eksisterende brukerinnstillinger var fullstendig kompatible.</translation>
+        </message>
+        <message>
+            <source>LNG_00716</source>
+            <translation>NixOS / Nix Flakes &amp; KVision VMS-merkevarebygging: Lagt til bekreftet Nix Flakes-støtte for NixOS (x86_64-linux) og oppdatert brukervendt applikasjonsmerking til KVision VMS.</translation>
+        </message>
+        <message>
+            <source>LNG_00717</source>
+            <translation>Isolert demomodus (--demo): Start KVision med eksempler på internettkameraer, forhåndskonfigurerte oppsett, miniatyrbilder og arkivavspilling i en midlertidig konfigurasjon uten å berøre dine lokale innstillinger.</translation>
+        </message>
+        <message>
+            <source>LNG_00718</source>
+            <translation>Flatpak &amp; Flathub-beredskap: Oppdaterte KDE-kjøretid til 5.15-25.08, la til AppStream-metadata og Flathub-manifest, byttet til fallback-x11, og hedret -DBUILD_TESTING=OFF i CMake.</translation>
+        </message>
+        <message>
+            <source>LNG_00719</source>
+            <translation>Miniatyrbanekonsistens: Hjelpevinduer løser nå kameraminiatyrbilder fra den aktive konfigurasjonskatalogen (-c / --demo) konsekvent.</translation>
+        </message>
+        <message>
+            <source>LNG_00720</source>
+            <translation>Full-Screen Exit Selection Fix: Forhindret utilsiktet valg av flere kameraer når du avslutter fullskjermvisning via dobbeltklikk, mens Shift+Click, Shift+Pil og rutenettvalg fungerer normalt.</translation>
+        </message>
+        <message>
+            <source>LNG_00721</source>
+            <translation>Live View Dra og slipp: Dra en hvilken som helst kamerabrikke til et annet spor for å bytte posisjoner, eller slipp kameraer direkte fra opptaker- og kamerasøk-vinduene.</translation>
+        </message>
+        <message>
+            <source>LNG_00722</source>
+            <translation>Arkiver Dra og slipp: Dra kameraer fra arkivsidepanelet til en hvilken som helst spillerspor, eller dra mellom sporene for å bytte og omorganisere visninger.</translation>
+        </message>
+        <message>
+            <source>LNG_00723</source>
+            <translation>Mykere avspilling av flere kameraer: Hvis du legger til et nytt kamera i arkivavspillingsrutenettet, avbrytes eller lastes ikke lenger inn kameraer som allerede spiller.</translation>
+        </message>
+        <message>
+            <source>LNG_00724</source>
+            <translation>Oppstartsretting for avspilling: Løste et problem der visse Hikvision-kameraopptak kunne sette seg fast ved lasting i arkivavspillingsvinduet.</translation>
+        </message>
+        <message>
+            <source>LNG_00726</source>
+            <translation>Feilmelding ved sletting av arkivpålogging: Når SDK-pålogging til en opptaker mislykkes eller opptaksdetaljer ikke kan lastes, viser arkivspilleren en klar advarselsmelding.</translation>
+        </message>
+        <message>
+            <source>LNG_00735</source>
+            <translation>Språk</translation>
+        </message>
+        <message>
+            <source>LNG_00740</source>
+            <translation>Klassiske tidslinjemarkører for bevegelsesdeteksjon: Lagt til en tynn neon-gul linje over opptaksfeltene i arkivavspilling og hurtigavspilling for alle Hikvision NVR-opptaksmoduser, med rask forhåndskontroll av kanaler og en tidslinjebryterknapp.</translation>
+        </message>
+        <message>
+            <source>LNG_00741</source>
+            <translation>Arkiver sidefeltmerker: Kamerafliser viser nå et gult bevegelsesmerke når klassisk bevegelsesdeteksjon er aktiv, og sammenleggbare opptakerhoder viser et oppbevaringsmerke med den tidligste opptaksdatoen når du peker.</translation>
+        </message>
+        <message>
+            <source>LNG_00742</source>
+            <translation>Flerkamerafargekoding og kalenderprikker: Lastede arkivvisningsporter bruker 1 px fargekanter som matcher tidslinjelinjene, kalenderen viser fargede prikker per kamera i dager med opptak, og kalenderoverskriften viser hvert kameras oppbevaringsalder.</translation>
+        </message>
+        <message>
+            <source>LNG_00743</source>
+            <translation>Redesignet nedlastingsdialog for opptak: Gjenoppbygget eksportvinduet med enhetlige mørke, avrundede seksjoner, forhåndsinnstillinger for rask varighet (+15m, +30m, +1t, +2t), et direktevarighetsmerke, justerte banefelt og konsekvente knapper.</translation>
+        </message>
+        <message>
+            <source>LNG_00744</source>
+            <translation>Raskere tidslinjeinnlasting og midnattpanorering: Akselerert månedlig kalender- og segmentinnlasting (ISAPI dailyDistribution, SDK MRD, hurtigsøk) og fast panorering med flere kameraer over midnatt (00:00) med jevne avviste oppdateringer.</translation>
+        </message>
+        <message>
+            <source>LNG_00745</source>
+            <translation>Hurtigavspilling Lukk Høydepunkt: Lagt til et rødt pillehøydepunkt med høy kontrast til Hurtigavspillingslukkeknappen slik at det forblir godt synlig over mørke eller lyse videoscener.</translation>
+        </message>
+        <message>
+            <source>LNG_00746</source>
+            <translation>Fremtredende språkinnstillinger og engelsk fallback: Flyttet språkvelgeren til sin egen toppnivåseksjon i brukergrensesnittinnstillinger, forbedret OS-språkdeteksjon og la til en permanent per-tast engelsk reserve.</translation>
+        </message>
+        <message>
+            <source>LNG_00747</source>
+            <translation>Hurtigavspilling Nylig opptaksretting: Utvidet opptakssøkevinduet for hurtigavspilling (-6t til +2t) slik at Hikvision NVR-er alltid returnerer aktive multi-timers kontinuerlige opptaksbiter og autojusterer avspilling selv når NVR-klokken henger etter PC-en.</translation>
+        </message>
+        <message>
+            <source>LNG_00748</source>
+            <translation>ISAPI Local Timezone Search Fix: Byttet Hikvision ISAPI-opptak og tidsstempler for bevegelsessøk fra UTC til lokal veggklokketid for å matche NVR-semantikk på tvers av alle tidssoner.</translation>
+        </message>
+        <message>
+            <source>LNG_00749</source>
+            <translation>Automatisk NVR Clock Drift Compensation: Detekterer automatisk hver opptakers klokkeforskyvning (SDK/ISAPI) slik at opptaks- og bevegelsestidslinjelinjer i både hurtigavspilling og arkiv tilpasses gjeldende PC-tid, mens avspillingssøk og nedlasting oversetter tidsstempler tilbake til NVR-klokken.</translation>
+        </message>
+        <message>
+            <source>LNG_00750</source>
+            <translation>Hurtigavspillingsstartforskyvning: Hurtigavspilling følger nå det konfigurerte alternativet "Start avspilling med sekunder" (klemt til 30-minutters strekvindu) i stedet for å bruke en hardkodet 60-sekunders forskyvning.</translation>
+        </message>
+        <message>
+            <source>LNG_00752</source>
+            <translation>Sett direktevisning av store rutenett på pause mens Arkivavspilling er åpen</translation>
+        </message>
+        <message>
+            <source>LNG_00753</source>
+            <translation>Minimum antall aktive kameraer i rutenettet</translation>
+        </message>
+        <message>
+            <source>LNG_00755</source>
+            <translation>Arkiver tidslinjespillehode Dra og TT:mm tidshopp: Dra det røde spillehodet direkte på arkivtidslinjen (med horisontal endring av størrelsesmarkør og midnattskryss) eller skriv inn en TT:mm-tid i verktøylinjen for å hoppe umiddelbart.</translation>
+        </message>
+        <message>
+            <source>LNG_00756</source>
+            <translation>Pause Live View for store rutenett under arkivavspilling: Lagt til et alternativ for generelle innstillinger (med konfigurerbar terskel for aktivt kamera 1-64, standard 24) som pauser direkte kamerastrømmer og viser et pauseoverlegg mens arkivavspilling er åpen.</translation>
+        </message>
+        <message>
+            <source>LNG_00757</source>
+            <translation>Raskere arkivdekoding og lavere inaktiv CPU-bruk: Byttet arkiv YV12-til-BGRA-konvertering til SIMD-akselerert libswscale, forhåndsoppvarmet PlayM4 under SDK-initialisering, og redusert inaktiv systemstatistikk polling fra 1 s til 10 s.</translation>
+        </message>
+        <message>
+            <source>LNG_00758</source>
+            <translation>Tidsavbruddsvakt for innledende arkivsøk: Lagt til en 6-sekunders fallback-timer slik at den innledende arkivavspillingsjusteringen ikke stopper når et NVR-klokkeforskyvningssvar blir forsinket eller tapt.</translation>
+        </message>
+        <message>
+            <source>LNG_00759</source>
+            <translation>Forenklet kinesisk Windows Installer: Lagt til støtte for forenklet kinesisk språk (ChineseSimplified.isl) til installasjonsprogrammet for Windows Inno Setup.</translation>
+        </message>
+        <message>
+            <source>LNG_00768</source>
+            <translation>Deaktiver inaktive NVR/DVR-kanaler (#18): Lagt til per-kanal og bulkaktivering/deaktivering av kontroller i opptakskameravinduet. Deaktiverte kanaler forblir skjult fra arkivavspilling (hoppe over oppbevaring og bevegelsesskanninger), kamerasøk, generering av miniatyrbilder og forhåndsinnstilte rutenett for NVR.</translation>
+        </message>
+        <message>
+            <source>LNG_00769</source>
+            <translation>Raskere arkivfargeromkonvertering: Konfigurer kun libswscale-fargeromsdetaljer på nytt når SwsContext- eller videodimensjonene endres i stedet for å gjenta det på hvert bilde.</translation>
+        </message>
+        <message>
+            <source>LNG_00770</source>
+            <translation>Rengjør Hikvision SDK-bakgrunnstrådavslutning: Erstattet den frakoblede SDK-init-tråden med en sammenføybar tråd koblet sammen i ~HikvisionManager() og overordnet HikvisionManager til QApplication.</translation>
+        </message>
+        <message>
+            <source>LNG_00777</source>
+            <translation>PTZ Pan / Tilt / Zoom Control (#19): Lagt til full Hikvision PTZ-kontroll (8 retninger, hastighet 1-7, optisk zoom) med en responsiv, drabar D-pad på skjermen (dobbeltklikk for å tilbakestille) og feilsikker bevegelsesstopp.</translation>
+        </message>
+        <message>
+            <source>LNG_00778</source>
+            <translation>Tastatur PTZ og fokusfikser: Kontroller PTZ med piltaster i fullskjerm, 1x1-visning, eller når PTZ-puten er åpen (Esc lukker den), bruk enhetlig +/- optisk zoom (med tilbakekobling for kameraer med kun zoom), og nyt forbedret tastaturfokusoppbevaring.</translation>
+        </message>
+        <message>
+            <source>LNG_00779</source>
+            <translation>Automatisk PTZ-deteksjon og veksler per opptaker / per kamera: Undersøker automatisk PTZ-kapasitet per HTTP-port og skjuler kontroller på ikke-PTZ-kanaler, med raske PTZ-deaktiveringsbrytere i opptakerinnstillinger og opptakerkameraer pluss forstørrede kamerafliser og faste ikonstørrelsesforhold.</translation>
+        </message>
+        <message>
+            <source>LNG_00780</source>
+            <translation>Demomodus Virtual PTZ (--demo): Lagt til interaktiv virtuell panorering, tilt, diagonal, hastighet og zoomsimulering med en live telemetriavlesning over 6 utendørs demokanaler.</translation>
+        </message>
+        <message>
+            <source>LNG_00781</source>
+            <translation>Lukkknapp for PTZ Pad: Lagt til en lukkeknapp (x) i øverste høyre hjørne av PTZ-puten på skjermen, som speiler drahåndtaket. Den stopper enhver bevegelse, skjuler puten og returnerer tastaturfokus til visningsporten.</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Videotilpasning</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Fyll (beskjær)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (stenger)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Strekke</translation>
+        </message>
+        <message>
+            <source>LNG_00789</source>
+            <translation>Kontrollerer hvordan live kamerafliser skaleres når kameraets sideforhold er forskjellig fra flisen. Fyll avlingens kanter uten forvrengning; Fit viser hele bildet med svarte søyler; Strekk fyller flisen ved å strekke bildet.</translation>
+        </message>
+        <message>
+            <source>LNG_00790</source>
+            <translation>Kamerastasjon</translation>
+        </message>
+        <message>
+            <source>LNG_00791</source>
+            <translation>Hindre datamaskinens hvilemodus mens KVision er åpen</translation>
+        </message>
+        <message>
+            <source>LNG_00792</source>
+            <translation>Forhindre skjermblanking og skjermsparer mens KVision er åpen</translation>
+        </message>
+        <message>
+            <source>LNG_00793</source>
+            <translation>Start KVision fullskjerm når jeg logger på</translation>
+        </message>
+        <message>
+            <source>LNG_00794</source>
+            <translation>Starter KVision automatisk i fullskjermmodus ved brukerpålogging.</translation>
+        </message>
+        <message>
+            <source>LNG_00808</source>
+            <translation>Midlertidig nedlastingsmappe</translation>
+        </message>
+        <message>
+            <source>LNG_00809</source>
+            <translation>Standard (destinasjonsmappe)</translation>
+        </message>
+        <message>
+            <source>LNG_00810</source>
+            <translation>Skikk</translation>
+        </message>
+        <message>
+            <source>LNG_00811</source>
+            <translation>Velg midlertidig nedlastingsmappe</translation>
+        </message>
+        <message>
+            <source>LNG_00812</source>
+            <translation>Lagrer mellomliggende .pspart-filer under nedlasting (inkludert on-the-fly dekryptering). Velg en rask lokal SSD/NVMe når du eksporterer til USB-stasjoner, nettverksdelinger eller skysynkroniserte mapper.</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Tillat endring av sideforhold for visningsporten</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>Tilbakestill visningsporter</translation>
+        </message>
+        <message>
+            <source>LNG_00828</source>
+            <translation>Vil du tilbakestille manuelt overstyrte sideforholdsinnstillinger på alle visningsporter på tvers av alle oppsett (%1)? Innstillinger per kamera i opptakeralternativer forblir uendret.</translation>
+        </message>
+        <message>
+            <source>LNG_00829</source>
+            <translation>Ingen visningsporter har for øyeblikket en manuell sideforholdsoverstyring.</translation>
+        </message>
+        <message>
+            <source>LNG_00831</source>
+            <translation>Kontroller for videotilpasning/sideforhold (Behold sideforhold, Fyll/Beskjær, Strekk) globalt, per kamera (med bulkvalg) og per visningsport via høyreklikkmenyen og Layout &amp; Grid Tools, pluss en bekreftelsesbeskyttet Tilbakestill viewports-handling</translation>
+        </message>
+        <message>
+            <source>LNG_00832</source>
+            <translation>Hold systemet våkent og forhindre skjermblanking i generelle innstillinger (aktivert som standard, Windows og Linux/Flatpak), pluss automatisk start ved pålogging og start i fullskjermmodus</translation>
+        </message>
+        <message>
+            <source>LNG_00833</source>
+            <translation>Kryptert Hikvision-strømstøtte (BETA) via Stream Encryption Key (streamKey) i opptakerinnstillinger for live view, arkivavspilling, kameraminiatyrbilder og dekrypterte MP4-opptaksnedlastinger (ukrypterte opptakere forblir uendret)</translation>
+        </message>
+        <message>
+            <source>LNG_00834</source>
+            <translation>Egendefinert midlertidig mappealternativ (standard / egendefinert) for opptak av nedlastinger med automatisk fallback, pluss en ett-klikks Gjenopprett NVR-visningshandling i opptakerinnstillinger</translation>
+        </message>
+        <message>
+            <source>LNG_00835</source>
+            <translation>Redesignet Layout &amp; Grid Tools-vindu med riktig størrelse/rulling, aktiv layoutmerke, Split Selected Cell og støtte for ekstra vindu; Esc-til-lukk på innstillinger, opptakerkameraer og layout- og rutenettverktøy; fargede handlingsikoner og flimring av fast kameraflis</translation>
+        </message>
+        <message>
+            <source>LNG_00836</source>
+            <translation>Isolerte Hikvision SDK OpenSSL 1.1-biblioteker i en privat hik-openssl/-katalog på Linux for å forhindre TLS-konflikter, forbedret RTSP-miniatyrbildeavkoding med automatisk sub-stream fallback, og fast NVR-layoutsynlighet i No group-filteret og &gt;256-kanals SDK-indeksering</translation>
+        </message>
+        <message>
+            <source>LNG_00837</source>
+            <translation>Videodekoding (GPU / CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00838</source>
+            <translation>Bare CPU (standard)</translation>
+        </message>
+        <message>
+            <source>LNG_00839</source>
+            <translation>Auto (GPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00840</source>
+            <translation>Maks kameraer for GPU-dekoding</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Tillat GPU-dekoding i tilleggsvinduer</translation>
+        </message>
+        <message>
+            <source>LNG_00842</source>
+            <translation>Grafikkort: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00843</source>
+            <translation>Ikke oppdaget</translation>
+        </message>
+        <message>
+            <source>LNG_00844</source>
+            <translation>Sjekker maskinvaredekoder...</translation>
+        </message>
+        <message>
+            <source>LNG_00845</source>
+            <translation>Maskinvaredekoder: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00846</source>
+            <translation>Ingen maskinvaredekoder tilgjengelig (bruker CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00847</source>
+            <translation>Aktive GPU-spor: %1 / %2</translation>
+        </message>
+        <message>
+            <source>LNG_00848</source>
+            <translation>Live dekoding: GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00849</source>
+            <translation>Live dekoding: CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00850</source>
+            <translation>Live dekoding: Blandet (GPU + CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00851</source>
+            <translation>Live dekoding: Inaktiv</translation>
+        </message>
+        <message>
+            <source>LNG_00852</source>
+            <translation>GPU-sonde krasjet eller ble tidsavbrutt — GPU-dekoding deaktivert for sikkerhet i denne økten.</translation>
+        </message>
+        <message>
+            <source>LNG_00853</source>
+            <translation>Advarsel: Maskinvaredekoding øker VRAM-bruken på store kameranett og flere vinduer. Hvis du legger merke til svarte fliser, artefakter eller ustabilitet, senk GPU-kameragrensen eller bytt tilbake til CPU.</translation>
+        </message>
+        <message>
+            <source>LNG_00854</source>
+            <translation>Om GPU / CPU-videodekoding</translation>
+        </message>
+        <message>
+            <source>LNG_00855</source>
+            <translation>Slik fungerer det:
 Som standard dekoder KVision H.264/H.265-strømmer på CPU-en mens GPU-en tegner videoflisene på skjermen. Aktivering av Auto (GPU) avlaster videodekoding til GPUens dedikerte videomotor (VA-API / CUDA på Linux, D3D11VA / DXVA2 på Windows), ved å bruke én delt maskinvarekontekst på tvers av strømmer.
 
 Konsekvenser:
@@ -4455,7 +5749,201 @@ Konsekvenser:
 Innebygd sikkerhetsbeskyttelse (3 lag):
 1. Terskel og overstyringer: GPU er strengt opt-in (CPU forblir standard etter oppdateringer), gjelder kun opp til den konfigurerte kameragrensen (pluss fullskjerm), forblir av i tilleggsvinduer med mindre aktivert, og kan overstyres per layout (Standard / GPU / CPU).
 2. Hard slot cap &amp; auto fallback: Overskytende strømmer eller mislykkede GPU-kodeker faller automatisk tilbake til CPU uten å krasje eller etterlate svarte fliser; en ødelagt GPU-kontekst blir ugyldig og tilbakestilt.
-3. Isolert probe (AppImage / Flatpak safe): Maskinvaredeteksjon kjører i en separat --probe-gpu underprosess med en 5 s timeout slik at buggy-drivere aldri kan krasje KVision.</translation></message><message><source>LNG_00860</source><translation>Vis dekodingsdetaljer i viewport-merket</translation></message><message><source>LNG_00861</source><translation>Global Camera Stream</translation></message><message><source>LNG_00862</source><translation>Auto (per rutenettstørrelse)</translation></message><message><source>LNG_00863</source><translation>Hovedstrøm</translation></message><message><source>LNG_00864</source><translation>Understrøm</translation></message><message><source>LNG_00865</source><translation>Gjelder alle kameraer som er satt til Autostream-modus. Per-kamera overstyringer forblir respektert.</translation></message><message><source>LNG_00866</source><translation>Fjernkontroll (LAN Web Panel)</translation></message><message><source>LNG_00867</source><translation>Control KVision from a browser on your local network. Deaktivert som standard. Uses HTTP Digest authentication (password is stored as a hash only) and rejects non-LAN connections.</translation></message><message><source>LNG_00868</source><translation>Brukernavn</translation></message><message><source>LNG_00869</source><translation>Passord</translation></message><message><source>LNG_00870</source><translation>Behold eksisterende passord</translation></message><message><source>LNG_00871</source><translation>Min. %1 tegn</translation></message><message><source>LNG_00872</source><translation>Havn</translation></message><message><source>LNG_00873</source><translation>Aktiver fjernkontroll</translation></message><message><source>LNG_00874</source><translation>Deaktiver fjernkontroll</translation></message><message><source>LNG_00875</source><translation>Kunne ikke starte fjernkontrollserveren: %1</translation></message><message><source>LNG_00876</source><translation>Åpne i nettleser (kun LAN): %1</translation></message><message><source>LNG_00877</source><translation>Merk: Du må kanskje tillate denne TCP-porten i din OS-brannmur for at LAN-enheter skal kunne kobles til.</translation></message><message><source>LNG_00886</source><translation>Lukke</translation></message></context>
+3. Isolert probe (AppImage / Flatpak safe): Maskinvaredeteksjon kjører i en separat --probe-gpu underprosess med en 5 s timeout slik at buggy-drivere aldri kan krasje KVision.</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Vis dekodingsdetaljer i viewport-merket</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>Global Camera Stream</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>Auto (per rutenettstørrelse)</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>Hovedstrøm</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>Understrøm</translation>
+        </message>
+        <message>
+            <source>LNG_00865</source>
+            <translation>Gjelder alle kameraer som er satt til Autostream-modus. Per-kamera overstyringer forblir respektert.</translation>
+        </message>
+        <message>
+            <source>LNG_00866</source>
+            <translation>Fjernkontroll (LAN Web Panel)</translation>
+        </message>
+        <message>
+            <source>LNG_00867</source>
+            <translation>Control KVision from a browser on your local network. Deaktivert som standard. Uses HTTP Digest authentication (password is stored as a hash only) and rejects non-LAN connections.</translation>
+        </message>
+        <message>
+            <source>LNG_00868</source>
+            <translation>Brukernavn</translation>
+        </message>
+        <message>
+            <source>LNG_00869</source>
+            <translation>Passord</translation>
+        </message>
+        <message>
+            <source>LNG_00870</source>
+            <translation>Behold eksisterende passord</translation>
+        </message>
+        <message>
+            <source>LNG_00871</source>
+            <translation>Min. %1 tegn</translation>
+        </message>
+        <message>
+            <source>LNG_00872</source>
+            <translation>Havn</translation>
+        </message>
+        <message>
+            <source>LNG_00873</source>
+            <translation>Aktiver fjernkontroll</translation>
+        </message>
+        <message>
+            <source>LNG_00874</source>
+            <translation>Deaktiver fjernkontroll</translation>
+        </message>
+        <message>
+            <source>LNG_00875</source>
+            <translation>Kunne ikke starte fjernkontrollserveren: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00876</source>
+            <translation>Åpne i nettleser (kun LAN): %1</translation>
+        </message>
+        <message>
+            <source>LNG_00877</source>
+            <translation>Merk: Du må kanskje tillate denne TCP-porten i din OS-brannmur for at LAN-enheter skal kunne kobles til.</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>Lukke</translation>
+        </message>
+        <message>
+            <source>LNG_00889</source>
+            <translation>Dekoding og kvalitet</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>Fjernkontroll</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Maks samtidige GPU-spor</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>Hard grense for samtidige maskinvaredekodere på tvers av alle visningsporter (selv på Force GPU-oppsett). Øk denne verdien (f.eks. 25) hvis GPUen din har nok VRAM.</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>Lås opp egendefinert oppdateringskanal</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>Standard: Arkanista/KVision. Godtar eier/repo eller en full https:// URL til version.json.</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>Spare</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>Misligholde</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>Oppdater kanalen lagret.</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>Ugyldig format (bruk eier/repo eller https://...).</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>Protokoll og TLS-sikkerhet</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS (SSL/TLS – anbefalt)</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP (ukryptert, kun LAN)</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>Autentisering og nettverk</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>Sertifikat SHA-256: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>Regenerer selvsignert sertifikat</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>Egendefinert sertifikat (.crt / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>Egendefinert privat nøkkel (.key / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>La stå tomt for å bruke det automatisk genererte selvsignerte sertifikatet. Nettleseren din vil be om å stole på den én gang ved første besøk.</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>TLS / OpenSSL er utilgjengelig på dette systemet. Bytt til HTTP eller installer OpenSSL.</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>Kopier URL</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>Kopiert!</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>Fjernkontroll er kun tilgjengelig i hovedvinduet i KVision (ikke tilleggsvinduer).</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>AKTIV</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>FUNKSJONSHEMMET</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>Sertifikatet ble regenerert.</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>Vis/skjul passord</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>La stå tomt for standard (Arkanista/KVision)</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>Valgfrie tilpassede TLS-sertifikatbaner</translation>
+        </message>
+    </context>
     <context>
         <name>SingleInstanceWarning</name>
         <message>
@@ -4616,7 +6104,83 @@ Innebygd sikkerhetsbeskyttelse (3 lag):
             <source>LNG_00292</source>
             <translation>Slå sammen uthevede celler</translation>
         </message>
-    <message><source>LNG_00817</source><translation>Ingen aktiv layout</translation></message><message><source>LNG_00818</source><translation>Global standard</translation></message><message><source>LNG_00819</source><translation>Valgt visningsområde (#%1)</translation></message><message><source>LNG_00820</source><translation>Klikk på en visningsport på rutenettet for å overstyre sideforholdet</translation></message><message><source>LNG_00821</source><translation>Misligholde</translation></message><message><source>LNG_00822</source><translation>Tilbakestill layoutoverstyringer (%1)</translation></message><message><source>LNG_00823</source><translation>Lås opp endringer i rutenettstørrelse</translation></message><message><source>LNG_00824</source><translation>Del valgt celle</translation></message><message><source>LNG_00825</source><translation>Velg flere tilstøtende celler (Shift + klikk) for å slå dem sammen, eller klikk på en sammenslått celle for å dele den tilbake.</translation></message><message><source>LNG_00786</source><translation>Fyll (beskjær)</translation></message><message><source>LNG_00787</source><translation>Fit (stenger)</translation></message><message><source>LNG_00788</source><translation>Strekke</translation></message><message><source>LNG_00785</source><translation>Videotilpasning</translation></message><message><source>LNG_00830</source><translation>Vil du tilbakestille manuelt overstyrte sideforholdsinnstillinger på visningsporter i gjeldende layout (%1)? Innstillinger per kamera i opptakeralternativer forblir uendret.</translation></message><message><source>LNG_00827</source><translation>Tilbakestill visningsporter</translation></message><message><source>LNG_00856</source><translation>Standard (global)</translation></message><message><source>LNG_00857</source><translation>Tving GPU</translation></message><message><source>LNG_00858</source><translation>Tving CPU</translation></message><message><source>LNG_00887</source><translation>Videodekoding for denne layouten</translation></message></context>
+        <message>
+            <source>LNG_00817</source>
+            <translation>Ingen aktiv layout</translation>
+        </message>
+        <message>
+            <source>LNG_00818</source>
+            <translation>Global standard</translation>
+        </message>
+        <message>
+            <source>LNG_00819</source>
+            <translation>Valgt visningsområde (#%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00820</source>
+            <translation>Klikk på en visningsport på rutenettet for å overstyre sideforholdet</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>Misligholde</translation>
+        </message>
+        <message>
+            <source>LNG_00822</source>
+            <translation>Tilbakestill layoutoverstyringer (%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00823</source>
+            <translation>Lås opp endringer i rutenettstørrelse</translation>
+        </message>
+        <message>
+            <source>LNG_00824</source>
+            <translation>Del valgt celle</translation>
+        </message>
+        <message>
+            <source>LNG_00825</source>
+            <translation>Velg flere tilstøtende celler (Shift + klikk) for å slå dem sammen, eller klikk på en sammenslått celle for å dele den tilbake.</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Fyll (beskjær)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (stenger)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Strekke</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Videotilpasning</translation>
+        </message>
+        <message>
+            <source>LNG_00830</source>
+            <translation>Vil du tilbakestille manuelt overstyrte sideforholdsinnstillinger på visningsporter i gjeldende layout (%1)? Innstillinger per kamera i opptakeralternativer forblir uendret.</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>Tilbakestill visningsporter</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Standard (global)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Tving GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Tving CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00887</source>
+            <translation>Videodekoding for denne layouten</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportSettingsDialog</name>
         <message>
@@ -4691,7 +6255,31 @@ Innebygd sikkerhetsbeskyttelse (3 lag):
             <source>LNG_00058</source>
             <translation>Lagre</translation>
         </message>
-    <message><source>LNG_00584</source><translation>FFmpeg-parametere styres automatisk av modusen «Ekstern opptaker (WAN / NAT)».</translation></message><message><source>LNG_00821</source><translation>Misligholde</translation></message><message><source>LNG_00786</source><translation>Fyll (beskjær)</translation></message><message><source>LNG_00787</source><translation>Fit (stenger)</translation></message><message><source>LNG_00788</source><translation>Strekke</translation></message><message><source>LNG_00785</source><translation>Videotilpasning</translation></message></context>
+        <message>
+            <source>LNG_00584</source>
+            <translation>FFmpeg-parametere styres automatisk av modusen «Ekstern opptaker (WAN / NAT)».</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>Misligholde</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Fyll (beskjær)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (stenger)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Strekke</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Videotilpasning</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportsLayout</name>
         <message>
@@ -4795,5 +6383,373 @@ Innebygd sikkerhetsbeskyttelse (3 lag):
             <source>LNG_00464</source>
             <translation>Er du sikker på at du vil fjerne kameraet fra denne visningsporten?</translation>
         </message>
-    <message><source>LNG_00592</source><translation>Slå sammen visningsporter</translation></message><message><source>LNG_00593</source><translation>Slå sammen valgt (%1×%1)</translation></message><message><source>LNG_00594</source><translation>Delte visningsporter (%1×%1)</translation></message><message><source>LNG_00642</source><translation>Legg til kamera</translation></message><message><source>LNG_00655</source><translation>Søk...</translation></message><message><source>LNG_00674</source><translation>Gi nytt navn</translation></message><message><source>LNG_00678</source><translation>kameraer</translation></message><message><source>LNG_00813</source><translation>Aspektforhold</translation></message><message><source>LNG_00786</source><translation>Fyll (beskjær)</translation></message><message><source>LNG_00787</source><translation>Fit (stenger)</translation></message><message><source>LNG_00788</source><translation>Strekke</translation></message></context>
-<context><name>ReorderableViewRow</name><message><source>LNG_00278</source><translation>Synlig</translation></message><message><source>LNG_00631</source><translation>Dra for å omorganisere</translation></message><message><source>LNG_00660</source><translation>Farge</translation></message><message><source>LNG_00661</source><translation>Misligholde</translation></message><message><source>LNG_00662</source><translation>Skikk...</translation></message><message><source>LNG_00856</source><translation>Standard (global)</translation></message><message><source>LNG_00857</source><translation>Tving GPU</translation></message><message><source>LNG_00858</source><translation>Tving CPU</translation></message><message><source>LNG_00859</source><translation>Per-layout videodekodingsoverstyring (klikk for å bla: Standard / GPU / CPU)</translation></message></context><context><name>RecorderGroupsPanel</name></context><context><name>ViewGroupsPanel</name><message><source>LNG_00601</source><translation>Grupper eventuelle oppsett (egendefinerte oppsett, NVR-visninger, NVR-rutenett) for å ramme og merke dem sammen i topplinjen, og velg rekkefølge via dra og slipp.</translation></message><message><source>LNG_00607</source><translation>Alle layouter</translation></message><message><source>LNG_00608</source><translation>Ingen oppsett er konfigurert ennå.</translation></message><message><source>LNG_00609</source><translation>Ingen oppsett er tildelt denne gruppen ennå.</translation></message><message><source>LNG_00610</source><translation>Flytt gruppen opp</translation></message><message><source>LNG_00611</source><translation>Flytt gruppen ned</translation></message><message><source>LNG_00612</source><translation>Oppsett</translation></message><message><source>LNG_00613</source><translation>NVR-nett</translation></message><message><source>LNG_00614</source><translation>Tilordnet til grupper:</translation></message><message><source>LNG_00615</source><translation>Tilordne til grupper:</translation></message><message><source>LNG_00616</source><translation>Visningsrekkefølge på topplinjen (dra for å omorganisere grupper og ugrupperte oppsett)</translation></message><message><source>LNG_00617</source><translation>Vis også som ugruppert</translation></message><message><source>LNG_00618</source><translation>Ingen oppsett vises som ugruppert.</translation></message><message><source>LNG_00278</source><translation>Synlig</translation></message><message><source>LNG_00602</source><translation>Nytt gruppenavn...</translation></message><message><source>LNG_00603</source><translation>Opprett gruppe</translation></message><message><source>LNG_00604</source><translation>Ugruppert</translation></message><message><source>LNG_00605</source><translation>Fjern grupperingen av alle</translation></message><message><source>LNG_00606</source><translation>Fjern fra gruppen</translation></message><message><source>LNG_00619</source><translation>NVR-visning</translation></message><message><source>LNG_00620</source><translation>Klikk for å utvide/skjule gruppeoppsett for dra-og-slipp-omorganisering</translation></message><message><source>LNG_00623</source><translation>Skjult som standard</translation></message><message><source>LNG_00626</source><translation>Er du sikker på at du vil slette gruppen "%1"? Layoutene vil forbli intakte.</translation></message><message><source>LNG_00627</source><translation>Hoved-topplinjesekvens (ugrupperte visninger og grupper – dra for å omorganisere)</translation></message><message><source>LNG_00628</source><translation>Grupper (dra vertikalt for å omorganisere, utvide for å omorganisere oppsett inne)</translation></message><message><source>LNG_00629</source><translation>Legg til separator</translation></message><message><source>LNG_00630</source><translation>Linjeskift</translation></message><message><source>LNG_00631</source><translation>Dra for å omorganisere</translation></message><message><source>LNG_00639</source><translation>Skjulte oppsett</translation></message><message><source>LNG_00640</source><translation>Ingen skjulte oppsett.</translation></message></context><context><name>TopBarViewDelegate</name><message><source>LNG_00624</source><translation>Klikk for å skjule gruppen</translation></message><message><source>LNG_00633</source><translation>Fest gruppen åpen</translation></message><message><source>LNG_00634</source><translation>Løsne gruppe (skjul som standard)</translation></message><message><source>LNG_00625</source><translation>Klikk for å utvide gruppen</translation></message></context><context><name>TopBarViewsArea</name></context><context><name>CameraSearchWindow</name><message><source>LNG_00656</source><translation>Søk kamera</translation></message><message><source>LNG_00657</source><translation>Søk etter kamera- eller opptakernavn...</translation></message><message><source>LNG_00658</source><translation>Finner ingen matchende kameraer</translation></message><message><source>LNG_00659</source><translation>Ikke tilordnet noen visning</translation></message><message><source>LNG_00069</source><translation>Tilordnet kamera %1 Ch. %2 til visningsporten %3</translation></message><message><source>LNG_00068</source><translation>Tilordne til aktiv visningsport</translation></message><message><source>LNG_00663</source><translation>Tilordnet til visninger:</translation></message><message><source>LNG_00469</source><translation>Avspilling</translation></message><message><source>LNG_00664</source><translation>Tilordne til valgt visningsport</translation></message><message><source>LNG_00665</source><translation>Fremhev på layout</translation></message></context><context><name>CameraRenameWindow</name><message><source>LNG_00004</source><translation>NEI</translation></message><message><source>LNG_00065</source><translation>Endre kameranavn</translation></message><message><source>LNG_00064</source><translation>Kanal: %1</translation></message><message><source>LNG_00063</source><translation>Opprinnelig navn: %1</translation></message><message><source>LNG_00062</source><translation>Ingen</translation></message><message><source>LNG_00061</source><translation>Skriv inn nytt kameranavn...</translation></message><message><source>LNG_00060</source><translation>Tilbakestill</translation></message><message><source>LNG_00059</source><translation>Avbryt</translation></message><message><source>LNG_00676</source><translation>Bekrefte</translation></message><message><source>LNG_00677</source><translation>Kansellere</translation></message></context><context><name>NvrStatusManager</name><message><source>LNG_00516</source><translation>Simulert NVR</translation></message><message><source>LNG_00515</source><translation>Disk 1</translation></message><message><source>LNG_00514</source><translation>Kritisk diskfeil/feil (simulering)</translation></message><message><source>LNG_00513</source><translation>Ingen tilkobling eller påloggingsfeil (simulering)</translation></message><message><source>LNG_00512</source><translation>Ingen tilkobling eller påloggingsfeil</translation></message><message><source>LNG_00511</source><translation>Feil ved lesing av NVR-status (SDK)</translation></message><message><source>LNG_00510</source><translation>Høy CPU-belastning (&gt;85 %)</translation></message><message><source>LNG_00509</source><translation>Maskinvarefeil på enheten</translation></message><message><source>LNG_00508</source><translation>Disk %1</translation></message><message><source>LNG_00507</source><translation>Kritisk diskfeil/feil</translation></message><message><source>LNG_00506</source><translation>Disken er uformatert</translation></message><message><source>LNG_00505</source><translation>Disk full (overskriving deaktivert)</translation></message></context></TS>
+        <message>
+            <source>LNG_00592</source>
+            <translation>Slå sammen visningsporter</translation>
+        </message>
+        <message>
+            <source>LNG_00593</source>
+            <translation>Slå sammen valgt (%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00594</source>
+            <translation>Delte visningsporter (%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00642</source>
+            <translation>Legg til kamera</translation>
+        </message>
+        <message>
+            <source>LNG_00655</source>
+            <translation>Søk...</translation>
+        </message>
+        <message>
+            <source>LNG_00674</source>
+            <translation>Gi nytt navn</translation>
+        </message>
+        <message>
+            <source>LNG_00678</source>
+            <translation>kameraer</translation>
+        </message>
+        <message>
+            <source>LNG_00813</source>
+            <translation>Aspektforhold</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Fyll (beskjær)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (stenger)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Strekke</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReorderableViewRow</name>
+        <message>
+            <source>LNG_00278</source>
+            <translation>Synlig</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>Dra for å omorganisere</translation>
+        </message>
+        <message>
+            <source>LNG_00660</source>
+            <translation>Farge</translation>
+        </message>
+        <message>
+            <source>LNG_00661</source>
+            <translation>Misligholde</translation>
+        </message>
+        <message>
+            <source>LNG_00662</source>
+            <translation>Skikk...</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Standard (global)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Tving GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Tving CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00859</source>
+            <translation>Per-layout videodekodingsoverstyring (klikk for å bla: Standard / GPU / CPU)</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecorderGroupsPanel</name>
+    </context>
+    <context>
+        <name>ViewGroupsPanel</name>
+        <message>
+            <source>LNG_00601</source>
+            <translation>Grupper eventuelle oppsett (egendefinerte oppsett, NVR-visninger, NVR-rutenett) for å ramme og merke dem sammen i topplinjen, og velg rekkefølge via dra og slipp.</translation>
+        </message>
+        <message>
+            <source>LNG_00607</source>
+            <translation>Alle layouter</translation>
+        </message>
+        <message>
+            <source>LNG_00608</source>
+            <translation>Ingen oppsett er konfigurert ennå.</translation>
+        </message>
+        <message>
+            <source>LNG_00609</source>
+            <translation>Ingen oppsett er tildelt denne gruppen ennå.</translation>
+        </message>
+        <message>
+            <source>LNG_00610</source>
+            <translation>Flytt gruppen opp</translation>
+        </message>
+        <message>
+            <source>LNG_00611</source>
+            <translation>Flytt gruppen ned</translation>
+        </message>
+        <message>
+            <source>LNG_00612</source>
+            <translation>Oppsett</translation>
+        </message>
+        <message>
+            <source>LNG_00613</source>
+            <translation>NVR-nett</translation>
+        </message>
+        <message>
+            <source>LNG_00614</source>
+            <translation>Tilordnet til grupper:</translation>
+        </message>
+        <message>
+            <source>LNG_00615</source>
+            <translation>Tilordne til grupper:</translation>
+        </message>
+        <message>
+            <source>LNG_00616</source>
+            <translation>Visningsrekkefølge på topplinjen (dra for å omorganisere grupper og ugrupperte oppsett)</translation>
+        </message>
+        <message>
+            <source>LNG_00617</source>
+            <translation>Vis også som ugruppert</translation>
+        </message>
+        <message>
+            <source>LNG_00618</source>
+            <translation>Ingen oppsett vises som ugruppert.</translation>
+        </message>
+        <message>
+            <source>LNG_00278</source>
+            <translation>Synlig</translation>
+        </message>
+        <message>
+            <source>LNG_00602</source>
+            <translation>Nytt gruppenavn...</translation>
+        </message>
+        <message>
+            <source>LNG_00603</source>
+            <translation>Opprett gruppe</translation>
+        </message>
+        <message>
+            <source>LNG_00604</source>
+            <translation>Ugruppert</translation>
+        </message>
+        <message>
+            <source>LNG_00605</source>
+            <translation>Fjern grupperingen av alle</translation>
+        </message>
+        <message>
+            <source>LNG_00606</source>
+            <translation>Fjern fra gruppen</translation>
+        </message>
+        <message>
+            <source>LNG_00619</source>
+            <translation>NVR-visning</translation>
+        </message>
+        <message>
+            <source>LNG_00620</source>
+            <translation>Klikk for å utvide/skjule gruppeoppsett for dra-og-slipp-omorganisering</translation>
+        </message>
+        <message>
+            <source>LNG_00623</source>
+            <translation>Skjult som standard</translation>
+        </message>
+        <message>
+            <source>LNG_00626</source>
+            <translation>Er du sikker på at du vil slette gruppen "%1"? Layoutene vil forbli intakte.</translation>
+        </message>
+        <message>
+            <source>LNG_00627</source>
+            <translation>Hoved-topplinjesekvens (ugrupperte visninger og grupper – dra for å omorganisere)</translation>
+        </message>
+        <message>
+            <source>LNG_00628</source>
+            <translation>Grupper (dra vertikalt for å omorganisere, utvide for å omorganisere oppsett inne)</translation>
+        </message>
+        <message>
+            <source>LNG_00629</source>
+            <translation>Legg til separator</translation>
+        </message>
+        <message>
+            <source>LNG_00630</source>
+            <translation>Linjeskift</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>Dra for å omorganisere</translation>
+        </message>
+        <message>
+            <source>LNG_00639</source>
+            <translation>Skjulte oppsett</translation>
+        </message>
+        <message>
+            <source>LNG_00640</source>
+            <translation>Ingen skjulte oppsett.</translation>
+        </message>
+    </context>
+    <context>
+        <name>TopBarViewDelegate</name>
+        <message>
+            <source>LNG_00624</source>
+            <translation>Klikk for å skjule gruppen</translation>
+        </message>
+        <message>
+            <source>LNG_00633</source>
+            <translation>Fest gruppen åpen</translation>
+        </message>
+        <message>
+            <source>LNG_00634</source>
+            <translation>Løsne gruppe (skjul som standard)</translation>
+        </message>
+        <message>
+            <source>LNG_00625</source>
+            <translation>Klikk for å utvide gruppen</translation>
+        </message>
+    </context>
+    <context>
+        <name>TopBarViewsArea</name>
+    </context>
+    <context>
+        <name>CameraSearchWindow</name>
+        <message>
+            <source>LNG_00656</source>
+            <translation>Søk kamera</translation>
+        </message>
+        <message>
+            <source>LNG_00657</source>
+            <translation>Søk etter kamera- eller opptakernavn...</translation>
+        </message>
+        <message>
+            <source>LNG_00658</source>
+            <translation>Finner ingen matchende kameraer</translation>
+        </message>
+        <message>
+            <source>LNG_00659</source>
+            <translation>Ikke tilordnet noen visning</translation>
+        </message>
+        <message>
+            <source>LNG_00069</source>
+            <translation>Tilordnet kamera %1 Ch. %2 til visningsporten %3</translation>
+        </message>
+        <message>
+            <source>LNG_00068</source>
+            <translation>Tilordne til aktiv visningsport</translation>
+        </message>
+        <message>
+            <source>LNG_00663</source>
+            <translation>Tilordnet til visninger:</translation>
+        </message>
+        <message>
+            <source>LNG_00469</source>
+            <translation>Avspilling</translation>
+        </message>
+        <message>
+            <source>LNG_00664</source>
+            <translation>Tilordne til valgt visningsport</translation>
+        </message>
+        <message>
+            <source>LNG_00665</source>
+            <translation>Fremhev på layout</translation>
+        </message>
+    </context>
+    <context>
+        <name>CameraRenameWindow</name>
+        <message>
+            <source>LNG_00004</source>
+            <translation>NEI</translation>
+        </message>
+        <message>
+            <source>LNG_00065</source>
+            <translation>Endre kameranavn</translation>
+        </message>
+        <message>
+            <source>LNG_00064</source>
+            <translation>Kanal: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00063</source>
+            <translation>Opprinnelig navn: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00062</source>
+            <translation>Ingen</translation>
+        </message>
+        <message>
+            <source>LNG_00061</source>
+            <translation>Skriv inn nytt kameranavn...</translation>
+        </message>
+        <message>
+            <source>LNG_00060</source>
+            <translation>Tilbakestill</translation>
+        </message>
+        <message>
+            <source>LNG_00059</source>
+            <translation>Avbryt</translation>
+        </message>
+        <message>
+            <source>LNG_00676</source>
+            <translation>Bekrefte</translation>
+        </message>
+        <message>
+            <source>LNG_00677</source>
+            <translation>Kansellere</translation>
+        </message>
+    </context>
+    <context>
+        <name>NvrStatusManager</name>
+        <message>
+            <source>LNG_00516</source>
+            <translation>Simulert NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00515</source>
+            <translation>Disk 1</translation>
+        </message>
+        <message>
+            <source>LNG_00514</source>
+            <translation>Kritisk diskfeil/feil (simulering)</translation>
+        </message>
+        <message>
+            <source>LNG_00513</source>
+            <translation>Ingen tilkobling eller påloggingsfeil (simulering)</translation>
+        </message>
+        <message>
+            <source>LNG_00512</source>
+            <translation>Ingen tilkobling eller påloggingsfeil</translation>
+        </message>
+        <message>
+            <source>LNG_00511</source>
+            <translation>Feil ved lesing av NVR-status (SDK)</translation>
+        </message>
+        <message>
+            <source>LNG_00510</source>
+            <translation>Høy CPU-belastning (&gt;85 %)</translation>
+        </message>
+        <message>
+            <source>LNG_00509</source>
+            <translation>Maskinvarefeil på enheten</translation>
+        </message>
+        <message>
+            <source>LNG_00508</source>
+            <translation>Disk %1</translation>
+        </message>
+        <message>
+            <source>LNG_00507</source>
+            <translation>Kritisk diskfeil/feil</translation>
+        </message>
+        <message>
+            <source>LNG_00506</source>
+            <translation>Disken er uformatert</translation>
+        </message>
+        <message>
+            <source>LNG_00505</source>
+            <translation>Disk full (overskriving deaktivert)</translation>
+        </message>
+    </context>
+</TS>

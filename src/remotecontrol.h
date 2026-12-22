@@ -2,7 +2,9 @@
 #define REMOTECONTROL_H
 
 #include <QHash>
+#include <QImage>
 #include <QObject>
+#include <QPointer>
 #include <QSet>
 #include <QStringList>
 #include <QTcpServer>
@@ -51,6 +53,8 @@ public:
     Q_INVOKABLE bool regenerateSelfSignedCert();
     Q_INVOKABLE void setStatus(const QVariantMap &status) { m_status = status; }
     Q_INVOKABLE void setGridStatus(const QVariantMap &grid) { m_gridStatus = grid; }
+    Q_INVOKABLE void addGridSnapshot(int requestId, int cellIndex, const QImage &image);
+    Q_INVOKABLE void finishGridSnapshots(int requestId);
 
 signals:
     void runningChanged();
@@ -58,6 +62,7 @@ signals:
     void certInfoChanged();
     void statusRequested();
     void gridRequested();
+    void gridSnapshotsRequested(int requestId);
     void commandReceived(const QString &name, const QString &value);
 
 private:
@@ -101,6 +106,13 @@ private:
     QHash<QByteArray, Nonce> m_nonces;
     QHash<QString, Failures> m_failures;
     int m_connections = 0;
+
+    int m_snapshotRequestId = 0;
+    bool m_snapshotInFlight = false;
+    QVariantMap m_buildingSnapshots;
+    QByteArray m_cachedSnapshotsJson;
+    qint64 m_lastSnapshotMs = 0;
+    QList<QPointer<QTcpSocket>> m_pendingSnapshotSockets;
 
 #ifndef QT_NO_SSL
     QSslCertificate m_sslCert;

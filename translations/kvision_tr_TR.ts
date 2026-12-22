@@ -27,7 +27,103 @@
             <source>LNG_00001</source>
             <translation>KAPALI</translation>
         </message>
-    <message><source>LNG_00889</source><translation>Kod Çözme ve Kalite</translation></message><message><source>LNG_00890</source><translation>Uzaktan kumanda</translation></message><message><source>LNG_00891</source><translation>Maksimum eşzamanlı GPU yuvaları</translation></message><message><source>LNG_00892</source><translation>Tüm görünümlerde (hatta Force GPU düzenlerinde) eş zamanlı donanım kod çözücülerin katı sınırı. GPU'nuzda yeterli VRAM varsa bu değeri artırın (örn. 25).</translation></message><message><source>LNG_00899</source><translation>Protokol ve TLS Güvenliği</translation></message><message><source>LNG_00900</source><translation>HTTPS (SSL/TLS — Önerilen)</translation></message><message><source>LNG_00901</source><translation>HTTP (Şifrelenmemiş, yalnızca LAN)</translation></message><message><source>LNG_00902</source><translation>Kimlik Doğrulama ve Ağ</translation></message><message><source>LNG_00903</source><translation>Sertifika SHA-256: %1</translation></message><message><source>LNG_00904</source><translation>Kendinden imzalı sertifikayı yeniden oluştur</translation></message><message><source>LNG_00905</source><translation>Özel sertifika (.crt / .pem)</translation></message><message><source>LNG_00906</source><translation>Özel özel anahtar (.key / .pem)</translation></message><message><source>LNG_00907</source><translation>Otomatik olarak oluşturulan kendinden imzalı sertifikayı kullanmak için boş bırakın. Tarayıcınız ilk ziyaretinizde bir kez ona güvenmenizi isteyecektir.</translation></message><message><source>LNG_00908</source><translation>TLS/OpenSSL bu sistemde mevcut değil. HTTP'ye geçin veya OpenSSL'yi yükleyin.</translation></message><message><source>LNG_00909</source><translation>URL'yi kopyala</translation></message><message><source>LNG_00910</source><translation>Kopyalandı!</translation></message><message><source>LNG_00911</source><translation>Uzaktan Kontrol yalnızca ana KVision penceresinde mevcuttur (yardımcı pencerelerde yoktur).</translation></message><message><source>LNG_00919</source><translation>AKTİF</translation></message><message><source>LNG_00920</source><translation>ENGELLİ</translation></message><message><source>LNG_00921</source><translation>Sertifika başarıyla yeniden oluşturuldu.</translation></message><message><source>LNG_00922</source><translation>Şifreyi göster / gizle</translation></message><message><source>LNG_00923</source><translation>Varsayılan olarak boş bırakın (Arkanista/KVision)</translation></message><message><source>LNG_00924</source><translation>İsteğe bağlı özel TLS sertifika yolları</translation></message><message><source>LNG_00925</source><translation>Toplam</translation></message></context>
+        <message>
+            <source>LNG_00889</source>
+            <translation>Kod Çözme ve Kalite</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>Uzaktan kumanda</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Maksimum eşzamanlı GPU yuvaları</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>Tüm görünümlerde (hatta Force GPU düzenlerinde) eş zamanlı donanım kod çözücülerin katı sınırı. GPU'nuzda yeterli VRAM varsa bu değeri artırın (örn. 25).</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>Protokol ve TLS Güvenliği</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS (SSL/TLS — Önerilen)</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP (Şifrelenmemiş, yalnızca LAN)</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>Kimlik Doğrulama ve Ağ</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>Sertifika SHA-256: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>Kendinden imzalı sertifikayı yeniden oluştur</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>Özel sertifika (.crt / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>Özel özel anahtar (.key / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>Otomatik olarak oluşturulan kendinden imzalı sertifikayı kullanmak için boş bırakın. Tarayıcınız ilk ziyaretinizde bir kez ona güvenmenizi isteyecektir.</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>TLS/OpenSSL bu sistemde mevcut değil. HTTP'ye geçin veya OpenSSL'yi yükleyin.</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>URL'yi kopyala</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>Kopyalandı!</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>Uzaktan Kontrol yalnızca ana KVision penceresinde mevcuttur (yardımcı pencerelerde yoktur).</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>AKTİF</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>ENGELLİ</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>Sertifika başarıyla yeniden oluşturuldu.</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>Şifreyi göster / gizle</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>Varsayılan olarak boş bırakın (Arkanista/KVision)</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>İsteğe bağlı özel TLS sertifika yolları</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>Toplam</translation>
+        </message>
+    </context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>
@@ -150,7 +246,15 @@
             <source>LNG_00004</source>
             <translation>HAYIR</translation>
         </message>
-    <message><source>LNG_00588</source><translation>Izgara seçeneklerini kilitle</translation></message><message><source>LNG_00589</source><translation>Izgara seçeneklerinin kilidini açın</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>Izgara seçeneklerini kilitle</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>Izgara seçeneklerinin kilidini açın</translation>
+        </message>
+    </context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -575,7 +679,39 @@
             <source>LNG_00021</source>
             <translation>İndirmek</translation>
         </message>
-    <message><source>LNG_00727</source><translation>Seçilen kanalları MP4 dosyalarına aktar</translation></message><message><source>LNG_00728</source><translation>Dışa aktarma zaman aralığı</translation></message><message><source>LNG_00729</source><translation>Süre:</translation></message><message><source>LNG_00730</source><translation>Kameralar ve çıktı dosyaları</translation></message><message><source>LNG_00731</source><translation>Tümünü seç</translation></message><message><source>LNG_00732</source><translation>Seçimi kaldır</translation></message><message><source>LNG_00733</source><translation>Seçilen: %1 / %2</translation></message><message><source>LNG_00734</source><translation>İndirmeye başlamak için en az bir kamera seçin</translation></message></context>
+        <message>
+            <source>LNG_00727</source>
+            <translation>Seçilen kanalları MP4 dosyalarına aktar</translation>
+        </message>
+        <message>
+            <source>LNG_00728</source>
+            <translation>Dışa aktarma zaman aralığı</translation>
+        </message>
+        <message>
+            <source>LNG_00729</source>
+            <translation>Süre:</translation>
+        </message>
+        <message>
+            <source>LNG_00730</source>
+            <translation>Kameralar ve çıktı dosyaları</translation>
+        </message>
+        <message>
+            <source>LNG_00731</source>
+            <translation>Tümünü seç</translation>
+        </message>
+        <message>
+            <source>LNG_00732</source>
+            <translation>Seçimi kaldır</translation>
+        </message>
+        <message>
+            <source>LNG_00733</source>
+            <translation>Seçilen: %1 / %2</translation>
+        </message>
+        <message>
+            <source>LNG_00734</source>
+            <translation>İndirmeye başlamak için en az bir kamera seçin</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionDownloader</name>
         <message>
@@ -720,7 +856,15 @@
             <source>LNG_00489</source>
             <translation>%1 parçasının MP4'e dönüştürülmesi başarısız oldu: %2</translation>
         </message>
-    <message><source>LNG_00815</source><translation>%1/%2 segmenti indiriliyor ve şifresi çözülüyor...</translation></message><message><source>LNG_00816</source><translation>Şifrelenmiş akışın kodu çözülemedi (yayın anahtarını doğrulayın)</translation></message></context>
+        <message>
+            <source>LNG_00815</source>
+            <translation>%1/%2 segmenti indiriliyor ve şifresi çözülüyor...</translation>
+        </message>
+        <message>
+            <source>LNG_00816</source>
+            <translation>Şifrelenmiş akışın kodu çözülemedi (yayın anahtarını doğrulayın)</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionManager</name>
         <message>
@@ -897,7 +1041,103 @@
             <source>LNG_00058</source>
             <translation>Kaydetmek</translation>
         </message>
-    <message><source>LNG_00644</source><translation>Tüm kanalları aktif düzene ekle</translation></message><message><source>LNG_00645</source><translation>Seçili kanalları etkin düzene ekle</translation></message><message><source>LNG_00647</source><translation>Kamera seç</translation></message><message><source>LNG_00648</source><translation>Aktif düzene %1 kamera eklendi</translation></message><message><source>LNG_00760</source><translation>Kanalı devre dışı bırak (Arşivle ve Ara'dan gizle)</translation></message><message><source>LNG_00761</source><translation>Kanalı etkinleştir (Arşivle ve Ara'da göster)</translation></message><message><source>LNG_00762</source><translation>ENGELLİ</translation></message><message><source>LNG_00763</source><translation>Seçilen kanalları devre dışı bırak</translation></message><message><source>LNG_00764</source><translation>Seçili kanalları etkinleştir</translation></message><message><source>LNG_00765</source><translation>Devre dışı bırakılan kanalları göster</translation></message><message><source>LNG_00766</source><translation>IP: %1 | Bağlantı Noktası: %2 | %3/%4 aktif kanal</translation></message><message><source>LNG_00767</source><translation>Tüm görünür kanalları seç / seçimini kaldır</translation></message><message><source>LNG_00774</source><translation>Bu kaydedici için PTZ devre dışı (etkinleştirmek için tıklayın)</translation></message><message><source>LNG_00775</source><translation>Bu kamera için PTZ etkinleştirildi (devre dışı bırakmak için tıklayın)</translation></message><message><source>LNG_00776</source><translation>Bu kamera için PTZ devre dışı (etkinleştirmek için tıklayın)</translation></message><message><source>LNG_00786</source><translation>Doldur (kırp)</translation></message><message><source>LNG_00787</source><translation>Sığdır (çubuklar)</translation></message><message><source>LNG_00788</source><translation>Uzatmak</translation></message><message><source>LNG_00801</source><translation>Video uyumu: Global (döngü yapmak için tıklayın)</translation></message><message><source>LNG_00802</source><translation>Video uyumu: Doldur (döngü yapmak için tıklayın)</translation></message><message><source>LNG_00803</source><translation>Video sığdır: Sığdır (döngü yapmak için tıklayın)</translation></message><message><source>LNG_00804</source><translation>Video uyumu: Uzat (döngü yapmak için tıklayın)</translation></message><message><source>LNG_00805</source><translation>Seçilen kameralar için videoyu uygun hale getirin</translation></message><message><source>LNG_00806</source><translation>Genel (varsayılan)</translation></message></context>
+        <message>
+            <source>LNG_00644</source>
+            <translation>Tüm kanalları aktif düzene ekle</translation>
+        </message>
+        <message>
+            <source>LNG_00645</source>
+            <translation>Seçili kanalları etkin düzene ekle</translation>
+        </message>
+        <message>
+            <source>LNG_00647</source>
+            <translation>Kamera seç</translation>
+        </message>
+        <message>
+            <source>LNG_00648</source>
+            <translation>Aktif düzene %1 kamera eklendi</translation>
+        </message>
+        <message>
+            <source>LNG_00760</source>
+            <translation>Kanalı devre dışı bırak (Arşivle ve Ara'dan gizle)</translation>
+        </message>
+        <message>
+            <source>LNG_00761</source>
+            <translation>Kanalı etkinleştir (Arşivle ve Ara'da göster)</translation>
+        </message>
+        <message>
+            <source>LNG_00762</source>
+            <translation>ENGELLİ</translation>
+        </message>
+        <message>
+            <source>LNG_00763</source>
+            <translation>Seçilen kanalları devre dışı bırak</translation>
+        </message>
+        <message>
+            <source>LNG_00764</source>
+            <translation>Seçili kanalları etkinleştir</translation>
+        </message>
+        <message>
+            <source>LNG_00765</source>
+            <translation>Devre dışı bırakılan kanalları göster</translation>
+        </message>
+        <message>
+            <source>LNG_00766</source>
+            <translation>IP: %1 | Bağlantı Noktası: %2 | %3/%4 aktif kanal</translation>
+        </message>
+        <message>
+            <source>LNG_00767</source>
+            <translation>Tüm görünür kanalları seç / seçimini kaldır</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>Bu kaydedici için PTZ devre dışı (etkinleştirmek için tıklayın)</translation>
+        </message>
+        <message>
+            <source>LNG_00775</source>
+            <translation>Bu kamera için PTZ etkinleştirildi (devre dışı bırakmak için tıklayın)</translation>
+        </message>
+        <message>
+            <source>LNG_00776</source>
+            <translation>Bu kamera için PTZ devre dışı (etkinleştirmek için tıklayın)</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Doldur (kırp)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Sığdır (çubuklar)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Uzatmak</translation>
+        </message>
+        <message>
+            <source>LNG_00801</source>
+            <translation>Video uyumu: Global (döngü yapmak için tıklayın)</translation>
+        </message>
+        <message>
+            <source>LNG_00802</source>
+            <translation>Video uyumu: Doldur (döngü yapmak için tıklayın)</translation>
+        </message>
+        <message>
+            <source>LNG_00803</source>
+            <translation>Video sığdır: Sığdır (döngü yapmak için tıklayın)</translation>
+        </message>
+        <message>
+            <source>LNG_00804</source>
+            <translation>Video uyumu: Uzat (döngü yapmak için tıklayın)</translation>
+        </message>
+        <message>
+            <source>LNG_00805</source>
+            <translation>Seçilen kameralar için videoyu uygun hale getirin</translation>
+        </message>
+        <message>
+            <source>LNG_00806</source>
+            <translation>Genel (varsayılan)</translation>
+        </message>
+    </context>
     <context>
         <name>NvrSettingsPanel</name>
         <message>
@@ -1124,7 +1364,107 @@
             <source>LNG_00534</source>
             <translation>RTSP Bağlantı Noktası (554)</translation>
         </message>
-    <message><source>LNG_00569</source><translation>Uzak kayıt cihazı (WAN / NAT)</translation></message><message><source>LNG_00570</source><translation>İnternet/NAT üzerinden akışı optimize eder: FFmpeg analiz arabelleklerini ve zaman aşımlarını uzatır, TCP aktarımını zorunlu kılar, çoklu ızgarada Alt Akışı (Sub) kullanıp büyütüldüğünde Ana Akışa (Main) geçer (Sub elle zorlanmadıkça), kameraları kademeli başlatır ve erişilemeyen HTTP portlarını atlar.</translation></message><message><source>LNG_00571</source><translation>Portları Test Et</translation></message><message><source>LNG_00572</source><translation>Portlar test ediliyor...</translation></message><message><source>LNG_00573</source><translation>Portları test etmek için kayıt cihazının IP adresini girin.</translation></message><message><source>LNG_00574</source><translation>Açık (%1 ms) — oturum açma, durum ve arşiv</translation></message><message><source>LNG_00575</source><translation>Erişilemiyor — SDK oturumu ve arşiv için gerekli</translation></message><message><source>LNG_00576</source><translation>Açık (%1 ms) — Canlı İzleme (Live View)</translation></message><message><source>LNG_00577</source><translation>Erişilemiyor — Canlı İzleme için ZORUNLU (modemden/router'dan bu portu yönlendirin!)</translation></message><message><source>LNG_00578</source><translation>Açık (%1 ms) — hızlı ISAPI kanal keşfi</translation></message><message><source>LNG_00579</source><translation>Erişilemiyor — SDK portu açıkken isteğe bağlı</translation></message><message><source>LNG_00580</source><translation>Kameralar SDK ile bulundu ancak RTSP portuna (%1) erişilemiyor — Canlı İzleme için RTSP portunun yönlendirilmesi gerekir!</translation></message><message><source>LNG_00632</source><translation>Değişiklikleri kaydet</translation></message><message><source>LNG_00646</source><translation>Küçük resimler: %1/%2 (%3)</translation></message><message><source>LNG_00773</source><translation>PTZ etkin (bu kaydedici için PTZ'yi devre dışı bırakmak için tıklayın)</translation></message><message><source>LNG_00774</source><translation>Bu kaydedici için PTZ devre dışı (etkinleştirmek için tıklayın)</translation></message><message><source>LNG_00782</source><translation>NVR düzeni zaten mevcut</translation></message><message><source>LNG_00783</source><translation>NVR düzenini geri yükle</translation></message><message><source>LNG_00784</source><translation>NVR düzeni oluşturacak aktif kamera yok</translation></message><message><source>LNG_00795</source><translation>Akış anahtarı (isteğe bağlı)</translation></message><message><source>LNG_00796</source><translation>Doğrulama kodu (Akış Şifreleme etkinse)</translation></message><message><source>LNG_00797</source><translation>Akış Şifrelemenin etkin olduğu kayıt cihazları için büyük/küçük harfe duyarlı Hik-Connect Doğrulama Kodu. Şifrelenmemiş kaydediciler için boş bırakın (GPU ile hızlandırılmış RTSP kullanır).</translation></message><message><source>LNG_00800</source><translation>Yayın anahtarını göster / gizle</translation></message><message><source>LNG_00807</source><translation>Bir yayın anahtarı ayarlandığında Canlı Görünüm, Oynatma, Küçük Resimler ve İndirmeler, RTSP/FFmpeg yerine Hikvision SDK'yı (PlayM4) kullanır. Videonun şifresi ve kodu, GPU donanım hızlandırması olmadan CPU üzerinde çözülür (büyük ızgaralarda daha yüksek CPU kullanımı) ve şifrelenmiş indirmeler anında MP4'e yeniden kodlanır. Kayıt cihazında Akış Şifreleme etkinleştirilmediği sürece boş bırakın.</translation></message><message><source>LNG_00826</source><translation>BETA özelliği — beklendiği gibi veya hiç çalışmayabilir.</translation></message></context>
+        <message>
+            <source>LNG_00569</source>
+            <translation>Uzak kayıt cihazı (WAN / NAT)</translation>
+        </message>
+        <message>
+            <source>LNG_00570</source>
+            <translation>İnternet/NAT üzerinden akışı optimize eder: FFmpeg analiz arabelleklerini ve zaman aşımlarını uzatır, TCP aktarımını zorunlu kılar, çoklu ızgarada Alt Akışı (Sub) kullanıp büyütüldüğünde Ana Akışa (Main) geçer (Sub elle zorlanmadıkça), kameraları kademeli başlatır ve erişilemeyen HTTP portlarını atlar.</translation>
+        </message>
+        <message>
+            <source>LNG_00571</source>
+            <translation>Portları Test Et</translation>
+        </message>
+        <message>
+            <source>LNG_00572</source>
+            <translation>Portlar test ediliyor...</translation>
+        </message>
+        <message>
+            <source>LNG_00573</source>
+            <translation>Portları test etmek için kayıt cihazının IP adresini girin.</translation>
+        </message>
+        <message>
+            <source>LNG_00574</source>
+            <translation>Açık (%1 ms) — oturum açma, durum ve arşiv</translation>
+        </message>
+        <message>
+            <source>LNG_00575</source>
+            <translation>Erişilemiyor — SDK oturumu ve arşiv için gerekli</translation>
+        </message>
+        <message>
+            <source>LNG_00576</source>
+            <translation>Açık (%1 ms) — Canlı İzleme (Live View)</translation>
+        </message>
+        <message>
+            <source>LNG_00577</source>
+            <translation>Erişilemiyor — Canlı İzleme için ZORUNLU (modemden/router'dan bu portu yönlendirin!)</translation>
+        </message>
+        <message>
+            <source>LNG_00578</source>
+            <translation>Açık (%1 ms) — hızlı ISAPI kanal keşfi</translation>
+        </message>
+        <message>
+            <source>LNG_00579</source>
+            <translation>Erişilemiyor — SDK portu açıkken isteğe bağlı</translation>
+        </message>
+        <message>
+            <source>LNG_00580</source>
+            <translation>Kameralar SDK ile bulundu ancak RTSP portuna (%1) erişilemiyor — Canlı İzleme için RTSP portunun yönlendirilmesi gerekir!</translation>
+        </message>
+        <message>
+            <source>LNG_00632</source>
+            <translation>Değişiklikleri kaydet</translation>
+        </message>
+        <message>
+            <source>LNG_00646</source>
+            <translation>Küçük resimler: %1/%2 (%3)</translation>
+        </message>
+        <message>
+            <source>LNG_00773</source>
+            <translation>PTZ etkin (bu kaydedici için PTZ'yi devre dışı bırakmak için tıklayın)</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>Bu kaydedici için PTZ devre dışı (etkinleştirmek için tıklayın)</translation>
+        </message>
+        <message>
+            <source>LNG_00782</source>
+            <translation>NVR düzeni zaten mevcut</translation>
+        </message>
+        <message>
+            <source>LNG_00783</source>
+            <translation>NVR düzenini geri yükle</translation>
+        </message>
+        <message>
+            <source>LNG_00784</source>
+            <translation>NVR düzeni oluşturacak aktif kamera yok</translation>
+        </message>
+        <message>
+            <source>LNG_00795</source>
+            <translation>Akış anahtarı (isteğe bağlı)</translation>
+        </message>
+        <message>
+            <source>LNG_00796</source>
+            <translation>Doğrulama kodu (Akış Şifreleme etkinse)</translation>
+        </message>
+        <message>
+            <source>LNG_00797</source>
+            <translation>Akış Şifrelemenin etkin olduğu kayıt cihazları için büyük/küçük harfe duyarlı Hik-Connect Doğrulama Kodu. Şifrelenmemiş kaydediciler için boş bırakın (GPU ile hızlandırılmış RTSP kullanır).</translation>
+        </message>
+        <message>
+            <source>LNG_00800</source>
+            <translation>Yayın anahtarını göster / gizle</translation>
+        </message>
+        <message>
+            <source>LNG_00807</source>
+            <translation>Bir yayın anahtarı ayarlandığında Canlı Görünüm, Oynatma, Küçük Resimler ve İndirmeler, RTSP/FFmpeg yerine Hikvision SDK'yı (PlayM4) kullanır. Videonun şifresi ve kodu, GPU donanım hızlandırması olmadan CPU üzerinde çözülür (büyük ızgaralarda daha yüksek CPU kullanımı) ve şifrelenmiş indirmeler anında MP4'e yeniden kodlanır. Kayıt cihazında Akış Şifreleme etkinleştirilmediği sürece boş bırakın.</translation>
+        </message>
+        <message>
+            <source>LNG_00826</source>
+            <translation>BETA özelliği — beklendiği gibi veya hiç çalışmayabilir.</translation>
+        </message>
+    </context>
     <context>
         <name>NvrStatusDialog</name>
         <message>
@@ -1957,7 +2297,35 @@
             <source>LNG_00111</source>
             <translation>Anlık görüntüler klasörünü aç</translation>
         </message>
-    <message><source>LNG_00068</source><translation>Aktif görünüm alanına ata</translation></message><message><source>LNG_00725</source><translation>Kaydedicide SDK ile oturum açılması gerekiyor; kayıt bilgileri yüklenemiyor.</translation></message><message><source>LNG_00736</source><translation>Zaman çizelgesinde hareket algılamayı gizle</translation></message><message><source>LNG_00737</source><translation>Zaman çizelgesinde hareket algılamayı göster</translation></message><message><source>LNG_00738</source><translation>Hareket algılama etkin</translation></message><message><source>LNG_00739</source><translation>Kaydedici tutma: %1</translation></message><message><source>LNG_00751</source><translation>Zamana atlayın (SS:dd), Enter'a basın</translation></message></context>
+        <message>
+            <source>LNG_00068</source>
+            <translation>Aktif görünüm alanına ata</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>Kaydedicide SDK ile oturum açılması gerekiyor; kayıt bilgileri yüklenemiyor.</translation>
+        </message>
+        <message>
+            <source>LNG_00736</source>
+            <translation>Zaman çizelgesinde hareket algılamayı gizle</translation>
+        </message>
+        <message>
+            <source>LNG_00737</source>
+            <translation>Zaman çizelgesinde hareket algılamayı göster</translation>
+        </message>
+        <message>
+            <source>LNG_00738</source>
+            <translation>Hareket algılama etkin</translation>
+        </message>
+        <message>
+            <source>LNG_00739</source>
+            <translation>Kaydedici tutma: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00751</source>
+            <translation>Zamana atlayın (SS:dd), Enter'a basın</translation>
+        </message>
+    </context>
     <context>
         <name>Player</name>
         <message>
@@ -2144,7 +2512,43 @@
             <source>LNG_00187</source>
             <translation>Geri sarma görünümünü kapat</translation>
         </message>
-    <message><source>LNG_00581</source><translation>RTSP portuna (%1) erişilemiyor</translation></message><message><source>LNG_00754</source><translation>Canlı görüntü duraklatıldı (Arşiv açık)</translation></message><message><source>LNG_00771</source><translation>PTZ kontrolü (ok tuşları kamerayı tam ekranda hareket ettirir)</translation></message><message><source>LNG_00772</source><translation>PTZ hızı (tıklayın: daha hızlı, sağ tıklayın: daha yavaş)</translation></message><message><source>LNG_00100</source><translation>Kapalı</translation></message><message><source>LNG_00798</source><translation>Şifresi çözülmüş video alınmadı — Yayın anahtarını kontrol edin</translation></message><message><source>LNG_00799</source><translation>Canlı yayına bağlanılıyor...</translation></message><message><source>LNG_00725</source><translation>Kaydedicide SDK ile oturum açılması gerekiyor; kayıt bilgileri yüklenemiyor.</translation></message><message><source>LNG_00888</source><translation>(Tah. Teksas)</translation></message></context>
+        <message>
+            <source>LNG_00581</source>
+            <translation>RTSP portuna (%1) erişilemiyor</translation>
+        </message>
+        <message>
+            <source>LNG_00754</source>
+            <translation>Canlı görüntü duraklatıldı (Arşiv açık)</translation>
+        </message>
+        <message>
+            <source>LNG_00771</source>
+            <translation>PTZ kontrolü (ok tuşları kamerayı tam ekranda hareket ettirir)</translation>
+        </message>
+        <message>
+            <source>LNG_00772</source>
+            <translation>PTZ hızı (tıklayın: daha hızlı, sağ tıklayın: daha yavaş)</translation>
+        </message>
+        <message>
+            <source>LNG_00100</source>
+            <translation>Kapalı</translation>
+        </message>
+        <message>
+            <source>LNG_00798</source>
+            <translation>Şifresi çözülmüş video alınmadı — Yayın anahtarını kontrol edin</translation>
+        </message>
+        <message>
+            <source>LNG_00799</source>
+            <translation>Canlı yayına bağlanılıyor...</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>Kaydedicide SDK ile oturum açılması gerekiyor; kayıt bilgileri yüklenemiyor.</translation>
+        </message>
+        <message>
+            <source>LNG_00888</source>
+            <translation>(Tah. Teksas)</translation>
+        </message>
+    </context>
     <context>
         <name>RootWindow</name>
         <message>
@@ -2427,7 +2831,163 @@
             <source>LNG_00201</source>
             <translation>Yeni pencere yükleniyor...</translation>
         </message>
-    <message><source>LNG_00588</source><translation>Izgara seçeneklerini kilitle</translation></message><message><source>LNG_00589</source><translation>Izgara seçeneklerinin kilidini açın</translation></message><message><source>LNG_00656</source><translation>Kamera Ara</translation></message><message><source>LNG_00309</source><translation>Mevcut sürüm: %1</translation></message><message><source>LNG_00861</source><translation>Küresel Kamera Yayını</translation></message><message><source>LNG_00862</source><translation>Otomatik (ızgara boyutuna göre)</translation></message><message><source>LNG_00863</source><translation>Ana akış</translation></message><message><source>LNG_00864</source><translation>Alt akış</translation></message><message><source>LNG_00878</source><translation>Düzenler</translation></message><message><source>LNG_00879</source><translation>programı</translation></message><message><source>LNG_00880</source><translation>Tam ekran</translation></message><message><source>LNG_00881</source><translation>Güncellemeleri kontrol edin</translation></message><message><source>LNG_00882</source><translation>Tekrar başlat</translation></message><message><source>LNG_00883</source><translation>KVision yeniden başlatılsın mı?</translation></message><message><source>LNG_00884</source><translation>Bağlantı kesildi</translation></message><message><source>LNG_00885</source><translation>Güncelleme mevcut: %1</translation></message><message><source>LNG_00893</source><translation>Özel güncelleme kanalının kilidini açın</translation></message><message><source>LNG_00894</source><translation>Varsayılan: Arkanista/KVision. version.json'a sahip/repo veya tam https:// URL'sini kabul eder.</translation></message><message><source>LNG_00895</source><translation>Kaydetmek</translation></message><message><source>LNG_00896</source><translation>Varsayılan</translation></message><message><source>LNG_00897</source><translation>Güncelleme kanalı kaydedildi.</translation></message><message><source>LNG_00898</source><translation>Geçersiz biçim (sahip/repo veya https://... kullanın).</translation></message><message><source>LNG_00912</source><translation>Canlı ızgara önizlemesi</translation></message><message><source>LNG_00913</source><translation>Akan</translation></message><message><source>LNG_00914</source><translation>Akış aktif ve akıcı</translation></message><message><source>LNG_00915</source><translation>Bağlanıyor…</translation></message><message><source>LNG_00916</source><translation>Çevrimdışı / hata</translation></message><message><source>LNG_00917</source><translation>Duraklatıldı</translation></message><message><source>LNG_00918</source><translation>Boş yuva</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>Izgara seçeneklerini kilitle</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>Izgara seçeneklerinin kilidini açın</translation>
+        </message>
+        <message>
+            <source>LNG_00656</source>
+            <translation>Kamera Ara</translation>
+        </message>
+        <message>
+            <source>LNG_00309</source>
+            <translation>Mevcut sürüm: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>Küresel Kamera Yayını</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>Otomatik (ızgara boyutuna göre)</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>Ana akış</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>Alt akış</translation>
+        </message>
+        <message>
+            <source>LNG_00878</source>
+            <translation>Düzenler</translation>
+        </message>
+        <message>
+            <source>LNG_00879</source>
+            <translation>programı</translation>
+        </message>
+        <message>
+            <source>LNG_00880</source>
+            <translation>Tam ekran</translation>
+        </message>
+        <message>
+            <source>LNG_00881</source>
+            <translation>Güncellemeleri kontrol edin</translation>
+        </message>
+        <message>
+            <source>LNG_00882</source>
+            <translation>Tekrar başlat</translation>
+        </message>
+        <message>
+            <source>LNG_00883</source>
+            <translation>KVision yeniden başlatılsın mı?</translation>
+        </message>
+        <message>
+            <source>LNG_00884</source>
+            <translation>Bağlantı kesildi</translation>
+        </message>
+        <message>
+            <source>LNG_00885</source>
+            <translation>Güncelleme mevcut: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>Özel güncelleme kanalının kilidini açın</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>Varsayılan: Arkanista/KVision. version.json'a sahip/repo veya tam https:// URL'sini kabul eder.</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>Kaydetmek</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>Varsayılan</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>Güncelleme kanalı kaydedildi.</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>Geçersiz biçim (sahip/repo veya https://... kullanın).</translation>
+        </message>
+        <message>
+            <source>LNG_00912</source>
+            <translation>Canlı ızgara önizlemesi</translation>
+        </message>
+        <message>
+            <source>LNG_00913</source>
+            <translation>Akan</translation>
+        </message>
+        <message>
+            <source>LNG_00914</source>
+            <translation>Akış aktif ve akıcı</translation>
+        </message>
+        <message>
+            <source>LNG_00915</source>
+            <translation>Bağlanıyor…</translation>
+        </message>
+        <message>
+            <source>LNG_00916</source>
+            <translation>Çevrimdışı / hata</translation>
+        </message>
+        <message>
+            <source>LNG_00917</source>
+            <translation>Duraklatıldı</translation>
+        </message>
+        <message>
+            <source>LNG_00918</source>
+            <translation>Boş yuva</translation>
+        </message>
+        <message>
+            <source>LNG_00926</source>
+            <translation>CPU, GPU ve ağ kaynaklarından tasarruf etmek için canlı video kasıtlı olarak çıkarılmıştır.</translation>
+        </message>
+        <message>
+            <source>LNG_00927</source>
+            <translation>Görüntülenecek kareleri yakalayın</translation>
+        </message>
+        <message>
+            <source>LNG_00928</source>
+            <translation>Yakalanıyor...</translation>
+        </message>
+        <message>
+            <source>LNG_00929</source>
+            <translation>Çerçeveleri temizle</translation>
+        </message>
+        <message>
+            <source>LNG_00299</source>
+            <translation>Düzen ve Izgara Araçları</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>Güncellemeler kontrol ediliyor...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>En son sürümü kullanıyorsunuz.</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>Güncellemeler kontrol edilemedi.</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>Kapalı</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>Toplam</translation>
+        </message>
+    </context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -4434,7 +4994,7 @@
             <source>LNG_00537</source>
             <translation>Dil ve Yerelleştirme: Yeni bağlantı noktası seçenekleri için eksiksiz çoklu dil desteği.</translation>
         </message>
-            <message>
+        <message>
             <source>LNG_00538</source>
             <translation>NVR Başına RTSP Taşıma: Daha iyi WAN/NAT uyumluluğu için kaydedici başına RTSP taşıma protokolünü (Auto/TCP/UDP) seçme seçeneği.</translation>
         </message>
@@ -4442,7 +5002,741 @@
             <source>LNG_00539</source>
             <translation>Kullanıcı Arayüzü Senkronizasyonu: Görüntü alanı ayarları iletişim kutusu artık kaydediciye özel RTSP taşıma geçersiz kılmalarını yansıtır.</translation>
         </message>
-<message><source>LNG_00540</source><translation>Basitleştirilmiş Dahili URI'ler: Gereksiz bağlantı noktası ve kimlik bilgisi parametreleri kaldırılarak dahili hikvision:// URI'leri temizlendi.</translation></message><message><source>LNG_00541</source><translation>Özel Bağlantı Noktası Yönetimi: Özel HTTP bağlantı noktalarında HTTP ISAPI kayıt arama düzeltildi.</translation></message><message><source>LNG_00542</source><translation>URI Geçişi: Eski kaydedilmiş hikvision:// URI'lerini temizlemek, kimlik bilgilerini ve bağlantı noktalarını kullanıcı arayüzünden kaldırmak için otomatik başlangıç geçişi eklendi.</translation></message><message><source>LNG_00543</source><translation>Tanılama Günlükleri: Kapsamlı FFmpeg ve QML tanılama günlüklerini kvision_diagnostic.log dosyasına yazmak için ayarlara bir seçenek eklendi.</translation></message><message><source>LNG_00544</source><translation>Özel Bağlantı Noktalarında Canlı Yayın Düzeltmesi: Özel HTTP/RTSP bağlantı noktaları kullanılırken canlı video akışı düzeltildi, kayıt cihazı değişikliklerinde dinamik görünüm güncellemeleri ve URL kimlik bilgisi kodlaması eklendi.</translation></message><message><source>LNG_00545</source><translation>ISAPI Keşif Mimarisi: Otomatik Digest/Basic anlaşmasıyla IP Proxy, analog ve akış kanallarını bağımsız olarak taramak için kamera keşfi yeniden tasarlandı.</translation></message><message><source>LNG_00546</source><translation>Konsol Bellek Raporlama: Her periyodik bellek geri kazanımından sonra sistem çekirdeğine geri verilen tam RAM miktarını günlüğe kaydeder.</translation></message><message><source>LNG_00547</source><translation>Çince (zh_CN) Yerelleştirme Yenilemesi: Tüm Çince arayüz metinleri profesyonel video gözetim terminolojisi kullanılarak yeniden yazıldı (@kunxiang1 tarafından PR #6).</translation></message><message><source>LNG_00548</source><translation>Ubuntu/Debian Yükleyici ve Sorun Giderme: Otomatik kurulum betiği (tools/install_ubuntu.sh) ve RTSP/QtMultimedia sorun giderme kılavuzu 22 dildeki tüm kılavuzlara eklendi.</translation></message><message><source>LNG_00549</source><translation>Tam tanılama günlükleri oluştur (yeniden başlatma gerektirir)</translation></message><message><source>LNG_00550</source><translation>Kararlılık ve Akış Düzeltmeleri: Donanım hızlandırma başarısız olduğunda yazılımsal kod çözmeye otomatik geçiş, ikincil URL'si olmayan hikvision:// kanalları için Otomatik/Alt akış geçiş düzeltmesi, tanılama günlüğü seçeneği yerelleştirmesi, kritik QML başlatma hatalarının stderr üzerinde korunması ve açık C++17 AVDictionary silici tür bildirimi.</translation></message><message><source>LNG_00551</source><translation>İthalat / İhracat</translation></message><message><source>LNG_00552</source><translation>Kayıt cihazlarınızı, kamera düzenlerinizi ve uygulama ayarlarınızı Linux ve Windows arasında sorunsuz bir şekilde yedekleyin ve aktarın.</translation></message><message><source>LNG_00553</source><translation>Yapılandırmayı Dışa Aktar</translation></message><message><source>LNG_00554</source><translation>Geçerli ayarları (kayıt cihazları, kamera düzenleri, tercihler) hem Linux hem de Windows ile uyumlu bir yapılandırma dosyasına kaydedin.</translation></message><message><source>LNG_00555</source><translation>Ayarları dosyaya aktar...</translation></message><message><source>LNG_00556</source><translation>Yapılandırmayı İçe Aktar</translation></message><message><source>LNG_00557</source><translation>Ayarları bir yapılandırma dosyasından (.conf / .ini) yükleyin. Anlık görüntü ve video kayıt yolları otomatik olarak mevcut işletim sistemine uyarlanır.</translation></message><message><source>LNG_00558</source><translation>Ayarları dosyadan içe aktar...</translation></message><message><source>LNG_00559</source><translation>Aktif Yapılandırma Dosyası</translation></message><message><source>LNG_00560</source><translation>Yapılandırma klasörünü aç</translation></message><message><source>LNG_00561</source><translation>Ayarlar başarıyla şu konuma aktarıldı: %1</translation></message><message><source>LNG_00562</source><translation>Ayarlar şu kaynaktan başarıyla içe aktarıldı: %1</translation></message><message><source>LNG_00563</source><translation>Yapılandırma dosyasını okurken veya yazarken bir hata oluştu.</translation></message><message><source>LNG_00564</source><translation>64 bit Windows için uygulama oluşturmaya yönelik destek eklendi (PR #7, @kunxiang1). Yeni yapılandırma içe ve dışa aktarma sekmesi, yapılandırma dosyalarını Linux ile Windows arasında aktarır ve yolları otomatik olarak ayarlar (.conf / .ini). Windows'ta yapılandırma INI formatında saklanır (%APPDATA%\KVision\KVision.ini). Windows'ta anlık görüntü ve video klasörlerine giden yolların başındaki eğik çizgi düzeltildi.</translation></message><message><source>LNG_00565</source><translation>Arşiv İndirme ve MP4 Dönüştürme Düzeltmesi: Windows paketine ffmpeg.exe dahil edilerek, 3 aşamalı dönüştürme hattı (AAC sesli ffmpeg CLI, sessiz -an yeniden deneme ve yerleşik libavformat remuxer), doğrudan NTFS dosya boyutu okuma ve SDK zaman aşımından önce indirmeyi temiz şekilde tamamlama eklenerek .pspart -&gt; .mp4 dönüştürme sorunları giderildi.</translation></message><message><source>LNG_00566</source><translation>Anlık Görüntü Klasörü Göz Atma Düzeltmesi: Hızlı ekran görüntüsü penceresindeki (SnapshotSavedDialog) ve indirme/ayarlar görünümlerindeki 'Gözat' düğmesi Windows'ta explorer.exe destekli Context.openLocalFolder() ile düzeltildi.</translation></message><message><source>LNG_00567</source><translation>Windows Uygulama Simgesi (.exe) ve Görsel İyileştirmeler: Çok çözünürlüklü uygulama simgesi (kvision.ico) ve sürüm meta verileri (kvision.rc) doğrudan kvision.exe dosyasına gömüldü ve koyu Compact temasındaki CheckBox görünümü iyileştirildi.</translation></message><message><source>LNG_00568</source><translation>Windows Sistem İstatistikleri Paneli Düzeltmesi: Yerel Win32 CPU ve RAM kullanımı izleme, Toolhelp32 ile alt süreç algılama, Windows nvml.dll ve evrensel Windows PDH sayaçları (NVIDIA, AMD, Intel) ile GPU ve VRAM izleme eklendi ve ağ hızı (Mbps) örneklemesi kararlı hale getirildi.</translation></message><message><source>LNG_00582</source><translation>'Uzak kayıt cihazı (WAN / NAT)' Modu ve Port Erişilebilirlik Testi: Dahili TCP port test aracı (SDK, RTSP, HTTP) ve WAN/NAT optimizasyon profili eklendi (genişletilmiş FFmpeg arabellekleri ve zaman aşımları, otomatik TCP, çoklu ızgarada Alt Akış ve büyütüldüğünde Ana Akışa geçiş, kademeli kamera başlatma ve üstel yeniden bağlanma), ayrıca RTSP portuna erişilemediğinde ekranda doğrudan uyarı gösterilir.</translation></message><message><source>LNG_00583</source><translation>Kamera Keşfi ve Uzak Akış Düzeltmeleri (Issue #9): HTTP portu kapalıyken hibrit DVR ve NVR cihazlarında analog (BNC/koaksiyel) ve IP kanal keşfi düzeltildi (doğru RTSP kanal eşlemesi, SDK üzerinden OSD kamera adları ve arşiv zaman çizelgesi için SDK NET_DVR_FindFile_V40 yedeği), harici curl yerine yerel Qt ağ iletişimi kullanıldı, FFmpeg 4.x ve 5.0+ RTSP timeout/stimeout çakışması giderildi, MakeKeyFrameSub eklendi ve Sub -&gt; Main otomatik geçişi onarıldı.</translation></message><message><source>LNG_00584</source><translation>FFmpeg parametreleri 'Uzak kayıt cihazı (WAN / NAT)' modu tarafından otomatik olarak yönetilir.</translation></message><message><source>LNG_00587</source><translation>Üst çubuk etkinleştirme bölgesi yüksekliği (px)</translation></message><message><source>LNG_00585</source><translation>Üst Çubukta Çok Satırlı Dinamik Görünüm Kaydırma: Üst araç çubuğu, görünüm ve kayıt cihazı düğmelerini pencere genişliğine ve ad uzunluklarına göre dinamik olarak birden çok satıra saracak şekilde (Flow düzeni) yeniden yapılandırıldı; yalnızca görünümler bölümünün altında dikey kenar ve eşit yuvarlatılmış köşelerle genişler ve pencere düzeyinde imleç takibi otomatik gizlemeyi kararlı tutar.</translation></message><message><source>LNG_00586</source><translation>Yüksek Kontrastlı Dikey Kaydırma Çubukları: NVR durum penceresindeki kayıt cihazı listesine belirgin bir dikey kaydırma çubuğu eklendi ve kenar çubuğundaki tüm ayar sekmelerinde net iz kenarlıkları ve camgöbeği vurgularla kaydırma çubuğu konumu ile görünürlüğü düzeltildi.</translation></message><message><source>LNG_00590</source><translation>Üst çubuk kalıcılık süresi (ms)</translation></message><message><source>LNG_00591</source><translation>Görünüm pencerelerini birleştirmeyi ve bölmeyi etkinleştir</translation></message><message><source>LNG_00595</source><translation>Üst çubuk ızgara genişleticisi ve otomatik gizleme ayarı: Izgara kilitleme anahtarı, dinamik kilitleme/kilit açma araç ipuçlarını içeren kompakt bir şerit genişleticiyle değiştirildi, ızgara boyutu düğmeleri, 1. satırdaki seçenekler düğmesiyle birlikte 4 sıralı bir çıkıntı içinde 3x3 matriste düzenlendi, sağa hizalanmış ön ayar görünüm düğmeleri ve pencereler arasında canlı olarak senkronize edilen yapılandırılabilir üst çubuk tetikleme bölgesi yüksekliği (px) ve kalıcılık gecikmesi (ms, varsayılan 500 ms) eklendi.</translation></message><message><source>LNG_00596</source><translation>Kalıcı birleştirilmiş görünüm pencereleri ve içerik menüsü birleştirme/bölme: Daha büyük ve daha küçük ızgaralar (örneğin 4x4 -&gt; 2x2 -&gt; 4x4) arasında geçiş yaparken korunmuş birleştirilmiş görünüm alanı açıklıkları (savedColumnSpan/savedRowSpan), ViewportsLayoutModel'de yeniden boyutlandırma ayırma seg hatası düzeltildi, birleştirme için ergonomik sağ tıklama içerik menüsü desteği eklendi (canlı mavi hücre önizlemesi ve akıllı kenar ile 2x2+ alt menü) sabitleme) ve tek tıklamayla bölmenin yanı sıra bunu etkinleştirmek/devre dışı bırakmak için bir Ayarlar geçişi bulunur.</translation></message><message><source>LNG_00597</source><translation>Yerelleştirme bağlamları ve etiket yayınlama otomasyonu: Çeviri anahtarlarını tam QML bağlamlarına otomatik olarak yerleştirmek için yükseltilmiş Translate_ts.py, 23 dilin tamamında en son anahtarların yeri değiştirildi (LNG_00585–LNG_00594) ve v* sürümlerinin Debian/Ubuntu, AppImage ve Windows'un tüm varlıkları atomik olarak oluşturup yayınlamasını beklemesi için birleştirilmiş etiket yayınlama iş akışları.</translation></message><message><source>LNG_00598</source><translation>Anında ayarların kalıcılığı düzeltmesi: QML Ayarları (500 ms zamanlayıcı) ile yapılandırma dosyası izleyici yeniden yüklemeleri arasında "Görünüm alanı yakınlaştırma animasyonunu devre dışı bırak" ve diğer onay kutusu seçeneklerini önceki disk durumlarına geri döndürebilen bir yarış durumu çözüldü; Context.writeSetting() aracılığıyla tüm kenar çubuğu onay kutularını ve lockGridSize'ı anında kalıcı hale getirdi, reaktif CheckBox bağlamalarını geri yükledi ve uygulamadan çıkıldığında ayarları temizledi.</translation></message><message><source>LNG_00599</source><translation>Rusça yerelleştirme (PR #10): @demon-5656 tarafından PR #10'a katkıda bulunulan Rusça kullanıcı arayüzü çeviri kataloğu (Русский (ИИ)) eklendi, Context, SideBar ve Translate_ts.py'de kaydedildi ve PR sonrası 30 yeni dizenin tamamı çevrildi (LNG_00569–LNG_00598).</translation></message><message><source>LNG_00600</source><translation>Düzen Grupları</translation></message><message><source>LNG_00621</source><translation>Üst çubuk arka plan şeffaflığı</translation></message><message><source>LNG_00622</source><translation>%0 = opak arka plan, %100 = tamamen şeffaf</translation></message><message><source>LNG_00635</source><translation>Grupları ve Daraltılabilir Üst Çubuk Kutularını Görüntüle: Özel görünümleri, NVR görünümlerini ve NVR ızgaralarını bir ağ simgesi, silinene kadar kalıcı boş gruplar, daraltılmış grup düğmelerinde aktif görüntüleme altyazıları, 'Varsayılan olarak daraltılmış' ile senkronize edilen başlık çubuğu Pin geçişleri, üst çubuğun dışına tıklandığında veya üst çubuktan ayrılırken/daraltıldığında otomatik daraltma ve satır içi satır sonu ayırıcıları içeren çerçeveli yerleştirme kutuları halinde gruplamak için bir Düzen Grupları sekmesi eklendi.</translation></message><message><source>LNG_00636</source><translation>Akış Kesintisi Olmadan Sürükle ve Bırak Yeniden Sıralama: Ön Ayarlar ve Düzen Grupları (üst çubuk ana dizisi, grup sırası ve grup üyeleri) arasında canlı sürükle ve bırak yeniden sıralama eklendi ve ayrıca aktif canlı kamera akışlarının temiz bir şekilde çalışmasını ve yardımcı pencereler arasında senkronize edilmesini sağlarken 'Gruplanmamış olarak da göster' geçişleri eklendi.</translation></message><message><source>LNG_00637</source><translation>Üst Çubuk Şeffaflığı ve Ayarlar / NVR Kamera Listesi Kullanıcı Arayüzü Lehçesi: Pencereler arasında senkronize edilen canlı bir Üst çubuk arka plan şeffaflığı (%0-%100) kaydırıcısı, zorunlu yeniden keşif olmadan NVR düzenlemede doğrudan 'Değişiklikleri kaydet' eylemi, tüm Ayarlar sekmeleri ve NVR kamera listesi penceresi boyunca birleştirilmiş köşe yarıçapları (döşeme düğmeleri ve küçük resim oluşturucu dahil), bir vektör NVR kaydedici başlık simgesi ve ayrıntılı Grupları Görüntüleme belgeleri eklendi.</translation></message><message><source>LNG_00638</source><translation>Kaynak ve Kararlılık Doğrulaması: Uygun oyuncu havuzu ve sıfır bellek büyümesini sağlamak için denetlenen dinamik grup genişletme/daraltma, görüntüleme yeniden sıralama ve NVR düzenleme yolları.</translation></message><message><source>LNG_00641</source><translation>Başlangıç ​​Görünümü Restorasyonu ve Gizli Görünümler Düzeltmesi: Başlangıçta, kaydedilen seçimin üzerine yazmadan son etkin görünümü her zaman geri yükler, gizli görünümlerin etkinleştirilmesini veya önerilmesini kesinlikle önler (ilk görünür görünüme geri dönme veya tümü gizliyse hiçbiri yok) ve yama sürümü oluşturmaya (v2.7.10) geçiş yapar.</translation></message><message><source>LNG_00643</source><translation>Bağlam menüsünde 'Kamera ekle'yi etkinleştirin</translation></message><message><source>LNG_00649</source><translation>NVR Kaydedici Sürükle ve Bırak Yeniden Sıralaması, Kamera Bağlamı Ekle Menüsü ve Toplu Düzen Seçimi: Ayarlar'a, canlı iterek ayırma aralığına sahip NVR kaydediciler için animasyonlu sürükle ve bırak yeniden sıralama eklendi; görünüm alanı sağ tıklama 'Kamera ekle' alt menüsüyle senkronize edildi. Boş yuva öncelikli aktif düzenlere kamera ızgarası çoklu seçimi ve toplu ekleme, canlı ilerleme rozetleriyle otomatik küçük resim oluşturma, basamaklı kaydedici silme temizliği ve çözümlenmiş NVR ayarları kalıcılık yarışları ve yinelenen düzen oluşturma eklendi.</translation></message><message><source>LNG_00650</source><translation>Temiz Kurulum Başlangıç ​​Çökmesi ve Taşınabilirlik Düzeltmesi: configFileChanged bildirimlerini erteleyerek ve seçenekleri yazmadan önce AV formatı geçiş bayraklarını kalıcı hale getirerek, mevcut bir yapılandırma dosyası olmayan yeni kurulumlarda sonsuz konfigürasyon senkronizasyon özyineleme çökmesi (SIGSEGV) düzeltildi ve kullanılmayan libavdevice bağımlılığını kaldırdı, böylece KVision minimum Linux dağıtımlarında ve libjack olmadan AppImage ortamlarında temiz bir şekilde çalışıyor.</translation></message><message><source>LNG_00651</source><translation>AppImage: Hikvision NVR'lerle RTSP SHA-256 Özet kimlik doğrulaması düzeltildi (401 Yetkisiz)</translation></message><message><source>LNG_00652</source><translation>23 dil kataloğunun tamamındaki eksik, karışık dilli ve bozuk yer tutucu çeviri girişleri düzeltildi</translation></message><message><source>LNG_00653</source><translation>Kullanıcı Arayüzü</translation></message><message><source>LNG_00654</source><translation>Görünüm alanı bilgileri rozeti yazı tipi boyutu</translation></message><message><source>LNG_00666</source><translation>Üst çubuktan ve görünüm alanı içerik menüsünden Hızlı Kamera Arama (Ctrl+F / Ctrl+S) eklendi; küçük resimleri, atanmış görünümleri ve düzende vurgulamak, 1x1 arşivde oynatmak veya seçilen görünüm alanına atamak için eylemleri gösterdi.</translation></message><message><source>LNG_00667</source><translation>Üst çubuktaki, Düzen Gruplarındaki ve kamera arama sonuçlarındaki düzen düğmelerinin rengini özelleştirmek için Düzenler'e bir Renk seçici eklendi.</translation></message><message><source>LNG_00668</source><translation>Bağlam Menüsü ve Kullanıcı Arayüzü ayarları, Ayarlar altındaki özel bir Kullanıcı Arayüzü alt sekmesine taşındı, yapılandırılabilir bir Görünüm Portu bilgi rozeti yazı tipi boyutu (1-72 piksel) ve birleştirilmiş seçenek etiketi yazı tipi boyutları eklendi.</translation></message><message><source>LNG_00669</source><translation>Arşiv penceresinin üst çubuğu arka plan şeffaflığına uyacak şekilde güncellendi, arşiv kamera listesi + düğmesi modernleştirildi ve tüm görüntü alanı içerik menüsü öğelerine simgeler eklendi.</translation></message><message><source>LNG_00670</source><translation>Bu görünümler sınırlı işlevselliğe sahiptir ve doğrudan ONVIF/RTSP veya diğer tipteki kayıt cihazlarından ayrı ONVIF/RTSP kanalları aracılığıyla isteğe bağlı kameraların eklenmesine yöneliktir.</translation></message><message><source>LNG_00671</source><translation>Bu düzenler Hikvision NVR kayıt cihazlarının varsayılan ızgaralarıdır.</translation></message><message><source>LNG_00672</source><translation>TAVSİYE EDİLEN</translation></message><message><source>LNG_00673</source><translation>Bunlar, çeşitli NVR kayıt cihazlarının mevcut yapılandırılmış kameralarından oluşan, kullanıcı tarafından oluşturulan görünümlerdir.</translation></message><message><source>LNG_00675</source><translation>'Yeniden Adlandır' seçeneğini etkinleştirin</translation></message><message><source>LNG_00679</source><translation>Kameraları Canlı Görünümden Yeniden Adlandır: Kameranın sağ tıklama menüsüne (Hikvision kameralar için), temiz bir açılır iletişim kutusu ve İçerik Menüsü Ayarlarında bir geçiş içeren bir Yeniden Adlandırma seçeneği eklendi.</translation></message><message><source>LNG_00680</source><translation>Daha Net Devre Dışı Menü Seçenekleri: Görüntü alanı sağ tıklama menüsü iyileştirildi, böylece kullanılamayan seçenekler soluk gri gölgede ve birleşik vurgulu vurgu renklerinde net bir şekilde okunabilir durumda kaldı.</translation></message><message><source>LNG_00681</source><translation>Geliştirilmiş Düzen Organizasyonu: Düzen Grupları, Düzenler altındaki bir alt sekmeye taşındı ve NVR Görünümleri Düzenleri (ızgara görünümleri), Düzenler sayfasının üst kısmına yerleştirildi.</translation></message><message><source>LNG_00682</source><translation>Çevrilmiş Kamera Sayısı Etiketi: Kamera ekle alt menüsündeki kamera sayısı etiketi, desteklenen tüm dillerde yerelleştirildi.</translation></message><message><source>LNG_00683</source><translation>Tutarlı İletişim Alt Bilgileri ve Uyarlanabilir Düğmeler: Kamerayı Yeniden Adlandır, Görüntü Bağlantı Noktası Ayarları, NVR Durumu ve Kaydedilen Anlık Görüntü iletişim kutularındaki birleştirilmiş alt bilgi çubukları ve uyarlanabilir düğme genişlikleri, kaydedici adını Kamerayı Yeniden Adlandır'a ekledi ve onaylamadan önce Sıfırlama önizlemesini yaptı.</translation></message><message><source>LNG_00684</source><translation>Güvenilir Ayarların Kaydedilmesi: Ses işlemeyi tamamen devre dışı bırak ve Görüntü alanı yakınlaştırma animasyonunu devre dışı bırak gibi seçeneklerin, yardımcı pencereleri kapattıktan veya güncelleme sonrasında sıfırlanabilmesi sorunu düzeltildi. Herhangi bir pencerede değiştirilen ayarlar artık kayıtlı ve senkronize halde kalır.</translation></message><message><source>LNG_00685</source><translation>Küçük Resim Oluşturma Kararlılığı: Arka planda canlı görüntü çalışırken kamera küçük resimleri oluşturulurken meydana gelen çökme (özellikle Windows'ta) düzeltildi.</translation></message><message><source>LNG_00686</source><translation>Uygulama Başlangıcını Temizle: Bir çökme sonrasında ana pencerenin yüklenmesi tamamlanmadan önce Panel penceresinin başlangıçta boş açılması engellendi.</translation></message><message><source>LNG_00687</source><translation>Arşiv Oynatma Çökmesi Düzeltmesi: Daha önce, NVR kod çözücüdeki bozuk veya olağandışı boyuta sahip kareler hafızanın taşmasına ve arşiv oynatmanın çökmesine neden olabiliyordu. Artık çerçeveler kopyalanmadan önce boyutlar ve arabellek boyutları kesin olarak doğrulanıyor.</translation></message><message><source>LNG_00688</source><translation>Çoklu Kamera Arşiv Oturumları: Daha önce, bir kayıt cihazından birden fazla arşiv kamerasının aynı anda açılması, oturum açma işlemlerinin kopyalanmasına veya hata durumunda diğer pencerelerin bağlantısının kesilmesine neden olabiliyordu. Artık eşzamanlı oturum açma işlemleri bir oturumu temiz bir şekilde paylaşıyor ve hatalar izole ediliyor.</translation></message><message><source>LNG_00689</source><translation>Anında Kimlik Bilgisi Değişiklikleri: Daha önce, bir kaydedici kullanıcı adının veya parolasının değiştirilmesi, yeniden başlatılana kadar IP/port tarafından önbelleğe alınan eski oturumun yeniden kullanılmasını sağlıyordu. Artık kimlik bilgileri de kontrol ediliyor, dolayısıyla değişiklikler hemen uygulanıyor.</translation></message><message><source>LNG_00690</source><translation>Dışa Aktarma Hatası Kontrollerinin Kaydedilmesi: Önceden, bir ağ/SDK hatasından sonra 4 KB'nin üzerindeki kısmi dosyalar başarılı MP4 indirmeleri olarak işaretlenebiliyordu. Artık hatalar, eksik dosyaları düzgün bir şekilde kaldırıyor, SDK'nın başlatılmasını bekliyor ve arama tarihlerini doğruluyor.</translation></message><message><source>LNG_00691</source><translation>Windows ve Özel Yapılandırmalarda Pencere Sınırı: Daha önce, yardımcı pencere sınırı Windows'ta çalışmıyordu (/proc yalnızca Linux'ta mevcuttu) ve özel -c yapılandırmaları başlangıçta göz ardı ediliyordu. Artık platformlar arası kilitler sınırı her yerde uyguluyor ve -c'ye saygı duyuluyor.</translation></message><message><source>LNG_00692</source><translation>Daha Sorunsuz Arşiv Kontrolleri ve Durum Banner'ı: Daha önce, çoklu kamera arşivinin hızlı başlatılması, kısa süreliğine kırmızı bir Kayıt yok uyarısı yanıp sönüyordu ve FPS/oynatma durumu yarış halindeydi. Artık durum güncellemeleri atomiktir ve oynatma başlangıcı artık kırmızı renkte yanıp sönmez.</translation></message><message><source>LNG_00693</source><translation>Canlı Görünümde Daha Düşük Boşta CPU Kullanımı: Daha önce, gizli bir eski taklit oynatıcı her kamera döşemesinde 25 Hz'de işaretliyordu. Artık yalnızca açıkça etkinleştirildiğinde yükleniyor ve gizlendiğinde zamanlayıcısını durduruyor.</translation></message><message><source>LNG_00694</source><translation>Flatpak ve RPM Linux Düzeltmeleri: Flatpak ve RPM paketlerinde Hikvision SDK için sabit kitaplık arama yolları (INSTALL_RPATH) ve H.265 (HEVC) oynatma ve SHA-256 RTSP Digest kimlik doğrulaması için Flatpak içinde paketlenmiş FFmpeg 9.1.</translation></message><message><source>LNG_00695</source><translation>Güncellemeleri otomatik olarak kontrol et</translation></message><message><source>LNG_00696</source><translation>Güncellemeleri kontrol edin</translation></message><message><source>LNG_00697</source><translation>Güncellemeler kontrol ediliyor...</translation></message><message><source>LNG_00698</source><translation>En son sürümü kullanıyorsunuz.</translation></message><message><source>LNG_00699</source><translation>Güncellemeler kontrol edilemedi.</translation></message><message><source>LNG_00700</source><translation>Sessiz titreşimli güncelleme parlama göstergesi</translation></message><message><source>LNG_00701</source><translation>Yapılandırmayı İçe Aktarma — Depolama Yolları</translation></message><message><source>LNG_00702</source><translation>Anlık görüntülerin ve dışa aktarılan videoların bu bilgisayarda nereye kaydedileceğini seçin:</translation></message><message><source>LNG_00703</source><translation>Anlık görüntüler klasörü (görüntüler):</translation></message><message><source>LNG_00704</source><translation>Kayıtlar klasörü (videolar):</translation></message><message><source>LNG_00705</source><translation>Göz at...</translation></message><message><source>LNG_00706</source><translation>Güncelliği koru</translation></message><message><source>LNG_00707</source><translation>Sistem varsayılanları</translation></message><message><source>LNG_00708</source><translation>İçe aktarılan dosyada: %1 (bu sistem için ayarlandı)</translation></message><message><source>LNG_00709</source><translation>İçe aktarılan dosyada: %1</translation></message><message><source>LNG_00710</source><translation>İçe aktarmak</translation></message><message><source>LNG_00711</source><translation>İptal etmek</translation></message><message><source>LNG_00712</source><translation>Geliştirilmiş Güncelleme Bildirimleri: Güncelleme kontrolleri artık statik bir version.json sürüm dosyası kullanıyor (eski API geri dönüşüyle ​​birlikte) ve ana pencerede her 12 saatte bir çalıştırılıyor; Seçenekler düğmesinde ve üst kenarda yanıp sönen yeşil bir parıltının yanı sıra manuel kontrol, otomatik kontrolleri değiştirme veya parlamayı kapatma ayarları da bulunuyor.</translation></message><message><source>LNG_00713</source><translation>Üst Çubuktaki Görsel İyileştirmeler: Arşiv düğmesi modern bir koyu stil ve video geçmişi oynatma simgesiyle yeniden tasarlandı ve NVR hata göstergesindeki ünlem işareti daha büyük, düz bir SVG uyarı üçgeniyle değiştirildi.</translation></message><message><source>LNG_00714</source><translation>Yapılandırma İçe Aktarma Sırasında Depolama Yolu Onayı: Bir yapılandırma dosyası içe aktarıldığında artık anlık görüntü ve video klasörlerini onaylamak veya seçmek için kalıcı bir iletişim kutusu açılıyor ve başka bir işletim sistemi, kullanıcı hesabı veya eksik sürücüden gelen uyumsuz yollar otomatik olarak algılanıyor.</translation></message><message><source>LNG_00715</source><translation>Seçenekler Panelini Temizleme: Dahili SideBar modülünü OptionsPanel olarak yeniden adlandırdı, eski kenar çubuğu kalıntılarını kaldırdı ve mevcut kullanıcı ayarlarını tamamen uyumlu tutarken Seçenekler araç ipucunu güncelledi.</translation></message><message><source>LNG_00716</source><translation>NixOS / Nix Flakes ve KVision VMS Markalaması: NixOS (x86_64-linux) için doğrulanmış Nix Flakes desteği eklendi ve KVision VMS'ye kullanıcıya yönelik uygulama markalaması yenilendi.</translation></message><message><source>LNG_00717</source><translation>İzole Demo Modu (--demo): Yerel ayarlarınıza dokunmadan, geçici bir yapılandırmada örnek internet kameraları, önceden yapılandırılmış düzenler, küçük resimler ve arşiv oynatmayla KVision'ı başlatın.</translation></message><message><source>LNG_00718</source><translation>Flatpak ve Flathub Hazırlığı: KDE çalışma zamanı 5.15-25.08'e güncellendi, AppStream meta verileri ve Flathub bildirimi eklendi, geri dönüş-x11'e geçildi ve CMake'de -DBUILD_TESTING=OFF olarak kabul edildi.</translation></message><message><source>LNG_00719</source><translation>Küçük Resim Yolu Tutarlılığı: Yardımcı pencereler artık etkin yapılandırma dizinindeki (-c / --demo) kamera küçük resimlerini tutarlı bir şekilde çözüyor.</translation></message><message><source>LNG_00720</source><translation>Tam Ekrandan Çıkış Seçimi Düzeltmesi: Shift+Click, Shift+Arrow ve ızgara aralığı seçiminin normal şekilde çalışmasını sağlarken, çift tıklamayla tam ekran görünümünden çıkarken birden fazla kameranın yanlışlıkla seçilmesi önlendi.</translation></message><message><source>LNG_00721</source><translation>Canlı Görünüm Sürükle ve Bırak: Konumları değiştirmek için herhangi bir kamera döşemesini başka bir yuvaya sürükleyin veya kameraları doğrudan Kaydedici ve Kamera Arama pencerelerinden bırakın.</translation></message><message><source>LNG_00722</source><translation>Arşiv Sürükle ve Bırak: Kameraları arşiv kenar çubuğundan herhangi bir oynatıcı yuvasına sürükleyin veya görünümleri değiştirmek ve yeniden düzenlemek için yuvalar arasında sürükleyin.</translation></message><message><source>LNG_00723</source><translation>Daha Sorunsuz Çoklu Kamera Oynatma: Arşiv Oynatma kılavuzuna yeni bir kamera eklemek, halihazırda oynatılmakta olan kameraları kesintiye uğratmaz veya yeniden yüklemez.</translation></message><message><source>LNG_00724</source><translation>Oynatmayı Başlatma Düzeltmesi: Belirli Hikvision kamera kayıtlarının Arşiv Oynatma penceresinde yüklenirken takılıp kalmasına neden olan sorun çözüldü.</translation></message><message><source>LNG_00726</source><translation>Arşiv Oturum Açma Hata Uyarısını Temizle: Bir kayıt cihazında SDK ile oturum açma işlemi başarısız olduğunda veya kayıt ayrıntıları yüklenemediğinde, Arşiv oynatıcı artık net bir uyarı mesajı gösteriyor.</translation></message><message><source>LNG_00735</source><translation>Dil</translation></message><message><source>LNG_00740</source><translation>Klasik Hareket Algılama Zaman Çizelgesi İşaretleri: Tüm Hikvision NVR kayıt modları için Arşiv Oynatma ve Hızlı Oynatma'da kayıt çubuklarının üzerine hızlı kanal ön kontrolü ve zaman çizelgesi geçiş düğmesi ile ince bir neon-sarı çizgi eklendi.</translation></message><message><source>LNG_00741</source><translation>Arşiv Kenar Çubuğu Rozetleri: Klasik hareket algılama etkinken kamera döşemeleri artık sarı bir hareket rozeti gösteriyor ve katlanabilir kayıt cihazı başlıkları, üzerine gelindiğinde en erken kayıt tarihini gösteren bir saklama rozeti gösteriyor.</translation></message><message><source>LNG_00742</source><translation>Çoklu Kamera Renk Kodlaması ve Takvim Noktaları: Yüklü Arşiv görünüm alanları, zaman çizelgesi çubuklarıyla eşleşen 1 piksellik renkli kenarlıklar kullanır, takvim, kayıtların olduğu günler için kamera başına renkli noktalar gösterir ve takvim başlığı, her kameranın saklama yaşını görüntüler.</translation></message><message><source>LNG_00743</source><translation>Yeniden Tasarlanan Kayıt İndirme İletişim Kutusu: Birleştirilmiş koyu yuvarlak bölümler, hızlı süre ön ayarları (+15 dk, +30 dk, +1 saat, +2 saat), canlı süre rozeti, hizalanmış yol alanları ve tutarlı düğmelerle dışa aktarma penceresi yeniden oluşturuldu.</translation></message><message><source>LNG_00744</source><translation>Daha Hızlı Zaman Çizelgesi Yüklemesi ve Gece Yarısı Kaydırma: Hızlandırılmış aylık takvim ve segment yükleme (ISAPI dailyDistribution, SDK MRD, hızlı arama) ve sorunsuz geri dönen güncellemelerle gece yarısı (00:00) boyunca sabit çoklu kamera kaydırma.</translation></message><message><source>LNG_00745</source><translation>Hızlı Oynatma Kapatma Vurgusu: Hızlı Oynatma kapatma düğmesine yüksek kontrastlı kırmızı hap vurgusu eklendi, böylece karanlık veya parlak video sahnelerinde net bir şekilde görülebiliyor.</translation></message><message><source>LNG_00746</source><translation>Öne Çıkan Dil Ayarları ve İngilizce Geri Dönüş: Dil seçici, Kullanıcı Arayüzü Ayarlarında kendi üst düzey bölümüne taşındı, işletim sistemi dili algılaması iyileştirildi ve anahtar başına kalıcı bir İngilizce geri dönüşü eklendi.</translation></message><message><source>LNG_00747</source><translation>Hızlı Oynatma En Son Görüntü Düzeltmesi: Hızlı Oynatma kayıt arama penceresini (-6 saatten +2 saate) genişletti; böylece Hikvision NVR'ler, NVR saati bilgisayarın gerisinde kalsa bile her zaman aktif çok saatlik sürekli kayıt parçalarını döndürüyor ve oynatmayı otomatik olarak hizalıyor.</translation></message><message><source>LNG_00748</source><translation>ISAPI Yerel Saat Dilimi Arama Düzeltmesi: Hikvision ISAPI kaydı ve hareket arama sorgusu zaman damgaları, tüm zaman dilimlerindeki NVR semantiğiyle eşleşecek şekilde UTC'den yerel duvar saati saatine değiştirildi.</translation></message><message><source>LNG_00749</source><translation>Otomatik NVR Saat Kayması Telafisi: Her kaydedicinin saat farkını (SDK/ISAPI) otomatik olarak algılar, böylece hem Hızlı Oynatma hem de Arşiv'deki kayıt ve hareket zaman çizelgesi çubukları mevcut bilgisayar saatine göre hizalanırken, oynatma aramaları ve indirmeler zaman damgalarını NVR'nin saatine geri çevirir.</translation></message><message><source>LNG_00750</source><translation>Hızlı Oynatma Başlangıç ​​Ofseti Ayarı: Hızlı Oynatma artık sabit kodlanmış 60 saniyelik ofset kullanmak yerine yapılandırılmış 'Saniye bazında oynatmayı başlat' seçeneğini (30 dakikalık çubuk penceresine sabitlenmiş) kabul ediyor.</translation></message><message><source>LNG_00752</source><translation>Arşiv Oynatma açıkken büyük ızgaraların canlı görüntüsünü duraklatın</translation></message><message><source>LNG_00753</source><translation>Izgaradaki minimum aktif kamera sayısı</translation></message><message><source>LNG_00755</source><translation>Arşiv Zaman Çizelgesi Oynatma Kafasını Sürükleme ve SS:dd Zaman Atlaması: Kırmızı oynatma kafasını doğrudan Arşiv zaman çizelgesine sürükleyin (yatay yeniden boyutlandırma imleci ve gece yarısı geçişiyle) veya hemen atlamak için araç çubuğuna bir SS:dd süresi girin.</translation></message><message><source>LNG_00756</source><translation>Arşiv Oynatma Sırasında Büyük Izgaralar için Canlı Görünümü Duraklat: Arşiv Oynatma açıkken canlı kamera akışlarını duraklatan ve bir duraklatma katmanı gösteren bir Genel Ayarlar seçeneği (yapılandırılabilir aktif kamera eşiği 1-64, varsayılan 24) eklendi.</translation></message><message><source>LNG_00757</source><translation>Daha Hızlı Arşiv Kod Çözme ve Daha Az Boşta CPU Kullanımı: Arşiv YV12'den BGRA'ya, SIMD ile hızlandırılmış libswscale'e geçiş yapıldı, SDK başlatma sırasında önceden ısıtılmış PlayM4 ve boşta kalan sistem istatistikleri yoklaması 1 saniyeden 10 saniyeye düşürüldü.</translation></message><message><source>LNG_00758</source><translation>Arşiv İlk Arama Zaman Aşımı Koruması: NVR saat farkı yanıtı geciktiğinde veya kaybolduğunda ilk Arşiv oynatma hizalamasının durmaması için 6 saniyelik bir geri dönüş zamanlayıcısı eklendi.</translation></message><message><source>LNG_00759</source><translation>Basitleştirilmiş Çince Windows Yükleyici: Windows Inno Kurulum yükleyicisine Basitleştirilmiş Çince dil desteği (ChineseSimplified.isl) eklendi.</translation></message><message><source>LNG_00768</source><translation>Etkin Olmayan NVR/DVR Kanallarını Devre Dışı Bırak (#18): Kaydedici Kameralar penceresine kanal başına ve toplu etkinleştirme/devre dışı bırakma kontrolleri eklendi. Devre dışı bırakılan kanallar Arşiv Oynatma (tutma ve hareket taramalarını atlama), Kamera Arama, küçük resim oluşturma ve NVR ön ayarlı ızgaralardan gizli kalır.</translation></message><message><source>LNG_00769</source><translation>Daha Hızlı Arşiv Renk Alanı Dönüşümü: libswscale renk alanı ayrıntılarını her karede tekrarlamak yerine yalnızca SwsContext veya video boyutları değiştiğinde yeniden yapılandırın.</translation></message><message><source>LNG_00770</source><translation>Hikvision SDK Arka Plan İş Parçacığının Kapatılmasını Temizleyin: Ayrılan SDK başlatma iş parçacığını, ~HikvisionManager()'da birleştirilen ve HikvisionManager'ı QApplication'a üst öğe olarak ekleyen birleştirilebilir iş parçacığıyla değiştirildi.</translation></message><message><source>LNG_00777</source><translation>PTZ Pan / Tilt / Zoom Kontrolü (#19): Duyarlı, sürüklenebilir ekran üzeri D-pad (sıfırlamak için çift tıklama) ve arıza korumalı hareket durdurma özelliğine sahip tam Hikvision PTZ kontrolü (8 yön, 1-7 hız, optik yakınlaştırma) eklendi.</translation></message><message><source>LNG_00778</source><translation>Klavye PTZ ve Odak Düzeltmeleri: PTZ'yi ok tuşlarıyla tam ekranda, 1x1 görünümde veya PTZ paneli açıkken (Esc kapatır) kontrol edin, birleşik +/- optik yakınlaştırmayı kullanın (yalnızca yakınlaştırmalı kameralar için geri dönüş ile) ve gelişmiş klavye odak tutma özelliğinin keyfini çıkarın.</translation></message><message><source>LNG_00779</source><translation>Otomatik PTZ Algılama ve Kaydedici Başına / Kamera Başına Geçişler: Kaydedici Ayarları ve Kaydedici Kameralarda hızlı PTZ devre dışı bırakma geçişlerinin yanı sıra büyütülmüş kamera döşemeleri ve sabit simge en boy oranlarıyla, HTTP bağlantı noktası başına PTZ kapasitesini otomatik olarak araştırır ve PTZ olmayan kanallardaki kontrolleri gizler.</translation></message><message><source>LNG_00780</source><translation>Demo Modu Sanal PTZ (--demo): 6 dış mekan demo kanalında canlı telemetri okumasıyla etkileşimli sanal pan, tilt, diyagonal, hız ve yakınlaştırma simülasyonu eklendi.</translation></message><message><source>LNG_00781</source><translation>PTZ Pad Kapatma Düğmesi: Ekrandaki PTZ pad'in sağ üst köşesine, sürükleme tutamacını yansıtan bir kapatma (x) düğmesi eklendi. Her türlü hareketi durdurur, pedi gizler ve klavye odağını görünüm alanına döndürür.</translation></message><message><source>LNG_00785</source><translation>Videoya sığdırma</translation></message><message><source>LNG_00786</source><translation>Doldur (kırp)</translation></message><message><source>LNG_00787</source><translation>Sığdır (çubuklar)</translation></message><message><source>LNG_00788</source><translation>Uzatmak</translation></message><message><source>LNG_00789</source><translation>Kamera en boy oranı döşemeden farklı olduğunda canlı kamera döşemelerinin nasıl ölçekleneceğini kontrol eder. Mahsullerin kenarlarını bozulma olmadan doldurun; Fit, resmin tamamını siyah çubuklarla gösterir; Esnetme, resmi uzatarak döşemeyi doldurur.</translation></message><message><source>LNG_00790</source><translation>Kamera istasyonu</translation></message><message><source>LNG_00791</source><translation>KVision açıkken bilgisayarın uyku moduna geçmesini önleyin</translation></message><message><source>LNG_00792</source><translation>KVision açıkken ekranın karartılmasını ve ekran koruyucuyu önleyin</translation></message><message><source>LNG_00793</source><translation>Oturum açtığımda KVision'ı tam ekran başlat</translation></message><message><source>LNG_00794</source><translation>Kullanıcı oturum açtığında KVision'ı otomatik olarak tam ekran modunda başlatır.</translation></message><message><source>LNG_00808</source><translation>Geçici indirme klasörü</translation></message><message><source>LNG_00809</source><translation>Varsayılan (hedef klasör)</translation></message><message><source>LNG_00810</source><translation>Gelenek</translation></message><message><source>LNG_00811</source><translation>Geçici indirme klasörünü seçin</translation></message><message><source>LNG_00812</source><translation>İndirme sırasında ara .pspart dosyalarını depolar (anında şifre çözme dahil). USB sürücülere, ağ paylaşımlarına veya bulutla senkronize edilmiş klasörlere aktarım yaparken hızlı bir yerel SSD/NVMe seçin.</translation></message><message><source>LNG_00814</source><translation>Görüntü alanı en boy oranının değiştirilmesine izin ver</translation></message><message><source>LNG_00827</source><translation>Görünüm pencerelerini sıfırla</translation></message><message><source>LNG_00828</source><translation>Tüm düzenlerdeki tüm görünüm pencerelerinde geçersiz kılınan en boy oranı ayarları manuel olarak sıfırlansın mı (%1)? Kaydedici seçeneklerindeki kamera başına ayarlar değişmeden kalacaktır.</translation></message><message><source>LNG_00829</source><translation>Şu anda hiçbir görüntü alanında manuel en boy oranı geçersiz kılma özelliği bulunmuyor.</translation></message><message><source>LNG_00831</source><translation>Sağ tıklama menüsü ve Düzen ve Izgara Araçları aracılığıyla kamera başına (toplu seçimle) ve görüntü alanı başına video sığdırma / en boy oranı kontrolleri (En boy oranını koru, Doldur / Kırp, Uzat) artı onay korumalı Görünüm pencerelerini sıfırla eylemi</translation></message><message><source>LNG_00832</source><translation>Genel Ayarlar'da Sistemi Uyanık Tut ve Ekran Kararmasını Önle seçenekleri (varsayılan olarak etkindir, Windows ve Linux/Flatpak), ayrıca oturum açıldığında otomatik başlatma ve tam ekran modunda başlatma</translation></message><message><source>LNG_00833</source><translation>Canlı görüntüleme, arşiv oynatma, kamera küçük resimleri ve anında şifresi çözülmüş MP4 kayıt indirmeleri için Kaydedici Ayarlarında Yayın Şifreleme Anahtarı (streamKey) aracılığıyla Şifrelenmiş Hikvision akış desteği (BETA) (şifrelenmemiş kaydediciler değişmeden kalır)</translation></message><message><source>LNG_00834</source><translation>İndirilenleri otomatik geri dönüşle kaydetmek için özel geçici klasör seçeneği (Varsayılan / Özel) ve ayrıca Kaydedici Ayarlarında tek tıklamayla NVR'yi Geri Yükleme görünümü eylemi</translation></message><message><source>LNG_00835</source><translation>Uygun boyutlandırma/kaydırma, etkin düzen işareti, Seçilen Hücreyi Böl ve yardımcı pencere desteğiyle yeniden tasarlanan Düzen ve Izgara Araçları penceresi; Ayarlar, Kaydedici Kameralar ve Düzen ve Izgara Araçlarında Esc-to-close; renkli eylem simgeleri ve sabit kamera döşemesi vurgulu titremesi</translation></message><message><source>LNG_00836</source><translation>TLS çakışmalarını önlemek için Linux'ta özel bir hik-openssl/ dizininde yalıtılmış Hikvision SDK OpenSSL 1.1 kitaplıkları, otomatik Alt akış geri dönüşüyle ​​iyileştirilmiş RTSP küçük resim kod çözme ve Grup yok filtresinde ve &gt;256 kanallı SDK indekslemede sabit NVR düzeni görünürlüğü</translation></message><message><source>LNG_00837</source><translation>Video Kod Çözme (GPU / CPU)</translation></message><message><source>LNG_00838</source><translation>Yalnızca CPU (Varsayılan)</translation></message><message><source>LNG_00839</source><translation>Otomatik (GPU)</translation></message><message><source>LNG_00840</source><translation>GPU kod çözme için maksimum kameralar</translation></message><message><source>LNG_00841</source><translation>Yardımcı pencerelerde GPU kod çözmeye izin ver</translation></message><message><source>LNG_00842</source><translation>Grafik kartları: %1</translation></message><message><source>LNG_00843</source><translation>Algılanmadı</translation></message><message><source>LNG_00844</source><translation>Donanım kod çözücüsü kontrol ediliyor...</translation></message><message><source>LNG_00845</source><translation>Donanım kod çözücü: %1</translation></message><message><source>LNG_00846</source><translation>Donanım kod çözücü yok (CPU kullanan)</translation></message><message><source>LNG_00847</source><translation>Aktif GPU yuvaları: %1 / %2</translation></message><message><source>LNG_00848</source><translation>Canlı kod çözme: GPU</translation></message><message><source>LNG_00849</source><translation>Canlı kod çözme: CPU</translation></message><message><source>LNG_00850</source><translation>Canlı kod çözme: Karışık (GPU + CPU)</translation></message><message><source>LNG_00851</source><translation>Canlı kod çözme: Boşta</translation></message><message><source>LNG_00852</source><translation>GPU araştırması çöktü veya zaman aşımına uğradı — Bu oturumda güvenlik nedeniyle GPU kod çözme devre dışı bırakıldı.</translation></message><message><source>LNG_00853</source><translation>Uyarı: Donanım kod çözme, büyük kamera ızgaralarında ve birden çok pencerede VRAM kullanımını artırır. Siyah döşemeler, bozulmalar veya dengesizlik fark ederseniz GPU kamera sınırını düşürün veya CPU'ya geri dönün.</translation></message><message><source>LNG_00854</source><translation>GPU / CPU Video Kod Çözme Hakkında</translation></message><message><source>LNG_00855</source><translation>Nasıl çalışır:
+        <message>
+            <source>LNG_00540</source>
+            <translation>Basitleştirilmiş Dahili URI'ler: Gereksiz bağlantı noktası ve kimlik bilgisi parametreleri kaldırılarak dahili hikvision:// URI'leri temizlendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00541</source>
+            <translation>Özel Bağlantı Noktası Yönetimi: Özel HTTP bağlantı noktalarında HTTP ISAPI kayıt arama düzeltildi.</translation>
+        </message>
+        <message>
+            <source>LNG_00542</source>
+            <translation>URI Geçişi: Eski kaydedilmiş hikvision:// URI'lerini temizlemek, kimlik bilgilerini ve bağlantı noktalarını kullanıcı arayüzünden kaldırmak için otomatik başlangıç geçişi eklendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00543</source>
+            <translation>Tanılama Günlükleri: Kapsamlı FFmpeg ve QML tanılama günlüklerini kvision_diagnostic.log dosyasına yazmak için ayarlara bir seçenek eklendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00544</source>
+            <translation>Özel Bağlantı Noktalarında Canlı Yayın Düzeltmesi: Özel HTTP/RTSP bağlantı noktaları kullanılırken canlı video akışı düzeltildi, kayıt cihazı değişikliklerinde dinamik görünüm güncellemeleri ve URL kimlik bilgisi kodlaması eklendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00545</source>
+            <translation>ISAPI Keşif Mimarisi: Otomatik Digest/Basic anlaşmasıyla IP Proxy, analog ve akış kanallarını bağımsız olarak taramak için kamera keşfi yeniden tasarlandı.</translation>
+        </message>
+        <message>
+            <source>LNG_00546</source>
+            <translation>Konsol Bellek Raporlama: Her periyodik bellek geri kazanımından sonra sistem çekirdeğine geri verilen tam RAM miktarını günlüğe kaydeder.</translation>
+        </message>
+        <message>
+            <source>LNG_00547</source>
+            <translation>Çince (zh_CN) Yerelleştirme Yenilemesi: Tüm Çince arayüz metinleri profesyonel video gözetim terminolojisi kullanılarak yeniden yazıldı (@kunxiang1 tarafından PR #6).</translation>
+        </message>
+        <message>
+            <source>LNG_00548</source>
+            <translation>Ubuntu/Debian Yükleyici ve Sorun Giderme: Otomatik kurulum betiği (tools/install_ubuntu.sh) ve RTSP/QtMultimedia sorun giderme kılavuzu 22 dildeki tüm kılavuzlara eklendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00549</source>
+            <translation>Tam tanılama günlükleri oluştur (yeniden başlatma gerektirir)</translation>
+        </message>
+        <message>
+            <source>LNG_00550</source>
+            <translation>Kararlılık ve Akış Düzeltmeleri: Donanım hızlandırma başarısız olduğunda yazılımsal kod çözmeye otomatik geçiş, ikincil URL'si olmayan hikvision:// kanalları için Otomatik/Alt akış geçiş düzeltmesi, tanılama günlüğü seçeneği yerelleştirmesi, kritik QML başlatma hatalarının stderr üzerinde korunması ve açık C++17 AVDictionary silici tür bildirimi.</translation>
+        </message>
+        <message>
+            <source>LNG_00551</source>
+            <translation>İthalat / İhracat</translation>
+        </message>
+        <message>
+            <source>LNG_00552</source>
+            <translation>Kayıt cihazlarınızı, kamera düzenlerinizi ve uygulama ayarlarınızı Linux ve Windows arasında sorunsuz bir şekilde yedekleyin ve aktarın.</translation>
+        </message>
+        <message>
+            <source>LNG_00553</source>
+            <translation>Yapılandırmayı Dışa Aktar</translation>
+        </message>
+        <message>
+            <source>LNG_00554</source>
+            <translation>Geçerli ayarları (kayıt cihazları, kamera düzenleri, tercihler) hem Linux hem de Windows ile uyumlu bir yapılandırma dosyasına kaydedin.</translation>
+        </message>
+        <message>
+            <source>LNG_00555</source>
+            <translation>Ayarları dosyaya aktar...</translation>
+        </message>
+        <message>
+            <source>LNG_00556</source>
+            <translation>Yapılandırmayı İçe Aktar</translation>
+        </message>
+        <message>
+            <source>LNG_00557</source>
+            <translation>Ayarları bir yapılandırma dosyasından (.conf / .ini) yükleyin. Anlık görüntü ve video kayıt yolları otomatik olarak mevcut işletim sistemine uyarlanır.</translation>
+        </message>
+        <message>
+            <source>LNG_00558</source>
+            <translation>Ayarları dosyadan içe aktar...</translation>
+        </message>
+        <message>
+            <source>LNG_00559</source>
+            <translation>Aktif Yapılandırma Dosyası</translation>
+        </message>
+        <message>
+            <source>LNG_00560</source>
+            <translation>Yapılandırma klasörünü aç</translation>
+        </message>
+        <message>
+            <source>LNG_00561</source>
+            <translation>Ayarlar başarıyla şu konuma aktarıldı: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00562</source>
+            <translation>Ayarlar şu kaynaktan başarıyla içe aktarıldı: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00563</source>
+            <translation>Yapılandırma dosyasını okurken veya yazarken bir hata oluştu.</translation>
+        </message>
+        <message>
+            <source>LNG_00564</source>
+            <translation>64 bit Windows için uygulama oluşturmaya yönelik destek eklendi (PR #7, @kunxiang1). Yeni yapılandırma içe ve dışa aktarma sekmesi, yapılandırma dosyalarını Linux ile Windows arasında aktarır ve yolları otomatik olarak ayarlar (.conf / .ini). Windows'ta yapılandırma INI formatında saklanır (%APPDATA%\KVision\KVision.ini). Windows'ta anlık görüntü ve video klasörlerine giden yolların başındaki eğik çizgi düzeltildi.</translation>
+        </message>
+        <message>
+            <source>LNG_00565</source>
+            <translation>Arşiv İndirme ve MP4 Dönüştürme Düzeltmesi: Windows paketine ffmpeg.exe dahil edilerek, 3 aşamalı dönüştürme hattı (AAC sesli ffmpeg CLI, sessiz -an yeniden deneme ve yerleşik libavformat remuxer), doğrudan NTFS dosya boyutu okuma ve SDK zaman aşımından önce indirmeyi temiz şekilde tamamlama eklenerek .pspart -&gt; .mp4 dönüştürme sorunları giderildi.</translation>
+        </message>
+        <message>
+            <source>LNG_00566</source>
+            <translation>Anlık Görüntü Klasörü Göz Atma Düzeltmesi: Hızlı ekran görüntüsü penceresindeki (SnapshotSavedDialog) ve indirme/ayarlar görünümlerindeki 'Gözat' düğmesi Windows'ta explorer.exe destekli Context.openLocalFolder() ile düzeltildi.</translation>
+        </message>
+        <message>
+            <source>LNG_00567</source>
+            <translation>Windows Uygulama Simgesi (.exe) ve Görsel İyileştirmeler: Çok çözünürlüklü uygulama simgesi (kvision.ico) ve sürüm meta verileri (kvision.rc) doğrudan kvision.exe dosyasına gömüldü ve koyu Compact temasındaki CheckBox görünümü iyileştirildi.</translation>
+        </message>
+        <message>
+            <source>LNG_00568</source>
+            <translation>Windows Sistem İstatistikleri Paneli Düzeltmesi: Yerel Win32 CPU ve RAM kullanımı izleme, Toolhelp32 ile alt süreç algılama, Windows nvml.dll ve evrensel Windows PDH sayaçları (NVIDIA, AMD, Intel) ile GPU ve VRAM izleme eklendi ve ağ hızı (Mbps) örneklemesi kararlı hale getirildi.</translation>
+        </message>
+        <message>
+            <source>LNG_00582</source>
+            <translation>'Uzak kayıt cihazı (WAN / NAT)' Modu ve Port Erişilebilirlik Testi: Dahili TCP port test aracı (SDK, RTSP, HTTP) ve WAN/NAT optimizasyon profili eklendi (genişletilmiş FFmpeg arabellekleri ve zaman aşımları, otomatik TCP, çoklu ızgarada Alt Akış ve büyütüldüğünde Ana Akışa geçiş, kademeli kamera başlatma ve üstel yeniden bağlanma), ayrıca RTSP portuna erişilemediğinde ekranda doğrudan uyarı gösterilir.</translation>
+        </message>
+        <message>
+            <source>LNG_00583</source>
+            <translation>Kamera Keşfi ve Uzak Akış Düzeltmeleri (Issue #9): HTTP portu kapalıyken hibrit DVR ve NVR cihazlarında analog (BNC/koaksiyel) ve IP kanal keşfi düzeltildi (doğru RTSP kanal eşlemesi, SDK üzerinden OSD kamera adları ve arşiv zaman çizelgesi için SDK NET_DVR_FindFile_V40 yedeği), harici curl yerine yerel Qt ağ iletişimi kullanıldı, FFmpeg 4.x ve 5.0+ RTSP timeout/stimeout çakışması giderildi, MakeKeyFrameSub eklendi ve Sub -&gt; Main otomatik geçişi onarıldı.</translation>
+        </message>
+        <message>
+            <source>LNG_00584</source>
+            <translation>FFmpeg parametreleri 'Uzak kayıt cihazı (WAN / NAT)' modu tarafından otomatik olarak yönetilir.</translation>
+        </message>
+        <message>
+            <source>LNG_00587</source>
+            <translation>Üst çubuk etkinleştirme bölgesi yüksekliği (px)</translation>
+        </message>
+        <message>
+            <source>LNG_00585</source>
+            <translation>Üst Çubukta Çok Satırlı Dinamik Görünüm Kaydırma: Üst araç çubuğu, görünüm ve kayıt cihazı düğmelerini pencere genişliğine ve ad uzunluklarına göre dinamik olarak birden çok satıra saracak şekilde (Flow düzeni) yeniden yapılandırıldı; yalnızca görünümler bölümünün altında dikey kenar ve eşit yuvarlatılmış köşelerle genişler ve pencere düzeyinde imleç takibi otomatik gizlemeyi kararlı tutar.</translation>
+        </message>
+        <message>
+            <source>LNG_00586</source>
+            <translation>Yüksek Kontrastlı Dikey Kaydırma Çubukları: NVR durum penceresindeki kayıt cihazı listesine belirgin bir dikey kaydırma çubuğu eklendi ve kenar çubuğundaki tüm ayar sekmelerinde net iz kenarlıkları ve camgöbeği vurgularla kaydırma çubuğu konumu ile görünürlüğü düzeltildi.</translation>
+        </message>
+        <message>
+            <source>LNG_00590</source>
+            <translation>Üst çubuk kalıcılık süresi (ms)</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Görünüm pencerelerini birleştirmeyi ve bölmeyi etkinleştir</translation>
+        </message>
+        <message>
+            <source>LNG_00595</source>
+            <translation>Üst çubuk ızgara genişleticisi ve otomatik gizleme ayarı: Izgara kilitleme anahtarı, dinamik kilitleme/kilit açma araç ipuçlarını içeren kompakt bir şerit genişleticiyle değiştirildi, ızgara boyutu düğmeleri, 1. satırdaki seçenekler düğmesiyle birlikte 4 sıralı bir çıkıntı içinde 3x3 matriste düzenlendi, sağa hizalanmış ön ayar görünüm düğmeleri ve pencereler arasında canlı olarak senkronize edilen yapılandırılabilir üst çubuk tetikleme bölgesi yüksekliği (px) ve kalıcılık gecikmesi (ms, varsayılan 500 ms) eklendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00596</source>
+            <translation>Kalıcı birleştirilmiş görünüm pencereleri ve içerik menüsü birleştirme/bölme: Daha büyük ve daha küçük ızgaralar (örneğin 4x4 -&gt; 2x2 -&gt; 4x4) arasında geçiş yaparken korunmuş birleştirilmiş görünüm alanı açıklıkları (savedColumnSpan/savedRowSpan), ViewportsLayoutModel'de yeniden boyutlandırma ayırma seg hatası düzeltildi, birleştirme için ergonomik sağ tıklama içerik menüsü desteği eklendi (canlı mavi hücre önizlemesi ve akıllı kenar ile 2x2+ alt menü) sabitleme) ve tek tıklamayla bölmenin yanı sıra bunu etkinleştirmek/devre dışı bırakmak için bir Ayarlar geçişi bulunur.</translation>
+        </message>
+        <message>
+            <source>LNG_00597</source>
+            <translation>Yerelleştirme bağlamları ve etiket yayınlama otomasyonu: Çeviri anahtarlarını tam QML bağlamlarına otomatik olarak yerleştirmek için yükseltilmiş Translate_ts.py, 23 dilin tamamında en son anahtarların yeri değiştirildi (LNG_00585–LNG_00594) ve v* sürümlerinin Debian/Ubuntu, AppImage ve Windows'un tüm varlıkları atomik olarak oluşturup yayınlamasını beklemesi için birleştirilmiş etiket yayınlama iş akışları.</translation>
+        </message>
+        <message>
+            <source>LNG_00598</source>
+            <translation>Anında ayarların kalıcılığı düzeltmesi: QML Ayarları (500 ms zamanlayıcı) ile yapılandırma dosyası izleyici yeniden yüklemeleri arasında "Görünüm alanı yakınlaştırma animasyonunu devre dışı bırak" ve diğer onay kutusu seçeneklerini önceki disk durumlarına geri döndürebilen bir yarış durumu çözüldü; Context.writeSetting() aracılığıyla tüm kenar çubuğu onay kutularını ve lockGridSize'ı anında kalıcı hale getirdi, reaktif CheckBox bağlamalarını geri yükledi ve uygulamadan çıkıldığında ayarları temizledi.</translation>
+        </message>
+        <message>
+            <source>LNG_00599</source>
+            <translation>Rusça yerelleştirme (PR #10): @demon-5656 tarafından PR #10'a katkıda bulunulan Rusça kullanıcı arayüzü çeviri kataloğu (Русский (ИИ)) eklendi, Context, SideBar ve Translate_ts.py'de kaydedildi ve PR sonrası 30 yeni dizenin tamamı çevrildi (LNG_00569–LNG_00598).</translation>
+        </message>
+        <message>
+            <source>LNG_00600</source>
+            <translation>Düzen Grupları</translation>
+        </message>
+        <message>
+            <source>LNG_00621</source>
+            <translation>Üst çubuk arka plan şeffaflığı</translation>
+        </message>
+        <message>
+            <source>LNG_00622</source>
+            <translation>%0 = opak arka plan, %100 = tamamen şeffaf</translation>
+        </message>
+        <message>
+            <source>LNG_00635</source>
+            <translation>Grupları ve Daraltılabilir Üst Çubuk Kutularını Görüntüle: Özel görünümleri, NVR görünümlerini ve NVR ızgaralarını bir ağ simgesi, silinene kadar kalıcı boş gruplar, daraltılmış grup düğmelerinde aktif görüntüleme altyazıları, 'Varsayılan olarak daraltılmış' ile senkronize edilen başlık çubuğu Pin geçişleri, üst çubuğun dışına tıklandığında veya üst çubuktan ayrılırken/daraltıldığında otomatik daraltma ve satır içi satır sonu ayırıcıları içeren çerçeveli yerleştirme kutuları halinde gruplamak için bir Düzen Grupları sekmesi eklendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00636</source>
+            <translation>Akış Kesintisi Olmadan Sürükle ve Bırak Yeniden Sıralama: Ön Ayarlar ve Düzen Grupları (üst çubuk ana dizisi, grup sırası ve grup üyeleri) arasında canlı sürükle ve bırak yeniden sıralama eklendi ve ayrıca aktif canlı kamera akışlarının temiz bir şekilde çalışmasını ve yardımcı pencereler arasında senkronize edilmesini sağlarken 'Gruplanmamış olarak da göster' geçişleri eklendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00637</source>
+            <translation>Üst Çubuk Şeffaflığı ve Ayarlar / NVR Kamera Listesi Kullanıcı Arayüzü Lehçesi: Pencereler arasında senkronize edilen canlı bir Üst çubuk arka plan şeffaflığı (%0-%100) kaydırıcısı, zorunlu yeniden keşif olmadan NVR düzenlemede doğrudan 'Değişiklikleri kaydet' eylemi, tüm Ayarlar sekmeleri ve NVR kamera listesi penceresi boyunca birleştirilmiş köşe yarıçapları (döşeme düğmeleri ve küçük resim oluşturucu dahil), bir vektör NVR kaydedici başlık simgesi ve ayrıntılı Grupları Görüntüleme belgeleri eklendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00638</source>
+            <translation>Kaynak ve Kararlılık Doğrulaması: Uygun oyuncu havuzu ve sıfır bellek büyümesini sağlamak için denetlenen dinamik grup genişletme/daraltma, görüntüleme yeniden sıralama ve NVR düzenleme yolları.</translation>
+        </message>
+        <message>
+            <source>LNG_00641</source>
+            <translation>Başlangıç ​​Görünümü Restorasyonu ve Gizli Görünümler Düzeltmesi: Başlangıçta, kaydedilen seçimin üzerine yazmadan son etkin görünümü her zaman geri yükler, gizli görünümlerin etkinleştirilmesini veya önerilmesini kesinlikle önler (ilk görünür görünüme geri dönme veya tümü gizliyse hiçbiri yok) ve yama sürümü oluşturmaya (v2.7.10) geçiş yapar.</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Bağlam menüsünde 'Kamera ekle'yi etkinleştirin</translation>
+        </message>
+        <message>
+            <source>LNG_00649</source>
+            <translation>NVR Kaydedici Sürükle ve Bırak Yeniden Sıralaması, Kamera Bağlamı Ekle Menüsü ve Toplu Düzen Seçimi: Ayarlar'a, canlı iterek ayırma aralığına sahip NVR kaydediciler için animasyonlu sürükle ve bırak yeniden sıralama eklendi; görünüm alanı sağ tıklama 'Kamera ekle' alt menüsüyle senkronize edildi. Boş yuva öncelikli aktif düzenlere kamera ızgarası çoklu seçimi ve toplu ekleme, canlı ilerleme rozetleriyle otomatik küçük resim oluşturma, basamaklı kaydedici silme temizliği ve çözümlenmiş NVR ayarları kalıcılık yarışları ve yinelenen düzen oluşturma eklendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00650</source>
+            <translation>Temiz Kurulum Başlangıç ​​Çökmesi ve Taşınabilirlik Düzeltmesi: configFileChanged bildirimlerini erteleyerek ve seçenekleri yazmadan önce AV formatı geçiş bayraklarını kalıcı hale getirerek, mevcut bir yapılandırma dosyası olmayan yeni kurulumlarda sonsuz konfigürasyon senkronizasyon özyineleme çökmesi (SIGSEGV) düzeltildi ve kullanılmayan libavdevice bağımlılığını kaldırdı, böylece KVision minimum Linux dağıtımlarında ve libjack olmadan AppImage ortamlarında temiz bir şekilde çalışıyor.</translation>
+        </message>
+        <message>
+            <source>LNG_00651</source>
+            <translation>AppImage: Hikvision NVR'lerle RTSP SHA-256 Özet kimlik doğrulaması düzeltildi (401 Yetkisiz)</translation>
+        </message>
+        <message>
+            <source>LNG_00652</source>
+            <translation>23 dil kataloğunun tamamındaki eksik, karışık dilli ve bozuk yer tutucu çeviri girişleri düzeltildi</translation>
+        </message>
+        <message>
+            <source>LNG_00653</source>
+            <translation>Kullanıcı Arayüzü</translation>
+        </message>
+        <message>
+            <source>LNG_00654</source>
+            <translation>Görünüm alanı bilgileri rozeti yazı tipi boyutu</translation>
+        </message>
+        <message>
+            <source>LNG_00666</source>
+            <translation>Üst çubuktan ve görünüm alanı içerik menüsünden Hızlı Kamera Arama (Ctrl+F / Ctrl+S) eklendi; küçük resimleri, atanmış görünümleri ve düzende vurgulamak, 1x1 arşivde oynatmak veya seçilen görünüm alanına atamak için eylemleri gösterdi.</translation>
+        </message>
+        <message>
+            <source>LNG_00667</source>
+            <translation>Üst çubuktaki, Düzen Gruplarındaki ve kamera arama sonuçlarındaki düzen düğmelerinin rengini özelleştirmek için Düzenler'e bir Renk seçici eklendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00668</source>
+            <translation>Bağlam Menüsü ve Kullanıcı Arayüzü ayarları, Ayarlar altındaki özel bir Kullanıcı Arayüzü alt sekmesine taşındı, yapılandırılabilir bir Görünüm Portu bilgi rozeti yazı tipi boyutu (1-72 piksel) ve birleştirilmiş seçenek etiketi yazı tipi boyutları eklendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00669</source>
+            <translation>Arşiv penceresinin üst çubuğu arka plan şeffaflığına uyacak şekilde güncellendi, arşiv kamera listesi + düğmesi modernleştirildi ve tüm görüntü alanı içerik menüsü öğelerine simgeler eklendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00670</source>
+            <translation>Bu görünümler sınırlı işlevselliğe sahiptir ve doğrudan ONVIF/RTSP veya diğer tipteki kayıt cihazlarından ayrı ONVIF/RTSP kanalları aracılığıyla isteğe bağlı kameraların eklenmesine yöneliktir.</translation>
+        </message>
+        <message>
+            <source>LNG_00671</source>
+            <translation>Bu düzenler Hikvision NVR kayıt cihazlarının varsayılan ızgaralarıdır.</translation>
+        </message>
+        <message>
+            <source>LNG_00672</source>
+            <translation>TAVSİYE EDİLEN</translation>
+        </message>
+        <message>
+            <source>LNG_00673</source>
+            <translation>Bunlar, çeşitli NVR kayıt cihazlarının mevcut yapılandırılmış kameralarından oluşan, kullanıcı tarafından oluşturulan görünümlerdir.</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>'Yeniden Adlandır' seçeneğini etkinleştirin</translation>
+        </message>
+        <message>
+            <source>LNG_00679</source>
+            <translation>Kameraları Canlı Görünümden Yeniden Adlandır: Kameranın sağ tıklama menüsüne (Hikvision kameralar için), temiz bir açılır iletişim kutusu ve İçerik Menüsü Ayarlarında bir geçiş içeren bir Yeniden Adlandırma seçeneği eklendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00680</source>
+            <translation>Daha Net Devre Dışı Menü Seçenekleri: Görüntü alanı sağ tıklama menüsü iyileştirildi, böylece kullanılamayan seçenekler soluk gri gölgede ve birleşik vurgulu vurgu renklerinde net bir şekilde okunabilir durumda kaldı.</translation>
+        </message>
+        <message>
+            <source>LNG_00681</source>
+            <translation>Geliştirilmiş Düzen Organizasyonu: Düzen Grupları, Düzenler altındaki bir alt sekmeye taşındı ve NVR Görünümleri Düzenleri (ızgara görünümleri), Düzenler sayfasının üst kısmına yerleştirildi.</translation>
+        </message>
+        <message>
+            <source>LNG_00682</source>
+            <translation>Çevrilmiş Kamera Sayısı Etiketi: Kamera ekle alt menüsündeki kamera sayısı etiketi, desteklenen tüm dillerde yerelleştirildi.</translation>
+        </message>
+        <message>
+            <source>LNG_00683</source>
+            <translation>Tutarlı İletişim Alt Bilgileri ve Uyarlanabilir Düğmeler: Kamerayı Yeniden Adlandır, Görüntü Bağlantı Noktası Ayarları, NVR Durumu ve Kaydedilen Anlık Görüntü iletişim kutularındaki birleştirilmiş alt bilgi çubukları ve uyarlanabilir düğme genişlikleri, kaydedici adını Kamerayı Yeniden Adlandır'a ekledi ve onaylamadan önce Sıfırlama önizlemesini yaptı.</translation>
+        </message>
+        <message>
+            <source>LNG_00684</source>
+            <translation>Güvenilir Ayarların Kaydedilmesi: Ses işlemeyi tamamen devre dışı bırak ve Görüntü alanı yakınlaştırma animasyonunu devre dışı bırak gibi seçeneklerin, yardımcı pencereleri kapattıktan veya güncelleme sonrasında sıfırlanabilmesi sorunu düzeltildi. Herhangi bir pencerede değiştirilen ayarlar artık kayıtlı ve senkronize halde kalır.</translation>
+        </message>
+        <message>
+            <source>LNG_00685</source>
+            <translation>Küçük Resim Oluşturma Kararlılığı: Arka planda canlı görüntü çalışırken kamera küçük resimleri oluşturulurken meydana gelen çökme (özellikle Windows'ta) düzeltildi.</translation>
+        </message>
+        <message>
+            <source>LNG_00686</source>
+            <translation>Uygulama Başlangıcını Temizle: Bir çökme sonrasında ana pencerenin yüklenmesi tamamlanmadan önce Panel penceresinin başlangıçta boş açılması engellendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00687</source>
+            <translation>Arşiv Oynatma Çökmesi Düzeltmesi: Daha önce, NVR kod çözücüdeki bozuk veya olağandışı boyuta sahip kareler hafızanın taşmasına ve arşiv oynatmanın çökmesine neden olabiliyordu. Artık çerçeveler kopyalanmadan önce boyutlar ve arabellek boyutları kesin olarak doğrulanıyor.</translation>
+        </message>
+        <message>
+            <source>LNG_00688</source>
+            <translation>Çoklu Kamera Arşiv Oturumları: Daha önce, bir kayıt cihazından birden fazla arşiv kamerasının aynı anda açılması, oturum açma işlemlerinin kopyalanmasına veya hata durumunda diğer pencerelerin bağlantısının kesilmesine neden olabiliyordu. Artık eşzamanlı oturum açma işlemleri bir oturumu temiz bir şekilde paylaşıyor ve hatalar izole ediliyor.</translation>
+        </message>
+        <message>
+            <source>LNG_00689</source>
+            <translation>Anında Kimlik Bilgisi Değişiklikleri: Daha önce, bir kaydedici kullanıcı adının veya parolasının değiştirilmesi, yeniden başlatılana kadar IP/port tarafından önbelleğe alınan eski oturumun yeniden kullanılmasını sağlıyordu. Artık kimlik bilgileri de kontrol ediliyor, dolayısıyla değişiklikler hemen uygulanıyor.</translation>
+        </message>
+        <message>
+            <source>LNG_00690</source>
+            <translation>Dışa Aktarma Hatası Kontrollerinin Kaydedilmesi: Önceden, bir ağ/SDK hatasından sonra 4 KB'nin üzerindeki kısmi dosyalar başarılı MP4 indirmeleri olarak işaretlenebiliyordu. Artık hatalar, eksik dosyaları düzgün bir şekilde kaldırıyor, SDK'nın başlatılmasını bekliyor ve arama tarihlerini doğruluyor.</translation>
+        </message>
+        <message>
+            <source>LNG_00691</source>
+            <translation>Windows ve Özel Yapılandırmalarda Pencere Sınırı: Daha önce, yardımcı pencere sınırı Windows'ta çalışmıyordu (/proc yalnızca Linux'ta mevcuttu) ve özel -c yapılandırmaları başlangıçta göz ardı ediliyordu. Artık platformlar arası kilitler sınırı her yerde uyguluyor ve -c'ye saygı duyuluyor.</translation>
+        </message>
+        <message>
+            <source>LNG_00692</source>
+            <translation>Daha Sorunsuz Arşiv Kontrolleri ve Durum Banner'ı: Daha önce, çoklu kamera arşivinin hızlı başlatılması, kısa süreliğine kırmızı bir Kayıt yok uyarısı yanıp sönüyordu ve FPS/oynatma durumu yarış halindeydi. Artık durum güncellemeleri atomiktir ve oynatma başlangıcı artık kırmızı renkte yanıp sönmez.</translation>
+        </message>
+        <message>
+            <source>LNG_00693</source>
+            <translation>Canlı Görünümde Daha Düşük Boşta CPU Kullanımı: Daha önce, gizli bir eski taklit oynatıcı her kamera döşemesinde 25 Hz'de işaretliyordu. Artık yalnızca açıkça etkinleştirildiğinde yükleniyor ve gizlendiğinde zamanlayıcısını durduruyor.</translation>
+        </message>
+        <message>
+            <source>LNG_00694</source>
+            <translation>Flatpak ve RPM Linux Düzeltmeleri: Flatpak ve RPM paketlerinde Hikvision SDK için sabit kitaplık arama yolları (INSTALL_RPATH) ve H.265 (HEVC) oynatma ve SHA-256 RTSP Digest kimlik doğrulaması için Flatpak içinde paketlenmiş FFmpeg 9.1.</translation>
+        </message>
+        <message>
+            <source>LNG_00695</source>
+            <translation>Güncellemeleri otomatik olarak kontrol et</translation>
+        </message>
+        <message>
+            <source>LNG_00696</source>
+            <translation>Güncellemeleri kontrol edin</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>Güncellemeler kontrol ediliyor...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>En son sürümü kullanıyorsunuz.</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>Güncellemeler kontrol edilemedi.</translation>
+        </message>
+        <message>
+            <source>LNG_00700</source>
+            <translation>Sessiz titreşimli güncelleme parlama göstergesi</translation>
+        </message>
+        <message>
+            <source>LNG_00701</source>
+            <translation>Yapılandırmayı İçe Aktarma — Depolama Yolları</translation>
+        </message>
+        <message>
+            <source>LNG_00702</source>
+            <translation>Anlık görüntülerin ve dışa aktarılan videoların bu bilgisayarda nereye kaydedileceğini seçin:</translation>
+        </message>
+        <message>
+            <source>LNG_00703</source>
+            <translation>Anlık görüntüler klasörü (görüntüler):</translation>
+        </message>
+        <message>
+            <source>LNG_00704</source>
+            <translation>Kayıtlar klasörü (videolar):</translation>
+        </message>
+        <message>
+            <source>LNG_00705</source>
+            <translation>Göz at...</translation>
+        </message>
+        <message>
+            <source>LNG_00706</source>
+            <translation>Güncelliği koru</translation>
+        </message>
+        <message>
+            <source>LNG_00707</source>
+            <translation>Sistem varsayılanları</translation>
+        </message>
+        <message>
+            <source>LNG_00708</source>
+            <translation>İçe aktarılan dosyada: %1 (bu sistem için ayarlandı)</translation>
+        </message>
+        <message>
+            <source>LNG_00709</source>
+            <translation>İçe aktarılan dosyada: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00710</source>
+            <translation>İçe aktarmak</translation>
+        </message>
+        <message>
+            <source>LNG_00711</source>
+            <translation>İptal etmek</translation>
+        </message>
+        <message>
+            <source>LNG_00712</source>
+            <translation>Geliştirilmiş Güncelleme Bildirimleri: Güncelleme kontrolleri artık statik bir version.json sürüm dosyası kullanıyor (eski API geri dönüşüyle ​​birlikte) ve ana pencerede her 12 saatte bir çalıştırılıyor; Seçenekler düğmesinde ve üst kenarda yanıp sönen yeşil bir parıltının yanı sıra manuel kontrol, otomatik kontrolleri değiştirme veya parlamayı kapatma ayarları da bulunuyor.</translation>
+        </message>
+        <message>
+            <source>LNG_00713</source>
+            <translation>Üst Çubuktaki Görsel İyileştirmeler: Arşiv düğmesi modern bir koyu stil ve video geçmişi oynatma simgesiyle yeniden tasarlandı ve NVR hata göstergesindeki ünlem işareti daha büyük, düz bir SVG uyarı üçgeniyle değiştirildi.</translation>
+        </message>
+        <message>
+            <source>LNG_00714</source>
+            <translation>Yapılandırma İçe Aktarma Sırasında Depolama Yolu Onayı: Bir yapılandırma dosyası içe aktarıldığında artık anlık görüntü ve video klasörlerini onaylamak veya seçmek için kalıcı bir iletişim kutusu açılıyor ve başka bir işletim sistemi, kullanıcı hesabı veya eksik sürücüden gelen uyumsuz yollar otomatik olarak algılanıyor.</translation>
+        </message>
+        <message>
+            <source>LNG_00715</source>
+            <translation>Seçenekler Panelini Temizleme: Dahili SideBar modülünü OptionsPanel olarak yeniden adlandırdı, eski kenar çubuğu kalıntılarını kaldırdı ve mevcut kullanıcı ayarlarını tamamen uyumlu tutarken Seçenekler araç ipucunu güncelledi.</translation>
+        </message>
+        <message>
+            <source>LNG_00716</source>
+            <translation>NixOS / Nix Flakes ve KVision VMS Markalaması: NixOS (x86_64-linux) için doğrulanmış Nix Flakes desteği eklendi ve KVision VMS'ye kullanıcıya yönelik uygulama markalaması yenilendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00717</source>
+            <translation>İzole Demo Modu (--demo): Yerel ayarlarınıza dokunmadan, geçici bir yapılandırmada örnek internet kameraları, önceden yapılandırılmış düzenler, küçük resimler ve arşiv oynatmayla KVision'ı başlatın.</translation>
+        </message>
+        <message>
+            <source>LNG_00718</source>
+            <translation>Flatpak ve Flathub Hazırlığı: KDE çalışma zamanı 5.15-25.08'e güncellendi, AppStream meta verileri ve Flathub bildirimi eklendi, geri dönüş-x11'e geçildi ve CMake'de -DBUILD_TESTING=OFF olarak kabul edildi.</translation>
+        </message>
+        <message>
+            <source>LNG_00719</source>
+            <translation>Küçük Resim Yolu Tutarlılığı: Yardımcı pencereler artık etkin yapılandırma dizinindeki (-c / --demo) kamera küçük resimlerini tutarlı bir şekilde çözüyor.</translation>
+        </message>
+        <message>
+            <source>LNG_00720</source>
+            <translation>Tam Ekrandan Çıkış Seçimi Düzeltmesi: Shift+Click, Shift+Arrow ve ızgara aralığı seçiminin normal şekilde çalışmasını sağlarken, çift tıklamayla tam ekran görünümünden çıkarken birden fazla kameranın yanlışlıkla seçilmesi önlendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00721</source>
+            <translation>Canlı Görünüm Sürükle ve Bırak: Konumları değiştirmek için herhangi bir kamera döşemesini başka bir yuvaya sürükleyin veya kameraları doğrudan Kaydedici ve Kamera Arama pencerelerinden bırakın.</translation>
+        </message>
+        <message>
+            <source>LNG_00722</source>
+            <translation>Arşiv Sürükle ve Bırak: Kameraları arşiv kenar çubuğundan herhangi bir oynatıcı yuvasına sürükleyin veya görünümleri değiştirmek ve yeniden düzenlemek için yuvalar arasında sürükleyin.</translation>
+        </message>
+        <message>
+            <source>LNG_00723</source>
+            <translation>Daha Sorunsuz Çoklu Kamera Oynatma: Arşiv Oynatma kılavuzuna yeni bir kamera eklemek, halihazırda oynatılmakta olan kameraları kesintiye uğratmaz veya yeniden yüklemez.</translation>
+        </message>
+        <message>
+            <source>LNG_00724</source>
+            <translation>Oynatmayı Başlatma Düzeltmesi: Belirli Hikvision kamera kayıtlarının Arşiv Oynatma penceresinde yüklenirken takılıp kalmasına neden olan sorun çözüldü.</translation>
+        </message>
+        <message>
+            <source>LNG_00726</source>
+            <translation>Arşiv Oturum Açma Hata Uyarısını Temizle: Bir kayıt cihazında SDK ile oturum açma işlemi başarısız olduğunda veya kayıt ayrıntıları yüklenemediğinde, Arşiv oynatıcı artık net bir uyarı mesajı gösteriyor.</translation>
+        </message>
+        <message>
+            <source>LNG_00735</source>
+            <translation>Dil</translation>
+        </message>
+        <message>
+            <source>LNG_00740</source>
+            <translation>Klasik Hareket Algılama Zaman Çizelgesi İşaretleri: Tüm Hikvision NVR kayıt modları için Arşiv Oynatma ve Hızlı Oynatma'da kayıt çubuklarının üzerine hızlı kanal ön kontrolü ve zaman çizelgesi geçiş düğmesi ile ince bir neon-sarı çizgi eklendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00741</source>
+            <translation>Arşiv Kenar Çubuğu Rozetleri: Klasik hareket algılama etkinken kamera döşemeleri artık sarı bir hareket rozeti gösteriyor ve katlanabilir kayıt cihazı başlıkları, üzerine gelindiğinde en erken kayıt tarihini gösteren bir saklama rozeti gösteriyor.</translation>
+        </message>
+        <message>
+            <source>LNG_00742</source>
+            <translation>Çoklu Kamera Renk Kodlaması ve Takvim Noktaları: Yüklü Arşiv görünüm alanları, zaman çizelgesi çubuklarıyla eşleşen 1 piksellik renkli kenarlıklar kullanır, takvim, kayıtların olduğu günler için kamera başına renkli noktalar gösterir ve takvim başlığı, her kameranın saklama yaşını görüntüler.</translation>
+        </message>
+        <message>
+            <source>LNG_00743</source>
+            <translation>Yeniden Tasarlanan Kayıt İndirme İletişim Kutusu: Birleştirilmiş koyu yuvarlak bölümler, hızlı süre ön ayarları (+15 dk, +30 dk, +1 saat, +2 saat), canlı süre rozeti, hizalanmış yol alanları ve tutarlı düğmelerle dışa aktarma penceresi yeniden oluşturuldu.</translation>
+        </message>
+        <message>
+            <source>LNG_00744</source>
+            <translation>Daha Hızlı Zaman Çizelgesi Yüklemesi ve Gece Yarısı Kaydırma: Hızlandırılmış aylık takvim ve segment yükleme (ISAPI dailyDistribution, SDK MRD, hızlı arama) ve sorunsuz geri dönen güncellemelerle gece yarısı (00:00) boyunca sabit çoklu kamera kaydırma.</translation>
+        </message>
+        <message>
+            <source>LNG_00745</source>
+            <translation>Hızlı Oynatma Kapatma Vurgusu: Hızlı Oynatma kapatma düğmesine yüksek kontrastlı kırmızı hap vurgusu eklendi, böylece karanlık veya parlak video sahnelerinde net bir şekilde görülebiliyor.</translation>
+        </message>
+        <message>
+            <source>LNG_00746</source>
+            <translation>Öne Çıkan Dil Ayarları ve İngilizce Geri Dönüş: Dil seçici, Kullanıcı Arayüzü Ayarlarında kendi üst düzey bölümüne taşındı, işletim sistemi dili algılaması iyileştirildi ve anahtar başına kalıcı bir İngilizce geri dönüşü eklendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00747</source>
+            <translation>Hızlı Oynatma En Son Görüntü Düzeltmesi: Hızlı Oynatma kayıt arama penceresini (-6 saatten +2 saate) genişletti; böylece Hikvision NVR'ler, NVR saati bilgisayarın gerisinde kalsa bile her zaman aktif çok saatlik sürekli kayıt parçalarını döndürüyor ve oynatmayı otomatik olarak hizalıyor.</translation>
+        </message>
+        <message>
+            <source>LNG_00748</source>
+            <translation>ISAPI Yerel Saat Dilimi Arama Düzeltmesi: Hikvision ISAPI kaydı ve hareket arama sorgusu zaman damgaları, tüm zaman dilimlerindeki NVR semantiğiyle eşleşecek şekilde UTC'den yerel duvar saati saatine değiştirildi.</translation>
+        </message>
+        <message>
+            <source>LNG_00749</source>
+            <translation>Otomatik NVR Saat Kayması Telafisi: Her kaydedicinin saat farkını (SDK/ISAPI) otomatik olarak algılar, böylece hem Hızlı Oynatma hem de Arşiv'deki kayıt ve hareket zaman çizelgesi çubukları mevcut bilgisayar saatine göre hizalanırken, oynatma aramaları ve indirmeler zaman damgalarını NVR'nin saatine geri çevirir.</translation>
+        </message>
+        <message>
+            <source>LNG_00750</source>
+            <translation>Hızlı Oynatma Başlangıç ​​Ofseti Ayarı: Hızlı Oynatma artık sabit kodlanmış 60 saniyelik ofset kullanmak yerine yapılandırılmış 'Saniye bazında oynatmayı başlat' seçeneğini (30 dakikalık çubuk penceresine sabitlenmiş) kabul ediyor.</translation>
+        </message>
+        <message>
+            <source>LNG_00752</source>
+            <translation>Arşiv Oynatma açıkken büyük ızgaraların canlı görüntüsünü duraklatın</translation>
+        </message>
+        <message>
+            <source>LNG_00753</source>
+            <translation>Izgaradaki minimum aktif kamera sayısı</translation>
+        </message>
+        <message>
+            <source>LNG_00755</source>
+            <translation>Arşiv Zaman Çizelgesi Oynatma Kafasını Sürükleme ve SS:dd Zaman Atlaması: Kırmızı oynatma kafasını doğrudan Arşiv zaman çizelgesine sürükleyin (yatay yeniden boyutlandırma imleci ve gece yarısı geçişiyle) veya hemen atlamak için araç çubuğuna bir SS:dd süresi girin.</translation>
+        </message>
+        <message>
+            <source>LNG_00756</source>
+            <translation>Arşiv Oynatma Sırasında Büyük Izgaralar için Canlı Görünümü Duraklat: Arşiv Oynatma açıkken canlı kamera akışlarını duraklatan ve bir duraklatma katmanı gösteren bir Genel Ayarlar seçeneği (yapılandırılabilir aktif kamera eşiği 1-64, varsayılan 24) eklendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00757</source>
+            <translation>Daha Hızlı Arşiv Kod Çözme ve Daha Az Boşta CPU Kullanımı: Arşiv YV12'den BGRA'ya, SIMD ile hızlandırılmış libswscale'e geçiş yapıldı, SDK başlatma sırasında önceden ısıtılmış PlayM4 ve boşta kalan sistem istatistikleri yoklaması 1 saniyeden 10 saniyeye düşürüldü.</translation>
+        </message>
+        <message>
+            <source>LNG_00758</source>
+            <translation>Arşiv İlk Arama Zaman Aşımı Koruması: NVR saat farkı yanıtı geciktiğinde veya kaybolduğunda ilk Arşiv oynatma hizalamasının durmaması için 6 saniyelik bir geri dönüş zamanlayıcısı eklendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00759</source>
+            <translation>Basitleştirilmiş Çince Windows Yükleyici: Windows Inno Kurulum yükleyicisine Basitleştirilmiş Çince dil desteği (ChineseSimplified.isl) eklendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00768</source>
+            <translation>Etkin Olmayan NVR/DVR Kanallarını Devre Dışı Bırak (#18): Kaydedici Kameralar penceresine kanal başına ve toplu etkinleştirme/devre dışı bırakma kontrolleri eklendi. Devre dışı bırakılan kanallar Arşiv Oynatma (tutma ve hareket taramalarını atlama), Kamera Arama, küçük resim oluşturma ve NVR ön ayarlı ızgaralardan gizli kalır.</translation>
+        </message>
+        <message>
+            <source>LNG_00769</source>
+            <translation>Daha Hızlı Arşiv Renk Alanı Dönüşümü: libswscale renk alanı ayrıntılarını her karede tekrarlamak yerine yalnızca SwsContext veya video boyutları değiştiğinde yeniden yapılandırın.</translation>
+        </message>
+        <message>
+            <source>LNG_00770</source>
+            <translation>Hikvision SDK Arka Plan İş Parçacığının Kapatılmasını Temizleyin: Ayrılan SDK başlatma iş parçacığını, ~HikvisionManager()'da birleştirilen ve HikvisionManager'ı QApplication'a üst öğe olarak ekleyen birleştirilebilir iş parçacığıyla değiştirildi.</translation>
+        </message>
+        <message>
+            <source>LNG_00777</source>
+            <translation>PTZ Pan / Tilt / Zoom Kontrolü (#19): Duyarlı, sürüklenebilir ekran üzeri D-pad (sıfırlamak için çift tıklama) ve arıza korumalı hareket durdurma özelliğine sahip tam Hikvision PTZ kontrolü (8 yön, 1-7 hız, optik yakınlaştırma) eklendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00778</source>
+            <translation>Klavye PTZ ve Odak Düzeltmeleri: PTZ'yi ok tuşlarıyla tam ekranda, 1x1 görünümde veya PTZ paneli açıkken (Esc kapatır) kontrol edin, birleşik +/- optik yakınlaştırmayı kullanın (yalnızca yakınlaştırmalı kameralar için geri dönüş ile) ve gelişmiş klavye odak tutma özelliğinin keyfini çıkarın.</translation>
+        </message>
+        <message>
+            <source>LNG_00779</source>
+            <translation>Otomatik PTZ Algılama ve Kaydedici Başına / Kamera Başına Geçişler: Kaydedici Ayarları ve Kaydedici Kameralarda hızlı PTZ devre dışı bırakma geçişlerinin yanı sıra büyütülmüş kamera döşemeleri ve sabit simge en boy oranlarıyla, HTTP bağlantı noktası başına PTZ kapasitesini otomatik olarak araştırır ve PTZ olmayan kanallardaki kontrolleri gizler.</translation>
+        </message>
+        <message>
+            <source>LNG_00780</source>
+            <translation>Demo Modu Sanal PTZ (--demo): 6 dış mekan demo kanalında canlı telemetri okumasıyla etkileşimli sanal pan, tilt, diyagonal, hız ve yakınlaştırma simülasyonu eklendi.</translation>
+        </message>
+        <message>
+            <source>LNG_00781</source>
+            <translation>PTZ Pad Kapatma Düğmesi: Ekrandaki PTZ pad'in sağ üst köşesine, sürükleme tutamacını yansıtan bir kapatma (x) düğmesi eklendi. Her türlü hareketi durdurur, pedi gizler ve klavye odağını görünüm alanına döndürür.</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Videoya sığdırma</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Doldur (kırp)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Sığdır (çubuklar)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Uzatmak</translation>
+        </message>
+        <message>
+            <source>LNG_00789</source>
+            <translation>Kamera en boy oranı döşemeden farklı olduğunda canlı kamera döşemelerinin nasıl ölçekleneceğini kontrol eder. Mahsullerin kenarlarını bozulma olmadan doldurun; Fit, resmin tamamını siyah çubuklarla gösterir; Esnetme, resmi uzatarak döşemeyi doldurur.</translation>
+        </message>
+        <message>
+            <source>LNG_00790</source>
+            <translation>Kamera istasyonu</translation>
+        </message>
+        <message>
+            <source>LNG_00791</source>
+            <translation>KVision açıkken bilgisayarın uyku moduna geçmesini önleyin</translation>
+        </message>
+        <message>
+            <source>LNG_00792</source>
+            <translation>KVision açıkken ekranın karartılmasını ve ekran koruyucuyu önleyin</translation>
+        </message>
+        <message>
+            <source>LNG_00793</source>
+            <translation>Oturum açtığımda KVision'ı tam ekran başlat</translation>
+        </message>
+        <message>
+            <source>LNG_00794</source>
+            <translation>Kullanıcı oturum açtığında KVision'ı otomatik olarak tam ekran modunda başlatır.</translation>
+        </message>
+        <message>
+            <source>LNG_00808</source>
+            <translation>Geçici indirme klasörü</translation>
+        </message>
+        <message>
+            <source>LNG_00809</source>
+            <translation>Varsayılan (hedef klasör)</translation>
+        </message>
+        <message>
+            <source>LNG_00810</source>
+            <translation>Gelenek</translation>
+        </message>
+        <message>
+            <source>LNG_00811</source>
+            <translation>Geçici indirme klasörünü seçin</translation>
+        </message>
+        <message>
+            <source>LNG_00812</source>
+            <translation>İndirme sırasında ara .pspart dosyalarını depolar (anında şifre çözme dahil). USB sürücülere, ağ paylaşımlarına veya bulutla senkronize edilmiş klasörlere aktarım yaparken hızlı bir yerel SSD/NVMe seçin.</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Görüntü alanı en boy oranının değiştirilmesine izin ver</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>Görünüm pencerelerini sıfırla</translation>
+        </message>
+        <message>
+            <source>LNG_00828</source>
+            <translation>Tüm düzenlerdeki tüm görünüm pencerelerinde geçersiz kılınan en boy oranı ayarları manuel olarak sıfırlansın mı (%1)? Kaydedici seçeneklerindeki kamera başına ayarlar değişmeden kalacaktır.</translation>
+        </message>
+        <message>
+            <source>LNG_00829</source>
+            <translation>Şu anda hiçbir görüntü alanında manuel en boy oranı geçersiz kılma özelliği bulunmuyor.</translation>
+        </message>
+        <message>
+            <source>LNG_00831</source>
+            <translation>Sağ tıklama menüsü ve Düzen ve Izgara Araçları aracılığıyla kamera başına (toplu seçimle) ve görüntü alanı başına video sığdırma / en boy oranı kontrolleri (En boy oranını koru, Doldur / Kırp, Uzat) artı onay korumalı Görünüm pencerelerini sıfırla eylemi</translation>
+        </message>
+        <message>
+            <source>LNG_00832</source>
+            <translation>Genel Ayarlar'da Sistemi Uyanık Tut ve Ekran Kararmasını Önle seçenekleri (varsayılan olarak etkindir, Windows ve Linux/Flatpak), ayrıca oturum açıldığında otomatik başlatma ve tam ekran modunda başlatma</translation>
+        </message>
+        <message>
+            <source>LNG_00833</source>
+            <translation>Canlı görüntüleme, arşiv oynatma, kamera küçük resimleri ve anında şifresi çözülmüş MP4 kayıt indirmeleri için Kaydedici Ayarlarında Yayın Şifreleme Anahtarı (streamKey) aracılığıyla Şifrelenmiş Hikvision akış desteği (BETA) (şifrelenmemiş kaydediciler değişmeden kalır)</translation>
+        </message>
+        <message>
+            <source>LNG_00834</source>
+            <translation>İndirilenleri otomatik geri dönüşle kaydetmek için özel geçici klasör seçeneği (Varsayılan / Özel) ve ayrıca Kaydedici Ayarlarında tek tıklamayla NVR'yi Geri Yükleme görünümü eylemi</translation>
+        </message>
+        <message>
+            <source>LNG_00835</source>
+            <translation>Uygun boyutlandırma/kaydırma, etkin düzen işareti, Seçilen Hücreyi Böl ve yardımcı pencere desteğiyle yeniden tasarlanan Düzen ve Izgara Araçları penceresi; Ayarlar, Kaydedici Kameralar ve Düzen ve Izgara Araçlarında Esc-to-close; renkli eylem simgeleri ve sabit kamera döşemesi vurgulu titremesi</translation>
+        </message>
+        <message>
+            <source>LNG_00836</source>
+            <translation>TLS çakışmalarını önlemek için Linux'ta özel bir hik-openssl/ dizininde yalıtılmış Hikvision SDK OpenSSL 1.1 kitaplıkları, otomatik Alt akış geri dönüşüyle ​​iyileştirilmiş RTSP küçük resim kod çözme ve Grup yok filtresinde ve &gt;256 kanallı SDK indekslemede sabit NVR düzeni görünürlüğü</translation>
+        </message>
+        <message>
+            <source>LNG_00837</source>
+            <translation>Video Kod Çözme (GPU / CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00838</source>
+            <translation>Yalnızca CPU (Varsayılan)</translation>
+        </message>
+        <message>
+            <source>LNG_00839</source>
+            <translation>Otomatik (GPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00840</source>
+            <translation>GPU kod çözme için maksimum kameralar</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Yardımcı pencerelerde GPU kod çözmeye izin ver</translation>
+        </message>
+        <message>
+            <source>LNG_00842</source>
+            <translation>Grafik kartları: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00843</source>
+            <translation>Algılanmadı</translation>
+        </message>
+        <message>
+            <source>LNG_00844</source>
+            <translation>Donanım kod çözücüsü kontrol ediliyor...</translation>
+        </message>
+        <message>
+            <source>LNG_00845</source>
+            <translation>Donanım kod çözücü: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00846</source>
+            <translation>Donanım kod çözücü yok (CPU kullanan)</translation>
+        </message>
+        <message>
+            <source>LNG_00847</source>
+            <translation>Aktif GPU yuvaları: %1 / %2</translation>
+        </message>
+        <message>
+            <source>LNG_00848</source>
+            <translation>Canlı kod çözme: GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00849</source>
+            <translation>Canlı kod çözme: CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00850</source>
+            <translation>Canlı kod çözme: Karışık (GPU + CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00851</source>
+            <translation>Canlı kod çözme: Boşta</translation>
+        </message>
+        <message>
+            <source>LNG_00852</source>
+            <translation>GPU araştırması çöktü veya zaman aşımına uğradı — Bu oturumda güvenlik nedeniyle GPU kod çözme devre dışı bırakıldı.</translation>
+        </message>
+        <message>
+            <source>LNG_00853</source>
+            <translation>Uyarı: Donanım kod çözme, büyük kamera ızgaralarında ve birden çok pencerede VRAM kullanımını artırır. Siyah döşemeler, bozulmalar veya dengesizlik fark ederseniz GPU kamera sınırını düşürün veya CPU'ya geri dönün.</translation>
+        </message>
+        <message>
+            <source>LNG_00854</source>
+            <translation>GPU / CPU Video Kod Çözme Hakkında</translation>
+        </message>
+        <message>
+            <source>LNG_00855</source>
+            <translation>Nasıl çalışır:
 Varsayılan olarak KVision, CPU üzerindeki H.264/H.265 akışlarının kodunu çözerken GPU video döşemelerini ekran üzerinde çizer. Otomatik'in (GPU) etkinleştirilmesi, akışlar arasında paylaşılan tek bir donanım bağlamı kullanarak video kod çözme işlemini GPU'nuzun özel video motoruna (Linux'ta VA-API / CUDA, Windows'ta D3D11VA / DXVA2) aktarır.
 
 Sonuçlar:
@@ -4455,7 +5749,201 @@ Sonuçlar:
 Dahili güvenlik korumaları (3 katman):
 1. Eşik ve geçersiz kılmalar: GPU kesinlikle tercih edilir (CPU güncellemelerden sonra varsayılan olarak kalır), yalnızca yapılandırılmış kamera sınırına (artı tam ekran) kadar uygulanır, etkinleştirilmediği sürece yardımcı pencerelerde kapalı kalır ve düzene göre geçersiz kılınabilir (Varsayılan / GPU / CPU).
 2. Sabit yuva sınırı ve otomatik geri dönüş: Aşırı akışlar veya arızalı GPU kodekleri, çökmeden veya siyah döşemeler bırakmadan otomatik olarak CPU'ya geri döner; bozuk bir GPU bağlamı geçersiz kılınır ve sıfırlanır.
-3. Yalıtılmış prob (AppImage / Flatpak güvenli): Donanım algılama, 5 saniyelik bir zaman aşımı ile ayrı bir --probe-gpu alt işleminde çalışır, böylece hatalı sürücüler KVision'ı asla çökertemez.</translation></message><message><source>LNG_00860</source><translation>Görünüm rozetinde kod çözme ayrıntılarını göster</translation></message><message><source>LNG_00861</source><translation>Küresel Kamera Yayını</translation></message><message><source>LNG_00862</source><translation>Otomatik (ızgara boyutuna göre)</translation></message><message><source>LNG_00863</source><translation>Ana akış</translation></message><message><source>LNG_00864</source><translation>Alt akış</translation></message><message><source>LNG_00865</source><translation>Otomatik akış moduna ayarlanmış tüm kameralar için geçerlidir. Kamera başına geçersiz kılmalara uyulmaya devam edilir.</translation></message><message><source>LNG_00866</source><translation>Uzaktan Kontrol (LAN Web Paneli)</translation></message><message><source>LNG_00867</source><translation>KVision'ı yerel ağınızdaki bir tarayıcıdan kontrol edin. Varsayılan olarak devre dışıdır. HTTP Digest kimlik doğrulamasını kullanır (şifre yalnızca karma olarak saklanır) ve LAN dışı bağlantıları reddeder.</translation></message><message><source>LNG_00868</source><translation>Kullanıcı adı</translation></message><message><source>LNG_00869</source><translation>Şifre</translation></message><message><source>LNG_00870</source><translation>Mevcut şifreyi koru</translation></message><message><source>LNG_00871</source><translation>Min. %1 karakter</translation></message><message><source>LNG_00872</source><translation>Liman</translation></message><message><source>LNG_00873</source><translation>Uzaktan Denetimi Etkinleştir</translation></message><message><source>LNG_00874</source><translation>Uzaktan Denetimi Devre Dışı Bırak</translation></message><message><source>LNG_00875</source><translation>Uzaktan kontrol sunucusu başlatılamadı: %1</translation></message><message><source>LNG_00876</source><translation>Tarayıcıda aç (yalnızca LAN): %1</translation></message><message><source>LNG_00877</source><translation>Not: LAN cihazlarının bağlanması için işletim sisteminizin güvenlik duvarında bu TCP bağlantı noktasına izin vermeniz gerekebilir.</translation></message><message><source>LNG_00886</source><translation>Kapalı</translation></message></context>
+3. Yalıtılmış prob (AppImage / Flatpak güvenli): Donanım algılama, 5 saniyelik bir zaman aşımı ile ayrı bir --probe-gpu alt işleminde çalışır, böylece hatalı sürücüler KVision'ı asla çökertemez.</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Görünüm rozetinde kod çözme ayrıntılarını göster</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>Küresel Kamera Yayını</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>Otomatik (ızgara boyutuna göre)</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>Ana akış</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>Alt akış</translation>
+        </message>
+        <message>
+            <source>LNG_00865</source>
+            <translation>Otomatik akış moduna ayarlanmış tüm kameralar için geçerlidir. Kamera başına geçersiz kılmalara uyulmaya devam edilir.</translation>
+        </message>
+        <message>
+            <source>LNG_00866</source>
+            <translation>Uzaktan Kontrol (LAN Web Paneli)</translation>
+        </message>
+        <message>
+            <source>LNG_00867</source>
+            <translation>KVision'ı yerel ağınızdaki bir tarayıcıdan kontrol edin. Varsayılan olarak devre dışıdır. HTTP Digest kimlik doğrulamasını kullanır (şifre yalnızca karma olarak saklanır) ve LAN dışı bağlantıları reddeder.</translation>
+        </message>
+        <message>
+            <source>LNG_00868</source>
+            <translation>Kullanıcı adı</translation>
+        </message>
+        <message>
+            <source>LNG_00869</source>
+            <translation>Şifre</translation>
+        </message>
+        <message>
+            <source>LNG_00870</source>
+            <translation>Mevcut şifreyi koru</translation>
+        </message>
+        <message>
+            <source>LNG_00871</source>
+            <translation>Min. %1 karakter</translation>
+        </message>
+        <message>
+            <source>LNG_00872</source>
+            <translation>Liman</translation>
+        </message>
+        <message>
+            <source>LNG_00873</source>
+            <translation>Uzaktan Denetimi Etkinleştir</translation>
+        </message>
+        <message>
+            <source>LNG_00874</source>
+            <translation>Uzaktan Denetimi Devre Dışı Bırak</translation>
+        </message>
+        <message>
+            <source>LNG_00875</source>
+            <translation>Uzaktan kontrol sunucusu başlatılamadı: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00876</source>
+            <translation>Tarayıcıda aç (yalnızca LAN): %1</translation>
+        </message>
+        <message>
+            <source>LNG_00877</source>
+            <translation>Not: LAN cihazlarının bağlanması için işletim sisteminizin güvenlik duvarında bu TCP bağlantı noktasına izin vermeniz gerekebilir.</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>Kapalı</translation>
+        </message>
+        <message>
+            <source>LNG_00889</source>
+            <translation>Kod Çözme ve Kalite</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>Uzaktan kumanda</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Maksimum eşzamanlı GPU yuvaları</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>Tüm görünümlerde (hatta Force GPU düzenlerinde) eş zamanlı donanım kod çözücülerin katı sınırı. GPU'nuzda yeterli VRAM varsa bu değeri artırın (örn. 25).</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>Özel güncelleme kanalının kilidini açın</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>Varsayılan: Arkanista/KVision. version.json'a sahip/repo veya tam https:// URL'sini kabul eder.</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>Kaydetmek</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>Varsayılan</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>Güncelleme kanalı kaydedildi.</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>Geçersiz biçim (sahip/repo veya https://... kullanın).</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>Protokol ve TLS Güvenliği</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS (SSL/TLS — Önerilen)</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP (Şifrelenmemiş, yalnızca LAN)</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>Kimlik Doğrulama ve Ağ</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>Sertifika SHA-256: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>Kendinden imzalı sertifikayı yeniden oluştur</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>Özel sertifika (.crt / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>Özel özel anahtar (.key / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>Otomatik olarak oluşturulan kendinden imzalı sertifikayı kullanmak için boş bırakın. Tarayıcınız ilk ziyaretinizde bir kez ona güvenmenizi isteyecektir.</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>TLS/OpenSSL bu sistemde mevcut değil. HTTP'ye geçin veya OpenSSL'yi yükleyin.</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>URL'yi kopyala</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>Kopyalandı!</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>Uzaktan Kontrol yalnızca ana KVision penceresinde mevcuttur (yardımcı pencerelerde yoktur).</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>AKTİF</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>ENGELLİ</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>Sertifika başarıyla yeniden oluşturuldu.</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>Şifreyi göster / gizle</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>Varsayılan olarak boş bırakın (Arkanista/KVision)</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>İsteğe bağlı özel TLS sertifika yolları</translation>
+        </message>
+    </context>
     <context>
         <name>SingleInstanceWarning</name>
         <message>
@@ -4616,7 +6104,83 @@ Dahili güvenlik korumaları (3 katman):
             <source>LNG_00292</source>
             <translation>Vurgulanan Hücreleri Birleştir</translation>
         </message>
-    <message><source>LNG_00817</source><translation>Etkin düzen yok</translation></message><message><source>LNG_00818</source><translation>Genel varsayılan</translation></message><message><source>LNG_00819</source><translation>Seçilen görünüm (#%1)</translation></message><message><source>LNG_00820</source><translation>En boy oranını geçersiz kılmak için ızgaradaki bir görüntü alanına tıklayın</translation></message><message><source>LNG_00821</source><translation>Varsayılan</translation></message><message><source>LNG_00822</source><translation>Düzen geçersiz kılmalarını sıfırla (%1)</translation></message><message><source>LNG_00823</source><translation>Izgara boyutu değişikliklerinin kilidini açın</translation></message><message><source>LNG_00824</source><translation>Seçilen Hücreyi Böl</translation></message><message><source>LNG_00825</source><translation>Birleştirmek için birden çok bitişik hücreyi seçin (Shift + tıklama) veya birleştirilmiş hücreyi tekrar bölmek için tıklayın.</translation></message><message><source>LNG_00786</source><translation>Doldur (kırp)</translation></message><message><source>LNG_00787</source><translation>Sığdır (çubuklar)</translation></message><message><source>LNG_00788</source><translation>Uzatmak</translation></message><message><source>LNG_00785</source><translation>Videoya sığdırma</translation></message><message><source>LNG_00830</source><translation>Geçerli düzendeki (%1) görünüm pencerelerindeki geçersiz kılınan en boy oranı ayarları manuel olarak sıfırlansın mı? Kaydedici seçeneklerindeki kamera başına ayarlar değişmeden kalacaktır.</translation></message><message><source>LNG_00827</source><translation>Görünüm pencerelerini sıfırla</translation></message><message><source>LNG_00856</source><translation>Varsayılan (genel)</translation></message><message><source>LNG_00857</source><translation>GPU'yu zorla</translation></message><message><source>LNG_00858</source><translation>CPU'yu zorla</translation></message><message><source>LNG_00887</source><translation>Bu düzen için video kod çözme</translation></message></context>
+        <message>
+            <source>LNG_00817</source>
+            <translation>Etkin düzen yok</translation>
+        </message>
+        <message>
+            <source>LNG_00818</source>
+            <translation>Genel varsayılan</translation>
+        </message>
+        <message>
+            <source>LNG_00819</source>
+            <translation>Seçilen görünüm (#%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00820</source>
+            <translation>En boy oranını geçersiz kılmak için ızgaradaki bir görüntü alanına tıklayın</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>Varsayılan</translation>
+        </message>
+        <message>
+            <source>LNG_00822</source>
+            <translation>Düzen geçersiz kılmalarını sıfırla (%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00823</source>
+            <translation>Izgara boyutu değişikliklerinin kilidini açın</translation>
+        </message>
+        <message>
+            <source>LNG_00824</source>
+            <translation>Seçilen Hücreyi Böl</translation>
+        </message>
+        <message>
+            <source>LNG_00825</source>
+            <translation>Birleştirmek için birden çok bitişik hücreyi seçin (Shift + tıklama) veya birleştirilmiş hücreyi tekrar bölmek için tıklayın.</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Doldur (kırp)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Sığdır (çubuklar)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Uzatmak</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Videoya sığdırma</translation>
+        </message>
+        <message>
+            <source>LNG_00830</source>
+            <translation>Geçerli düzendeki (%1) görünüm pencerelerindeki geçersiz kılınan en boy oranı ayarları manuel olarak sıfırlansın mı? Kaydedici seçeneklerindeki kamera başına ayarlar değişmeden kalacaktır.</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>Görünüm pencerelerini sıfırla</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Varsayılan (genel)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>GPU'yu zorla</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>CPU'yu zorla</translation>
+        </message>
+        <message>
+            <source>LNG_00887</source>
+            <translation>Bu düzen için video kod çözme</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportSettingsDialog</name>
         <message>
@@ -4691,7 +6255,31 @@ Dahili güvenlik korumaları (3 katman):
             <source>LNG_00058</source>
             <translation>Kaydetmek</translation>
         </message>
-    <message><source>LNG_00584</source><translation>FFmpeg parametreleri 'Uzak kayıt cihazı (WAN / NAT)' modu tarafından otomatik olarak yönetilir.</translation></message><message><source>LNG_00821</source><translation>Varsayılan</translation></message><message><source>LNG_00786</source><translation>Doldur (kırp)</translation></message><message><source>LNG_00787</source><translation>Sığdır (çubuklar)</translation></message><message><source>LNG_00788</source><translation>Uzatmak</translation></message><message><source>LNG_00785</source><translation>Videoya sığdırma</translation></message></context>
+        <message>
+            <source>LNG_00584</source>
+            <translation>FFmpeg parametreleri 'Uzak kayıt cihazı (WAN / NAT)' modu tarafından otomatik olarak yönetilir.</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>Varsayılan</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Doldur (kırp)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Sığdır (çubuklar)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Uzatmak</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Videoya sığdırma</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportsLayout</name>
         <message>
@@ -4795,5 +6383,373 @@ Dahili güvenlik korumaları (3 katman):
             <source>LNG_00464</source>
             <translation>Kamerayı bu görünüm alanından kaldırmak istediğinizden emin misiniz?</translation>
         </message>
-    <message><source>LNG_00592</source><translation>Görünüm pencerelerini birleştir</translation></message><message><source>LNG_00593</source><translation>Birleştirme seçildi (%1×%1)</translation></message><message><source>LNG_00594</source><translation>Bölünmüş görünüm pencereleri (%1×%1)</translation></message><message><source>LNG_00642</source><translation>Kamera ekle</translation></message><message><source>LNG_00655</source><translation>Aramak...</translation></message><message><source>LNG_00674</source><translation>Yeniden isimlendirmek</translation></message><message><source>LNG_00678</source><translation>kameralar</translation></message><message><source>LNG_00813</source><translation>En Boy Oranı</translation></message><message><source>LNG_00786</source><translation>Doldur (kırp)</translation></message><message><source>LNG_00787</source><translation>Sığdır (çubuklar)</translation></message><message><source>LNG_00788</source><translation>Uzatmak</translation></message></context>
-<context><name>ReorderableViewRow</name><message><source>LNG_00278</source><translation>Görünür</translation></message><message><source>LNG_00631</source><translation>Yeniden sıralamak için sürükleyin</translation></message><message><source>LNG_00660</source><translation>Renk</translation></message><message><source>LNG_00661</source><translation>Varsayılan</translation></message><message><source>LNG_00662</source><translation>Gelenek...</translation></message><message><source>LNG_00856</source><translation>Varsayılan (genel)</translation></message><message><source>LNG_00857</source><translation>GPU'yu zorla</translation></message><message><source>LNG_00858</source><translation>CPU'yu zorla</translation></message><message><source>LNG_00859</source><translation>Düzen başına video kod çözmeyi geçersiz kılma (döngü yapmak için tıklayın: Varsayılan / GPU / CPU)</translation></message></context><context><name>RecorderGroupsPanel</name></context><context><name>ViewGroupsPanel</name><message><source>LNG_00601</source><translation>Üst çubukta çerçevelemek ve etiketlemek için tüm düzenleri (özel düzenler, NVR görünümleri, NVR ızgaraları) gruplandırın ve sürükleyip bırakarak sıralamayı seçin.</translation></message><message><source>LNG_00607</source><translation>Tüm Düzenler</translation></message><message><source>LNG_00608</source><translation>Henüz yapılandırılmış düzen yok.</translation></message><message><source>LNG_00609</source><translation>Bu gruba henüz atanan düzen yok.</translation></message><message><source>LNG_00610</source><translation>Grubu yukarı taşı</translation></message><message><source>LNG_00611</source><translation>Grubu aşağı taşı</translation></message><message><source>LNG_00612</source><translation>Düzen</translation></message><message><source>LNG_00613</source><translation>NVR Izgarası</translation></message><message><source>LNG_00614</source><translation>Gruplara atandı:</translation></message><message><source>LNG_00615</source><translation>Gruplara atayın:</translation></message><message><source>LNG_00616</source><translation>Üst çubuk görüntüleme sırası (grupları ve grubu çözülmüş düzenleri yeniden sıralamak için sürükleyin)</translation></message><message><source>LNG_00617</source><translation>Gruplanmamış olarak da göster</translation></message><message><source>LNG_00618</source><translation>Gruplandırılmamış olarak görüntülenen düzen yok.</translation></message><message><source>LNG_00278</source><translation>Görünür</translation></message><message><source>LNG_00602</source><translation>Yeni grup adı...</translation></message><message><source>LNG_00603</source><translation>Grup oluştur</translation></message><message><source>LNG_00604</source><translation>Gruplandırılmamış</translation></message><message><source>LNG_00605</source><translation>Tümünün grubunu çöz</translation></message><message><source>LNG_00606</source><translation>Gruptan kaldır</translation></message><message><source>LNG_00619</source><translation>NVR Görünümü</translation></message><message><source>LNG_00620</source><translation>Sürükleyip bırakarak yeniden sıralama için grup düzenlerini genişletmek/daraltmak için tıklayın</translation></message><message><source>LNG_00623</source><translation>Varsayılan olarak daraltıldı</translation></message><message><source>LNG_00626</source><translation>"%1" grubunu silmek istediğinizden emin misiniz? Düzenler bozulmadan kalacaktır.</translation></message><message><source>LNG_00627</source><translation>Ana üst çubuk dizisi (gruplanmamış görünümler ve gruplar; yeniden sıralamak için sürükleyin)</translation></message><message><source>LNG_00628</source><translation>Gruplar (yeniden sıralamak için dikey olarak sürükleyin, içindeki düzenleri yeniden sıralamak için genişletin)</translation></message><message><source>LNG_00629</source><translation>Ayırıcı ekle</translation></message><message><source>LNG_00630</source><translation>Satır sonu</translation></message><message><source>LNG_00631</source><translation>Yeniden sıralamak için sürükleyin</translation></message><message><source>LNG_00639</source><translation>Gizli düzenler</translation></message><message><source>LNG_00640</source><translation>Gizli düzen yok.</translation></message></context><context><name>TopBarViewDelegate</name><message><source>LNG_00624</source><translation>Grubu daraltmak için tıklayın</translation></message><message><source>LNG_00633</source><translation>Pin grubu açık</translation></message><message><source>LNG_00634</source><translation>Grubun sabitlemesini kaldır (varsayılan olarak daralt)</translation></message><message><source>LNG_00625</source><translation>Grubu genişletmek için tıklayın</translation></message></context><context><name>TopBarViewsArea</name></context><context><name>CameraSearchWindow</name><message><source>LNG_00656</source><translation>Kamera Ara</translation></message><message><source>LNG_00657</source><translation>Kamera veya kaydedici adına göre arayın...</translation></message><message><source>LNG_00658</source><translation>Eşleşen kamera bulunamadı</translation></message><message><source>LNG_00659</source><translation>Hiçbir görünüme atanmadı</translation></message><message><source>LNG_00069</source><translation>Atanan kamera %1 Kanal. %2'den %3 görüntü alanına</translation></message><message><source>LNG_00068</source><translation>Aktif görünüm alanına ata</translation></message><message><source>LNG_00663</source><translation>Görünümlere atandı:</translation></message><message><source>LNG_00469</source><translation>Playback</translation></message><message><source>LNG_00664</source><translation>Seçilen görünüm alanına ata</translation></message><message><source>LNG_00665</source><translation>Düzende vurgula</translation></message></context><context><name>CameraRenameWindow</name><message><source>LNG_00004</source><translation>HAYIR</translation></message><message><source>LNG_00065</source><translation>Kamera Adını Değiştir</translation></message><message><source>LNG_00064</source><translation>Kanal: %1</translation></message><message><source>LNG_00063</source><translation>Orijinal ad: %1</translation></message><message><source>LNG_00062</source><translation>Hiçbiri</translation></message><message><source>LNG_00061</source><translation>Yeni kamera adını girin...</translation></message><message><source>LNG_00060</source><translation>Sıfırla</translation></message><message><source>LNG_00059</source><translation>İptal etmek</translation></message><message><source>LNG_00676</source><translation>Onaylamak</translation></message><message><source>LNG_00677</source><translation>İptal etmek</translation></message></context><context><name>NvrStatusManager</name><message><source>LNG_00516</source><translation>Simüle edilmiş NVR</translation></message><message><source>LNG_00515</source><translation>Disk 1</translation></message><message><source>LNG_00514</source><translation>Kritik disk hatası/arızası (Simülasyon)</translation></message><message><source>LNG_00513</source><translation>Bağlantı yok veya oturum açma hatası (Simülasyon)</translation></message><message><source>LNG_00512</source><translation>Bağlantı yok veya oturum açma hatası</translation></message><message><source>LNG_00511</source><translation>NVR durumu (SDK) okunurken hata oluştu</translation></message><message><source>LNG_00510</source><translation>Yüksek CPU yükü (&gt;%85)</translation></message><message><source>LNG_00509</source><translation>Cihaz donanım hatası</translation></message><message><source>LNG_00508</source><translation>Disk %1</translation></message><message><source>LNG_00507</source><translation>Kritik disk hatası/arızası</translation></message><message><source>LNG_00506</source><translation>Disk biçimlendirilmemiş</translation></message><message><source>LNG_00505</source><translation>Disk dolu (üzerine yazma devre dışı)</translation></message></context></TS>
+        <message>
+            <source>LNG_00592</source>
+            <translation>Görünüm pencerelerini birleştir</translation>
+        </message>
+        <message>
+            <source>LNG_00593</source>
+            <translation>Birleştirme seçildi (%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00594</source>
+            <translation>Bölünmüş görünüm pencereleri (%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00642</source>
+            <translation>Kamera ekle</translation>
+        </message>
+        <message>
+            <source>LNG_00655</source>
+            <translation>Aramak...</translation>
+        </message>
+        <message>
+            <source>LNG_00674</source>
+            <translation>Yeniden isimlendirmek</translation>
+        </message>
+        <message>
+            <source>LNG_00678</source>
+            <translation>kameralar</translation>
+        </message>
+        <message>
+            <source>LNG_00813</source>
+            <translation>En Boy Oranı</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Doldur (kırp)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Sığdır (çubuklar)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Uzatmak</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReorderableViewRow</name>
+        <message>
+            <source>LNG_00278</source>
+            <translation>Görünür</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>Yeniden sıralamak için sürükleyin</translation>
+        </message>
+        <message>
+            <source>LNG_00660</source>
+            <translation>Renk</translation>
+        </message>
+        <message>
+            <source>LNG_00661</source>
+            <translation>Varsayılan</translation>
+        </message>
+        <message>
+            <source>LNG_00662</source>
+            <translation>Gelenek...</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Varsayılan (genel)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>GPU'yu zorla</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>CPU'yu zorla</translation>
+        </message>
+        <message>
+            <source>LNG_00859</source>
+            <translation>Düzen başına video kod çözmeyi geçersiz kılma (döngü yapmak için tıklayın: Varsayılan / GPU / CPU)</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecorderGroupsPanel</name>
+    </context>
+    <context>
+        <name>ViewGroupsPanel</name>
+        <message>
+            <source>LNG_00601</source>
+            <translation>Üst çubukta çerçevelemek ve etiketlemek için tüm düzenleri (özel düzenler, NVR görünümleri, NVR ızgaraları) gruplandırın ve sürükleyip bırakarak sıralamayı seçin.</translation>
+        </message>
+        <message>
+            <source>LNG_00607</source>
+            <translation>Tüm Düzenler</translation>
+        </message>
+        <message>
+            <source>LNG_00608</source>
+            <translation>Henüz yapılandırılmış düzen yok.</translation>
+        </message>
+        <message>
+            <source>LNG_00609</source>
+            <translation>Bu gruba henüz atanan düzen yok.</translation>
+        </message>
+        <message>
+            <source>LNG_00610</source>
+            <translation>Grubu yukarı taşı</translation>
+        </message>
+        <message>
+            <source>LNG_00611</source>
+            <translation>Grubu aşağı taşı</translation>
+        </message>
+        <message>
+            <source>LNG_00612</source>
+            <translation>Düzen</translation>
+        </message>
+        <message>
+            <source>LNG_00613</source>
+            <translation>NVR Izgarası</translation>
+        </message>
+        <message>
+            <source>LNG_00614</source>
+            <translation>Gruplara atandı:</translation>
+        </message>
+        <message>
+            <source>LNG_00615</source>
+            <translation>Gruplara atayın:</translation>
+        </message>
+        <message>
+            <source>LNG_00616</source>
+            <translation>Üst çubuk görüntüleme sırası (grupları ve grubu çözülmüş düzenleri yeniden sıralamak için sürükleyin)</translation>
+        </message>
+        <message>
+            <source>LNG_00617</source>
+            <translation>Gruplanmamış olarak da göster</translation>
+        </message>
+        <message>
+            <source>LNG_00618</source>
+            <translation>Gruplandırılmamış olarak görüntülenen düzen yok.</translation>
+        </message>
+        <message>
+            <source>LNG_00278</source>
+            <translation>Görünür</translation>
+        </message>
+        <message>
+            <source>LNG_00602</source>
+            <translation>Yeni grup adı...</translation>
+        </message>
+        <message>
+            <source>LNG_00603</source>
+            <translation>Grup oluştur</translation>
+        </message>
+        <message>
+            <source>LNG_00604</source>
+            <translation>Gruplandırılmamış</translation>
+        </message>
+        <message>
+            <source>LNG_00605</source>
+            <translation>Tümünün grubunu çöz</translation>
+        </message>
+        <message>
+            <source>LNG_00606</source>
+            <translation>Gruptan kaldır</translation>
+        </message>
+        <message>
+            <source>LNG_00619</source>
+            <translation>NVR Görünümü</translation>
+        </message>
+        <message>
+            <source>LNG_00620</source>
+            <translation>Sürükleyip bırakarak yeniden sıralama için grup düzenlerini genişletmek/daraltmak için tıklayın</translation>
+        </message>
+        <message>
+            <source>LNG_00623</source>
+            <translation>Varsayılan olarak daraltıldı</translation>
+        </message>
+        <message>
+            <source>LNG_00626</source>
+            <translation>"%1" grubunu silmek istediğinizden emin misiniz? Düzenler bozulmadan kalacaktır.</translation>
+        </message>
+        <message>
+            <source>LNG_00627</source>
+            <translation>Ana üst çubuk dizisi (gruplanmamış görünümler ve gruplar; yeniden sıralamak için sürükleyin)</translation>
+        </message>
+        <message>
+            <source>LNG_00628</source>
+            <translation>Gruplar (yeniden sıralamak için dikey olarak sürükleyin, içindeki düzenleri yeniden sıralamak için genişletin)</translation>
+        </message>
+        <message>
+            <source>LNG_00629</source>
+            <translation>Ayırıcı ekle</translation>
+        </message>
+        <message>
+            <source>LNG_00630</source>
+            <translation>Satır sonu</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>Yeniden sıralamak için sürükleyin</translation>
+        </message>
+        <message>
+            <source>LNG_00639</source>
+            <translation>Gizli düzenler</translation>
+        </message>
+        <message>
+            <source>LNG_00640</source>
+            <translation>Gizli düzen yok.</translation>
+        </message>
+    </context>
+    <context>
+        <name>TopBarViewDelegate</name>
+        <message>
+            <source>LNG_00624</source>
+            <translation>Grubu daraltmak için tıklayın</translation>
+        </message>
+        <message>
+            <source>LNG_00633</source>
+            <translation>Pin grubu açık</translation>
+        </message>
+        <message>
+            <source>LNG_00634</source>
+            <translation>Grubun sabitlemesini kaldır (varsayılan olarak daralt)</translation>
+        </message>
+        <message>
+            <source>LNG_00625</source>
+            <translation>Grubu genişletmek için tıklayın</translation>
+        </message>
+    </context>
+    <context>
+        <name>TopBarViewsArea</name>
+    </context>
+    <context>
+        <name>CameraSearchWindow</name>
+        <message>
+            <source>LNG_00656</source>
+            <translation>Kamera Ara</translation>
+        </message>
+        <message>
+            <source>LNG_00657</source>
+            <translation>Kamera veya kaydedici adına göre arayın...</translation>
+        </message>
+        <message>
+            <source>LNG_00658</source>
+            <translation>Eşleşen kamera bulunamadı</translation>
+        </message>
+        <message>
+            <source>LNG_00659</source>
+            <translation>Hiçbir görünüme atanmadı</translation>
+        </message>
+        <message>
+            <source>LNG_00069</source>
+            <translation>Atanan kamera %1 Kanal. %2'den %3 görüntü alanına</translation>
+        </message>
+        <message>
+            <source>LNG_00068</source>
+            <translation>Aktif görünüm alanına ata</translation>
+        </message>
+        <message>
+            <source>LNG_00663</source>
+            <translation>Görünümlere atandı:</translation>
+        </message>
+        <message>
+            <source>LNG_00469</source>
+            <translation>Playback</translation>
+        </message>
+        <message>
+            <source>LNG_00664</source>
+            <translation>Seçilen görünüm alanına ata</translation>
+        </message>
+        <message>
+            <source>LNG_00665</source>
+            <translation>Düzende vurgula</translation>
+        </message>
+    </context>
+    <context>
+        <name>CameraRenameWindow</name>
+        <message>
+            <source>LNG_00004</source>
+            <translation>HAYIR</translation>
+        </message>
+        <message>
+            <source>LNG_00065</source>
+            <translation>Kamera Adını Değiştir</translation>
+        </message>
+        <message>
+            <source>LNG_00064</source>
+            <translation>Kanal: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00063</source>
+            <translation>Orijinal ad: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00062</source>
+            <translation>Hiçbiri</translation>
+        </message>
+        <message>
+            <source>LNG_00061</source>
+            <translation>Yeni kamera adını girin...</translation>
+        </message>
+        <message>
+            <source>LNG_00060</source>
+            <translation>Sıfırla</translation>
+        </message>
+        <message>
+            <source>LNG_00059</source>
+            <translation>İptal etmek</translation>
+        </message>
+        <message>
+            <source>LNG_00676</source>
+            <translation>Onaylamak</translation>
+        </message>
+        <message>
+            <source>LNG_00677</source>
+            <translation>İptal etmek</translation>
+        </message>
+    </context>
+    <context>
+        <name>NvrStatusManager</name>
+        <message>
+            <source>LNG_00516</source>
+            <translation>Simüle edilmiş NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00515</source>
+            <translation>Disk 1</translation>
+        </message>
+        <message>
+            <source>LNG_00514</source>
+            <translation>Kritik disk hatası/arızası (Simülasyon)</translation>
+        </message>
+        <message>
+            <source>LNG_00513</source>
+            <translation>Bağlantı yok veya oturum açma hatası (Simülasyon)</translation>
+        </message>
+        <message>
+            <source>LNG_00512</source>
+            <translation>Bağlantı yok veya oturum açma hatası</translation>
+        </message>
+        <message>
+            <source>LNG_00511</source>
+            <translation>NVR durumu (SDK) okunurken hata oluştu</translation>
+        </message>
+        <message>
+            <source>LNG_00510</source>
+            <translation>Yüksek CPU yükü (&gt;%85)</translation>
+        </message>
+        <message>
+            <source>LNG_00509</source>
+            <translation>Cihaz donanım hatası</translation>
+        </message>
+        <message>
+            <source>LNG_00508</source>
+            <translation>Disk %1</translation>
+        </message>
+        <message>
+            <source>LNG_00507</source>
+            <translation>Kritik disk hatası/arızası</translation>
+        </message>
+        <message>
+            <source>LNG_00506</source>
+            <translation>Disk biçimlendirilmemiş</translation>
+        </message>
+        <message>
+            <source>LNG_00505</source>
+            <translation>Disk dolu (üzerine yazma devre dışı)</translation>
+        </message>
+    </context>
+</TS>

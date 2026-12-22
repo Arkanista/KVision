@@ -27,7 +27,103 @@
             <source>LNG_00001</source>
             <translation>ZATVORTE</translation>
         </message>
-    <message><source>LNG_00889</source><translation>Dekódovanie a kvalita</translation></message><message><source>LNG_00890</source><translation>Diaľkové ovládanie</translation></message><message><source>LNG_00891</source><translation>Maximálny počet súbežných slotov GPU</translation></message><message><source>LNG_00892</source><translation>Pevný limit simultánnych hardvérových dekodérov vo všetkých zobrazovacích poliach (dokonca aj pri rozloženiach Force GPU). Zvýšte túto hodnotu (napr. 25), ak má váš GPU dostatok VRAM.</translation></message><message><source>LNG_00899</source><translation>Zabezpečenie protokolu a TLS</translation></message><message><source>LNG_00900</source><translation>HTTPS (SSL/TLS – odporúčané)</translation></message><message><source>LNG_00901</source><translation>HTTP (nešifrované, iba LAN)</translation></message><message><source>LNG_00902</source><translation>Autentifikácia a sieť</translation></message><message><source>LNG_00903</source><translation>Certifikát SHA-256: %1</translation></message><message><source>LNG_00904</source><translation>Obnovte certifikát s vlastným podpisom</translation></message><message><source>LNG_00905</source><translation>Vlastný certifikát (.crt / .pem)</translation></message><message><source>LNG_00906</source><translation>Vlastný súkromný kľúč (.key / .pem)</translation></message><message><source>LNG_00907</source><translation>Ak chcete použiť automaticky vygenerovaný certifikát s vlastným podpisom, nechajte pole prázdne. Váš prehliadač vás raz pri prvej návšteve požiada, aby ste mu dôverovali.</translation></message><message><source>LNG_00908</source><translation>TLS / OpenSSL nie je v tomto systéme k dispozícii. Prepnite na HTTP alebo nainštalujte OpenSSL.</translation></message><message><source>LNG_00909</source><translation>Kopírovať URL</translation></message><message><source>LNG_00910</source><translation>Skopírované!</translation></message><message><source>LNG_00911</source><translation>Diaľkové ovládanie je dostupné iba v hlavnom okne KVision (nie pomocné okná).</translation></message><message><source>LNG_00919</source><translation>AKTÍVNY</translation></message><message><source>LNG_00920</source><translation>ZAKÁZANÉ</translation></message><message><source>LNG_00921</source><translation>Certifikát bol úspešne obnovený.</translation></message><message><source>LNG_00922</source><translation>Zobraziť / skryť heslo</translation></message><message><source>LNG_00923</source><translation>Pre predvolené nastavenie ponechajte prázdne (Arkanista/KVision)</translation></message><message><source>LNG_00924</source><translation>Voliteľné vlastné cesty certifikátu TLS</translation></message><message><source>LNG_00925</source><translation>Celkom</translation></message></context>
+        <message>
+            <source>LNG_00889</source>
+            <translation>Dekódovanie a kvalita</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>Diaľkové ovládanie</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Maximálny počet súbežných slotov GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>Pevný limit simultánnych hardvérových dekodérov vo všetkých zobrazovacích poliach (dokonca aj pri rozloženiach Force GPU). Zvýšte túto hodnotu (napr. 25), ak má váš GPU dostatok VRAM.</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>Zabezpečenie protokolu a TLS</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS (SSL/TLS – odporúčané)</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP (nešifrované, iba LAN)</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>Autentifikácia a sieť</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>Certifikát SHA-256: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>Obnovte certifikát s vlastným podpisom</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>Vlastný certifikát (.crt / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>Vlastný súkromný kľúč (.key / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>Ak chcete použiť automaticky vygenerovaný certifikát s vlastným podpisom, nechajte pole prázdne. Váš prehliadač vás raz pri prvej návšteve požiada, aby ste mu dôverovali.</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>TLS / OpenSSL nie je v tomto systéme k dispozícii. Prepnite na HTTP alebo nainštalujte OpenSSL.</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>Kopírovať URL</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>Skopírované!</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>Diaľkové ovládanie je dostupné iba v hlavnom okne KVision (nie pomocné okná).</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>AKTÍVNY</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>ZAKÁZANÉ</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>Certifikát bol úspešne obnovený.</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>Zobraziť / skryť heslo</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>Pre predvolené nastavenie ponechajte prázdne (Arkanista/KVision)</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>Voliteľné vlastné cesty certifikátu TLS</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>Celkom</translation>
+        </message>
+    </context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>
@@ -150,7 +246,15 @@
             <source>LNG_00004</source>
             <translation>NIE</translation>
         </message>
-    <message><source>LNG_00588</source><translation>Možnosti uzamknutia mriežky</translation></message><message><source>LNG_00589</source><translation>Odomknite možnosti mriežky</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>Možnosti uzamknutia mriežky</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>Odomknite možnosti mriežky</translation>
+        </message>
+    </context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -575,7 +679,39 @@
             <source>LNG_00021</source>
             <translation>Stiahnuť</translation>
         </message>
-    <message><source>LNG_00727</source><translation>Exportujte vybrané kanály do súborov MP4</translation></message><message><source>LNG_00728</source><translation>Časový rozsah exportu</translation></message><message><source>LNG_00729</source><translation>Trvanie:</translation></message><message><source>LNG_00730</source><translation>Fotoaparáty a výstupné súbory</translation></message><message><source>LNG_00731</source><translation>Vybrať všetko</translation></message><message><source>LNG_00732</source><translation>Zrušte výber</translation></message><message><source>LNG_00733</source><translation>Vybraté: %1 / %2</translation></message><message><source>LNG_00734</source><translation>Ak chcete spustiť sťahovanie, vyberte aspoň jednu kameru</translation></message></context>
+        <message>
+            <source>LNG_00727</source>
+            <translation>Exportujte vybrané kanály do súborov MP4</translation>
+        </message>
+        <message>
+            <source>LNG_00728</source>
+            <translation>Časový rozsah exportu</translation>
+        </message>
+        <message>
+            <source>LNG_00729</source>
+            <translation>Trvanie:</translation>
+        </message>
+        <message>
+            <source>LNG_00730</source>
+            <translation>Fotoaparáty a výstupné súbory</translation>
+        </message>
+        <message>
+            <source>LNG_00731</source>
+            <translation>Vybrať všetko</translation>
+        </message>
+        <message>
+            <source>LNG_00732</source>
+            <translation>Zrušte výber</translation>
+        </message>
+        <message>
+            <source>LNG_00733</source>
+            <translation>Vybraté: %1 / %2</translation>
+        </message>
+        <message>
+            <source>LNG_00734</source>
+            <translation>Ak chcete spustiť sťahovanie, vyberte aspoň jednu kameru</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionDownloader</name>
         <message>
@@ -720,7 +856,15 @@
             <source>LNG_00489</source>
             <translation>Konverzia časti %1 na MP4 zlyhala: %2</translation>
         </message>
-    <message><source>LNG_00815</source><translation>Sťahovanie a dešifrovanie segmentu %1/%2...</translation></message><message><source>LNG_00816</source><translation>Nepodarilo sa dekódovať šifrovaný stream (overiť kľúč streamu)</translation></message></context>
+        <message>
+            <source>LNG_00815</source>
+            <translation>Sťahovanie a dešifrovanie segmentu %1/%2...</translation>
+        </message>
+        <message>
+            <source>LNG_00816</source>
+            <translation>Nepodarilo sa dekódovať šifrovaný stream (overiť kľúč streamu)</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionManager</name>
         <message>
@@ -897,7 +1041,103 @@
             <source>LNG_00058</source>
             <translation>Uložiť</translation>
         </message>
-    <message><source>LNG_00644</source><translation>Pridajte všetky kanály do aktívneho rozloženia</translation></message><message><source>LNG_00645</source><translation>Pridať vybrané kanály do aktívneho rozloženia</translation></message><message><source>LNG_00647</source><translation>Vyberte fotoaparát</translation></message><message><source>LNG_00648</source><translation>Do aktívneho rozloženia bolo pridaných %1 kamier</translation></message><message><source>LNG_00760</source><translation>Zakázať kanál (skryť z archívu a vyhľadávania)</translation></message><message><source>LNG_00761</source><translation>Povoliť kanál (zobraziť v archíve a vyhľadávaní)</translation></message><message><source>LNG_00762</source><translation>ZAKÁZANÉ</translation></message><message><source>LNG_00763</source><translation>Zakázať vybrané kanály</translation></message><message><source>LNG_00764</source><translation>Povoliť vybrané kanály</translation></message><message><source>LNG_00765</source><translation>Zobraziť deaktivované kanály</translation></message><message><source>LNG_00766</source><translation>IP: %1 | Port: %2 | %3/%4 aktívnych kanálov</translation></message><message><source>LNG_00767</source><translation>Vyberte/zrušte výber všetkých viditeľných kanálov</translation></message><message><source>LNG_00774</source><translation>PTZ deaktivované pre tento rekordér (kliknutím aktivujete)</translation></message><message><source>LNG_00775</source><translation>PTZ povolená pre túto kameru (kliknutím zakážete)</translation></message><message><source>LNG_00776</source><translation>PTZ deaktivované pre túto kameru (kliknutím aktivujete)</translation></message><message><source>LNG_00786</source><translation>Vyplniť (orezať)</translation></message><message><source>LNG_00787</source><translation>Fit (tyče)</translation></message><message><source>LNG_00788</source><translation>Natiahnuť</translation></message><message><source>LNG_00801</source><translation>Prispôsobenie videa: Globálne (kliknutím prepnete)</translation></message><message><source>LNG_00802</source><translation>Prispôsobenie videa: Výplň (kliknutím prepnete)</translation></message><message><source>LNG_00803</source><translation>Prispôsobenie videa: Prispôsobiť (kliknutím prepnete)</translation></message><message><source>LNG_00804</source><translation>Prispôsobenie videa: Natiahnutie (kliknutím prepnete)</translation></message><message><source>LNG_00805</source><translation>Nastavte vhodné video pre vybrané kamery</translation></message><message><source>LNG_00806</source><translation>Globálne (predvolené)</translation></message></context>
+        <message>
+            <source>LNG_00644</source>
+            <translation>Pridajte všetky kanály do aktívneho rozloženia</translation>
+        </message>
+        <message>
+            <source>LNG_00645</source>
+            <translation>Pridať vybrané kanály do aktívneho rozloženia</translation>
+        </message>
+        <message>
+            <source>LNG_00647</source>
+            <translation>Vyberte fotoaparát</translation>
+        </message>
+        <message>
+            <source>LNG_00648</source>
+            <translation>Do aktívneho rozloženia bolo pridaných %1 kamier</translation>
+        </message>
+        <message>
+            <source>LNG_00760</source>
+            <translation>Zakázať kanál (skryť z archívu a vyhľadávania)</translation>
+        </message>
+        <message>
+            <source>LNG_00761</source>
+            <translation>Povoliť kanál (zobraziť v archíve a vyhľadávaní)</translation>
+        </message>
+        <message>
+            <source>LNG_00762</source>
+            <translation>ZAKÁZANÉ</translation>
+        </message>
+        <message>
+            <source>LNG_00763</source>
+            <translation>Zakázať vybrané kanály</translation>
+        </message>
+        <message>
+            <source>LNG_00764</source>
+            <translation>Povoliť vybrané kanály</translation>
+        </message>
+        <message>
+            <source>LNG_00765</source>
+            <translation>Zobraziť deaktivované kanály</translation>
+        </message>
+        <message>
+            <source>LNG_00766</source>
+            <translation>IP: %1 | Port: %2 | %3/%4 aktívnych kanálov</translation>
+        </message>
+        <message>
+            <source>LNG_00767</source>
+            <translation>Vyberte/zrušte výber všetkých viditeľných kanálov</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>PTZ deaktivované pre tento rekordér (kliknutím aktivujete)</translation>
+        </message>
+        <message>
+            <source>LNG_00775</source>
+            <translation>PTZ povolená pre túto kameru (kliknutím zakážete)</translation>
+        </message>
+        <message>
+            <source>LNG_00776</source>
+            <translation>PTZ deaktivované pre túto kameru (kliknutím aktivujete)</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Vyplniť (orezať)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (tyče)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Natiahnuť</translation>
+        </message>
+        <message>
+            <source>LNG_00801</source>
+            <translation>Prispôsobenie videa: Globálne (kliknutím prepnete)</translation>
+        </message>
+        <message>
+            <source>LNG_00802</source>
+            <translation>Prispôsobenie videa: Výplň (kliknutím prepnete)</translation>
+        </message>
+        <message>
+            <source>LNG_00803</source>
+            <translation>Prispôsobenie videa: Prispôsobiť (kliknutím prepnete)</translation>
+        </message>
+        <message>
+            <source>LNG_00804</source>
+            <translation>Prispôsobenie videa: Natiahnutie (kliknutím prepnete)</translation>
+        </message>
+        <message>
+            <source>LNG_00805</source>
+            <translation>Nastavte vhodné video pre vybrané kamery</translation>
+        </message>
+        <message>
+            <source>LNG_00806</source>
+            <translation>Globálne (predvolené)</translation>
+        </message>
+    </context>
     <context>
         <name>NvrSettingsPanel</name>
         <message>
@@ -1124,7 +1364,107 @@
             <source>LNG_00534</source>
             <translation>Port RTSP (554)</translation>
         </message>
-    <message><source>LNG_00569</source><translation>Vzdialený rekordér (WAN / NAT)</translation></message><message><source>LNG_00570</source><translation>Optimalizuje prenos cez internet/NAT: predlžuje vyrovnávacie pamäte analýzy a časové limity FFmpeg, vynucuje protokol TCP, v mriežke používa vedľajší tok (Sub) a pri zväčšení prepne na hlavný tok (Main, ak nie je Sub vynútený), postupne spúšťa kamery a preskakuje nedostupné HTTP porty.</translation></message><message><source>LNG_00571</source><translation>Otestovať porty</translation></message><message><source>LNG_00572</source><translation>Testovanie portov...</translation></message><message><source>LNG_00573</source><translation>Zadajte IP adresu rekordéra na otestovanie portov.</translation></message><message><source>LNG_00574</source><translation>Otvorený (%1 ms) — prihlásenie, stav a archív</translation></message><message><source>LNG_00575</source><translation>Nedostupný — vyžadovaný pre prihlásenie SDK a archív</translation></message><message><source>LNG_00576</source><translation>Otvorený (%1 ms) — živý náhľad (Live View)</translation></message><message><source>LNG_00577</source><translation>Nedostupný — VYŽADOVANÝ pre živý náhľad (presmerujte port na routeri!)</translation></message><message><source>LNG_00578</source><translation>Otvorený (%1 ms) — rýchle vyhľadanie ISAPI</translation></message><message><source>LNG_00579</source><translation>Nedostupný — voliteľný, keď je port SDK otvorený</translation></message><message><source>LNG_00580</source><translation>Kamery boli nájdené cez SDK, ale port RTSP (%1) je nedostupný — živý náhľad vyžaduje presmerovanie portu RTSP!</translation></message><message><source>LNG_00632</source><translation>Uložte zmeny</translation></message><message><source>LNG_00646</source><translation>Miniatúry: %1/%2 (%3%)</translation></message><message><source>LNG_00773</source><translation>PTZ povolené (kliknutím zakážete PTZ pre tento rekordér)</translation></message><message><source>LNG_00774</source><translation>PTZ deaktivované pre tento rekordér (kliknutím aktivujete)</translation></message><message><source>LNG_00782</source><translation>Rozloženie NVR už existuje</translation></message><message><source>LNG_00783</source><translation>Obnovte rozloženie NVR</translation></message><message><source>LNG_00784</source><translation>Žiadne aktívne kamery na vytvorenie rozloženia NVR</translation></message><message><source>LNG_00795</source><translation>Kľúč streamu (voliteľné)</translation></message><message><source>LNG_00796</source><translation>Overovací kód (ak je zapnuté šifrovanie streamu)</translation></message><message><source>LNG_00797</source><translation>Verifikačný kód Hik-Connect rozlišuje malé a veľké písmená pre rekordéry s povoleným šifrovaním toku. Nechajte prázdne pre nešifrované rekordéry (používa RTSP akcelerované GPU).</translation></message><message><source>LNG_00800</source><translation>Zobraziť / skryť kľúč streamu</translation></message><message><source>LNG_00807</source><translation>Keď je nastavený kľúč streamu, Live View, Playback, Thumbnails a Downloads používajú namiesto RTSP/FFmpeg súpravu Hikvision SDK (PlayM4). Video sa dešifruje a dekóduje na CPU bez hardvérovej akcelerácie GPU (vyššie využitie CPU na veľkých mriežkach) a zašifrované stiahnuté súbory sa za behu prekódujú do MP4. Nechajte prázdne, pokiaľ na rekordéri nie je povolené šifrovanie toku.</translation></message><message><source>LNG_00826</source><translation>Funkcia BETA — nemusí fungovať podľa očakávania alebo vôbec.</translation></message></context>
+        <message>
+            <source>LNG_00569</source>
+            <translation>Vzdialený rekordér (WAN / NAT)</translation>
+        </message>
+        <message>
+            <source>LNG_00570</source>
+            <translation>Optimalizuje prenos cez internet/NAT: predlžuje vyrovnávacie pamäte analýzy a časové limity FFmpeg, vynucuje protokol TCP, v mriežke používa vedľajší tok (Sub) a pri zväčšení prepne na hlavný tok (Main, ak nie je Sub vynútený), postupne spúšťa kamery a preskakuje nedostupné HTTP porty.</translation>
+        </message>
+        <message>
+            <source>LNG_00571</source>
+            <translation>Otestovať porty</translation>
+        </message>
+        <message>
+            <source>LNG_00572</source>
+            <translation>Testovanie portov...</translation>
+        </message>
+        <message>
+            <source>LNG_00573</source>
+            <translation>Zadajte IP adresu rekordéra na otestovanie portov.</translation>
+        </message>
+        <message>
+            <source>LNG_00574</source>
+            <translation>Otvorený (%1 ms) — prihlásenie, stav a archív</translation>
+        </message>
+        <message>
+            <source>LNG_00575</source>
+            <translation>Nedostupný — vyžadovaný pre prihlásenie SDK a archív</translation>
+        </message>
+        <message>
+            <source>LNG_00576</source>
+            <translation>Otvorený (%1 ms) — živý náhľad (Live View)</translation>
+        </message>
+        <message>
+            <source>LNG_00577</source>
+            <translation>Nedostupný — VYŽADOVANÝ pre živý náhľad (presmerujte port na routeri!)</translation>
+        </message>
+        <message>
+            <source>LNG_00578</source>
+            <translation>Otvorený (%1 ms) — rýchle vyhľadanie ISAPI</translation>
+        </message>
+        <message>
+            <source>LNG_00579</source>
+            <translation>Nedostupný — voliteľný, keď je port SDK otvorený</translation>
+        </message>
+        <message>
+            <source>LNG_00580</source>
+            <translation>Kamery boli nájdené cez SDK, ale port RTSP (%1) je nedostupný — živý náhľad vyžaduje presmerovanie portu RTSP!</translation>
+        </message>
+        <message>
+            <source>LNG_00632</source>
+            <translation>Uložte zmeny</translation>
+        </message>
+        <message>
+            <source>LNG_00646</source>
+            <translation>Miniatúry: %1/%2 (%3%)</translation>
+        </message>
+        <message>
+            <source>LNG_00773</source>
+            <translation>PTZ povolené (kliknutím zakážete PTZ pre tento rekordér)</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>PTZ deaktivované pre tento rekordér (kliknutím aktivujete)</translation>
+        </message>
+        <message>
+            <source>LNG_00782</source>
+            <translation>Rozloženie NVR už existuje</translation>
+        </message>
+        <message>
+            <source>LNG_00783</source>
+            <translation>Obnovte rozloženie NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00784</source>
+            <translation>Žiadne aktívne kamery na vytvorenie rozloženia NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00795</source>
+            <translation>Kľúč streamu (voliteľné)</translation>
+        </message>
+        <message>
+            <source>LNG_00796</source>
+            <translation>Overovací kód (ak je zapnuté šifrovanie streamu)</translation>
+        </message>
+        <message>
+            <source>LNG_00797</source>
+            <translation>Verifikačný kód Hik-Connect rozlišuje malé a veľké písmená pre rekordéry s povoleným šifrovaním toku. Nechajte prázdne pre nešifrované rekordéry (používa RTSP akcelerované GPU).</translation>
+        </message>
+        <message>
+            <source>LNG_00800</source>
+            <translation>Zobraziť / skryť kľúč streamu</translation>
+        </message>
+        <message>
+            <source>LNG_00807</source>
+            <translation>Keď je nastavený kľúč streamu, Live View, Playback, Thumbnails a Downloads používajú namiesto RTSP/FFmpeg súpravu Hikvision SDK (PlayM4). Video sa dešifruje a dekóduje na CPU bez hardvérovej akcelerácie GPU (vyššie využitie CPU na veľkých mriežkach) a zašifrované stiahnuté súbory sa za behu prekódujú do MP4. Nechajte prázdne, pokiaľ na rekordéri nie je povolené šifrovanie toku.</translation>
+        </message>
+        <message>
+            <source>LNG_00826</source>
+            <translation>Funkcia BETA — nemusí fungovať podľa očakávania alebo vôbec.</translation>
+        </message>
+    </context>
     <context>
         <name>NvrStatusDialog</name>
         <message>
@@ -1957,7 +2297,35 @@
             <source>LNG_00111</source>
             <translation>Otvorte priečinok so snímkami</translation>
         </message>
-    <message><source>LNG_00068</source><translation>Priradiť k aktívnemu výrezu</translation></message><message><source>LNG_00725</source><translation>Vyžaduje sa prihlásenie SDK do rekordéra – nie je možné načítať informácie o nahrávaní.</translation></message><message><source>LNG_00736</source><translation>Skryť detekciu pohybu na časovej osi</translation></message><message><source>LNG_00737</source><translation>Zobraziť detekciu pohybu na časovej osi</translation></message><message><source>LNG_00738</source><translation>Detekcia pohybu je aktívna</translation></message><message><source>LNG_00739</source><translation>Zachovanie záznamníka: %1</translation></message><message><source>LNG_00751</source><translation>Preskočte na čas (HH:mm), stlačte Enter</translation></message></context>
+        <message>
+            <source>LNG_00068</source>
+            <translation>Priradiť k aktívnemu výrezu</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>Vyžaduje sa prihlásenie SDK do rekordéra – nie je možné načítať informácie o nahrávaní.</translation>
+        </message>
+        <message>
+            <source>LNG_00736</source>
+            <translation>Skryť detekciu pohybu na časovej osi</translation>
+        </message>
+        <message>
+            <source>LNG_00737</source>
+            <translation>Zobraziť detekciu pohybu na časovej osi</translation>
+        </message>
+        <message>
+            <source>LNG_00738</source>
+            <translation>Detekcia pohybu je aktívna</translation>
+        </message>
+        <message>
+            <source>LNG_00739</source>
+            <translation>Zachovanie záznamníka: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00751</source>
+            <translation>Preskočte na čas (HH:mm), stlačte Enter</translation>
+        </message>
+    </context>
     <context>
         <name>Player</name>
         <message>
@@ -2144,7 +2512,43 @@
             <source>LNG_00187</source>
             <translation>Zavrieť zobrazenie dozadu</translation>
         </message>
-    <message><source>LNG_00581</source><translation>Port RTSP (%1) nedostupný</translation></message><message><source>LNG_00754</source><translation>Živé zobrazenie je pozastavené (archív je otvorený)</translation></message><message><source>LNG_00771</source><translation>Ovládanie PTZ (klávesy so šípkami posúvajú kameru na celú obrazovku)</translation></message><message><source>LNG_00772</source><translation>Rýchlosť PTZ (kliknutie: rýchlejšie, kliknutie pravým tlačidlom: pomalšie)</translation></message><message><source>LNG_00100</source><translation>Zavrieť</translation></message><message><source>LNG_00798</source><translation>Nebolo prijaté žiadne dešifrované video – skontrolujte kľúč streamu</translation></message><message><source>LNG_00799</source><translation>Pripája sa k živému vysielaniu...</translation></message><message><source>LNG_00725</source><translation>Vyžaduje sa prihlásenie SDK do rekordéra – nie je možné načítať informácie o nahrávaní.</translation></message><message><source>LNG_00888</source><translation>(Odhad. tex)</translation></message></context>
+        <message>
+            <source>LNG_00581</source>
+            <translation>Port RTSP (%1) nedostupný</translation>
+        </message>
+        <message>
+            <source>LNG_00754</source>
+            <translation>Živé zobrazenie je pozastavené (archív je otvorený)</translation>
+        </message>
+        <message>
+            <source>LNG_00771</source>
+            <translation>Ovládanie PTZ (klávesy so šípkami posúvajú kameru na celú obrazovku)</translation>
+        </message>
+        <message>
+            <source>LNG_00772</source>
+            <translation>Rýchlosť PTZ (kliknutie: rýchlejšie, kliknutie pravým tlačidlom: pomalšie)</translation>
+        </message>
+        <message>
+            <source>LNG_00100</source>
+            <translation>Zavrieť</translation>
+        </message>
+        <message>
+            <source>LNG_00798</source>
+            <translation>Nebolo prijaté žiadne dešifrované video – skontrolujte kľúč streamu</translation>
+        </message>
+        <message>
+            <source>LNG_00799</source>
+            <translation>Pripája sa k živému vysielaniu...</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>Vyžaduje sa prihlásenie SDK do rekordéra – nie je možné načítať informácie o nahrávaní.</translation>
+        </message>
+        <message>
+            <source>LNG_00888</source>
+            <translation>(Odhad. tex)</translation>
+        </message>
+    </context>
     <context>
         <name>RootWindow</name>
         <message>
@@ -2427,7 +2831,163 @@
             <source>LNG_00201</source>
             <translation>Načítava sa nové okno...</translation>
         </message>
-    <message><source>LNG_00588</source><translation>Možnosti uzamknutia mriežky</translation></message><message><source>LNG_00589</source><translation>Odomknite možnosti mriežky</translation></message><message><source>LNG_00656</source><translation>Vyhľadajte fotoaparát</translation></message><message><source>LNG_00309</source><translation>Dostupná verzia: %1</translation></message><message><source>LNG_00861</source><translation>Globálny kamerový stream</translation></message><message><source>LNG_00862</source><translation>Automaticky (podľa veľkosti mriežky)</translation></message><message><source>LNG_00863</source><translation>Hlavný prúd</translation></message><message><source>LNG_00864</source><translation>Sub-stream</translation></message><message><source>LNG_00878</source><translation>Rozloženie</translation></message><message><source>LNG_00879</source><translation>Program</translation></message><message><source>LNG_00880</source><translation>Celá obrazovka</translation></message><message><source>LNG_00881</source><translation>Skontrolujte aktualizácie</translation></message><message><source>LNG_00882</source><translation>Reštartujte</translation></message><message><source>LNG_00883</source><translation>Reštartovať KVision?</translation></message><message><source>LNG_00884</source><translation>Spojenie sa stratilo</translation></message><message><source>LNG_00885</source><translation>Dostupná aktualizácia: %1</translation></message><message><source>LNG_00893</source><translation>Odomknite vlastný aktualizačný kanál</translation></message><message><source>LNG_00894</source><translation>Predvolené: Arkanista/KVision. Prijíma vlastníka/úložisko alebo úplnú https:// URL na version.json.</translation></message><message><source>LNG_00895</source><translation>Uložiť</translation></message><message><source>LNG_00896</source><translation>Predvolené</translation></message><message><source>LNG_00897</source><translation>Aktualizácia kanála bola uložená.</translation></message><message><source>LNG_00898</source><translation>Neplatný formát (použite vlastník/repo alebo https://...).</translation></message><message><source>LNG_00912</source><translation>Živá ukážka mriežky</translation></message><message><source>LNG_00913</source><translation>Tečúce</translation></message><message><source>LNG_00914</source><translation>Stream je aktívny a plynulý</translation></message><message><source>LNG_00915</source><translation>Pripája sa…</translation></message><message><source>LNG_00916</source><translation>Offline / chyba</translation></message><message><source>LNG_00917</source><translation>Pozastavené</translation></message><message><source>LNG_00918</source><translation>Prázdny slot</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>Možnosti uzamknutia mriežky</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>Odomknite možnosti mriežky</translation>
+        </message>
+        <message>
+            <source>LNG_00656</source>
+            <translation>Vyhľadajte fotoaparát</translation>
+        </message>
+        <message>
+            <source>LNG_00309</source>
+            <translation>Dostupná verzia: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>Globálny kamerový stream</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>Automaticky (podľa veľkosti mriežky)</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>Hlavný prúd</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>Sub-stream</translation>
+        </message>
+        <message>
+            <source>LNG_00878</source>
+            <translation>Rozloženie</translation>
+        </message>
+        <message>
+            <source>LNG_00879</source>
+            <translation>Program</translation>
+        </message>
+        <message>
+            <source>LNG_00880</source>
+            <translation>Celá obrazovka</translation>
+        </message>
+        <message>
+            <source>LNG_00881</source>
+            <translation>Skontrolujte aktualizácie</translation>
+        </message>
+        <message>
+            <source>LNG_00882</source>
+            <translation>Reštartujte</translation>
+        </message>
+        <message>
+            <source>LNG_00883</source>
+            <translation>Reštartovať KVision?</translation>
+        </message>
+        <message>
+            <source>LNG_00884</source>
+            <translation>Spojenie sa stratilo</translation>
+        </message>
+        <message>
+            <source>LNG_00885</source>
+            <translation>Dostupná aktualizácia: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>Odomknite vlastný aktualizačný kanál</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>Predvolené: Arkanista/KVision. Prijíma vlastníka/úložisko alebo úplnú https:// URL na version.json.</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>Uložiť</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>Predvolené</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>Aktualizácia kanála bola uložená.</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>Neplatný formát (použite vlastník/repo alebo https://...).</translation>
+        </message>
+        <message>
+            <source>LNG_00912</source>
+            <translation>Živá ukážka mriežky</translation>
+        </message>
+        <message>
+            <source>LNG_00913</source>
+            <translation>Tečúce</translation>
+        </message>
+        <message>
+            <source>LNG_00914</source>
+            <translation>Stream je aktívny a plynulý</translation>
+        </message>
+        <message>
+            <source>LNG_00915</source>
+            <translation>Pripája sa…</translation>
+        </message>
+        <message>
+            <source>LNG_00916</source>
+            <translation>Offline / chyba</translation>
+        </message>
+        <message>
+            <source>LNG_00917</source>
+            <translation>Pozastavené</translation>
+        </message>
+        <message>
+            <source>LNG_00918</source>
+            <translation>Prázdny slot</translation>
+        </message>
+        <message>
+            <source>LNG_00926</source>
+            <translation>Živé video je zámerne vynechané, aby sa šetrili CPU, GPU a sieťové zdroje.</translation>
+        </message>
+        <message>
+            <source>LNG_00927</source>
+            <translation>Zachyťte snímky na zobrazenie</translation>
+        </message>
+        <message>
+            <source>LNG_00928</source>
+            <translation>Snímanie...</translation>
+        </message>
+        <message>
+            <source>LNG_00929</source>
+            <translation>Jasné rámy</translation>
+        </message>
+        <message>
+            <source>LNG_00299</source>
+            <translation>Nástroje na rozloženie a mriežku</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>Kontrolujú sa aktualizácie...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>Používate najnovšiu verziu.</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>Nepodarilo sa skontrolovať aktualizácie.</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>Zavrieť</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>Celkom</translation>
+        </message>
+    </context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -4434,7 +4994,7 @@
             <source>LNG_00537</source>
             <translation>Jazyk a lokalizácia: Kompletná podpora viacerých jazykov pre nové možnosti portov.</translation>
         </message>
-            <message>
+        <message>
             <source>LNG_00538</source>
             <translation>RTSP transport pre každý NVR: Možnosť vybrať transportný protokol RTSP (Auto/TCP/UDP) pre každý rekordér pre lepšiu kompatibilitu s WAN/NAT.</translation>
         </message>
@@ -4442,7 +5002,741 @@
             <source>LNG_00539</source>
             <translation>Synchronizácia UI: Dialóg nastavení viewportu teraz odráža konkrétne prepísania transportu RTSP z rekordéra.</translation>
         </message>
-<message><source>LNG_00540</source><translation>Zjednodušené interné URI: Vyčistené interné adresy hikvision:// odstránením nepotrebných portov a prihlasovacích údajov.</translation></message><message><source>LNG_00541</source><translation>Spracovanie vlastných portov: Opravené vyhľadávanie záznamov HTTP ISAPI na vlastných portoch.</translation></message><message><source>LNG_00542</source><translation>Migrácia URI: Pridaná automatická migrácia pri štarte na vyčistenie starých adries hikvision://, čím sa odstránia údaje a porty z rozhrania.</translation></message><message><source>LNG_00543</source><translation>Diagnostické protokoly: Pridaná možnosť v nastaveniach zapisovať podrobné diagnostické protokoly FFmpeg a QML do súboru kvision_diagnostic.log.</translation></message><message><source>LNG_00544</source><translation>Oprava živého vysielania na vlastných portoch: Opravené streamovanie živého videa pri použití vlastných portov HTTP/RTSP, pridaná reaktívna aktualizácia zobrazení a kódovanie prihlasovacích údajov v URL.</translation></message><message><source>LNG_00545</source><translation>Architektúra zisťovania ISAPI: Prepracované zisťovanie kamier na nezávislé skenovanie IP Proxy, analógových a streamovacích kanálov s automatickým vyjednávaním Digest/Basic.</translation></message><message><source>LNG_00546</source><translation>Hlásenie pamäte v konzole: Zaznamenáva presné množstvo pamäte RAM vrátenej jadru systému po každom periodickom uvoľnení pamäte.</translation></message><message><source>LNG_00547</source><translation>Prepracovanie čínskej (zh_CN) lokalizácie: Všetky texty rozhrania v čínštine boli prepísané s použitím odbornej terminológie kamerových systémov (PR #6 od @kunxiang1).</translation></message><message><source>LNG_00548</source><translation>Inštalátor pre Ubuntu/Debian a riešenie problémov: Pridaný automatický inštalačný skript (tools/install_ubuntu.sh) a sprievodca riešením problémov RTSP/QtMultimedia vo všetkých 22 príručkách.</translation></message><message><source>LNG_00549</source><translation>Generovať úplné diagnostické protokoly (vyžaduje reštart)</translation></message><message><source>LNG_00550</source><translation>Opravy stability a streamov: Automatické prepnutie na softvérové dekódovanie pri zlyhaní hardvérovej akcelerácie, opravené prepínanie Auto/Sub streamu pre kanály hikvision:// bez sekundárnej URL, lokalizovaná voľba diagnostických protokolov, zachované kritické chyby spustenia QML na stderr a explicitné typovanie deletera AVDictionary v C++17.</translation></message><message><source>LNG_00551</source><translation>Import a export</translation></message><message><source>LNG_00552</source><translation>Bezproblémovo zálohujte a prenášajte svoje rekordéry, rozloženia kamier a nastavenia aplikácií medzi systémami Linux a Windows.</translation></message><message><source>LNG_00553</source><translation>Exportovať konfiguráciu</translation></message><message><source>LNG_00554</source><translation>Uložte aktuálne nastavenia (rekordéry, rozloženie kamier, preferencie) do konfiguračného súboru kompatibilného s Linuxom aj Windowsom.</translation></message><message><source>LNG_00555</source><translation>Exportovať nastavenia do súboru...</translation></message><message><source>LNG_00556</source><translation>Importovať konfiguráciu</translation></message><message><source>LNG_00557</source><translation>Načítať nastavenia z konfiguračného súboru (.conf / .ini). Cesty na snímanie snímok a videa sa automaticky prispôsobujú aktuálnemu operačnému systému.</translation></message><message><source>LNG_00558</source><translation>Importovať nastavenia zo súboru...</translation></message><message><source>LNG_00559</source><translation>Aktívny konfiguračný súbor</translation></message><message><source>LNG_00560</source><translation>Otvorte konfiguračný priečinok</translation></message><message><source>LNG_00561</source><translation>Nastavenia boli úspešne exportované do: %1</translation></message><message><source>LNG_00562</source><translation>Nastavenia boli úspešne importované z: %1</translation></message><message><source>LNG_00563</source><translation>Pri čítaní alebo zápise konfiguračného súboru sa vyskytla chyba.</translation></message><message><source>LNG_00564</source><translation>Pridaná podpora pre vytváranie aplikácie pre 64-bitový Windows (PR #7, @kunxiang1). Nová karta import a export konfigurácie prenáša konfiguračné súbory medzi Linuxom a Windowsom a automaticky upravuje cesty (.conf / .ini). V systéme Windows je konfigurácia uložená vo formáte INI (%APPDATA%\KVision\KVision.ini). Opravená úvodná lomka v cestách k priečinkom snímky a videa v systéme Windows.</translation></message><message><source>LNG_00565</source><translation>Oprava sťahovania a konverzie archívu: Vyriešené zlyhávanie prevodu .pspart na .mp4 vo Windows pribalením ffmpeg.exe, 3-úrovňovou konverziou (ffmpeg CLI s AAC, opakovanie bez zvuku -an a interný remuxer libavformat), priamym čítaním veľkosti súboru NTFS a čistým dokončením pred vypršaním limitu SDK.</translation></message><message><source>LNG_00566</source><translation>Oprava prehliadania priečinka snímok: Opravené tlačidlo „Prehľadávať“ v dialógu rýchlej snímky (SnapshotSavedDialog) a v oknách sťahovania/nastavení vo Windows pomocou Context.openLocalFolder() s podporou explorer.exe.</translation></message><message><source>LNG_00567</source><translation>Ikona programu pre Windows (.exe) a vizuálne úpravy: Vložená ikona (kvision.ico) a metadáta verzie (kvision.rc) priamo do súboru kvision.exe a vylepšený tmavý motív Compact pre zaškrtávacie políčka CheckBox.</translation></message><message><source>LNG_00568</source><translation>Oprava panelu systémových štatistík vo Windows: pridané natívne meranie využitia CPU a RAM (Win32 API), detekcia podriadených procesov cez Toolhelp32, sledovanie GPU a VRAM cez nvml.dll a univerzálne počítadlá Windows PDH (NVIDIA, AMD, Intel) a stabilizované 1-sekundové vzorkovanie siete (Mbps).</translation></message><message><source>LNG_00582</source><translation>Režim „Vzdialený rekordér (WAN / NAT)“ a kontrola portov: Pridaný vstavaný tester TCP portov (SDK, RTSP, HTTP) a profil optimalizácie WAN/NAT pre rekordér (rozšírené vyrovnávacie pamäte a časové limity FFmpeg, automatické TCP, tok Sub v mriežke s prepnutím na Main pri zväčšení, postupné spúšťanie kamier a exponenciálny opätovný pokus o pripojenie) vrátane OSD hlásenia pri nedostupnom porte RTSP.</translation></message><message><source>LNG_00583</source><translation>Opravy detekcie kamier a vzdialeného streamovania (Issue #9): Opravená detekcia analógových (BNC/koax) a IP kanálov na hybridných DVR a NVR pri zatvorenom porte HTTP (presné mapovanie kanálov RTSP, načítanie OSD názvov cez SDK a záložné vyhľadávanie časovej osi archívu cez SDK NET_DVR_FindFile_V40), nahradený externý curl natívnou sieťou Qt, vyriešená kompatibilita timeout/stimeout medzi FFmpeg 4.x a 5.0+, pridaný MakeKeyFrameSub a opravený automatický prechod zo Sub na Main.</translation></message><message><source>LNG_00584</source><translation>Parametre FFmpeg sú spravované automaticky režimom „Vzdialený rekordér (WAN / NAT)“.</translation></message><message><source>LNG_00587</source><translation>Výška aktivačnej zóny hornej lišty (px)</translation></message><message><source>LNG_00585</source><translation>Dynamické zalamovanie pohľadov v hornej lište: Horná lišta bola prepracovaná tak, aby sa tlačidlá pohľadov a rekordérov dynamicky zalamovali do viacerých riadkov (Flow) podľa šírky okna a dĺžky názvov, so zvislou hranou, jednotným zaoblením rohov len pod sekciou pohľadov a sledovaním kurzora na úrovni okna.</translation></message><message><source>LNG_00586</source><translation>Vysokokontrastné zvislé posuvníky: Pridaný výrazný zvislý posuvník do zoznamu rekordérov v dialógu stavu NVR a opravené umiestnenie aj viditeľnosť zvislých posuvníkov na všetkých kartách nastavení v bočnom paneli s výrazným orámovaním a azúrovým zvýraznením.</translation></message><message><source>LNG_00590</source><translation>Doba zotrvania horného pruhu (ms)</translation></message><message><source>LNG_00591</source><translation>Povoliť zlúčenie a rozdelenie výrezov</translation></message><message><source>LNG_00595</source><translation>Rozšírenie mriežky hornej lišty a ladenie s automatickým skrytím: Nahradený prepínač uzamknutia mriežky kompaktným expandérom v tvare šípky s popismi dynamického uzamknutia/odomknutia, usporiadanými tlačidlami veľkosti mriežky v matici 3x3 vo vnútri 4-riadkového výčnelku s tlačidlom možností v rade 1, vpravo zarovnanými tlačidlami prednastaveného zobrazenia a pridanými nastaviteľnými výškami spúšťacej zóny horného pruhu (px) a predvoleným oneskorením na hornej lište 50 synchronizovaných okien.</translation></message><message><source>LNG_00596</source><translation>Trvalé zlúčené výrezy a zlúčenie/rozdelenie kontextovej ponuky: Zachované rozpätia zlúčených výrezov (savedColumnSpan/savedRowSpan) pri prepínaní medzi väčšími a menšími mriežkami (napr. 4x4 -&gt; 2x2 -&gt; 4x4), opravená chyba pri prideľovaní zmeny veľkosti v kontextovej ponuke ViewportsLayoutyan+2 pridaná podpora ergonomického rozloženia pravého tlačidla cx2 ukážka a ukotvenie inteligentného okraja) a rozdelenie jedným kliknutím, plus prepínač Nastavenia na jeho aktiváciu/deaktiváciu.</translation></message><message><source>LNG_00597</source><translation>Kontexty lokalizácie a automatizácia vydávania značiek: Inovovaný translate_ts.py na automatické umiestňovanie prekladových kľúčov do ich presných kontextov QML, premiestnenie nedávnych kľúčov (LNG_00585–LNG_00594) vo všetkých 23 jazykoch a zjednotené pracovné postupy pri vydávaní značiek, takže vydania v* čakajú na Debian/Ubuntu, AppImage a Windows, aby sa všetky aktíva vytvorili a publikovali atomicky.</translation></message><message><source>LNG_00598</source><translation>Okamžitá oprava pretrvávania nastavení: Vyriešený konflikt medzi nastaveniami QML (časovač 500 ms) a opätovným načítaním sledovača konfiguračného súboru, ktorý by mohol vrátiť možnosť „Zakázať animáciu priblíženia výrezu“ a ďalšie možnosti začiarkavacieho políčka späť do predchádzajúceho stavu disku; ponechal všetky začiarkavacie políčka na bočnom paneli a okamžite uzamkol veľkosť mriežky prostredníctvom Context.writeSetting(), obnovil reaktívne väzby CheckBox a vyprázdnil nastavenia pri ukončení aplikácie.</translation></message><message><source>LNG_00599</source><translation>Ruská lokalizácia (PR #10): Pridaný ruský prekladový katalóg používateľského rozhrania (Русский (ИИ)) prispel do PR #10 od @demon-5656, zaregistroval ho v Context, SideBar a translate_ts.py a preložil všetkých 30 novších post-PR reťazcov (LNG_00569–LNG_00598).</translation></message><message><source>LNG_00600</source><translation>Skupiny rozloženia</translation></message><message><source>LNG_00621</source><translation>Priehľadnosť pozadia hornej lišty</translation></message><message><source>LNG_00622</source><translation>0 % = nepriehľadné pozadie, 100 % = úplne priehľadné</translation></message><message><source>LNG_00635</source><translation>Zobraziť skupiny a zbaliteľné polia horného panela: Pridaná karta Skupiny rozloženia na zoskupenie vlastných zobrazení, zobrazení NVR a mriežok NVR do orámovaných dokovacích boxov s ikonou siete, trvalé prázdne skupiny až do odstránenia, aktívne zobrazené titulky na tlačidlách zbalených skupín, prepínanie špendlíkov na titulnom paneli synchronizované s „Predvolene zbalené“, automatické zbalenie pri kliknutí na horný riadok alebo opustení/zalomenie.</translation></message><message><source>LNG_00636</source><translation>Zmena poradia presúvaním myšou bez prerušenia streamu: Pridané zmeny poradia presúvaním naživo v rámci predvolieb a skupín rozloženia (hlavná sekvencia v hornej lište, poradie skupín a členovia skupiny) plus prepínač „Zobraziť aj ako nezoskupené“ pri zachovaní čistého chodu aktívnych streamov z kamier a synchronizácie medzi pomocnými oknami.</translation></message><message><source>LNG_00637</source><translation>Priehľadnosť hornej lišty a nastavenia / Zoznam kamier NVR UI Polish: Pridaný živý posúvač priehľadnosti pozadia hornej lišty (0 % – 100 %) synchronizovaný medzi oknami, priama akcia „Uložiť zmeny“ v úprave NVR bez povinného opätovného objavovania, zjednotené polomery rohov na všetkých kartách Nastavenia a okno so zoznamom kamier NVR (vrátane tlačidiel dlaždíc a generátora miniatúr), ikona hlavičky vektorovej dokumentácie a záznamov skupiny záznamov NVR</translation></message><message><source>LNG_00638</source><translation>Overenie zdrojov a stability: Auditované cesty rozbalenia/zbalenia dynamickej skupiny, zmeny poradia zobrazenia a úprav NVR, aby sa zabezpečilo správne zoskupenie hráčov a nulový nárast pamäte.</translation></message><message><source>LNG_00641</source><translation>Oprava obnovy zobrazenia pri spustení a skrytých zobrazení: Vždy obnoví posledné aktívne zobrazenie pri spustení bez prepísania uloženého výberu, prísne bráni aktivácii alebo navrhovaniu skrytých zobrazení (späť na prvé viditeľné zobrazenie alebo žiadne, ak sú všetky skryté) a prepne na vytváranie verzií opráv (v2.7.10).</translation></message><message><source>LNG_00643</source><translation>V kontextovej ponuke povoľte možnosť „Pridať fotoaparát“.</translation></message><message><source>LNG_00649</source><translation>Zmena poradia NVR rekordéra presúvaním myšou, pridanie kontextovej ponuky kamery a dávkový výber rozloženia: Pridané animované preskupenie pre NVR rekordéry presúvaním myšou v nastaveniach so živým rozmiestnením rozmiestnenia, synchronizované s podponukou „Pridať kameru“ kliknutím pravým tlačidlom myši vo výreze. Pridaný viacnásobný výber mriežky kamery a dávkové pridávanie do aktívnych rozložení s prioritou prázdneho slotu, automatické generovanie miniatúr s odznakmi pokroku v reálnom čase, kaskádové vymazanie vymazania rekordéra a vyriešené preteky vytrvalosti nastavení NVR a vytváranie duplicitných rozložení.</translation></message><message><source>LNG_00650</source><translation>Zlyhanie pri spustení čistej inštalácie a oprava prenosnosti: Opravené zlyhanie rekurzie pri nekonečnej synchronizácii konfigurácie (SIGSEGV) na čerstvých inštaláciách bez existujúceho konfiguračného súboru odložením upozornení configFileChanged a pretrvávaním príznakov migrácie AV formátu pred zápisom možností a odstránením nepoužívanej závislosti libavdevice, takže KVision beží čisto na minimálnych distribúciách Linuxu a prostrediach AppjackImage bez libjack.Image</translation></message><message><source>LNG_00651</source><translation>AppImage: Opravené overenie RTSP SHA-256 Digest s Hikvision NVR (401 neautorizovaných)</translation></message><message><source>LNG_00652</source><translation>Opravené chýbajúce, zmiešané a nefunkčné zástupné položky prekladu vo všetkých 23 jazykových katalógoch</translation></message><message><source>LNG_00653</source><translation>Používateľské rozhranie</translation></message><message><source>LNG_00654</source><translation>Veľkosť písma informačného odznaku výrezu</translation></message><message><source>LNG_00666</source><translation>Pridané Rýchle vyhľadávanie fotoaparátom (Ctrl+F / Ctrl+S) z hornej lišty a kontextovej ponuky výrezu, ktoré zobrazuje miniatúry, priradené zobrazenia a akcie na zvýraznenie rozloženia, prehrávanie v archíve 1x1 alebo priradenie k vybranému výrezu.</translation></message><message><source>LNG_00667</source><translation>Pridaný výber farby do Rozloženia na prispôsobenie farby tlačidiel rozloženia na hornom paneli, v skupinách rozloženia a vo výsledkoch vyhľadávania fotoaparátu.</translation></message><message><source>LNG_00668</source><translation>Nastavenia Kontextovej ponuky a Používateľského rozhrania boli presunuté na vyhradenú podkartu Používateľské rozhranie v časti Nastavenia, pridaná veľkosť písma konfigurovateľnej informačnej značky Viewport (1 – 72 px) a zjednotené veľkosti písma štítkov možností.</translation></message><message><source>LNG_00669</source><translation>Aktualizovala sa horná lišta okna archívu, aby rešpektovala priehľadnosť pozadia, zmodernizovala sa zoznam archívnych kamier + tlačidlo a pridali sa ikony do všetkých položiek kontextového menu výrezu.</translation></message><message><source>LNG_00670</source><translation>Tieto zobrazenia majú obmedzenú funkčnosť a sú určené na pridávanie ľubovoľných kamier priamo cez ONVIF/RTSP alebo jednotlivé kanály ONVIF/RTSP z iných typov rekordérov.</translation></message><message><source>LNG_00671</source><translation>Tieto rozloženia sú predvolené mriežky z rekordérov Hikvision NVR.</translation></message><message><source>LNG_00672</source><translation>ODPORÚČAME</translation></message><message><source>LNG_00673</source><translation>Ide o používateľsky vytvorené zobrazenia zložené z dostupných nakonfigurovaných kamier z rôznych rekordérov NVR.</translation></message><message><source>LNG_00675</source><translation>Povoľte možnosť „Premenovať“.</translation></message><message><source>LNG_00679</source><translation>Premenovať kamery zo živého náhľadu: Pridaná možnosť Premenovať do ponuky po kliknutí pravým tlačidlom myši (pre kamery Hikvision) s prehľadným kontextovým dialógovým oknom a prepínačom v nastaveniach kontextovej ponuky.</translation></message><message><source>LNG_00680</source><translation>Jasnejšie možnosti vypnutej ponuky: Vylepšená ponuka po kliknutí pravým tlačidlom myši vo výreze, takže nedostupné možnosti zostanú jasne čitateľné v tlmenom sivom odtieni a zjednotené farby zvýraznenia pri umiestnení kurzora myši.</translation></message><message><source>LNG_00681</source><translation>Vylepšená organizácia rozloženia: Skupiny rozloženia boli presunuté na podkartu v časti Rozloženia a umiestnené rozloženia zobrazení NVR (zobrazenia mriežky) do hornej časti stránky Rozloženia.</translation></message><message><source>LNG_00682</source><translation>Preložený štítok počtu fotoaparátov: Lokalizoval štítok počtu fotoaparátov v podponuke Pridať fotoaparát vo všetkých podporovaných jazykoch.</translation></message><message><source>LNG_00683</source><translation>Konzistentné päty dialógov a adaptívne tlačidlá: Zjednotené lišty päty a adaptívne šírky tlačidiel v dialógoch Premenovať kameru, Nastavenia zobrazenia, Stav NVR a Uložená snímka, pridali názov rekordéra do Premenovať kameru a pred potvrdením urobili ukážku Obnoviť.</translation></message><message><source>LNG_00684</source><translation>Spoľahlivé ukladanie nastavení: Opravený problém, pri ktorom sa po zatvorení pomocných okien alebo aktualizácii mohli resetovať možnosti, ako je úplné zakázanie spracovania zvuku a zakázanie animácie priblíženia výrezu. Nastavenia zmenené v ktoromkoľvek okne teraz zostanú uložené a synchronizované.</translation></message><message><source>LNG_00685</source><translation>Stabilita generovania miniatúr: Opravené zlyhávanie (najmä v systéme Windows) pri generovaní miniatúr fotoaparátu, keď je na pozadí spustený živý náhľad.</translation></message><message><source>LNG_00686</source><translation>Vyčistiť spustenie aplikácie: Zabránilo tomu, aby sa okno Panela otvorilo prázdne pri spustení pred dokončením načítania hlavného okna po zlyhaní.</translation></message><message><source>LNG_00687</source><translation>Oprava zlyhania prehrávania archívu: V minulosti mohli poškodené alebo nezvyčajne veľké snímky z dekodéra NVR preplniť pamäť a zlyhať prehrávanie archívu. Teraz sú rozmery a veľkosti vyrovnávacej pamäte prísne overené pred kopírovaním snímok.</translation></message><message><source>LNG_00688</source><translation>Multi-Camera Archive Sessions: Predtým otváranie niekoľkých archívnych kamier z jedného rekordéra naraz mohlo pri chybe duplikovať prihlásenia alebo odpojiť iné okná. Teraz súbežné prihlásenia zdieľajú jednu reláciu čisto a chyby sú izolované.</translation></message><message><source>LNG_00689</source><translation>Okamžité zmeny poverení: V minulosti sa pri zmene používateľského mena alebo hesla rekordéra znova používala stará relácia uložená vo vyrovnávacej pamäti IP/portom až do reštartu. Teraz sú skontrolované aj poverenia, takže zmeny sa prejavia okamžite.</translation></message><message><source>LNG_00690</source><translation>Kontroly chýb pri exporte nahrávania: V minulosti mohli byť čiastočné súbory väčšie ako 4 kB po chybe siete/SDK označené ako úspešné sťahovanie MP4. Teraz chyby správne odstránia neúplné súbory, čakajú na spustenie súpravy SDK a overia dátumy vyhľadávania.</translation></message><message><source>LNG_00691</source><translation>Limit okien v systéme Windows a vlastné konfigurácie: Predtým limit pomocného okna nefungoval v systéme Windows (/proc bol iba Linux) a vlastné konfigurácie -c boli pri spustení ignorované. Teraz zámky medzi platformami všade presadzujú limit a -c sa rešpektuje.</translation></message><message><source>LNG_00692</source><translation>Plynulejšie ovládacie prvky archívu a stavový banner: V minulosti mohlo rýchle spustenie archívu viacerých kamier krátko zablikať načerveno Varovanie bez nahrávania a stav FPS/prehrávania mal pretekanie vlákien. Aktualizácie stavu sú teraz atómové a spustenie prehrávania už nebliká načerveno.</translation></message><message><source>LNG_00693</source><translation>Nižšie využitie procesora pri nečinnosti v živom náhľade: Predtým skrytý starý simulovaný prehrávač tikal pri frekvencii 25 Hz na každej dlaždici fotoaparátu. Teraz sa načíta iba vtedy, keď je explicitne povolený, a zastaví svoj časovač, keď je skrytý.</translation></message><message><source>LNG_00694</source><translation>Opravy Flatpak &amp; RPM Linux: Opravené cesty vyhľadávania knižníc (INSTALL_RPATH) pre Hikvision SDK v balíkoch Flatpak a RPM a pribalený FFmpeg 9.1 do Flatpak pre prehrávanie H.265 (HEVC) a autentifikáciu SHA-256 RTSP Digest.</translation></message><message><source>LNG_00695</source><translation>Automaticky kontrolovať aktualizácie</translation></message><message><source>LNG_00696</source><translation>Skontrolujte aktualizácie</translation></message><message><source>LNG_00697</source><translation>Kontrolujú sa aktualizácie...</translation></message><message><source>LNG_00698</source><translation>Používate najnovšiu verziu.</translation></message><message><source>LNG_00699</source><translation>Nepodarilo sa skontrolovať aktualizácie.</translation></message><message><source>LNG_00700</source><translation>Stlmiť pulzujúci indikátor svietenia aktualizácie</translation></message><message><source>LNG_00701</source><translation>Importovať konfiguráciu — Pamäťové cesty</translation></message><message><source>LNG_00702</source><translation>Vyberte, kam sa majú v tomto počítači ukladať snímky a exportované videá:</translation></message><message><source>LNG_00703</source><translation>Priečinok Snímky (obrázky):</translation></message><message><source>LNG_00704</source><translation>Priečinok nahrávok (videá):</translation></message><message><source>LNG_00705</source><translation>Prehliadať...</translation></message><message><source>LNG_00706</source><translation>Udržujte aktuálny</translation></message><message><source>LNG_00707</source><translation>Predvolené nastavenia systému</translation></message><message><source>LNG_00708</source><translation>V importovanom súbore: %1 (upravené pre tento systém)</translation></message><message><source>LNG_00709</source><translation>V importovanom súbore: %1</translation></message><message><source>LNG_00710</source><translation>Importovať</translation></message><message><source>LNG_00711</source><translation>Zrušiť</translation></message><message><source>LNG_00712</source><translation>Vylepšené upozornenia na aktualizácie: Kontroly aktualizácií teraz používajú statický súbor vydania version.json (so starou podporou rozhrania API) a spúšťajú sa každých 12 hodín v hlavnom okne so zeleným pulzujúcim svetlom na tlačidle Možnosti a hornom okraji, plus nastavenia na manuálnu kontrolu, prepínanie automatických kontrol alebo stlmenie žiary.</translation></message><message><source>LNG_00713</source><translation>Vizuálne vylepšenia hornej lišty: Prepracované tlačidlo Archivovať s moderným tmavým štýlom a ikonou prehrávania histórie videa a nahradený výkričníkom na indikátore chyby NVR väčším plochým výstražným trojuholníkom SVG.</translation></message><message><source>LNG_00714</source><translation>Potvrdenie cesty úložiska pri importe konfigurácie: Importovanie konfiguračného súboru teraz otvorí modálne dialógové okno na potvrdenie alebo výber priečinkov snímky a videa, pričom sa automaticky zistia nekompatibilné cesty z iného operačného systému, používateľského účtu alebo chýbajúcej jednotky.</translation></message><message><source>LNG_00715</source><translation>Čistenie panela možností: Premenoval sa interný modul SideBar na OptionsPanel, odstránili sa zvyšky starého bočného panela a aktualizoval sa popis možností, pričom existujúce používateľské nastavenia boli plne kompatibilné.</translation></message><message><source>LNG_00716</source><translation>NixOS / Nix Flakes &amp; KVision VMS Branding: Pridaná overená podpora Nix Flakes pre NixOS (x86_64-linux) a obnovená značka aplikácií orientovaných na používateľa do KVision VMS.</translation></message><message><source>LNG_00717</source><translation>Izolovaný demo režim (--demo): Spustite KVision so vzorovými internetovými kamerami, predkonfigurovanými rozloženiami, miniatúrami a prehrávaním archívu v dočasnej konfigurácii bez toho, aby ste sa dotkli miestnych nastavení.</translation></message><message><source>LNG_00718</source><translation>Pripravenosť Flatpak a Flathub: Aktualizované prostredie KDE na 5.15-25.08, pridané metadáta AppStream a manifest Flathub, prepnutie na záložnú verziu x11 a v CMake dodržané -DBUILD_TESTING=OFF.</translation></message><message><source>LNG_00719</source><translation>Konzistencia cesty miniatúr: Pomocné okná teraz konzistentne rozlišujú miniatúry kamier z aktívneho konfiguračného adresára (-c / --demo).</translation></message><message><source>LNG_00720</source><translation>Oprava výberu ukončenia celej obrazovky: Zabránilo sa náhodnému výberu viacerých kamier pri ukončení zobrazenia na celú obrazovku dvojitým kliknutím, pričom klávesy Shift+kliknutie, Shift+šípka a výber rozsahu mriežky fungovali normálne.</translation></message><message><source>LNG_00721</source><translation>Živé zobrazenie Drag &amp; Drop: Presuňte ľubovoľnú dlaždicu kamery do iného slotu, aby ste vymenili pozície, alebo pustite kamery priamo z okien Recorder a Camera Search.</translation></message><message><source>LNG_00722</source><translation>Archivácia Drag &amp; Drop: Presuňte kamery z bočného panela archívu do ľubovoľného slotu hráča alebo ťahaním medzi slotmi vymeňte a preusporiadajte pohľady.</translation></message><message><source>LNG_00723</source><translation>Plynulejšie prehrávanie viacerých kamier: Pridaním novej kamery do mriežky prehrávania archívu sa už neprerušia ani nenačítajú kamery, ktoré sa už prehrávajú.</translation></message><message><source>LNG_00724</source><translation>Oprava spustenia prehrávania: Vyriešený problém, pri ktorom sa niektoré záznamy z kamier Hikvision mohli zaseknúť pri načítaní v okne Prehrávanie archívu.</translation></message><message><source>LNG_00726</source><translation>Upozornenie na chybu prihlásenia do archívu: Keď prihlásenie SDK do rekordéra zlyhá alebo sa nedajú načítať podrobnosti o nahrávaní, prehrávač archívu teraz zobrazí jasné varovné hlásenie.</translation></message><message><source>LNG_00735</source><translation>Jazyk</translation></message><message><source>LNG_00740</source><translation>Klasické značky časovej osi detekcie pohybu: Pridaná tenká neónovo-žltá čiara nad záznamovými pruhmi v archívnom prehrávaní a rýchlom prehrávaní pre všetky režimy nahrávania Hikvision NVR s rýchlou predbežnou kontrolou kanálov a tlačidlom na prepínanie časovej osi.</translation></message><message><source>LNG_00741</source><translation>Archivácia odznakov na bočnom paneli: Na dlaždiciach fotoaparátu sa teraz zobrazuje žltý odznak pohybu, keď je aktívna klasická detekcia pohybu, a na skladacích hlavičkách záznamníka sa zobrazuje odznak s najskorším dátumom záznamu pri umiestnení kurzora myši.</translation></message><message><source>LNG_00742</source><translation>Farebné kódovanie viacerých kamier a body kalendára: Zobrazovacie oblasti načítaného archívu používajú farebné okraje s veľkosťou 1 pixel, ktoré sa zhodujú s pruhmi časovej osi, kalendár zobrazuje farebné bodky na kameru pre dni so záznamami a hlavička kalendára zobrazuje vek uchovávania každej kamery.</translation></message><message><source>LNG_00743</source><translation>Prepracované dialógové okno sťahovania nahrávania: Prebudované exportné okno so zjednotenými tmavými zaoblenými sekciami, rýchlymi predvoľbami trvania (+15 m, +30 m, +1 h, +2 h), odznakom živého trvania, zarovnanými poľami cesty a konzistentnými tlačidlami.</translation></message><message><source>LNG_00744</source><translation>Rýchlejšie načítanie časovej osi a polnočné posúvanie: Zrýchlené mesačné načítanie kalendára a segmentov (ISAPI dailyDistribution, SDK MRD, rýchle vyhľadávanie) a opravené posúvanie viacerých kamier cez polnoc (00:00) s plynulými aktualizáciami.</translation></message><message><source>LNG_00745</source><translation>Quick Playback Close Highlight: Pridané vysoko kontrastné červené zvýraznenie k tlačidlu Quick Playback Close, takže zostane jasne viditeľné pri tmavých alebo jasných scénach videa.</translation></message><message><source>LNG_00746</source><translation>Výrazné jazykové nastavenia a záložná angličtina: Presunutý volič jazyka do vlastnej sekcie najvyššej úrovne v nastaveniach používateľského rozhrania, vylepšená detekcia jazyka operačného systému a pridaná trvalá záložná angličtina pre jednotlivé klávesy.</translation></message><message><source>LNG_00747</source><translation>Oprava nedávnych záznamov rýchleho prehrávania: Rozšírilo sa okno vyhľadávania záznamu rýchleho prehrávania (-6 h až +2 h), takže NVR Hikvision vždy vrátia aktívne viachodinové nepretržité záznamy a automaticky zarovnajú prehrávanie, aj keď hodiny NVR zaostávajú za počítačom.</translation></message><message><source>LNG_00748</source><translation>Oprava vyhľadávania ISAPI v miestnom časovom pásme: Časové pečiatky nahrávania a vyhľadávania pohybu Hikvision ISAPI sa zmenili z UTC na miestny čas nástenných hodín, aby sa zhodovala sémantika NVR vo všetkých časových pásmach.</translation></message><message><source>LNG_00749</source><translation>Automatická kompenzácia posunu hodín NVR: Automaticky deteguje posun hodín každého rekordéra (SDK/ISAPI), takže pruhy časovej osi nahrávania a pohybu v rýchlom prehrávaní a archíve sa prispôsobujú aktuálnemu času počítača, zatiaľ čo prehrávanie vyhľadáva a sťahuje prekladajú časové pečiatky späť do hodín NVR.</translation></message><message><source>LNG_00750</source><translation>Nastavenie posunu spustenia rýchleho prehrávania: Rýchle prehrávanie teraz rešpektuje nakonfigurovanú možnosť „Spustiť prehrávanie späť o sekundy“ (pripevnené na 30-minútové okno pruhu) namiesto použitia pevne zakódovaného 60-sekundového posunu.</translation></message><message><source>LNG_00752</source><translation>Pozastavenie živého zobrazenia veľkých mriežok, keď je otvorené prehrávanie archívu</translation></message><message><source>LNG_00753</source><translation>Minimálny počet aktívnych kamier v mriežke</translation></message><message><source>LNG_00755</source><translation>Ťahanie prehrávacej hlavy archívu na časovej osi a skok času HH:mm: Presuňte červenú hlavu prehrávania priamo na časovú os archívu (s vodorovným kurzorom na zmenu veľkosti a prekrížením o polnoci) alebo zadajte čas HH:mm na paneli nástrojov, aby ste okamžite preskočili.</translation></message><message><source>LNG_00756</source><translation>Pozastavenie živého náhľadu pre veľké mriežky počas prehrávania archívu: Pridaná možnosť Všeobecné nastavenia (s konfigurovateľným prahom aktívnej kamery 1-64, predvolená hodnota 24), ktorá pozastaví živé prenosy kamier a zobrazí prekrytie pozastavenia, keď je otvorené prehrávanie archívu.</translation></message><message><source>LNG_00757</source><translation>Rýchlejšie dekódovanie archívu a nižšie využitie procesora pri nečinnosti: Konverzia prepínaného archívu YV12-na-BGRA na libswscale akcelerovanú SIMD, predhriaty PlayM4 počas inicializácie SDK a skrátené dopytovanie systémových štatistík pri nečinnosti z 1 s na 10 s.</translation></message><message><source>LNG_00758</source><translation>Ochrana časového limitu počiatočného hľadania archívu: Pridaný 6-sekundový záložný časovač, takže počiatočné zarovnanie prehrávania archívu sa nezastaví, keď sa odpoveď posunu hodín NVR oneskorí alebo stratí.</translation></message><message><source>LNG_00759</source><translation>Zjednodušená čínština Windows Installer: Pridaná podpora zjednodušenej čínštiny (ChineseSimplified.isl) do inštalačného programu Windows Inno Setup.</translation></message><message><source>LNG_00768</source><translation>Zakázať neaktívne kanály NVR/DVR (č. 18): Pridané ovládacie prvky pre jednotlivé kanály a hromadné zapnutie/vypnutie v okne Záznamové kamery. Deaktivované kanály zostanú skryté pred prehrávaním archívu (preskočenie uchovávania a skenovania pohybu), vyhľadávaním fotoaparátom, generovaním miniatúr a prednastavenými mriežkami NVR.</translation></message><message><source>LNG_00769</source><translation>Rýchlejšia konverzia farebného priestoru archívu: Prekonfigurujte detaily farebného priestoru libswscale len vtedy, keď sa zmenia rozmery SwsContext alebo videa, namiesto toho, aby ste to opakovali na každej snímke.</translation></message><message><source>LNG_00770</source><translation>Čisté vypnutie vlákna Hikvision SDK na pozadí: Nahradené oddelené iniciačné vlákno SDK pripojiteľným vláknom spojeným v ~HikvisionManager() a nadradeným HikvisionManager k QApplication.</translation></message><message><source>LNG_00777</source><translation>Ovládanie PTZ Pan / Tilt / Zoom (#19): Pridané úplné ovládanie PTZ Hikvision (8 smerov, rýchlosť 1-7, optický zoom) s citlivým, presúvateľným D-padom na obrazovke (dvojitým kliknutím resetujete) a bezpečným zastavením pohybu.</translation></message><message><source>LNG_00778</source><translation>Opravy PTZ klávesnice a zaostrenia: Ovládajte PTZ pomocou kláves so šípkami na celej obrazovke, v zobrazení 1x1 alebo vždy, keď je otvorený panel PTZ (Esc ho zatvorí), použite jednotný +/- optický zoom (s záložným nastavením pre fotoaparáty so zoomom) a vychutnajte si vylepšené zachovanie zaostrenia klávesnice.</translation></message><message><source>LNG_00779</source><translation>Automatická detekcia PTZ a prepínače podľa rekordéra/kamery: Automaticky zisťuje možnosti PTZ na porte HTTP a skryje ovládacie prvky na kanáloch bez PTZ, s rýchlymi prepínačmi vypnutia PTZ v nastaveniach rekordéra a kamerách rekordéra plus zväčšené dlaždice kamier a pevné pomery strán ikon.</translation></message><message><source>LNG_00780</source><translation>Demo režim Virtuálne PTZ (--demo): Pridaná interaktívna virtuálna simulácia otáčania, nakláňania, uhlopriečky, rýchlosti a priblíženia so živým odčítaním telemetrie cez 6 vonkajších demo kanálov.</translation></message><message><source>LNG_00781</source><translation>Tlačidlo zatvorenia podložky PTZ: Pridané tlačidlo zatvorenia (x) v pravom hornom rohu podložky PTZ na obrazovke, ktoré odráža rukoväť ťahania. Zastaví akýkoľvek pohyb, skryje podložku a vráti zameranie klávesnice do výrezu.</translation></message><message><source>LNG_00785</source><translation>Video fit</translation></message><message><source>LNG_00786</source><translation>Vyplniť (orezať)</translation></message><message><source>LNG_00787</source><translation>Fit (tyče)</translation></message><message><source>LNG_00788</source><translation>Natiahnuť</translation></message><message><source>LNG_00789</source><translation>Riadi, ako sa prispôsobia dlaždice živého fotoaparátu, keď sa pomer strán fotoaparátu líši od dlaždice. Vyplňte okraje orezania bez skreslenia; Fit zobrazuje celý obrázok s čiernymi pruhmi; Stretch vyplní dlaždicu natiahnutím obrázka.</translation></message><message><source>LNG_00790</source><translation>Kamera stanica</translation></message><message><source>LNG_00791</source><translation>Zabráňte spánku počítača, keď je otvorený KVision</translation></message><message><source>LNG_00792</source><translation>Zabráňte vypínaniu obrazovky a šetriča obrazovky, keď je otvorený KVision</translation></message><message><source>LNG_00793</source><translation>Keď sa prihlásim, spustím KVision celú obrazovku</translation></message><message><source>LNG_00794</source><translation>Automaticky spustí KVision v režime celej obrazovky po prihlásení používateľa.</translation></message><message><source>LNG_00808</source><translation>Dočasný priečinok na sťahovanie</translation></message><message><source>LNG_00809</source><translation>Predvolené (cieľový priečinok)</translation></message><message><source>LNG_00810</source><translation>Vlastné</translation></message><message><source>LNG_00811</source><translation>Vyberte priečinok dočasného sťahovania</translation></message><message><source>LNG_00812</source><translation>Ukladá prechodné súbory .pspart počas sťahovania (vrátane dešifrovania za chodu). Pri exporte na USB disky, sieťové zdieľania alebo cloudové synchronizované priečinky zvoľte rýchly lokálny SSD/NVMe.</translation></message><message><source>LNG_00814</source><translation>Povoliť zmenu pomeru strán výrezu</translation></message><message><source>LNG_00827</source><translation>Resetovať výrezy</translation></message><message><source>LNG_00828</source><translation>Obnoviť manuálne prepísané nastavenia pomeru strán vo všetkých výrezoch vo všetkých rozloženiach (%1)? Nastavenia jednotlivých kamier v možnostiach rekordéra zostanú nezmenené.</translation></message><message><source>LNG_00829</source><translation>Žiadne výrezy momentálne nemajú manuálne prepísanie pomeru strán.</translation></message><message><source>LNG_00831</source><translation>Ovládacie prvky prispôsobenia videa / pomeru strán (Zachovať pomer strán, Vyplniť / Orezať, Natiahnuť) globálne, pre každú kameru (s hromadným výberom) a pre výrez pomocou ponuky pravým tlačidlom myši a nástrojov rozloženia a mriežky, plus akcia Resetovať výrezy chránená potvrdením</translation></message><message><source>LNG_00832</source><translation>Možnosti Ponechať systém v bdelom stave a Zabrániť vypínaniu obrazovky vo Všeobecných nastaveniach (v predvolenom nastavení povolené, Windows a Linux/Flatpak), plus automatické spustenie pri prihlásení a spustenie v režime celej obrazovky</translation></message><message><source>LNG_00833</source><translation>Podpora šifrovaného streamu Hikvision (BETA) prostredníctvom šifrovacieho kľúča streamu (streamKey) v nastaveniach rekordéra pre živé zobrazenie, prehrávanie archívu, miniatúry kamier a sťahovanie dešifrovaných nahrávok MP4 za behu (nešifrované rekordéry zostávajú nezmenené)</translation></message><message><source>LNG_00834</source><translation>Možnosť vlastného dočasného priečinka (Predvolené / Vlastné) na zaznamenávanie stiahnutých súborov s automatickým vrátením plus jedným kliknutím na akciu Obnoviť zobrazenie NVR v nastaveniach rekordéra</translation></message><message><source>LNG_00835</source><translation>Prepracované okno Nástroje rozloženia a mriežky so správnou veľkosťou/rolovaním, aktívnym odznakom rozloženia, rozdelením vybranej bunky a podporou pomocného okna; Zatvorte klávesom Esc v nastaveniach, kamerách s rekordérom a nástrojoch rozloženia a mriežky; farebné akčné ikony a pevná dlaždica fotoaparátu blikajú</translation></message><message><source>LNG_00836</source><translation>Izolované knižnice Hikvision SDK OpenSSL 1.1 v súkromnom adresári hik-openssl/ v systéme Linux, aby sa predišlo konfliktom TLS, vylepšené dekódovanie miniatúr RTSP s automatickým zálohovaním sub-streamu a pevná viditeľnosť rozloženia NVR vo filtri No group a &gt;256-kanálovom indexovaní SDK</translation></message><message><source>LNG_00837</source><translation>Dekódovanie videa (GPU / CPU)</translation></message><message><source>LNG_00838</source><translation>Iba CPU (predvolené)</translation></message><message><source>LNG_00839</source><translation>Auto (GPU)</translation></message><message><source>LNG_00840</source><translation>Maximálny počet kamier na dekódovanie GPU</translation></message><message><source>LNG_00841</source><translation>Povoliť dekódovanie GPU v pomocných oknách</translation></message><message><source>LNG_00842</source><translation>Grafické karty: %1</translation></message><message><source>LNG_00843</source><translation>Nezistené</translation></message><message><source>LNG_00844</source><translation>Kontroluje sa hardvérový dekodér...</translation></message><message><source>LNG_00845</source><translation>Hardvérový dekodér: %1</translation></message><message><source>LNG_00846</source><translation>Nie je k dispozícii žiadny hardvérový dekodér (pomocou CPU)</translation></message><message><source>LNG_00847</source><translation>Aktívne sloty GPU: %1 / %2</translation></message><message><source>LNG_00848</source><translation>Živé dekódovanie: GPU</translation></message><message><source>LNG_00849</source><translation>Živé dekódovanie: CPU</translation></message><message><source>LNG_00850</source><translation>Živé dekódovanie: Zmiešané (GPU + CPU)</translation></message><message><source>LNG_00851</source><translation>Živé dekódovanie: Nečinné</translation></message><message><source>LNG_00852</source><translation>Sonda GPU zlyhala alebo vypršal časový limit – dekódovanie GPU je v tejto relácii z bezpečnostných dôvodov vypnuté.</translation></message><message><source>LNG_00853</source><translation>Upozornenie: Hardvérové ​​dekódovanie zvyšuje využitie VRAM na veľkých mriežkach kamier a viacerých oknách. Ak si všimnete čierne dlaždice, artefakty alebo nestabilitu, znížte limit fotoaparátu GPU alebo prepnite späť na CPU.</translation></message><message><source>LNG_00854</source><translation>O dekódovaní videa GPU / CPU</translation></message><message><source>LNG_00855</source><translation>Ako to funguje:
+        <message>
+            <source>LNG_00540</source>
+            <translation>Zjednodušené interné URI: Vyčistené interné adresy hikvision:// odstránením nepotrebných portov a prihlasovacích údajov.</translation>
+        </message>
+        <message>
+            <source>LNG_00541</source>
+            <translation>Spracovanie vlastných portov: Opravené vyhľadávanie záznamov HTTP ISAPI na vlastných portoch.</translation>
+        </message>
+        <message>
+            <source>LNG_00542</source>
+            <translation>Migrácia URI: Pridaná automatická migrácia pri štarte na vyčistenie starých adries hikvision://, čím sa odstránia údaje a porty z rozhrania.</translation>
+        </message>
+        <message>
+            <source>LNG_00543</source>
+            <translation>Diagnostické protokoly: Pridaná možnosť v nastaveniach zapisovať podrobné diagnostické protokoly FFmpeg a QML do súboru kvision_diagnostic.log.</translation>
+        </message>
+        <message>
+            <source>LNG_00544</source>
+            <translation>Oprava živého vysielania na vlastných portoch: Opravené streamovanie živého videa pri použití vlastných portov HTTP/RTSP, pridaná reaktívna aktualizácia zobrazení a kódovanie prihlasovacích údajov v URL.</translation>
+        </message>
+        <message>
+            <source>LNG_00545</source>
+            <translation>Architektúra zisťovania ISAPI: Prepracované zisťovanie kamier na nezávislé skenovanie IP Proxy, analógových a streamovacích kanálov s automatickým vyjednávaním Digest/Basic.</translation>
+        </message>
+        <message>
+            <source>LNG_00546</source>
+            <translation>Hlásenie pamäte v konzole: Zaznamenáva presné množstvo pamäte RAM vrátenej jadru systému po každom periodickom uvoľnení pamäte.</translation>
+        </message>
+        <message>
+            <source>LNG_00547</source>
+            <translation>Prepracovanie čínskej (zh_CN) lokalizácie: Všetky texty rozhrania v čínštine boli prepísané s použitím odbornej terminológie kamerových systémov (PR #6 od @kunxiang1).</translation>
+        </message>
+        <message>
+            <source>LNG_00548</source>
+            <translation>Inštalátor pre Ubuntu/Debian a riešenie problémov: Pridaný automatický inštalačný skript (tools/install_ubuntu.sh) a sprievodca riešením problémov RTSP/QtMultimedia vo všetkých 22 príručkách.</translation>
+        </message>
+        <message>
+            <source>LNG_00549</source>
+            <translation>Generovať úplné diagnostické protokoly (vyžaduje reštart)</translation>
+        </message>
+        <message>
+            <source>LNG_00550</source>
+            <translation>Opravy stability a streamov: Automatické prepnutie na softvérové dekódovanie pri zlyhaní hardvérovej akcelerácie, opravené prepínanie Auto/Sub streamu pre kanály hikvision:// bez sekundárnej URL, lokalizovaná voľba diagnostických protokolov, zachované kritické chyby spustenia QML na stderr a explicitné typovanie deletera AVDictionary v C++17.</translation>
+        </message>
+        <message>
+            <source>LNG_00551</source>
+            <translation>Import a export</translation>
+        </message>
+        <message>
+            <source>LNG_00552</source>
+            <translation>Bezproblémovo zálohujte a prenášajte svoje rekordéry, rozloženia kamier a nastavenia aplikácií medzi systémami Linux a Windows.</translation>
+        </message>
+        <message>
+            <source>LNG_00553</source>
+            <translation>Exportovať konfiguráciu</translation>
+        </message>
+        <message>
+            <source>LNG_00554</source>
+            <translation>Uložte aktuálne nastavenia (rekordéry, rozloženie kamier, preferencie) do konfiguračného súboru kompatibilného s Linuxom aj Windowsom.</translation>
+        </message>
+        <message>
+            <source>LNG_00555</source>
+            <translation>Exportovať nastavenia do súboru...</translation>
+        </message>
+        <message>
+            <source>LNG_00556</source>
+            <translation>Importovať konfiguráciu</translation>
+        </message>
+        <message>
+            <source>LNG_00557</source>
+            <translation>Načítať nastavenia z konfiguračného súboru (.conf / .ini). Cesty na snímanie snímok a videa sa automaticky prispôsobujú aktuálnemu operačnému systému.</translation>
+        </message>
+        <message>
+            <source>LNG_00558</source>
+            <translation>Importovať nastavenia zo súboru...</translation>
+        </message>
+        <message>
+            <source>LNG_00559</source>
+            <translation>Aktívny konfiguračný súbor</translation>
+        </message>
+        <message>
+            <source>LNG_00560</source>
+            <translation>Otvorte konfiguračný priečinok</translation>
+        </message>
+        <message>
+            <source>LNG_00561</source>
+            <translation>Nastavenia boli úspešne exportované do: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00562</source>
+            <translation>Nastavenia boli úspešne importované z: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00563</source>
+            <translation>Pri čítaní alebo zápise konfiguračného súboru sa vyskytla chyba.</translation>
+        </message>
+        <message>
+            <source>LNG_00564</source>
+            <translation>Pridaná podpora pre vytváranie aplikácie pre 64-bitový Windows (PR #7, @kunxiang1). Nová karta import a export konfigurácie prenáša konfiguračné súbory medzi Linuxom a Windowsom a automaticky upravuje cesty (.conf / .ini). V systéme Windows je konfigurácia uložená vo formáte INI (%APPDATA%\KVision\KVision.ini). Opravená úvodná lomka v cestách k priečinkom snímky a videa v systéme Windows.</translation>
+        </message>
+        <message>
+            <source>LNG_00565</source>
+            <translation>Oprava sťahovania a konverzie archívu: Vyriešené zlyhávanie prevodu .pspart na .mp4 vo Windows pribalením ffmpeg.exe, 3-úrovňovou konverziou (ffmpeg CLI s AAC, opakovanie bez zvuku -an a interný remuxer libavformat), priamym čítaním veľkosti súboru NTFS a čistým dokončením pred vypršaním limitu SDK.</translation>
+        </message>
+        <message>
+            <source>LNG_00566</source>
+            <translation>Oprava prehliadania priečinka snímok: Opravené tlačidlo „Prehľadávať“ v dialógu rýchlej snímky (SnapshotSavedDialog) a v oknách sťahovania/nastavení vo Windows pomocou Context.openLocalFolder() s podporou explorer.exe.</translation>
+        </message>
+        <message>
+            <source>LNG_00567</source>
+            <translation>Ikona programu pre Windows (.exe) a vizuálne úpravy: Vložená ikona (kvision.ico) a metadáta verzie (kvision.rc) priamo do súboru kvision.exe a vylepšený tmavý motív Compact pre zaškrtávacie políčka CheckBox.</translation>
+        </message>
+        <message>
+            <source>LNG_00568</source>
+            <translation>Oprava panelu systémových štatistík vo Windows: pridané natívne meranie využitia CPU a RAM (Win32 API), detekcia podriadených procesov cez Toolhelp32, sledovanie GPU a VRAM cez nvml.dll a univerzálne počítadlá Windows PDH (NVIDIA, AMD, Intel) a stabilizované 1-sekundové vzorkovanie siete (Mbps).</translation>
+        </message>
+        <message>
+            <source>LNG_00582</source>
+            <translation>Režim „Vzdialený rekordér (WAN / NAT)“ a kontrola portov: Pridaný vstavaný tester TCP portov (SDK, RTSP, HTTP) a profil optimalizácie WAN/NAT pre rekordér (rozšírené vyrovnávacie pamäte a časové limity FFmpeg, automatické TCP, tok Sub v mriežke s prepnutím na Main pri zväčšení, postupné spúšťanie kamier a exponenciálny opätovný pokus o pripojenie) vrátane OSD hlásenia pri nedostupnom porte RTSP.</translation>
+        </message>
+        <message>
+            <source>LNG_00583</source>
+            <translation>Opravy detekcie kamier a vzdialeného streamovania (Issue #9): Opravená detekcia analógových (BNC/koax) a IP kanálov na hybridných DVR a NVR pri zatvorenom porte HTTP (presné mapovanie kanálov RTSP, načítanie OSD názvov cez SDK a záložné vyhľadávanie časovej osi archívu cez SDK NET_DVR_FindFile_V40), nahradený externý curl natívnou sieťou Qt, vyriešená kompatibilita timeout/stimeout medzi FFmpeg 4.x a 5.0+, pridaný MakeKeyFrameSub a opravený automatický prechod zo Sub na Main.</translation>
+        </message>
+        <message>
+            <source>LNG_00584</source>
+            <translation>Parametre FFmpeg sú spravované automaticky režimom „Vzdialený rekordér (WAN / NAT)“.</translation>
+        </message>
+        <message>
+            <source>LNG_00587</source>
+            <translation>Výška aktivačnej zóny hornej lišty (px)</translation>
+        </message>
+        <message>
+            <source>LNG_00585</source>
+            <translation>Dynamické zalamovanie pohľadov v hornej lište: Horná lišta bola prepracovaná tak, aby sa tlačidlá pohľadov a rekordérov dynamicky zalamovali do viacerých riadkov (Flow) podľa šírky okna a dĺžky názvov, so zvislou hranou, jednotným zaoblením rohov len pod sekciou pohľadov a sledovaním kurzora na úrovni okna.</translation>
+        </message>
+        <message>
+            <source>LNG_00586</source>
+            <translation>Vysokokontrastné zvislé posuvníky: Pridaný výrazný zvislý posuvník do zoznamu rekordérov v dialógu stavu NVR a opravené umiestnenie aj viditeľnosť zvislých posuvníkov na všetkých kartách nastavení v bočnom paneli s výrazným orámovaním a azúrovým zvýraznením.</translation>
+        </message>
+        <message>
+            <source>LNG_00590</source>
+            <translation>Doba zotrvania horného pruhu (ms)</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Povoliť zlúčenie a rozdelenie výrezov</translation>
+        </message>
+        <message>
+            <source>LNG_00595</source>
+            <translation>Rozšírenie mriežky hornej lišty a ladenie s automatickým skrytím: Nahradený prepínač uzamknutia mriežky kompaktným expandérom v tvare šípky s popismi dynamického uzamknutia/odomknutia, usporiadanými tlačidlami veľkosti mriežky v matici 3x3 vo vnútri 4-riadkového výčnelku s tlačidlom možností v rade 1, vpravo zarovnanými tlačidlami prednastaveného zobrazenia a pridanými nastaviteľnými výškami spúšťacej zóny horného pruhu (px) a predvoleným oneskorením na hornej lište 50 synchronizovaných okien.</translation>
+        </message>
+        <message>
+            <source>LNG_00596</source>
+            <translation>Trvalé zlúčené výrezy a zlúčenie/rozdelenie kontextovej ponuky: Zachované rozpätia zlúčených výrezov (savedColumnSpan/savedRowSpan) pri prepínaní medzi väčšími a menšími mriežkami (napr. 4x4 -&gt; 2x2 -&gt; 4x4), opravená chyba pri prideľovaní zmeny veľkosti v kontextovej ponuke ViewportsLayoutyan+2 pridaná podpora ergonomického rozloženia pravého tlačidla cx2 ukážka a ukotvenie inteligentného okraja) a rozdelenie jedným kliknutím, plus prepínač Nastavenia na jeho aktiváciu/deaktiváciu.</translation>
+        </message>
+        <message>
+            <source>LNG_00597</source>
+            <translation>Kontexty lokalizácie a automatizácia vydávania značiek: Inovovaný translate_ts.py na automatické umiestňovanie prekladových kľúčov do ich presných kontextov QML, premiestnenie nedávnych kľúčov (LNG_00585–LNG_00594) vo všetkých 23 jazykoch a zjednotené pracovné postupy pri vydávaní značiek, takže vydania v* čakajú na Debian/Ubuntu, AppImage a Windows, aby sa všetky aktíva vytvorili a publikovali atomicky.</translation>
+        </message>
+        <message>
+            <source>LNG_00598</source>
+            <translation>Okamžitá oprava pretrvávania nastavení: Vyriešený konflikt medzi nastaveniami QML (časovač 500 ms) a opätovným načítaním sledovača konfiguračného súboru, ktorý by mohol vrátiť možnosť „Zakázať animáciu priblíženia výrezu“ a ďalšie možnosti začiarkavacieho políčka späť do predchádzajúceho stavu disku; ponechal všetky začiarkavacie políčka na bočnom paneli a okamžite uzamkol veľkosť mriežky prostredníctvom Context.writeSetting(), obnovil reaktívne väzby CheckBox a vyprázdnil nastavenia pri ukončení aplikácie.</translation>
+        </message>
+        <message>
+            <source>LNG_00599</source>
+            <translation>Ruská lokalizácia (PR #10): Pridaný ruský prekladový katalóg používateľského rozhrania (Русский (ИИ)) prispel do PR #10 od @demon-5656, zaregistroval ho v Context, SideBar a translate_ts.py a preložil všetkých 30 novších post-PR reťazcov (LNG_00569–LNG_00598).</translation>
+        </message>
+        <message>
+            <source>LNG_00600</source>
+            <translation>Skupiny rozloženia</translation>
+        </message>
+        <message>
+            <source>LNG_00621</source>
+            <translation>Priehľadnosť pozadia hornej lišty</translation>
+        </message>
+        <message>
+            <source>LNG_00622</source>
+            <translation>0 % = nepriehľadné pozadie, 100 % = úplne priehľadné</translation>
+        </message>
+        <message>
+            <source>LNG_00635</source>
+            <translation>Zobraziť skupiny a zbaliteľné polia horného panela: Pridaná karta Skupiny rozloženia na zoskupenie vlastných zobrazení, zobrazení NVR a mriežok NVR do orámovaných dokovacích boxov s ikonou siete, trvalé prázdne skupiny až do odstránenia, aktívne zobrazené titulky na tlačidlách zbalených skupín, prepínanie špendlíkov na titulnom paneli synchronizované s „Predvolene zbalené“, automatické zbalenie pri kliknutí na horný riadok alebo opustení/zalomenie.</translation>
+        </message>
+        <message>
+            <source>LNG_00636</source>
+            <translation>Zmena poradia presúvaním myšou bez prerušenia streamu: Pridané zmeny poradia presúvaním naživo v rámci predvolieb a skupín rozloženia (hlavná sekvencia v hornej lište, poradie skupín a členovia skupiny) plus prepínač „Zobraziť aj ako nezoskupené“ pri zachovaní čistého chodu aktívnych streamov z kamier a synchronizácie medzi pomocnými oknami.</translation>
+        </message>
+        <message>
+            <source>LNG_00637</source>
+            <translation>Priehľadnosť hornej lišty a nastavenia / Zoznam kamier NVR UI Polish: Pridaný živý posúvač priehľadnosti pozadia hornej lišty (0 % – 100 %) synchronizovaný medzi oknami, priama akcia „Uložiť zmeny“ v úprave NVR bez povinného opätovného objavovania, zjednotené polomery rohov na všetkých kartách Nastavenia a okno so zoznamom kamier NVR (vrátane tlačidiel dlaždíc a generátora miniatúr), ikona hlavičky vektorovej dokumentácie a záznamov skupiny záznamov NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00638</source>
+            <translation>Overenie zdrojov a stability: Auditované cesty rozbalenia/zbalenia dynamickej skupiny, zmeny poradia zobrazenia a úprav NVR, aby sa zabezpečilo správne zoskupenie hráčov a nulový nárast pamäte.</translation>
+        </message>
+        <message>
+            <source>LNG_00641</source>
+            <translation>Oprava obnovy zobrazenia pri spustení a skrytých zobrazení: Vždy obnoví posledné aktívne zobrazenie pri spustení bez prepísania uloženého výberu, prísne bráni aktivácii alebo navrhovaniu skrytých zobrazení (späť na prvé viditeľné zobrazenie alebo žiadne, ak sú všetky skryté) a prepne na vytváranie verzií opráv (v2.7.10).</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>V kontextovej ponuke povoľte možnosť „Pridať fotoaparát“.</translation>
+        </message>
+        <message>
+            <source>LNG_00649</source>
+            <translation>Zmena poradia NVR rekordéra presúvaním myšou, pridanie kontextovej ponuky kamery a dávkový výber rozloženia: Pridané animované preskupenie pre NVR rekordéry presúvaním myšou v nastaveniach so živým rozmiestnením rozmiestnenia, synchronizované s podponukou „Pridať kameru“ kliknutím pravým tlačidlom myši vo výreze. Pridaný viacnásobný výber mriežky kamery a dávkové pridávanie do aktívnych rozložení s prioritou prázdneho slotu, automatické generovanie miniatúr s odznakmi pokroku v reálnom čase, kaskádové vymazanie vymazania rekordéra a vyriešené preteky vytrvalosti nastavení NVR a vytváranie duplicitných rozložení.</translation>
+        </message>
+        <message>
+            <source>LNG_00650</source>
+            <translation>Zlyhanie pri spustení čistej inštalácie a oprava prenosnosti: Opravené zlyhanie rekurzie pri nekonečnej synchronizácii konfigurácie (SIGSEGV) na čerstvých inštaláciách bez existujúceho konfiguračného súboru odložením upozornení configFileChanged a pretrvávaním príznakov migrácie AV formátu pred zápisom možností a odstránením nepoužívanej závislosti libavdevice, takže KVision beží čisto na minimálnych distribúciách Linuxu a prostrediach AppjackImage bez libjack.Image</translation>
+        </message>
+        <message>
+            <source>LNG_00651</source>
+            <translation>AppImage: Opravené overenie RTSP SHA-256 Digest s Hikvision NVR (401 neautorizovaných)</translation>
+        </message>
+        <message>
+            <source>LNG_00652</source>
+            <translation>Opravené chýbajúce, zmiešané a nefunkčné zástupné položky prekladu vo všetkých 23 jazykových katalógoch</translation>
+        </message>
+        <message>
+            <source>LNG_00653</source>
+            <translation>Používateľské rozhranie</translation>
+        </message>
+        <message>
+            <source>LNG_00654</source>
+            <translation>Veľkosť písma informačného odznaku výrezu</translation>
+        </message>
+        <message>
+            <source>LNG_00666</source>
+            <translation>Pridané Rýchle vyhľadávanie fotoaparátom (Ctrl+F / Ctrl+S) z hornej lišty a kontextovej ponuky výrezu, ktoré zobrazuje miniatúry, priradené zobrazenia a akcie na zvýraznenie rozloženia, prehrávanie v archíve 1x1 alebo priradenie k vybranému výrezu.</translation>
+        </message>
+        <message>
+            <source>LNG_00667</source>
+            <translation>Pridaný výber farby do Rozloženia na prispôsobenie farby tlačidiel rozloženia na hornom paneli, v skupinách rozloženia a vo výsledkoch vyhľadávania fotoaparátu.</translation>
+        </message>
+        <message>
+            <source>LNG_00668</source>
+            <translation>Nastavenia Kontextovej ponuky a Používateľského rozhrania boli presunuté na vyhradenú podkartu Používateľské rozhranie v časti Nastavenia, pridaná veľkosť písma konfigurovateľnej informačnej značky Viewport (1 – 72 px) a zjednotené veľkosti písma štítkov možností.</translation>
+        </message>
+        <message>
+            <source>LNG_00669</source>
+            <translation>Aktualizovala sa horná lišta okna archívu, aby rešpektovala priehľadnosť pozadia, zmodernizovala sa zoznam archívnych kamier + tlačidlo a pridali sa ikony do všetkých položiek kontextového menu výrezu.</translation>
+        </message>
+        <message>
+            <source>LNG_00670</source>
+            <translation>Tieto zobrazenia majú obmedzenú funkčnosť a sú určené na pridávanie ľubovoľných kamier priamo cez ONVIF/RTSP alebo jednotlivé kanály ONVIF/RTSP z iných typov rekordérov.</translation>
+        </message>
+        <message>
+            <source>LNG_00671</source>
+            <translation>Tieto rozloženia sú predvolené mriežky z rekordérov Hikvision NVR.</translation>
+        </message>
+        <message>
+            <source>LNG_00672</source>
+            <translation>ODPORÚČAME</translation>
+        </message>
+        <message>
+            <source>LNG_00673</source>
+            <translation>Ide o používateľsky vytvorené zobrazenia zložené z dostupných nakonfigurovaných kamier z rôznych rekordérov NVR.</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Povoľte možnosť „Premenovať“.</translation>
+        </message>
+        <message>
+            <source>LNG_00679</source>
+            <translation>Premenovať kamery zo živého náhľadu: Pridaná možnosť Premenovať do ponuky po kliknutí pravým tlačidlom myši (pre kamery Hikvision) s prehľadným kontextovým dialógovým oknom a prepínačom v nastaveniach kontextovej ponuky.</translation>
+        </message>
+        <message>
+            <source>LNG_00680</source>
+            <translation>Jasnejšie možnosti vypnutej ponuky: Vylepšená ponuka po kliknutí pravým tlačidlom myši vo výreze, takže nedostupné možnosti zostanú jasne čitateľné v tlmenom sivom odtieni a zjednotené farby zvýraznenia pri umiestnení kurzora myši.</translation>
+        </message>
+        <message>
+            <source>LNG_00681</source>
+            <translation>Vylepšená organizácia rozloženia: Skupiny rozloženia boli presunuté na podkartu v časti Rozloženia a umiestnené rozloženia zobrazení NVR (zobrazenia mriežky) do hornej časti stránky Rozloženia.</translation>
+        </message>
+        <message>
+            <source>LNG_00682</source>
+            <translation>Preložený štítok počtu fotoaparátov: Lokalizoval štítok počtu fotoaparátov v podponuke Pridať fotoaparát vo všetkých podporovaných jazykoch.</translation>
+        </message>
+        <message>
+            <source>LNG_00683</source>
+            <translation>Konzistentné päty dialógov a adaptívne tlačidlá: Zjednotené lišty päty a adaptívne šírky tlačidiel v dialógoch Premenovať kameru, Nastavenia zobrazenia, Stav NVR a Uložená snímka, pridali názov rekordéra do Premenovať kameru a pred potvrdením urobili ukážku Obnoviť.</translation>
+        </message>
+        <message>
+            <source>LNG_00684</source>
+            <translation>Spoľahlivé ukladanie nastavení: Opravený problém, pri ktorom sa po zatvorení pomocných okien alebo aktualizácii mohli resetovať možnosti, ako je úplné zakázanie spracovania zvuku a zakázanie animácie priblíženia výrezu. Nastavenia zmenené v ktoromkoľvek okne teraz zostanú uložené a synchronizované.</translation>
+        </message>
+        <message>
+            <source>LNG_00685</source>
+            <translation>Stabilita generovania miniatúr: Opravené zlyhávanie (najmä v systéme Windows) pri generovaní miniatúr fotoaparátu, keď je na pozadí spustený živý náhľad.</translation>
+        </message>
+        <message>
+            <source>LNG_00686</source>
+            <translation>Vyčistiť spustenie aplikácie: Zabránilo tomu, aby sa okno Panela otvorilo prázdne pri spustení pred dokončením načítania hlavného okna po zlyhaní.</translation>
+        </message>
+        <message>
+            <source>LNG_00687</source>
+            <translation>Oprava zlyhania prehrávania archívu: V minulosti mohli poškodené alebo nezvyčajne veľké snímky z dekodéra NVR preplniť pamäť a zlyhať prehrávanie archívu. Teraz sú rozmery a veľkosti vyrovnávacej pamäte prísne overené pred kopírovaním snímok.</translation>
+        </message>
+        <message>
+            <source>LNG_00688</source>
+            <translation>Multi-Camera Archive Sessions: Predtým otváranie niekoľkých archívnych kamier z jedného rekordéra naraz mohlo pri chybe duplikovať prihlásenia alebo odpojiť iné okná. Teraz súbežné prihlásenia zdieľajú jednu reláciu čisto a chyby sú izolované.</translation>
+        </message>
+        <message>
+            <source>LNG_00689</source>
+            <translation>Okamžité zmeny poverení: V minulosti sa pri zmene používateľského mena alebo hesla rekordéra znova používala stará relácia uložená vo vyrovnávacej pamäti IP/portom až do reštartu. Teraz sú skontrolované aj poverenia, takže zmeny sa prejavia okamžite.</translation>
+        </message>
+        <message>
+            <source>LNG_00690</source>
+            <translation>Kontroly chýb pri exporte nahrávania: V minulosti mohli byť čiastočné súbory väčšie ako 4 kB po chybe siete/SDK označené ako úspešné sťahovanie MP4. Teraz chyby správne odstránia neúplné súbory, čakajú na spustenie súpravy SDK a overia dátumy vyhľadávania.</translation>
+        </message>
+        <message>
+            <source>LNG_00691</source>
+            <translation>Limit okien v systéme Windows a vlastné konfigurácie: Predtým limit pomocného okna nefungoval v systéme Windows (/proc bol iba Linux) a vlastné konfigurácie -c boli pri spustení ignorované. Teraz zámky medzi platformami všade presadzujú limit a -c sa rešpektuje.</translation>
+        </message>
+        <message>
+            <source>LNG_00692</source>
+            <translation>Plynulejšie ovládacie prvky archívu a stavový banner: V minulosti mohlo rýchle spustenie archívu viacerých kamier krátko zablikať načerveno Varovanie bez nahrávania a stav FPS/prehrávania mal pretekanie vlákien. Aktualizácie stavu sú teraz atómové a spustenie prehrávania už nebliká načerveno.</translation>
+        </message>
+        <message>
+            <source>LNG_00693</source>
+            <translation>Nižšie využitie procesora pri nečinnosti v živom náhľade: Predtým skrytý starý simulovaný prehrávač tikal pri frekvencii 25 Hz na každej dlaždici fotoaparátu. Teraz sa načíta iba vtedy, keď je explicitne povolený, a zastaví svoj časovač, keď je skrytý.</translation>
+        </message>
+        <message>
+            <source>LNG_00694</source>
+            <translation>Opravy Flatpak &amp; RPM Linux: Opravené cesty vyhľadávania knižníc (INSTALL_RPATH) pre Hikvision SDK v balíkoch Flatpak a RPM a pribalený FFmpeg 9.1 do Flatpak pre prehrávanie H.265 (HEVC) a autentifikáciu SHA-256 RTSP Digest.</translation>
+        </message>
+        <message>
+            <source>LNG_00695</source>
+            <translation>Automaticky kontrolovať aktualizácie</translation>
+        </message>
+        <message>
+            <source>LNG_00696</source>
+            <translation>Skontrolujte aktualizácie</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>Kontrolujú sa aktualizácie...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>Používate najnovšiu verziu.</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>Nepodarilo sa skontrolovať aktualizácie.</translation>
+        </message>
+        <message>
+            <source>LNG_00700</source>
+            <translation>Stlmiť pulzujúci indikátor svietenia aktualizácie</translation>
+        </message>
+        <message>
+            <source>LNG_00701</source>
+            <translation>Importovať konfiguráciu — Pamäťové cesty</translation>
+        </message>
+        <message>
+            <source>LNG_00702</source>
+            <translation>Vyberte, kam sa majú v tomto počítači ukladať snímky a exportované videá:</translation>
+        </message>
+        <message>
+            <source>LNG_00703</source>
+            <translation>Priečinok Snímky (obrázky):</translation>
+        </message>
+        <message>
+            <source>LNG_00704</source>
+            <translation>Priečinok nahrávok (videá):</translation>
+        </message>
+        <message>
+            <source>LNG_00705</source>
+            <translation>Prehliadať...</translation>
+        </message>
+        <message>
+            <source>LNG_00706</source>
+            <translation>Udržujte aktuálny</translation>
+        </message>
+        <message>
+            <source>LNG_00707</source>
+            <translation>Predvolené nastavenia systému</translation>
+        </message>
+        <message>
+            <source>LNG_00708</source>
+            <translation>V importovanom súbore: %1 (upravené pre tento systém)</translation>
+        </message>
+        <message>
+            <source>LNG_00709</source>
+            <translation>V importovanom súbore: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00710</source>
+            <translation>Importovať</translation>
+        </message>
+        <message>
+            <source>LNG_00711</source>
+            <translation>Zrušiť</translation>
+        </message>
+        <message>
+            <source>LNG_00712</source>
+            <translation>Vylepšené upozornenia na aktualizácie: Kontroly aktualizácií teraz používajú statický súbor vydania version.json (so starou podporou rozhrania API) a spúšťajú sa každých 12 hodín v hlavnom okne so zeleným pulzujúcim svetlom na tlačidle Možnosti a hornom okraji, plus nastavenia na manuálnu kontrolu, prepínanie automatických kontrol alebo stlmenie žiary.</translation>
+        </message>
+        <message>
+            <source>LNG_00713</source>
+            <translation>Vizuálne vylepšenia hornej lišty: Prepracované tlačidlo Archivovať s moderným tmavým štýlom a ikonou prehrávania histórie videa a nahradený výkričníkom na indikátore chyby NVR väčším plochým výstražným trojuholníkom SVG.</translation>
+        </message>
+        <message>
+            <source>LNG_00714</source>
+            <translation>Potvrdenie cesty úložiska pri importe konfigurácie: Importovanie konfiguračného súboru teraz otvorí modálne dialógové okno na potvrdenie alebo výber priečinkov snímky a videa, pričom sa automaticky zistia nekompatibilné cesty z iného operačného systému, používateľského účtu alebo chýbajúcej jednotky.</translation>
+        </message>
+        <message>
+            <source>LNG_00715</source>
+            <translation>Čistenie panela možností: Premenoval sa interný modul SideBar na OptionsPanel, odstránili sa zvyšky starého bočného panela a aktualizoval sa popis možností, pričom existujúce používateľské nastavenia boli plne kompatibilné.</translation>
+        </message>
+        <message>
+            <source>LNG_00716</source>
+            <translation>NixOS / Nix Flakes &amp; KVision VMS Branding: Pridaná overená podpora Nix Flakes pre NixOS (x86_64-linux) a obnovená značka aplikácií orientovaných na používateľa do KVision VMS.</translation>
+        </message>
+        <message>
+            <source>LNG_00717</source>
+            <translation>Izolovaný demo režim (--demo): Spustite KVision so vzorovými internetovými kamerami, predkonfigurovanými rozloženiami, miniatúrami a prehrávaním archívu v dočasnej konfigurácii bez toho, aby ste sa dotkli miestnych nastavení.</translation>
+        </message>
+        <message>
+            <source>LNG_00718</source>
+            <translation>Pripravenosť Flatpak a Flathub: Aktualizované prostredie KDE na 5.15-25.08, pridané metadáta AppStream a manifest Flathub, prepnutie na záložnú verziu x11 a v CMake dodržané -DBUILD_TESTING=OFF.</translation>
+        </message>
+        <message>
+            <source>LNG_00719</source>
+            <translation>Konzistencia cesty miniatúr: Pomocné okná teraz konzistentne rozlišujú miniatúry kamier z aktívneho konfiguračného adresára (-c / --demo).</translation>
+        </message>
+        <message>
+            <source>LNG_00720</source>
+            <translation>Oprava výberu ukončenia celej obrazovky: Zabránilo sa náhodnému výberu viacerých kamier pri ukončení zobrazenia na celú obrazovku dvojitým kliknutím, pričom klávesy Shift+kliknutie, Shift+šípka a výber rozsahu mriežky fungovali normálne.</translation>
+        </message>
+        <message>
+            <source>LNG_00721</source>
+            <translation>Živé zobrazenie Drag &amp; Drop: Presuňte ľubovoľnú dlaždicu kamery do iného slotu, aby ste vymenili pozície, alebo pustite kamery priamo z okien Recorder a Camera Search.</translation>
+        </message>
+        <message>
+            <source>LNG_00722</source>
+            <translation>Archivácia Drag &amp; Drop: Presuňte kamery z bočného panela archívu do ľubovoľného slotu hráča alebo ťahaním medzi slotmi vymeňte a preusporiadajte pohľady.</translation>
+        </message>
+        <message>
+            <source>LNG_00723</source>
+            <translation>Plynulejšie prehrávanie viacerých kamier: Pridaním novej kamery do mriežky prehrávania archívu sa už neprerušia ani nenačítajú kamery, ktoré sa už prehrávajú.</translation>
+        </message>
+        <message>
+            <source>LNG_00724</source>
+            <translation>Oprava spustenia prehrávania: Vyriešený problém, pri ktorom sa niektoré záznamy z kamier Hikvision mohli zaseknúť pri načítaní v okne Prehrávanie archívu.</translation>
+        </message>
+        <message>
+            <source>LNG_00726</source>
+            <translation>Upozornenie na chybu prihlásenia do archívu: Keď prihlásenie SDK do rekordéra zlyhá alebo sa nedajú načítať podrobnosti o nahrávaní, prehrávač archívu teraz zobrazí jasné varovné hlásenie.</translation>
+        </message>
+        <message>
+            <source>LNG_00735</source>
+            <translation>Jazyk</translation>
+        </message>
+        <message>
+            <source>LNG_00740</source>
+            <translation>Klasické značky časovej osi detekcie pohybu: Pridaná tenká neónovo-žltá čiara nad záznamovými pruhmi v archívnom prehrávaní a rýchlom prehrávaní pre všetky režimy nahrávania Hikvision NVR s rýchlou predbežnou kontrolou kanálov a tlačidlom na prepínanie časovej osi.</translation>
+        </message>
+        <message>
+            <source>LNG_00741</source>
+            <translation>Archivácia odznakov na bočnom paneli: Na dlaždiciach fotoaparátu sa teraz zobrazuje žltý odznak pohybu, keď je aktívna klasická detekcia pohybu, a na skladacích hlavičkách záznamníka sa zobrazuje odznak s najskorším dátumom záznamu pri umiestnení kurzora myši.</translation>
+        </message>
+        <message>
+            <source>LNG_00742</source>
+            <translation>Farebné kódovanie viacerých kamier a body kalendára: Zobrazovacie oblasti načítaného archívu používajú farebné okraje s veľkosťou 1 pixel, ktoré sa zhodujú s pruhmi časovej osi, kalendár zobrazuje farebné bodky na kameru pre dni so záznamami a hlavička kalendára zobrazuje vek uchovávania každej kamery.</translation>
+        </message>
+        <message>
+            <source>LNG_00743</source>
+            <translation>Prepracované dialógové okno sťahovania nahrávania: Prebudované exportné okno so zjednotenými tmavými zaoblenými sekciami, rýchlymi predvoľbami trvania (+15 m, +30 m, +1 h, +2 h), odznakom živého trvania, zarovnanými poľami cesty a konzistentnými tlačidlami.</translation>
+        </message>
+        <message>
+            <source>LNG_00744</source>
+            <translation>Rýchlejšie načítanie časovej osi a polnočné posúvanie: Zrýchlené mesačné načítanie kalendára a segmentov (ISAPI dailyDistribution, SDK MRD, rýchle vyhľadávanie) a opravené posúvanie viacerých kamier cez polnoc (00:00) s plynulými aktualizáciami.</translation>
+        </message>
+        <message>
+            <source>LNG_00745</source>
+            <translation>Quick Playback Close Highlight: Pridané vysoko kontrastné červené zvýraznenie k tlačidlu Quick Playback Close, takže zostane jasne viditeľné pri tmavých alebo jasných scénach videa.</translation>
+        </message>
+        <message>
+            <source>LNG_00746</source>
+            <translation>Výrazné jazykové nastavenia a záložná angličtina: Presunutý volič jazyka do vlastnej sekcie najvyššej úrovne v nastaveniach používateľského rozhrania, vylepšená detekcia jazyka operačného systému a pridaná trvalá záložná angličtina pre jednotlivé klávesy.</translation>
+        </message>
+        <message>
+            <source>LNG_00747</source>
+            <translation>Oprava nedávnych záznamov rýchleho prehrávania: Rozšírilo sa okno vyhľadávania záznamu rýchleho prehrávania (-6 h až +2 h), takže NVR Hikvision vždy vrátia aktívne viachodinové nepretržité záznamy a automaticky zarovnajú prehrávanie, aj keď hodiny NVR zaostávajú za počítačom.</translation>
+        </message>
+        <message>
+            <source>LNG_00748</source>
+            <translation>Oprava vyhľadávania ISAPI v miestnom časovom pásme: Časové pečiatky nahrávania a vyhľadávania pohybu Hikvision ISAPI sa zmenili z UTC na miestny čas nástenných hodín, aby sa zhodovala sémantika NVR vo všetkých časových pásmach.</translation>
+        </message>
+        <message>
+            <source>LNG_00749</source>
+            <translation>Automatická kompenzácia posunu hodín NVR: Automaticky deteguje posun hodín každého rekordéra (SDK/ISAPI), takže pruhy časovej osi nahrávania a pohybu v rýchlom prehrávaní a archíve sa prispôsobujú aktuálnemu času počítača, zatiaľ čo prehrávanie vyhľadáva a sťahuje prekladajú časové pečiatky späť do hodín NVR.</translation>
+        </message>
+        <message>
+            <source>LNG_00750</source>
+            <translation>Nastavenie posunu spustenia rýchleho prehrávania: Rýchle prehrávanie teraz rešpektuje nakonfigurovanú možnosť „Spustiť prehrávanie späť o sekundy“ (pripevnené na 30-minútové okno pruhu) namiesto použitia pevne zakódovaného 60-sekundového posunu.</translation>
+        </message>
+        <message>
+            <source>LNG_00752</source>
+            <translation>Pozastavenie živého zobrazenia veľkých mriežok, keď je otvorené prehrávanie archívu</translation>
+        </message>
+        <message>
+            <source>LNG_00753</source>
+            <translation>Minimálny počet aktívnych kamier v mriežke</translation>
+        </message>
+        <message>
+            <source>LNG_00755</source>
+            <translation>Ťahanie prehrávacej hlavy archívu na časovej osi a skok času HH:mm: Presuňte červenú hlavu prehrávania priamo na časovú os archívu (s vodorovným kurzorom na zmenu veľkosti a prekrížením o polnoci) alebo zadajte čas HH:mm na paneli nástrojov, aby ste okamžite preskočili.</translation>
+        </message>
+        <message>
+            <source>LNG_00756</source>
+            <translation>Pozastavenie živého náhľadu pre veľké mriežky počas prehrávania archívu: Pridaná možnosť Všeobecné nastavenia (s konfigurovateľným prahom aktívnej kamery 1-64, predvolená hodnota 24), ktorá pozastaví živé prenosy kamier a zobrazí prekrytie pozastavenia, keď je otvorené prehrávanie archívu.</translation>
+        </message>
+        <message>
+            <source>LNG_00757</source>
+            <translation>Rýchlejšie dekódovanie archívu a nižšie využitie procesora pri nečinnosti: Konverzia prepínaného archívu YV12-na-BGRA na libswscale akcelerovanú SIMD, predhriaty PlayM4 počas inicializácie SDK a skrátené dopytovanie systémových štatistík pri nečinnosti z 1 s na 10 s.</translation>
+        </message>
+        <message>
+            <source>LNG_00758</source>
+            <translation>Ochrana časového limitu počiatočného hľadania archívu: Pridaný 6-sekundový záložný časovač, takže počiatočné zarovnanie prehrávania archívu sa nezastaví, keď sa odpoveď posunu hodín NVR oneskorí alebo stratí.</translation>
+        </message>
+        <message>
+            <source>LNG_00759</source>
+            <translation>Zjednodušená čínština Windows Installer: Pridaná podpora zjednodušenej čínštiny (ChineseSimplified.isl) do inštalačného programu Windows Inno Setup.</translation>
+        </message>
+        <message>
+            <source>LNG_00768</source>
+            <translation>Zakázať neaktívne kanály NVR/DVR (č. 18): Pridané ovládacie prvky pre jednotlivé kanály a hromadné zapnutie/vypnutie v okne Záznamové kamery. Deaktivované kanály zostanú skryté pred prehrávaním archívu (preskočenie uchovávania a skenovania pohybu), vyhľadávaním fotoaparátom, generovaním miniatúr a prednastavenými mriežkami NVR.</translation>
+        </message>
+        <message>
+            <source>LNG_00769</source>
+            <translation>Rýchlejšia konverzia farebného priestoru archívu: Prekonfigurujte detaily farebného priestoru libswscale len vtedy, keď sa zmenia rozmery SwsContext alebo videa, namiesto toho, aby ste to opakovali na každej snímke.</translation>
+        </message>
+        <message>
+            <source>LNG_00770</source>
+            <translation>Čisté vypnutie vlákna Hikvision SDK na pozadí: Nahradené oddelené iniciačné vlákno SDK pripojiteľným vláknom spojeným v ~HikvisionManager() a nadradeným HikvisionManager k QApplication.</translation>
+        </message>
+        <message>
+            <source>LNG_00777</source>
+            <translation>Ovládanie PTZ Pan / Tilt / Zoom (#19): Pridané úplné ovládanie PTZ Hikvision (8 smerov, rýchlosť 1-7, optický zoom) s citlivým, presúvateľným D-padom na obrazovke (dvojitým kliknutím resetujete) a bezpečným zastavením pohybu.</translation>
+        </message>
+        <message>
+            <source>LNG_00778</source>
+            <translation>Opravy PTZ klávesnice a zaostrenia: Ovládajte PTZ pomocou kláves so šípkami na celej obrazovke, v zobrazení 1x1 alebo vždy, keď je otvorený panel PTZ (Esc ho zatvorí), použite jednotný +/- optický zoom (s záložným nastavením pre fotoaparáty so zoomom) a vychutnajte si vylepšené zachovanie zaostrenia klávesnice.</translation>
+        </message>
+        <message>
+            <source>LNG_00779</source>
+            <translation>Automatická detekcia PTZ a prepínače podľa rekordéra/kamery: Automaticky zisťuje možnosti PTZ na porte HTTP a skryje ovládacie prvky na kanáloch bez PTZ, s rýchlymi prepínačmi vypnutia PTZ v nastaveniach rekordéra a kamerách rekordéra plus zväčšené dlaždice kamier a pevné pomery strán ikon.</translation>
+        </message>
+        <message>
+            <source>LNG_00780</source>
+            <translation>Demo režim Virtuálne PTZ (--demo): Pridaná interaktívna virtuálna simulácia otáčania, nakláňania, uhlopriečky, rýchlosti a priblíženia so živým odčítaním telemetrie cez 6 vonkajších demo kanálov.</translation>
+        </message>
+        <message>
+            <source>LNG_00781</source>
+            <translation>Tlačidlo zatvorenia podložky PTZ: Pridané tlačidlo zatvorenia (x) v pravom hornom rohu podložky PTZ na obrazovke, ktoré odráža rukoväť ťahania. Zastaví akýkoľvek pohyb, skryje podložku a vráti zameranie klávesnice do výrezu.</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Video fit</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Vyplniť (orezať)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (tyče)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Natiahnuť</translation>
+        </message>
+        <message>
+            <source>LNG_00789</source>
+            <translation>Riadi, ako sa prispôsobia dlaždice živého fotoaparátu, keď sa pomer strán fotoaparátu líši od dlaždice. Vyplňte okraje orezania bez skreslenia; Fit zobrazuje celý obrázok s čiernymi pruhmi; Stretch vyplní dlaždicu natiahnutím obrázka.</translation>
+        </message>
+        <message>
+            <source>LNG_00790</source>
+            <translation>Kamera stanica</translation>
+        </message>
+        <message>
+            <source>LNG_00791</source>
+            <translation>Zabráňte spánku počítača, keď je otvorený KVision</translation>
+        </message>
+        <message>
+            <source>LNG_00792</source>
+            <translation>Zabráňte vypínaniu obrazovky a šetriča obrazovky, keď je otvorený KVision</translation>
+        </message>
+        <message>
+            <source>LNG_00793</source>
+            <translation>Keď sa prihlásim, spustím KVision celú obrazovku</translation>
+        </message>
+        <message>
+            <source>LNG_00794</source>
+            <translation>Automaticky spustí KVision v režime celej obrazovky po prihlásení používateľa.</translation>
+        </message>
+        <message>
+            <source>LNG_00808</source>
+            <translation>Dočasný priečinok na sťahovanie</translation>
+        </message>
+        <message>
+            <source>LNG_00809</source>
+            <translation>Predvolené (cieľový priečinok)</translation>
+        </message>
+        <message>
+            <source>LNG_00810</source>
+            <translation>Vlastné</translation>
+        </message>
+        <message>
+            <source>LNG_00811</source>
+            <translation>Vyberte priečinok dočasného sťahovania</translation>
+        </message>
+        <message>
+            <source>LNG_00812</source>
+            <translation>Ukladá prechodné súbory .pspart počas sťahovania (vrátane dešifrovania za chodu). Pri exporte na USB disky, sieťové zdieľania alebo cloudové synchronizované priečinky zvoľte rýchly lokálny SSD/NVMe.</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Povoliť zmenu pomeru strán výrezu</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>Resetovať výrezy</translation>
+        </message>
+        <message>
+            <source>LNG_00828</source>
+            <translation>Obnoviť manuálne prepísané nastavenia pomeru strán vo všetkých výrezoch vo všetkých rozloženiach (%1)? Nastavenia jednotlivých kamier v možnostiach rekordéra zostanú nezmenené.</translation>
+        </message>
+        <message>
+            <source>LNG_00829</source>
+            <translation>Žiadne výrezy momentálne nemajú manuálne prepísanie pomeru strán.</translation>
+        </message>
+        <message>
+            <source>LNG_00831</source>
+            <translation>Ovládacie prvky prispôsobenia videa / pomeru strán (Zachovať pomer strán, Vyplniť / Orezať, Natiahnuť) globálne, pre každú kameru (s hromadným výberom) a pre výrez pomocou ponuky pravým tlačidlom myši a nástrojov rozloženia a mriežky, plus akcia Resetovať výrezy chránená potvrdením</translation>
+        </message>
+        <message>
+            <source>LNG_00832</source>
+            <translation>Možnosti Ponechať systém v bdelom stave a Zabrániť vypínaniu obrazovky vo Všeobecných nastaveniach (v predvolenom nastavení povolené, Windows a Linux/Flatpak), plus automatické spustenie pri prihlásení a spustenie v režime celej obrazovky</translation>
+        </message>
+        <message>
+            <source>LNG_00833</source>
+            <translation>Podpora šifrovaného streamu Hikvision (BETA) prostredníctvom šifrovacieho kľúča streamu (streamKey) v nastaveniach rekordéra pre živé zobrazenie, prehrávanie archívu, miniatúry kamier a sťahovanie dešifrovaných nahrávok MP4 za behu (nešifrované rekordéry zostávajú nezmenené)</translation>
+        </message>
+        <message>
+            <source>LNG_00834</source>
+            <translation>Možnosť vlastného dočasného priečinka (Predvolené / Vlastné) na zaznamenávanie stiahnutých súborov s automatickým vrátením plus jedným kliknutím na akciu Obnoviť zobrazenie NVR v nastaveniach rekordéra</translation>
+        </message>
+        <message>
+            <source>LNG_00835</source>
+            <translation>Prepracované okno Nástroje rozloženia a mriežky so správnou veľkosťou/rolovaním, aktívnym odznakom rozloženia, rozdelením vybranej bunky a podporou pomocného okna; Zatvorte klávesom Esc v nastaveniach, kamerách s rekordérom a nástrojoch rozloženia a mriežky; farebné akčné ikony a pevná dlaždica fotoaparátu blikajú</translation>
+        </message>
+        <message>
+            <source>LNG_00836</source>
+            <translation>Izolované knižnice Hikvision SDK OpenSSL 1.1 v súkromnom adresári hik-openssl/ v systéme Linux, aby sa predišlo konfliktom TLS, vylepšené dekódovanie miniatúr RTSP s automatickým zálohovaním sub-streamu a pevná viditeľnosť rozloženia NVR vo filtri No group a &gt;256-kanálovom indexovaní SDK</translation>
+        </message>
+        <message>
+            <source>LNG_00837</source>
+            <translation>Dekódovanie videa (GPU / CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00838</source>
+            <translation>Iba CPU (predvolené)</translation>
+        </message>
+        <message>
+            <source>LNG_00839</source>
+            <translation>Auto (GPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00840</source>
+            <translation>Maximálny počet kamier na dekódovanie GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Povoliť dekódovanie GPU v pomocných oknách</translation>
+        </message>
+        <message>
+            <source>LNG_00842</source>
+            <translation>Grafické karty: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00843</source>
+            <translation>Nezistené</translation>
+        </message>
+        <message>
+            <source>LNG_00844</source>
+            <translation>Kontroluje sa hardvérový dekodér...</translation>
+        </message>
+        <message>
+            <source>LNG_00845</source>
+            <translation>Hardvérový dekodér: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00846</source>
+            <translation>Nie je k dispozícii žiadny hardvérový dekodér (pomocou CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00847</source>
+            <translation>Aktívne sloty GPU: %1 / %2</translation>
+        </message>
+        <message>
+            <source>LNG_00848</source>
+            <translation>Živé dekódovanie: GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00849</source>
+            <translation>Živé dekódovanie: CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00850</source>
+            <translation>Živé dekódovanie: Zmiešané (GPU + CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00851</source>
+            <translation>Živé dekódovanie: Nečinné</translation>
+        </message>
+        <message>
+            <source>LNG_00852</source>
+            <translation>Sonda GPU zlyhala alebo vypršal časový limit – dekódovanie GPU je v tejto relácii z bezpečnostných dôvodov vypnuté.</translation>
+        </message>
+        <message>
+            <source>LNG_00853</source>
+            <translation>Upozornenie: Hardvérové ​​dekódovanie zvyšuje využitie VRAM na veľkých mriežkach kamier a viacerých oknách. Ak si všimnete čierne dlaždice, artefakty alebo nestabilitu, znížte limit fotoaparátu GPU alebo prepnite späť na CPU.</translation>
+        </message>
+        <message>
+            <source>LNG_00854</source>
+            <translation>O dekódovaní videa GPU / CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00855</source>
+            <translation>Ako to funguje:
 V predvolenom nastavení KVision dekóduje toky H.264/H.265 na CPU, zatiaľ čo GPU vykresľuje dlaždice videa na obrazovku. Povolením Auto (GPU) sa dekódovanie videa presunie na vyhradený video engine vášho GPU (VA-API / CUDA v systéme Linux, D3D11VA / DXVA2 v systéme Windows) pomocou jedného zdieľaného hardvérového kontextu naprieč streammi.
 
 Dôsledky:
@@ -4455,7 +5749,201 @@ Dôsledky:
 Zabudované bezpečnostné ochrany (3 vrstvy):
 1. Prah a prepisy: GPU je striktne voliteľné (CPU zostane predvolený po aktualizáciách), použije sa len do nastaveného limitu kamery (plus celá obrazovka), zostane vypnutý v pomocných oknách, pokiaľ nie je povolený, a dá sa prepísať podľa rozloženia (predvolené / GPU / CPU).
 2. Pevný kryt slotu a automatický prechod: Nadbytočné prúdy alebo neúspešné kodeky GPU sa automaticky vrátia späť do procesora bez zrútenia alebo zanechania čiernych dlaždíc; poškodený kontext GPU sa zruší a resetuje.
-3. Izolovaná sonda (bezpečné pre AppImage / Flatpak): Detekcia hardvéru prebieha v samostatnom podprocese --probe-gpu s časovým limitom 5 s, takže chybné ovládače nikdy nemôžu zlyhať KVision.</translation></message><message><source>LNG_00860</source><translation>Zobraziť podrobnosti o dekódovaní v odznaku výrezu</translation></message><message><source>LNG_00861</source><translation>Globálny kamerový stream</translation></message><message><source>LNG_00862</source><translation>Automaticky (podľa veľkosti mriežky)</translation></message><message><source>LNG_00863</source><translation>Hlavný prúd</translation></message><message><source>LNG_00864</source><translation>Sub-stream</translation></message><message><source>LNG_00865</source><translation>Platí pre všetky kamery nastavené na režim Auto stream. Nahradenia podľa kamier zostávajú rešpektované.</translation></message><message><source>LNG_00866</source><translation>Diaľkové ovládanie (webový panel LAN)</translation></message><message><source>LNG_00867</source><translation>Ovládajte KVision z prehliadača vo vašej lokálnej sieti. Predvolene vypnuté. Používa autentifikáciu HTTP Digest (heslo je uložené iba ako hash) a odmieta pripojenia mimo LAN.</translation></message><message><source>LNG_00868</source><translation>Používateľské meno</translation></message><message><source>LNG_00869</source><translation>heslo</translation></message><message><source>LNG_00870</source><translation>Ponechajte existujúce heslo</translation></message><message><source>LNG_00871</source><translation>Min. %1 znakov</translation></message><message><source>LNG_00872</source><translation>Port</translation></message><message><source>LNG_00873</source><translation>Povoliť diaľkové ovládanie</translation></message><message><source>LNG_00874</source><translation>Zakázať diaľkové ovládanie</translation></message><message><source>LNG_00875</source><translation>Nepodarilo sa spustiť server vzdialeného ovládania: %1</translation></message><message><source>LNG_00876</source><translation>Otvoriť v prehliadači (iba LAN): %1</translation></message><message><source>LNG_00877</source><translation>Poznámka: Možno budete musieť povoliť tento port TCP vo firewalle operačného systému, aby sa zariadenia LAN mohli pripojiť.</translation></message><message><source>LNG_00886</source><translation>Zavrieť</translation></message></context>
+3. Izolovaná sonda (bezpečné pre AppImage / Flatpak): Detekcia hardvéru prebieha v samostatnom podprocese --probe-gpu s časovým limitom 5 s, takže chybné ovládače nikdy nemôžu zlyhať KVision.</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Zobraziť podrobnosti o dekódovaní v odznaku výrezu</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>Globálny kamerový stream</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>Automaticky (podľa veľkosti mriežky)</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>Hlavný prúd</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>Sub-stream</translation>
+        </message>
+        <message>
+            <source>LNG_00865</source>
+            <translation>Platí pre všetky kamery nastavené na režim Auto stream. Nahradenia podľa kamier zostávajú rešpektované.</translation>
+        </message>
+        <message>
+            <source>LNG_00866</source>
+            <translation>Diaľkové ovládanie (webový panel LAN)</translation>
+        </message>
+        <message>
+            <source>LNG_00867</source>
+            <translation>Ovládajte KVision z prehliadača vo vašej lokálnej sieti. Predvolene vypnuté. Používa autentifikáciu HTTP Digest (heslo je uložené iba ako hash) a odmieta pripojenia mimo LAN.</translation>
+        </message>
+        <message>
+            <source>LNG_00868</source>
+            <translation>Používateľské meno</translation>
+        </message>
+        <message>
+            <source>LNG_00869</source>
+            <translation>heslo</translation>
+        </message>
+        <message>
+            <source>LNG_00870</source>
+            <translation>Ponechajte existujúce heslo</translation>
+        </message>
+        <message>
+            <source>LNG_00871</source>
+            <translation>Min. %1 znakov</translation>
+        </message>
+        <message>
+            <source>LNG_00872</source>
+            <translation>Port</translation>
+        </message>
+        <message>
+            <source>LNG_00873</source>
+            <translation>Povoliť diaľkové ovládanie</translation>
+        </message>
+        <message>
+            <source>LNG_00874</source>
+            <translation>Zakázať diaľkové ovládanie</translation>
+        </message>
+        <message>
+            <source>LNG_00875</source>
+            <translation>Nepodarilo sa spustiť server vzdialeného ovládania: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00876</source>
+            <translation>Otvoriť v prehliadači (iba LAN): %1</translation>
+        </message>
+        <message>
+            <source>LNG_00877</source>
+            <translation>Poznámka: Možno budete musieť povoliť tento port TCP vo firewalle operačného systému, aby sa zariadenia LAN mohli pripojiť.</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>Zavrieť</translation>
+        </message>
+        <message>
+            <source>LNG_00889</source>
+            <translation>Dekódovanie a kvalita</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>Diaľkové ovládanie</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Maximálny počet súbežných slotov GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>Pevný limit simultánnych hardvérových dekodérov vo všetkých zobrazovacích poliach (dokonca aj pri rozloženiach Force GPU). Zvýšte túto hodnotu (napr. 25), ak má váš GPU dostatok VRAM.</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>Odomknite vlastný aktualizačný kanál</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>Predvolené: Arkanista/KVision. Prijíma vlastníka/úložisko alebo úplnú https:// URL na version.json.</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>Uložiť</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>Predvolené</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>Aktualizácia kanála bola uložená.</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>Neplatný formát (použite vlastník/repo alebo https://...).</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>Zabezpečenie protokolu a TLS</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS (SSL/TLS – odporúčané)</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP (nešifrované, iba LAN)</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>Autentifikácia a sieť</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>Certifikát SHA-256: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>Obnovte certifikát s vlastným podpisom</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>Vlastný certifikát (.crt / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>Vlastný súkromný kľúč (.key / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>Ak chcete použiť automaticky vygenerovaný certifikát s vlastným podpisom, nechajte pole prázdne. Váš prehliadač vás raz pri prvej návšteve požiada, aby ste mu dôverovali.</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>TLS / OpenSSL nie je v tomto systéme k dispozícii. Prepnite na HTTP alebo nainštalujte OpenSSL.</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>Kopírovať URL</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>Skopírované!</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>Diaľkové ovládanie je dostupné iba v hlavnom okne KVision (nie pomocné okná).</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>AKTÍVNY</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>ZAKÁZANÉ</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>Certifikát bol úspešne obnovený.</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>Zobraziť / skryť heslo</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>Pre predvolené nastavenie ponechajte prázdne (Arkanista/KVision)</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>Voliteľné vlastné cesty certifikátu TLS</translation>
+        </message>
+    </context>
     <context>
         <name>SingleInstanceWarning</name>
         <message>
@@ -4616,7 +6104,83 @@ Zabudované bezpečnostné ochrany (3 vrstvy):
             <source>LNG_00292</source>
             <translation>Zlúčiť zvýraznené bunky</translation>
         </message>
-    <message><source>LNG_00817</source><translation>Žiadne aktívne rozloženie</translation></message><message><source>LNG_00818</source><translation>Globálne predvolené</translation></message><message><source>LNG_00819</source><translation>Vybraná zobrazená oblasť (#%1)</translation></message><message><source>LNG_00820</source><translation>Kliknutím na výrez na mriežke prepíšete jeho pomer strán</translation></message><message><source>LNG_00821</source><translation>Predvolené</translation></message><message><source>LNG_00822</source><translation>Obnoviť prepísania rozloženia (%1)</translation></message><message><source>LNG_00823</source><translation>Odomknite zmeny veľkosti mriežky</translation></message><message><source>LNG_00824</source><translation>Rozdeliť vybratú bunku</translation></message><message><source>LNG_00825</source><translation>Vyberte viacero susediacich buniek (Shift + kliknutie), aby ste ich zlúčili, alebo kliknutím na zlúčenú bunku ju rozdeľte späť.</translation></message><message><source>LNG_00786</source><translation>Vyplniť (orezať)</translation></message><message><source>LNG_00787</source><translation>Fit (tyče)</translation></message><message><source>LNG_00788</source><translation>Natiahnuť</translation></message><message><source>LNG_00785</source><translation>Video fit</translation></message><message><source>LNG_00830</source><translation>Obnoviť manuálne prepísané nastavenia pomeru strán vo výrezoch v aktuálnom rozložení (%1)? Nastavenia jednotlivých kamier v možnostiach rekordéra zostanú nezmenené.</translation></message><message><source>LNG_00827</source><translation>Resetovať výrezy</translation></message><message><source>LNG_00856</source><translation>Predvolené (globálne)</translation></message><message><source>LNG_00857</source><translation>Vynútiť GPU</translation></message><message><source>LNG_00858</source><translation>Vynútiť CPU</translation></message><message><source>LNG_00887</source><translation>Dekódovanie videa pre toto rozloženie</translation></message></context>
+        <message>
+            <source>LNG_00817</source>
+            <translation>Žiadne aktívne rozloženie</translation>
+        </message>
+        <message>
+            <source>LNG_00818</source>
+            <translation>Globálne predvolené</translation>
+        </message>
+        <message>
+            <source>LNG_00819</source>
+            <translation>Vybraná zobrazená oblasť (#%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00820</source>
+            <translation>Kliknutím na výrez na mriežke prepíšete jeho pomer strán</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>Predvolené</translation>
+        </message>
+        <message>
+            <source>LNG_00822</source>
+            <translation>Obnoviť prepísania rozloženia (%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00823</source>
+            <translation>Odomknite zmeny veľkosti mriežky</translation>
+        </message>
+        <message>
+            <source>LNG_00824</source>
+            <translation>Rozdeliť vybratú bunku</translation>
+        </message>
+        <message>
+            <source>LNG_00825</source>
+            <translation>Vyberte viacero susediacich buniek (Shift + kliknutie), aby ste ich zlúčili, alebo kliknutím na zlúčenú bunku ju rozdeľte späť.</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Vyplniť (orezať)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (tyče)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Natiahnuť</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Video fit</translation>
+        </message>
+        <message>
+            <source>LNG_00830</source>
+            <translation>Obnoviť manuálne prepísané nastavenia pomeru strán vo výrezoch v aktuálnom rozložení (%1)? Nastavenia jednotlivých kamier v možnostiach rekordéra zostanú nezmenené.</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>Resetovať výrezy</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Predvolené (globálne)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Vynútiť GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Vynútiť CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00887</source>
+            <translation>Dekódovanie videa pre toto rozloženie</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportSettingsDialog</name>
         <message>
@@ -4691,7 +6255,31 @@ Zabudované bezpečnostné ochrany (3 vrstvy):
             <source>LNG_00058</source>
             <translation>Uložiť</translation>
         </message>
-    <message><source>LNG_00584</source><translation>Parametre FFmpeg sú spravované automaticky režimom „Vzdialený rekordér (WAN / NAT)“.</translation></message><message><source>LNG_00821</source><translation>Predvolené</translation></message><message><source>LNG_00786</source><translation>Vyplniť (orezať)</translation></message><message><source>LNG_00787</source><translation>Fit (tyče)</translation></message><message><source>LNG_00788</source><translation>Natiahnuť</translation></message><message><source>LNG_00785</source><translation>Video fit</translation></message></context>
+        <message>
+            <source>LNG_00584</source>
+            <translation>Parametre FFmpeg sú spravované automaticky režimom „Vzdialený rekordér (WAN / NAT)“.</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>Predvolené</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Vyplniť (orezať)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (tyče)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Natiahnuť</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Video fit</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportsLayout</name>
         <message>
@@ -4795,5 +6383,373 @@ Zabudované bezpečnostné ochrany (3 vrstvy):
             <source>LNG_00464</source>
             <translation>Naozaj chcete odstrániť kameru z tohto výrezu?</translation>
         </message>
-    <message><source>LNG_00592</source><translation>Zlúčiť zobrazované oblasti</translation></message><message><source>LNG_00593</source><translation>Zlúčiť vybrané (%1×%1)</translation></message><message><source>LNG_00594</source><translation>Rozdeliť zobrazované oblasti (%1×%1)</translation></message><message><source>LNG_00642</source><translation>Pridajte fotoaparát</translation></message><message><source>LNG_00655</source><translation>Hľadať...</translation></message><message><source>LNG_00674</source><translation>Premenovať</translation></message><message><source>LNG_00678</source><translation>kamery</translation></message><message><source>LNG_00813</source><translation>Pomer strán</translation></message><message><source>LNG_00786</source><translation>Vyplniť (orezať)</translation></message><message><source>LNG_00787</source><translation>Fit (tyče)</translation></message><message><source>LNG_00788</source><translation>Natiahnuť</translation></message></context>
-<context><name>ReorderableViewRow</name><message><source>LNG_00278</source><translation>Viditeľné</translation></message><message><source>LNG_00631</source><translation>Presunutím zmeníte poradie</translation></message><message><source>LNG_00660</source><translation>Farba</translation></message><message><source>LNG_00661</source><translation>Predvolené</translation></message><message><source>LNG_00662</source><translation>Vlastné...</translation></message><message><source>LNG_00856</source><translation>Predvolené (globálne)</translation></message><message><source>LNG_00857</source><translation>Vynútiť GPU</translation></message><message><source>LNG_00858</source><translation>Vynútiť CPU</translation></message><message><source>LNG_00859</source><translation>Prepísanie dekódovania videa podľa rozloženia (kliknutím prepnete: Predvolené / GPU / CPU)</translation></message></context><context><name>RecorderGroupsPanel</name></context><context><name>ViewGroupsPanel</name><message><source>LNG_00601</source><translation>Zoskupte ľubovoľné rozloženia (vlastné rozloženia, zobrazenia NVR, mriežky NVR), aby ste ich orámovali a označte spolu na hornom paneli a vyberte poradie presunutím myšou.</translation></message><message><source>LNG_00607</source><translation>Všetky rozloženia</translation></message><message><source>LNG_00608</source><translation>Zatiaľ nie sú nakonfigurované žiadne rozloženia.</translation></message><message><source>LNG_00609</source><translation>K tejto skupine zatiaľ nie sú priradené žiadne rozloženia.</translation></message><message><source>LNG_00610</source><translation>Posunúť skupinu nahor</translation></message><message><source>LNG_00611</source><translation>Presuňte skupinu nadol</translation></message><message><source>LNG_00612</source><translation>Rozloženie</translation></message><message><source>LNG_00613</source><translation>Mriežka záznamníka</translation></message><message><source>LNG_00614</source><translation>Pridelené do skupín:</translation></message><message><source>LNG_00615</source><translation>Priradiť do skupín:</translation></message><message><source>LNG_00616</source><translation>Poradie zobrazenia hornej lišty (presunutím zmeníte poradie skupín a nezoskupených rozložení)</translation></message><message><source>LNG_00617</source><translation>Zobraziť aj ako nezoskupené</translation></message><message><source>LNG_00618</source><translation>Žiadne rozloženia sa nezobrazujú ako nezoskupené.</translation></message><message><source>LNG_00278</source><translation>Viditeľné</translation></message><message><source>LNG_00602</source><translation>Nový názov skupiny...</translation></message><message><source>LNG_00603</source><translation>Vytvoriť skupinu</translation></message><message><source>LNG_00604</source><translation>Nezoskupené</translation></message><message><source>LNG_00605</source><translation>Zrušte všetky skupiny</translation></message><message><source>LNG_00606</source><translation>Odstrániť zo skupiny</translation></message><message><source>LNG_00619</source><translation>Zobrazenie NVR</translation></message><message><source>LNG_00620</source><translation>Kliknutím rozbalíte/zbalíte rozloženia skupín pre zmenu poradia presúvaním myšou</translation></message><message><source>LNG_00623</source><translation>Predvolene zbalené</translation></message><message><source>LNG_00626</source><translation>Naozaj chcete odstrániť skupinu "%1"? Rozloženia zostanú nedotknuté.</translation></message><message><source>LNG_00627</source><translation>Sekvencia hlavného horného pruhu (nezoskupené zobrazenia a skupiny – presunutím zmeníte poradie)</translation></message><message><source>LNG_00628</source><translation>Skupiny (presunutím zvislo zmeníte poradie, rozbalením zmeníte poradie rozloženia vnútri)</translation></message><message><source>LNG_00629</source><translation>Pridajte oddeľovač</translation></message><message><source>LNG_00630</source><translation>Zalomenie riadku</translation></message><message><source>LNG_00631</source><translation>Presunutím zmeníte poradie</translation></message><message><source>LNG_00639</source><translation>Skryté rozloženia</translation></message><message><source>LNG_00640</source><translation>Žiadne skryté rozloženia.</translation></message></context><context><name>TopBarViewDelegate</name><message><source>LNG_00624</source><translation>Kliknutím zbalíte skupinu</translation></message><message><source>LNG_00633</source><translation>Skupina pripnutí je otvorená</translation></message><message><source>LNG_00634</source><translation>Uvoľniť skupinu (predvolene zbaliť)</translation></message><message><source>LNG_00625</source><translation>Kliknutím rozbalíte skupinu</translation></message></context><context><name>TopBarViewsArea</name></context><context><name>CameraSearchWindow</name><message><source>LNG_00656</source><translation>Vyhľadajte fotoaparát</translation></message><message><source>LNG_00657</source><translation>Hľadať podľa názvu kamery alebo rekordéra...</translation></message><message><source>LNG_00658</source><translation>Nenašli sa žiadne zodpovedajúce kamery</translation></message><message><source>LNG_00659</source><translation>Nie je priradené žiadnemu zobrazeniu</translation></message><message><source>LNG_00069</source><translation>Priradená kamera %1 Ch. %2 do výrezu %3</translation></message><message><source>LNG_00068</source><translation>Priradiť k aktívnemu výrezu</translation></message><message><source>LNG_00663</source><translation>Priradené k zobrazeniam:</translation></message><message><source>LNG_00469</source><translation>Prehrávanie</translation></message><message><source>LNG_00664</source><translation>Priradiť k vybranému výrezu</translation></message><message><source>LNG_00665</source><translation>Zvýraznite rozloženie</translation></message></context><context><name>CameraRenameWindow</name><message><source>LNG_00004</source><translation>NIE</translation></message><message><source>LNG_00065</source><translation>Zmeňte názov fotoaparátu</translation></message><message><source>LNG_00064</source><translation>Kanál: %1</translation></message><message><source>LNG_00063</source><translation>Pôvodný názov: %1</translation></message><message><source>LNG_00062</source><translation>žiadne</translation></message><message><source>LNG_00061</source><translation>Zadajte nový názov fotoaparátu...</translation></message><message><source>LNG_00060</source><translation>Resetovať</translation></message><message><source>LNG_00059</source><translation>Zrušiť</translation></message><message><source>LNG_00676</source><translation>Potvrďte</translation></message><message><source>LNG_00677</source><translation>Zrušiť</translation></message></context><context><name>NvrStatusManager</name><message><source>LNG_00516</source><translation>Simulované NVR</translation></message><message><source>LNG_00515</source><translation>Disk 1</translation></message><message><source>LNG_00514</source><translation>Kritická chyba/zlyhanie disku (Simulácia)</translation></message><message><source>LNG_00513</source><translation>Žiadna chyba pripojenia alebo prihlásenia (Simulácia)</translation></message><message><source>LNG_00512</source><translation>Žiadna chyba pripojenia alebo prihlásenia</translation></message><message><source>LNG_00511</source><translation>Chyba pri čítaní stavu NVR (SDK)</translation></message><message><source>LNG_00510</source><translation>Vysoké zaťaženie procesora (&gt;85%)</translation></message><message><source>LNG_00509</source><translation>Chyba hardvéru zariadenia</translation></message><message><source>LNG_00508</source><translation>Disk %1</translation></message><message><source>LNG_00507</source><translation>Kritická chyba/zlyhanie disku</translation></message><message><source>LNG_00506</source><translation>Disk je nenaformátovaný</translation></message><message><source>LNG_00505</source><translation>Disk je plný (prepisovanie je zakázané)</translation></message></context></TS>
+        <message>
+            <source>LNG_00592</source>
+            <translation>Zlúčiť zobrazované oblasti</translation>
+        </message>
+        <message>
+            <source>LNG_00593</source>
+            <translation>Zlúčiť vybrané (%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00594</source>
+            <translation>Rozdeliť zobrazované oblasti (%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00642</source>
+            <translation>Pridajte fotoaparát</translation>
+        </message>
+        <message>
+            <source>LNG_00655</source>
+            <translation>Hľadať...</translation>
+        </message>
+        <message>
+            <source>LNG_00674</source>
+            <translation>Premenovať</translation>
+        </message>
+        <message>
+            <source>LNG_00678</source>
+            <translation>kamery</translation>
+        </message>
+        <message>
+            <source>LNG_00813</source>
+            <translation>Pomer strán</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Vyplniť (orezať)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (tyče)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Natiahnuť</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReorderableViewRow</name>
+        <message>
+            <source>LNG_00278</source>
+            <translation>Viditeľné</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>Presunutím zmeníte poradie</translation>
+        </message>
+        <message>
+            <source>LNG_00660</source>
+            <translation>Farba</translation>
+        </message>
+        <message>
+            <source>LNG_00661</source>
+            <translation>Predvolené</translation>
+        </message>
+        <message>
+            <source>LNG_00662</source>
+            <translation>Vlastné...</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Predvolené (globálne)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Vynútiť GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Vynútiť CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00859</source>
+            <translation>Prepísanie dekódovania videa podľa rozloženia (kliknutím prepnete: Predvolené / GPU / CPU)</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecorderGroupsPanel</name>
+    </context>
+    <context>
+        <name>ViewGroupsPanel</name>
+        <message>
+            <source>LNG_00601</source>
+            <translation>Zoskupte ľubovoľné rozloženia (vlastné rozloženia, zobrazenia NVR, mriežky NVR), aby ste ich orámovali a označte spolu na hornom paneli a vyberte poradie presunutím myšou.</translation>
+        </message>
+        <message>
+            <source>LNG_00607</source>
+            <translation>Všetky rozloženia</translation>
+        </message>
+        <message>
+            <source>LNG_00608</source>
+            <translation>Zatiaľ nie sú nakonfigurované žiadne rozloženia.</translation>
+        </message>
+        <message>
+            <source>LNG_00609</source>
+            <translation>K tejto skupine zatiaľ nie sú priradené žiadne rozloženia.</translation>
+        </message>
+        <message>
+            <source>LNG_00610</source>
+            <translation>Posunúť skupinu nahor</translation>
+        </message>
+        <message>
+            <source>LNG_00611</source>
+            <translation>Presuňte skupinu nadol</translation>
+        </message>
+        <message>
+            <source>LNG_00612</source>
+            <translation>Rozloženie</translation>
+        </message>
+        <message>
+            <source>LNG_00613</source>
+            <translation>Mriežka záznamníka</translation>
+        </message>
+        <message>
+            <source>LNG_00614</source>
+            <translation>Pridelené do skupín:</translation>
+        </message>
+        <message>
+            <source>LNG_00615</source>
+            <translation>Priradiť do skupín:</translation>
+        </message>
+        <message>
+            <source>LNG_00616</source>
+            <translation>Poradie zobrazenia hornej lišty (presunutím zmeníte poradie skupín a nezoskupených rozložení)</translation>
+        </message>
+        <message>
+            <source>LNG_00617</source>
+            <translation>Zobraziť aj ako nezoskupené</translation>
+        </message>
+        <message>
+            <source>LNG_00618</source>
+            <translation>Žiadne rozloženia sa nezobrazujú ako nezoskupené.</translation>
+        </message>
+        <message>
+            <source>LNG_00278</source>
+            <translation>Viditeľné</translation>
+        </message>
+        <message>
+            <source>LNG_00602</source>
+            <translation>Nový názov skupiny...</translation>
+        </message>
+        <message>
+            <source>LNG_00603</source>
+            <translation>Vytvoriť skupinu</translation>
+        </message>
+        <message>
+            <source>LNG_00604</source>
+            <translation>Nezoskupené</translation>
+        </message>
+        <message>
+            <source>LNG_00605</source>
+            <translation>Zrušte všetky skupiny</translation>
+        </message>
+        <message>
+            <source>LNG_00606</source>
+            <translation>Odstrániť zo skupiny</translation>
+        </message>
+        <message>
+            <source>LNG_00619</source>
+            <translation>Zobrazenie NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00620</source>
+            <translation>Kliknutím rozbalíte/zbalíte rozloženia skupín pre zmenu poradia presúvaním myšou</translation>
+        </message>
+        <message>
+            <source>LNG_00623</source>
+            <translation>Predvolene zbalené</translation>
+        </message>
+        <message>
+            <source>LNG_00626</source>
+            <translation>Naozaj chcete odstrániť skupinu "%1"? Rozloženia zostanú nedotknuté.</translation>
+        </message>
+        <message>
+            <source>LNG_00627</source>
+            <translation>Sekvencia hlavného horného pruhu (nezoskupené zobrazenia a skupiny – presunutím zmeníte poradie)</translation>
+        </message>
+        <message>
+            <source>LNG_00628</source>
+            <translation>Skupiny (presunutím zvislo zmeníte poradie, rozbalením zmeníte poradie rozloženia vnútri)</translation>
+        </message>
+        <message>
+            <source>LNG_00629</source>
+            <translation>Pridajte oddeľovač</translation>
+        </message>
+        <message>
+            <source>LNG_00630</source>
+            <translation>Zalomenie riadku</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>Presunutím zmeníte poradie</translation>
+        </message>
+        <message>
+            <source>LNG_00639</source>
+            <translation>Skryté rozloženia</translation>
+        </message>
+        <message>
+            <source>LNG_00640</source>
+            <translation>Žiadne skryté rozloženia.</translation>
+        </message>
+    </context>
+    <context>
+        <name>TopBarViewDelegate</name>
+        <message>
+            <source>LNG_00624</source>
+            <translation>Kliknutím zbalíte skupinu</translation>
+        </message>
+        <message>
+            <source>LNG_00633</source>
+            <translation>Skupina pripnutí je otvorená</translation>
+        </message>
+        <message>
+            <source>LNG_00634</source>
+            <translation>Uvoľniť skupinu (predvolene zbaliť)</translation>
+        </message>
+        <message>
+            <source>LNG_00625</source>
+            <translation>Kliknutím rozbalíte skupinu</translation>
+        </message>
+    </context>
+    <context>
+        <name>TopBarViewsArea</name>
+    </context>
+    <context>
+        <name>CameraSearchWindow</name>
+        <message>
+            <source>LNG_00656</source>
+            <translation>Vyhľadajte fotoaparát</translation>
+        </message>
+        <message>
+            <source>LNG_00657</source>
+            <translation>Hľadať podľa názvu kamery alebo rekordéra...</translation>
+        </message>
+        <message>
+            <source>LNG_00658</source>
+            <translation>Nenašli sa žiadne zodpovedajúce kamery</translation>
+        </message>
+        <message>
+            <source>LNG_00659</source>
+            <translation>Nie je priradené žiadnemu zobrazeniu</translation>
+        </message>
+        <message>
+            <source>LNG_00069</source>
+            <translation>Priradená kamera %1 Ch. %2 do výrezu %3</translation>
+        </message>
+        <message>
+            <source>LNG_00068</source>
+            <translation>Priradiť k aktívnemu výrezu</translation>
+        </message>
+        <message>
+            <source>LNG_00663</source>
+            <translation>Priradené k zobrazeniam:</translation>
+        </message>
+        <message>
+            <source>LNG_00469</source>
+            <translation>Prehrávanie</translation>
+        </message>
+        <message>
+            <source>LNG_00664</source>
+            <translation>Priradiť k vybranému výrezu</translation>
+        </message>
+        <message>
+            <source>LNG_00665</source>
+            <translation>Zvýraznite rozloženie</translation>
+        </message>
+    </context>
+    <context>
+        <name>CameraRenameWindow</name>
+        <message>
+            <source>LNG_00004</source>
+            <translation>NIE</translation>
+        </message>
+        <message>
+            <source>LNG_00065</source>
+            <translation>Zmeňte názov fotoaparátu</translation>
+        </message>
+        <message>
+            <source>LNG_00064</source>
+            <translation>Kanál: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00063</source>
+            <translation>Pôvodný názov: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00062</source>
+            <translation>žiadne</translation>
+        </message>
+        <message>
+            <source>LNG_00061</source>
+            <translation>Zadajte nový názov fotoaparátu...</translation>
+        </message>
+        <message>
+            <source>LNG_00060</source>
+            <translation>Resetovať</translation>
+        </message>
+        <message>
+            <source>LNG_00059</source>
+            <translation>Zrušiť</translation>
+        </message>
+        <message>
+            <source>LNG_00676</source>
+            <translation>Potvrďte</translation>
+        </message>
+        <message>
+            <source>LNG_00677</source>
+            <translation>Zrušiť</translation>
+        </message>
+    </context>
+    <context>
+        <name>NvrStatusManager</name>
+        <message>
+            <source>LNG_00516</source>
+            <translation>Simulované NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00515</source>
+            <translation>Disk 1</translation>
+        </message>
+        <message>
+            <source>LNG_00514</source>
+            <translation>Kritická chyba/zlyhanie disku (Simulácia)</translation>
+        </message>
+        <message>
+            <source>LNG_00513</source>
+            <translation>Žiadna chyba pripojenia alebo prihlásenia (Simulácia)</translation>
+        </message>
+        <message>
+            <source>LNG_00512</source>
+            <translation>Žiadna chyba pripojenia alebo prihlásenia</translation>
+        </message>
+        <message>
+            <source>LNG_00511</source>
+            <translation>Chyba pri čítaní stavu NVR (SDK)</translation>
+        </message>
+        <message>
+            <source>LNG_00510</source>
+            <translation>Vysoké zaťaženie procesora (&gt;85%)</translation>
+        </message>
+        <message>
+            <source>LNG_00509</source>
+            <translation>Chyba hardvéru zariadenia</translation>
+        </message>
+        <message>
+            <source>LNG_00508</source>
+            <translation>Disk %1</translation>
+        </message>
+        <message>
+            <source>LNG_00507</source>
+            <translation>Kritická chyba/zlyhanie disku</translation>
+        </message>
+        <message>
+            <source>LNG_00506</source>
+            <translation>Disk je nenaformátovaný</translation>
+        </message>
+        <message>
+            <source>LNG_00505</source>
+            <translation>Disk je plný (prepisovanie je zakázané)</translation>
+        </message>
+    </context>
+</TS>

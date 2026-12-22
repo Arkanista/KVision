@@ -5281,25 +5281,94 @@ FocusScope {
                                         wrapMode: Text.WordWrap
                                     }
 
-                                    SpinBox {
-                                        id: maxGpuSlotsSpin
-                                        from: 1
-                                        to: 64
-                                        stepSize: 1
-                                        editable: true
-                                        value: generalSettings.maxGpuSlots
-                                        implicitWidth: 96
-                                        implicitHeight: 30
-                                        onValueModified: {
-                                            setPersistedSetting(generalSettings, "", "maxGpuSlots", value);
-                                            VideoDecoding.maxHwDecoders = value;
+                                    RowLayout {
+                                        spacing: 4
+
+                                        Button {
+                                            id: maxGpuSlotsMinus
+                                            implicitWidth: 26
+                                            implicitHeight: 28
+                                            enabled: generalSettings.maxGpuSlots > 1
+                                            contentItem: Text {
+                                                text: "\u2212"
+                                                color: maxGpuSlotsMinus.enabled ? (maxGpuSlotsMinus.hovered ? "#00f5d4" : "#cfd8dc") : "#475569"
+                                                font.pixelSize: 13
+                                                font.bold: true
+                                                horizontalAlignment: Text.AlignHCenter
+                                                verticalAlignment: Text.AlignVCenter
+                                            }
+                                            background: Rectangle {
+                                                radius: 4
+                                                color: maxGpuSlotsMinus.down ? "#122b2e" : (maxGpuSlotsMinus.hovered && maxGpuSlotsMinus.enabled ? "#2a3540" : "#1c242c")
+                                                border.color: maxGpuSlotsMinus.hovered && maxGpuSlotsMinus.enabled ? "#00f5d4" : "#2a3540"
+                                                border.width: 1
+                                            }
+                                            onClicked: {
+                                                var next = Math.max(1, generalSettings.maxGpuSlots - 1);
+                                                setPersistedSetting(generalSettings, "", "maxGpuSlots", next);
+                                                VideoDecoding.maxHwDecoders = next;
+                                                maxGpuSlotsField.text = String(next);
+                                            }
                                         }
-                                        Connections {
-                                            target: generalSettings
-                                            function onMaxGpuSlotsChanged() {
-                                                if (maxGpuSlotsSpin.value !== generalSettings.maxGpuSlots) {
-                                                    maxGpuSlotsSpin.value = generalSettings.maxGpuSlots;
+
+                                        TextField {
+                                            id: maxGpuSlotsField
+                                            implicitWidth: 56
+                                            implicitHeight: 28
+                                            horizontalAlignment: TextInput.AlignHCenter
+                                            selectByMouse: true
+                                            text: String(generalSettings.maxGpuSlots)
+                                            color: "white"
+                                            font.pixelSize: 12
+                                            maximumLength: 2
+                                            validator: IntValidator { bottom: 1; top: 64 }
+                                            background: Rectangle {
+                                                color: "#0f151b"
+                                                radius: 4
+                                                border.color: maxGpuSlotsField.activeFocus ? "#ff7a00" : "#2a3540"
+                                            }
+                                            onEditingFinished: {
+                                                var val = parseInt(text, 10);
+                                                if (isNaN(val)) val = generalSettings.maxGpuSlots;
+                                                val = Math.max(1, Math.min(64, val));
+                                                text = String(val);
+                                                setPersistedSetting(generalSettings, "", "maxGpuSlots", val);
+                                                VideoDecoding.maxHwDecoders = val;
+                                            }
+                                            Connections {
+                                                target: generalSettings
+                                                function onMaxGpuSlotsChanged() {
+                                                    if (!maxGpuSlotsField.activeFocus) {
+                                                        maxGpuSlotsField.text = String(generalSettings.maxGpuSlots);
+                                                    }
                                                 }
+                                            }
+                                        }
+
+                                        Button {
+                                            id: maxGpuSlotsPlus
+                                            implicitWidth: 26
+                                            implicitHeight: 28
+                                            enabled: generalSettings.maxGpuSlots < 64
+                                            contentItem: Text {
+                                                text: "+"
+                                                color: maxGpuSlotsPlus.enabled ? (maxGpuSlotsPlus.hovered ? "#00f5d4" : "#cfd8dc") : "#475569"
+                                                font.pixelSize: 13
+                                                font.bold: true
+                                                horizontalAlignment: Text.AlignHCenter
+                                                verticalAlignment: Text.AlignVCenter
+                                            }
+                                            background: Rectangle {
+                                                radius: 4
+                                                color: maxGpuSlotsPlus.down ? "#122b2e" : (maxGpuSlotsPlus.hovered && maxGpuSlotsPlus.enabled ? "#2a3540" : "#1c242c")
+                                                border.color: maxGpuSlotsPlus.hovered && maxGpuSlotsPlus.enabled ? "#00f5d4" : "#2a3540"
+                                                border.width: 1
+                                            }
+                                            onClicked: {
+                                                var next = Math.min(64, generalSettings.maxGpuSlots + 1);
+                                                setPersistedSetting(generalSettings, "", "maxGpuSlots", next);
+                                                VideoDecoding.maxHwDecoders = next;
+                                                maxGpuSlotsField.text = String(next);
                                             }
                                         }
                                     }
@@ -5332,24 +5401,91 @@ FocusScope {
                                     wrapMode: Text.WordWrap
                                 }
 
-                                SpinBox {
-                                    id: maxGpuStreamsSpin
-                                    from: 1
-                                    to: 64
-                                    stepSize: 1
-                                    editable: true
-                                    value: generalSettings.maxGpuStreams
-                                    implicitWidth: 96
-                                    implicitHeight: 30
-                                    onValueModified: {
-                                        setPersistedSetting(generalSettings, "", "maxGpuStreams", value);
+                                RowLayout {
+                                    spacing: 4
+
+                                    Button {
+                                        id: maxGpuStreamsMinus
+                                        implicitWidth: 26
+                                        implicitHeight: 28
+                                        enabled: generalSettings.maxGpuStreams > 1
+                                        contentItem: Text {
+                                            text: "\u2212"
+                                            color: maxGpuStreamsMinus.enabled ? (maxGpuStreamsMinus.hovered ? "#00f5d4" : "#cfd8dc") : "#475569"
+                                            font.pixelSize: 13
+                                            font.bold: true
+                                            horizontalAlignment: Text.AlignHCenter
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
+                                        background: Rectangle {
+                                            radius: 4
+                                            color: maxGpuStreamsMinus.down ? "#122b2e" : (maxGpuStreamsMinus.hovered && maxGpuStreamsMinus.enabled ? "#2a3540" : "#1c242c")
+                                            border.color: maxGpuStreamsMinus.hovered && maxGpuStreamsMinus.enabled ? "#00f5d4" : "#2a3540"
+                                            border.width: 1
+                                        }
+                                        onClicked: {
+                                            var next = Math.max(1, generalSettings.maxGpuStreams - 1);
+                                            setPersistedSetting(generalSettings, "", "maxGpuStreams", next);
+                                            maxGpuStreamsField.text = String(next);
+                                        }
                                     }
-                                    Connections {
-                                        target: generalSettings
-                                        function onMaxGpuStreamsChanged() {
-                                            if (maxGpuStreamsSpin.value !== generalSettings.maxGpuStreams) {
-                                                maxGpuStreamsSpin.value = generalSettings.maxGpuStreams;
+
+                                    TextField {
+                                        id: maxGpuStreamsField
+                                        implicitWidth: 56
+                                        implicitHeight: 28
+                                        horizontalAlignment: TextInput.AlignHCenter
+                                        selectByMouse: true
+                                        text: String(generalSettings.maxGpuStreams)
+                                        color: "white"
+                                        font.pixelSize: 12
+                                        maximumLength: 2
+                                        validator: IntValidator { bottom: 1; top: 64 }
+                                        background: Rectangle {
+                                            color: "#0f151b"
+                                            radius: 4
+                                            border.color: maxGpuStreamsField.activeFocus ? "#ff7a00" : "#2a3540"
+                                        }
+                                        onEditingFinished: {
+                                            var val = parseInt(text, 10);
+                                            if (isNaN(val)) val = generalSettings.maxGpuStreams;
+                                            val = Math.max(1, Math.min(64, val));
+                                            text = String(val);
+                                            setPersistedSetting(generalSettings, "", "maxGpuStreams", val);
+                                        }
+                                        Connections {
+                                            target: generalSettings
+                                            function onMaxGpuStreamsChanged() {
+                                                if (!maxGpuStreamsField.activeFocus) {
+                                                    maxGpuStreamsField.text = String(generalSettings.maxGpuStreams);
+                                                }
                                             }
+                                        }
+                                    }
+
+                                    Button {
+                                        id: maxGpuStreamsPlus
+                                        implicitWidth: 26
+                                        implicitHeight: 28
+                                        enabled: generalSettings.maxGpuStreams < 64
+                                        contentItem: Text {
+                                            text: "+"
+                                            color: maxGpuStreamsPlus.enabled ? (maxGpuStreamsPlus.hovered ? "#00f5d4" : "#cfd8dc") : "#475569"
+                                            font.pixelSize: 13
+                                            font.bold: true
+                                            horizontalAlignment: Text.AlignHCenter
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
+                                        background: Rectangle {
+                                            radius: 4
+                                            color: maxGpuStreamsPlus.down ? "#122b2e" : (maxGpuStreamsPlus.hovered && maxGpuStreamsPlus.enabled ? "#2a3540" : "#1c242c")
+                                            border.color: maxGpuStreamsPlus.hovered && maxGpuStreamsPlus.enabled ? "#00f5d4" : "#2a3540"
+                                            border.width: 1
+                                        }
+                                        onClicked: {
+                                            var next = Math.min(64, generalSettings.maxGpuStreams + 1);
+                                            setPersistedSetting(generalSettings, "", "maxGpuStreams", next);
+                                            maxGpuStreamsField.text = String(next);
                                         }
                                     }
                                 }
@@ -5958,15 +6094,38 @@ FocusScope {
                                     anchors.margins: 8
                                     spacing: 8
 
-                                    TextEdit {
+                                    ColumnLayout {
                                         Layout.fillWidth: true
-                                        readOnly: true
-                                        selectByMouse: true
-                                        color: "#86efac"
-                                        font.pixelSize: 12
-                                        font.bold: true
-                                        wrapMode: Text.WordWrap
-                                        text: qsTr("LNG_00876").arg(RemoteControl.addresses.join("  "))
+                                        spacing: 4
+
+                                        Text {
+                                            text: qsTr("LNG_00876").arg("").trim()
+                                            color: "#86efac"
+                                            font.pixelSize: 10
+                                            opacity: 0.85
+                                            visible: text !== ""
+                                        }
+
+                                        Repeater {
+                                            model: RemoteControl.addresses
+                                            delegate: Text {
+                                                text: modelData
+                                                color: linkMa.containsMouse ? "#ffffff" : "#86efac"
+                                                font.pixelSize: 12
+                                                font.bold: true
+                                                font.underline: true
+                                                wrapMode: Text.WrapAnywhere
+                                                Layout.fillWidth: true
+
+                                                MouseArea {
+                                                    id: linkMa
+                                                    anchors.fill: parent
+                                                    hoverEnabled: true
+                                                    cursorShape: Qt.PointingHandCursor
+                                                    onClicked: Qt.openUrlExternally(modelData)
+                                                }
+                                            }
+                                        }
                                     }
 
                                     Button {

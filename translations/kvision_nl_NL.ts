@@ -27,7 +27,103 @@
             <source>LNG_00001</source>
             <translation>SLUIT</translation>
         </message>
-    <message><source>LNG_00889</source><translation>Decodering en kwaliteit</translation></message><message><source>LNG_00890</source><translation>Afstandsbediening</translation></message><message><source>LNG_00891</source><translation>Maximaal gelijktijdige GPU-slots</translation></message><message><source>LNG_00892</source><translation>Harde limiet van gelijktijdige hardwaredecoders in alle viewports (zelfs op Force GPU-lay-outs). Verhoog deze waarde (bijvoorbeeld 25) als uw GPU voldoende VRAM heeft.</translation></message><message><source>LNG_00899</source><translation>Protocol- en TLS-beveiliging</translation></message><message><source>LNG_00900</source><translation>HTTPS (SSL/TLS – aanbevolen)</translation></message><message><source>LNG_00901</source><translation>HTTP (niet-versleuteld, alleen LAN)</translation></message><message><source>LNG_00902</source><translation>Authenticatie en netwerk</translation></message><message><source>LNG_00903</source><translation>Certificaat SHA-256: %1</translation></message><message><source>LNG_00904</source><translation>Genereer een zelfondertekend certificaat opnieuw</translation></message><message><source>LNG_00905</source><translation>Aangepast certificaat (.crt / .pem)</translation></message><message><source>LNG_00906</source><translation>Aangepaste privésleutel (.key / .pem)</translation></message><message><source>LNG_00907</source><translation>Laat dit leeg als u het automatisch gegenereerde, zelfondertekende certificaat wilt gebruiken. Uw browser zal bij het eerste bezoek eenmalig vragen om deze te vertrouwen.</translation></message><message><source>LNG_00908</source><translation>TLS/OpenSSL is niet beschikbaar op dit systeem. Schakel over naar HTTP of installeer OpenSSL.</translation></message><message><source>LNG_00909</source><translation>Kopieer URL</translation></message><message><source>LNG_00910</source><translation>Gekopieerd!</translation></message><message><source>LNG_00911</source><translation>Afstandsbediening is alleen beschikbaar in het hoofdvenster van KVision (geen hulpvensters).</translation></message><message><source>LNG_00919</source><translation>ACTIEF</translation></message><message><source>LNG_00920</source><translation>GEHANDICAPT</translation></message><message><source>LNG_00921</source><translation>Certificaat is opnieuw gegenereerd.</translation></message><message><source>LNG_00922</source><translation>Wachtwoord tonen/verbergen</translation></message><message><source>LNG_00923</source><translation>Laat leeg voor standaard (Arkanista/KVision)</translation></message><message><source>LNG_00924</source><translation>Optionele aangepaste TLS-certificaatpaden</translation></message><message><source>LNG_00925</source><translation>Totaal</translation></message></context>
+        <message>
+            <source>LNG_00889</source>
+            <translation>Decodering en kwaliteit</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>Afstandsbediening</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Maximaal gelijktijdige GPU-slots</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>Harde limiet van gelijktijdige hardwaredecoders in alle viewports (zelfs op Force GPU-lay-outs). Verhoog deze waarde (bijvoorbeeld 25) als uw GPU voldoende VRAM heeft.</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>Protocol- en TLS-beveiliging</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS (SSL/TLS – aanbevolen)</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP (niet-versleuteld, alleen LAN)</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>Authenticatie en netwerk</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>Certificaat SHA-256: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>Genereer een zelfondertekend certificaat opnieuw</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>Aangepast certificaat (.crt / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>Aangepaste privésleutel (.key / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>Laat dit leeg als u het automatisch gegenereerde, zelfondertekende certificaat wilt gebruiken. Uw browser zal bij het eerste bezoek eenmalig vragen om deze te vertrouwen.</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>TLS/OpenSSL is niet beschikbaar op dit systeem. Schakel over naar HTTP of installeer OpenSSL.</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>Kopieer URL</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>Gekopieerd!</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>Afstandsbediening is alleen beschikbaar in het hoofdvenster van KVision (geen hulpvensters).</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>ACTIEF</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>GEHANDICAPT</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>Certificaat is opnieuw gegenereerd.</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>Wachtwoord tonen/verbergen</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>Laat leeg voor standaard (Arkanista/KVision)</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>Optionele aangepaste TLS-certificaatpaden</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>Totaal</translation>
+        </message>
+    </context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>
@@ -150,7 +246,15 @@
             <source>LNG_00004</source>
             <translation>NEE</translation>
         </message>
-    <message><source>LNG_00588</source><translation>Rasteropties vergrendelen</translation></message><message><source>LNG_00589</source><translation>Ontgrendel rasteropties</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>Rasteropties vergrendelen</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>Ontgrendel rasteropties</translation>
+        </message>
+    </context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -575,7 +679,39 @@
             <source>LNG_00021</source>
             <translation>Downloaden</translation>
         </message>
-    <message><source>LNG_00727</source><translation>Exporteer geselecteerde kanalen naar MP4-bestanden</translation></message><message><source>LNG_00728</source><translation>Tijdsbereik exporteren</translation></message><message><source>LNG_00729</source><translation>Duur:</translation></message><message><source>LNG_00730</source><translation>Camera's en uitvoerbestanden</translation></message><message><source>LNG_00731</source><translation>Selecteer alles</translation></message><message><source>LNG_00732</source><translation>Deselecteer</translation></message><message><source>LNG_00733</source><translation>Geselecteerd: %1 / %2</translation></message><message><source>LNG_00734</source><translation>Selecteer ten minste één camera om het downloaden te starten</translation></message></context>
+        <message>
+            <source>LNG_00727</source>
+            <translation>Exporteer geselecteerde kanalen naar MP4-bestanden</translation>
+        </message>
+        <message>
+            <source>LNG_00728</source>
+            <translation>Tijdsbereik exporteren</translation>
+        </message>
+        <message>
+            <source>LNG_00729</source>
+            <translation>Duur:</translation>
+        </message>
+        <message>
+            <source>LNG_00730</source>
+            <translation>Camera's en uitvoerbestanden</translation>
+        </message>
+        <message>
+            <source>LNG_00731</source>
+            <translation>Selecteer alles</translation>
+        </message>
+        <message>
+            <source>LNG_00732</source>
+            <translation>Deselecteer</translation>
+        </message>
+        <message>
+            <source>LNG_00733</source>
+            <translation>Geselecteerd: %1 / %2</translation>
+        </message>
+        <message>
+            <source>LNG_00734</source>
+            <translation>Selecteer ten minste één camera om het downloaden te starten</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionDownloader</name>
         <message>
@@ -720,7 +856,15 @@
             <source>LNG_00489</source>
             <translation>Conversie van deel %1 naar MP4 mislukt: %2</translation>
         </message>
-    <message><source>LNG_00815</source><translation>Segment %1/%2 downloaden en decoderen...</translation></message><message><source>LNG_00816</source><translation>Kon de gecodeerde stream niet decoderen (verifieer de streamsleutel)</translation></message></context>
+        <message>
+            <source>LNG_00815</source>
+            <translation>Segment %1/%2 downloaden en decoderen...</translation>
+        </message>
+        <message>
+            <source>LNG_00816</source>
+            <translation>Kon de gecodeerde stream niet decoderen (verifieer de streamsleutel)</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionManager</name>
         <message>
@@ -897,7 +1041,103 @@
             <source>LNG_00058</source>
             <translation>Opslaan</translation>
         </message>
-    <message><source>LNG_00644</source><translation>Voeg alle kanalen toe aan de actieve lay-out</translation></message><message><source>LNG_00645</source><translation>Voeg geselecteerde kanalen toe aan de actieve lay-out</translation></message><message><source>LNG_00647</source><translation>Selecteer camera</translation></message><message><source>LNG_00648</source><translation>%1 camera's toegevoegd aan actieve lay-out</translation></message><message><source>LNG_00760</source><translation>Kanaal uitschakelen (verbergen in archief en zoeken)</translation></message><message><source>LNG_00761</source><translation>Kanaal inschakelen (weergeven in Archief &amp; Zoeken)</translation></message><message><source>LNG_00762</source><translation>GEHANDICAPT</translation></message><message><source>LNG_00763</source><translation>Schakel geselecteerde kanalen uit</translation></message><message><source>LNG_00764</source><translation>Schakel geselecteerde kanalen in</translation></message><message><source>LNG_00765</source><translation>Toon uitgeschakelde kanalen</translation></message><message><source>LNG_00766</source><translation>IP-adres: %1 | Poort: %2 | %3/%4 actieve kanalen</translation></message><message><source>LNG_00767</source><translation>Selecteer/deselecteer alle zichtbare kanalen</translation></message><message><source>LNG_00774</source><translation>PTZ uitgeschakeld voor deze recorder (klik om in te schakelen)</translation></message><message><source>LNG_00775</source><translation>PTZ ingeschakeld voor deze camera (klik om uit te schakelen)</translation></message><message><source>LNG_00776</source><translation>PTZ uitgeschakeld voor deze camera (klik om in te schakelen)</translation></message><message><source>LNG_00786</source><translation>Vullen (bijsnijden)</translation></message><message><source>LNG_00787</source><translation>Pasvorm (stangen)</translation></message><message><source>LNG_00788</source><translation>Strek</translation></message><message><source>LNG_00801</source><translation>Video fit: Globaal (klik om te fietsen)</translation></message><message><source>LNG_00802</source><translation>Videopasvorm: vullen (klik om te bladeren)</translation></message><message><source>LNG_00803</source><translation>Videopasvorm: Pasvorm (klik om te fietsen)</translation></message><message><source>LNG_00804</source><translation>Videopasvorm: Stretch (klik om te fietsen)</translation></message><message><source>LNG_00805</source><translation>Stel videogeschikt in voor geselecteerde camera's</translation></message><message><source>LNG_00806</source><translation>Globaal (standaard)</translation></message></context>
+        <message>
+            <source>LNG_00644</source>
+            <translation>Voeg alle kanalen toe aan de actieve lay-out</translation>
+        </message>
+        <message>
+            <source>LNG_00645</source>
+            <translation>Voeg geselecteerde kanalen toe aan de actieve lay-out</translation>
+        </message>
+        <message>
+            <source>LNG_00647</source>
+            <translation>Selecteer camera</translation>
+        </message>
+        <message>
+            <source>LNG_00648</source>
+            <translation>%1 camera's toegevoegd aan actieve lay-out</translation>
+        </message>
+        <message>
+            <source>LNG_00760</source>
+            <translation>Kanaal uitschakelen (verbergen in archief en zoeken)</translation>
+        </message>
+        <message>
+            <source>LNG_00761</source>
+            <translation>Kanaal inschakelen (weergeven in Archief &amp; Zoeken)</translation>
+        </message>
+        <message>
+            <source>LNG_00762</source>
+            <translation>GEHANDICAPT</translation>
+        </message>
+        <message>
+            <source>LNG_00763</source>
+            <translation>Schakel geselecteerde kanalen uit</translation>
+        </message>
+        <message>
+            <source>LNG_00764</source>
+            <translation>Schakel geselecteerde kanalen in</translation>
+        </message>
+        <message>
+            <source>LNG_00765</source>
+            <translation>Toon uitgeschakelde kanalen</translation>
+        </message>
+        <message>
+            <source>LNG_00766</source>
+            <translation>IP-adres: %1 | Poort: %2 | %3/%4 actieve kanalen</translation>
+        </message>
+        <message>
+            <source>LNG_00767</source>
+            <translation>Selecteer/deselecteer alle zichtbare kanalen</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>PTZ uitgeschakeld voor deze recorder (klik om in te schakelen)</translation>
+        </message>
+        <message>
+            <source>LNG_00775</source>
+            <translation>PTZ ingeschakeld voor deze camera (klik om uit te schakelen)</translation>
+        </message>
+        <message>
+            <source>LNG_00776</source>
+            <translation>PTZ uitgeschakeld voor deze camera (klik om in te schakelen)</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Vullen (bijsnijden)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Pasvorm (stangen)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Strek</translation>
+        </message>
+        <message>
+            <source>LNG_00801</source>
+            <translation>Video fit: Globaal (klik om te fietsen)</translation>
+        </message>
+        <message>
+            <source>LNG_00802</source>
+            <translation>Videopasvorm: vullen (klik om te bladeren)</translation>
+        </message>
+        <message>
+            <source>LNG_00803</source>
+            <translation>Videopasvorm: Pasvorm (klik om te fietsen)</translation>
+        </message>
+        <message>
+            <source>LNG_00804</source>
+            <translation>Videopasvorm: Stretch (klik om te fietsen)</translation>
+        </message>
+        <message>
+            <source>LNG_00805</source>
+            <translation>Stel videogeschikt in voor geselecteerde camera's</translation>
+        </message>
+        <message>
+            <source>LNG_00806</source>
+            <translation>Globaal (standaard)</translation>
+        </message>
+    </context>
     <context>
         <name>NvrSettingsPanel</name>
         <message>
@@ -1124,7 +1364,107 @@
             <source>LNG_00534</source>
             <translation>RTSP-poort (554)</translation>
         </message>
-    <message><source>LNG_00569</source><translation>Externe recorder (WAN / NAT)</translation></message><message><source>LNG_00570</source><translation>Optimaliseert streaming via internet/NAT: vergroot FFmpeg-analysebuffers en time-outs, dwingt TCP-transport af, gebruikt Sub-Stream in het raster en schakelt bij vergroten over naar Main-Stream (tenzij Sub handmatig is afgedwongen), start camera's gefaseerd en slaat onbereikbare HTTP-poorten over.</translation></message><message><source>LNG_00571</source><translation>Poorten testen</translation></message><message><source>LNG_00572</source><translation>Poorten testen...</translation></message><message><source>LNG_00573</source><translation>Voer het IP-adres van de recorder in om de poorten te testen.</translation></message><message><source>LNG_00574</source><translation>Open (%1 ms) — aanmelden, status &amp; archief</translation></message><message><source>LNG_00575</source><translation>Onbereikbaar — vereist voor SDK-aanmelding &amp; archief</translation></message><message><source>LNG_00576</source><translation>Open (%1 ms) — Live View-streaming</translation></message><message><source>LNG_00577</source><translation>Onbereikbaar — VEREIST voor Live View (stuur deze poort door in de router!)</translation></message><message><source>LNG_00578</source><translation>Open (%1 ms) — snelle ISAPI-detectie</translation></message><message><source>LNG_00579</source><translation>Onbereikbaar — optioneel wanneer de SDK-poort open is</translation></message><message><source>LNG_00580</source><translation>Camera's gedetecteerd via SDK, maar RTSP-poort (%1) is onbereikbaar — Live View vereist het doorsturen van de RTSP-poort!</translation></message><message><source>LNG_00632</source><translation>Wijzigingen opslaan</translation></message><message><source>LNG_00646</source><translation>Miniaturen: %1/%2 (%3%)</translation></message><message><source>LNG_00773</source><translation>PTZ ingeschakeld (klik om PTZ voor deze recorder uit te schakelen)</translation></message><message><source>LNG_00774</source><translation>PTZ uitgeschakeld voor deze recorder (klik om in te schakelen)</translation></message><message><source>LNG_00782</source><translation>De NVR-indeling bestaat al</translation></message><message><source>LNG_00783</source><translation>Herstel de NVR-indeling</translation></message><message><source>LNG_00784</source><translation>Geen actieve camera's om NVR-indeling te creëren</translation></message><message><source>LNG_00795</source><translation>Streamsleutel (optioneel)</translation></message><message><source>LNG_00796</source><translation>Verificatiecode (als Stream Encryption is ingeschakeld)</translation></message><message><source>LNG_00797</source><translation>Hoofdlettergevoelige Hik-Connect-verificatiecode voor recorders waarop Stream Encryption is ingeschakeld. Laat leeg voor niet-versleutelde recorders (gebruikt GPU-versnelde RTSP).</translation></message><message><source>LNG_00800</source><translation>Streamsleutel tonen/verbergen</translation></message><message><source>LNG_00807</source><translation>Wanneer een streamsleutel is ingesteld, gebruiken Live View, Afspelen, Miniaturen en Downloads de Hikvision SDK (PlayM4) in plaats van RTSP/FFmpeg. Video wordt gedecodeerd en gedecodeerd op de CPU zonder GPU-hardwareversnelling (hoger CPU-gebruik op grote rasters), en gecodeerde downloads worden direct opnieuw gecodeerd naar MP4. Laat dit leeg tenzij Stream Encryption is ingeschakeld op de recorder.</translation></message><message><source>LNG_00826</source><translation>BÈTA-functie — werkt mogelijk niet zoals verwacht of helemaal niet.</translation></message></context>
+        <message>
+            <source>LNG_00569</source>
+            <translation>Externe recorder (WAN / NAT)</translation>
+        </message>
+        <message>
+            <source>LNG_00570</source>
+            <translation>Optimaliseert streaming via internet/NAT: vergroot FFmpeg-analysebuffers en time-outs, dwingt TCP-transport af, gebruikt Sub-Stream in het raster en schakelt bij vergroten over naar Main-Stream (tenzij Sub handmatig is afgedwongen), start camera's gefaseerd en slaat onbereikbare HTTP-poorten over.</translation>
+        </message>
+        <message>
+            <source>LNG_00571</source>
+            <translation>Poorten testen</translation>
+        </message>
+        <message>
+            <source>LNG_00572</source>
+            <translation>Poorten testen...</translation>
+        </message>
+        <message>
+            <source>LNG_00573</source>
+            <translation>Voer het IP-adres van de recorder in om de poorten te testen.</translation>
+        </message>
+        <message>
+            <source>LNG_00574</source>
+            <translation>Open (%1 ms) — aanmelden, status &amp; archief</translation>
+        </message>
+        <message>
+            <source>LNG_00575</source>
+            <translation>Onbereikbaar — vereist voor SDK-aanmelding &amp; archief</translation>
+        </message>
+        <message>
+            <source>LNG_00576</source>
+            <translation>Open (%1 ms) — Live View-streaming</translation>
+        </message>
+        <message>
+            <source>LNG_00577</source>
+            <translation>Onbereikbaar — VEREIST voor Live View (stuur deze poort door in de router!)</translation>
+        </message>
+        <message>
+            <source>LNG_00578</source>
+            <translation>Open (%1 ms) — snelle ISAPI-detectie</translation>
+        </message>
+        <message>
+            <source>LNG_00579</source>
+            <translation>Onbereikbaar — optioneel wanneer de SDK-poort open is</translation>
+        </message>
+        <message>
+            <source>LNG_00580</source>
+            <translation>Camera's gedetecteerd via SDK, maar RTSP-poort (%1) is onbereikbaar — Live View vereist het doorsturen van de RTSP-poort!</translation>
+        </message>
+        <message>
+            <source>LNG_00632</source>
+            <translation>Wijzigingen opslaan</translation>
+        </message>
+        <message>
+            <source>LNG_00646</source>
+            <translation>Miniaturen: %1/%2 (%3%)</translation>
+        </message>
+        <message>
+            <source>LNG_00773</source>
+            <translation>PTZ ingeschakeld (klik om PTZ voor deze recorder uit te schakelen)</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>PTZ uitgeschakeld voor deze recorder (klik om in te schakelen)</translation>
+        </message>
+        <message>
+            <source>LNG_00782</source>
+            <translation>De NVR-indeling bestaat al</translation>
+        </message>
+        <message>
+            <source>LNG_00783</source>
+            <translation>Herstel de NVR-indeling</translation>
+        </message>
+        <message>
+            <source>LNG_00784</source>
+            <translation>Geen actieve camera's om NVR-indeling te creëren</translation>
+        </message>
+        <message>
+            <source>LNG_00795</source>
+            <translation>Streamsleutel (optioneel)</translation>
+        </message>
+        <message>
+            <source>LNG_00796</source>
+            <translation>Verificatiecode (als Stream Encryption is ingeschakeld)</translation>
+        </message>
+        <message>
+            <source>LNG_00797</source>
+            <translation>Hoofdlettergevoelige Hik-Connect-verificatiecode voor recorders waarop Stream Encryption is ingeschakeld. Laat leeg voor niet-versleutelde recorders (gebruikt GPU-versnelde RTSP).</translation>
+        </message>
+        <message>
+            <source>LNG_00800</source>
+            <translation>Streamsleutel tonen/verbergen</translation>
+        </message>
+        <message>
+            <source>LNG_00807</source>
+            <translation>Wanneer een streamsleutel is ingesteld, gebruiken Live View, Afspelen, Miniaturen en Downloads de Hikvision SDK (PlayM4) in plaats van RTSP/FFmpeg. Video wordt gedecodeerd en gedecodeerd op de CPU zonder GPU-hardwareversnelling (hoger CPU-gebruik op grote rasters), en gecodeerde downloads worden direct opnieuw gecodeerd naar MP4. Laat dit leeg tenzij Stream Encryption is ingeschakeld op de recorder.</translation>
+        </message>
+        <message>
+            <source>LNG_00826</source>
+            <translation>BÈTA-functie — werkt mogelijk niet zoals verwacht of helemaal niet.</translation>
+        </message>
+    </context>
     <context>
         <name>NvrStatusDialog</name>
         <message>
@@ -1957,7 +2297,35 @@
             <source>LNG_00111</source>
             <translation>Open de map met momentopnamen</translation>
         </message>
-    <message><source>LNG_00068</source><translation>Toewijzen aan actieve viewport</translation></message><message><source>LNG_00725</source><translation>SDK-aanmelding bij de recorder is vereist: opname-informatie kan niet worden geladen.</translation></message><message><source>LNG_00736</source><translation>Bewegingsdetectie op de tijdlijn verbergen</translation></message><message><source>LNG_00737</source><translation>Toon bewegingsdetectie op de tijdlijn</translation></message><message><source>LNG_00738</source><translation>Bewegingsdetectie actief</translation></message><message><source>LNG_00739</source><translation>Retentie van recorder: %1</translation></message><message><source>LNG_00751</source><translation>Ga naar de tijd (UU:mm), druk op Enter</translation></message></context>
+        <message>
+            <source>LNG_00068</source>
+            <translation>Toewijzen aan actieve viewport</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>SDK-aanmelding bij de recorder is vereist: opname-informatie kan niet worden geladen.</translation>
+        </message>
+        <message>
+            <source>LNG_00736</source>
+            <translation>Bewegingsdetectie op de tijdlijn verbergen</translation>
+        </message>
+        <message>
+            <source>LNG_00737</source>
+            <translation>Toon bewegingsdetectie op de tijdlijn</translation>
+        </message>
+        <message>
+            <source>LNG_00738</source>
+            <translation>Bewegingsdetectie actief</translation>
+        </message>
+        <message>
+            <source>LNG_00739</source>
+            <translation>Retentie van recorder: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00751</source>
+            <translation>Ga naar de tijd (UU:mm), druk op Enter</translation>
+        </message>
+    </context>
     <context>
         <name>Player</name>
         <message>
@@ -2144,7 +2512,43 @@
             <source>LNG_00187</source>
             <translation>Terugspoelweergave sluiten</translation>
         </message>
-    <message><source>LNG_00581</source><translation>RTSP-poort (%1) onbereikbaar</translation></message><message><source>LNG_00754</source><translation>Liveweergave gepauzeerd (archief geopend)</translation></message><message><source>LNG_00771</source><translation>PTZ-bediening (pijltjestoetsen bewegen de camera op volledig scherm)</translation></message><message><source>LNG_00772</source><translation>PTZ-snelheid (klik: sneller, klik met de rechtermuisknop: langzamer)</translation></message><message><source>LNG_00100</source><translation>Sluiten</translation></message><message><source>LNG_00798</source><translation>Geen gedecodeerde video ontvangen: controleer Streamsleutel</translation></message><message><source>LNG_00799</source><translation>Verbinding maken met livestream...</translation></message><message><source>LNG_00725</source><translation>SDK-aanmelding bij de recorder is vereist: opname-informatie kan niet worden geladen.</translation></message><message><source>LNG_00888</source><translation>(Geschatte tekst)</translation></message></context>
+        <message>
+            <source>LNG_00581</source>
+            <translation>RTSP-poort (%1) onbereikbaar</translation>
+        </message>
+        <message>
+            <source>LNG_00754</source>
+            <translation>Liveweergave gepauzeerd (archief geopend)</translation>
+        </message>
+        <message>
+            <source>LNG_00771</source>
+            <translation>PTZ-bediening (pijltjestoetsen bewegen de camera op volledig scherm)</translation>
+        </message>
+        <message>
+            <source>LNG_00772</source>
+            <translation>PTZ-snelheid (klik: sneller, klik met de rechtermuisknop: langzamer)</translation>
+        </message>
+        <message>
+            <source>LNG_00100</source>
+            <translation>Sluiten</translation>
+        </message>
+        <message>
+            <source>LNG_00798</source>
+            <translation>Geen gedecodeerde video ontvangen: controleer Streamsleutel</translation>
+        </message>
+        <message>
+            <source>LNG_00799</source>
+            <translation>Verbinding maken met livestream...</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>SDK-aanmelding bij de recorder is vereist: opname-informatie kan niet worden geladen.</translation>
+        </message>
+        <message>
+            <source>LNG_00888</source>
+            <translation>(Geschatte tekst)</translation>
+        </message>
+    </context>
     <context>
         <name>RootWindow</name>
         <message>
@@ -2427,7 +2831,163 @@
             <source>LNG_00201</source>
             <translation>Nieuw venster laden...</translation>
         </message>
-    <message><source>LNG_00588</source><translation>Rasteropties vergrendelen</translation></message><message><source>LNG_00589</source><translation>Ontgrendel rasteropties</translation></message><message><source>LNG_00656</source><translation>Zoekcamera</translation></message><message><source>LNG_00309</source><translation>Beschikbare versie: %1</translation></message><message><source>LNG_00861</source><translation>Wereldwijde camerastream</translation></message><message><source>LNG_00862</source><translation>Automatisch (per rastergrootte)</translation></message><message><source>LNG_00863</source><translation>Hoofdstroom</translation></message><message><source>LNG_00864</source><translation>Substroom</translation></message><message><source>LNG_00878</source><translation>Indelingen</translation></message><message><source>LNG_00879</source><translation>Programma</translation></message><message><source>LNG_00880</source><translation>Volledig scherm</translation></message><message><source>LNG_00881</source><translation>Controleer updates</translation></message><message><source>LNG_00882</source><translation>Opnieuw opstarten</translation></message><message><source>LNG_00883</source><translation>KVision opnieuw starten?</translation></message><message><source>LNG_00884</source><translation>Verbinding verbroken</translation></message><message><source>LNG_00885</source><translation>Update beschikbaar: %1</translation></message><message><source>LNG_00893</source><translation>Ontgrendel een aangepast updatekanaal</translation></message><message><source>LNG_00894</source><translation>Standaard: Arkanista/KVision. Accepteert eigenaar/repository of een volledige https:// URL naar versie.json.</translation></message><message><source>LNG_00895</source><translation>Redden</translation></message><message><source>LNG_00896</source><translation>Standaard</translation></message><message><source>LNG_00897</source><translation>Kanaal opgeslagen bijwerken.</translation></message><message><source>LNG_00898</source><translation>Ongeldig formaat (gebruik eigenaar/repo of https://...).</translation></message><message><source>LNG_00912</source><translation>Live rastervoorbeeld</translation></message><message><source>LNG_00913</source><translation>Vloeiend</translation></message><message><source>LNG_00914</source><translation>Stream actief en vloeiend</translation></message><message><source>LNG_00915</source><translation>Verbinden…</translation></message><message><source>LNG_00916</source><translation>Offline / fout</translation></message><message><source>LNG_00917</source><translation>Gepauzeerd</translation></message><message><source>LNG_00918</source><translation>Lege sleuf</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>Rasteropties vergrendelen</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>Ontgrendel rasteropties</translation>
+        </message>
+        <message>
+            <source>LNG_00656</source>
+            <translation>Zoekcamera</translation>
+        </message>
+        <message>
+            <source>LNG_00309</source>
+            <translation>Beschikbare versie: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>Wereldwijde camerastream</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>Automatisch (per rastergrootte)</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>Hoofdstroom</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>Substroom</translation>
+        </message>
+        <message>
+            <source>LNG_00878</source>
+            <translation>Indelingen</translation>
+        </message>
+        <message>
+            <source>LNG_00879</source>
+            <translation>Programma</translation>
+        </message>
+        <message>
+            <source>LNG_00880</source>
+            <translation>Volledig scherm</translation>
+        </message>
+        <message>
+            <source>LNG_00881</source>
+            <translation>Controleer updates</translation>
+        </message>
+        <message>
+            <source>LNG_00882</source>
+            <translation>Opnieuw opstarten</translation>
+        </message>
+        <message>
+            <source>LNG_00883</source>
+            <translation>KVision opnieuw starten?</translation>
+        </message>
+        <message>
+            <source>LNG_00884</source>
+            <translation>Verbinding verbroken</translation>
+        </message>
+        <message>
+            <source>LNG_00885</source>
+            <translation>Update beschikbaar: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>Ontgrendel een aangepast updatekanaal</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>Standaard: Arkanista/KVision. Accepteert eigenaar/repository of een volledige https:// URL naar versie.json.</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>Redden</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>Standaard</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>Kanaal opgeslagen bijwerken.</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>Ongeldig formaat (gebruik eigenaar/repo of https://...).</translation>
+        </message>
+        <message>
+            <source>LNG_00912</source>
+            <translation>Live rastervoorbeeld</translation>
+        </message>
+        <message>
+            <source>LNG_00913</source>
+            <translation>Vloeiend</translation>
+        </message>
+        <message>
+            <source>LNG_00914</source>
+            <translation>Stream actief en vloeiend</translation>
+        </message>
+        <message>
+            <source>LNG_00915</source>
+            <translation>Verbinden…</translation>
+        </message>
+        <message>
+            <source>LNG_00916</source>
+            <translation>Offline / fout</translation>
+        </message>
+        <message>
+            <source>LNG_00917</source>
+            <translation>Gepauzeerd</translation>
+        </message>
+        <message>
+            <source>LNG_00918</source>
+            <translation>Lege sleuf</translation>
+        </message>
+        <message>
+            <source>LNG_00926</source>
+            <translation>Live video is opzettelijk weggelaten om CPU-, GPU- en netwerkbronnen te besparen.</translation>
+        </message>
+        <message>
+            <source>LNG_00927</source>
+            <translation>Leg frames vast om te bekijken</translation>
+        </message>
+        <message>
+            <source>LNG_00928</source>
+            <translation>Vastleggen...</translation>
+        </message>
+        <message>
+            <source>LNG_00929</source>
+            <translation>Duidelijke kaders</translation>
+        </message>
+        <message>
+            <source>LNG_00299</source>
+            <translation>Lay-out- en rasterhulpmiddelen</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>Controleren op updates...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>U gebruikt de nieuwste versie.</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>Kan niet controleren op updates.</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>Dichtbij</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>Totaal</translation>
+        </message>
+    </context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -4434,7 +4994,7 @@
             <source>LNG_00537</source>
             <translation>Taal en lokalisatie: Volledige meertalige ondersteuning voor nieuwe poortopties.</translation>
         </message>
-            <message>
+        <message>
             <source>LNG_00538</source>
             <translation>RTSP-transport per NVR: Optie om het RTSP-transportprotocol (Auto/TCP/UDP) per recorder te selecteren voor betere WAN/NAT-compatibiliteit.</translation>
         </message>
@@ -4442,7 +5002,741 @@
             <source>LNG_00539</source>
             <translation>UI-synchronisatie: Het instellingenvenster voor weergave toont nu de recorderspecifieke RTSP-transportoverschrijvingen.</translation>
         </message>
-<message><source>LNG_00540</source><translation>Vereenvoudigde interne URI's: Interne hikvision:// URI's opgeschoond door overbodige poort- en inloggegevensparameters te verwijderen.</translation></message><message><source>LNG_00541</source><translation>Verwerking van aangepaste poorten: Probleem met zoeken naar HTTP ISAPI-opnamen op aangepaste poorten opgelost.</translation></message><message><source>LNG_00542</source><translation>URI-migratie: Automatische opstartmigratie toegevoegd om oude opgeslagen hikvision:// URI's op te schonen en inloggegevens en poorten uit de interface te verwijderen.</translation></message><message><source>LNG_00543</source><translation>Diagnostische logboeken: Optie toegevoegd in instellingen om uitgebreide FFmpeg- en QML-diagnostische logs naar kvision_diagnostic.log te schrijven.</translation></message><message><source>LNG_00544</source><translation>Oplossing voor live streaming op aangepaste poorten: Live videostreaming bij gebruik van aangepaste HTTP/RTSP-poorten opgelost, reactieve weergave-updates en correcte URL-codering van inloggegevens toegevoegd.</translation></message><message><source>LNG_00545</source><translation>ISAPI-detectiearchitectuur: Cameradetectie herzien om IP Proxy-, analoge en streamingkanalen onafhankelijk te scannen met automatische Digest/Basic-onderhandeling.</translation></message><message><source>LNG_00546</source><translation>Console-geheugenrapportage: Registreert de exacte hoeveelheid RAM die na elke periodieke geheugenvrijgave aan de systeemkernel wordt geretourneerd.</translation></message><message><source>LNG_00547</source><translation>Herziening Chinese (zh_CN) vertaling: Alle Chinese UI-teksten zijn herschreven met nauwkeurige camerabewakingsterminologie (PR #6 door @kunxiang1).</translation></message><message><source>LNG_00548</source><translation>Ubuntu/Debian-installatiescript &amp; probleemoplossing: Automatisch installatiescript (tools/install_ubuntu.sh) en RTSP/QtMultimedia-gids toegevoegd aan alle 22 handleidingen.</translation></message><message><source>LNG_00549</source><translation>Volledige diagnoselogboeken genereren (opnieuw opstarten vereist)</translation></message><message><source>LNG_00550</source><translation>Stabiliteits- en streamfixes: Automatische terugval naar softwaredecodering bij mislukte hardwareversnelling, herstelde Auto/Sub-streamwisseling voor hikvision://-kanalen zonder secundaire URL, gelokaliseerde diagnoselogboekoptie, behoud van kritieke QML-opstartfouten op stderr en expliciete C++17 AVDictionary-deletertypering.</translation></message><message><source>LNG_00551</source><translation>Importeren / exporteren</translation></message><message><source>LNG_00552</source><translation>Maak een back-up van uw recorders, camera-indelingen en applicatie-instellingen en draag deze naadloos over tussen Linux en Windows.</translation></message><message><source>LNG_00553</source><translation>Configuratie exporteren</translation></message><message><source>LNG_00554</source><translation>Bewaar huidige instellingen (recorders, camera-indelingen, voorkeuren) in een configuratiebestand dat compatibel is met zowel Linux als Windows.</translation></message><message><source>LNG_00555</source><translation>Instellingen exporteren naar bestand...</translation></message><message><source>LNG_00556</source><translation>Configuratie importeren</translation></message><message><source>LNG_00557</source><translation>Instellingen laden vanuit een configuratiebestand (.conf / .ini). Snapshot- en video-opnamepaden worden automatisch aangepast aan het huidige besturingssysteem.</translation></message><message><source>LNG_00558</source><translation>Instellingen importeren uit bestand...</translation></message><message><source>LNG_00559</source><translation>Actief configuratiebestand</translation></message><message><source>LNG_00560</source><translation>Open de configuratiemap</translation></message><message><source>LNG_00561</source><translation>Instellingen succesvol geëxporteerd naar: %1</translation></message><message><source>LNG_00562</source><translation>Instellingen geïmporteerd uit: %1</translation></message><message><source>LNG_00563</source><translation>Er is een fout opgetreden tijdens het lezen of schrijven van het configuratiebestand.</translation></message><message><source>LNG_00564</source><translation>Ondersteuning toegevoegd voor het bouwen van de applicatie voor 64-bit Windows (PR #7, @kunxiang1). Het nieuwe configuratie-import- en exporttabblad draagt ​​configuratiebestanden over tussen Linux en Windows en past paden automatisch aan (.conf / .ini). Op Windows wordt de configuratie opgeslagen in INI-formaat (%APPDATA%\KVision\KVision.ini). De leidende schuine streep in de paden naar de snapshot- en videomappen in Windows is opgelost.</translation></message><message><source>LNG_00565</source><translation>Herstel van archiefdownload en MP4-conversie: Conversieproblemen van .pspart naar .mp4 op Windows opgelost door ffmpeg.exe mee te leveren, een 3-staps conversiepijplijn toe te voegen (ffmpeg CLI met AAC, poging zonder audio -an en ingebouwde libavformat-remuxer), NTFS-bestandsgrootte direct uit te lezen en vastgelopen downloads vóór SDK-time-out netjes af te ronden.</translation></message><message><source>LNG_00566</source><translation>Herstel van map weergeven bij momentopnamen: De knop 'Bladeren' in het snelle momentopnamedialoogvenster (SnapshotSavedDialog) en download-/instellingenvensters op Windows hersteld via Context.openLocalFolder() met explorer.exe-terugval.</translation></message><message><source>LNG_00567</source><translation>Windows-programmapictogram (.exe) en visuele verfijning: Multiresolutiepictogram (kvision.ico) en versiemetadata (kvision.rc) ingesloten in kvision.exe en het donkere Compact-thema voor CheckBox-elementen verbeterd.</translation></message><message><source>LNG_00568</source><translation>Systeemstatistiekenpaneel op Windows hersteld: native Win32 CPU- en RAM-monitoring toegevoegd, detectie van subvensters en kindprocessen via Toolhelp32, GPU- en VRAM-meting via nvml.dll en universele Windows PDH-tellers (NVIDIA, AMD, Intel), en gestabiliseerde 1-seconde netwerksnelheid (Mbps) bemonstering.</translation></message><message><source>LNG_00582</source><translation>Modus 'Externe recorder (WAN / NAT)' &amp; poortcontrole: Ingebouwde TCP-poorttester (SDK, RTSP, HTTP) en WAN/NAT-optimalisatieprofiel per recorder toegevoegd (vergrote FFmpeg-buffers en time-outs, automatisch TCP-transport, Sub-Stream in het raster met overschakeling naar Main bij vergroten, gefaseerde camerastart en exponentiële herverbinding), inclusief OSD-melding bij een onbereikbare RTSP-poort.</translation></message><message><source>LNG_00583</source><translation>Cameradetectie &amp; externe streaming opgelost (Issue #9): Detectie van analoge (BNC/coax) en IP-kanalen op hybride DVR's en NVR's bij gesloten HTTP-poort hersteld (correcte RTSP-kanaaltoewijzing, OSD-cameranaam via SDK en archiefzoekfunctie via SDK NET_DVR_FindFile_V40), externe curl vervangen door native Qt-netwerk, FFmpeg 4.x/5.0+ RTSP timeout/stimeout-conflicten opgelost, MakeKeyFrameSub toegevoegd en automatische terugval van Sub naar Main hersteld.</translation></message><message><source>LNG_00584</source><translation>FFmpeg-parameters worden automatisch beheerd door de modus 'Externe recorder (WAN / NAT)'.</translation></message><message><source>LNG_00587</source><translation>Hoogte activeringszone bovenste balk (px)</translation></message><message><source>LNG_00585</source><translation>Dynamische terugloop van weergaven in de bovenbalk: De bovenste werkbalk is opnieuw opgebouwd zodat weergave- en recorderknoppen dynamisch over meerdere rijen worden verdeeld (Flow-indeling) op basis van de vensterbreedte, met een verticale rand, uniforme afgeronde hoeken en cursorvolging op vensterniveau tegen ongewenst automatisch verbergen.</translation></message><message><source>LNG_00586</source><translation>Verticale schuifbalken met hoog contrast: Een duidelijk zichtbare verticale schuifbalk toegevoegd aan de recorderlijst in het NVR-statusvenster en de positionering en zichtbaarheid van verticale schuifbalken in alle instellingentabbladen gecorrigeerd met duidelijke randen en cyaan markering.</translation></message><message><source>LNG_00590</source><translation>Persistentietijd van de bovenste balk (ms)</translation></message><message><source>LNG_00591</source><translation>Schakel het samenvoegen en splitsen van vensters in</translation></message><message><source>LNG_00595</source><translation>Rasteruitbreiding op de bovenste balk en automatisch verbergen: de rastervergrendelingsschakelaar vervangen door een compacte chevron-uitbreiding met dynamische knoptips voor vergrendelen/ontgrendelen, knoppen voor de rastergrootte gerangschikt in een matrix van 3x3 in een uitsteeksel van 4 rijen met de optieknop in rij 1, rechts uitgelijnde vooraf ingestelde weergaveknoppen, en een configureerbare triggerzonehoogte (px) en persistentievertraging (ms, standaard 500 ms) toegevoegd, live gesynchroniseerd tussen vensters.</translation></message><message><source>LNG_00596</source><translation>Aanhoudend samengevoegde zichtvensters en contextmenu samenvoegen/splitsen: samengevoegde zichtvensterbereiken behouden (savedColumnSpan/savedRowSpan) bij het schakelen tussen grotere en kleinere rasters (bijv. 4x4 -&gt; 2x2 -&gt; 4x4), een fout bij het wijzigen van de grootte van de toewijzing in ViewportsLayoutModel opgelost, ergonomische contextmenu-ondersteuning voor samenvoegen toegevoegd met de rechtermuisknop (2x2+ submenu met live cyaan celvoorbeeld en slimme rand verankering) en splitsen met één klik, plus een schakelaar Instellingen om dit in of uit te schakelen.</translation></message><message><source>LNG_00597</source><translation>Automatisering van lokalisatiecontexten en tagvrijgave: Translate_ts.py geüpgraded om vertaalsleutels automatisch in hun exacte QML-contexten te plaatsen, recente sleutels (LNG_00585–LNG_00594) naar alle 23 talen verplaatst en uniforme workflows voor tagvrijgave zodat v* releases wachten op Debian/Ubuntu, AppImage en Windows-builds en alle assets atomair publiceren.</translation></message><message><source>LNG_00598</source><translation>Onmiddellijke oplossing voor persistentie van instellingen: oplossing voor een conflictsituatie tussen QML-instellingen (timer van 500 ms) en het opnieuw laden van configuratiebestanden, waardoor 'Zoomanimatie van viewport uitschakelen' en andere selectievakjes kon worden teruggezet naar hun vorige schijfstatus; behield alle selectievakjes in de zijbalk en lockGridSize onmiddellijk via Context.writeSetting(), herstelde reactieve CheckBox-bindingen en wiste de instellingen bij het afsluiten van de applicatie.</translation></message><message><source>LNG_00599</source><translation>Russische lokalisatie (PR #10): Russische UI-vertaalcatalogus (Русский (ИИ)) toegevoegd, bijgedragen in PR #10 door @demon-5656, geregistreerd in Context, SideBar en translate_ts.py, en alle 30 nieuwere post-PR-tekenreeksen vertaald (LNG_00569–LNG_00598).</translation></message><message><source>LNG_00600</source><translation>Indelingsgroepen</translation></message><message><source>LNG_00621</source><translation>Transparantie van de achtergrond van de bovenste balk</translation></message><message><source>LNG_00622</source><translation>0% = ondoorzichtige achtergrond, 100% = volledig transparant</translation></message><message><source>LNG_00635</source><translation>Groepen en inklapbare vakken in de bovenste balk bekijken: een tabblad Lay-outgroepen toegevoegd om aangepaste weergaven, NVR-weergaven en NVR-rasters te groeperen in ingekaderde dock-vakken met een netwerkpictogram, blijvend lege groepen totdat ze worden verwijderd, ondertitels voor actieve weergave op samengevouwen groepsknoppen, titelbalk-pinschakelaars gesynchroniseerd met 'Standaard samengevouwen', automatisch samenvouwen wanneer u buiten klikt of de bovenste balk verlaat/samenvouwt, en inline scheidingstekens voor regeleinden.</translation></message><message><source>LNG_00636</source><translation>Herordenen via slepen en neerzetten zonder onderbreking van de stream: Live opnieuw ordenen met slepen en neerzetten toegevoegd tussen voorinstellingen en lay-outgroepen (masterreeks in de bovenste balk, groepsvolgorde en groepsleden) plus 'Toon ook als niet-gegroepeerd'-schakelaars, terwijl actieve live camerastreams netjes blijven draaien en worden gesynchroniseerd tussen hulpvensters.</translation></message><message><source>LNG_00637</source><translation>Transparantie en instellingen van de bovenste balk / NVR-cameralijst UI Pools: Een live achtergrondtransparantie van de bovenste balk (0%-100%) toegevoegd, gesynchroniseerd tussen vensters, een directe 'Wijzigingen opslaan'-actie bij NVR-bewerking zonder verplichte herontdekking, uniforme hoekradii over alle tabbladen Instellingen en het NVR-cameralijstvenster (inclusief tegelknoppen en miniatuurgenerator), een vector NVR-recorderkoppictogram en gedetailleerde documentatie over View Groups.</translation></message><message><source>LNG_00638</source><translation>Verificatie van bronnen en stabiliteit: gecontroleerde uitbreiding/samenvouwing van dynamische groepen, herschikking van weergaven en NVR-bewerkingspaden om een ​​goede spelerpooling en nulgeheugengroei te garanderen.</translation></message><message><source>LNG_00641</source><translation>Herstel van opstartweergave en verborgen weergaven: herstelt altijd de laatste actieve weergave bij het opstarten zonder de opgeslagen selectie te overschrijven, voorkomt strikt het activeren of voorstellen van verborgen weergaven (terugvallen op de eerste zichtbare weergave of geen als ze allemaal verborgen zijn) en schakelt over naar patchversiebeheer (v2.7.10).</translation></message><message><source>LNG_00643</source><translation>Schakel 'Camera toevoegen' in het contextmenu in</translation></message><message><source>LNG_00649</source><translation>NVR-recorder opnieuw ordenen via slepen en neerzetten, cameracontextmenu toevoegen en batchindeling selecteren: geanimeerde herschikking via slepen en neerzetten toegevoegd voor NVR-recorders in Instellingen met live uit elkaar spatiëring, gesynchroniseerd met de viewport, klik met de rechtermuisknop op het submenu 'Camera toevoegen'. Meervoudige selectie van camerarasters en batchtoevoeging toegevoegd aan actieve lay-outs met lege slotprioriteit, automatisch genereren van miniaturen met live voortgangsbadges, opschonen van trapsgewijze verwijdering van recorders, en opgeloste persistentieraces van NVR-instellingen en het maken van dubbele lay-outs.</translation></message><message><source>LNG_00650</source><translation>Opstartcrash bij schone installatie en portabiliteitsoplossing: Een oneindige configuratiesynchronisatie-recursiecrash (SIGSEGV) op nieuwe installaties zonder een bestaand configuratiebestand opgelost door configFileChanged-meldingen uit te stellen en migratievlaggen voor het AV-formaat aan te houden voordat opties werden geschreven, en de ongebruikte libavdevice-afhankelijkheid verwijderd, zodat KVision netjes draait op minimale Linux-distributies en AppImage-omgevingen zonder libjack.</translation></message><message><source>LNG_00651</source><translation>AppImage: Vaste RTSP SHA-256 Digest-authenticatie met Hikvision NVR's (401 niet-geautoriseerd)</translation></message><message><source>LNG_00652</source><translation>Ontbrekende, gemengde en defecte vertalingen van tijdelijke aanduidingen in alle 23 taalcatalogi opgelost</translation></message><message><source>LNG_00653</source><translation>Gebruikersinterface</translation></message><message><source>LNG_00654</source><translation>Lettergrootte van Viewport-infobadge</translation></message><message><source>LNG_00666</source><translation>Snel camera zoeken (Ctrl+F / Ctrl+S) toegevoegd vanuit de bovenste balk en het contextmenu van het viewport, met miniaturen, toegewezen weergaven en acties om te markeren in de lay-out, af te spelen in 1x1 archief of toe te wijzen aan de geselecteerde viewport.</translation></message><message><source>LNG_00667</source><translation>Er is een Kleurkiezer toegevoegd in Lay-outs om de kleur van lay-outknoppen op de bovenste balk, in Lay-outgroepen en in camerazoekresultaten aan te passen.</translation></message><message><source>LNG_00668</source><translation>Instellingen voor contextmenu en gebruikersinterface verplaatst naar een speciaal subtabblad Gebruikersinterface onder Instellingen, een configureerbare lettertypegrootte voor de Viewport-infobadge (1-72 px) en uniforme lettergroottes voor optielabels toegevoegd.</translation></message><message><source>LNG_00669</source><translation>De bovenste balk van het archiefvenster is bijgewerkt om de achtergrondtransparantie te respecteren, de archiefcameralijst + -knop gemoderniseerd en pictogrammen toegevoegd aan alle contextmenu-items van het viewport.</translation></message><message><source>LNG_00670</source><translation>Deze weergaven hebben een beperkte functionaliteit en zijn bedoeld voor het rechtstreeks toevoegen van willekeurige camera's via ONVIF/RTSP of individuele ONVIF/RTSP-kanalen van andere typen recorders.</translation></message><message><source>LNG_00671</source><translation>Deze lay-outs zijn de standaardrasters van Hikvision NVR-recorders.</translation></message><message><source>LNG_00672</source><translation>AANBEVOLEN</translation></message><message><source>LNG_00673</source><translation>Dit zijn door de gebruiker gebouwde weergaven die zijn samengesteld uit beschikbare geconfigureerde camera's van verschillende NVR-recorders.</translation></message><message><source>LNG_00675</source><translation>Schakel de optie 'Hernoemen' in</translation></message><message><source>LNG_00679</source><translation>Camera's hernoemen vanuit liveweergave: een optie Hernoemen toegevoegd aan het rechtsklikmenu van de camera (voor Hikvision-camera's) met een schoon pop-upvenster en een schakelaar in de contextmenu-instellingen.</translation></message><message><source>LNG_00680</source><translation>Duidelijkere uitgeschakelde menu-opties: Verbeterd het rechtsklikmenu van het viewport, zodat niet-beschikbare opties duidelijk leesbaar blijven in een gedimde grijze tint en uniforme hover-accentkleuren.</translation></message><message><source>LNG_00681</source><translation>Verbeterde lay-outorganisatie: lay-outgroepen verplaatst naar een subtabblad onder Lay-outs en NVR Views-lay-outs (rasterweergaven) bovenaan de pagina Lay-outs geplaatst.</translation></message><message><source>LNG_00682</source><translation>Vertaald cameratellinglabel: Het cameratellinglabel gelokaliseerd in het submenu Camera toevoegen in alle ondersteunde talen.</translation></message><message><source>LNG_00683</source><translation>Consistente dialoogvoetteksten en adaptieve knoppen: uniforme voettekstbalken en adaptieve knopbreedtes in de dialoogvensters Camera hernoemen, Viewport-instellingen, NVR-status en momentopname opgeslagen, de recordernaam toegevoegd aan Camera hernoemen en het voorbeeld opnieuw instellen voordat u bevestigt.</translation></message><message><source>LNG_00684</source><translation>Betrouwbaar opslaan van instellingen: Er is een probleem opgelost waarbij opties zoals Audioverwerking volledig uitschakelen en Zoomanimatie van viewport uitschakelen konden worden gereset na het sluiten van hulpvensters of het updaten. Instellingen die in elk venster zijn gewijzigd, blijven nu opgeslagen en gesynchroniseerd.</translation></message><message><source>LNG_00685</source><translation>Stabiliteit bij het genereren van miniaturen: Een crash opgelost (vooral in Windows) bij het genereren van cameraminiaturen terwijl liveweergave op de achtergrond actief was.</translation></message><message><source>LNG_00686</source><translation>Opstarten van app schoon: Voorkomt dat het paneelvenster leeg wordt geopend bij het opstarten voordat het hoofdvenster is geladen na een crash.</translation></message><message><source>LNG_00687</source><translation>Crashfix voor het afspelen van archief: Voorheen konden beschadigde of ongebruikelijk grote frames van de NVR-decoder het geheugen overbelasten en het afspelen van het archief laten crashen. Nu worden de afmetingen en buffergroottes strikt gecontroleerd voordat frames worden gekopieerd.</translation></message><message><source>LNG_00688</source><translation>Archiefsessies met meerdere camera's: Vroeger kon het openen van meerdere archiefcamera's vanaf één recorder tegelijk aanmeldingen dupliceren of per ongeluk andere vensters ontkoppelen. Nu delen gelijktijdige logins één sessie netjes en worden fouten geïsoleerd.</translation></message><message><source>LNG_00689</source><translation>Onmiddellijke wijzigingen in de inloggegevens: Voorheen werd bij het wijzigen van de gebruikersnaam of het wachtwoord van een recorder de oude sessie, opgeslagen in de cache via IP/poort, steeds opnieuw gebruikt totdat deze opnieuw werd opgestart. Nu worden de inloggegevens ook gecontroleerd, dus wijzigingen zijn meteen van toepassing.</translation></message><message><source>LNG_00690</source><translation>Controles op exportfouten bij opnemen: voorheen konden gedeeltelijke bestanden groter dan 4 KB na een netwerk-/SDK-fout worden gemarkeerd als succesvolle MP4-downloads. Fouten verwijderen nu onvolledige bestanden op de juiste manier, wachten op het opstarten van de SDK en valideren zoekdatums.</translation></message><message><source>LNG_00691</source><translation>Vensterlimiet op Windows en aangepaste configuraties: voorheen werkte de hulpvensterlimiet niet op Windows (/proc was alleen voor Linux) en werden aangepaste -c-configuraties genegeerd bij het opstarten. Nu handhaven platformonafhankelijke sloten de limiet overal en wordt -c gerespecteerd.</translation></message><message><source>LNG_00692</source><translation>Soepelere archiefbediening en statusbanner: voorheen kon een snelle start van een archief met meerdere camera's kort rood knipperen. Geen opnamewaarschuwing en FPS/afspeelstatus had thread-races. Nu zijn statusupdates atomair en knippert het opstarten van het afspelen niet langer rood.</translation></message><message><source>LNG_00693</source><translation>Lager inactief CPU-gebruik in liveweergave: voorheen tikte een verborgen, verouderde nepspeler op 25 Hz op elke camerategel. Nu wordt het alleen geladen als het expliciet is ingeschakeld en stopt het de timer als het verborgen is.</translation></message><message><source>LNG_00694</source><translation>Flatpak &amp; RPM Linux-oplossingen: Vaste bibliotheekzoekpaden (INSTALL_RPATH) voor Hikvision SDK in Flatpak- en RPM-pakketten, en gebundelde FFmpeg 9.1 in Flatpak voor H.265 (HEVC) afspelen en SHA-256 RTSP Digest-authenticatie.</translation></message><message><source>LNG_00695</source><translation>Automatisch controleren op updates</translation></message><message><source>LNG_00696</source><translation>Controleer op updates</translation></message><message><source>LNG_00697</source><translation>Controleren op updates...</translation></message><message><source>LNG_00698</source><translation>U gebruikt de nieuwste versie.</translation></message><message><source>LNG_00699</source><translation>Kan niet controleren op updates.</translation></message><message><source>LNG_00700</source><translation>Dempende pulserende update-gloei-indicator</translation></message><message><source>LNG_00701</source><translation>Configuratie importeren: opslagpaden</translation></message><message><source>LNG_00702</source><translation>Kies waar snapshots en geëxporteerde video's op deze computer moeten worden opgeslagen:</translation></message><message><source>LNG_00703</source><translation>Map Snapshots (afbeeldingen):</translation></message><message><source>LNG_00704</source><translation>Map met opnames (video's):</translation></message><message><source>LNG_00705</source><translation>Blader...</translation></message><message><source>LNG_00706</source><translation>Blijf actueel</translation></message><message><source>LNG_00707</source><translation>Systeemstandaarden</translation></message><message><source>LNG_00708</source><translation>In geïmporteerd bestand: %1 (aangepast voor dit systeem)</translation></message><message><source>LNG_00709</source><translation>In geïmporteerd bestand: %1</translation></message><message><source>LNG_00710</source><translation>Importeren</translation></message><message><source>LNG_00711</source><translation>Annuleren</translation></message><message><source>LNG_00712</source><translation>Verbeterde updatemeldingen: Updatecontroles gebruiken nu een statisch releasebestand versie.json (met oudere API-fallback) en worden elke 12 uur uitgevoerd in het hoofdvenster, met een groene pulserende gloed op de knop Opties en bovenrand, plus instellingen om handmatig te controleren, automatische controles in of uit te schakelen of de gloed te dempen.</translation></message><message><source>LNG_00713</source><translation>Visuele verbeteringen in de bovenste balk: De knop Archief opnieuw ontworpen met een modern donker stijl- en afspeelpictogram voor de videogeschiedenis, en het uitroepteken op de NVR-foutindicator vervangen door een grotere platte SVG-waarschuwingsdriehoek.</translation></message><message><source>LNG_00714</source><translation>Bevestiging van opslagpad bij configuratie-import: het importeren van een configuratiebestand opent nu een modaal dialoogvenster om snapshot- en videomappen te bevestigen of te kiezen, waarbij automatisch incompatibele paden van een ander besturingssysteem, een gebruikersaccount of een ontbrekende schijf worden gedetecteerd.</translation></message><message><source>LNG_00715</source><translation>Optiespaneel opschonen: de interne SideBar-module hernoemd naar OptionsPanel, verouderde zijbalkresten verwijderd en de tooltip Opties bijgewerkt terwijl de bestaande gebruikersinstellingen volledig compatibel bleven.</translation></message><message><source>LNG_00716</source><translation>NixOS / Nix Flakes &amp; KVision VMS-branding: geverifieerde Nix Flakes-ondersteuning voor NixOS (x86_64-linux) toegevoegd en vernieuwde gebruikersgerichte applicatie-branding aan KVision VMS.</translation></message><message><source>LNG_00717</source><translation>Geïsoleerde demomodus (--demo): Start KVision met voorbeeldinternetcamera's, vooraf geconfigureerde lay-outs, miniaturen en archiefweergave in een tijdelijke configuratie zonder uw lokale instellingen aan te raken.</translation></message><message><source>LNG_00718</source><translation>Flatpak &amp; Flathub-gereedheid: KDE-runtime bijgewerkt naar 5.15-25.08, AppStream-metagegevens en Flathub-manifest toegevoegd, overgeschakeld naar fallback-x11 en -DBUILD_TESTING=OFF gehonoreerd in CMake.</translation></message><message><source>LNG_00719</source><translation>Consistentie van miniatuurpaden: hulpvensters lossen nu cameraminiaturen uit de actieve configuratiemap (-c / --demo) consistent op.</translation></message><message><source>LNG_00720</source><translation>Oplossing voor selectie bij afsluiten op volledig scherm: Voorkwam onbedoelde selectie van meerdere camera's bij het verlaten van de volledige schermweergave via dubbelklikken, terwijl Shift+Klik, Shift+Pijl en selectie van het rasterbereik normaal werkten.</translation></message><message><source>LNG_00721</source><translation>Liveweergave slepen en neerzetten: Sleep een camerategel naar een ander slot om van positie te wisselen, of zet camera's rechtstreeks vanuit de Recorder- en Camerazoekvensters neer.</translation></message><message><source>LNG_00722</source><translation>Archief slepen en neerzetten: Sleep camera's vanuit de archiefzijbalk naar een spelersslot, of sleep tussen slots om weergaven te wisselen en opnieuw in te delen.</translation></message><message><source>LNG_00723</source><translation>Soepeler afspelen van meerdere camera's: het toevoegen van een nieuwe camera aan het archiefweergaveraster onderbreekt of herlaadt niet langer camera's die al aan het spelen zijn.</translation></message><message><source>LNG_00724</source><translation>Opstartoplossing voor afspelen: er is een probleem opgelost waarbij bepaalde Hikvision-camera-opnamen vastliepen bij het laden in het venster Afspelen archief.</translation></message><message><source>LNG_00726</source><translation>Clear Archive Login Error Notice: Wanneer SDK-aanmelding bij een recorder mislukt of opnamegegevens niet kunnen worden geladen, toont de archiefspeler nu een duidelijk waarschuwingsbericht.</translation></message><message><source>LNG_00735</source><translation>Taal</translation></message><message><source>LNG_00740</source><translation>Klassieke bewegingsdetectie-tijdlijnmarkeringen: een dunne neongele lijn toegevoegd boven de opnamebalken in archiefweergave en snelle weergave voor alle Hikvision NVR-opnamemodi, met snelle kanaalcontrole en een tijdlijn-schakelknop.</translation></message><message><source>LNG_00741</source><translation>Zijbalkbadges archiveren: Camerategels tonen nu een gele bewegingsbadge wanneer klassieke bewegingsdetectie actief is, en inklapbare recorderheaders geven een retentiebadge weer met de vroegste opnamedatum bij het aanwijzen van de muis.</translation></message><message><source>LNG_00742</source><translation>Kleurcodering voor meerdere camera's en kalenderpunten: geladen archiefvensters gebruiken kleurranden van 1 px die overeenkomen met hun tijdlijnbalken, de kalender toont gekleurde stippen per camera voor dagen met opnamen, en de kalenderkop geeft de bewaartijd van elke camera weer.</translation></message><message><source>LNG_00743</source><translation>Opnieuw ontworpen dialoogvenster voor het downloaden van opnames: Het exportvenster is opnieuw opgebouwd met uniforme donkere afgeronde secties, voorinstellingen voor de snelle duur (+15 m, +30 m, +1 uur, +2 uur), een badge voor de liveduur, uitgelijnde padvelden en consistente knoppen.</translation></message><message><source>LNG_00744</source><translation>Sneller laden van tijdlijnen en middernachtelijk pannen: versneld laden van maandelijkse kalenders en segmenten (ISAPI dailyDistribution, SDK MRD, snel zoeken) en vast pannen van meerdere camera's tot middernacht (00:00 uur) met vloeiende debounced-updates.</translation></message><message><source>LNG_00745</source><translation>Markering voor snel afspelen sluiten: Er is een rode pil met hoog contrast toegevoegd aan de knop voor het sluiten van snel afspelen, zodat deze duidelijk zichtbaar blijft in donkere of heldere videoscènes.</translation></message><message><source>LNG_00746</source><translation>Prominente taalinstellingen en Engelse fallback: de taalkiezer is verplaatst naar een eigen sectie op het hoogste niveau in de gebruikersinterface-instellingen, verbeterde taaldetectie van het besturingssysteem en een permanente Engelse fallback per toets toegevoegd.</translation></message><message><source>LNG_00747</source><translation>Oplossing voor snelle weergave van recente beelden: Het zoekvenster voor snelle weergave van opnames is uitgebreid (-6 uur tot +2 uur), zodat Hikvision NVR's altijd actieve, meer uur durende opnamefragmenten retourneren en het afspelen automatisch uitlijnen, zelfs als de NVR-klok achterloopt op de pc.</translation></message><message><source>LNG_00748</source><translation>Oplossing voor zoeken naar lokale tijdzone in ISAPI: Hikvision ISAPI-opname en tijdstempels voor bewegingszoekopdrachten zijn gewijzigd van UTC naar lokale wandkloktijd om de NVR-semantiek in alle tijdzones aan te passen.</translation></message><message><source>LNG_00749</source><translation>Automatische NVR Clock Drift Compensatie: Detecteert automatisch de klokafwijking van elke recorder (SDK/ISAPI), zodat de tijdlijnbalken van opnames en bewegingen in zowel Quick Playback als Archive worden uitgelijnd met de huidige pc-tijd, terwijl afspeelzoekopdrachten en downloads tijdstempels terugvertalen naar de klok van de NVR.</translation></message><message><source>LNG_00750</source><translation>Quick Playback Start Offset-instelling: Quick Playback respecteert nu de geconfigureerde 'Start afspelen per seconden'-optie (vastgeklemd aan het balkvenster van 30 minuten) in plaats van een hardgecodeerde offset van 60 seconden te gebruiken.</translation></message><message><source>LNG_00752</source><translation>Pauzeer liveweergave van grote rasters terwijl Archief afspelen geopend is</translation></message><message><source>LNG_00753</source><translation>Minimumaantal actieve camera's in het raster</translation></message><message><source>LNG_00755</source><translation>Afspeelkop van archieftijdlijn slepen &amp; HH:mm-tijdsprong: Sleep de rode afspeelkop rechtstreeks op de archieftijdlijn (met horizontale cursor voor formaatwijziging en middernachtkruising) of voer een HH:mm-tijd in de werkbalk in om onmiddellijk te springen.</translation></message><message><source>LNG_00756</source><translation>Pauzeer liveweergave voor grote rasters tijdens archiefweergave: een optie voor Algemene instellingen toegevoegd (met configureerbare actieve cameradrempel 1-64, standaard 24) die live camerastreams pauzeert en een pauze-overlay toont terwijl archiefweergave geopend is.</translation></message><message><source>LNG_00757</source><translation>Snellere archiefdecodering en lager inactief CPU-gebruik: overgeschakelde archief YV12-naar-BGRA-conversie naar SIMD-versnelde libswscale, voorverwarmde PlayM4 tijdens SDK-initialisatie en verminderde polling van inactieve systeemstatistieken van 1 s naar 10 s.</translation></message><message><source>LNG_00758</source><translation>Archief Initial Seek Timeout Guard: Er is een terugvaltimer van 6 seconden toegevoegd, zodat de initiële uitlijning van het afspelen van archief niet stopt wanneer een NVR-klokoffset-antwoord wordt vertraagd of verloren gaat.</translation></message><message><source>LNG_00759</source><translation>Vereenvoudigd Chinees Windows Installer: Ondersteuning voor vereenvoudigd Chinees (ChineseSimplified.isl) toegevoegd aan het Windows Inno Setup-installatieprogramma.</translation></message><message><source>LNG_00768</source><translation>Inactieve NVR/DVR-kanalen uitschakelen (#18): Bediening per kanaal en bulksgewijs in-/uitschakelen toegevoegd in het venster Recordercamera's. Uitgeschakelde kanalen blijven verborgen voor archiefweergave (waarbij retentie- en bewegingsscans worden overgeslagen), camera zoeken, het genereren van miniaturen en NVR-voorkeuzerasters.</translation></message><message><source>LNG_00769</source><translation>Snellere conversie van archiefkleurruimte: configureer de kleurruimtedetails van libswscale alleen opnieuw wanneer de SwsContext- of videoafmetingen veranderen, in plaats van dit op elk frame te herhalen.</translation></message><message><source>LNG_00770</source><translation>Hikvision SDK achtergrondthread afsluiten: de losgekoppelde SDK-init-thread vervangen door een koppelbare thread die is samengevoegd in ~HikvisionManager() en HikvisionManager heeft gekoppeld aan QApplication.</translation></message><message><source>LNG_00777</source><translation>PTZ Pan/Tilt/Zoombediening (#19): Volledige Hikvision PTZ-bediening toegevoegd (8 richtingen, snelheid 1-7, optische zoom) met een responsieve, versleepbare D-pad op het scherm (dubbelklikken om te resetten) en fail-safe bewegingsstop.</translation></message><message><source>LNG_00778</source><translation>PTZ- en focusoplossingen op het toetsenbord: bedien PTZ met de pijltjestoetsen op volledig scherm, in 1x1-weergave of wanneer het PTZ-pad open is (Esc sluit deze), gebruik uniforme +/- optische zoom (met terugval voor camera's met alleen zoom) en geniet van verbeterd behoud van de toetsenbordfocus.</translation></message><message><source>LNG_00779</source><translation>Automatische PTZ-detectie en schakelaars per recorder/per camera: Onderzoekt automatisch de PTZ-mogelijkheden per HTTP-poort en verbergt bedieningselementen op niet-PTZ-kanalen, met snelle PTZ-uitschakelingsschakelaars in Recorderinstellingen en Recordercamera's plus vergrote camerategels en vaste beeldverhoudingen.</translation></message><message><source>LNG_00780</source><translation>Demomodus Virtuele PTZ (--demo): Interactieve virtuele pan-, tilt-, diagonaal-, snelheids- en zoomsimulatie toegevoegd met live telemetrie-uitlezing over 6 demokanalen buitenshuis.</translation></message><message><source>LNG_00781</source><translation>Knop Sluiten PTZ-pad: Er is een sluitknop (x) toegevoegd in de rechterbovenhoek van de PTZ-pad op het scherm, die de sleepgreep weerspiegelt. Het stopt elke beweging, verbergt de pad en brengt de toetsenbordfocus terug naar de viewport.</translation></message><message><source>LNG_00785</source><translation>Video-pasvorm</translation></message><message><source>LNG_00786</source><translation>Vullen (bijsnijden)</translation></message><message><source>LNG_00787</source><translation>Pasvorm (stangen)</translation></message><message><source>LNG_00788</source><translation>Strek</translation></message><message><source>LNG_00789</source><translation>Bepaalt hoe live camerategels worden geschaald wanneer de beeldverhouding van de camera afwijkt van de tegel. Vul de randen van gewassen zonder vervorming; Fit toont het hele plaatje met zwarte balken; Uitrekken vult de tegel door de afbeelding uit te rekken.</translation></message><message><source>LNG_00790</source><translation>Camerastation</translation></message><message><source>LNG_00791</source><translation>Voorkom dat de computer in slaap valt terwijl KVision geopend is</translation></message><message><source>LNG_00792</source><translation>Voorkom schermverblinding en screensaver terwijl KVision geopend is</translation></message><message><source>LNG_00793</source><translation>Start KVision op volledig scherm wanneer ik inlog</translation></message><message><source>LNG_00794</source><translation>Start KVision automatisch in de modus Volledig scherm bij het inloggen van de gebruiker.</translation></message><message><source>LNG_00808</source><translation>Tijdelijke downloadmap</translation></message><message><source>LNG_00809</source><translation>Standaard (bestemmingsmap)</translation></message><message><source>LNG_00810</source><translation>Aangepast</translation></message><message><source>LNG_00811</source><translation>Selecteer een tijdelijke downloadmap</translation></message><message><source>LNG_00812</source><translation>Slaat tussenliggende .pspart-bestanden op tijdens het downloaden (inclusief on-the-fly decodering). Kies een snelle lokale SSD/NVMe bij het exporteren naar USB-drives, netwerkshares of in de cloud gesynchroniseerde mappen.</translation></message><message><source>LNG_00814</source><translation>Sta het wijzigen van de beeldverhouding van de viewport toe</translation></message><message><source>LNG_00827</source><translation>Zichtvensters opnieuw instellen</translation></message><message><source>LNG_00828</source><translation>Handmatig overschreven instellingen voor de beeldverhouding op alle vensters in alle lay-outs opnieuw instellen (%1)? De instellingen per camera in de recorderopties blijven ongewijzigd.</translation></message><message><source>LNG_00829</source><translation>Er zijn momenteel geen viewports die een handmatige aanpassing van de beeldverhouding hebben.</translation></message><message><source>LNG_00831</source><translation>Bedieningselementen voor video-aanpassing/beeldverhouding (beeldverhouding behouden, vullen/bijsnijden, uitrekken) globaal, per camera (met bulkselectie) en per viewport via het rechtsklikmenu en de lay-out- en rasterhulpmiddelen, plus een door bevestiging beveiligde actie Viewports resetten</translation></message><message><source>LNG_00832</source><translation>Opties voor het wakker houden van het systeem en het voorkomen van schermonderdrukking in de Algemene instellingen (standaard ingeschakeld voor Windows en Linux/Flatpak), plus automatisch starten bij inloggen en starten in de modus Volledig scherm</translation></message><message><source>LNG_00833</source><translation>Gecodeerde Hikvision-streamondersteuning (BETA) via Stream Encryption Key (streamKey) in Recorder-instellingen voor liveweergave, archiefweergave, cameraminiaturen en on-the-fly gedecodeerde MP4-opnamedownloads (niet-gecodeerde recorders blijven ongewijzigd)</translation></message><message><source>LNG_00834</source><translation>Aangepaste tijdelijke mapoptie (standaard / aangepast) voor het opnemen van downloads met automatische terugval, plus een actie met één klik NVR-weergave herstellen in Recorderinstellingen</translation></message><message><source>LNG_00835</source><translation>Opnieuw ontworpen venster voor lay-out- en rasterhulpmiddelen met de juiste grootte/scrolling, actieve lay-outbadge, gesplitste cel en hulpvensterondersteuning; Esc-om te sluiten bij Instellingen, Recordercamera's en Layout- en rasterhulpmiddelen; gekleurde actiepictogrammen en vaste flikkering van de camerategels</translation></message><message><source>LNG_00836</source><translation>Geïsoleerde Hikvision SDK OpenSSL 1.1-bibliotheken in een privé hik-openssl/ map op Linux om TLS-conflicten te voorkomen, verbeterde RTSP-thumbnaildecodering met automatische substream fallback en vaste zichtbaarheid van de NVR-lay-out in het Geen-groepsfilter en &gt;256-kanaals SDK-indexering</translation></message><message><source>LNG_00837</source><translation>Videodecodering (GPU / CPU)</translation></message><message><source>LNG_00838</source><translation>Alleen CPU (standaard)</translation></message><message><source>LNG_00839</source><translation>Automatisch (GPU)</translation></message><message><source>LNG_00840</source><translation>Max. aantal camera's voor GPU-decodering</translation></message><message><source>LNG_00841</source><translation>Laat GPU-decodering toe in hulpvensters</translation></message><message><source>LNG_00842</source><translation>Grafische kaarten: %1</translation></message><message><source>LNG_00843</source><translation>Niet gedetecteerd</translation></message><message><source>LNG_00844</source><translation>Hardwaredecoder controleren...</translation></message><message><source>LNG_00845</source><translation>Hardwaredecoder: %1</translation></message><message><source>LNG_00846</source><translation>Geen hardwaredecoder beschikbaar (gebruikt CPU)</translation></message><message><source>LNG_00847</source><translation>Actieve GPU-slots: %1 / %2</translation></message><message><source>LNG_00848</source><translation>Live-decodering: GPU</translation></message><message><source>LNG_00849</source><translation>Live-decodering: CPU</translation></message><message><source>LNG_00850</source><translation>Live-decodering: gemengd (GPU + CPU)</translation></message><message><source>LNG_00851</source><translation>Live-decodering: Inactief</translation></message><message><source>LNG_00852</source><translation>GPU-test is gecrasht of er is een time-out opgetreden: GPU-decodering is uit veiligheidsoverwegingen uitgeschakeld in deze sessie.</translation></message><message><source>LNG_00853</source><translation>Waarschuwing: hardwaredecodering verhoogt het VRAM-gebruik op grote camerarasters en meerdere vensters. Als u zwarte tegels, artefacten of instabiliteit opmerkt, verlaagt u de GPU-cameralimiet of schakelt u terug naar CPU.</translation></message><message><source>LNG_00854</source><translation>Over GPU/CPU-videodecodering</translation></message><message><source>LNG_00855</source><translation>Hoe het werkt:
+        <message>
+            <source>LNG_00540</source>
+            <translation>Vereenvoudigde interne URI's: Interne hikvision:// URI's opgeschoond door overbodige poort- en inloggegevensparameters te verwijderen.</translation>
+        </message>
+        <message>
+            <source>LNG_00541</source>
+            <translation>Verwerking van aangepaste poorten: Probleem met zoeken naar HTTP ISAPI-opnamen op aangepaste poorten opgelost.</translation>
+        </message>
+        <message>
+            <source>LNG_00542</source>
+            <translation>URI-migratie: Automatische opstartmigratie toegevoegd om oude opgeslagen hikvision:// URI's op te schonen en inloggegevens en poorten uit de interface te verwijderen.</translation>
+        </message>
+        <message>
+            <source>LNG_00543</source>
+            <translation>Diagnostische logboeken: Optie toegevoegd in instellingen om uitgebreide FFmpeg- en QML-diagnostische logs naar kvision_diagnostic.log te schrijven.</translation>
+        </message>
+        <message>
+            <source>LNG_00544</source>
+            <translation>Oplossing voor live streaming op aangepaste poorten: Live videostreaming bij gebruik van aangepaste HTTP/RTSP-poorten opgelost, reactieve weergave-updates en correcte URL-codering van inloggegevens toegevoegd.</translation>
+        </message>
+        <message>
+            <source>LNG_00545</source>
+            <translation>ISAPI-detectiearchitectuur: Cameradetectie herzien om IP Proxy-, analoge en streamingkanalen onafhankelijk te scannen met automatische Digest/Basic-onderhandeling.</translation>
+        </message>
+        <message>
+            <source>LNG_00546</source>
+            <translation>Console-geheugenrapportage: Registreert de exacte hoeveelheid RAM die na elke periodieke geheugenvrijgave aan de systeemkernel wordt geretourneerd.</translation>
+        </message>
+        <message>
+            <source>LNG_00547</source>
+            <translation>Herziening Chinese (zh_CN) vertaling: Alle Chinese UI-teksten zijn herschreven met nauwkeurige camerabewakingsterminologie (PR #6 door @kunxiang1).</translation>
+        </message>
+        <message>
+            <source>LNG_00548</source>
+            <translation>Ubuntu/Debian-installatiescript &amp; probleemoplossing: Automatisch installatiescript (tools/install_ubuntu.sh) en RTSP/QtMultimedia-gids toegevoegd aan alle 22 handleidingen.</translation>
+        </message>
+        <message>
+            <source>LNG_00549</source>
+            <translation>Volledige diagnoselogboeken genereren (opnieuw opstarten vereist)</translation>
+        </message>
+        <message>
+            <source>LNG_00550</source>
+            <translation>Stabiliteits- en streamfixes: Automatische terugval naar softwaredecodering bij mislukte hardwareversnelling, herstelde Auto/Sub-streamwisseling voor hikvision://-kanalen zonder secundaire URL, gelokaliseerde diagnoselogboekoptie, behoud van kritieke QML-opstartfouten op stderr en expliciete C++17 AVDictionary-deletertypering.</translation>
+        </message>
+        <message>
+            <source>LNG_00551</source>
+            <translation>Importeren / exporteren</translation>
+        </message>
+        <message>
+            <source>LNG_00552</source>
+            <translation>Maak een back-up van uw recorders, camera-indelingen en applicatie-instellingen en draag deze naadloos over tussen Linux en Windows.</translation>
+        </message>
+        <message>
+            <source>LNG_00553</source>
+            <translation>Configuratie exporteren</translation>
+        </message>
+        <message>
+            <source>LNG_00554</source>
+            <translation>Bewaar huidige instellingen (recorders, camera-indelingen, voorkeuren) in een configuratiebestand dat compatibel is met zowel Linux als Windows.</translation>
+        </message>
+        <message>
+            <source>LNG_00555</source>
+            <translation>Instellingen exporteren naar bestand...</translation>
+        </message>
+        <message>
+            <source>LNG_00556</source>
+            <translation>Configuratie importeren</translation>
+        </message>
+        <message>
+            <source>LNG_00557</source>
+            <translation>Instellingen laden vanuit een configuratiebestand (.conf / .ini). Snapshot- en video-opnamepaden worden automatisch aangepast aan het huidige besturingssysteem.</translation>
+        </message>
+        <message>
+            <source>LNG_00558</source>
+            <translation>Instellingen importeren uit bestand...</translation>
+        </message>
+        <message>
+            <source>LNG_00559</source>
+            <translation>Actief configuratiebestand</translation>
+        </message>
+        <message>
+            <source>LNG_00560</source>
+            <translation>Open de configuratiemap</translation>
+        </message>
+        <message>
+            <source>LNG_00561</source>
+            <translation>Instellingen succesvol geëxporteerd naar: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00562</source>
+            <translation>Instellingen geïmporteerd uit: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00563</source>
+            <translation>Er is een fout opgetreden tijdens het lezen of schrijven van het configuratiebestand.</translation>
+        </message>
+        <message>
+            <source>LNG_00564</source>
+            <translation>Ondersteuning toegevoegd voor het bouwen van de applicatie voor 64-bit Windows (PR #7, @kunxiang1). Het nieuwe configuratie-import- en exporttabblad draagt ​​configuratiebestanden over tussen Linux en Windows en past paden automatisch aan (.conf / .ini). Op Windows wordt de configuratie opgeslagen in INI-formaat (%APPDATA%\KVision\KVision.ini). De leidende schuine streep in de paden naar de snapshot- en videomappen in Windows is opgelost.</translation>
+        </message>
+        <message>
+            <source>LNG_00565</source>
+            <translation>Herstel van archiefdownload en MP4-conversie: Conversieproblemen van .pspart naar .mp4 op Windows opgelost door ffmpeg.exe mee te leveren, een 3-staps conversiepijplijn toe te voegen (ffmpeg CLI met AAC, poging zonder audio -an en ingebouwde libavformat-remuxer), NTFS-bestandsgrootte direct uit te lezen en vastgelopen downloads vóór SDK-time-out netjes af te ronden.</translation>
+        </message>
+        <message>
+            <source>LNG_00566</source>
+            <translation>Herstel van map weergeven bij momentopnamen: De knop 'Bladeren' in het snelle momentopnamedialoogvenster (SnapshotSavedDialog) en download-/instellingenvensters op Windows hersteld via Context.openLocalFolder() met explorer.exe-terugval.</translation>
+        </message>
+        <message>
+            <source>LNG_00567</source>
+            <translation>Windows-programmapictogram (.exe) en visuele verfijning: Multiresolutiepictogram (kvision.ico) en versiemetadata (kvision.rc) ingesloten in kvision.exe en het donkere Compact-thema voor CheckBox-elementen verbeterd.</translation>
+        </message>
+        <message>
+            <source>LNG_00568</source>
+            <translation>Systeemstatistiekenpaneel op Windows hersteld: native Win32 CPU- en RAM-monitoring toegevoegd, detectie van subvensters en kindprocessen via Toolhelp32, GPU- en VRAM-meting via nvml.dll en universele Windows PDH-tellers (NVIDIA, AMD, Intel), en gestabiliseerde 1-seconde netwerksnelheid (Mbps) bemonstering.</translation>
+        </message>
+        <message>
+            <source>LNG_00582</source>
+            <translation>Modus 'Externe recorder (WAN / NAT)' &amp; poortcontrole: Ingebouwde TCP-poorttester (SDK, RTSP, HTTP) en WAN/NAT-optimalisatieprofiel per recorder toegevoegd (vergrote FFmpeg-buffers en time-outs, automatisch TCP-transport, Sub-Stream in het raster met overschakeling naar Main bij vergroten, gefaseerde camerastart en exponentiële herverbinding), inclusief OSD-melding bij een onbereikbare RTSP-poort.</translation>
+        </message>
+        <message>
+            <source>LNG_00583</source>
+            <translation>Cameradetectie &amp; externe streaming opgelost (Issue #9): Detectie van analoge (BNC/coax) en IP-kanalen op hybride DVR's en NVR's bij gesloten HTTP-poort hersteld (correcte RTSP-kanaaltoewijzing, OSD-cameranaam via SDK en archiefzoekfunctie via SDK NET_DVR_FindFile_V40), externe curl vervangen door native Qt-netwerk, FFmpeg 4.x/5.0+ RTSP timeout/stimeout-conflicten opgelost, MakeKeyFrameSub toegevoegd en automatische terugval van Sub naar Main hersteld.</translation>
+        </message>
+        <message>
+            <source>LNG_00584</source>
+            <translation>FFmpeg-parameters worden automatisch beheerd door de modus 'Externe recorder (WAN / NAT)'.</translation>
+        </message>
+        <message>
+            <source>LNG_00587</source>
+            <translation>Hoogte activeringszone bovenste balk (px)</translation>
+        </message>
+        <message>
+            <source>LNG_00585</source>
+            <translation>Dynamische terugloop van weergaven in de bovenbalk: De bovenste werkbalk is opnieuw opgebouwd zodat weergave- en recorderknoppen dynamisch over meerdere rijen worden verdeeld (Flow-indeling) op basis van de vensterbreedte, met een verticale rand, uniforme afgeronde hoeken en cursorvolging op vensterniveau tegen ongewenst automatisch verbergen.</translation>
+        </message>
+        <message>
+            <source>LNG_00586</source>
+            <translation>Verticale schuifbalken met hoog contrast: Een duidelijk zichtbare verticale schuifbalk toegevoegd aan de recorderlijst in het NVR-statusvenster en de positionering en zichtbaarheid van verticale schuifbalken in alle instellingentabbladen gecorrigeerd met duidelijke randen en cyaan markering.</translation>
+        </message>
+        <message>
+            <source>LNG_00590</source>
+            <translation>Persistentietijd van de bovenste balk (ms)</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Schakel het samenvoegen en splitsen van vensters in</translation>
+        </message>
+        <message>
+            <source>LNG_00595</source>
+            <translation>Rasteruitbreiding op de bovenste balk en automatisch verbergen: de rastervergrendelingsschakelaar vervangen door een compacte chevron-uitbreiding met dynamische knoptips voor vergrendelen/ontgrendelen, knoppen voor de rastergrootte gerangschikt in een matrix van 3x3 in een uitsteeksel van 4 rijen met de optieknop in rij 1, rechts uitgelijnde vooraf ingestelde weergaveknoppen, en een configureerbare triggerzonehoogte (px) en persistentievertraging (ms, standaard 500 ms) toegevoegd, live gesynchroniseerd tussen vensters.</translation>
+        </message>
+        <message>
+            <source>LNG_00596</source>
+            <translation>Aanhoudend samengevoegde zichtvensters en contextmenu samenvoegen/splitsen: samengevoegde zichtvensterbereiken behouden (savedColumnSpan/savedRowSpan) bij het schakelen tussen grotere en kleinere rasters (bijv. 4x4 -&gt; 2x2 -&gt; 4x4), een fout bij het wijzigen van de grootte van de toewijzing in ViewportsLayoutModel opgelost, ergonomische contextmenu-ondersteuning voor samenvoegen toegevoegd met de rechtermuisknop (2x2+ submenu met live cyaan celvoorbeeld en slimme rand verankering) en splitsen met één klik, plus een schakelaar Instellingen om dit in of uit te schakelen.</translation>
+        </message>
+        <message>
+            <source>LNG_00597</source>
+            <translation>Automatisering van lokalisatiecontexten en tagvrijgave: Translate_ts.py geüpgraded om vertaalsleutels automatisch in hun exacte QML-contexten te plaatsen, recente sleutels (LNG_00585–LNG_00594) naar alle 23 talen verplaatst en uniforme workflows voor tagvrijgave zodat v* releases wachten op Debian/Ubuntu, AppImage en Windows-builds en alle assets atomair publiceren.</translation>
+        </message>
+        <message>
+            <source>LNG_00598</source>
+            <translation>Onmiddellijke oplossing voor persistentie van instellingen: oplossing voor een conflictsituatie tussen QML-instellingen (timer van 500 ms) en het opnieuw laden van configuratiebestanden, waardoor 'Zoomanimatie van viewport uitschakelen' en andere selectievakjes kon worden teruggezet naar hun vorige schijfstatus; behield alle selectievakjes in de zijbalk en lockGridSize onmiddellijk via Context.writeSetting(), herstelde reactieve CheckBox-bindingen en wiste de instellingen bij het afsluiten van de applicatie.</translation>
+        </message>
+        <message>
+            <source>LNG_00599</source>
+            <translation>Russische lokalisatie (PR #10): Russische UI-vertaalcatalogus (Русский (ИИ)) toegevoegd, bijgedragen in PR #10 door @demon-5656, geregistreerd in Context, SideBar en translate_ts.py, en alle 30 nieuwere post-PR-tekenreeksen vertaald (LNG_00569–LNG_00598).</translation>
+        </message>
+        <message>
+            <source>LNG_00600</source>
+            <translation>Indelingsgroepen</translation>
+        </message>
+        <message>
+            <source>LNG_00621</source>
+            <translation>Transparantie van de achtergrond van de bovenste balk</translation>
+        </message>
+        <message>
+            <source>LNG_00622</source>
+            <translation>0% = ondoorzichtige achtergrond, 100% = volledig transparant</translation>
+        </message>
+        <message>
+            <source>LNG_00635</source>
+            <translation>Groepen en inklapbare vakken in de bovenste balk bekijken: een tabblad Lay-outgroepen toegevoegd om aangepaste weergaven, NVR-weergaven en NVR-rasters te groeperen in ingekaderde dock-vakken met een netwerkpictogram, blijvend lege groepen totdat ze worden verwijderd, ondertitels voor actieve weergave op samengevouwen groepsknoppen, titelbalk-pinschakelaars gesynchroniseerd met 'Standaard samengevouwen', automatisch samenvouwen wanneer u buiten klikt of de bovenste balk verlaat/samenvouwt, en inline scheidingstekens voor regeleinden.</translation>
+        </message>
+        <message>
+            <source>LNG_00636</source>
+            <translation>Herordenen via slepen en neerzetten zonder onderbreking van de stream: Live opnieuw ordenen met slepen en neerzetten toegevoegd tussen voorinstellingen en lay-outgroepen (masterreeks in de bovenste balk, groepsvolgorde en groepsleden) plus 'Toon ook als niet-gegroepeerd'-schakelaars, terwijl actieve live camerastreams netjes blijven draaien en worden gesynchroniseerd tussen hulpvensters.</translation>
+        </message>
+        <message>
+            <source>LNG_00637</source>
+            <translation>Transparantie en instellingen van de bovenste balk / NVR-cameralijst UI Pools: Een live achtergrondtransparantie van de bovenste balk (0%-100%) toegevoegd, gesynchroniseerd tussen vensters, een directe 'Wijzigingen opslaan'-actie bij NVR-bewerking zonder verplichte herontdekking, uniforme hoekradii over alle tabbladen Instellingen en het NVR-cameralijstvenster (inclusief tegelknoppen en miniatuurgenerator), een vector NVR-recorderkoppictogram en gedetailleerde documentatie over View Groups.</translation>
+        </message>
+        <message>
+            <source>LNG_00638</source>
+            <translation>Verificatie van bronnen en stabiliteit: gecontroleerde uitbreiding/samenvouwing van dynamische groepen, herschikking van weergaven en NVR-bewerkingspaden om een ​​goede spelerpooling en nulgeheugengroei te garanderen.</translation>
+        </message>
+        <message>
+            <source>LNG_00641</source>
+            <translation>Herstel van opstartweergave en verborgen weergaven: herstelt altijd de laatste actieve weergave bij het opstarten zonder de opgeslagen selectie te overschrijven, voorkomt strikt het activeren of voorstellen van verborgen weergaven (terugvallen op de eerste zichtbare weergave of geen als ze allemaal verborgen zijn) en schakelt over naar patchversiebeheer (v2.7.10).</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Schakel 'Camera toevoegen' in het contextmenu in</translation>
+        </message>
+        <message>
+            <source>LNG_00649</source>
+            <translation>NVR-recorder opnieuw ordenen via slepen en neerzetten, cameracontextmenu toevoegen en batchindeling selecteren: geanimeerde herschikking via slepen en neerzetten toegevoegd voor NVR-recorders in Instellingen met live uit elkaar spatiëring, gesynchroniseerd met de viewport, klik met de rechtermuisknop op het submenu 'Camera toevoegen'. Meervoudige selectie van camerarasters en batchtoevoeging toegevoegd aan actieve lay-outs met lege slotprioriteit, automatisch genereren van miniaturen met live voortgangsbadges, opschonen van trapsgewijze verwijdering van recorders, en opgeloste persistentieraces van NVR-instellingen en het maken van dubbele lay-outs.</translation>
+        </message>
+        <message>
+            <source>LNG_00650</source>
+            <translation>Opstartcrash bij schone installatie en portabiliteitsoplossing: Een oneindige configuratiesynchronisatie-recursiecrash (SIGSEGV) op nieuwe installaties zonder een bestaand configuratiebestand opgelost door configFileChanged-meldingen uit te stellen en migratievlaggen voor het AV-formaat aan te houden voordat opties werden geschreven, en de ongebruikte libavdevice-afhankelijkheid verwijderd, zodat KVision netjes draait op minimale Linux-distributies en AppImage-omgevingen zonder libjack.</translation>
+        </message>
+        <message>
+            <source>LNG_00651</source>
+            <translation>AppImage: Vaste RTSP SHA-256 Digest-authenticatie met Hikvision NVR's (401 niet-geautoriseerd)</translation>
+        </message>
+        <message>
+            <source>LNG_00652</source>
+            <translation>Ontbrekende, gemengde en defecte vertalingen van tijdelijke aanduidingen in alle 23 taalcatalogi opgelost</translation>
+        </message>
+        <message>
+            <source>LNG_00653</source>
+            <translation>Gebruikersinterface</translation>
+        </message>
+        <message>
+            <source>LNG_00654</source>
+            <translation>Lettergrootte van Viewport-infobadge</translation>
+        </message>
+        <message>
+            <source>LNG_00666</source>
+            <translation>Snel camera zoeken (Ctrl+F / Ctrl+S) toegevoegd vanuit de bovenste balk en het contextmenu van het viewport, met miniaturen, toegewezen weergaven en acties om te markeren in de lay-out, af te spelen in 1x1 archief of toe te wijzen aan de geselecteerde viewport.</translation>
+        </message>
+        <message>
+            <source>LNG_00667</source>
+            <translation>Er is een Kleurkiezer toegevoegd in Lay-outs om de kleur van lay-outknoppen op de bovenste balk, in Lay-outgroepen en in camerazoekresultaten aan te passen.</translation>
+        </message>
+        <message>
+            <source>LNG_00668</source>
+            <translation>Instellingen voor contextmenu en gebruikersinterface verplaatst naar een speciaal subtabblad Gebruikersinterface onder Instellingen, een configureerbare lettertypegrootte voor de Viewport-infobadge (1-72 px) en uniforme lettergroottes voor optielabels toegevoegd.</translation>
+        </message>
+        <message>
+            <source>LNG_00669</source>
+            <translation>De bovenste balk van het archiefvenster is bijgewerkt om de achtergrondtransparantie te respecteren, de archiefcameralijst + -knop gemoderniseerd en pictogrammen toegevoegd aan alle contextmenu-items van het viewport.</translation>
+        </message>
+        <message>
+            <source>LNG_00670</source>
+            <translation>Deze weergaven hebben een beperkte functionaliteit en zijn bedoeld voor het rechtstreeks toevoegen van willekeurige camera's via ONVIF/RTSP of individuele ONVIF/RTSP-kanalen van andere typen recorders.</translation>
+        </message>
+        <message>
+            <source>LNG_00671</source>
+            <translation>Deze lay-outs zijn de standaardrasters van Hikvision NVR-recorders.</translation>
+        </message>
+        <message>
+            <source>LNG_00672</source>
+            <translation>AANBEVOLEN</translation>
+        </message>
+        <message>
+            <source>LNG_00673</source>
+            <translation>Dit zijn door de gebruiker gebouwde weergaven die zijn samengesteld uit beschikbare geconfigureerde camera's van verschillende NVR-recorders.</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Schakel de optie 'Hernoemen' in</translation>
+        </message>
+        <message>
+            <source>LNG_00679</source>
+            <translation>Camera's hernoemen vanuit liveweergave: een optie Hernoemen toegevoegd aan het rechtsklikmenu van de camera (voor Hikvision-camera's) met een schoon pop-upvenster en een schakelaar in de contextmenu-instellingen.</translation>
+        </message>
+        <message>
+            <source>LNG_00680</source>
+            <translation>Duidelijkere uitgeschakelde menu-opties: Verbeterd het rechtsklikmenu van het viewport, zodat niet-beschikbare opties duidelijk leesbaar blijven in een gedimde grijze tint en uniforme hover-accentkleuren.</translation>
+        </message>
+        <message>
+            <source>LNG_00681</source>
+            <translation>Verbeterde lay-outorganisatie: lay-outgroepen verplaatst naar een subtabblad onder Lay-outs en NVR Views-lay-outs (rasterweergaven) bovenaan de pagina Lay-outs geplaatst.</translation>
+        </message>
+        <message>
+            <source>LNG_00682</source>
+            <translation>Vertaald cameratellinglabel: Het cameratellinglabel gelokaliseerd in het submenu Camera toevoegen in alle ondersteunde talen.</translation>
+        </message>
+        <message>
+            <source>LNG_00683</source>
+            <translation>Consistente dialoogvoetteksten en adaptieve knoppen: uniforme voettekstbalken en adaptieve knopbreedtes in de dialoogvensters Camera hernoemen, Viewport-instellingen, NVR-status en momentopname opgeslagen, de recordernaam toegevoegd aan Camera hernoemen en het voorbeeld opnieuw instellen voordat u bevestigt.</translation>
+        </message>
+        <message>
+            <source>LNG_00684</source>
+            <translation>Betrouwbaar opslaan van instellingen: Er is een probleem opgelost waarbij opties zoals Audioverwerking volledig uitschakelen en Zoomanimatie van viewport uitschakelen konden worden gereset na het sluiten van hulpvensters of het updaten. Instellingen die in elk venster zijn gewijzigd, blijven nu opgeslagen en gesynchroniseerd.</translation>
+        </message>
+        <message>
+            <source>LNG_00685</source>
+            <translation>Stabiliteit bij het genereren van miniaturen: Een crash opgelost (vooral in Windows) bij het genereren van cameraminiaturen terwijl liveweergave op de achtergrond actief was.</translation>
+        </message>
+        <message>
+            <source>LNG_00686</source>
+            <translation>Opstarten van app schoon: Voorkomt dat het paneelvenster leeg wordt geopend bij het opstarten voordat het hoofdvenster is geladen na een crash.</translation>
+        </message>
+        <message>
+            <source>LNG_00687</source>
+            <translation>Crashfix voor het afspelen van archief: Voorheen konden beschadigde of ongebruikelijk grote frames van de NVR-decoder het geheugen overbelasten en het afspelen van het archief laten crashen. Nu worden de afmetingen en buffergroottes strikt gecontroleerd voordat frames worden gekopieerd.</translation>
+        </message>
+        <message>
+            <source>LNG_00688</source>
+            <translation>Archiefsessies met meerdere camera's: Vroeger kon het openen van meerdere archiefcamera's vanaf één recorder tegelijk aanmeldingen dupliceren of per ongeluk andere vensters ontkoppelen. Nu delen gelijktijdige logins één sessie netjes en worden fouten geïsoleerd.</translation>
+        </message>
+        <message>
+            <source>LNG_00689</source>
+            <translation>Onmiddellijke wijzigingen in de inloggegevens: Voorheen werd bij het wijzigen van de gebruikersnaam of het wachtwoord van een recorder de oude sessie, opgeslagen in de cache via IP/poort, steeds opnieuw gebruikt totdat deze opnieuw werd opgestart. Nu worden de inloggegevens ook gecontroleerd, dus wijzigingen zijn meteen van toepassing.</translation>
+        </message>
+        <message>
+            <source>LNG_00690</source>
+            <translation>Controles op exportfouten bij opnemen: voorheen konden gedeeltelijke bestanden groter dan 4 KB na een netwerk-/SDK-fout worden gemarkeerd als succesvolle MP4-downloads. Fouten verwijderen nu onvolledige bestanden op de juiste manier, wachten op het opstarten van de SDK en valideren zoekdatums.</translation>
+        </message>
+        <message>
+            <source>LNG_00691</source>
+            <translation>Vensterlimiet op Windows en aangepaste configuraties: voorheen werkte de hulpvensterlimiet niet op Windows (/proc was alleen voor Linux) en werden aangepaste -c-configuraties genegeerd bij het opstarten. Nu handhaven platformonafhankelijke sloten de limiet overal en wordt -c gerespecteerd.</translation>
+        </message>
+        <message>
+            <source>LNG_00692</source>
+            <translation>Soepelere archiefbediening en statusbanner: voorheen kon een snelle start van een archief met meerdere camera's kort rood knipperen. Geen opnamewaarschuwing en FPS/afspeelstatus had thread-races. Nu zijn statusupdates atomair en knippert het opstarten van het afspelen niet langer rood.</translation>
+        </message>
+        <message>
+            <source>LNG_00693</source>
+            <translation>Lager inactief CPU-gebruik in liveweergave: voorheen tikte een verborgen, verouderde nepspeler op 25 Hz op elke camerategel. Nu wordt het alleen geladen als het expliciet is ingeschakeld en stopt het de timer als het verborgen is.</translation>
+        </message>
+        <message>
+            <source>LNG_00694</source>
+            <translation>Flatpak &amp; RPM Linux-oplossingen: Vaste bibliotheekzoekpaden (INSTALL_RPATH) voor Hikvision SDK in Flatpak- en RPM-pakketten, en gebundelde FFmpeg 9.1 in Flatpak voor H.265 (HEVC) afspelen en SHA-256 RTSP Digest-authenticatie.</translation>
+        </message>
+        <message>
+            <source>LNG_00695</source>
+            <translation>Automatisch controleren op updates</translation>
+        </message>
+        <message>
+            <source>LNG_00696</source>
+            <translation>Controleer op updates</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>Controleren op updates...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>U gebruikt de nieuwste versie.</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>Kan niet controleren op updates.</translation>
+        </message>
+        <message>
+            <source>LNG_00700</source>
+            <translation>Dempende pulserende update-gloei-indicator</translation>
+        </message>
+        <message>
+            <source>LNG_00701</source>
+            <translation>Configuratie importeren: opslagpaden</translation>
+        </message>
+        <message>
+            <source>LNG_00702</source>
+            <translation>Kies waar snapshots en geëxporteerde video's op deze computer moeten worden opgeslagen:</translation>
+        </message>
+        <message>
+            <source>LNG_00703</source>
+            <translation>Map Snapshots (afbeeldingen):</translation>
+        </message>
+        <message>
+            <source>LNG_00704</source>
+            <translation>Map met opnames (video's):</translation>
+        </message>
+        <message>
+            <source>LNG_00705</source>
+            <translation>Blader...</translation>
+        </message>
+        <message>
+            <source>LNG_00706</source>
+            <translation>Blijf actueel</translation>
+        </message>
+        <message>
+            <source>LNG_00707</source>
+            <translation>Systeemstandaarden</translation>
+        </message>
+        <message>
+            <source>LNG_00708</source>
+            <translation>In geïmporteerd bestand: %1 (aangepast voor dit systeem)</translation>
+        </message>
+        <message>
+            <source>LNG_00709</source>
+            <translation>In geïmporteerd bestand: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00710</source>
+            <translation>Importeren</translation>
+        </message>
+        <message>
+            <source>LNG_00711</source>
+            <translation>Annuleren</translation>
+        </message>
+        <message>
+            <source>LNG_00712</source>
+            <translation>Verbeterde updatemeldingen: Updatecontroles gebruiken nu een statisch releasebestand versie.json (met oudere API-fallback) en worden elke 12 uur uitgevoerd in het hoofdvenster, met een groene pulserende gloed op de knop Opties en bovenrand, plus instellingen om handmatig te controleren, automatische controles in of uit te schakelen of de gloed te dempen.</translation>
+        </message>
+        <message>
+            <source>LNG_00713</source>
+            <translation>Visuele verbeteringen in de bovenste balk: De knop Archief opnieuw ontworpen met een modern donker stijl- en afspeelpictogram voor de videogeschiedenis, en het uitroepteken op de NVR-foutindicator vervangen door een grotere platte SVG-waarschuwingsdriehoek.</translation>
+        </message>
+        <message>
+            <source>LNG_00714</source>
+            <translation>Bevestiging van opslagpad bij configuratie-import: het importeren van een configuratiebestand opent nu een modaal dialoogvenster om snapshot- en videomappen te bevestigen of te kiezen, waarbij automatisch incompatibele paden van een ander besturingssysteem, een gebruikersaccount of een ontbrekende schijf worden gedetecteerd.</translation>
+        </message>
+        <message>
+            <source>LNG_00715</source>
+            <translation>Optiespaneel opschonen: de interne SideBar-module hernoemd naar OptionsPanel, verouderde zijbalkresten verwijderd en de tooltip Opties bijgewerkt terwijl de bestaande gebruikersinstellingen volledig compatibel bleven.</translation>
+        </message>
+        <message>
+            <source>LNG_00716</source>
+            <translation>NixOS / Nix Flakes &amp; KVision VMS-branding: geverifieerde Nix Flakes-ondersteuning voor NixOS (x86_64-linux) toegevoegd en vernieuwde gebruikersgerichte applicatie-branding aan KVision VMS.</translation>
+        </message>
+        <message>
+            <source>LNG_00717</source>
+            <translation>Geïsoleerde demomodus (--demo): Start KVision met voorbeeldinternetcamera's, vooraf geconfigureerde lay-outs, miniaturen en archiefweergave in een tijdelijke configuratie zonder uw lokale instellingen aan te raken.</translation>
+        </message>
+        <message>
+            <source>LNG_00718</source>
+            <translation>Flatpak &amp; Flathub-gereedheid: KDE-runtime bijgewerkt naar 5.15-25.08, AppStream-metagegevens en Flathub-manifest toegevoegd, overgeschakeld naar fallback-x11 en -DBUILD_TESTING=OFF gehonoreerd in CMake.</translation>
+        </message>
+        <message>
+            <source>LNG_00719</source>
+            <translation>Consistentie van miniatuurpaden: hulpvensters lossen nu cameraminiaturen uit de actieve configuratiemap (-c / --demo) consistent op.</translation>
+        </message>
+        <message>
+            <source>LNG_00720</source>
+            <translation>Oplossing voor selectie bij afsluiten op volledig scherm: Voorkwam onbedoelde selectie van meerdere camera's bij het verlaten van de volledige schermweergave via dubbelklikken, terwijl Shift+Klik, Shift+Pijl en selectie van het rasterbereik normaal werkten.</translation>
+        </message>
+        <message>
+            <source>LNG_00721</source>
+            <translation>Liveweergave slepen en neerzetten: Sleep een camerategel naar een ander slot om van positie te wisselen, of zet camera's rechtstreeks vanuit de Recorder- en Camerazoekvensters neer.</translation>
+        </message>
+        <message>
+            <source>LNG_00722</source>
+            <translation>Archief slepen en neerzetten: Sleep camera's vanuit de archiefzijbalk naar een spelersslot, of sleep tussen slots om weergaven te wisselen en opnieuw in te delen.</translation>
+        </message>
+        <message>
+            <source>LNG_00723</source>
+            <translation>Soepeler afspelen van meerdere camera's: het toevoegen van een nieuwe camera aan het archiefweergaveraster onderbreekt of herlaadt niet langer camera's die al aan het spelen zijn.</translation>
+        </message>
+        <message>
+            <source>LNG_00724</source>
+            <translation>Opstartoplossing voor afspelen: er is een probleem opgelost waarbij bepaalde Hikvision-camera-opnamen vastliepen bij het laden in het venster Afspelen archief.</translation>
+        </message>
+        <message>
+            <source>LNG_00726</source>
+            <translation>Clear Archive Login Error Notice: Wanneer SDK-aanmelding bij een recorder mislukt of opnamegegevens niet kunnen worden geladen, toont de archiefspeler nu een duidelijk waarschuwingsbericht.</translation>
+        </message>
+        <message>
+            <source>LNG_00735</source>
+            <translation>Taal</translation>
+        </message>
+        <message>
+            <source>LNG_00740</source>
+            <translation>Klassieke bewegingsdetectie-tijdlijnmarkeringen: een dunne neongele lijn toegevoegd boven de opnamebalken in archiefweergave en snelle weergave voor alle Hikvision NVR-opnamemodi, met snelle kanaalcontrole en een tijdlijn-schakelknop.</translation>
+        </message>
+        <message>
+            <source>LNG_00741</source>
+            <translation>Zijbalkbadges archiveren: Camerategels tonen nu een gele bewegingsbadge wanneer klassieke bewegingsdetectie actief is, en inklapbare recorderheaders geven een retentiebadge weer met de vroegste opnamedatum bij het aanwijzen van de muis.</translation>
+        </message>
+        <message>
+            <source>LNG_00742</source>
+            <translation>Kleurcodering voor meerdere camera's en kalenderpunten: geladen archiefvensters gebruiken kleurranden van 1 px die overeenkomen met hun tijdlijnbalken, de kalender toont gekleurde stippen per camera voor dagen met opnamen, en de kalenderkop geeft de bewaartijd van elke camera weer.</translation>
+        </message>
+        <message>
+            <source>LNG_00743</source>
+            <translation>Opnieuw ontworpen dialoogvenster voor het downloaden van opnames: Het exportvenster is opnieuw opgebouwd met uniforme donkere afgeronde secties, voorinstellingen voor de snelle duur (+15 m, +30 m, +1 uur, +2 uur), een badge voor de liveduur, uitgelijnde padvelden en consistente knoppen.</translation>
+        </message>
+        <message>
+            <source>LNG_00744</source>
+            <translation>Sneller laden van tijdlijnen en middernachtelijk pannen: versneld laden van maandelijkse kalenders en segmenten (ISAPI dailyDistribution, SDK MRD, snel zoeken) en vast pannen van meerdere camera's tot middernacht (00:00 uur) met vloeiende debounced-updates.</translation>
+        </message>
+        <message>
+            <source>LNG_00745</source>
+            <translation>Markering voor snel afspelen sluiten: Er is een rode pil met hoog contrast toegevoegd aan de knop voor het sluiten van snel afspelen, zodat deze duidelijk zichtbaar blijft in donkere of heldere videoscènes.</translation>
+        </message>
+        <message>
+            <source>LNG_00746</source>
+            <translation>Prominente taalinstellingen en Engelse fallback: de taalkiezer is verplaatst naar een eigen sectie op het hoogste niveau in de gebruikersinterface-instellingen, verbeterde taaldetectie van het besturingssysteem en een permanente Engelse fallback per toets toegevoegd.</translation>
+        </message>
+        <message>
+            <source>LNG_00747</source>
+            <translation>Oplossing voor snelle weergave van recente beelden: Het zoekvenster voor snelle weergave van opnames is uitgebreid (-6 uur tot +2 uur), zodat Hikvision NVR's altijd actieve, meer uur durende opnamefragmenten retourneren en het afspelen automatisch uitlijnen, zelfs als de NVR-klok achterloopt op de pc.</translation>
+        </message>
+        <message>
+            <source>LNG_00748</source>
+            <translation>Oplossing voor zoeken naar lokale tijdzone in ISAPI: Hikvision ISAPI-opname en tijdstempels voor bewegingszoekopdrachten zijn gewijzigd van UTC naar lokale wandkloktijd om de NVR-semantiek in alle tijdzones aan te passen.</translation>
+        </message>
+        <message>
+            <source>LNG_00749</source>
+            <translation>Automatische NVR Clock Drift Compensatie: Detecteert automatisch de klokafwijking van elke recorder (SDK/ISAPI), zodat de tijdlijnbalken van opnames en bewegingen in zowel Quick Playback als Archive worden uitgelijnd met de huidige pc-tijd, terwijl afspeelzoekopdrachten en downloads tijdstempels terugvertalen naar de klok van de NVR.</translation>
+        </message>
+        <message>
+            <source>LNG_00750</source>
+            <translation>Quick Playback Start Offset-instelling: Quick Playback respecteert nu de geconfigureerde 'Start afspelen per seconden'-optie (vastgeklemd aan het balkvenster van 30 minuten) in plaats van een hardgecodeerde offset van 60 seconden te gebruiken.</translation>
+        </message>
+        <message>
+            <source>LNG_00752</source>
+            <translation>Pauzeer liveweergave van grote rasters terwijl Archief afspelen geopend is</translation>
+        </message>
+        <message>
+            <source>LNG_00753</source>
+            <translation>Minimumaantal actieve camera's in het raster</translation>
+        </message>
+        <message>
+            <source>LNG_00755</source>
+            <translation>Afspeelkop van archieftijdlijn slepen &amp; HH:mm-tijdsprong: Sleep de rode afspeelkop rechtstreeks op de archieftijdlijn (met horizontale cursor voor formaatwijziging en middernachtkruising) of voer een HH:mm-tijd in de werkbalk in om onmiddellijk te springen.</translation>
+        </message>
+        <message>
+            <source>LNG_00756</source>
+            <translation>Pauzeer liveweergave voor grote rasters tijdens archiefweergave: een optie voor Algemene instellingen toegevoegd (met configureerbare actieve cameradrempel 1-64, standaard 24) die live camerastreams pauzeert en een pauze-overlay toont terwijl archiefweergave geopend is.</translation>
+        </message>
+        <message>
+            <source>LNG_00757</source>
+            <translation>Snellere archiefdecodering en lager inactief CPU-gebruik: overgeschakelde archief YV12-naar-BGRA-conversie naar SIMD-versnelde libswscale, voorverwarmde PlayM4 tijdens SDK-initialisatie en verminderde polling van inactieve systeemstatistieken van 1 s naar 10 s.</translation>
+        </message>
+        <message>
+            <source>LNG_00758</source>
+            <translation>Archief Initial Seek Timeout Guard: Er is een terugvaltimer van 6 seconden toegevoegd, zodat de initiële uitlijning van het afspelen van archief niet stopt wanneer een NVR-klokoffset-antwoord wordt vertraagd of verloren gaat.</translation>
+        </message>
+        <message>
+            <source>LNG_00759</source>
+            <translation>Vereenvoudigd Chinees Windows Installer: Ondersteuning voor vereenvoudigd Chinees (ChineseSimplified.isl) toegevoegd aan het Windows Inno Setup-installatieprogramma.</translation>
+        </message>
+        <message>
+            <source>LNG_00768</source>
+            <translation>Inactieve NVR/DVR-kanalen uitschakelen (#18): Bediening per kanaal en bulksgewijs in-/uitschakelen toegevoegd in het venster Recordercamera's. Uitgeschakelde kanalen blijven verborgen voor archiefweergave (waarbij retentie- en bewegingsscans worden overgeslagen), camera zoeken, het genereren van miniaturen en NVR-voorkeuzerasters.</translation>
+        </message>
+        <message>
+            <source>LNG_00769</source>
+            <translation>Snellere conversie van archiefkleurruimte: configureer de kleurruimtedetails van libswscale alleen opnieuw wanneer de SwsContext- of videoafmetingen veranderen, in plaats van dit op elk frame te herhalen.</translation>
+        </message>
+        <message>
+            <source>LNG_00770</source>
+            <translation>Hikvision SDK achtergrondthread afsluiten: de losgekoppelde SDK-init-thread vervangen door een koppelbare thread die is samengevoegd in ~HikvisionManager() en HikvisionManager heeft gekoppeld aan QApplication.</translation>
+        </message>
+        <message>
+            <source>LNG_00777</source>
+            <translation>PTZ Pan/Tilt/Zoombediening (#19): Volledige Hikvision PTZ-bediening toegevoegd (8 richtingen, snelheid 1-7, optische zoom) met een responsieve, versleepbare D-pad op het scherm (dubbelklikken om te resetten) en fail-safe bewegingsstop.</translation>
+        </message>
+        <message>
+            <source>LNG_00778</source>
+            <translation>PTZ- en focusoplossingen op het toetsenbord: bedien PTZ met de pijltjestoetsen op volledig scherm, in 1x1-weergave of wanneer het PTZ-pad open is (Esc sluit deze), gebruik uniforme +/- optische zoom (met terugval voor camera's met alleen zoom) en geniet van verbeterd behoud van de toetsenbordfocus.</translation>
+        </message>
+        <message>
+            <source>LNG_00779</source>
+            <translation>Automatische PTZ-detectie en schakelaars per recorder/per camera: Onderzoekt automatisch de PTZ-mogelijkheden per HTTP-poort en verbergt bedieningselementen op niet-PTZ-kanalen, met snelle PTZ-uitschakelingsschakelaars in Recorderinstellingen en Recordercamera's plus vergrote camerategels en vaste beeldverhoudingen.</translation>
+        </message>
+        <message>
+            <source>LNG_00780</source>
+            <translation>Demomodus Virtuele PTZ (--demo): Interactieve virtuele pan-, tilt-, diagonaal-, snelheids- en zoomsimulatie toegevoegd met live telemetrie-uitlezing over 6 demokanalen buitenshuis.</translation>
+        </message>
+        <message>
+            <source>LNG_00781</source>
+            <translation>Knop Sluiten PTZ-pad: Er is een sluitknop (x) toegevoegd in de rechterbovenhoek van de PTZ-pad op het scherm, die de sleepgreep weerspiegelt. Het stopt elke beweging, verbergt de pad en brengt de toetsenbordfocus terug naar de viewport.</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Video-pasvorm</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Vullen (bijsnijden)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Pasvorm (stangen)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Strek</translation>
+        </message>
+        <message>
+            <source>LNG_00789</source>
+            <translation>Bepaalt hoe live camerategels worden geschaald wanneer de beeldverhouding van de camera afwijkt van de tegel. Vul de randen van gewassen zonder vervorming; Fit toont het hele plaatje met zwarte balken; Uitrekken vult de tegel door de afbeelding uit te rekken.</translation>
+        </message>
+        <message>
+            <source>LNG_00790</source>
+            <translation>Camerastation</translation>
+        </message>
+        <message>
+            <source>LNG_00791</source>
+            <translation>Voorkom dat de computer in slaap valt terwijl KVision geopend is</translation>
+        </message>
+        <message>
+            <source>LNG_00792</source>
+            <translation>Voorkom schermverblinding en screensaver terwijl KVision geopend is</translation>
+        </message>
+        <message>
+            <source>LNG_00793</source>
+            <translation>Start KVision op volledig scherm wanneer ik inlog</translation>
+        </message>
+        <message>
+            <source>LNG_00794</source>
+            <translation>Start KVision automatisch in de modus Volledig scherm bij het inloggen van de gebruiker.</translation>
+        </message>
+        <message>
+            <source>LNG_00808</source>
+            <translation>Tijdelijke downloadmap</translation>
+        </message>
+        <message>
+            <source>LNG_00809</source>
+            <translation>Standaard (bestemmingsmap)</translation>
+        </message>
+        <message>
+            <source>LNG_00810</source>
+            <translation>Aangepast</translation>
+        </message>
+        <message>
+            <source>LNG_00811</source>
+            <translation>Selecteer een tijdelijke downloadmap</translation>
+        </message>
+        <message>
+            <source>LNG_00812</source>
+            <translation>Slaat tussenliggende .pspart-bestanden op tijdens het downloaden (inclusief on-the-fly decodering). Kies een snelle lokale SSD/NVMe bij het exporteren naar USB-drives, netwerkshares of in de cloud gesynchroniseerde mappen.</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Sta het wijzigen van de beeldverhouding van de viewport toe</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>Zichtvensters opnieuw instellen</translation>
+        </message>
+        <message>
+            <source>LNG_00828</source>
+            <translation>Handmatig overschreven instellingen voor de beeldverhouding op alle vensters in alle lay-outs opnieuw instellen (%1)? De instellingen per camera in de recorderopties blijven ongewijzigd.</translation>
+        </message>
+        <message>
+            <source>LNG_00829</source>
+            <translation>Er zijn momenteel geen viewports die een handmatige aanpassing van de beeldverhouding hebben.</translation>
+        </message>
+        <message>
+            <source>LNG_00831</source>
+            <translation>Bedieningselementen voor video-aanpassing/beeldverhouding (beeldverhouding behouden, vullen/bijsnijden, uitrekken) globaal, per camera (met bulkselectie) en per viewport via het rechtsklikmenu en de lay-out- en rasterhulpmiddelen, plus een door bevestiging beveiligde actie Viewports resetten</translation>
+        </message>
+        <message>
+            <source>LNG_00832</source>
+            <translation>Opties voor het wakker houden van het systeem en het voorkomen van schermonderdrukking in de Algemene instellingen (standaard ingeschakeld voor Windows en Linux/Flatpak), plus automatisch starten bij inloggen en starten in de modus Volledig scherm</translation>
+        </message>
+        <message>
+            <source>LNG_00833</source>
+            <translation>Gecodeerde Hikvision-streamondersteuning (BETA) via Stream Encryption Key (streamKey) in Recorder-instellingen voor liveweergave, archiefweergave, cameraminiaturen en on-the-fly gedecodeerde MP4-opnamedownloads (niet-gecodeerde recorders blijven ongewijzigd)</translation>
+        </message>
+        <message>
+            <source>LNG_00834</source>
+            <translation>Aangepaste tijdelijke mapoptie (standaard / aangepast) voor het opnemen van downloads met automatische terugval, plus een actie met één klik NVR-weergave herstellen in Recorderinstellingen</translation>
+        </message>
+        <message>
+            <source>LNG_00835</source>
+            <translation>Opnieuw ontworpen venster voor lay-out- en rasterhulpmiddelen met de juiste grootte/scrolling, actieve lay-outbadge, gesplitste cel en hulpvensterondersteuning; Esc-om te sluiten bij Instellingen, Recordercamera's en Layout- en rasterhulpmiddelen; gekleurde actiepictogrammen en vaste flikkering van de camerategels</translation>
+        </message>
+        <message>
+            <source>LNG_00836</source>
+            <translation>Geïsoleerde Hikvision SDK OpenSSL 1.1-bibliotheken in een privé hik-openssl/ map op Linux om TLS-conflicten te voorkomen, verbeterde RTSP-thumbnaildecodering met automatische substream fallback en vaste zichtbaarheid van de NVR-lay-out in het Geen-groepsfilter en &gt;256-kanaals SDK-indexering</translation>
+        </message>
+        <message>
+            <source>LNG_00837</source>
+            <translation>Videodecodering (GPU / CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00838</source>
+            <translation>Alleen CPU (standaard)</translation>
+        </message>
+        <message>
+            <source>LNG_00839</source>
+            <translation>Automatisch (GPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00840</source>
+            <translation>Max. aantal camera's voor GPU-decodering</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Laat GPU-decodering toe in hulpvensters</translation>
+        </message>
+        <message>
+            <source>LNG_00842</source>
+            <translation>Grafische kaarten: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00843</source>
+            <translation>Niet gedetecteerd</translation>
+        </message>
+        <message>
+            <source>LNG_00844</source>
+            <translation>Hardwaredecoder controleren...</translation>
+        </message>
+        <message>
+            <source>LNG_00845</source>
+            <translation>Hardwaredecoder: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00846</source>
+            <translation>Geen hardwaredecoder beschikbaar (gebruikt CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00847</source>
+            <translation>Actieve GPU-slots: %1 / %2</translation>
+        </message>
+        <message>
+            <source>LNG_00848</source>
+            <translation>Live-decodering: GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00849</source>
+            <translation>Live-decodering: CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00850</source>
+            <translation>Live-decodering: gemengd (GPU + CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00851</source>
+            <translation>Live-decodering: Inactief</translation>
+        </message>
+        <message>
+            <source>LNG_00852</source>
+            <translation>GPU-test is gecrasht of er is een time-out opgetreden: GPU-decodering is uit veiligheidsoverwegingen uitgeschakeld in deze sessie.</translation>
+        </message>
+        <message>
+            <source>LNG_00853</source>
+            <translation>Waarschuwing: hardwaredecodering verhoogt het VRAM-gebruik op grote camerarasters en meerdere vensters. Als u zwarte tegels, artefacten of instabiliteit opmerkt, verlaagt u de GPU-cameralimiet of schakelt u terug naar CPU.</translation>
+        </message>
+        <message>
+            <source>LNG_00854</source>
+            <translation>Over GPU/CPU-videodecodering</translation>
+        </message>
+        <message>
+            <source>LNG_00855</source>
+            <translation>Hoe het werkt:
 Standaard decodeert KVision H.264/H.265-streams op de CPU terwijl de GPU de videotegels op het scherm tekent. Als u Auto (GPU) inschakelt, wordt de videodecodering verplaatst naar de speciale video-engine van uw GPU (VA-API / CUDA op Linux, D3D11VA / DXVA2 op Windows), met behulp van één gedeelde hardwarecontext voor alle streams.
 
 Gevolgen:
@@ -4455,7 +5749,201 @@ Gevolgen:
 Ingebouwde veiligheidsbeschermingen (3 lagen):
 1. Drempel en overschrijvingen: GPU is strikt opt-in (CPU blijft standaard na updates), is alleen van toepassing tot de geconfigureerde cameralimiet (plus volledig scherm), blijft uitgeschakeld in hulpvensters tenzij ingeschakeld, en kan per lay-out worden overschreven (Standaard / GPU / CPU).
 2. Hard slot cap en automatische terugval: overtollige streams of mislukte GPU-codecs vallen automatisch terug naar de CPU zonder te crashen of zwarte tegels achter te laten; een kapotte GPU-context wordt ongeldig gemaakt en opnieuw ingesteld.
-3. Geïsoleerde probe (AppImage / Flatpak safe): Hardwaredetectie wordt uitgevoerd in een afzonderlijk --probe-gpu subproces met een time-out van 5 seconden, zodat stuurprogramma's met fouten KVision nooit kunnen laten crashen.</translation></message><message><source>LNG_00860</source><translation>Toon decoderingsdetails in de viewport-badge</translation></message><message><source>LNG_00861</source><translation>Wereldwijde camerastream</translation></message><message><source>LNG_00862</source><translation>Automatisch (per rastergrootte)</translation></message><message><source>LNG_00863</source><translation>Hoofdstroom</translation></message><message><source>LNG_00864</source><translation>Substroom</translation></message><message><source>LNG_00865</source><translation>Geldt voor alle camera's die zijn ingesteld op Autostream-modus. Overschrijvingen per camera blijven gerespecteerd.</translation></message><message><source>LNG_00866</source><translation>Afstandsbediening (LAN-webpaneel)</translation></message><message><source>LNG_00867</source><translation>Bedien KVision vanuit een browser op uw lokale netwerk. Standaard uitgeschakeld. Maakt gebruik van HTTP Digest-authenticatie (wachtwoord wordt alleen als hash opgeslagen) en weigert niet-LAN-verbindingen.</translation></message><message><source>LNG_00868</source><translation>Gebruikersnaam</translation></message><message><source>LNG_00869</source><translation>Wachtwoord</translation></message><message><source>LNG_00870</source><translation>Behoud het bestaande wachtwoord</translation></message><message><source>LNG_00871</source><translation>Min. %1 tekens</translation></message><message><source>LNG_00872</source><translation>Haven</translation></message><message><source>LNG_00873</source><translation>Schakel afstandsbediening in</translation></message><message><source>LNG_00874</source><translation>Schakel afstandsbediening uit</translation></message><message><source>LNG_00875</source><translation>Kan de externe besturingsserver niet starten: %1</translation></message><message><source>LNG_00876</source><translation>Openen in browser (alleen LAN): %1</translation></message><message><source>LNG_00877</source><translation>Opmerking: Mogelijk moet u deze TCP-poort in de firewall van uw besturingssysteem toestaan ​​voordat LAN-apparaten verbinding kunnen maken.</translation></message><message><source>LNG_00886</source><translation>Dichtbij</translation></message></context>
+3. Geïsoleerde probe (AppImage / Flatpak safe): Hardwaredetectie wordt uitgevoerd in een afzonderlijk --probe-gpu subproces met een time-out van 5 seconden, zodat stuurprogramma's met fouten KVision nooit kunnen laten crashen.</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Toon decoderingsdetails in de viewport-badge</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>Wereldwijde camerastream</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>Automatisch (per rastergrootte)</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>Hoofdstroom</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>Substroom</translation>
+        </message>
+        <message>
+            <source>LNG_00865</source>
+            <translation>Geldt voor alle camera's die zijn ingesteld op Autostream-modus. Overschrijvingen per camera blijven gerespecteerd.</translation>
+        </message>
+        <message>
+            <source>LNG_00866</source>
+            <translation>Afstandsbediening (LAN-webpaneel)</translation>
+        </message>
+        <message>
+            <source>LNG_00867</source>
+            <translation>Bedien KVision vanuit een browser op uw lokale netwerk. Standaard uitgeschakeld. Maakt gebruik van HTTP Digest-authenticatie (wachtwoord wordt alleen als hash opgeslagen) en weigert niet-LAN-verbindingen.</translation>
+        </message>
+        <message>
+            <source>LNG_00868</source>
+            <translation>Gebruikersnaam</translation>
+        </message>
+        <message>
+            <source>LNG_00869</source>
+            <translation>Wachtwoord</translation>
+        </message>
+        <message>
+            <source>LNG_00870</source>
+            <translation>Behoud het bestaande wachtwoord</translation>
+        </message>
+        <message>
+            <source>LNG_00871</source>
+            <translation>Min. %1 tekens</translation>
+        </message>
+        <message>
+            <source>LNG_00872</source>
+            <translation>Haven</translation>
+        </message>
+        <message>
+            <source>LNG_00873</source>
+            <translation>Schakel afstandsbediening in</translation>
+        </message>
+        <message>
+            <source>LNG_00874</source>
+            <translation>Schakel afstandsbediening uit</translation>
+        </message>
+        <message>
+            <source>LNG_00875</source>
+            <translation>Kan de externe besturingsserver niet starten: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00876</source>
+            <translation>Openen in browser (alleen LAN): %1</translation>
+        </message>
+        <message>
+            <source>LNG_00877</source>
+            <translation>Opmerking: Mogelijk moet u deze TCP-poort in de firewall van uw besturingssysteem toestaan ​​voordat LAN-apparaten verbinding kunnen maken.</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>Dichtbij</translation>
+        </message>
+        <message>
+            <source>LNG_00889</source>
+            <translation>Decodering en kwaliteit</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>Afstandsbediening</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Maximaal gelijktijdige GPU-slots</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>Harde limiet van gelijktijdige hardwaredecoders in alle viewports (zelfs op Force GPU-lay-outs). Verhoog deze waarde (bijvoorbeeld 25) als uw GPU voldoende VRAM heeft.</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>Ontgrendel een aangepast updatekanaal</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>Standaard: Arkanista/KVision. Accepteert eigenaar/repository of een volledige https:// URL naar versie.json.</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>Redden</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>Standaard</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>Kanaal opgeslagen bijwerken.</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>Ongeldig formaat (gebruik eigenaar/repo of https://...).</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>Protocol- en TLS-beveiliging</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS (SSL/TLS – aanbevolen)</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP (niet-versleuteld, alleen LAN)</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>Authenticatie en netwerk</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>Certificaat SHA-256: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>Genereer een zelfondertekend certificaat opnieuw</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>Aangepast certificaat (.crt / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>Aangepaste privésleutel (.key / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>Laat dit leeg als u het automatisch gegenereerde, zelfondertekende certificaat wilt gebruiken. Uw browser zal bij het eerste bezoek eenmalig vragen om deze te vertrouwen.</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>TLS/OpenSSL is niet beschikbaar op dit systeem. Schakel over naar HTTP of installeer OpenSSL.</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>Kopieer URL</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>Gekopieerd!</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>Afstandsbediening is alleen beschikbaar in het hoofdvenster van KVision (geen hulpvensters).</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>ACTIEF</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>GEHANDICAPT</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>Certificaat is opnieuw gegenereerd.</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>Wachtwoord tonen/verbergen</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>Laat leeg voor standaard (Arkanista/KVision)</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>Optionele aangepaste TLS-certificaatpaden</translation>
+        </message>
+    </context>
     <context>
         <name>SingleInstanceWarning</name>
         <message>
@@ -4616,7 +6104,83 @@ Ingebouwde veiligheidsbeschermingen (3 lagen):
             <source>LNG_00292</source>
             <translation>Gemarkeerde cellen samenvoegen</translation>
         </message>
-    <message><source>LNG_00817</source><translation>Geen actieve lay-out</translation></message><message><source>LNG_00818</source><translation>Mondiale standaard</translation></message><message><source>LNG_00819</source><translation>Geselecteerde kijkpoort (#%1)</translation></message><message><source>LNG_00820</source><translation>Klik op een kijkvenster in het raster om de beeldverhouding ervan te overschrijven</translation></message><message><source>LNG_00821</source><translation>Standaard</translation></message><message><source>LNG_00822</source><translation>Lay-outoverschrijvingen opnieuw instellen (%1)</translation></message><message><source>LNG_00823</source><translation>Ontgrendel wijzigingen in de rastergrootte</translation></message><message><source>LNG_00824</source><translation>Geselecteerde cel splitsen</translation></message><message><source>LNG_00825</source><translation>Selecteer meerdere aangrenzende cellen (Shift + klik) om ze samen te voegen, of klik op een samengevoegde cel om deze weer te splitsen.</translation></message><message><source>LNG_00786</source><translation>Vullen (bijsnijden)</translation></message><message><source>LNG_00787</source><translation>Pasvorm (stangen)</translation></message><message><source>LNG_00788</source><translation>Strek</translation></message><message><source>LNG_00785</source><translation>Video-pasvorm</translation></message><message><source>LNG_00830</source><translation>Handmatig overschreven instellingen voor de beeldverhouding op zichtvensters in de huidige lay-out (%1) opnieuw instellen? De instellingen per camera in de recorderopties blijven ongewijzigd.</translation></message><message><source>LNG_00827</source><translation>Zichtvensters opnieuw instellen</translation></message><message><source>LNG_00856</source><translation>Standaard (algemeen)</translation></message><message><source>LNG_00857</source><translation>GPU forceren</translation></message><message><source>LNG_00858</source><translation>CPU forceren</translation></message><message><source>LNG_00887</source><translation>Videodecodering voor deze lay-out</translation></message></context>
+        <message>
+            <source>LNG_00817</source>
+            <translation>Geen actieve lay-out</translation>
+        </message>
+        <message>
+            <source>LNG_00818</source>
+            <translation>Mondiale standaard</translation>
+        </message>
+        <message>
+            <source>LNG_00819</source>
+            <translation>Geselecteerde kijkpoort (#%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00820</source>
+            <translation>Klik op een kijkvenster in het raster om de beeldverhouding ervan te overschrijven</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>Standaard</translation>
+        </message>
+        <message>
+            <source>LNG_00822</source>
+            <translation>Lay-outoverschrijvingen opnieuw instellen (%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00823</source>
+            <translation>Ontgrendel wijzigingen in de rastergrootte</translation>
+        </message>
+        <message>
+            <source>LNG_00824</source>
+            <translation>Geselecteerde cel splitsen</translation>
+        </message>
+        <message>
+            <source>LNG_00825</source>
+            <translation>Selecteer meerdere aangrenzende cellen (Shift + klik) om ze samen te voegen, of klik op een samengevoegde cel om deze weer te splitsen.</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Vullen (bijsnijden)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Pasvorm (stangen)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Strek</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Video-pasvorm</translation>
+        </message>
+        <message>
+            <source>LNG_00830</source>
+            <translation>Handmatig overschreven instellingen voor de beeldverhouding op zichtvensters in de huidige lay-out (%1) opnieuw instellen? De instellingen per camera in de recorderopties blijven ongewijzigd.</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>Zichtvensters opnieuw instellen</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Standaard (algemeen)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>GPU forceren</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>CPU forceren</translation>
+        </message>
+        <message>
+            <source>LNG_00887</source>
+            <translation>Videodecodering voor deze lay-out</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportSettingsDialog</name>
         <message>
@@ -4691,7 +6255,31 @@ Ingebouwde veiligheidsbeschermingen (3 lagen):
             <source>LNG_00058</source>
             <translation>Opslaan</translation>
         </message>
-    <message><source>LNG_00584</source><translation>FFmpeg-parameters worden automatisch beheerd door de modus 'Externe recorder (WAN / NAT)'.</translation></message><message><source>LNG_00821</source><translation>Standaard</translation></message><message><source>LNG_00786</source><translation>Vullen (bijsnijden)</translation></message><message><source>LNG_00787</source><translation>Pasvorm (stangen)</translation></message><message><source>LNG_00788</source><translation>Strek</translation></message><message><source>LNG_00785</source><translation>Video-pasvorm</translation></message></context>
+        <message>
+            <source>LNG_00584</source>
+            <translation>FFmpeg-parameters worden automatisch beheerd door de modus 'Externe recorder (WAN / NAT)'.</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>Standaard</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Vullen (bijsnijden)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Pasvorm (stangen)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Strek</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Video-pasvorm</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportsLayout</name>
         <message>
@@ -4795,5 +6383,373 @@ Ingebouwde veiligheidsbeschermingen (3 lagen):
             <source>LNG_00464</source>
             <translation>Weet u zeker dat u de camera uit deze viewport wilt verwijderen?</translation>
         </message>
-    <message><source>LNG_00592</source><translation>Zichtvensters samenvoegen</translation></message><message><source>LNG_00593</source><translation>Geselecteerd samenvoegen (%1×%1)</translation></message><message><source>LNG_00594</source><translation>Gesplitste zichtvensters (%1×%1)</translation></message><message><source>LNG_00642</source><translation>Camera toevoegen</translation></message><message><source>LNG_00655</source><translation>Zoekopdracht...</translation></message><message><source>LNG_00674</source><translation>Hernoemen</translation></message><message><source>LNG_00678</source><translation>camera's</translation></message><message><source>LNG_00813</source><translation>Beeldverhouding</translation></message><message><source>LNG_00786</source><translation>Vullen (bijsnijden)</translation></message><message><source>LNG_00787</source><translation>Pasvorm (stangen)</translation></message><message><source>LNG_00788</source><translation>Strek</translation></message></context>
-<context><name>ReorderableViewRow</name><message><source>LNG_00278</source><translation>Zichtbaar</translation></message><message><source>LNG_00631</source><translation>Sleep om de volgorde te wijzigen</translation></message><message><source>LNG_00660</source><translation>Kleur</translation></message><message><source>LNG_00661</source><translation>Standaard</translation></message><message><source>LNG_00662</source><translation>Aangepast...</translation></message><message><source>LNG_00856</source><translation>Standaard (algemeen)</translation></message><message><source>LNG_00857</source><translation>GPU forceren</translation></message><message><source>LNG_00858</source><translation>CPU forceren</translation></message><message><source>LNG_00859</source><translation>Videodecodering per lay-out overschrijven (klik om te bladeren: Standaard / GPU / CPU)</translation></message></context><context><name>RecorderGroupsPanel</name></context><context><name>ViewGroupsPanel</name><message><source>LNG_00601</source><translation>Groepeer eventuele lay-outs (aangepaste lay-outs, NVR-weergaven, NVR-rasters) om ze samen in de bovenste balk te framen en te labelen, en kies de volgorde via slepen en neerzetten.</translation></message><message><source>LNG_00607</source><translation>Alle lay-outs</translation></message><message><source>LNG_00608</source><translation>Er zijn nog geen lay-outs geconfigureerd.</translation></message><message><source>LNG_00609</source><translation>Er zijn nog geen lay-outs toegewezen aan deze groep.</translation></message><message><source>LNG_00610</source><translation>Groep omhoog verplaatsen</translation></message><message><source>LNG_00611</source><translation>Groep naar beneden verplaatsen</translation></message><message><source>LNG_00612</source><translation>Indeling</translation></message><message><source>LNG_00613</source><translation>NVR-raster</translation></message><message><source>LNG_00614</source><translation>Toegewezen aan groepen:</translation></message><message><source>LNG_00615</source><translation>Toewijzen aan groepen:</translation></message><message><source>LNG_00616</source><translation>Weergavevolgorde van de bovenste balk (sleep om de volgorde van groepen en niet-gegroepeerde lay-outs te wijzigen)</translation></message><message><source>LNG_00617</source><translation>Ook weergeven als niet-gegroepeerd</translation></message><message><source>LNG_00618</source><translation>Er worden geen lay-outs weergegeven als niet-gegroepeerd.</translation></message><message><source>LNG_00278</source><translation>Zichtbaar</translation></message><message><source>LNG_00602</source><translation>Nieuwe groepsnaam...</translation></message><message><source>LNG_00603</source><translation>Groep aanmaken</translation></message><message><source>LNG_00604</source><translation>Niet-gegroepeerd</translation></message><message><source>LNG_00605</source><translation>Degroepeer alles</translation></message><message><source>LNG_00606</source><translation>Verwijderen uit groep</translation></message><message><source>LNG_00619</source><translation>NVR-weergave</translation></message><message><source>LNG_00620</source><translation>Klik om de groepsindelingen uit of samen te vouwen, zodat u de volgorde kunt wijzigen via slepen en neerzetten</translation></message><message><source>LNG_00623</source><translation>Standaard samengevouwen</translation></message><message><source>LNG_00626</source><translation>Weet u zeker dat u groep "%1" wilt verwijderen? Lay-outs blijven intact.</translation></message><message><source>LNG_00627</source><translation>Hoofdreeks bovenaan de balk (niet-gegroepeerde weergaven en groepen - sleep om de volgorde te wijzigen)</translation></message><message><source>LNG_00628</source><translation>Groepen (sleep verticaal om de volgorde te wijzigen, vouw uit om de lay-outs binnenin opnieuw te ordenen)</translation></message><message><source>LNG_00629</source><translation>Scheidingsteken toevoegen</translation></message><message><source>LNG_00630</source><translation>Lijn pauze</translation></message><message><source>LNG_00631</source><translation>Sleep om de volgorde te wijzigen</translation></message><message><source>LNG_00639</source><translation>Verborgen lay-outs</translation></message><message><source>LNG_00640</source><translation>Geen verborgen lay-outs.</translation></message></context><context><name>TopBarViewDelegate</name><message><source>LNG_00624</source><translation>Klik om de groep samen te vouwen</translation></message><message><source>LNG_00633</source><translation>Pingroep geopend</translation></message><message><source>LNG_00634</source><translation>Groep losmaken (standaard samenvouwen)</translation></message><message><source>LNG_00625</source><translation>Klik om de groep uit te vouwen</translation></message></context><context><name>TopBarViewsArea</name></context><context><name>CameraSearchWindow</name><message><source>LNG_00656</source><translation>Zoekcamera</translation></message><message><source>LNG_00657</source><translation>Zoeken op camera- of recordernaam...</translation></message><message><source>LNG_00658</source><translation>Geen overeenkomende camera's gevonden</translation></message><message><source>LNG_00659</source><translation>Aan geen enkele weergave toegewezen</translation></message><message><source>LNG_00069</source><translation>Toegewezen camera %1 Ch. %2 naar kijkvenster %3</translation></message><message><source>LNG_00068</source><translation>Toewijzen aan actieve viewport</translation></message><message><source>LNG_00663</source><translation>Toegewezen aan weergaven:</translation></message><message><source>LNG_00469</source><translation>Afspelen</translation></message><message><source>LNG_00664</source><translation>Toewijzen aan geselecteerd venster</translation></message><message><source>LNG_00665</source><translation>Markeer de lay-out</translation></message></context><context><name>CameraRenameWindow</name><message><source>LNG_00004</source><translation>NEE</translation></message><message><source>LNG_00065</source><translation>Wijzig de cameranaam</translation></message><message><source>LNG_00064</source><translation>Kanaal: %1</translation></message><message><source>LNG_00063</source><translation>Oorspronkelijke naam: %1</translation></message><message><source>LNG_00062</source><translation>Geen</translation></message><message><source>LNG_00061</source><translation>Voer een nieuwe cameranaam in...</translation></message><message><source>LNG_00060</source><translation>Opnieuw instellen</translation></message><message><source>LNG_00059</source><translation>Annuleer</translation></message><message><source>LNG_00676</source><translation>Bevestigen</translation></message><message><source>LNG_00677</source><translation>Annuleren</translation></message></context><context><name>NvrStatusManager</name><message><source>LNG_00516</source><translation>Gesimuleerde NVR</translation></message><message><source>LNG_00515</source><translation>Schijf 1</translation></message><message><source>LNG_00514</source><translation>Kritieke schijffout/storing (simulatie)</translation></message><message><source>LNG_00513</source><translation>Geen verbindings- of inlogfout (simulatie)</translation></message><message><source>LNG_00512</source><translation>Geen verbindings- of inlogfout</translation></message><message><source>LNG_00511</source><translation>Fout bij lezen NVR-status (SDK)</translation></message><message><source>LNG_00510</source><translation>Hoge CPU-belasting (&gt;85%)</translation></message><message><source>LNG_00509</source><translation>Hardwarefout apparaat</translation></message><message><source>LNG_00508</source><translation>Schijf %1</translation></message><message><source>LNG_00507</source><translation>Kritieke schijffout/-fout</translation></message><message><source>LNG_00506</source><translation>Schijf niet geformatteerd</translation></message><message><source>LNG_00505</source><translation>Schijf vol (overschrijven uitgeschakeld)</translation></message></context></TS>
+        <message>
+            <source>LNG_00592</source>
+            <translation>Zichtvensters samenvoegen</translation>
+        </message>
+        <message>
+            <source>LNG_00593</source>
+            <translation>Geselecteerd samenvoegen (%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00594</source>
+            <translation>Gesplitste zichtvensters (%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00642</source>
+            <translation>Camera toevoegen</translation>
+        </message>
+        <message>
+            <source>LNG_00655</source>
+            <translation>Zoekopdracht...</translation>
+        </message>
+        <message>
+            <source>LNG_00674</source>
+            <translation>Hernoemen</translation>
+        </message>
+        <message>
+            <source>LNG_00678</source>
+            <translation>camera's</translation>
+        </message>
+        <message>
+            <source>LNG_00813</source>
+            <translation>Beeldverhouding</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Vullen (bijsnijden)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Pasvorm (stangen)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Strek</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReorderableViewRow</name>
+        <message>
+            <source>LNG_00278</source>
+            <translation>Zichtbaar</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>Sleep om de volgorde te wijzigen</translation>
+        </message>
+        <message>
+            <source>LNG_00660</source>
+            <translation>Kleur</translation>
+        </message>
+        <message>
+            <source>LNG_00661</source>
+            <translation>Standaard</translation>
+        </message>
+        <message>
+            <source>LNG_00662</source>
+            <translation>Aangepast...</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Standaard (algemeen)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>GPU forceren</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>CPU forceren</translation>
+        </message>
+        <message>
+            <source>LNG_00859</source>
+            <translation>Videodecodering per lay-out overschrijven (klik om te bladeren: Standaard / GPU / CPU)</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecorderGroupsPanel</name>
+    </context>
+    <context>
+        <name>ViewGroupsPanel</name>
+        <message>
+            <source>LNG_00601</source>
+            <translation>Groepeer eventuele lay-outs (aangepaste lay-outs, NVR-weergaven, NVR-rasters) om ze samen in de bovenste balk te framen en te labelen, en kies de volgorde via slepen en neerzetten.</translation>
+        </message>
+        <message>
+            <source>LNG_00607</source>
+            <translation>Alle lay-outs</translation>
+        </message>
+        <message>
+            <source>LNG_00608</source>
+            <translation>Er zijn nog geen lay-outs geconfigureerd.</translation>
+        </message>
+        <message>
+            <source>LNG_00609</source>
+            <translation>Er zijn nog geen lay-outs toegewezen aan deze groep.</translation>
+        </message>
+        <message>
+            <source>LNG_00610</source>
+            <translation>Groep omhoog verplaatsen</translation>
+        </message>
+        <message>
+            <source>LNG_00611</source>
+            <translation>Groep naar beneden verplaatsen</translation>
+        </message>
+        <message>
+            <source>LNG_00612</source>
+            <translation>Indeling</translation>
+        </message>
+        <message>
+            <source>LNG_00613</source>
+            <translation>NVR-raster</translation>
+        </message>
+        <message>
+            <source>LNG_00614</source>
+            <translation>Toegewezen aan groepen:</translation>
+        </message>
+        <message>
+            <source>LNG_00615</source>
+            <translation>Toewijzen aan groepen:</translation>
+        </message>
+        <message>
+            <source>LNG_00616</source>
+            <translation>Weergavevolgorde van de bovenste balk (sleep om de volgorde van groepen en niet-gegroepeerde lay-outs te wijzigen)</translation>
+        </message>
+        <message>
+            <source>LNG_00617</source>
+            <translation>Ook weergeven als niet-gegroepeerd</translation>
+        </message>
+        <message>
+            <source>LNG_00618</source>
+            <translation>Er worden geen lay-outs weergegeven als niet-gegroepeerd.</translation>
+        </message>
+        <message>
+            <source>LNG_00278</source>
+            <translation>Zichtbaar</translation>
+        </message>
+        <message>
+            <source>LNG_00602</source>
+            <translation>Nieuwe groepsnaam...</translation>
+        </message>
+        <message>
+            <source>LNG_00603</source>
+            <translation>Groep aanmaken</translation>
+        </message>
+        <message>
+            <source>LNG_00604</source>
+            <translation>Niet-gegroepeerd</translation>
+        </message>
+        <message>
+            <source>LNG_00605</source>
+            <translation>Degroepeer alles</translation>
+        </message>
+        <message>
+            <source>LNG_00606</source>
+            <translation>Verwijderen uit groep</translation>
+        </message>
+        <message>
+            <source>LNG_00619</source>
+            <translation>NVR-weergave</translation>
+        </message>
+        <message>
+            <source>LNG_00620</source>
+            <translation>Klik om de groepsindelingen uit of samen te vouwen, zodat u de volgorde kunt wijzigen via slepen en neerzetten</translation>
+        </message>
+        <message>
+            <source>LNG_00623</source>
+            <translation>Standaard samengevouwen</translation>
+        </message>
+        <message>
+            <source>LNG_00626</source>
+            <translation>Weet u zeker dat u groep "%1" wilt verwijderen? Lay-outs blijven intact.</translation>
+        </message>
+        <message>
+            <source>LNG_00627</source>
+            <translation>Hoofdreeks bovenaan de balk (niet-gegroepeerde weergaven en groepen - sleep om de volgorde te wijzigen)</translation>
+        </message>
+        <message>
+            <source>LNG_00628</source>
+            <translation>Groepen (sleep verticaal om de volgorde te wijzigen, vouw uit om de lay-outs binnenin opnieuw te ordenen)</translation>
+        </message>
+        <message>
+            <source>LNG_00629</source>
+            <translation>Scheidingsteken toevoegen</translation>
+        </message>
+        <message>
+            <source>LNG_00630</source>
+            <translation>Lijn pauze</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>Sleep om de volgorde te wijzigen</translation>
+        </message>
+        <message>
+            <source>LNG_00639</source>
+            <translation>Verborgen lay-outs</translation>
+        </message>
+        <message>
+            <source>LNG_00640</source>
+            <translation>Geen verborgen lay-outs.</translation>
+        </message>
+    </context>
+    <context>
+        <name>TopBarViewDelegate</name>
+        <message>
+            <source>LNG_00624</source>
+            <translation>Klik om de groep samen te vouwen</translation>
+        </message>
+        <message>
+            <source>LNG_00633</source>
+            <translation>Pingroep geopend</translation>
+        </message>
+        <message>
+            <source>LNG_00634</source>
+            <translation>Groep losmaken (standaard samenvouwen)</translation>
+        </message>
+        <message>
+            <source>LNG_00625</source>
+            <translation>Klik om de groep uit te vouwen</translation>
+        </message>
+    </context>
+    <context>
+        <name>TopBarViewsArea</name>
+    </context>
+    <context>
+        <name>CameraSearchWindow</name>
+        <message>
+            <source>LNG_00656</source>
+            <translation>Zoekcamera</translation>
+        </message>
+        <message>
+            <source>LNG_00657</source>
+            <translation>Zoeken op camera- of recordernaam...</translation>
+        </message>
+        <message>
+            <source>LNG_00658</source>
+            <translation>Geen overeenkomende camera's gevonden</translation>
+        </message>
+        <message>
+            <source>LNG_00659</source>
+            <translation>Aan geen enkele weergave toegewezen</translation>
+        </message>
+        <message>
+            <source>LNG_00069</source>
+            <translation>Toegewezen camera %1 Ch. %2 naar kijkvenster %3</translation>
+        </message>
+        <message>
+            <source>LNG_00068</source>
+            <translation>Toewijzen aan actieve viewport</translation>
+        </message>
+        <message>
+            <source>LNG_00663</source>
+            <translation>Toegewezen aan weergaven:</translation>
+        </message>
+        <message>
+            <source>LNG_00469</source>
+            <translation>Afspelen</translation>
+        </message>
+        <message>
+            <source>LNG_00664</source>
+            <translation>Toewijzen aan geselecteerd venster</translation>
+        </message>
+        <message>
+            <source>LNG_00665</source>
+            <translation>Markeer de lay-out</translation>
+        </message>
+    </context>
+    <context>
+        <name>CameraRenameWindow</name>
+        <message>
+            <source>LNG_00004</source>
+            <translation>NEE</translation>
+        </message>
+        <message>
+            <source>LNG_00065</source>
+            <translation>Wijzig de cameranaam</translation>
+        </message>
+        <message>
+            <source>LNG_00064</source>
+            <translation>Kanaal: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00063</source>
+            <translation>Oorspronkelijke naam: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00062</source>
+            <translation>Geen</translation>
+        </message>
+        <message>
+            <source>LNG_00061</source>
+            <translation>Voer een nieuwe cameranaam in...</translation>
+        </message>
+        <message>
+            <source>LNG_00060</source>
+            <translation>Opnieuw instellen</translation>
+        </message>
+        <message>
+            <source>LNG_00059</source>
+            <translation>Annuleer</translation>
+        </message>
+        <message>
+            <source>LNG_00676</source>
+            <translation>Bevestigen</translation>
+        </message>
+        <message>
+            <source>LNG_00677</source>
+            <translation>Annuleren</translation>
+        </message>
+    </context>
+    <context>
+        <name>NvrStatusManager</name>
+        <message>
+            <source>LNG_00516</source>
+            <translation>Gesimuleerde NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00515</source>
+            <translation>Schijf 1</translation>
+        </message>
+        <message>
+            <source>LNG_00514</source>
+            <translation>Kritieke schijffout/storing (simulatie)</translation>
+        </message>
+        <message>
+            <source>LNG_00513</source>
+            <translation>Geen verbindings- of inlogfout (simulatie)</translation>
+        </message>
+        <message>
+            <source>LNG_00512</source>
+            <translation>Geen verbindings- of inlogfout</translation>
+        </message>
+        <message>
+            <source>LNG_00511</source>
+            <translation>Fout bij lezen NVR-status (SDK)</translation>
+        </message>
+        <message>
+            <source>LNG_00510</source>
+            <translation>Hoge CPU-belasting (&gt;85%)</translation>
+        </message>
+        <message>
+            <source>LNG_00509</source>
+            <translation>Hardwarefout apparaat</translation>
+        </message>
+        <message>
+            <source>LNG_00508</source>
+            <translation>Schijf %1</translation>
+        </message>
+        <message>
+            <source>LNG_00507</source>
+            <translation>Kritieke schijffout/-fout</translation>
+        </message>
+        <message>
+            <source>LNG_00506</source>
+            <translation>Schijf niet geformatteerd</translation>
+        </message>
+        <message>
+            <source>LNG_00505</source>
+            <translation>Schijf vol (overschrijven uitgeschakeld)</translation>
+        </message>
+    </context>
+</TS>
