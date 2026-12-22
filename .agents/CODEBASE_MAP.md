@@ -1,180 +1,136 @@
 # KVision Codebase Map & Comprehensive API Reference
 
-This document contains a complete technical index of all C++ classes, QML components, properties, methods, signals, and architectural relationships.
+This document indexes C++ classes, QML singletons/components, properties, methods, signals, and relationships as of **v3.2.0** (`master`).
 
 ---
 
-## 1. Registered QML Module Types & Singletons
+## 1. Registered QML Module Types, Singletons & Providers
 
 | QML Type Name | Registered Module | C++ Type | Kind | Header / Impl |
 | :--- | :--- | :--- | :--- | :--- |
 | `Context` | `CCTV_Viewer.Core 1.0` | [`Context`](../src/context.h) | Singleton | [`src/context.h`](../src/context.h) / [`src/context.cpp`](../src/context.cpp) |
 | `SystemStats` | `CCTV_Viewer.Core 1.0` | [`SystemStats`](../src/systemstats.h) | Singleton | [`src/systemstats.h`](../src/systemstats.h) / [`src/systemstats.cpp`](../src/systemstats.cpp) |
+| `SystemIntegration` | `CCTV_Viewer.Core 1.0` | [`SystemIntegration`](../src/systemintegration.h) | Singleton Instance | [`src/systemintegration.h`](../src/systemintegration.h) / [`src/systemintegration.cpp`](../src/systemintegration.cpp) |
 | `Clipboard` | `CCTV_Viewer.Utils 1.0` | [`Clipboard`](../src/clipboard.h) | Singleton | [`src/clipboard.h`](../src/clipboard.h) |
 | `EventFilter` | `CCTV_Viewer.Utils 1.0` | [`EventFilter`](../src/eventfilter.h) | Instantiable | [`src/eventfilter.h`](../src/eventfilter.h) / [`src/eventfilter.cpp`](../src/eventfilter.cpp) |
-| `HikvisionManager` | `CCTV_Viewer.Hikvision 1.0` | [`HikvisionManager`](../src/hikvisionmanager.h) | Singleton | [`src/hikvisionmanager.h`](../src/hikvisionmanager.h) / [`src/hikvisionmanager.cpp`](../src/hikvisionmanager.cpp) |
+| `ThumbnailProvider` | `CCTV_Viewer.Utils 1.0` | [`ThumbnailProvider`](../src/thumbnailprovider.h) | Singleton Instance | [`src/thumbnailprovider.h`](../src/thumbnailprovider.h) / [`src/thumbnailprovider.cpp`](../src/thumbnailprovider.cpp) |
+| `HikvisionManager` | `CCTV_Viewer.Hikvision 1.0` | [`HikvisionManager`](../src/hikvisionmanager.h) | Singleton Instance | [`src/hikvisionmanager.h`](../src/hikvisionmanager.h) / [`src/hikvisionmanager.cpp`](../src/hikvisionmanager.cpp) |
+| `NvrStatusManager` | `CCTV_Viewer.Hikvision 1.0` | [`NvrStatusManager`](../src/nvrstatusmanager.h) | Singleton Instance | [`src/nvrstatusmanager.h`](../src/nvrstatusmanager.h) / [`src/nvrstatusmanager.cpp`](../src/nvrstatusmanager.cpp) |
 | `HikvisionISAPI` | `CCTV_Viewer.Hikvision 1.0` | [`HikvisionISAPI`](../src/hikvisionisapi.h) | Singleton | [`src/hikvisionisapi.h`](../src/hikvisionisapi.h) / [`src/hikvisionisapi.cpp`](../src/hikvisionisapi.cpp) |
 | `HikvisionPlayer` | `CCTV_Viewer.Hikvision 1.0` | [`HikvisionPlayer`](../src/hikvisionplayer.h) | QuickPaintedItem | [`src/hikvisionplayer.h`](../src/hikvisionplayer.h) / [`src/hikvisionplayer.cpp`](../src/hikvisionplayer.cpp) |
 | `HikvisionArchivePlayer` | `CCTV_Viewer.Hikvision 1.0` | [`HikvisionArchivePlayer`](../src/hikvisionarchiveplayer.h) | QuickPaintedItem | [`src/hikvisionarchiveplayer.h`](../src/hikvisionarchiveplayer.h) / [`src/hikvisionarchiveplayer.cpp`](../src/hikvisionarchiveplayer.cpp) |
 | `HikvisionDownloader` | `CCTV_Viewer.Hikvision 1.0` | [`HikvisionDownloader`](../src/hikvisiondownloader.h) | Instantiable | [`src/hikvisiondownloader.h`](../src/hikvisiondownloader.h) / [`src/hikvisiondownloader.cpp`](../src/hikvisiondownloader.cpp) |
-| `QmlAVPlayer` | `CCTV_Viewer.Multimedia 1.0`| [`QmlAVPlayer`](../src/qmlav/src/qmlavplayer.h) | Instantiable | [`src/qmlav/src/qmlavplayer.h`](../src/qmlav/src/qmlavplayer.h) / [`src/qmlav/src/qmlavplayer.cpp`](../src/qmlav/src/qmlavplayer.cpp) |
-| `ViewportsLayoutItem` | `CCTV_Viewer.Models 1.0` | [`ViewportsLayoutItem`](../src/viewportslayoutmodel.h#L13) | Instantiable | [`src/viewportslayoutmodel.h`](../src/viewportslayoutmodel.h) / [`src/viewportslayoutmodel.cpp`](../src/viewportslayoutmodel.cpp) |
-| `ViewportsLayoutModel` | `CCTV_Viewer.Models 1.0` | [`ViewportsLayoutModel`](../src/viewportslayoutmodel.h#L43) | ListModel | [`src/viewportslayoutmodel.h`](../src/viewportslayoutmodel.h) / [`src/viewportslayoutmodel.cpp`](../src/viewportslayoutmodel.cpp) |
+| `QmlAVPlayer` | `CCTV_Viewer.Multimedia 1.0` | [`QmlAVPlayer`](../src/qmlav/src/qmlavplayer.h) | Instantiable | [`src/qmlav/src/qmlavplayer.h`](../src/qmlav/src/qmlavplayer.h) / [`src/qmlav/src/qmlavplayer.cpp`](../src/qmlav/src/qmlavplayer.cpp) |
+| `ViewportsLayoutItem` | `CCTV_Viewer.Models 1.0` | [`ViewportsLayoutItem`](../src/viewportslayoutmodel.h) | Instantiable | [`src/viewportslayoutmodel.h`](../src/viewportslayoutmodel.h) / [`src/viewportslayoutmodel.cpp`](../src/viewportslayoutmodel.cpp) |
+| `ViewportsLayoutModel` | `CCTV_Viewer.Models 1.0` | [`ViewportsLayoutModel`](../src/viewportslayoutmodel.h) | ListModel | [`src/viewportslayoutmodel.h`](../src/viewportslayoutmodel.h) / [`src/viewportslayoutmodel.cpp`](../src/viewportslayoutmodel.cpp) |
 | `ViewportsLayoutsCollectionModel` | `CCTV_Viewer.Models 1.0` | [`ViewportsLayoutsCollectionModel`](../src/viewportslayoutscollectionmodel.h) | ListModel | [`src/viewportslayoutscollectionmodel.h`](../src/viewportslayoutscollectionmodel.h) / [`src/viewportslayoutscollectionmodel.cpp`](../src/viewportslayoutscollectionmodel.cpp) |
-| `NvrStatusManager` | Context Property | [`NvrStatusManager`](../src/nvrstatusmanager.h) | Singleton | [`src/nvrstatusmanager.h`](../src/nvrstatusmanager.h) / [`src/nvrstatusmanager.cpp`](../src/nvrstatusmanager.cpp) |
-| `image://cctv/...` | Image Provider | [`ThumbnailProvider`](../src/thumbnailprovider.h) | ImageProvider | [`src/thumbnailprovider.h`](../src/thumbnailprovider.h) / [`src/thumbnailprovider.cpp`](../src/thumbnailprovider.cpp) |
+| `SingleApplication` | Context Property | [`SingleApplication`](../src/singleapplication.h) | Instance | [`src/singleapplication.h`](../src/singleapplication.h) |
+| `image://thumbnail/...` | Image Provider | `ThumbnailImageProvider` | ImageProvider | [`src/thumbnailprovider.h`](../src/thumbnailprovider.h) / [`src/thumbnailprovider.cpp`](../src/thumbnailprovider.cpp) |
+
+### Internal C++ Helpers (not directly registered in QML)
+* [`DemoMode`](../src/demomode.h) / [`src/demomode.cpp`](../src/demomode.cpp) – Isolated `--demo` mode controller: temporary INI config, CC0 sample media downloads, virtual PTZ cameras.
+* [`hikvisionsdkopenssl.h`](../src/hikvisionsdkopenssl.h) – Configures private `hik-openssl/` OpenSSL 1.1 library paths via `NET_DVR_SetSDKInitCfg` before `NET_DVR_Init()` on Linux.
+* [`hikvisionsdkutils.h`](../src/hikvisionsdkutils.h) – Shared cross-platform SDK helpers: `hikvisionEnsureSdkInitialized()`, `hikvisionComputeSdkChannel()` (supports >256 channels via `byHighDChanNum`), `hikvisionApplyStreamKey()` (AES-128 `PlayM4_SetSecretKey` with zeroing), and `hikvisionDetectPcmSampleRate()`.
+* [`hcnetsdk_compat.h`](../src/hcnetsdk_compat.h) – Cross-platform header shim for Hikvision HCNetSDK / PlayM4.
+* [`src/qmlav/`](../src/qmlav/) – FFmpeg-based live/media playback engine (`QmlAVDemuxer`, `QmlAVDecoder`, `QmlAVPlayer`, `QmlAVFrame`, `QmlAVVideoBuffer`, `QmlAVHWOutput`, `QmlAVResampler`, `QmlAVAudioIODevice`, `QmlAVOptions`, `QmlAVThread`).
+* Diagnostic binaries: [`src/diagnose_live.cpp`](../src/diagnose_live.cpp), [`src/diagnose_archive.cpp`](../src/diagnose_archive.cpp), [`src/diagnose_compression.cpp`](../src/diagnose_compression.cpp).
 
 ---
 
-## 2. Exhaustive C++ Class API Reference
+## 2. Core C++ Class API Reference
 
 ### [`Context`](../src/context.h) (`CCTV_Viewer.Core`)
-* **Thread affinity**: Main GUI Thread.
-* **Responsibilities**: Application orchestration, configuration bridging, runtime localization, memory trimming, and inter-process auxiliary spawning.
-* **Q_PROPERTY**:
-  * `config` (`Config*`) – Global config object instance.
-  * `isAuxiliary` (`bool`) – True if launched with `--auxiliary`.
-  * `auxiliaryId` (`int`) – Numeric ID of current auxiliary process.
-  * `isFirstRun` (`bool`) – True if `--first-run` flag was passed.
-  * `mockNewVersion` (`bool`) – For UI update testing.
-* **Invokables (`Q_INVOKABLE`)**:
-  * `void setLanguage(const QString &langCode)` – Dynamically removes old `QTranslator` and installs new locale `.qm` file. Emits `languageChanged()`.
-  * `QString getLanguage() const` – Returns active language code.
-  * `void startAuxiliaryProcess()` – Spawns child process `./kvision --auxiliary <nextId>`.
-  * `void trimMemory()` – Executes `malloc_trim(0)` on Linux glibc.
-  * `bool mkpath(const QString &path)` / `bool dirExists(const QString &path)` / `QString homePath()` / `QUrl pathToUrl(const QString &path)` – Filesystem path utilities.
-  * `QVariant readSetting(const QString &category, const QString &key, const QVariant &defaultVal)` – Reads from `QSettings`.
-  * `void writeSetting(const QString &category, const QString &key, const QVariant &value)` – Writes to `QSettings` and calls `sync()`.
-  * `QString readLocalFile(const QString &filePath)` – Loads markdown / text files for modal dialogs.
-* **Signals**: `languageChanged()`, `configFileChanged()`.
+* **Responsibilities**: App lifecycle & CLI parsing (`--config`, `--preset`, `--full-screen`, `--kiosk`, `--auxiliary`, `--auxiliary-id`, `--verbose`, `--debug-memory`, `--first-run`, `--mock-new-version`, `--mock-current-version`, `--demo`), config INI read/write + `QFileSystemWatcher` hot-reload, runtime localization, memory trimming, cross-platform paths/dialogs, import/export, drag-and-drop helpers, and auxiliary process spawning.
+* **Q_PROPERTY**: `config`, `isAuxiliary`, `auxiliaryId`, `isFirstRun`, `isFlatpak`, `isDemoMode`, `demoMediaRevision`, `mockNewVersion`, `mockCurrentVersion`.
+* **Key `Q_INVOKABLE` methods**:
+  * Localization: `setLanguage(lang)`, `getLanguage()`.
+  * Process & Memory: `startAuxiliaryProcess()`, `trimMemory()`.
+  * Paths & Files: `mkpath()`, `dirExists()`, `homePath()`, `pathToUrl()`, `urlToLocalFile()`, `openLocalFolder()`, `isValidPlatformPath()`, `isUsableDirectoryPath()`, `sanitizePlatformPath()`, `defaultPicturesPath()`, `defaultMoviesPath()`, `configDirPath()`, `readLocalFile()`.
+  * Dialogs & Settings: `selectFolder()`, `selectExportConfigFile()`, `selectImportConfigFile()`, `peekImportConfigPaths()`, `exportSettings()`, `importSettings(source, overrideSnapshot, overrideVideo)`, `readSetting()`, `writeSetting()`.
+  * Demo & Drag: `demoMediaUrl(ip, ch)`, `demoMediaPath(ip, ch)`, `startCameraDrag(source, url, name)`, `setDragCursorActive(active)`.
+* **Signals**: `languageChanged()`, `configFileChanged()`, `demoMediaRevisionChanged()`.
 
----
+### [`SystemIntegration`](../src/systemintegration.h) (`CCTV_Viewer.Core`)
+* **Responsibilities**: Unattended camera-station integration on Linux (XDG/D-Bus/logind) and Windows (Win32 execution state & `HKCU` Run registry key).
+* **Q_PROPERTY**: `preventSleep`, `preventScreenBlanking`, `keepAwakeActive` (read-only), `startAtLogin`, `startAtLoginSupported` (constant).
+* **Signals**: `preventSleepChanged()`, `preventScreenBlankingChanged()`, `keepAwakeActiveChanged()`, `startAtLoginChanged()`.
+
+### [`SystemStats`](../src/systemstats.h) (`CCTV_Viewer.Core`)
+* **Responsibilities**: Background `StatsWorker` thread polling CPU, GPU, RAM, VRAM, and network bitrate across main and auxiliary PIDs (`/dev/shm` IPC on Linux).
+* **Q_PROPERTY**: `active`, `cpuUsage`, `gpuUsage`, `ramUsage`, `vramUsage`, `netUsage`.
 
 ### [`HikvisionManager`](../src/hikvisionmanager.h) (`CCTV_Viewer.Hikvision`)
-* **Thread affinity**: Main GUI Thread + Background `ptzWorkerLoop` thread.
-* **Responsibilities**: Session pooling (`NET_DVR_Login_V40`), PTZ zoom command queue, async device discovery, and channel I-Frame force injection.
-* **Invokables & Methods**:
-  * `QVariantList discoverCameras(QString ip, int port, int httpPort, QString user, QString pass)` (synchronous).
-  * `void discoverCamerasAsync(QString ip, int port, int httpPort, QString user, QString pass)` – Executes discovery on a separate `QThread`, emitting `discoveryFinished()`.
-  * `LONG loginShared(QString ip, int port, QString user, QString pass, NET_DVR_DEVICEINFO_V40 *info)` – Reuses existing `lUserID` for given host/credentials.
-  * `void logoutShared(QString ip)` – Decrements ref-count and calls `NET_DVR_Logout` when 0.
-  * `void ptzZoom(QString ip, int port, QString user, QString pass, int channelId, int command, bool stop)` – Enqueues PTZ commands to `ptzWorkerLoop` thread to prevent GUI frame drops.
-  * `void forceIFrame(QString ip, int port, QString user, QString pass, int channelId)` – Invokes `NET_DVR_MakeKeyFrameSub` for fast stream start.
-* **Signals**: `sessionStatusChanged(QString ip, bool loggedIn)`, `discoveryFinished(QString ip, QVariantList cameras, bool success, QString errorMsg)`.
+* **Responsibilities**: Shared HCNetSDK session pooling (`loginShared` / `logoutShared` / `forceLogoutShared`), async camera discovery, async TCP port probing, background PTZ/I-frame worker queue.
+* **Key `Q_INVOKABLE` methods**:
+  * `discoverCameras(...)`, `discoverCamerasAsync(...)`
+  * `testPortsAsync(ip, sdkPort, httpPort, rtspPort)`, `checkRtspPortAsync(ip, rtspPort)`
+  * `logout(ip)`, `isLogged(ip)`
+  * `ptzZoom(...)`, `ptzMove(ip, port, user, pass, channelId, command, stop, speed)` (speed 1–7)
+  * `forceIFrame(ip, port, user, pass, channelId, isSubStream)`
+* **Signals**: `sessionStatusChanged`, `discoveryFinished`, `portsTestFinished`, `rtspPortChecked`.
 
----
+### [`HikvisionISAPI`](../src/hikvisionisapi.h) (`CCTV_Viewer.Hikvision`)
+* **Responsibilities**: Digest-authenticated HTTP REST queries with SDK fallbacks for archive search, motion events, retention, clock-drift compensation, monthly availability, and PTZ capability probing.
+* **Key `Q_INVOKABLE` methods**:
+  * `searchRecordings(...)`, `searchMotionEvents(...)`, `queryRecorderMotionChannels(...)`, `queryRecorderRetention(...)`
+  * `queryRecorderClockOffset(recorderInfo)`, `getCachedClockOffsetMs(recorderIp)`
+  * `searchMonthAvailability(...)`, `queryRecordTimeSpan(...)`, `cancelAllSearches()`, `clearMotionStatusCache(...)`
+  * `ptzCapability(recorderIp, channelId, httpPort)`, `queryPtzCapability(recorderInfo, channelId)`, `clearPtzCapabilityCache(...)`
+* **Signals**: `searchFinished`, `searchFailed`, `motionSearchFinished`, `recorderMotionChannelsFinished`, `recorderRetentionFinished`, `recorderClockOffsetReady`, `monthAvailabilityFinished`, `recordTimeSpanFinished`, `ptzCapabilityReady`.
 
 ### [`HikvisionArchivePlayer`](../src/hikvisionarchiveplayer.h) (`CCTV_Viewer.Hikvision`)
 * **Inherits**: `QQuickPaintedItem`.
-* **Responsibilities**: High-performance archive video/audio playback from Hikvision NVRs via `NET_DVR_PlayBackByTime_V40`.
-* **Q_PROPERTY**:
-  * `recorderIp` (`QString`), `channelId` (`int`), `port` (`int`), `username` (`QString`), `password` (`QString`).
-  * `currentPlayheadMs` (`qint64`) – Current playback position in Unix milliseconds.
-  * `isPlaying` (`bool`), `isPaused` (`bool`), `fps` (`int`).
-  * `videoWidth` (`int`), `videoHeight` (`int`).
-  * `volume` (`qreal` 0.0..1.0), `muted` (`bool`).
-  * `playerStatusMessage` (`QString`).
-* **Invokables**:
-  * `void playAtTime(const QDateTime &dateTime)` – Starts playback at target timestamp.
-  * `void setPlaybackSpeed(int speed)` – Supported: `1, 2, 4, 8` (fast-forward) or `-1, -2, -4, -8` (reverse).
-  * `void pause()` / `void resume()` / `void stop()`.
-  * `bool saveCurrentFrame(const QString &filePath)` – Dumps current RGB32 buffer to file.
-* **Callbacks & Pipelines**:
-  * `PlayDataCallBack` $\to$ feeds raw packets to SDK player core.
-  * `DecCallBack` $\to$ receives decoded YV12 frames, schedules `YV12ToRGBTask` in `FrameBufferPool`.
-  * `AudioCallBack` $\to$ receives 16-bit PCM audio, dynamically adapts `QAudioFormat` and writes to `QAudioOutput`.
-
----
-
-### [`HikvisionISAPI`](../src/hikvisionisapi.h) (`CCTV_Viewer.Hikvision`)
-* **Thread affinity**: Main GUI Thread (`QNetworkAccessManager`).
-* **Responsibilities**: HTTP REST queries for archive metadata, recording spans, and monthly calendar availability.
-* **Invokables**:
-  * `void searchRecordings(const QVariantMap &recorderInfo, int channelId, const QDateTime &start, const QDateTime &end)` – Queries `/ISAPI/ContentMgmt/search` with Digest Authentication.
-  * `void searchMonthAvailability(const QVariantMap &recorderInfo, int channelId, int year, int month)` – Returns days containing recordings.
-  * `void cancelAllSearches()` – Aborts all pending HTTP network requests.
-* **Signals**:
-  * `searchFinished(QString sessionId, int channelId, QVariantList segments)`.
-  * `searchFailed(QString sessionId, int channelId, QString errorMessage)`.
-  * `monthAvailabilityFinished(QString sessionId, int channelId, int year, int month, QList<int> availableDays)`.
-
----
+* **Responsibilities**: Hikvision SDK archive playback (`NET_DVR_PlayBackByTime_V40`) and encrypted live view (`NET_DVR_RealPlay_V40`), with `PlayM4_SetSecretKey` decryption when `streamKey` is set.
+* **Q_PROPERTY**: `recorderIp`, `channelId`, `port`, `username`, `password`, `streamKey`, `isLive`, `fillMode` (`"fit"` | `"fill"` | `"stretch"`), `currentPlayheadMs`, `isPlaying`, `videoWidth`, `videoHeight`, `fps`, `volume`, `muted`, `playerStatusMessage`, `playerStatusIsError`, `sdkLoginFailed`.
+* **Key `Q_INVOKABLE` methods**: `playAtTime(dt)`, `playLive(streamType)`, `setPlaybackSpeed(speed)` (`-8..+8`), `pause()`, `resume()`, `stop()`, `hasActiveStream()`, `hasReceivedFrames()`, `saveCurrentFrame(path)`.
 
 ### [`HikvisionDownloader`](../src/hikvisiondownloader.h) (`CCTV_Viewer.Hikvision`)
-* **Thread affinity**: Main GUI Thread + Background `QProcess` (FFmpeg).
-* **Responsibilities**: Segmented archive clip downloading via `NET_DVR_GetFileByTime_V40` and remuxing to `.mp4`.
-* **Q_PROPERTY**:
-  * `isDownloading` (`bool`), `isConverting` (`bool`).
-  * `progress` (`int` 0..100) – Current segment progress.
-  * `overallProgress` (`int` 0..100) – Total batch progress.
-  * `statusText` (`QString`).
-* **Invokables**:
-  * `void startDownload(const QVariantMap &recorderInfo, int channelId, const QDateTime &start, const QDateTime &end, const QString &saveFilePath)`.
-  * `void stopDownload()`.
-* **Signals**: `downloadFinished(bool success, const QString &message)`.
+* **Responsibilities**: Archive export via `NET_DVR_GetFileByTime_V40` + FFmpeg `-c copy` remux (unencrypted) or on-the-fly PlayM4 decode + FFmpeg MP4 encode (`EncryptedTranscodeSession`) when `streamKey` is set. Honors custom temp download directory.
+* **Q_PROPERTY**: `isDownloading`, `isConverting`, `progress`, `overallProgress`, `statusText`.
+* **Key `Q_INVOKABLE` methods**: `startDownload(recorderInfo, channelId, start, end, saveFilePath)`, `stopDownload()`.
 
----
+### [`NvrStatusManager`](../src/nvrstatusmanager.h) (`CCTV_Viewer.Hikvision`)
+* **Responsibilities**: Background health polling (60s interval) for offline cameras, high CPU, hardware errors, HDD S.M.A.R.T., unformatted drives, and full drives.
+* **Q_PROPERTY**: `hasErrors`, `errors`, `checkedRecorders`, `isChecking`, `monitoringEnabled`, `checkOffline`, `checkCpu`, `checkHw`, `checkHdd`, `checkUnformatted`, `checkFull`.
+* **Key `Q_INVOKABLE` methods**: `checkNow()`, `onRecordersChanged()`, `isRecorderMuted()`, `setRecorderMuted()`.
 
-### [`NvrStatusManager`](../src/nvrstatusmanager.h) (Context Property)
-* **Thread affinity**: Main GUI Thread + Background `NvrStatusWorker` on `QThread`.
-* **Responsibilities**: Background health polling (every 60s) for offline channels, high CPU, S.M.A.R.T. disk errors, and unformatted drives.
-* **Q_PROPERTY**:
-  * `hasErrors` (`bool`), `errors` (`QVariantList`), `checkedRecorders` (`QVariantList`).
-  * `isChecking` (`bool`), `monitoringEnabled` (`bool`).
-  * `checkOffline` (`bool`), `checkCpu` (`bool`), `checkHw` (`bool`), `checkHdd` (`bool`), `checkUnformatted` (`bool`), `checkFull` (`bool`).
-* **Invokables**:
-  * `void checkNow()` – Forces immediate worker run.
-  * `void onRecordersChanged()` – Reloads NVR list from `Hikvision/recordersJson`.
-  * `bool isRecorderMuted(const QString &name)` / `void setRecorderMuted(const QString &name, bool muted)`.
-* **Signals**: `hasErrorsChanged()`, `errorsChanged()`, `checkedRecordersChanged()`.
-
----
+### [`ThumbnailProvider`](../src/thumbnailprovider.h) (`CCTV_Viewer.Utils`)
+* **Responsibilities**: Sequential background thumbnail fetcher supporting both RTSP (FFmpeg decode with Sub-stream fallback) and encrypted Hikvision SDK snapshots (`fetchFrameSdk` with `streamKey`). Exposed to QML via `image://thumbnail/...`.
+* **Key `Q_INVOKABLE` methods**: `requestThumbnail(...)`, `cancelAll()`, `generateThumbnails(recorderInfo)`, `generateSingleThumbnail(recorderInfo, channelId)`, `deleteRecorderThumbnails(ip)`, `isGenerating(ip)`, `thumbnailsDir()`.
 
 ### [`QmlAVPlayer`](../src/qmlav/src/qmlavplayer.h) (`CCTV_Viewer.Multimedia`)
-* **Thread affinity**: Main GUI Thread + `QmlAVThread` (Demuxer loop) + `QmlAVDecoder` worker tasks.
-* **Responsibilities**: Zero-latency RTSP streaming and local media playback via FFmpeg.
-* **Q_PROPERTY**:
-  * `source` (`QUrl`) – RTSP or file stream URL.
-  * `videoSurface` (`QAbstractVideoSurface*`) – Bound to QML `VideoOutput`.
-  * `playbackState` (`QMediaPlayer::State`), `status` (`QMediaPlayer::MediaStatus`).
-  * `fps` (`int`), `volume` (`double`), `muted` (`bool`).
-  * `hasVideo` (`bool`), `hasAudio` (`bool`).
-  * `avOptions` (`QVariantMap`) – Demuxer/decoder dictionary (e.g. `rtsp_transport`, `stimeout`).
-* **Invokables & Slots**:
-  * `void play()`, `void stop()`, `double bytesRead() const`.
+* **Responsibilities**: Low-latency RTSP and local media playback via FFmpeg.
+* **Q_PROPERTY**: `videoSurface`, `avOptions`, `autoLoad`, `autoPlay`, `loops`, `source`, `playbackState`, `status`, `bufferProgress`, `muted`, `volume`, `hasVideo`, `hasAudio`, `framePresented`, `fps`.
+* **Invokables / Slots**: `play()`, `stop()`, `bytesRead()`.
+
+### [`ViewportsLayoutItem`](../src/viewportslayoutmodel.h) & [`ViewportsLayoutModel`](../src/viewportslayoutmodel.h) (`CCTV_Viewer.Models`)
+* **`ViewportsLayoutItem` properties**: `url`, `secondaryUrl`, `rowSpan`, `columnSpan`, `savedRowSpan`, `savedColumnSpan`, `visible`, `volume`, `avFormatOptions`, `streamMode`, `videoFillMode`, `noUnmute`, `ignoreGlobalAVFormatOptions`.
+* **`ViewportsLayoutModel` properties**: `size`, `count`, `aspectRatio`, `uid`, `isNvr`, `nvrIp`, `isNvrPreset`, `name`, `groups`, `showUngrouped`, `visible`, `badgeColor`.
 
 ---
 
-## 3. QML Component Tree & Interactions
+## 3. QML Component Tree
 
-```
-RootWindow.qml (Primary UI Window) / AuxiliaryWindow.qml (Multi-Monitor Auxiliary Window)
-├── ToolBar (Dynamic multi-row Flow top dock with QtQuick.Shapes background, Layout/Views selector, Mute, Fullscreen, Playback trigger, Add NVR, EventFilter auto-hide)
-├── OptionsPanel.qml (Settings utility window content using StyledScrollBar.qml across settings tabs)
-│   ├── NVR TreeView / ListView (NVR entries & channel items)
-│   ├── Channel status badges (Online/Offline indicator)
-│   └── Drag-and-drop triggers for dragging camera to grid tiles
-├── StyledScrollBar.qml (Shared high-contrast vertical/horizontal ScrollBar component)
-├── ViewportsLayout.qml (Central Matrix Container)
-│   ├── Grid / Flow layout (1x1, 2x2, 3x3, 4x4, custom spans)
-│   ├── Tile DropAreas (Handles camera drop, swap, clear)
-│   └── Instantiates N x Player.qml
-│       ├── qmlAvPlayer1 & qmlAvPlayer2 (Dual player for smooth stream switching)
-│       ├── HikvisionPlayer (Optional live SDK stream)
-│       ├── QuickPlayback loader (In-tile instant rewind)
-│       ├── OSD Overlay (Camera title, Bitrate, FPS, Connection state)
-│       ├── Digital Zoom & 1:1 pixel crop container
-│       └── Right-click ContextMenu (Stream selection, Aspect ratio, Snapshot, Remove)
-├── PlaybackWindow.qml (Separate archive playback window)
-│   ├── Channel selector sidebar
-│   ├── HikvisionISAPI search trigger
-│   ├── 24-hour interactive Timeline Bar (Recording segments, scrubbing, time ruler)
-│   ├── Calendar DatePicker (Highlights days with recordings)
-│   ├── HikvisionArchivePlayer (SDK player instance with DecCallBack)
-│   └── Playback controls (Play, Pause, Speed -8x..+8x, Step frame, Volume)
-├── DownloadDialog.qml (Modal for batch video export)
-│   ├── Time range pickers
-│   └── HikvisionDownloader integration (Progress bar, FFmpeg remuxing)
-├── NvrCamerasWindow.qml & NvrSettingsPanel.qml (NVR & Camera configuration modals)
-└── NvrStatusDialog.qml (Diagnostic report modal for NVR errors)
+```text
+RootWindow.qml (Primary Window) / AuxiliaryWindow.qml (Multi-Monitor Auxiliary Window)
+├── ToolBar / TopBarViewsArea.qml (Top dock with TopBarViewDelegate.qml, TopBarViewButton.qml, ViewGroupsPanel.qml, EventFilter auto-hide)
+├── OptionsPanel.qml (Settings window with StyledScrollBar.qml & ReorderableViewRow.qml)
+│   ├── General, UI/Video Fit, Keep-Awake/Autostart, Downloads/Temp Folder, Diagnostic Logs, Update settings
+│   ├── Views & Layout Groups manager (including Restore NVR view action)
+│   └── Recorders list (NvrSettingsPanel.qml, NvrCamerasWindow.qml with live thumbnails, per-camera enable/disable, PTZ toggle, video fit toggle)
+├── ToolsWindow.qml (Layout & Grid Tools: Video Fit sync/reset, Resize grid, Merge/Split Selected Cell, Esc-to-close)
+├── ViewportsLayout.qml (Central matrix container with drag-and-drop swap/assign & cell merge/span support)
+│   └── Player.qml (N tiles)
+│       ├── qmlAvPlayer1 & qmlAvPlayer2 (Dual RTSP players for smooth stream switching)
+│       ├── HikvisionPlayer / HikvisionArchivePlayer (SDK live stream for encrypted streamKey)
+│       ├── QuickPlayback loader (In-tile instant rewind using playbackOffsetSeconds)
+│       ├── On-screen draggable PTZ pad (8-direction D-pad, speed 1–7, zoom, close button)
+│       ├── OSD Overlay (Camera name, FPS, Bitrate, status, Demo PTZ telemetry)
+│       ├── Digital zoom & 1:1 crop container
+│       └── Right-click ContextMenu (Stream, Aspect Ratio/Video Fit, Rename, Merge/Split, Add/Remove Camera, Snapshot)
+├── PlaybackWindow.qml (Archive playback window: channel sidebar with motion badges, calendar, draggable 24h timeline with motion markers, speed -8x..+8x, clock-drift compensation)
+├── DownloadDialog.qml (Batch archive clip export modal with HikvisionDownloader progress)
+├── CameraSearchWindow.qml / CameraRenameWindow.qml / ViewportSettingsDialog.qml
+├── NvrStatusDialog.qml (Diagnostic report modal for NVR errors)
+└── ConfirmDialog.qml / SnapshotSavedDialog.qml / InstructionsWindow.qml / SingleInstanceWarning.qml / AuxiliaryLimitWarning.qml
 ```

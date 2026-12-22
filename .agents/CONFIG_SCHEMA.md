@@ -1,6 +1,11 @@
 # KVision Configuration Schema & Key Dictionary
 
-Configuration is stored in `~/.config/KVision/KVision.conf` (INI format).
+Configuration uses **`QSettings::IniFormat`** on all platforms:
+* **Linux**: `~/.config/KVision/KVision.conf`
+* **Windows**: `%APPDATA%\KVision\KVision.ini`
+* **Demo Mode (`--demo`)**: Isolated temporary INI under OS temp dir (`DemoMode::demoConfigPath()`)
+
+*(Schema documented as of **v3.2.0** on `master`.)*
 
 ---
 
@@ -9,22 +14,33 @@ Configuration is stored in `~/.config/KVision/KVision.conf` (INI format).
 | Key | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `language` | `string` | `"system"` | UI language code (e.g. `"en"`, `"pl"`, or `"system"`). |
-| `singleApplication` | `bool` | `true` | Enforce single main instance running at a time. |
-| `auxiliaryLimit` | `int` | `1` | Max number of auxiliary multi-monitor windows (range: 0–3). |
+| `singleApplication` | `bool` | `true` | Enforce a single main instance per config path. |
+| `auxiliaryLimit` | `int` | `1` | Max concurrent auxiliary multi-monitor windows (0–3). |
 | `allowSwappingViewports` | `bool` | `true` | Enable drag-and-drop camera swapping between grid tiles. |
-| `enableContextMenu` | `bool` | `true` | Enable right-click context menu on camera tiles. |
-| `enableRemoveCamera` | `bool` | `true` | Show option to clear camera from a tile. |
-| `enableChangeViewportSettings`| `bool` | `true` | Allow per-viewport settings modal. |
-| `enableStreamSelection` | `bool` | `true` | Allow switching between Main and Sub streams. |
-| `enableMergeViewports` | `bool` | `true` | Allow merging and splitting viewports from the right-click context menu. |
-| `enableAddCamera` | `bool` | `true` | Show "Add camera" item in the viewport right-click context menu to browse recorders and open their camera lists. |
+| `enableContextMenu` | `bool` | `true` | Master toggle for right-click context menu on camera tiles. |
+| `enableRemoveCamera` | `bool` | `true` | Show remove/clear camera item in context menu. |
+| `enableRenameCamera` | `bool` | `true` | Show rename camera item in context menu. |
+| `enableChangeViewportSettings` | `bool` | `true` | Allow per-viewport settings modal. |
+| `enableStreamSelection` | `bool` | `true` | Allow switching between Auto / Main / Sub streams in context menu. |
+| `enableVideoFillMenu` | `bool` | `true` | Show Aspect Ratio / Video Fit submenu in context menu. |
+| `enableMergeViewports` | `bool` | `true` | Allow merging and splitting viewports from context menu. |
+| `enableAddCamera` | `bool` | `true` | Show "Add camera" item in context menu. |
 | `lockGridSize` | `bool` | `true` | Lock matrix grid dimensions when switching views. |
-| `snapshotPath` | `string` | `""` | Destination directory for PNG/JPG screenshots (empty = default Pictures). |
-| `videoPath` | `string` | `""` | Destination directory for MP4 export clips (empty = default Videos). |
+| `snapshotPath` | `string` | `""` | Destination folder for snapshots (empty = OS default Pictures). |
+| `videoPath` | `string` | `""` | Destination folder for MP4 exports (empty = OS default Videos). |
+| `downloadTempMode` | `string` | `"default"` | `"default"` (OS temp) or `"custom"` temporary folder for downloads. |
+| `downloadTempPath` | `string` | `""` | Custom temporary download directory when `downloadTempMode == "custom"`. |
 | `disableAudio` | `bool` | `false` | Global audio muting toggle. |
-| `playbackOffsetSeconds` | `int` | `120` | Default rewind offset (in seconds) when opening archive playback. |
-| `playbackTimelineHours` | `int` | `2` | Visible time span (in hours) on the archive timeline bar. |
+| `playbackOffsetSeconds` | `int` | `120` | Default rewind offset (seconds) for Quick Playback / Archive open. |
+| `playbackTimelineHours` | `int` | `2` | Visible time span (hours) on the archive timeline bar. |
+| `pauseLargeGridsOnArchive` | `bool` | `false` | Pause live view on large grids while Archive Playback window is open. |
+| `pauseLargeGridsThreshold` | `int` | `24` | Active camera threshold for `pauseLargeGridsOnArchive`. |
 | `enableDiagnosticLogs` | `bool` | `false` | Write FFmpeg & debug logs to `<config_dir>/log/kvision_diagnostic.log`. |
+| `checkForUpdatesEnabled` | `bool` | `true` | Enable periodic online update checks (every 12h). |
+| `muteUpdateGlow` | `bool` | `false` | Suppress pulsing update-available highlight in UI. |
+| `videoFillMode` | `string` | `"stretch"` | Global video fit mode: `"stretch"`, `"fit"`, or `"fill"`. |
+| `preventSleep` | `bool` | `true` | Block idle/automatic system suspend while KVision runs. |
+| `preventScreenBlanking` | `bool` | `true` | Block screen blanking and screensaver while KVision runs. |
 
 ---
 
@@ -32,15 +48,18 @@ Configuration is stored in `~/.config/KVision/KVision.conf` (INI format).
 
 | Section | Key | Type | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `[View]` | `hideCursorWhenFullScreen` | `bool` | `true` | Auto-hide mouse cursor during inactive fullscreen. |
-| `[View]` | `showChannelStatus` | `bool` | `true` | Show connection status icon on tiles. |
+| `[View]` | `hideCursorWhenFullScreen` | `bool` | `true` | Auto-hide cursor during inactive fullscreen. |
+| `[View]` | `showChannelStatus` | `bool` | `true` | Show connection status badge on tiles. |
 | `[View]` | `showCameraInfo` | `bool` | `true` | Display camera name and stream bitrate overlay. |
-| `[View]` | `hoverControlIcons` | `bool` | `true` | Show playback and stream controls only on hover. |
-| `[View]` | `showInfoOnHoverOnly` | `bool` | `false` | Hide camera title unless hovered. |
+| `[View]` | `hoverControlIcons` | `bool` | `true` | Show hover action buttons on tiles. |
+| `[View]` | `showInfoOnHoverOnly` | `bool` | `false` | Hide camera info badge unless hovered. |
 | `[View]` | `showTopBarByDefault` | `bool` | `true` | Keep top navigation bar visible. |
-| `[View]` | `topBarTriggerHeight` | `int` | `12` | Top edge activation zone height in pixels (1–200) to slide down the auto-hidden top bar. |
-| `[View]` | `topBarPersistenceMs` | `int` | `500` | Delay in milliseconds (0–10000) before hiding the auto-hidden top bar after cursor leaves. |
-| `[Viewport]` | `noUnmuteWhenFullScreen` | `bool` | `false` | Do not automatically unmute audio on entering fullscreen. |
+| `[View]` | `topBarTriggerHeight` | `int` | `12` | Top-edge hover trigger height (px, 1–200) for auto-hidden top bar. |
+| `[View]` | `topBarPersistenceMs` | `int` | `500` | Hide delay (ms, 0–10000) after leaving auto-hidden top bar. |
+| `[View]` | `topBarBgTransparency` | `int` | `40` | Top bar background transparency percentage. |
+| `[View]` | `disableViewportZoomAnimation` | `bool` | `false` | Disable transition animation on viewport zoom/fullscreen. |
+| `[View]` | `viewportBadgeFontSize` | `int` | `8` | Font size (pt/px) for viewport overlay badges. |
+| `[Viewport]` | `noUnmuteWhenFullScreen` | `bool` | `false` | Do not automatically unmute audio when entering fullscreen. |
 
 ---
 
@@ -48,14 +67,14 @@ Configuration is stored in `~/.config/KVision/KVision.conf` (INI format).
 
 | Key | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `enabled` | `bool` | `true` | Master toggle for background health checking. |
+| `enabled` | `bool` | `true` | Master toggle for background health polling. |
 | `checkOffline` | `bool` | `true` | Alert when cameras/channels go offline. |
 | `checkCpu` | `bool` | `true` | Alert on high NVR CPU load (>90%). |
-| `checkHw` | `bool` | `true` | Alert on NVR hardware/fan/sensor faults. |
+| `checkHw` | `bool` | `true` | Alert on NVR hardware faults. |
 | `checkHdd` | `bool` | `true` | Alert on S.M.A.R.T. or HDD errors. |
-| `checkUnformatted` | `bool` | `true` | Alert if unformatted storage drives exist. |
-| `checkFull` | `bool` | `true` | Alert when HDD reaches full capacity without overwrite. |
-| `mutedRecorders` | `QStringList` | `[]` | List of recorder names/IPs with suppressed alarms. |
+| `checkUnformatted` | `bool` | `true` | Alert on unformatted storage drives. |
+| `checkFull` | `bool` | `true` | Alert when HDD is full without overwrite. |
+| `mutedRecorders` | `QStringList` | `[]` | Recorder names/IPs with suppressed alerts. |
 
 ---
 
@@ -63,15 +82,15 @@ Configuration is stored in `~/.config/KVision/KVision.conf` (INI format).
 
 | Key | Type | Description |
 | :--- | :--- | :--- |
-| `width`, `height` | `int` | Window dimensions. |
-| `x`, `y` | `int` | Screen coordinate position. |
+| `width`, `height` | `int` | Saved window dimensions. |
+| `x`, `y` | `int` | Saved screen position. |
 | `fullScreen` | `bool` | Fullscreen state. |
 
 ---
 
 ## 5. JSON Schemas for Encapsulated Keys
 
-### `[Hikvision]` $\to$ `recordersJson` (Array of NVR Objects)
+### `[Hikvision]` $\to$ `recordersJson`
 ```json
 [
   {
@@ -82,24 +101,38 @@ Configuration is stored in `~/.config/KVision/KVision.conf` (INI format).
     "httpPort": 80,
     "rtspPort": 554,
     "username": "admin",
-    "password": "EncryptedOrPlainTextPassword",
+    "password": "Password",
+    "streamKey": "",
+    "disablePtz": false,
     "cameras": [
       {
         "channelId": 1,
         "name": "Gate Entrance",
         "online": true,
-        "streamType": 0
+        "enabled": true,
+        "disabled": false,
+        "disablePtz": false,
+        "streamType": 0,
+        "videoFillMode": ""
       }
     ]
   }
 ]
 ```
 
-### `[ViewportsLayoutsCollection]` $\to$ `models` (Array of Grid Layouts)
+### `[ViewportsLayoutsCollection]` $\to$ `models`, `groupOrder`, `groupMeta`
 ```json
 [
   {
+    "uid": "uuid-or-id",
     "name": "Main 2x2",
+    "isNvr": false,
+    "nvrIp": "",
+    "isNvrPreset": false,
+    "groups": [],
+    "showUngrouped": true,
+    "visible": true,
+    "badgeColor": "#00f5d4",
     "columns": 2,
     "rows": 2,
     "aspectRatio": "16:9",
@@ -109,11 +142,18 @@ Configuration is stored in `~/.config/KVision/KVision.conf` (INI format).
         "secondaryUrl": "rtsp://admin:pass@192.168.1.100:554/Streaming/Channels/102",
         "rowSpan": 1,
         "columnSpan": 1,
+        "savedRowSpan": 1,
+        "savedColumnSpan": 1,
         "visible": 0,
         "volume": 0.0,
-        "noUnmute": false
+        "streamMode": 0,
+        "videoFillMode": "",
+        "noUnmute": false,
+        "ignoreGlobalAVFormatOptions": false
       }
     ]
   }
 ]
 ```
+* `groupOrder`: JSON array of layout group names defining top-bar order.
+* `groupMeta`: JSON object mapping group names to display metadata (e.g. badge/color/collapsed state).

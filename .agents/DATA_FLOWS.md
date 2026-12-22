@@ -1,197 +1,105 @@
 # KVision Data Flows & Execution Lifecycles
 
-This document details the step-by-step lifecycles, state machines, and sequence protocols across the system.
+This document details step-by-step execution flows across KVision as of **v3.2.0** (`master`).
 
 ---
 
-## 1. Live Video Streaming & Auto-Reconnect Lifecycle
+## 1. Live Video Streaming, Video Fit & Encrypted SDK Flow
 
-```
-[ User assigns camera to Player tile ]
-                   |
-                   v
-[ Player.qml: Selects primary player (qmlAvPlayer1) ]
-                   |
-                   v
-[ QmlAVPlayer::setSource(rtspUrl) ]
-                   |
-                   v
-[ QmlAVDemuxer::load() ] ---> Spawns QmlAVThread (m_loaderThread)
-                                       |
-                                       v
-                     [ avformat_open_input(dict) ]
-                                       |
-                   +-------------------+-------------------+
-                   | Success                               | Timeout / Failure (5000ms)
-                   v                                       v
-[ avformat_find_stream_info() ]             [ Emit mediaStatusChanged(InvalidMedia) ]
-                   |                                       |
-                   v                                       v
-[ QmlAVDemuxer::initDecoders() ]             [ Player.qml triggers reconnect timer ]
-                   |                                       |
-                   v                                       v
-[ QmlAVVideoDecoder::open() ]               [ Exponential backoff (1s, 2s, 5s) ]
-                   |                                       |
-                   v                                       v
-[ QmlAVDemuxer::start() ]                   [ Retries loading stream ]
-                   |
-                   v
-+-------------------------------------------------------------+
-| Demuxer Loop: av_read_frame() -> Packet Queue (Limit 64)   |
-| Video Decoder: avcodec_send_packet() -> AVFrame (Limit 8)   |
-| Direct Blit: Frame -> VideoOutput (OpenGL Texture)          |
-+-------------------------------------------------------------+
+```text
+[ User assigns camera to Player tile (or restores NVR layout) ]
+                           |
+                           v
+      +--------------------+--------------------+
+      | No streamKey (default)                  | streamKey configured (BETA)
+      v                                         v
+[ QmlAVPlayer (qmlAvPlayer1 / 2) ]      [ HikvisionArchivePlayer::playLive() ]
+      |                                         |
+      v                                         v
+[ QmlAVDemuxer::load() -> FFmpeg ]      [ HikvisionManager::loginShared() ]
+  - RTSP open/find_stream_info          [ NET_DVR_RealPlay_V40() ]
+  - Bounded queues (64 pkts / 8 video)  [ PlayM4_SetSecretKey (AES-128) ]
+  - Dual-player smooth Main/Sub switch  [ DecCallBack -> YV12 -> RGB32 ]
+  - Backoff reconnect on failure        [ AudioCallBack -> QAudioOutput ]
 ```
 
-### Stream Switching & Smooth Transition:
-* `Player.qml` contains two instances: `qmlAvPlayer1` and `qmlAvPlayer2`.
-* When switching between Main Stream (high resolution) and Sub Stream (low resolution), the secondary player pre-loads and buffers the new stream behind the scenes.
-* Once the first decoded frame is presented (`framePresentedChanged`), visibility toggles instantly without a black frame.
+### Video Fit / Aspect Ratio Precedence
+Resolved per viewport in `Player.qml`:
+1. **Viewport override**: `ViewportsLayoutItem.videoFillMode` (set via right-click submenu or `ToolsWindow.qml`)
+2. **Per-camera setting**: `camera.videoFillMode` in `recordersJson` (set in `NvrCamerasWindow.qml`, single or bulk)
+3. **Global default**: `generalSettings.videoFillMode` (`"stretch"` | `"fit"` | `"fill"`)
 
 ---
 
-## 2. Archive Search & Playback Synchronization Flow
+## 2. Archive Search, Clock Drift, Motion Markers & Playback Flow
 
-```
-1. Search Phase:
-[ PlaybackWindow.qml ] 
-        |
-        v
-[ HikvisionISAPI::searchMonthAvailability() ] ---> Queries HTTP /ISAPI/ContentMgmt/search
-        |                                           Marks active calendar dates with dots
-        v
-[ HikvisionISAPI::searchRecordings(start, end) ]
-        |
-        v
-[ NVR returns XML CMSearchDescription response with recording spans ]
-        |
-        v
-[ Segments parsed into QVariantList -> Timeline Bar renders colored blocks ]
+```text
+1. Search & Metadata Phase (PlaybackWindow.qml):
+   [ queryRecorderClockOffset() ] ---> Compensates NVR clock drift vs local clock
+   [ searchMonthAvailability() ]  ---> Highlights calendar days with recordings
+   [ searchRecordings() ]         ---> Fetches 24h recording segments (ISAPI + SDK fallback)
+   [ searchMotionEvents() ]       ---> Renders motion markers on timeline & sidebar badges
+   (Optional: pauseLargeGridsOnArchive pauses live viewports when active count >= threshold)
 
-2. Playback Phase:
-[ User clicks point on Timeline Bar (QDateTime) ]
-        |
-        v
-[ HikvisionArchivePlayer::playAtTime(targetTime) ]
-        |
-        +---> [ HikvisionManager::loginShared() ] (Reuses cached lUserID)
-        |
-        v
-[ NET_DVR_PlayBackByTime_V40(lUserID, realSdkChannel, &startTime, &stopTime) ]
-        |
-        v Returns lPlayHandle
-+-------+-----------------------------------------------------+
-| SDK Internal Playback Pipeline:                             |
-| 1. Stream Packets arrive in PlayDataCallBack()              |
-| 2. Decoded YV12 frames arrive in DecCallBack()              |
-| 3. FrameBufferPool provides pre-allocated buffer memory     |
-| 4. YV12ToRGBTask converts YV12 -> RGB32 in worker thread    |
-| 5. QMetaObject::invokeMethod() schedules paint on GUI thread|
-| 6. Audio samples in AudioCallBack() forwarded to QAudioOutput|
-+-------------------------------------------------------------+
+2. Playback Phase (Quick Playback or PlaybackWindow):
+   [ User clicks timeline / drags playhead (or opens Quick Playback with playbackOffsetSeconds) ]
+                           |
+                           v
+   [ HikvisionArchivePlayer::playAtTime(adjustedTime) ]
+                           |
+                           v
+   [ hikvisionComputeSdkChannel() ] -> Handles pure NVR, hybrid DVR, and >256 channels
+   [ NET_DVR_PlayBackByTime_V40() ] -> Applies hikvisionApplyStreamKey() if encrypted
+   [ PlayDataCallBack -> PlayM4 -> DecCallBack (YV12->RGB32) & AudioCallBack (PCM) ]
 ```
 
 ---
 
-## 3. Video Clip Export & Download Flow
+## 3. Video Clip Export / Download Flow (`DownloadDialog.qml`)
 
-```
-[ User selects Time Interval in DownloadDialog.qml ]
-                         |
-                         v
-[ HikvisionDownloader::startDownload(recorderInfo, ch, start, end, targetFile) ]
-                         |
-                         v
-[ Calculates realSdkChannel using byStartDChan formula ]
-                         |
-                         v
-[ Queries recording segments in range via NET_DVR_FindFile_V40 ]
-                         |
-                         v (Iterates matching segments)
-[ NET_DVR_GetFileByTime_V40() -> Saves raw stream chunks to /tmp/kvision_download_*.mp4 ]
-                         |
-                         v (Progress Timer polls NET_DVR_GetDownloadPos every 500ms)
-[ Raw chunk download completes (100%) ]
-                         |
-                         v
-[ Spawns background QProcess: "ffmpeg -y -i raw.mp4 -c copy final.mp4" ]
-                         |
-                         v
-[ FFmpeg process exits (code 0) ]
-                         |
-                         v
-[ Removes temporary /tmp files & emits downloadFinished(true, "Completed") ]
+```text
+[ User selects camera & time range in DownloadDialog.qml ]
+                           |
+                           v
+[ HikvisionDownloader::startDownload(recorderInfo, ch, start, end, savePath) ]
+                           |
+      +--------------------+--------------------+
+      | Unencrypted (no streamKey)              | Encrypted (streamKey set)
+      v                                         v
+[ NET_DVR_GetFileByTime_V40() ]         [ EncryptedTranscodeSession ]
+  - Saves raw chunk to temp dir           - Streams via PlayM4 with streamKey
+    (default OS tmp or custom path)       - Decodes YV12 + PCM on the fly
+  - Polls progress every 500ms            - Pipes directly into FFmpeg MP4 encode
+  - Runs: ffmpeg -y -i raw -c copy out    - Avoids leaving decrypted raw chunks
+                           |
+                           v
+[ Removes temp files & emits downloadFinished(success, message) ]
 ```
 
 ---
 
-## 4. NVR Health Diagnostic Loop
+## 4. PTZ Control Flow
 
-```
-+-------------------------------------------------------------+
-|        NvrStatusManager (Triggered every 60s or checkNow)   |
-+-------------------------------------------------------------+
-                               |
-                               v
-               [ Spawns NvrStatusWorker in QThread ]
-                               |
-                               v
-            [ Iterates configured NVRs in recordersJson ]
-                               |
-                               +---> [ HikvisionManager::getSession() ]
-                               |
-                               v
-            [ NET_DVR_GetDVRWorkState_V30(lUserID, &workState) ]
-                               |
-        +----------------------+----------------------+
-        | Check Conditions                            |
-        v                                             v
-[ dwDeviceStatic == 1 ] (CPU Overload)      [ dwHardDiskStatic in (2,3,5,8) ] (HDD Error)
-[ dwDeviceStatic == 2 ] (Hardware Error)    [ dwHardDiskStatic == 4 ] (Unformatted)
-[ lUserID < 0 ] (NVR Offline)               [ dwHardDiskStatic == 7 ] (HDD Full)
-        |                                             |
-        +----------------------+----------------------+
-                               v
-              [ Aggregates raw error list ]
-                               v
-       [ Applies mutedRecorders filter (User suppressed NVRs) ]
-                               v
-              [ Emits finished(errors, checkedRecorders) ]
-                               v
-            [ GUI updates warning badge in ToolBar ]
+```text
+[ Player tile opened / recorder configured ]
+                  |
+                  v
+[ HikvisionISAPI::queryPtzCapability(recorderInfo, channelId) ]
+  - Cached per recorder/httpPort/channelId; cleared on recordersJson change
+  - States: 1=supported, 0=unsupported (hide pad), -1=unknown, -2=unprobed
+                  |
+                  v
+[ User presses on-screen PTZ pad or arrow keys / +/- zoom ]
+                  |
+                  v
+[ HikvisionManager::ptzMove(ip, port, user, pass, ch, cmd, stop, speed 1..7) ]
+  - Enqueued onto background ptzWorkerLoop thread (never blocks GUI)
+  - Fail-safe stop command emitted on release, pad close, or focus loss
 ```
 
 ---
 
-## 5. Multi-Process Configuration Synchronization
+## 5. NVR Health Diagnostic Loop & Multi-Process Config Sync
 
-```
-+--------------------------------+                  +--------------------------------+
-|    Window A (Primary GUI)      |                  |   Window B (Auxiliary GUI)     |
-+--------------------------------+                  +--------------------------------+
-                |                                                   |
-  User modifies layout or NVR                                       |
-                |                                                   |
-                v                                                   |
-    [ Context::writeSetting() ]                                     |
-                |                                                   |
-                v                                                   |
-      [ QSettings::sync() ]                                         |
-                |                                                   |
-                v Flushes to disk                                   |
-    ~/.config/KVision/KVision.conf                                  |
-                |                                                   |
-                +-------------------------+-------------------------+
-                                          |
-                                          v (Linux inotify kernel event)
-                               [ QFileSystemWatcher ]
-                                          |
-                                          v Emits fileChanged()
-                             [ Context::configFileChanged ]
-                                          |
-                                          +---------------------------------+
-                                          |                                 |
-                                          v                                 v
-                             [ Reloads QSettings Cache ]       [ Reloads QSettings Cache ]
-                             [ Updates Active Layouts ]        [ Updates Active Layouts ]
-```
+* **Health Loop**: `NvrStatusManager` triggers `NvrStatusWorker` every 60s (or `checkNow()`), logs in via `HikvisionManager::getSession()`, checks `NET_DVR_GetDVRWorkState_V30` (`dwDeviceStatic`, `struHardDiskStatic`), filters `mutedRecorders`, and updates UI warning badges.
+* **Config Sync**: `Context::writeSetting()` flushes `QSettings::IniFormat` to disk; every running process (main + auxiliary) watches the file with `QFileSystemWatcher` and emits debounced `Context::configFileChanged()` to hot-reload layouts and settings.
