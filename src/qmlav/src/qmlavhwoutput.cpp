@@ -57,7 +57,6 @@ constexpr int64_t kHeadroomCacheMs = 200;
 constexpr int64_t kInFlightWindowMs = 2000;
 constexpr double kInFlightReservePerSlotMb = 64.0;
 constexpr int64_t kCircuitBreakerCooldownMs = 30000;
-constexpr int64_t kGuardActiveDisplayMs = 15000;
 constexpr int64_t kGuardLogIntervalMs = 5000;
 
 std::vector<int64_t> s_recentAcquireMs;
@@ -68,7 +67,7 @@ double s_headroomCachedTotalMb = 0.0;
 bool s_headroomCachedIsDiscrete = false;
 int64_t s_circuitBreakerUntilMs = 0;
 int s_softMaxDecoders = -1;
-int64_t s_vramGuardTriggeredMs = 0;
+bool s_vramGuardLatched = false;
 int64_t s_lastGuardLogMs = 0;
 
 int64_t steadyNowMs()
@@ -584,7 +583,7 @@ void QmlAVHWDevice::setMaxActiveDecoders(int maxDecoders)
     std::lock_guard<std::mutex> lock(s_sharedMutex);
     s_circuitBreakerUntilMs = 0;
     s_softMaxDecoders = -1;
-    s_vramGuardTriggeredMs = 0;
+    s_vramGuardLatched = false;
 }
 
 int QmlAVHWDevice::maxActiveDecoders()
@@ -775,7 +774,7 @@ void QmlAVHWDevice::reportAllocationFailure()
     std::lock_guard<std::mutex> lock(s_sharedMutex);
     s_circuitBreakerUntilMs = nowMs + kCircuitBreakerCooldownMs;
     s_softMaxDecoders = std::max(0, s_totalActiveDecoders.load(std::memory_order_relaxed));
-    s_vramGuardTriggeredMs = nowMs;
+    s_vramGuardLatched = true;
     if ((nowMs - s_lastGuardLogMs) >= kGuardLogIntervalMs) {
         s_lastGuardLogMs = nowMs;
         qWarning() << "[GPU] Allocation failure circuit breaker tripped (soft cap ="
@@ -790,11 +789,13 @@ bool QmlAVHWDevice::isVramGuardActive()
     if (nowMs < s_circuitBreakerUntilMs) {
         return true;
     }
-    if (s_vramGuardTriggeredMs > 0 && (nowMs - s_vramGuardTriggeredMs) < kGuardActiveDisplayMs
-        && s_totalActiveDecoders.load(std::memory_order_relaxed) > 0) {
-        return true;
+    const int total = s_totalActiveDecoders.load(std::memory_order_relaxed);
+    const int max = s_maxActiveDecoders.load(std::memory_order_relaxed);
+    if (total <= 0 || total >= max) {
+        s_vramGuardLatched = false;
+        return false;
     }
-    return false;
+    return s_vramGuardLatched || !hasMemoryHeadroomLocked(false);
 }
 
 bool QmlAVHWDevice::canAcquireSlot(bool priority)
@@ -813,7 +814,7 @@ bool QmlAVHWDevice::canAcquireSlot(bool priority)
         return false;
     }
     if (!hasMemoryHeadroomLocked(priority)) {
-        s_vramGuardTriggeredMs = nowMs;
+        s_vramGuardLatched = true;
         return false;
     }
     return true;
@@ -829,7 +830,7 @@ bool QmlAVHWDevice::tryAcquireSlot(bool priority)
 
     const int currentTotal = s_totalActiveDecoders.load(std::memory_order_relaxed);
     if (nowMs < s_circuitBreakerUntilMs && s_softMaxDecoders >= 0 && currentTotal >= s_softMaxDecoders && !priority) {
-        s_vramGuardTriggeredMs = nowMs;
+        s_vramGuardLatched = true;
         return false;
     }
 
@@ -837,7 +838,7 @@ bool QmlAVHWDevice::tryAcquireSlot(bool priority)
     double reserveMb = 0.0;
     bool isDiscrete = false;
     if (!hasMemoryHeadroomLocked(priority, &effFreeMb, &reserveMb, &isDiscrete)) {
-        s_vramGuardTriggeredMs = nowMs;
+        s_vramGuardLatched = true;
         if ((nowMs - s_lastGuardLogMs) >= kGuardLogIntervalMs) {
             s_lastGuardLogMs = nowMs;
             qWarning().noquote() << QString("[GPU] %1 safety guard active (effective free %2 MB < reserve %3 MB) - keeping new streams on CPU")
@@ -857,7 +858,7 @@ bool QmlAVHWDevice::tryAcquireSlot(bool priority)
             if (total < limit) {
                 if (nowMs < s_circuitBreakerUntilMs && s_softMaxDecoders >= 0 && total >= s_softMaxDecoders && !priority) {
                     s_totalActiveDecoders.store(total, std::memory_order_relaxed);
-                    s_vramGuardTriggeredMs = nowMs;
+                    s_vramGuardLatched = true;
                     lockFile.unlock();
                     return false;
                 }
@@ -867,6 +868,7 @@ bool QmlAVHWDevice::tryAcquireSlot(bool priority)
                 saveSharedState(s_sharedStatePath, procs);
                 s_totalActiveDecoders.store(total + 1, std::memory_order_relaxed);
                 s_recentAcquireMs.push_back(nowMs);
+                s_vramGuardLatched = false;
                 lockFile.unlock();
                 return true;
             }
@@ -881,6 +883,7 @@ bool QmlAVHWDevice::tryAcquireSlot(bool priority)
         s_localActiveDecoders.store(nextLocal, std::memory_order_relaxed);
         s_totalActiveDecoders.store(std::max(nextLocal, s_totalActiveDecoders.load(std::memory_order_relaxed)), std::memory_order_relaxed);
         s_recentAcquireMs.push_back(nowMs);
+        s_vramGuardLatched = false;
         return true;
     }
     return false;
@@ -901,7 +904,11 @@ void QmlAVHWDevice::releaseSlot()
             QJsonObject procs = loadAndPruneSharedState(s_sharedStatePath);
             procs.insert(pidKey, buildSelfEntry(nextLocal));
             saveSharedState(s_sharedStatePath, procs);
-            s_totalActiveDecoders.store(sumActiveDecoders(procs, pidKey, nextLocal), std::memory_order_relaxed);
+            const int newTotal = sumActiveDecoders(procs, pidKey, nextLocal);
+            s_totalActiveDecoders.store(newTotal, std::memory_order_relaxed);
+            if (newTotal <= 0) {
+                s_vramGuardLatched = false;
+            }
             lockFile.unlock();
             return;
         }
@@ -909,7 +916,11 @@ void QmlAVHWDevice::releaseSlot()
 
     const int curTotal = s_totalActiveDecoders.load(std::memory_order_relaxed);
     if (curTotal > 0) {
-        s_totalActiveDecoders.store(curTotal - 1, std::memory_order_relaxed);
+        const int newTotal = curTotal - 1;
+        s_totalActiveDecoders.store(newTotal, std::memory_order_relaxed);
+        if (newTotal <= 0) {
+            s_vramGuardLatched = false;
+        }
     }
 }
 
