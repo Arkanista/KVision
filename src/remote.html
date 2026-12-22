@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KVision</title>
+<style>
+  body { margin: 0; background: #0f151b; color: #eeeeee; font: 16px/1.4 "DejaVu Sans Condensed", system-ui, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 20px 16px 48px; }
+  header { margin-bottom: 18px; }
+  h1 { font-size: 20px; margin: 0; color: #00f5d4; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: #00f5d4; margin: 0 0 12px; }
+  p { margin: 4px 0 0; color: #8a96a3; font-size: 13px; }
+  section { background: #141a21; border: 1px solid #2a3540; border-radius: 8px; padding: 16px; margin-bottom: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { flex: 1 1 140px; min-height: 46px; padding: 8px 14px; font: inherit; font-size: 14px; color: #eeeeee; background: #1c242c; border: 1px solid #2a3540; border-radius: 6px; cursor: pointer; overflow-wrap: anywhere; transition: background 0.12s, border-color 0.12s; }
+  button:hover { background: #26313c; border-color: #3f4f5e; }
+  button:focus-visible { outline: 2px solid #ff7a00; outline-offset: 2px; }
+  button[aria-pressed="true"] { border-color: #00f5d4; color: #00f5d4; background: #13282b; font-weight: 600; }
+  button.warn { border-color: #6b4423; }
+  button.warn:hover { border-color: #ff7a00; }
+  button:disabled { color: #667380; cursor: default; }
+  .offline { color: #ff7a00 !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">KVision</h1>
+    <p id="info" role="status">&hellip;</p>
+  </header>
+  <section><h2 data-l="layouts">Layouts</h2><div class="row" id="layouts"></div></section>
+  <section><h2 data-l="streams">Global stream</h2><div class="row" id="streams"></div></section>
+  <section><h2 data-l="program">Program</h2><div class="row" id="program"></div></section>
+</main>
+<script>
+"use strict";
+let labels = {};
+let shown = "";
+const el = id => document.getElementById(id);
+
+async function send(name, value) {
+  try {
+    const r = await fetch(location.origin + "/api/command", {
+      method: "POST",
+      headers: { "X-KVision": "1", "Content-Type": "application/json" },
+      body: JSON.stringify({ name, value: String(value ?? "") })
+    });
+    if (!r.ok) throw new Error(r.status);
+    setTimeout(refresh, 400);
+  } catch (e) {
+    offline();
+  }
+}
+
+function offline() {
+  const info = el("info");
+  info.textContent = labels.offline || "Offline";
+  info.classList.add("offline");
+}
+
+function button(text, pressed, onclick, extraClass) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = text;
+  if (extraClass) b.className = extraClass;
+  b.onclick = onclick;
+  if (pressed !== null) b.setAttribute("aria-pressed", pressed);
+  return b;
+}
+
+function render(s) {
+  labels = s.labels || {};
+  document.title = s.name || "KVision";
+  el("title").textContent = s.name || "KVision";
+  const info = el("info");
+  info.classList.remove("offline");
+  info.textContent = [s.version, s.updateText].filter(Boolean).join(" \u00b7 ");
+  const key = JSON.stringify(s);
+  if (key === shown) return;
+  shown = key;
+  document.querySelectorAll("[data-l]").forEach(n => {
+    if (labels[n.dataset.l]) n.textContent = labels[n.dataset.l];
+  });
+  el("layouts").replaceChildren(...(s.layouts || []).map(l =>
+    button(l.name, l.index === s.currentLayout, () => send("layout", l.index))));
+  el("streams").replaceChildren(...["auto", "main", "sub"].map(m =>
+    button(labels[m] || m, m === s.streamMode, () => send("stream", m))));
+  el("program").replaceChildren(
+    button(labels.fullScreen || "Fullscreen", !!s.fullScreen, () => send("fullscreen", s.fullScreen ? "off" : "on")),
+    button(labels.checkUpdates || "Check updates", null, () => send("check-updates")),
+    button(labels.restart || "Restart", null, () => {
+      if (confirm(labels.restartConfirm || "Restart KVision?")) send("restart");
+    }, "warn"));
+}
+
+async function refresh() {
+  try {
+    const r = await fetch(location.origin + "/api/status", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    render(await r.json());
+  } catch (e) {
+    offline();
+  }
+}
+
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>

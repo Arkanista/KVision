@@ -2,6 +2,7 @@ import QtQuick 2.12
 import QtQuick.Layouts 1.12
 import QtQuick.Controls 2.12
 import QtQuick.Dialogs 1.3 as QuickDialogs
+import CCTV_Viewer.Core 1.0
 import CCTV_Viewer.Themes 1.0
 
 Item {
@@ -399,6 +400,41 @@ Item {
                     }
                 }
             }
+        }
+
+        // Per-layout GPU / CPU decoding override (cycles: "" default -> "gpu" -> "cpu")
+        Button {
+            id: hwDecodeBtn
+            implicitWidth: 42
+            implicitHeight: 26
+            readonly property string mode: (root.layout && root.layout.videoDecodingMode) ? String(root.layout.videoDecodingMode) : ""
+            text: mode === "gpu" ? "GPU" : (mode === "cpu" ? "CPU" : "DEF")
+            contentItem: Text {
+                text: hwDecodeBtn.text
+                color: hwDecodeBtn.mode === "gpu" ? "#22c55e" : (hwDecodeBtn.mode === "cpu" ? "#94a3b8" : "#7dd3fc")
+                font.pixelSize: 10
+                font.bold: true
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+            }
+            background: Rectangle {
+                color: hwDecodeBtn.hovered ? "#2a3540" : "#141a21"
+                radius: 5
+                border.color: hwDecodeBtn.mode === "gpu" ? "#22c55e" : (hwDecodeBtn.mode === "cpu" ? "#64748b" : "#2a3540")
+                border.width: 1
+            }
+            onClicked: {
+                if (!root.layout) return;
+                var next = mode === "" ? "gpu" : (mode === "gpu" ? "cpu" : "");
+                root.layout.videoDecodingMode = next;
+                if (next === "gpu" && typeof VideoDecoding !== "undefined" && !VideoDecoding.checked && !VideoDecoding.checking) {
+                    VideoDecoding.check();
+                }
+            }
+            ToolTip.delay: Compact.toolTipDelay
+            ToolTip.timeout: Compact.toolTipTimeout
+            ToolTip.visible: hwDecodeBtn.hovered
+            ToolTip.text: qsTr("LNG_00859") + " (" + (mode === "gpu" ? qsTr("LNG_00857") : (mode === "cpu" ? qsTr("LNG_00858") : qsTr("LNG_00856"))) + ")"
         }
 
         // Visible Checkbox

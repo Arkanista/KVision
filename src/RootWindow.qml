@@ -417,8 +417,171 @@ ApplicationWindow {
         property string videoFillMode: "stretch"   // "stretch" | "fit" | "fill"
         property bool preventSleep: true
         property bool preventScreenBlanking: true
+        // GPU hardware decoding: strictly opt-in ("cpu" default so upgrades never change existing behavior)
+        property string videoDecodingMode: "cpu" // "cpu" | "auto"
+        property int maxGpuStreams: 8
+        property bool allowGpuInAuxiliary: false
+        // Global live stream preference for viewports with streamMode === 0 (Auto)
+        property string liveStreamMode: "auto"   // "auto" | "main" | "sub"
 
         Component.onCompleted: rootWindow.loadGeneralSettings()
+    }
+
+    Settings {
+        id: remoteSettings
+        fileName: Context.config.fileName
+        category: "RemoteControl"
+        property bool enabled: false
+        property string username: ""
+        property string passwordHash: ""
+        property int port: 8787
+    }
+
+    function computeLayoutActiveCameraCount(layoutModel) {
+        if (!layoutModel || typeof layoutModel.count !== "function") {
+            return 0;
+        }
+        var active = 0;
+        var total = layoutModel.count();
+        for (var i = 0; i < total; ++i) {
+            var item = layoutModel.get(i);
+            if (!item) continue;
+            if (item.visible === ViewportsLayoutItem.Hidden) continue;
+            if (String(item.url || "").trim() !== "") {
+                active++;
+            }
+        }
+        return active;
+    }
+
+    function resolveEffectiveHwAccel(layoutModel, isFullScreen) {
+        if (VideoDecoding.probeCrashed) {
+            return "none";
+        }
+        var layoutMode = (layoutModel && layoutModel.videoDecodingMode) ? String(layoutModel.videoDecodingMode) : "";
+        if (layoutMode === "cpu") {
+            return "none";
+        }
+        if (layoutMode === "gpu") {
+            if (!VideoDecoding.checked && !VideoDecoding.checking) {
+                VideoDecoding.check();
+            }
+            return (VideoDecoding.checked && VideoDecoding.hardwareDecoder !== "") ? "auto" : "none";
+        }
+        if (generalSettings.videoDecodingMode !== "auto") {
+            return "none";
+        }
+        if (Context.isAuxiliary && !generalSettings.allowGpuInAuxiliary) {
+            return "none";
+        }
+        var count = computeLayoutActiveCameraCount(layoutModel);
+        if (!isFullScreen && count > generalSettings.maxGpuStreams) {
+            return "none";
+        }
+        if (!VideoDecoding.checked && !VideoDecoding.checking) {
+            VideoDecoding.check();
+        }
+        return (VideoDecoding.checked && VideoDecoding.hardwareDecoder !== "") ? "auto" : "none";
+    }
+
+    function setLiveStreamModeForAll(mode) {
+        if (mode !== "main" && mode !== "sub") {
+            mode = "auto";
+        }
+        generalSettings.liveStreamMode = mode;
+        Context.writeSetting("", "liveStreamMode", mode);
+    }
+
+    function enableRemoteControl(username, password, port) {
+        var u = String(username || "").trim();
+        var p = parseInt(port, 10);
+        if (u === "" || isNaN(p) || p < 1024 || p > 65535) {
+            return false;
+        }
+        var hash = remoteSettings.passwordHash;
+        if (String(password || "") !== "" || u !== remoteSettings.username) {
+            if (String(password || "").length < 8) {
+                return false;
+            }
+            hash = RemoteControl.hashPassword(u, String(password));
+        }
+        if (hash.length !== 32) {
+            return false;
+        }
+        if (!RemoteControl.start(p, u, hash)) {
+            return false;
+        }
+        remoteSettings.username = u;
+        remoteSettings.passwordHash = hash;
+        remoteSettings.port = p;
+        remoteSettings.enabled = true;
+        Context.writeSetting("RemoteControl", "username", u);
+        Context.writeSetting("RemoteControl", "passwordHash", hash);
+        Context.writeSetting("RemoteControl", "port", p);
+        Context.writeSetting("RemoteControl", "enabled", true);
+        return true;
+    }
+
+    function disableRemoteControl() {
+        RemoteControl.stop();
+        remoteSettings.enabled = false;
+        Context.writeSetting("RemoteControl", "enabled", false);
+    }
+
+    Connections {
+        target: RemoteControl
+        enabled: !Context.isAuxiliary
+        function onStatusRequested() {
+            var layoutsList = [];
+            for (var i = 0; i < layoutsCollectionModel.count; ++i) {
+                var m = layoutsCollectionModel.get(i);
+                if (!m || !m.visible) continue;
+                layoutsList.push({
+                    index: i,
+                    name: (m.name && m.name !== "") ? m.name : (qsTr("LNG_00299") + " " + (i + 1))
+                });
+            }
+            RemoteControl.setStatus({
+                name: "KVision VMS",
+                version: Qt.application.version,
+                updateText: rootWindow.hasNewVersion ? qsTr("LNG_00885").arg(rootWindow.newVersionString) : "",
+                layouts: layoutsList,
+                currentLayout: stackLayout.currentIndex,
+                streamMode: generalSettings.liveStreamMode,
+                fullScreen: Context.config.fullScreen,
+                labels: {
+                    layouts: qsTr("LNG_00878"),
+                    streams: qsTr("LNG_00861"),
+                    auto: qsTr("LNG_00862"),
+                    main: qsTr("LNG_00863"),
+                    sub: qsTr("LNG_00864"),
+                    program: qsTr("LNG_00879"),
+                    fullScreen: qsTr("LNG_00880"),
+                    checkUpdates: qsTr("LNG_00881"),
+                    restart: qsTr("LNG_00882"),
+                    restartConfirm: qsTr("LNG_00883"),
+                    offline: qsTr("LNG_00884")
+                }
+            });
+        }
+        function onCommandReceived(name, value) {
+            if (name === "layout") {
+                var idx = parseInt(value, 10);
+                if (!isNaN(idx) && idx >= 0 && idx < layoutsCollectionModel.count && rootWindow.isLayoutIndexVisible(idx)) {
+                    stackLayout.currentIndex = idx;
+                }
+            } else if (name === "stream") {
+                if (value === "auto" || value === "main" || value === "sub") {
+                    rootWindow.setLiveStreamModeForAll(value);
+                }
+            } else if (name === "fullscreen") {
+                Context.config.fullScreen = (value === "on");
+            } else if (name === "check-updates") {
+                rootWindow.checkForUpdates(true);
+            } else if (name === "restart") {
+                Context.restartApplication();
+            }
+        }
     }
 
     // Only the main window holds the keep-awake inhibitors; auxiliary windows are separate processes.
@@ -559,6 +722,31 @@ ApplicationWindow {
         if (generalSettings.preventScreenBlanking !== diskPreventScreenBlanking) {
             generalSettings.preventScreenBlanking = diskPreventScreenBlanking;
         }
+        var diskVideoDecodingMode = String(Context.readSetting("", "videoDecodingMode", "cpu"));
+        if (diskVideoDecodingMode !== "auto") {
+            diskVideoDecodingMode = "cpu";
+        }
+        if (generalSettings.videoDecodingMode !== diskVideoDecodingMode) {
+            generalSettings.videoDecodingMode = diskVideoDecodingMode;
+        }
+        var diskMaxGpuStreams = parseInt(Context.readSetting("", "maxGpuStreams", 8), 10);
+        if (isNaN(diskMaxGpuStreams) || diskMaxGpuStreams < 1) diskMaxGpuStreams = 8;
+        if (diskMaxGpuStreams > 36) diskMaxGpuStreams = 36;
+        if (generalSettings.maxGpuStreams !== diskMaxGpuStreams) {
+            generalSettings.maxGpuStreams = diskMaxGpuStreams;
+        }
+        VideoDecoding.maxHwDecoders = diskMaxGpuStreams;
+        var diskAllowGpuAux = Context.readSetting("", "allowGpuInAuxiliary", false);
+        if (generalSettings.allowGpuInAuxiliary !== diskAllowGpuAux) {
+            generalSettings.allowGpuInAuxiliary = diskAllowGpuAux;
+        }
+        var diskLiveStreamMode = String(Context.readSetting("", "liveStreamMode", "auto"));
+        if (diskLiveStreamMode !== "main" && diskLiveStreamMode !== "sub") {
+            diskLiveStreamMode = "auto";
+        }
+        if (generalSettings.liveStreamMode !== diskLiveStreamMode) {
+            generalSettings.liveStreamMode = diskLiveStreamMode;
+        }
     }
 
     function loadViewSettings() {
@@ -616,6 +804,10 @@ ApplicationWindow {
         if (diskViewportBadgeFontSize > 72) diskViewportBadgeFontSize = 72;
         if (viewSettings.viewportBadgeFontSize !== diskViewportBadgeFontSize) {
             viewSettings.viewportBadgeFontSize = diskViewportBadgeFontSize;
+        }
+        var diskShowDecodingDetails = Context.readSetting("View", "showDecodingDetails", false);
+        if (viewSettings.showDecodingDetails !== diskShowDecodingDetails) {
+            viewSettings.showDecodingDetails = diskShowDecodingDetails;
         }
     }
 
@@ -1399,6 +1591,7 @@ ApplicationWindow {
         property int topBarBgTransparency: 40
         property bool disableViewportZoomAnimation: false
         property int viewportBadgeFontSize: 8
+        property bool showDecodingDetails: false
         onTopBarBgTransparencyChanged: rootWindow.liveTopBarBgTransparency = topBarBgTransparency
         Component.onCompleted: {
             rootWindow.loadViewSettings();
@@ -1791,6 +1984,24 @@ ApplicationWindow {
                 Context.writeSetting("MainLayout", "currentIndex", finalIndex);
             }
             rootWindow.isStartupComplete = true;
+            // Only probe GPU on startup if the user explicitly opted into GPU decoding
+            var needsGpuProbe = (generalSettings.videoDecodingMode === "auto");
+            if (!needsGpuProbe) {
+                for (var gi = 0; gi < layoutsCollectionModel.count; ++gi) {
+                    var gm = layoutsCollectionModel.get(gi);
+                    if (gm && gm.videoDecodingMode === "gpu") {
+                        needsGpuProbe = true;
+                        break;
+                    }
+                }
+            }
+            if (needsGpuProbe && !VideoDecoding.checked && !VideoDecoding.checking) {
+                VideoDecoding.check();
+            }
+            // Start LAN remote control ONLY if explicitly enabled by the user
+            if (!Context.isAuxiliary && remoteSettings.enabled && remoteSettings.username !== "" && remoteSettings.passwordHash.length === 32) {
+                RemoteControl.start(remoteSettings.port, remoteSettings.username, remoteSettings.passwordHash);
+            }
         }
     }
 
@@ -3418,6 +3629,10 @@ ApplicationWindow {
         Context.writeSetting("", "videoFillMode", generalSettings.videoFillMode);
         Context.writeSetting("", "preventSleep", generalSettings.preventSleep);
         Context.writeSetting("", "preventScreenBlanking", generalSettings.preventScreenBlanking);
+        Context.writeSetting("", "videoDecodingMode", generalSettings.videoDecodingMode);
+        Context.writeSetting("", "maxGpuStreams", generalSettings.maxGpuStreams);
+        Context.writeSetting("", "allowGpuInAuxiliary", generalSettings.allowGpuInAuxiliary);
+        Context.writeSetting("", "liveStreamMode", generalSettings.liveStreamMode);
         Context.writeSetting("", "language", Context.getLanguage());
 
         Context.writeSetting("Hikvision", "recordersJson", rootWindow.hikvisionRecordersJson);
@@ -3441,6 +3656,7 @@ ApplicationWindow {
         Context.writeSetting("View", "topBarBgTransparency", viewSettings.topBarBgTransparency);
         Context.writeSetting("View", "disableViewportZoomAnimation", viewSettings.disableViewportZoomAnimation);
         Context.writeSetting("View", "viewportBadgeFontSize", viewSettings.viewportBadgeFontSize);
+        Context.writeSetting("View", "showDecodingDetails", viewSettings.showDecodingDetails);
 
         Context.writeSetting("Viewport", "noUnmuteWhenFullScreen", viewportSettings.noUnmuteWhenFullScreen);
 

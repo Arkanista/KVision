@@ -135,15 +135,38 @@ FocusScope {
                 return vItem ? (vItem.videoFillMode || "") : "";
             });
 
+            player.effectiveHwAccel = Qt.binding(function() {
+                // Touch reactive dependencies explicitly so QML re-evaluates on any setting or probe update
+                var _gm = (typeof generalSettings !== "undefined") ? generalSettings.videoDecodingMode : "cpu";
+                var _mx = (typeof generalSettings !== "undefined") ? generalSettings.maxGpuStreams : 8;
+                var _ax = (typeof generalSettings !== "undefined") ? generalSettings.allowGpuInAuxiliary : false;
+                var _lm = root.model ? root.model.videoDecodingMode : "";
+                var _chk = (typeof VideoDecoding !== "undefined") ? VideoDecoding.checked : false;
+                var _cr = (typeof VideoDecoding !== "undefined") ? VideoDecoding.probeCrashed : false;
+                var _dec = (typeof VideoDecoding !== "undefined") ? VideoDecoding.hardwareDecoder : "";
+                void(_gm); void(_mx); void(_ax); void(_lm); void(_chk); void(_cr); void(_dec);
+                if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.resolveEffectiveHwAccel) {
+                    return rootWindow.resolveEffectiveHwAccel(root.model, viewportItem.fullScreen);
+                }
+                return "none";
+            });
+
             player.source = Qt.binding(function() {
                 var vItem = root.model.get(index);
                 if (!vItem) return "";
                 var d2Failed = viewportItem.d2SecondaryUrlFailed;
+                var gMode = (typeof generalSettings !== "undefined") ? generalSettings.liveStreamMode : "auto";
                 if (vItem.streamMode === 1) {
                     return vItem.url;
                 } else if (vItem.streamMode === 2) {
                     return (String(vItem.secondaryUrl) !== "" && !d2Failed) ? vItem.secondaryUrl : vItem.url;
-                } else { // Auto (0)
+                } else { // Auto (0): honor global stream mode
+                    if (gMode === "main") {
+                        return vItem.url;
+                    }
+                    if (gMode === "sub") {
+                        return (String(vItem.secondaryUrl) !== "" && !d2Failed) ? vItem.secondaryUrl : vItem.url;
+                    }
                     if (!player.isOneToOne && (root.size.width > 1 || root.size.height > 1) && !viewportItem.fullScreen && String(vItem.secondaryUrl) !== "" && !d2Failed) {
                         return vItem.secondaryUrl;
                     }
@@ -158,9 +181,16 @@ FocusScope {
                 var urlStr = String(vItem.url);
                 var isHik = urlStr.indexOf("hikvision://") === 0;
                 var canUseSub = (isHik && !d2Failed) || (String(vItem.secondaryUrl) !== "" && !d2Failed);
+                var gMode = (typeof generalSettings !== "undefined") ? generalSettings.liveStreamMode : "auto";
                 if (vItem.streamMode === 1) {
                     return false;
                 } else if (vItem.streamMode === 2) {
+                    return canUseSub;
+                }
+                if (gMode === "main") {
+                    return false;
+                }
+                if (gMode === "sub") {
                     return canUseSub;
                 }
                 if (player.isOneToOne) {

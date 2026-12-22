@@ -2819,6 +2819,509 @@ FocusScope {
                         }
                     }
 
+                    // Video Decoding (GPU / CPU) with 3 layers of VRAM & crash protection + Info popup
+                    GroupBox {
+                        id: gpuDecodingGroup
+                        title: qsTr("LNG_00837")
+                        Layout.fillWidth: true
+
+                        property string liveActivity: ""
+                        onVisibleChanged: {
+                            if (visible && generalSettings.videoDecodingMode === "auto" && !VideoDecoding.checked && !VideoDecoding.checking) {
+                                VideoDecoding.check();
+                            }
+                        }
+
+                        Timer {
+                            interval: 1000
+                            repeat: true
+                            triggeredOnStart: true
+                            running: gpuDecodingGroup.visible && rootOptionsPanel.visible
+                            onTriggered: {
+                                gpuDecodingGroup.liveActivity = VideoDecoding.activity();
+                                VideoDecoding.refreshStats();
+                            }
+                        }
+
+                        background: Rectangle {
+                            color: "#141a21"
+                            border.color: "#2a3540"
+                            border.width: 1
+                            radius: 8
+                        }
+                        label: RowLayout {
+                            spacing: 6
+                            Text {
+                                text: gpuDecodingGroup.title
+                                color: "#00f5d4"
+                                font.bold: true
+                                font.pixelSize: 12
+                            }
+                            Button {
+                                id: gpuInfoBtn
+                                implicitWidth: 18
+                                implicitHeight: 18
+                                contentItem: Text {
+                                    text: "i"
+                                    color: gpuInfoBtn.hovered ? "#0f151b" : "#00f5d4"
+                                    font.pixelSize: 11
+                                    font.bold: true
+                                    horizontalAlignment: Text.AlignHCenter
+                                    verticalAlignment: Text.AlignVCenter
+                                }
+                                background: Rectangle {
+                                    radius: 9
+                                    color: gpuInfoBtn.hovered ? "#00f5d4" : "#1c242c"
+                                    border.color: "#00f5d4"
+                                    border.width: 1
+                                }
+                                onClicked: gpuInfoPopup.open()
+                                ToolTip.delay: Compact.toolTipDelay
+                                ToolTip.timeout: Compact.toolTipTimeout
+                                ToolTip.visible: gpuInfoBtn.hovered
+                                ToolTip.text: qsTr("LNG_00854")
+                            }
+                        }
+
+                        Popup {
+                            id: gpuInfoPopup
+                            parent: Overlay.overlay
+                            anchors.centerIn: parent
+                            width: Math.min(540, parent ? parent.width - 40 : 500)
+                            modal: true
+                            focus: true
+                            closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+                            padding: 18
+
+                            background: Rectangle {
+                                color: "#141a21"
+                                border.color: "#00f5d4"
+                                border.width: 1
+                                radius: 10
+                            }
+
+                            contentItem: ColumnLayout {
+                                spacing: 12
+
+                                Text {
+                                    text: qsTr("LNG_00854")
+                                    color: "#00f5d4"
+                                    font.pixelSize: 14
+                                    font.bold: true
+                                    Layout.fillWidth: true
+                                }
+
+                                Text {
+                                    text: qsTr("LNG_00855")
+                                    color: "#e2e8f0"
+                                    font.pixelSize: 12
+                                    lineHeight: 1.35
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+
+                                Button {
+                                    text: qsTr("LNG_00886")
+                                    Layout.alignment: Qt.AlignRight
+                                    implicitWidth: 96
+                                    implicitHeight: 30
+                                    contentItem: Text {
+                                        text: parent.text
+                                        color: "#eeeeee"
+                                        font.pixelSize: 12
+                                        font.bold: true
+                                        horizontalAlignment: Text.AlignHCenter
+                                        verticalAlignment: Text.AlignVCenter
+                                    }
+                                    background: Rectangle {
+                                        color: parent.hovered ? "#2a3540" : "#1c242c"
+                                        border.color: "#00f5d4"
+                                        border.width: 1
+                                        radius: 6
+                                    }
+                                    onClicked: gpuInfoPopup.close()
+                                }
+                            }
+                        }
+
+                        ColumnLayout {
+                            anchors.fill: parent
+                            spacing: 8
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 8
+
+                                Repeater {
+                                    model: [
+                                        { mode: "cpu", label: qsTr("LNG_00838") },
+                                        { mode: "auto", label: qsTr("LNG_00839") }
+                                    ]
+                                    delegate: Button {
+                                        id: gpuModeBtn
+                                        text: modelData.label
+                                        highlighted: generalSettings.videoDecodingMode === modelData.mode
+                                        Layout.fillWidth: true
+                                        Layout.preferredWidth: 1
+                                        implicitHeight: 32
+                                        contentItem: Text {
+                                            text: gpuModeBtn.text
+                                            color: gpuModeBtn.highlighted ? (modelData.mode === "auto" ? "#22c55e" : "#00f5d4") : "#cfd8dc"
+                                            font.bold: gpuModeBtn.highlighted
+                                            font.pixelSize: 12
+                                            elide: Text.ElideRight
+                                            horizontalAlignment: Text.AlignHCenter
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
+                                        background: Rectangle {
+                                            radius: 6
+                                            color: gpuModeBtn.down ? "#cc121214" : (gpuModeBtn.highlighted ? (modelData.mode === "auto" ? "#102819" : "#122b2e") : (gpuModeBtn.hovered ? "#2a3540" : "#1c242c"))
+                                            border.color: gpuModeBtn.highlighted ? (modelData.mode === "auto" ? "#22c55e" : "#00f5d4") : "#2a3540"
+                                            border.width: gpuModeBtn.highlighted ? 1.5 : 1
+                                        }
+                                        onClicked: {
+                                            setPersistedSetting(generalSettings, "", "videoDecodingMode", modelData.mode);
+                                            if (modelData.mode === "auto" && !VideoDecoding.checked && !VideoDecoding.checking) {
+                                                VideoDecoding.check();
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 10
+                                visible: generalSettings.videoDecodingMode === "auto"
+
+                                Label {
+                                    text: qsTr("LNG_00840")
+                                    color: "#eeeeee"
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
+                                }
+
+                                SpinBox {
+                                    id: maxGpuStreamsSpin
+                                    from: 1
+                                    to: 36
+                                    stepSize: 1
+                                    editable: true
+                                    value: generalSettings.maxGpuStreams
+                                    implicitWidth: 96
+                                    implicitHeight: 30
+                                    onValueModified: {
+                                        setPersistedSetting(generalSettings, "", "maxGpuStreams", value);
+                                        VideoDecoding.maxHwDecoders = value;
+                                    }
+                                    Connections {
+                                        target: generalSettings
+                                        function onMaxGpuStreamsChanged() {
+                                            if (maxGpuStreamsSpin.value !== generalSettings.maxGpuStreams) {
+                                                maxGpuStreamsSpin.value = generalSettings.maxGpuStreams;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            CheckBox {
+                                text: qsTr("LNG_00841")
+                                visible: generalSettings.videoDecodingMode === "auto"
+                                checked: generalSettings.allowGpuInAuxiliary
+                                palette.highlight: "#00f5d4"
+                                onToggled: {
+                                    setPersistedSetting(generalSettings, "", "allowGpuInAuxiliary", checked);
+                                    checked = Qt.binding(function() { return generalSettings.allowGpuInAuxiliary; });
+                                }
+                                Layout.fillWidth: true
+                            }
+
+                            Text {
+                                Layout.fillWidth: true
+                                color: "#cbd5e1"
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                text: qsTr("LNG_00842").arg(VideoDecoding.graphicsCards.length > 0 ? VideoDecoding.graphicsCards.join(", ") : qsTr("LNG_00843"))
+                            }
+
+                            Text {
+                                Layout.fillWidth: true
+                                color: VideoDecoding.probeCrashed ? "#ef4444" : (!VideoDecoding.checked ? "#8a96a3" : (VideoDecoding.hardwareDecoder !== "" ? "#22c55e" : "#f59e0b"))
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                text: {
+                                    if (VideoDecoding.probeCrashed) return qsTr("LNG_00852");
+                                    if (VideoDecoding.checking) return qsTr("LNG_00844");
+                                    if (!VideoDecoding.checked) return qsTr("LNG_00845").arg("—");
+                                    if (VideoDecoding.hardwareDecoder !== "") return qsTr("LNG_00845").arg(VideoDecoding.hardwareDecoder);
+                                    return qsTr("LNG_00846");
+                                }
+                            }
+
+                            Text {
+                                Layout.fillWidth: true
+                                color: "#94a3b8"
+                                font.pixelSize: 11
+                                text: qsTr("LNG_00847").arg(VideoDecoding.activeHwDecoders).arg(VideoDecoding.maxHwDecoders)
+                                      + "  •  "
+                                      + (gpuDecodingGroup.liveActivity === "gpu" ? qsTr("LNG_00848")
+                                         : (gpuDecodingGroup.liveActivity === "cpu" ? qsTr("LNG_00849")
+                                            : (gpuDecodingGroup.liveActivity === "mixed" ? qsTr("LNG_00850") : qsTr("LNG_00851"))))
+                            }
+
+                            Rectangle {
+                                Layout.fillWidth: true
+                                color: "#261b12"
+                                border.color: "#6b471e"
+                                border.width: 1
+                                radius: 6
+                                implicitHeight: gpuWarnText.implicitHeight + 12
+
+                                Text {
+                                    id: gpuWarnText
+                                    anchors.fill: parent
+                                    anchors.margins: 6
+                                    text: qsTr("LNG_00853")
+                                    color: "#f5b971"
+                                    font.pixelSize: 11
+                                    wrapMode: Text.WordWrap
+                                }
+                            }
+                        }
+                    }
+
+                    // Global Camera Stream switcher (Auto / Main / Sub)
+                    GroupBox {
+                        title: qsTr("LNG_00861")
+                        Layout.fillWidth: true
+
+                        background: Rectangle {
+                            color: "#141a21"
+                            border.color: "#2a3540"
+                            border.width: 1
+                            radius: 8
+                        }
+                        label: Text {
+                            text: parent.title
+                            color: "#00f5d4"
+                            font.bold: true
+                            font.pixelSize: 12
+                        }
+
+                        ColumnLayout {
+                            anchors.fill: parent
+                            spacing: 8
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 8
+
+                                Repeater {
+                                    model: [
+                                        { mode: "auto", label: qsTr("LNG_00862") },
+                                        { mode: "main", label: qsTr("LNG_00863") },
+                                        { mode: "sub", label: qsTr("LNG_00864") }
+                                    ]
+                                    delegate: Button {
+                                        id: gStreamBtn
+                                        text: modelData.label
+                                        highlighted: generalSettings.liveStreamMode === modelData.mode
+                                        Layout.fillWidth: true
+                                        Layout.preferredWidth: 1
+                                        implicitHeight: 32
+                                        contentItem: Text {
+                                            text: gStreamBtn.text
+                                            color: gStreamBtn.highlighted ? "#00f5d4" : "#cfd8dc"
+                                            font.bold: gStreamBtn.highlighted
+                                            font.pixelSize: 12
+                                            elide: Text.ElideRight
+                                            horizontalAlignment: Text.AlignHCenter
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
+                                        background: Rectangle {
+                                            radius: 6
+                                            color: gStreamBtn.down ? "#cc121214" : (gStreamBtn.highlighted ? "#122b2e" : (gStreamBtn.hovered ? "#2a3540" : "#1c242c"))
+                                            border.color: gStreamBtn.highlighted ? "#00f5d4" : "#2a3540"
+                                            border.width: gStreamBtn.highlighted ? 1.5 : 1
+                                        }
+                                        onClicked: rootWindow.setLiveStreamModeForAll(modelData.mode)
+                                    }
+                                }
+                            }
+
+                            Text {
+                                text: qsTr("LNG_00865")
+                                color: "#8a96a3"
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+                        }
+                    }
+
+                    // LAN Remote Control Web Panel (disabled by default, Digest Auth, private-network only)
+                    GroupBox {
+                        id: remoteControlGroup
+                        visible: !Context.isAuxiliary
+                        title: qsTr("LNG_00866")
+                        Layout.fillWidth: true
+
+                        readonly property int minimumPasswordLength: 8
+                        readonly property bool hasStoredPassword: rootWindow.remoteSettings.passwordHash !== ""
+                                                                  && rcUserField.text.trim() === rootWindow.remoteSettings.username
+                                                                  && rcPassField.text === ""
+                        property bool startFailed: false
+
+                        background: Rectangle {
+                            color: "#141a21"
+                            border.color: "#2a3540"
+                            border.width: 1
+                            radius: 8
+                        }
+                        label: Text {
+                            text: parent.title
+                            color: "#00f5d4"
+                            font.bold: true
+                            font.pixelSize: 12
+                        }
+
+                        ColumnLayout {
+                            anchors.fill: parent
+                            spacing: 8
+
+                            Text {
+                                text: qsTr("LNG_00867")
+                                color: "#8a96a3"
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
+                            GridLayout {
+                                Layout.fillWidth: true
+                                columns: 2
+                                columnSpacing: 10
+                                rowSpacing: 8
+
+                                Label { text: qsTr("LNG_00868"); color: "#eeeeee" }
+                                TextField {
+                                    id: rcUserField
+                                    Layout.fillWidth: true
+                                    enabled: !RemoteControl.running
+                                    text: rootWindow.remoteSettings.username
+                                    maximumLength: 64
+                                    selectByMouse: true
+                                    color: "white"
+                                    validator: RegExpValidator { regExp: /[A-Za-z0-9._-]+/ }
+                                    background: Rectangle {
+                                        color: "#0f151b"
+                                        radius: 4
+                                        border.color: rcUserField.activeFocus ? "#ff7a00" : "#2a3540"
+                                    }
+                                }
+
+                                Label { text: qsTr("LNG_00869"); color: "#eeeeee" }
+                                TextField {
+                                    id: rcPassField
+                                    Layout.fillWidth: true
+                                    enabled: !RemoteControl.running
+                                    echoMode: TextInput.Password
+                                    maximumLength: 128
+                                    selectByMouse: true
+                                    color: "white"
+                                    placeholderText: remoteControlGroup.hasStoredPassword
+                                        ? qsTr("LNG_00870")
+                                        : qsTr("LNG_00871").arg(remoteControlGroup.minimumPasswordLength)
+                                    background: Rectangle {
+                                        color: "#0f151b"
+                                        radius: 4
+                                        border.color: rcPassField.activeFocus ? "#ff7a00" : "#2a3540"
+                                    }
+                                }
+
+                                Label { text: qsTr("LNG_00872"); color: "#eeeeee" }
+                                TextField {
+                                    id: rcPortField
+                                    Layout.fillWidth: true
+                                    enabled: !RemoteControl.running
+                                    text: String(rootWindow.remoteSettings.port)
+                                    selectByMouse: true
+                                    color: "white"
+                                    validator: IntValidator { bottom: 1024; top: 65535 }
+                                    background: Rectangle {
+                                        color: "#0f151b"
+                                        radius: 4
+                                        border.color: rcPortField.activeFocus ? "#ff7a00" : "#2a3540"
+                                    }
+                                }
+                            }
+
+                            Button {
+                                id: rcToggleBtn
+                                Layout.fillWidth: true
+                                implicitHeight: 34
+                                text: RemoteControl.running ? qsTr("LNG_00874") : qsTr("LNG_00873")
+                                enabled: RemoteControl.running
+                                         || (rcUserField.acceptableInput && rcPortField.acceptableInput
+                                             && (remoteControlGroup.hasStoredPassword || rcPassField.text.length >= remoteControlGroup.minimumPasswordLength))
+                                contentItem: Text {
+                                    text: rcToggleBtn.text
+                                    color: !rcToggleBtn.enabled ? "#55606d" : (RemoteControl.running ? "#ff9e2c" : "#00f5d4")
+                                    font.bold: true
+                                    font.pixelSize: 12
+                                    horizontalAlignment: Text.AlignHCenter
+                                    verticalAlignment: Text.AlignVCenter
+                                }
+                                background: Rectangle {
+                                    radius: 6
+                                    color: !rcToggleBtn.enabled ? "#141a21" : (RemoteControl.running ? "#2e1f14" : "#122b2e")
+                                    border.color: !rcToggleBtn.enabled ? "#202a33" : (RemoteControl.running ? "#ff7a00" : "#00f5d4")
+                                    border.width: 1
+                                }
+                                onClicked: {
+                                    if (RemoteControl.running) {
+                                        rootWindow.disableRemoteControl();
+                                        remoteControlGroup.startFailed = false;
+                                    } else {
+                                        remoteControlGroup.startFailed = !rootWindow.enableRemoteControl(rcUserField.text, rcPassField.text, Number(rcPortField.text));
+                                        if (!remoteControlGroup.startFailed) {
+                                            rcPassField.clear();
+                                        }
+                                    }
+                                }
+                            }
+
+                            Text {
+                                Layout.fillWidth: true
+                                visible: remoteControlGroup.startFailed && !RemoteControl.running
+                                color: "#ef4444"
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                text: qsTr("LNG_00875").arg(RemoteControl.lastError)
+                            }
+
+                            TextEdit {
+                                Layout.fillWidth: true
+                                visible: RemoteControl.running
+                                readOnly: true
+                                selectByMouse: true
+                                color: "#22c55e"
+                                font.pixelSize: 12
+                                wrapMode: Text.WordWrap
+                                text: qsTr("LNG_00876").arg(RemoteControl.addresses.join("  "))
+                            }
+
+                            Text {
+                                text: qsTr("LNG_00877")
+                                color: "#8a96a3"
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+                        }
+                    }
+
                     GroupBox {
                         title: qsTr("LNG_00269")
                         Layout.fillWidth: true
@@ -4008,6 +4511,17 @@ FocusScope {
                                 onToggled: {
                                     setPersistedSetting(viewSettings, "View", "showCameraInfo", checked);
                                     checked = Qt.binding(function() { return viewSettings.showCameraInfo; });
+                                }
+                                Layout.fillWidth: true
+                            }
+
+                            CheckBox {
+                                text: qsTr("LNG_00860")
+                                checked: viewSettings.showDecodingDetails
+                                palette.highlight: "#00f5d4"
+                                onToggled: {
+                                    setPersistedSetting(viewSettings, "View", "showDecodingDetails", checked);
+                                    checked = Qt.binding(function() { return viewSettings.showDecodingDetails; });
                                 }
                                 Layout.fillWidth: true
                             }

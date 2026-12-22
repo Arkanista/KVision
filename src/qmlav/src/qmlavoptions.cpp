@@ -80,8 +80,15 @@ AVHWDeviceType QmlAVOptions::avHWDeviceType() const
 {
     AVHWDeviceType type = AV_HWDEVICE_TYPE_NONE;
 
-    // TODO: Implement support for "auto" value
     find("hwaccel", [&](std::string value) {
+        if (value == "auto") {
+            type = QmlAVHWDevice::autoType();
+            return;
+        }
+        if (value.empty() || value == "none" || value == "cpu") {
+            type = AV_HWDEVICE_TYPE_NONE;
+            return;
+        }
         type = av_hwdevice_find_type_by_name(value.c_str());
         if (type == AV_HWDEVICE_TYPE_NONE) {
             logWarning() << "Device type \"" << value << "\" is not supported!";

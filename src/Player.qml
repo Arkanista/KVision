@@ -61,6 +61,39 @@ FocusScope {
 
     property var avOptions: ({})
     property bool ignoreGlobalAVFormatOptions: false
+    property string effectiveHwAccel: "none"
+    property string _lastAppliedHwAccel: "none"
+    onEffectiveHwAccelChanged: {
+        if (_lastAppliedHwAccel !== effectiveHwAccel) {
+            _lastAppliedHwAccel = effectiveHwAccel;
+            if (!root.useSdkLive && !root.isDemoViewport && !root.isQuickPlayback && !root.pausedForArchive
+                && root.activeStreamUrl !== "" && (!root.isHikvision || hikPlayerSettings.useRealStreams)) {
+                Qt.callLater(root.reload);
+            }
+        }
+    }
+    readonly property bool activeHwDecoding: {
+        if (root.useSdkLive || root.isDemoViewport || root.isQuickPlayback) return false;
+        if (root.isHikvision && typeof hikPlayerSettings !== "undefined" && !hikPlayerSettings.useRealStreams) return false;
+        return root.activePlayerIndex === 1 ? qmlAvPlayer1.hwDecoding : qmlAvPlayer2.hwDecoding;
+    }
+    readonly property string activeDecoderName: {
+        if (root.useSdkLive) return "PlayM4";
+        if (root.isDemoViewport) return "Demo";
+        if (root.isQuickPlayback) return "PlayM4";
+        if (root.isHikvision && typeof hikPlayerSettings !== "undefined" && !hikPlayerSettings.useRealStreams) return "HikSDK";
+        return root.activePlayerIndex === 1 ? qmlAvPlayer1.hwDecoderName : qmlAvPlayer2.hwDecoderName;
+    }
+    readonly property string activeVideoCodec: {
+        if (root.useSdkLive || root.isDemoViewport || root.isQuickPlayback) return "";
+        if (root.isHikvision && typeof hikPlayerSettings !== "undefined" && !hikPlayerSettings.useRealStreams) return "";
+        return root.activePlayerIndex === 1 ? qmlAvPlayer1.videoCodecName : qmlAvPlayer2.videoCodecName;
+    }
+    readonly property real activeEstimatedVramMB: {
+        if (root.useSdkLive || root.isDemoViewport || root.isQuickPlayback) return 0;
+        if (root.isHikvision && typeof hikPlayerSettings !== "undefined" && !hikPlayerSettings.useRealStreams) return 0;
+        return root.activePlayerIndex === 1 ? qmlAvPlayer1.estimatedVramMB : qmlAvPlayer2.estimatedVramMB;
+    }
     property int index: -1
     property bool isFullScreen: false
     property var layoutModel: null
@@ -1513,6 +1546,9 @@ FocusScope {
                 if (root.rtspTransport === "tcp" || root.rtspTransport === "udp") {
                     avOpts["rtsp_transport"] = root.rtspTransport;
                 }
+                if (avOpts["hwaccel"] === undefined || avOpts["hwaccel"] === "") {
+                    avOpts["hwaccel"] = root.effectiveHwAccel;
+                }
                 return avOpts;
             }
 
@@ -1571,6 +1607,9 @@ FocusScope {
                 }
                 if (root.rtspTransport === "tcp" || root.rtspTransport === "udp") {
                     avOpts2["rtsp_transport"] = root.rtspTransport;
+                }
+                if (avOpts2["hwaccel"] === undefined || avOpts2["hwaccel"] === "") {
+                    avOpts2["hwaccel"] = root.effectiveHwAccel;
                 }
                 return avOpts2;
             }
@@ -1746,6 +1785,75 @@ FocusScope {
                         pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                     }
                     visible: root.isQuickPlayback ? false : (!root.isHikvision || hikPlayerSettings.useRealStreams)
+                }
+
+                Rectangle {
+                    width: 1
+                    height: Math.max(7, (typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8) - 1)
+                    color: root.activeHwDecoding ? "#5522c55e" : "#4494a3b8"
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: !root.isQuickPlayback && !root.isDemoViewport
+                }
+
+                Text {
+                    text: root.activeHwDecoding ? "GPU" : "CPU"
+                    color: root.activeHwDecoding ? "#22c55e" : "#94a3b8"
+                    font {
+                        pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
+                        bold: true
+                    }
+                    visible: !root.isQuickPlayback && !root.isDemoViewport
+                }
+            }
+        }
+
+        // Optional detailed decoding badge in the top-left corner (driver, codec, estimated VRAM)
+        Rectangle {
+            id: decodingInfoBadge
+
+            anchors {
+                left: parent.left
+                top: streamInfoBadge.visible ? streamInfoBadge.bottom : parent.top
+                leftMargin: 6
+                topMargin: streamInfoBadge.visible ? 4 : 6
+            }
+
+            visible: (!viewSettings.showInfoOnHoverOnly || playerHoverArea.containsMouse)
+                     && viewSettings.showDecodingDetails
+                     && (root.isQuickPlayback ? true : ((root.source !== "") && (root.isHikvision ? (root.recorderIp !== "") : (playbackState === MediaPlayer.PlayingState || status === MediaPlayer.Buffered || status === MediaPlayer.Buffering || status === MediaPlayer.Loading))))
+
+            color: "#66121214"
+            border {
+                color: root.activeHwDecoding ? "#22c55e" : "#64748b"
+                width: 1
+            }
+            radius: 4
+
+            implicitWidth: decodingInfoText.implicitWidth + 8
+            implicitHeight: decodingInfoText.implicitHeight + 4
+
+            Text {
+                id: decodingInfoText
+                anchors.centerIn: parent
+                text: {
+                    var modeStr = root.activeHwDecoding ? "GPU" : "CPU";
+                    var parts = [modeStr, root.activeDecoderName || "Software"];
+                    if (root.activeVideoCodec !== "") {
+                        parts.push(root.activeVideoCodec);
+                    }
+                    if (root.activeEstimatedVramMB > 0) {
+                        var vramLabel = "~" + root.activeEstimatedVramMB.toFixed(1) + " MB VRAM";
+                        if (!root.activeHwDecoding) {
+                            vramLabel += " " + qsTr("LNG_00888");
+                        }
+                        parts.push(vramLabel);
+                    }
+                    return parts.join(" | ");
+                }
+                color: root.activeHwDecoding ? "#bbf7d0" : "#cbd5e1"
+                font {
+                    pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
+                    bold: true
                 }
             }
         }

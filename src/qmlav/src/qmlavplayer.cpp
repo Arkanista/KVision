@@ -117,6 +117,13 @@ void QmlAVPlayer::stopInternal(bool resetStatusToNoMedia)
         m_lastFpsTime = 0;
         emit fpsChanged();
     }
+    if (m_hwDecoding || m_hwDecoderName != QLatin1String("Software") || !m_videoCodecName.isEmpty() || m_estimatedVramMB != 0.0) {
+        m_hwDecoding = false;
+        m_hwDecoderName = QStringLiteral("Software");
+        m_videoCodecName.clear();
+        m_estimatedVramMB = 0.0;
+        emit decodingInfoChanged();
+    }
 
     setPlaybackState(QMediaPlayer::StoppedState);
     setHasVideo(false);
@@ -143,6 +150,19 @@ void QmlAVPlayer::frameHandler(const std::shared_ptr<QmlAVFrame> frame)
     if (m_playbackState == QMediaPlayer::PlayingState) {
         if (frame->type() == QmlAVFrame::TypeVideo) {
             auto vf = std::static_pointer_cast<QmlAVVideoFrame>(frame);
+            if (auto vdec = vf->decoder<QmlAVVideoDecoder>()) {
+                const bool hw = vdec->isHwActive();
+                const QString drv = hw ? vdec->hwDecoderName() : QStringLiteral("Software");
+                const QString codec = vdec->codecDisplayName();
+                const double vramRounded = qRound(vdec->estimatedVramMB() * 10.0) / 10.0;
+                if (m_hwDecoding != hw || m_hwDecoderName != drv || m_videoCodecName != codec || qAbs(m_estimatedVramMB - vramRounded) >= 0.05) {
+                    m_hwDecoding = hw;
+                    m_hwDecoderName = drv;
+                    m_videoCodecName = codec;
+                    m_estimatedVramMB = vramRounded;
+                    emit decodingInfoChanged();
+                }
+            }
             QVideoFrame qvf = *vf;
 
             if (m_videoSurface) {

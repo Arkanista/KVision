@@ -35,6 +35,7 @@ public:
     int64_t pts() const;
 
 protected:
+    friend class QmlAVPlayer;
     std::shared_ptr<QmlAVMediaContextHolder> context() const { return m_context.lock(); }
 
     QmlAVDecoder *decoder() const {

@@ -28,6 +28,9 @@
 #include <QMutexLocker>
 #include <QLockFile>
 #include <memory>
+#include <cstdlib>
+#include <cstring>
+#include <cstdio>
 
 extern "C" {
 #include <libavutil/log.h>
@@ -49,6 +52,10 @@ extern "C" {
 #include "hikvisiondownloader.h"
 #include "systemstats.h"
 #include "systemintegration.h"
+#include "videodecoding.h"
+#include "remotecontrol.h"
+// Include after Qt headers: pulls in GLX/X11 headers whose macros conflict with Qt enums
+#include "qmlavhwoutput.h"
 
 QFile *g_logFile = nullptr;
 QMutex g_logMutex;
@@ -278,6 +285,15 @@ std::unique_ptr<QLockFile> acquireAuxiliarySlot(int limit)
 
 int main(int argc, char *argv[])
 {
+    // Isolated subprocess probe for hardware video decoding: prevents bad GPU/sandbox drivers from crashing the main app.
+    if (argc >= 2 && std::strcmp(argv[1], "--probe-gpu") == 0) {
+        const AVHWDeviceType probed = QmlAVHWDevice::autoType();
+        const char *name = (probed == AV_HWDEVICE_TYPE_NONE) ? "NONE" : av_hwdevice_get_type_name(probed);
+        std::printf("GPU_PROBE_RESULT=%s\n", name ? name : "NONE");
+        std::fflush(stdout);
+        std::_Exit(0);
+    }
+
     qInstallMessageHandler(customMessageHandler);
     av_log_set_callback(custom_ffmpeg_log_callback);
 #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
@@ -398,6 +414,12 @@ int main(int argc, char *argv[])
     // Keep-awake and start-at-login for camera stations; owned by app so inhibitors are released on exit.
     auto *systemIntegration = new SystemIntegration(&app);
     qmlRegisterSingletonInstance("CCTV_Viewer.Core", 1, 0, "SystemIntegration", systemIntegration);
+
+    auto *videoDecoding = new VideoDecoding(&app);
+    qmlRegisterSingletonInstance("CCTV_Viewer.Core", 1, 0, "VideoDecoding", videoDecoding);
+
+    auto *remoteControl = new RemoteControl(&app);
+    qmlRegisterSingletonInstance("CCTV_Viewer.Core", 1, 0, "RemoteControl", remoteControl);
 
     // Thumbnail provider for camera previews
     auto *thumbnailProvider = new ThumbnailProvider();

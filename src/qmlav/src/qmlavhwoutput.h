@@ -6,6 +6,27 @@
 #include "qmlavutils.h"
 #include "qmlavformat.h"
 
+extern "C" {
+#include <libavutil/hwcontext.h>
+}
+
+// Hardware decoding devices, opened once and shared by all streams, with slot cap and reset support.
+class QmlAVHWDevice
+{
+public:
+    static AVHWDeviceType autoType();
+    static void setProbedType(AVHWDeviceType type);
+    static bool hasProbedType();
+    static AVBufferRef *acquire(AVHWDeviceType type);
+    static void invalidate(AVHWDeviceType type);
+    static void setMaxActiveDecoders(int maxDecoders);
+    static int maxActiveDecoders();
+    static int activeDecoders();
+    static bool tryAcquireSlot();
+    static void releaseSlot();
+    static QString displayName(AVHWDeviceType type);
+};
+
 class QmlAVHWOutput
 {
 public:

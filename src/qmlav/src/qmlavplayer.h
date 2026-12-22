@@ -20,6 +20,10 @@ class QmlAVPlayer : public QObject, public QQmlParserStatus
 
     Q_PROPERTY(QAbstractVideoSurface *videoSurface READ videoSurface WRITE setVideoSurface)
     Q_PROPERTY(int fps READ fps NOTIFY fpsChanged)
+    Q_PROPERTY(bool hwDecoding READ hwDecoding NOTIFY decodingInfoChanged)
+    Q_PROPERTY(QString hwDecoderName READ hwDecoderName NOTIFY decodingInfoChanged)
+    Q_PROPERTY(QString videoCodecName READ videoCodecName NOTIFY decodingInfoChanged)
+    Q_PROPERTY(double estimatedVramMB READ estimatedVramMB NOTIFY decodingInfoChanged)
 
     QMLAV_PROPERTY_DECL(QVariantMap, avOptions, setAVOptions, avOptionsChanged);
     QMLAV_PROPERTY_DECL(bool, autoLoad, setAutoLoad, autoLoadChanged) = true;
@@ -43,11 +47,16 @@ public:
 
     QAbstractVideoSurface *videoSurface() const { return m_videoSurface; }
     int fps() const { return m_fps; }
+    bool hwDecoding() const { return m_hwDecoding; }
+    QString hwDecoderName() const { return m_hwDecoderName; }
+    QString videoCodecName() const { return m_videoCodecName; }
+    double estimatedVramMB() const { return m_estimatedVramMB; }
     virtual void classBegin() override {}
     virtual void componentComplete() override;
 
 signals:
     void fpsChanged();
+    void decodingInfoChanged();
 
 public slots:
     void play();
@@ -78,6 +87,10 @@ private:
     int m_fps = 0;
     int m_fpsCounter = 0;
     qint64 m_lastFpsTime = 0;
+    bool m_hwDecoding = false;
+    QString m_hwDecoderName = QStringLiteral("Software");
+    QString m_videoCodecName;
+    double m_estimatedVramMB = 0.0;
 };
 
 #endif // QMLAVPLAYER_H

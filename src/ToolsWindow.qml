@@ -311,6 +311,73 @@ Window {
                             }
                         }
                     }
+
+                    Rectangle {
+                        Layout.fillWidth: true
+                        height: 1
+                        color: "#22303c"
+                    }
+
+                    // Per-layout GPU / CPU decoding override
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 5
+
+                        Text {
+                            Layout.fillWidth: true
+                            text: qsTr("LNG_00887")
+                            color: "#a0aec0"
+                            font.pixelSize: 11
+                            font.bold: true
+                        }
+
+                        RowLayout {
+                            Layout.fillWidth: true
+                            spacing: 6
+
+                            Repeater {
+                                model: [
+                                    { mode: "", label: qsTr("LNG_00856") },
+                                    { mode: "gpu", label: qsTr("LNG_00857") },
+                                    { mode: "cpu", label: qsTr("LNG_00858") }
+                                ]
+                                delegate: Button {
+                                    id: layoutHwBtn
+                                    text: modelData.label
+                                    enabled: toolsWindow.activeModel !== null
+                                    highlighted: toolsWindow.activeModel !== null && (String(toolsWindow.activeModel.videoDecodingMode || "") === modelData.mode)
+                                    Layout.fillWidth: true
+                                    Layout.preferredWidth: 1
+                                    Layout.minimumWidth: 0
+                                    implicitHeight: 30
+                                    contentItem: Text {
+                                        text: layoutHwBtn.text
+                                        color: !layoutHwBtn.enabled ? "#55606d" : (layoutHwBtn.highlighted ? (modelData.mode === "gpu" ? "#22c55e" : "#00f5d4") : "#cfd8dc")
+                                        font.bold: layoutHwBtn.highlighted
+                                        font.pixelSize: 11
+                                        elide: Text.ElideRight
+                                        horizontalAlignment: Text.AlignHCenter
+                                        verticalAlignment: Text.AlignVCenter
+                                    }
+                                    background: Rectangle {
+                                        radius: 6
+                                        implicitHeight: 30
+                                        color: layoutHwBtn.down ? "#cc121214" : (layoutHwBtn.highlighted ? (modelData.mode === "gpu" ? "#102819" : "#122b2e") : (layoutHwBtn.hovered ? "#2a3540" : "#1c242c"))
+                                        border.color: !layoutHwBtn.enabled ? "#202a33" : (layoutHwBtn.highlighted ? (modelData.mode === "gpu" ? "#22c55e" : "#00f5d4") : (layoutHwBtn.hovered ? "#4f6272" : "#2a3540"))
+                                        border.width: layoutHwBtn.highlighted ? 1.5 : 1
+                                    }
+                                    onClicked: {
+                                        if (toolsWindow.activeModel) {
+                                            toolsWindow.activeModel.videoDecodingMode = modelData.mode;
+                                            if (modelData.mode === "gpu" && typeof VideoDecoding !== "undefined" && !VideoDecoding.checked && !VideoDecoding.checking) {
+                                                VideoDecoding.check();
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
 

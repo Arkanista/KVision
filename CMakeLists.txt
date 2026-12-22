@@ -212,6 +212,8 @@ set(PROJ_FILES
     src/systemstats.cpp src/systemstats.h
     src/nvrstatusmanager.cpp src/nvrstatusmanager.h
     src/systemintegration.cpp src/systemintegration.h
+    src/videodecoding.cpp src/videodecoding.h
+    src/remotecontrol.cpp src/remotecontrol.h
     src/hikvisionsdkopenssl.h
     src/hikvisionsdkutils.h
     src/DownloadDialog.qml
