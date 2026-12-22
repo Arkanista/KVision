@@ -16,6 +16,11 @@ public:
     explicit StatsWorker(QObject *parent = nullptr);
     ~StatsWorker() override;
 
+    struct DrmCycleSample {
+        qint64 cycles = 0;
+        qint64 totalCycles = 0;
+    };
+
     void setUiActive(bool active) { m_uiActive.store(active, std::memory_order_relaxed); }
 
 public slots:
@@ -39,6 +44,9 @@ private:
 #endif
 
     QHash<QString, qint64> m_prevDrmEngineTimes;
+    QHash<QString, DrmCycleSample> m_prevDrmCycleStats;
+    QVector<qint64> m_cachedDrmPids;
+    int m_drmPidCacheTicks = 0;
     QElapsedTimer m_gpuTimer;
 
     qint64 m_prevTotalCpuTime = 0;

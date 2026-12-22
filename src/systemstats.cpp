@@ -8,6 +8,7 @@
 #include <QFileInfo>
 #include <QRegularExpression>
 #include <QLibrary>
+#include <QSet>
 #include <cstring>
 #ifdef _WIN32
   #include <windows.h>
@@ -197,7 +198,9 @@ struct StatsWorker::WinPdhContext {
     PDH_HCOUNTER_T gpuEngineCounter = nullptr;
     PDH_HCOUNTER_T gpuDedMemCounter = nullptr;
     PDH_HCOUNTER_T gpuLocalMemCounter = nullptr;
+    PDH_HCOUNTER_T gpuSharedMemCounter = nullptr;
     PDH_HCOUNTER_T gpuAdapterDedMemCounter = nullptr;
+    PDH_HCOUNTER_T gpuAdapterSharedMemCounter = nullptr;
 
     fn_PdhOpenQueryW PdhOpenQueryW = nullptr;
     fn_PdhAddEnglishCounterW PdhAddEnglishCounterW = nullptr;
@@ -246,9 +249,12 @@ struct StatsWorker::WinPdhContext {
         PdhAddEnglishCounterW(query, L"\\GPU Engine(*)\\Utilization Percentage", 0, &gpuEngineCounter);
         PdhAddEnglishCounterW(query, L"\\GPU Process Memory(*)\\Dedicated Usage", 0, &gpuDedMemCounter);
         PdhAddEnglishCounterW(query, L"\\GPU Process Memory(*)\\Local Usage", 0, &gpuLocalMemCounter);
+        PdhAddEnglishCounterW(query, L"\\GPU Process Memory(*)\\Shared Usage", 0, &gpuSharedMemCounter);
         PdhAddEnglishCounterW(query, L"\\GPU Adapter Memory(*)\\Dedicated Usage", 0, &gpuAdapterDedMemCounter);
+        PdhAddEnglishCounterW(query, L"\\GPU Adapter Memory(*)\\Shared Usage", 0, &gpuAdapterSharedMemCounter);
 
-        if (!gpuEngineCounter && !gpuDedMemCounter && !gpuLocalMemCounter && !gpuAdapterDedMemCounter) {
+        if (!gpuEngineCounter && !gpuDedMemCounter && !gpuLocalMemCounter && !gpuSharedMemCounter &&
+            !gpuAdapterDedMemCounter && !gpuAdapterSharedMemCounter) {
             PdhCloseQuery(query);
             query = nullptr;
             lib.unload();
@@ -320,6 +326,9 @@ struct StatsWorker::WinPdhContext {
         if (dedMb <= 0.0) {
             dedMb = sumMemCounter(gpuLocalMemCounter, true);
         }
+        if (dedMb <= 0.0) {
+            dedMb = sumMemCounter(gpuSharedMemCounter, true);
+        }
         if (dedMb > 0.0) {
             vramOut = dedMb;
         }
@@ -330,6 +339,12 @@ struct StatsWorker::WinPdhContext {
         }
         if (sysTotalMb <= 0.0) {
             sysTotalMb = sumMemCounter(gpuLocalMemCounter, false);
+        }
+        if (sysTotalMb <= 0.0) {
+            sysTotalMb = sumMemCounter(gpuAdapterSharedMemCounter, false);
+        }
+        if (sysTotalMb <= 0.0) {
+            sysTotalMb = sumMemCounter(gpuSharedMemCounter, false);
         }
         if (sysTotalMb > 0.0) {
             totalVramOut = sysTotalMb;
@@ -818,6 +833,225 @@ void StatsWorker::calculateCpuAndRam(const QVector<qint64> &pids, double &cpu, d
     ram = ramUsageSum;
 }
 
+#ifndef _WIN32
+static double parseDrmMemMb(const QString &valueWithUnit)
+{
+    QString valStr = valueWithUnit.trimmed();
+    QString unit;
+    int spaceIdx = -1;
+    for (int i = 0; i < valStr.length(); ++i) {
+        if (valStr[i].isSpace()) {
+            spaceIdx = i;
+            break;
+        }
+    }
+    if (spaceIdx != -1) {
+        unit = valStr.mid(spaceIdx + 1).trimmed().toLower();
+        valStr = valStr.left(spaceIdx);
+    }
+    bool ok = false;
+    double val = valStr.toDouble(&ok);
+    if (!ok) return 0.0;
+    if (unit == "b") {
+        val /= (1024.0 * 1024.0);
+    } else if (unit == "kib" || unit == "kb" || unit == "k" || unit.isEmpty()) {
+        val /= 1024.0;
+    } else if (unit == "mib" || unit == "mb" || unit == "m") {
+        // already in MiB/MB
+    } else if (unit == "gib" || unit == "gb" || unit == "g") {
+        val *= 1024.0;
+    }
+    return val;
+}
+
+static qint64 parseDrmDurationNs(const QString &valueWithUnit)
+{
+    QString valStr = valueWithUnit.trimmed();
+    QString unit;
+    int spaceIdx = -1;
+    for (int i = 0; i < valStr.length(); ++i) {
+        if (valStr[i].isSpace()) {
+            spaceIdx = i;
+            break;
+        }
+    }
+    if (spaceIdx != -1) {
+        unit = valStr.mid(spaceIdx + 1).trimmed().toLower();
+        valStr = valStr.left(spaceIdx);
+    }
+    bool ok = false;
+    qint64 val = valStr.toLongLong(&ok);
+    if (!ok) return 0;
+    if (unit == "s") {
+        return val * 1000000000LL;
+    } else if (unit == "ms") {
+        return val * 1000000LL;
+    } else if (unit == "us") {
+        return val * 1000LL;
+    }
+    return val; // ns or unitless
+}
+
+static bool isIndexedRegion(const QString &region, const char *base)
+{
+    const QLatin1String baseStr(base);
+    if (!region.startsWith(baseStr)) return false;
+    for (int i = baseStr.size(); i < region.size(); ++i) {
+        const QChar ch = region[i];
+        if (ch < QLatin1Char('0') || ch > QLatin1Char('9')) {
+            return false;
+        }
+    }
+    return true;
+}
+
+static void scanPidDrmFdInfo(qint64 pid,
+                             QSet<QString> &seenClients,
+                             double &memMbOut,
+                             bool trackEngines,
+                             QHash<QString, qint64> *nextEngineTimes,
+                             QHash<QString, StatsWorker::DrmCycleSample> *nextCycleStats,
+                             const QHash<QString, qint64> *prevEngineTimes,
+                             const QHash<QString, StatsWorker::DrmCycleSample> *prevCycleStats,
+                             qint64 &engineDeltaNsOut,
+                             double &cycleUtilPctOut)
+{
+    const QString fdDirPath = QString("/proc/%1/fd").arg(pid);
+    QDir fdDir(fdDirPath);
+    if (!fdDir.exists()) return;
+
+    const QString fdInfoDirPath = QString("/proc/%1/fdinfo").arg(pid);
+    const QStringList fdNames = fdDir.entryList(QDir::Files | QDir::System | QDir::NoDotAndDotDot);
+    for (const QString &fdName : fdNames) {
+        const QString target = QFile::symLinkTarget(fdDirPath + "/" + fdName);
+        if (!target.startsWith(QLatin1String("/dev/dri/"))) continue;
+
+        QFile f(fdInfoDirPath + "/" + fdName);
+        if (!f.open(QIODevice::ReadOnly)) continue;
+
+        QString driver;
+        QString clientId;
+        double vramMem = 0.0;
+        double vramRes = 0.0;
+        double vramTot = 0.0;
+        double sharedRes = 0.0;
+        double sharedMem = 0.0;
+        double sharedTot = 0.0;
+
+        qint64 fdEngineTimeNs = 0;
+        QHash<QString, int> engineCapacities;
+        QHash<QString, qint64> fdCycles;
+        QHash<QString, qint64> fdTotalCycles;
+
+        QTextStream stream(&f);
+        while (!stream.atEnd()) {
+            const QString line = stream.readLine().trimmed();
+            const int colonIdx = line.indexOf(':');
+            if (colonIdx == -1) continue;
+
+            const QString key = line.left(colonIdx).trimmed().toLower();
+            const QString val = line.mid(colonIdx + 1).trimmed();
+
+            if (key == QLatin1String("drm-driver")) {
+                driver = val;
+            } else if (key == QLatin1String("drm-client-id")) {
+                clientId = val;
+            } else if (key.startsWith(QLatin1String("drm-memory-"))) {
+                const QString region = key.mid(11);
+                if (isIndexedRegion(region, "vram") || isIndexedRegion(region, "local")) {
+                    vramMem += parseDrmMemMb(val);
+                } else if (isIndexedRegion(region, "system") || isIndexedRegion(region, "gtt")) {
+                    sharedMem += parseDrmMemMb(val);
+                }
+            } else if (key.startsWith(QLatin1String("drm-resident-"))) {
+                const QString region = key.mid(13);
+                if (isIndexedRegion(region, "vram") || isIndexedRegion(region, "local")) {
+                    vramRes += parseDrmMemMb(val);
+                } else if (isIndexedRegion(region, "system") || isIndexedRegion(region, "gtt")) {
+                    sharedRes += parseDrmMemMb(val);
+                }
+            } else if (key.startsWith(QLatin1String("drm-total-")) && !key.startsWith(QLatin1String("drm-total-cycles-"))) {
+                const QString region = key.mid(10);
+                if (isIndexedRegion(region, "vram") || isIndexedRegion(region, "local")) {
+                    vramTot += parseDrmMemMb(val);
+                } else if (isIndexedRegion(region, "system") || isIndexedRegion(region, "gtt")) {
+                    sharedTot += parseDrmMemMb(val);
+                }
+            } else if (trackEngines) {
+                if (key.startsWith(QLatin1String("drm-engine-capacity-"))) {
+                    const QString cls = key.mid(20);
+                    bool ok = false;
+                    const int cap = val.toInt(&ok);
+                    if (ok && cap > 0) {
+                        engineCapacities[cls] = cap;
+                    }
+                } else if (key.startsWith(QLatin1String("drm-engine-"))) {
+                    fdEngineTimeNs += parseDrmDurationNs(val);
+                } else if (key.startsWith(QLatin1String("drm-total-cycles-"))) {
+                    const QString cls = key.mid(17);
+                    bool ok = false;
+                    const qint64 cyc = val.toLongLong(&ok);
+                    if (ok) {
+                        fdTotalCycles[cls] = cyc;
+                    }
+                } else if (key.startsWith(QLatin1String("drm-cycles-"))) {
+                    const QString cls = key.mid(11);
+                    bool ok = false;
+                    const qint64 cyc = val.toLongLong(&ok);
+                    if (ok) {
+                        fdCycles[cls] = cyc;
+                    }
+                }
+            }
+        }
+        f.close();
+
+        if (driver.isEmpty()) continue;
+
+        const QString clientKey = clientId.isEmpty()
+                                      ? QString("%1:%2:%3").arg(driver).arg(pid).arg(fdName)
+                                      : QString("%1:%2").arg(driver, clientId);
+        if (seenClients.contains(clientKey)) continue;
+        seenClients.insert(clientKey);
+
+        const double discreteMb = (vramMem > 0.0) ? vramMem : (vramRes > 0.0 ? vramRes : vramTot);
+        const double sharedMb = (sharedRes > 0.0) ? sharedRes : (sharedMem > 0.0 ? sharedMem : sharedTot);
+        memMbOut += (discreteMb > 0.0) ? discreteMb : sharedMb;
+
+        if (trackEngines) {
+            if (nextEngineTimes) {
+                (*nextEngineTimes)[clientKey] = fdEngineTimeNs;
+            }
+            if (prevEngineTimes && prevEngineTimes->contains(clientKey)) {
+                const qint64 delta = fdEngineTimeNs - prevEngineTimes->value(clientKey);
+                if (delta > 0) {
+                    engineDeltaNsOut += delta;
+                }
+            }
+
+            for (auto it = fdCycles.constBegin(); it != fdCycles.constEnd(); ++it) {
+                const QString &cls = it.key();
+                if (!fdTotalCycles.contains(cls)) continue;
+                const QString cycKey = clientKey + ":" + cls;
+                const StatsWorker::DrmCycleSample cur{it.value(), fdTotalCycles.value(cls)};
+                if (nextCycleStats) {
+                    (*nextCycleStats)[cycKey] = cur;
+                }
+                if (prevCycleStats && prevCycleStats->contains(cycKey)) {
+                    const StatsWorker::DrmCycleSample prev = prevCycleStats->value(cycKey);
+                    const qint64 dCyc = cur.cycles - prev.cycles;
+                    const qint64 dTot = cur.totalCycles - prev.totalCycles;
+                    if (dCyc > 0 && dTot > 0) {
+                        const double cap = static_cast<double>(qMax(1, engineCapacities.value(cls, 1)));
+                        cycleUtilPctOut += (static_cast<double>(dCyc) / (static_cast<double>(dTot) * cap)) * 100.0;
+                    }
+                }
+            }
+        }
+    }
+}
+#endif
+
 void StatsWorker::calculateGpuAndVram(const QVector<qint64> &pids, double &gpu, double &vram, double &totalVram, double &vramCapacity)
 {
     gpu = 0.0;
@@ -936,124 +1170,47 @@ void StatsWorker::calculateGpuAndVram(const QVector<qint64> &pids, double &gpu, 
         }
     }
 #else
-    // 2. Try DRM Client Stats (for AMD, Intel, and fallback Nvidia) for selfPid
-    if (ownGpu <= 0.0) {
+    // 2. Try DRM Client Stats (for AMD, Intel i915/xe, and fallback Nvidia) for selfPid
+    if (ownGpu <= 0.0 || ownVram <= 0.0) {
         double drmVramSum = 0.0;
         qint64 totalEngineDeltaNs = 0;
+        double cycleUtilPct = 0.0;
+        QSet<QString> selfSeenClients;
         QHash<QString, qint64> nextDrmEngineTimes;
-        bool hasDrmClients = false;
+        QHash<QString, DrmCycleSample> nextDrmCycleStats;
 
-        QString fdInfoPath = QString("/proc/%1/fdinfo").arg(selfPid);
-        QDir dir(fdInfoPath);
-        if (dir.exists()) {
-            QStringList files = dir.entryList(QDir::Files);
-            for (const QString &fdName : files) {
-                QFile f(dir.absoluteFilePath(fdName));
-                if (!f.open(QIODevice::ReadOnly)) continue;
-
-                QTextStream stream(&f);
-                bool isDrm = false;
-                bool hasMemoryVramForFd = false;
-                double residentVramForFd = 0.0;
-                qint64 fdEngineTime = 0;
-
-                auto parseMemMb = [](const QString &line) -> double {
-                    int colonIdx = line.indexOf(':');
-                    if (colonIdx == -1) return 0.0;
-                    QString valStr = line.mid(colonIdx + 1).trimmed();
-                    QString unit;
-                    int spaceIdx = -1;
-                    for (int i = 0; i < valStr.length(); ++i) {
-                        if (valStr[i].isSpace()) {
-                            spaceIdx = i;
-                            break;
-                        }
-                    }
-                    if (spaceIdx != -1) {
-                        unit = valStr.mid(spaceIdx + 1).trimmed();
-                        valStr = valStr.left(spaceIdx);
-                    }
-                    bool ok = false;
-                    double val = valStr.toDouble(&ok);
-                    if (!ok) return 0.0;
-                    QString unitLow = unit.toLower();
-                    if (unitLow == "kib" || unitLow.isEmpty()) {
-                        val /= 1024.0;
-                    } else if (unitLow == "gib") {
-                        val *= 1024.0;
-                    } else if (unitLow == "b") {
-                        val /= (1024.0 * 1024.0);
-                    }
-                    return val;
-                };
-
-                while (!stream.atEnd()) {
-                    QString line = stream.readLine().trimmed();
-                    if (line.startsWith("drm-driver:")) {
-                        isDrm = true;
-                        hasDrmClients = true;
-                    } else if (line.startsWith("drm-engine-")) {
-                        int colonIdx = line.indexOf(':');
-                        if (colonIdx != -1) {
-                            QString valStr = line.mid(colonIdx + 1).trimmed();
-                            int spaceIdx = -1;
-                            for (int i = 0; i < valStr.length(); ++i) {
-                                if (valStr[i].isSpace()) {
-                                    spaceIdx = i;
-                                    break;
-                                }
-                            }
-                            if (spaceIdx != -1) {
-                                valStr = valStr.left(spaceIdx);
-                            }
-                            bool ok = false;
-                            qint64 val = valStr.toLongLong(&ok);
-                            if (ok) {
-                                fdEngineTime += val;
-                            }
-                        }
-                    } else if (line.startsWith("drm-memory-vram:")) {
-                        hasMemoryVramForFd = true;
-                        drmVramSum += parseMemMb(line);
-                    } else if (line.startsWith("drm-resident-vram:")) {
-                        residentVramForFd += parseMemMb(line);
-                    }
-                }
-                f.close();
-
-                if (!hasMemoryVramForFd && residentVramForFd > 0.0) {
-                    drmVramSum += residentVramForFd;
-                }
-
-                if (isDrm) {
-                    QString key = QString("%1:%2").arg(selfPid).arg(fdName);
-                    nextDrmEngineTimes[key] = fdEngineTime;
-                    if (m_prevDrmEngineTimes.contains(key)) {
-                        qint64 delta = fdEngineTime - m_prevDrmEngineTimes[key];
-                        if (delta > 0) {
-                            totalEngineDeltaNs += delta;
-                        }
-                    }
-                }
-            }
-        }
+        scanPidDrmFdInfo(selfPid,
+                         selfSeenClients,
+                         drmVramSum,
+                         true,
+                         &nextDrmEngineTimes,
+                         &nextDrmCycleStats,
+                         &m_prevDrmEngineTimes,
+                         &m_prevDrmCycleStats,
+                         totalEngineDeltaNs,
+                         cycleUtilPct);
 
         qint64 elapsedMs = m_gpuTimer.restart();
         if (elapsedMs <= 0) elapsedMs = 1000;
 
         m_prevDrmEngineTimes = nextDrmEngineTimes;
+        m_prevDrmCycleStats = nextDrmCycleStats;
 
-        if (hasDrmClients) {
+        if (!selfSeenClients.isEmpty()) {
             if (ownVram <= 0.0) {
                 ownVram = drmVramSum;
             }
 
-            double drmGpu = 0.0;
-            if (totalEngineDeltaNs > 0) {
-                drmGpu = (static_cast<double>(totalEngineDeltaNs) / (elapsedMs * 1000000.0)) * 100.0;
+            if (ownGpu <= 0.0) {
+                double drmGpu = 0.0;
+                if (totalEngineDeltaNs > 0) {
+                    drmGpu = (static_cast<double>(totalEngineDeltaNs) / (elapsedMs * 1000000.0)) * 100.0;
+                } else if (cycleUtilPct > 0.0) {
+                    drmGpu = cycleUtilPct;
+                }
                 if (drmGpu > 100.0) drmGpu = 100.0;
+                ownGpu = drmGpu;
             }
-            ownGpu = drmGpu;
         }
     }
 #endif
@@ -1105,6 +1262,10 @@ void StatsWorker::calculateGpuAndVram(const QVector<qint64> &pids, double &gpu, 
                     usedMb = readSysfsBytesMb(devPath + "/lmem_used");
                     capMb = readSysfsBytesMb(devPath + "/lmem_total");
                 }
+                if (usedMb <= 0.0 && capMb <= 0.0) {
+                    usedMb = readSysfsBytesMb(devPath + "/mem_info_gtt_used");
+                    capMb = readSysfsBytesMb(devPath + "/mem_info_gtt_total");
+                }
                 sysfsUsedSum += usedMb;
                 sysfsCapSum += capMb;
             }
@@ -1114,6 +1275,62 @@ void StatsWorker::calculateGpuAndVram(const QVector<qint64> &pids, double &gpu, 
         }
         if (vramCap <= 0.0 && sysfsCapSum > 0.0) {
             vramCap = sysfsCapSum;
+        }
+    }
+
+    // 4b. System-wide iGPU DRM memory fallback across current user's DRM clients
+    if (sysTotalVram <= 0.0 && m_uiActive.load(std::memory_order_relaxed)) {
+        if (m_drmPidCacheTicks <= 0) {
+            QVector<qint64> drmPids;
+            QDir procDir("/proc");
+            const QStringList entries = procDir.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+            for (const QString &entry : entries) {
+                bool ok = false;
+                const qint64 pid = entry.toLongLong(&ok);
+                if (!ok || pid <= 0) continue;
+                const QString procPath = QString("/proc/%1").arg(pid);
+                if (QFileInfo(procPath).ownerId() != myUid) continue;
+                QDir fdDir(procPath + "/fd");
+                if (!fdDir.exists()) continue;
+                const QStringList fdNames = fdDir.entryList(QDir::Files | QDir::System | QDir::NoDotAndDotDot);
+                bool hasDri = false;
+                for (const QString &fdName : fdNames) {
+                    if (QFile::symLinkTarget(procPath + "/fd/" + fdName).startsWith(QLatin1String("/dev/dri/"))) {
+                        hasDri = true;
+                        break;
+                    }
+                }
+                if (hasDri) {
+                    drmPids.append(pid);
+                }
+            }
+            m_cachedDrmPids = drmPids;
+            m_drmPidCacheTicks = 5;
+        }
+        m_drmPidCacheTicks--;
+
+        QSet<qint64> combinedPids;
+        for (qint64 pid : m_cachedDrmPids) combinedPids.insert(pid);
+        for (qint64 pid : pids) combinedPids.insert(pid);
+
+        QSet<QString> sysSeenClients;
+        double sysDrmMemSum = 0.0;
+        qint64 unusedEngineDeltaNs = 0;
+        double unusedCycleUtilPct = 0.0;
+        for (qint64 pid : combinedPids) {
+            scanPidDrmFdInfo(pid,
+                             sysSeenClients,
+                             sysDrmMemSum,
+                             false,
+                             nullptr,
+                             nullptr,
+                             nullptr,
+                             nullptr,
+                             unusedEngineDeltaNs,
+                             unusedCycleUtilPct);
+        }
+        if (!sysSeenClients.isEmpty() && sysDrmMemSum > 0.0) {
+            sysTotalVram = sysDrmMemSum;
         }
     }
 #endif
