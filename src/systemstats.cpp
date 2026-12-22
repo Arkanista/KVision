@@ -387,6 +387,7 @@ void StatsWorker::doWork()
     const QVector<qint64> targetPids = active ? pids : QVector<qint64>{selfPid};
 
     double cpu = 0.0;
+    double totalCpu = 0.0;
     double ram = 0.0;
     double gpu = 0.0;
     double vram = 0.0;
@@ -394,11 +395,12 @@ void StatsWorker::doWork()
     double vramCapacity = 0.0;
     double net = 0.0;
 
-    calculateCpuAndRam(pids, cpu, ram);
+    calculateCpuAndRam(pids, cpu, totalCpu, ram);
     calculateGpuAndVram(targetPids, gpu, vram, totalVram, vramCapacity);
     calculateNetUsage(targetPids, net);
 
     m_lastCpu = cpu;
+    m_lastTotalCpu = totalCpu;
     m_lastGpu = gpu;
     m_lastRam = ram;
     m_lastVram = vram;
@@ -407,13 +409,13 @@ void StatsWorker::doWork()
     m_lastNet = net;
 
     if (active) {
-        emit workDone(cpu, gpu, ram, vram, totalVram, vramCapacity, net);
+        emit workDone(cpu, totalCpu, gpu, ram, vram, totalVram, vramCapacity, net);
     }
 }
 
 void StatsWorker::emitLatest()
 {
-    emit workDone(m_lastCpu, m_lastGpu, m_lastRam, m_lastVram, m_lastTotalVram, m_lastVramCapacity, m_lastNet);
+    emit workDone(m_lastCpu, m_lastTotalCpu, m_lastGpu, m_lastRam, m_lastVram, m_lastTotalVram, m_lastVramCapacity, m_lastNet);
 }
 
 SystemStats::SystemStats(QObject *parent)
@@ -441,9 +443,10 @@ SystemStats::~SystemStats()
     m_workerThread->wait();
 }
 
-void SystemStats::onWorkDone(double cpu, double gpu, double ram, double vram, double totalVram, double vramCapacity, double net)
+void SystemStats::onWorkDone(double cpu, double totalCpu, double gpu, double ram, double vram, double totalVram, double vramCapacity, double net)
 {
     m_cpuUsage = cpu;
+    m_totalCpuUsage = totalCpu;
     m_gpuUsage = gpu;
     m_ramUsage = ram;
     m_vramUsage = vram;
@@ -470,6 +473,7 @@ void SystemStats::setActive(bool active)
         QMetaObject::invokeMethod(m_worker, "doWork", Qt::QueuedConnection);
     } else {
         m_cpuUsage = 0.0;
+        m_totalCpuUsage = 0.0;
         m_gpuUsage = 0.0;
         m_ramUsage = 0.0;
         m_vramUsage = 0.0;
@@ -664,9 +668,10 @@ QVector<qint64> StatsWorker::getProgramPids()
 #endif
 }
 
-void StatsWorker::calculateCpuAndRam(const QVector<qint64> &pids, double &cpu, double &ram)
+void StatsWorker::calculateCpuAndRam(const QVector<qint64> &pids, double &cpu, double &totalCpu, double &ram)
 {
     qint64 totalCpuTime = 0;
+    qint64 totalIdleTime = 0;
     qint64 processCpuTimeSum = 0;
     double ramUsageSum = 0.0;
     QHash<qint64, qint64> currentProcessCpuTimes;
@@ -685,6 +690,7 @@ void StatsWorker::calculateCpuAndRam(const QVector<qint64> &pids, double &cpu, d
     if (GetSystemTimes(&idleTime, &kernelTime, &userTime)) {
         // On Windows, kernelTime already includes idleTime, so kernelTime + userTime = total CPU capacity across all cores
         totalCpuTime = fileTimeToInt64(kernelTime) + fileTimeToInt64(userTime);
+        totalIdleTime = fileTimeToInt64(idleTime);
     }
 
     for (qint64 pid : pids) {
@@ -730,6 +736,12 @@ void StatsWorker::calculateCpuAndRam(const QVector<qint64> &pids, double &cpu, d
             QStringList parts = valStr.split(QChar(' '), Qt::SkipEmptyParts);
             for (int i = 0; i < parts.size() && i < 8; ++i) { // sum user to dirty/steal
                 totalCpuTime += parts[i].toLongLong();
+            }
+            if (parts.size() > 3) {
+                totalIdleTime += parts[3].toLongLong(); // idle
+            }
+            if (parts.size() > 4) {
+                totalIdleTime += parts[4].toLongLong(); // iowait
             }
         }
     }
@@ -782,17 +794,26 @@ void StatsWorker::calculateCpuAndRam(const QVector<qint64> &pids, double &cpu, d
     }
 #endif
 
-    // Calculate CPU %
+    // Calculate CPU % (KVision and global system)
     if (m_prevTotalCpuTime > 0 && totalCpuTime > m_prevTotalCpuTime) {
         qint64 sysDelta = totalCpuTime - m_prevTotalCpuTime;
         cpu = (static_cast<double>(processCpuTimeSum) / sysDelta) * 100.0;
         if (cpu < 0.0) cpu = 0.0;
         if (cpu > 100.0) cpu = 100.0;
+
+        qint64 idleDelta = totalIdleTime - m_prevIdleCpuTime;
+        if (idleDelta < 0) idleDelta = 0;
+        totalCpu = (static_cast<double>(sysDelta - idleDelta) / sysDelta) * 100.0;
+        if (totalCpu < 0.0) totalCpu = 0.0;
+        if (totalCpu > 100.0) totalCpu = 100.0;
+        if (totalCpu < cpu) totalCpu = cpu;
     } else {
         cpu = 0.0;
+        totalCpu = 0.0;
     }
 
     m_prevTotalCpuTime = totalCpuTime;
+    m_prevIdleCpuTime = totalIdleTime;
     m_prevProcessCpuTimes = currentProcessCpuTimes;
     ram = ramUsageSum;
 }

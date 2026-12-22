@@ -842,6 +842,7 @@ ApplicationWindow {
             VideoDecoding.refreshStats();
             RemoteControl.setStatsStatus({
                 cpu: SystemStats.cpuUsage,
+                totalCpu: SystemStats.totalCpuUsage,
                 gpu: SystemStats.gpuUsage,
                 ram: SystemStats.ramUsage,
                 vram: SystemStats.vramUsage,
@@ -4141,6 +4142,7 @@ ApplicationWindow {
         property int minHeight: 280
 
         property var cpuHistory: []
+        property var cpuTotalHistory: []
         property var gpuHistory: []
         property var vramTotalHistory: []
         property var vramAppHistory: []
@@ -4157,6 +4159,7 @@ ApplicationWindow {
             var arr = [];
             for (var i = 0; i < 360; ++i) arr.push(0);
             statsPanel.cpuHistory = arr.slice();
+            statsPanel.cpuTotalHistory = arr.slice();
             statsPanel.gpuHistory = arr.slice();
             statsPanel.vramTotalHistory = arr.slice();
             statsPanel.vramAppHistory = arr.slice();
@@ -4184,6 +4187,7 @@ ApplicationWindow {
             target: SystemStats
             function onStatsChanged() {
                 var cpu = SystemStats.cpuUsage;
+                var cpuTotal = SystemStats.totalCpuUsage;
                 var gpu = SystemStats.gpuUsage;
                 var vramTotal = SystemStats.totalVramUsage;
                 var vramApp = SystemStats.vramUsage;
@@ -4193,6 +4197,11 @@ ApplicationWindow {
                 newCpu.push(cpu);
                 if (newCpu.length > 360) newCpu.shift();
                 statsPanel.cpuHistory = newCpu;
+
+                var newCpuTotal = statsPanel.cpuTotalHistory.slice();
+                newCpuTotal.push(cpuTotal);
+                if (newCpuTotal.length > 360) newCpuTotal.shift();
+                statsPanel.cpuTotalHistory = newCpuTotal;
 
                 var newGpu = statsPanel.gpuHistory.slice();
                 newGpu.push(gpu);
@@ -4294,11 +4303,47 @@ ApplicationWindow {
                 }
             }
 
-            Text {
-                text: qsTr("LNG_00204") + SystemStats.cpuUsage.toFixed(1) + "%"
-                color: "#00ff66"
-                font.pixelSize: 11
-                font.bold: true
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 8
+
+                Text {
+                    text: qsTr("LNG_00204")
+                    color: "#00ff66"
+                    font.pixelSize: 11
+                    font.bold: true
+                }
+
+                Item { Layout.fillWidth: true }
+
+                Rectangle {
+                    width: 7
+                    height: 7
+                    radius: 3.5
+                    color: "#ff9f1c"
+                }
+
+                Text {
+                    text: qsTr("LNG_00925") + ": " + SystemStats.totalCpuUsage.toFixed(1) + "%"
+                    color: "#ff9f1c"
+                    font.pixelSize: 10
+                    font.bold: true
+                }
+
+                Rectangle {
+                    width: 7
+                    height: 7
+                    radius: 3.5
+                    color: "#00ff66"
+                    Layout.leftMargin: 6
+                }
+
+                Text {
+                    text: "KVision: " + SystemStats.cpuUsage.toFixed(1) + "%"
+                    color: "#00ff66"
+                    font.pixelSize: 10
+                    font.bold: true
+                }
             }
 
             Canvas {
@@ -4337,42 +4382,44 @@ ApplicationWindow {
                     }
                     ctx.stroke();
 
-                    // Draw CPU line & fill
-                    if (statsPanel.cpuHistory && statsPanel.cpuHistory.length > 1) {
+                    function drawCpuSeries(series, strokeColor, gradTop, gradBottom) {
+                        if (!series || series.length <= 1) return;
                         var step = width / (360 - 1);
-                        var startX = width - (statsPanel.cpuHistory.length - 1) * step;
+                        var startX = width - (series.length - 1) * step;
 
-                        // 1. Draw gradient area under the curve
                         ctx.beginPath();
                         ctx.moveTo(startX, height);
-                        for (var i = 0; i < statsPanel.cpuHistory.length; i++) {
+                        for (var i = 0; i < series.length; i++) {
                             var x = startX + i * step;
-                            var yVal = height - (statsPanel.cpuHistory[i] / 100.0) * height;
+                            var yVal = height - (series[i] / 100.0) * height;
                             yVal = Math.max(1, Math.min(height - 1, yVal));
                             ctx.lineTo(x, yVal);
                         }
                         ctx.lineTo(width, height);
                         ctx.closePath();
-                        
+
                         var gradient = ctx.createLinearGradient(0, 0, 0, height);
-                        gradient.addColorStop(0, "rgba(0, 255, 102, 0.35)");
-                        gradient.addColorStop(1, "rgba(0, 255, 102, 0.03)");
+                        gradient.addColorStop(0, gradTop);
+                        gradient.addColorStop(1, gradBottom);
                         ctx.fillStyle = gradient;
                         ctx.fill();
 
-                        // 2. Stroke graph line on top
                         ctx.beginPath();
-                        ctx.strokeStyle = "#00ff66";
-                        ctx.lineWidth = 1.8; // thicker line for visibility
-                        ctx.moveTo(startX, height - (statsPanel.cpuHistory[0] / 100.0) * height);
-                        for (var i = 1; i < statsPanel.cpuHistory.length; i++) {
-                            var x = startX + i * step;
-                            var yVal = height - (statsPanel.cpuHistory[i] / 100.0) * height;
-                            yVal = Math.max(1, Math.min(height - 1, yVal));
-                            ctx.lineTo(x, yVal);
+                        ctx.strokeStyle = strokeColor;
+                        ctx.lineWidth = 1.8;
+                        ctx.moveTo(startX, Math.max(1, Math.min(height - 1, height - (series[0] / 100.0) * height)));
+                        for (var j = 1; j < series.length; j++) {
+                            var xj = startX + j * step;
+                            var yj = height - (series[j] / 100.0) * height;
+                            yj = Math.max(1, Math.min(height - 1, yj));
+                            ctx.lineTo(xj, yj);
                         }
                         ctx.stroke();
                     }
+
+                    // Global system CPU (orange) behind KVision CPU (green)
+                    drawCpuSeries(statsPanel.cpuTotalHistory, "#ff9f1c", "rgba(255, 159, 28, 0.22)", "rgba(255, 159, 28, 0.02)");
+                    drawCpuSeries(statsPanel.cpuHistory, "#00ff66", "rgba(0, 255, 102, 0.35)", "rgba(0, 255, 102, 0.03)");
                 }
             }
 

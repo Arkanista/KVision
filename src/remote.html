@@ -791,7 +791,17 @@
     <div class="stats-body">
       <div class="stat-card">
         <div class="stat-head">
-          <span id="statCpuLabel">CPU: 0.0%</span>
+          <span id="statCpuLabel">CPU:</span>
+          <div class="stat-legend">
+            <span class="stat-legend-item" style="color:#ff9f1c;">
+              <span class="swatch" style="background:#ff9f1c;"></span>
+              <span id="statCpuTotalVal">Total: 0.0%</span>
+            </span>
+            <span class="stat-legend-item" style="color:#00ff66;">
+              <span class="swatch" style="background:#00ff66;"></span>
+              <span id="statCpuAppVal">KVision: 0.0%</span>
+            </span>
+          </div>
         </div>
         <canvas class="stat-canvas" id="cpuChart"></canvas>
       </div>
@@ -843,7 +853,7 @@ let activeGridWindowId = 0;
 let capturedWindowId = -1;
 let currentMaxSlots = 8;
 const STATS_POINTS = 180;
-let statsHist = { cpu: [], gpu: [], vramTotal: [], vramApp: [], net: [] };
+let statsHist = { cpuTotal: [], cpuApp: [], gpu: [], vramTotal: [], vramApp: [], net: [] };
 function stripIconPrefix(s, fallback) {
   const cleaned = String(s || "").replace(/^[^\p{L}\p{N}]+/u, "").trim();
   return cleaned || fallback;
@@ -1405,7 +1415,8 @@ el("gridModal").addEventListener("click", e => { if (e.target === el("gridModal"
 /* System Statistics Modal */
 function resetStatsHistory() {
   statsHist = {
-    cpu: new Array(STATS_POINTS).fill(0),
+    cpuTotal: new Array(STATS_POINTS).fill(0),
+    cpuApp: new Array(STATS_POINTS).fill(0),
     gpu: new Array(STATS_POINTS).fill(0),
     vramTotal: new Array(STATS_POINTS).fill(0),
     vramApp: new Array(STATS_POINTS).fill(0),
@@ -1473,7 +1484,8 @@ function renderStatsCharts(vramCap) {
   {
     const { ctx, w, h } = prepCanvas(el("cpuChart"));
     drawChartGrid(ctx, w, h);
-    drawSeries(ctx, w, h, statsHist.cpu, 100, "#00ff66", "rgba(0,255,102,0.34)", "rgba(0,255,102,0.03)");
+    drawSeries(ctx, w, h, statsHist.cpuTotal, 100, "#ff9f1c", "rgba(255,159,28,0.22)", "rgba(255,159,28,0.02)");
+    drawSeries(ctx, w, h, statsHist.cpuApp, 100, "#00ff66", "rgba(0,255,102,0.34)", "rgba(0,255,102,0.03)");
   }
   {
     const { ctx, w, h } = prepCanvas(el("gpuChart"));
@@ -1518,7 +1530,8 @@ async function refreshStats() {
     const r = await fetch(location.origin + "/api/stats", { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
     const s = await r.json();
-    pushStat(statsHist.cpu, s.cpu);
+    pushStat(statsHist.cpuTotal, s.totalCpu);
+    pushStat(statsHist.cpuApp, s.cpu);
     pushStat(statsHist.gpu, s.gpu);
     pushStat(statsHist.vramTotal, s.totalVram);
     pushStat(statsHist.vramApp, s.vram);
@@ -1535,7 +1548,9 @@ async function refreshStats() {
       gpuNamePill.style.display = "none";
     }
 
-    el("statCpuLabel").textContent = (labels.statsCpu || "CPU: ") + Number(s.cpu || 0).toFixed(1) + "%";
+    el("statCpuLabel").textContent = labels.statsCpu || "CPU:";
+    el("statCpuTotalVal").textContent = (labels.statsTotal || "Total") + ": " + Number(s.totalCpu || 0).toFixed(1) + "%";
+    el("statCpuAppVal").textContent = "KVision: " + Number(s.cpu || 0).toFixed(1) + "%";
     el("statGpuLabel").textContent = (labels.statsGpu || "GPU: ") + Number(s.gpu || 0).toFixed(1) + "%";
     el("statVramLabel").textContent = labels.statsVram || "VRAM: ";
     const cap = Number(s.vramCapacity || 0);

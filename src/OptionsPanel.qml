@@ -900,6 +900,7 @@ FocusScope {
                             bold: true
                         }
                         horizontalAlignment: Text.AlignHCenter
+                        wrapMode: Text.Wrap
                         Layout.fillWidth: true
                     }
 
