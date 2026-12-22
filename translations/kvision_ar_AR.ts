@@ -123,6 +123,26 @@
             <source>LNG_00925</source>
             <translation>المجموع</translation>
         </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>فك تشفير فيديو الأجهزة الاختيارية (GPU) مع عناصر تحكم عامة لكل تخطيط (افتراضي/GPU/CPU)، وعناصر تحكم نافذة مساعدة، وحدود فتحة GPU المتزامنة المشتركة، والرجوع التلقائي لوحدة المعالجة المركزية، وشارات فك التشفير التفصيلية، ومخطط استخدام VRAM ثنائي الخط.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>مفتاح جودة البث المباشر العالمي (تلقائي / رئيسي / فرعي) لجميع الكاميرات المضبوطة على الوضع التلقائي.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>جهاز تحكم عن بعد للويب HTTPS LAN مدمج (معطل افتراضيًا) مع أقسام منفصلة للنافذة الرئيسية وكل نافذة مساعدة، ومعاينة ملء الشاشة لكل نافذة ومعاينة الشبكة المباشرة مع التقاط الإطار عند الطلب، وأدوات التحكم في فك التشفير لكل تخطيط، ومخططات إحصائيات النظام، ومربعات اختيار التراكب/قائمة السياق، وتصدير/استيراد التكوين.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>علامات التبويب المخصصة لفك التشفير والجودة والتحكم عن بعد في الإعدادات، بالإضافة إلى خيار قناة التحديث المخصصة المحمية.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>تتجمد/تتعطل واجهة مستخدم سطح المكتب الثابتة عند تغيير اللغة، وتعارض مثيل واحد لإعادة التشغيل عن بُعد، واستمرار حجم النافذة عبر ملء الشاشة/تعظيم التحولات.</translation>
+        </message>
     </context>
     <context>
         <name>AuxiliaryWindow</name>
@@ -3119,7 +3139,19 @@
             <source>LNG_00841</source>
             <translation>السماح بفك تشفير GPU في النوافذ المساعدة</translation>
         </message>
-    <message><source>LNG_00942</source><translation>النافذة الرئيسية</translation></message><message><source>LNG_00943</source><translation>واضح</translation></message></context>
+        <message>
+            <source>LNG_00942</source>
+            <translation>النافذة الرئيسية</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>واضح</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>فك تشفير الفيديو لكل تخطيط</translation>
+        </message>
+    </context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -6074,6 +6106,26 @@
         <message>
             <source>LNG_00924</source>
             <translation>مسارات شهادة TLS المخصصة الاختيارية</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>فك تشفير فيديو الأجهزة الاختيارية (GPU) مع عناصر تحكم عامة لكل تخطيط (افتراضي/GPU/CPU)، وعناصر تحكم نافذة مساعدة، وحدود فتحة GPU المتزامنة المشتركة، والرجوع التلقائي لوحدة المعالجة المركزية، وشارات فك التشفير التفصيلية، ومخطط استخدام VRAM ثنائي الخط.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>مفتاح جودة البث المباشر العالمي (تلقائي / رئيسي / فرعي) لجميع الكاميرات المضبوطة على الوضع التلقائي.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>جهاز تحكم عن بعد للويب HTTPS LAN مدمج (معطل افتراضيًا) مع أقسام منفصلة للنافذة الرئيسية وكل نافذة مساعدة، ومعاينة ملء الشاشة لكل نافذة ومعاينة الشبكة المباشرة مع التقاط الإطار عند الطلب، وأدوات التحكم في فك التشفير لكل تخطيط، ومخططات إحصائيات النظام، ومربعات اختيار التراكب/قائمة السياق، وتصدير/استيراد التكوين.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>علامات التبويب المخصصة لفك التشفير والجودة والتحكم عن بعد في الإعدادات، بالإضافة إلى خيار قناة التحديث المخصصة المحمية.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>تتجمد/تتعطل واجهة مستخدم سطح المكتب الثابتة عند تغيير اللغة، وتعارض مثيل واحد لإعادة التشغيل عن بُعد، واستمرار حجم النافذة عبر ملء الشاشة/تعظيم التحولات.</translation>
         </message>
     </context>
     <context>

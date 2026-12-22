@@ -2,6 +2,47 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.3.0-beta.1] - 2026-12-22
+
+> [!NOTE]
+> **This is a Beta pre-release of KVision VMS 3.3.0.** It is intended for testing before the final 3.3.0 release and does not replace the stable **3.2.0** release. Both **hardware (GPU) video decoding** and the **Web Remote Control panel** are strictly **opt-in and turned off by default**, so upgrading will never unexpectedly change your existing setup or open any network ports.
+
+### New Features & Improvements
+
+* **Optional Hardware (GPU) Video Decoding**: Take advantage of your graphics card to lower processor usage when viewing multiple cameras, designed with safety in mind so dense camera walls stay stable:
+  * **Always opt-in**: After updating, KVision continues to use software (CPU) decoding exactly as before until you explicitly enable GPU acceleration.
+  * **Fine-grained control**: Turn GPU decoding on globally (*CPU / Auto (GPU)*), override it independently for each saved layout (*Default / GPU / CPU*) in *Views*, *Layout & Grid Tools*, or the web panel, and decide separately whether auxiliary windows on extra monitors are allowed to use the GPU.
+  * **Shared GPU slot limit across all windows**: Set a maximum number of simultaneous camera streams allowed to use hardware decoding. That limit is shared across the main window and every open auxiliary window, preventing accidental graphics memory overload on multi-monitor stations.
+  * **Full-screen priority & graceful fallback**: Opening a camera in full screen gives it priority for hardware decoding. Before GPU decoding is ever activated—including in portable AppImage and Flatpak builds—KVision tests your graphics driver safely in the background and automatically falls back to CPU decoding if a driver or stream encounters problems.
+  * **Clear visibility into what's running**: Each viewport badge now distinguishes between **GPU** and **CPU** decoding, an optional **Show decoding details** checkbox reveals the active driver and estimated graphics memory per camera, and the *System Statistics* panel now features a **dual-line VRAM chart** comparing total GPU memory usage against what KVision itself uses.
+
+* **Global Live Stream Quality Switch**: Quickly switch every camera set to *Auto* mode between **Auto**, **Main stream** (highest quality), and **Sub-stream** (lower bandwidth and load) directly from Settings or the web remote panel. Cameras you have manually pinned to a specific stream keep their individual choice.
+
+* **Built-in Web Remote Control for Your Local Network (HTTPS)**: Manage a running KVision monitoring station comfortably from a phone, tablet, or another computer on the same local network—no extra software required:
+  * **Private & secure by default**: Disabled until you turn it on, restricted strictly to local/private networks, protected by a username and password, and served over **HTTPS** out of the box with an automatically generated certificate (with options to switch to HTTP or provide your own certificate).
+  * **Dedicated section for every open window**: Control the **Main window** and each open **Auxiliary window** individually. Every window gets its own card showing its active layout and live GPU stream count, one-click layout switching (plus *Clear* on auxiliary windows), its own independent **Full Screen** toggle, and its own **Live Grid Preview**.
+  * **Lightweight Live Grid Preview & optional snapshots**: Open a live visual overview of any window's camera grid without continuously streaming heavy video to your browser—tiles show live status, frame rate, bitrate, stream type, and GPU/CPU decoding info. When you want to check the actual picture, click **Capture frames to view** to grab a fresh snapshot on demand.
+  * **Dedicated per-layout GPU / Default / CPU section**: Set which layouts should prefer GPU decoding, stick to CPU, or follow the global default from a clean, dedicated section in the web panel with clear three-way switches.
+  * **Live System Statistics in your browser**: Monitor CPU, GPU, dual-line VRAM, RAM, network throughput, and active GPU slots in real time with smooth rolling charts.
+  * **Quick display & menu checkboxes**: Toggle the top bar, camera info badges, stream status badges, detailed decoding badges, hover controls, and right-click context menu entries (including the master switch) using familiar checkboxes that mirror the desktop Settings window.
+  * **Remote configuration backup & maintenance**: Export your current configuration file, upload a saved configuration with an optional automatic restart, check for KVision updates with live status feedback and clickable download links, and restart KVision remotely when needed.
+
+* **Reorganized Settings & Custom Update Channel**:
+  * Split the new capabilities into dedicated **Decoding & Quality** and **Remote Control** tabs in *Settings*, matching the margins and visual style of the rest of the app.
+  * Added clear help popups explaining how GPU decoding works and its trade-offs, sleek dark `+ / −` numeric steppers, clickable local-network URLs in the Remote Control panel, and a protected **Custom update channel** option in both desktop Settings and the web panel.
+
+### Fixes & Polish
+
+* **Fixed desktop freezes and crashes when changing languages**: Switching the interface language no longer locks up or crashes the application (including on Wayland and when *Settings* or changelog views are open).
+* **Fixed remote restart conflict**: Restarting KVision from the web remote panel now waits for the current instance to close cleanly instead of showing an "already running" warning.
+* **Fixed auxiliary window GPU startup timing**: Auxiliary windows now reliably detect and enable GPU decoding on startup when allowed, even if the global decoding mode is left on CPU and only a specific layout is set to GPU.
+* **Improved window size persistence**: Maximizing, minimizing, or toggling full screen no longer overwrites the saved normal window dimensions, and deprecated binding warnings during startup/resize have been removed.
+* **Complete translations & interface polish**: Updated all 23 supported languages with full context synchronization, added the KVision favicon and header logo to the web panel, replaced the default browser file input with a styled file picker, and converted web panel overlay and menu toggles to clean checkboxes.
+
+### Thanks
+
+* Thanks to **cloudit24/KVision** for the initial inspiration behind automatic hardware decoding, global stream switching, and LAN remote control.
+
 ## [3.2.0] - 2026-12-21
 
 ### New Features & Improvements

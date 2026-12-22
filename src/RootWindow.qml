@@ -753,6 +753,7 @@ ApplicationWindow {
                     auxNoLayout: qsTr("LNG_00941"),
                     mainWindowLabel: qsTr("LNG_00942"),
                     clearLayout: qsTr("LNG_00943"),
+                    layoutDecodingSection: qsTr("LNG_00944"),
                     modeDefault: qsTr("LNG_00856"),
                     modeGpu: qsTr("LNG_00857"),
                     modeCpu: qsTr("LNG_00858"),

@@ -123,6 +123,26 @@
             <source>LNG_00925</source>
             <translation>Toplam</translation>
         </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Genel, düzen başına (Varsayılan/GPU/CPU) ve yardımcı pencere kontrolleriyle isteğe bağlı donanım (GPU) video kod çözme, paylaşılan eşzamanlı GPU yuvası sınırları, otomatik CPU geri dönüşü, ayrıntılı kod çözme işaretleri ve çift hatlı VRAM kullanım tablosu.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Otomatik moda ayarlanmış tüm kameralar için küresel canlı yayın kalitesi anahtarı (Otomatik / Ana / Alt).</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Ana pencere ve her yardımcı pencere için ayrı bölümlere sahip yerleşik HTTPS LAN Web Uzaktan Kumandası (varsayılan olarak devre dışıdır), isteğe bağlı çerçeve yakalamayla pencere başına tam ekran ve canlı kılavuz önizlemesi, düzen başına kod çözme kontrolleri, sistem istatistik grafikleri, yer paylaşımı/bağlam menüsü onay kutuları ve yapılandırma dışa/içe aktarma.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Ayarlar'da Özel Kod Çözme ve Kalite ve Uzaktan Kontrol sekmeleri ve ayrıca korumalı özel güncelleme kanalı seçeneği.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Dil değişikliği, uzaktan yeniden başlatma tek örnek çakışması ve tam ekran/en üst düzeye çıkarma geçişlerinde pencere boyutunun kalıcı olması nedeniyle masaüstü kullanıcı arayüzünün donması/çökmesi düzeltildi.</translation>
+        </message>
     </context>
     <context>
         <name>AuxiliaryWindow</name>
@@ -3119,7 +3139,19 @@
             <source>LNG_00841</source>
             <translation>Yardımcı pencerelerde GPU kod çözmeye izin ver</translation>
         </message>
-    <message><source>LNG_00942</source><translation>Ana pencere</translation></message><message><source>LNG_00943</source><translation>Temizlemek</translation></message></context>
+        <message>
+            <source>LNG_00942</source>
+            <translation>Ana pencere</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>Temizlemek</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>Düzen başına video kod çözme</translation>
+        </message>
+    </context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -6074,6 +6106,26 @@ Dahili güvenlik korumaları (3 katman):
         <message>
             <source>LNG_00924</source>
             <translation>İsteğe bağlı özel TLS sertifika yolları</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Genel, düzen başına (Varsayılan/GPU/CPU) ve yardımcı pencere kontrolleriyle isteğe bağlı donanım (GPU) video kod çözme, paylaşılan eşzamanlı GPU yuvası sınırları, otomatik CPU geri dönüşü, ayrıntılı kod çözme işaretleri ve çift hatlı VRAM kullanım tablosu.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Otomatik moda ayarlanmış tüm kameralar için küresel canlı yayın kalitesi anahtarı (Otomatik / Ana / Alt).</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Ana pencere ve her yardımcı pencere için ayrı bölümlere sahip yerleşik HTTPS LAN Web Uzaktan Kumandası (varsayılan olarak devre dışıdır), isteğe bağlı çerçeve yakalamayla pencere başına tam ekran ve canlı kılavuz önizlemesi, düzen başına kod çözme kontrolleri, sistem istatistik grafikleri, yer paylaşımı/bağlam menüsü onay kutuları ve yapılandırma dışa/içe aktarma.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Ayarlar'da Özel Kod Çözme ve Kalite ve Uzaktan Kontrol sekmeleri ve ayrıca korumalı özel güncelleme kanalı seçeneği.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Dil değişikliği, uzaktan yeniden başlatma tek örnek çakışması ve tam ekran/en üst düzeye çıkarma geçişlerinde pencere boyutunun kalıcı olması nedeniyle masaüstü kullanıcı arayüzünün donması/çökmesi düzeltildi.</translation>
         </message>
     </context>
     <context>

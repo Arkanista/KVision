@@ -123,6 +123,26 @@
             <source>LNG_00925</source>
             <translation>Total</translation>
         </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Decodificação de vídeo de hardware (GPU) opcional com controles globais, por layout (Padrão/GPU/CPU) e de janela auxiliar, limites de slot de GPU simultâneos compartilhados, fallback automático de CPU, emblemas de decodificação detalhados e um gráfico de uso de VRAM de linha dupla.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Chave global de qualidade de transmissão ao vivo (Auto/Principal/Sub) para todas as câmeras configuradas no modo Automático.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Controle remoto HTTPS LAN Web integrado (desativado por padrão) com seções separadas para a janela principal e cada janela auxiliar, tela cheia por janela e visualização de grade ao vivo com captura de quadros sob demanda, controles de decodificação por layout, gráficos de estatísticas do sistema, caixas de seleção de sobreposição/menu de contexto e exportação/importação de configuração.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Guias dedicadas de decodificação e qualidade e controle remoto em configurações, além de uma opção de canal de atualização personalizado protegido.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Corrigidos congelamentos/travamentos da UI da área de trabalho na mudança de idioma, conflito de instância única de reinicialização remota e persistência do tamanho da janela em transições de tela cheia/maximização.</translation>
+        </message>
     </context>
     <context>
         <name>AuxiliaryWindow</name>
@@ -3119,7 +3139,19 @@
             <source>LNG_00841</source>
             <translation>Permitir decodificação de GPU em janelas auxiliares</translation>
         </message>
-    <message><source>LNG_00942</source><translation>Janela principal</translation></message><message><source>LNG_00943</source><translation>Claro</translation></message></context>
+        <message>
+            <source>LNG_00942</source>
+            <translation>Janela principal</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>Claro</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>Decodificação de vídeo por layout</translation>
+        </message>
+    </context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -6074,6 +6106,26 @@ Proteções de segurança integradas (3 camadas):
         <message>
             <source>LNG_00924</source>
             <translation>Caminhos de certificado TLS personalizados opcionais</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Decodificação de vídeo de hardware (GPU) opcional com controles globais, por layout (Padrão/GPU/CPU) e de janela auxiliar, limites de slot de GPU simultâneos compartilhados, fallback automático de CPU, emblemas de decodificação detalhados e um gráfico de uso de VRAM de linha dupla.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Chave global de qualidade de transmissão ao vivo (Auto/Principal/Sub) para todas as câmeras configuradas no modo Automático.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Controle remoto HTTPS LAN Web integrado (desativado por padrão) com seções separadas para a janela principal e cada janela auxiliar, tela cheia por janela e visualização de grade ao vivo com captura de quadros sob demanda, controles de decodificação por layout, gráficos de estatísticas do sistema, caixas de seleção de sobreposição/menu de contexto e exportação/importação de configuração.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Guias dedicadas de decodificação e qualidade e controle remoto em configurações, além de uma opção de canal de atualização personalizado protegido.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Corrigidos congelamentos/travamentos da UI da área de trabalho na mudança de idioma, conflito de instância única de reinicialização remota e persistência do tamanho da janela em transições de tela cheia/maximização.</translation>
         </message>
     </context>
     <context>

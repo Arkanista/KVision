@@ -90,6 +90,18 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="3.3.0-beta.1" date="2026-12-22" type="development">
+      <description>
+        <p>Beta preview introducing optional hardware (GPU) video decoding, a global live stream quality switch, and a built-in HTTPS LAN Web Remote Control panel.</p>
+        <ul>
+          <li>Added opt-in GPU video decoding globally, per layout (Default, GPU, CPU), and for auxiliary windows with shared concurrent GPU slot limits, automatic CPU fallback, detailed decoding badges, and a dual-line VRAM chart</li>
+          <li>Added a global live stream quality switch (Auto, Main, Sub) for cameras set to Auto mode</li>
+          <li>Added a disabled-by-default HTTPS LAN Web Remote Control panel with separate sections per window, per-window fullscreen and live grid preview with on-demand frame capture, per-layout decoding controls, live system statistics charts, overlay and context-menu checkboxes, and config export/import</li>
+          <li>Added dedicated Decoding &amp; Quality and Remote Control tabs in Settings plus a protected custom update channel option</li>
+          <li>Fixed desktop UI freezes on language change, remote restart conflicts, auxiliary GPU startup timing, and window size persistence</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.2.0" date="2026-12-21">
       <description>
         <ul>

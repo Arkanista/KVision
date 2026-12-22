@@ -123,6 +123,26 @@
             <source>LNG_00925</source>
             <translation>Total</translation>
         </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Valgfri hardware (GPU) videoafkodning med global, per-layout (Standard/GPU/CPU) og hjælpevinduekontroller, delte samtidige GPU-slotgrænser, automatisk CPU-tilbagefald, detaljerede afkodningsbadges og et dual-line VRAM-brugsdiagram.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Global livestreamkvalitetskontakt (Auto / Main / Sub) for alle kameraer indstillet til Auto-tilstand.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Indbygget HTTPS LAN-webfjernbetjening (deaktiveret som standard) med separate sektioner til hovedvinduet og hvert hjælpevindue, pr-vindue fuldskærms- og live grid-forhåndsvisning med on-demand frame capture, per-layout afkodningskontroller, systemstatistikdiagrammer, overlay/kontekstmenu afkrydsningsfelter og konfiguration af eksport/import.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Dedikeret afkodning og kvalitet og fjernbetjeningsfaner i Indstillinger, plus en beskyttet brugerdefineret opdateringskanal.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Fixet desktop-brugergrænseflade fryser/nedbrud ved sprogændring, fjerngenstart af enkeltforekomstkonflikt og vedvarende vinduesstørrelse på tværs af fuldskærms-/maksimeringsovergange.</translation>
+        </message>
     </context>
     <context>
         <name>AuxiliaryWindow</name>
@@ -3119,7 +3139,19 @@
             <source>LNG_00841</source>
             <translation>Tillad GPU-afkodning i hjælpevinduer</translation>
         </message>
-    <message><source>LNG_00942</source><translation>Hovedvindue</translation></message><message><source>LNG_00943</source><translation>Klar</translation></message></context>
+        <message>
+            <source>LNG_00942</source>
+            <translation>Hovedvindue</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>Klar</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>Videoafkodning pr. layout</translation>
+        </message>
+    </context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -6074,6 +6106,26 @@ Indbygget sikkerhedsbeskyttelse (3 lag):
         <message>
             <source>LNG_00924</source>
             <translation>Valgfri tilpassede TLS-certifikatstier</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Valgfri hardware (GPU) videoafkodning med global, per-layout (Standard/GPU/CPU) og hjælpevinduekontroller, delte samtidige GPU-slotgrænser, automatisk CPU-tilbagefald, detaljerede afkodningsbadges og et dual-line VRAM-brugsdiagram.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Global livestreamkvalitetskontakt (Auto / Main / Sub) for alle kameraer indstillet til Auto-tilstand.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Indbygget HTTPS LAN-webfjernbetjening (deaktiveret som standard) med separate sektioner til hovedvinduet og hvert hjælpevindue, pr-vindue fuldskærms- og live grid-forhåndsvisning med on-demand frame capture, per-layout afkodningskontroller, systemstatistikdiagrammer, overlay/kontekstmenu afkrydsningsfelter og konfiguration af eksport/import.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Dedikeret afkodning og kvalitet og fjernbetjeningsfaner i Indstillinger, plus en beskyttet brugerdefineret opdateringskanal.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Fixet desktop-brugergrænseflade fryser/nedbrud ved sprogændring, fjerngenstart af enkeltforekomstkonflikt og vedvarende vinduesstørrelse på tværs af fuldskærms-/maksimeringsovergange.</translation>
         </message>
     </context>
     <context>

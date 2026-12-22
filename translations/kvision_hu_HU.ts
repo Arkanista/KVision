@@ -123,6 +123,26 @@
             <source>LNG_00925</source>
             <translation>Teljes</translation>
         </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Opcionális hardveres (GPU) videódekódolás globális, elrendezésenkénti (alapértelmezett/GPU/CPU) és kiegészítő ablakvezérlőkkel, megosztott egyidejű GPU-helykorlátokkal, automatikus CPU-visszaállítással, részletes dekódolási jelvényekkel és kétsoros VRAM-használati diagrammal.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Globális élő közvetítés minőségi kapcsolója (Automatikus / Fő / Sub) az összes Auto módban lévő kamerához.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Beépített HTTPS LAN webes távirányító (alapértelmezés szerint letiltva), külön szakaszokkal a főablak és az egyes kiegészítő ablakok számára, ablakonkénti teljes képernyős és élő rács előnézeti igény szerinti keretrögzítéssel, elrendezésenkénti dekódolási vezérlőkkel, rendszerstatisztikai diagramokkal, átfedő/környezeti menü jelölőnégyzetekkel és konfigurációk exportálásával/importálásával.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Dedikált Dekódolás és minőség és Távirányító lapok a Beállításokban, valamint egy védett egyéni frissítési csatorna opció.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Javítva az asztali felhasználói felület lefagyása/összeomlása a nyelvváltáskor, a távoli újraindítás egypéldányos ütközése és az ablakméret megmaradása a teljes képernyős/maximális átmenetek során.</translation>
+        </message>
     </context>
     <context>
         <name>AuxiliaryWindow</name>
@@ -3119,7 +3139,19 @@
             <source>LNG_00841</source>
             <translation>GPU-dekódolás engedélyezése a kiegészítő ablakokban</translation>
         </message>
-    <message><source>LNG_00942</source><translation>Fő ablak</translation></message><message><source>LNG_00943</source><translation>Világos</translation></message></context>
+        <message>
+            <source>LNG_00942</source>
+            <translation>Fő ablak</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>Világos</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>Videó dekódolás elrendezésenként</translation>
+        </message>
+    </context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -6074,6 +6106,26 @@ Beépített biztonsági védelem (3 rétegű):
         <message>
             <source>LNG_00924</source>
             <translation>Választható egyéni TLS-tanúsítvány-útvonalak</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Opcionális hardveres (GPU) videódekódolás globális, elrendezésenkénti (alapértelmezett/GPU/CPU) és kiegészítő ablakvezérlőkkel, megosztott egyidejű GPU-helykorlátokkal, automatikus CPU-visszaállítással, részletes dekódolási jelvényekkel és kétsoros VRAM-használati diagrammal.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Globális élő közvetítés minőségi kapcsolója (Automatikus / Fő / Sub) az összes Auto módban lévő kamerához.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Beépített HTTPS LAN webes távirányító (alapértelmezés szerint letiltva), külön szakaszokkal a főablak és az egyes kiegészítő ablakok számára, ablakonkénti teljes képernyős és élő rács előnézeti igény szerinti keretrögzítéssel, elrendezésenkénti dekódolási vezérlőkkel, rendszerstatisztikai diagramokkal, átfedő/környezeti menü jelölőnégyzetekkel és konfigurációk exportálásával/importálásával.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Dedikált Dekódolás és minőség és Távirányító lapok a Beállításokban, valamint egy védett egyéni frissítési csatorna opció.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Javítva az asztali felhasználói felület lefagyása/összeomlása a nyelvváltáskor, a távoli újraindítás egypéldányos ütközése és az ablakméret megmaradása a teljes képernyős/maximális átmenetek során.</translation>
         </message>
     </context>
     <context>

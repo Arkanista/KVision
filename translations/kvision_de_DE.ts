@@ -123,6 +123,26 @@
             <source>LNG_00925</source>
             <translation>Gesamt</translation>
         </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Optionale Hardware-Videodekodierung (GPU) mit globaler, Layout-spezifischer (Standard/GPU/CPU) und zusätzlicher Fenstersteuerung, gemeinsamen Grenzwerten für gleichzeitige GPU-Steckplätze, automatischem CPU-Fallback, detaillierten Dekodierungsausweisen und einem zweizeiligen VRAM-Nutzungsdiagramm.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Globaler Livestream-Qualitätsschalter (Auto / Main / Sub) für alle Kameras, die auf den Auto-Modus eingestellt sind.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Integrierte HTTPS-LAN-Web-Fernsteuerung (standardmäßig deaktiviert) mit separaten Abschnitten für das Hauptfenster und jedes Hilfsfenster, Vollbild- und Live-Rastervorschau pro Fenster mit On-Demand-Frame-Erfassung, Decodierungssteuerungen pro Layout, Systemstatistikdiagrammen, Kontrollkästchen für Overlay/Kontextmenü und Konfigurationsexport/-import.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Dedizierte Registerkarten „Dekodierung &amp; Qualität“ und „Fernsteuerung“ in den Einstellungen sowie eine geschützte benutzerdefinierte Update-Kanal-Option.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Ein Problem mit dem Einfrieren/Abstürzen der Desktop-Benutzeroberfläche bei Sprachwechsel, dem Remote-Neustart bei Einzelinstanzkonflikten und der Beibehaltung der Fenstergröße bei Vollbild-/Maximierungsübergängen wurde behoben.</translation>
+        </message>
     </context>
     <context>
         <name>AuxiliaryWindow</name>
@@ -3119,7 +3139,19 @@
             <source>LNG_00841</source>
             <translation>GPU-Dekodierung in Hilfsfenstern zulassen</translation>
         </message>
-    <message><source>LNG_00942</source><translation>Hauptfenster</translation></message><message><source>LNG_00943</source><translation>Klar</translation></message></context>
+        <message>
+            <source>LNG_00942</source>
+            <translation>Hauptfenster</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>Klar</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>Videodekodierung pro Layout</translation>
+        </message>
+    </context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -6074,6 +6106,26 @@ Integrierter Sicherheitsschutz (3 Schichten):
         <message>
             <source>LNG_00924</source>
             <translation>Optionale benutzerdefinierte TLS-Zertifikatpfade</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Optionale Hardware-Videodekodierung (GPU) mit globaler, Layout-spezifischer (Standard/GPU/CPU) und zusätzlicher Fenstersteuerung, gemeinsamen Grenzwerten für gleichzeitige GPU-Steckplätze, automatischem CPU-Fallback, detaillierten Dekodierungsausweisen und einem zweizeiligen VRAM-Nutzungsdiagramm.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Globaler Livestream-Qualitätsschalter (Auto / Main / Sub) für alle Kameras, die auf den Auto-Modus eingestellt sind.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Integrierte HTTPS-LAN-Web-Fernsteuerung (standardmäßig deaktiviert) mit separaten Abschnitten für das Hauptfenster und jedes Hilfsfenster, Vollbild- und Live-Rastervorschau pro Fenster mit On-Demand-Frame-Erfassung, Decodierungssteuerungen pro Layout, Systemstatistikdiagrammen, Kontrollkästchen für Overlay/Kontextmenü und Konfigurationsexport/-import.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Dedizierte Registerkarten „Dekodierung &amp; Qualität“ und „Fernsteuerung“ in den Einstellungen sowie eine geschützte benutzerdefinierte Update-Kanal-Option.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Ein Problem mit dem Einfrieren/Abstürzen der Desktop-Benutzeroberfläche bei Sprachwechsel, dem Remote-Neustart bei Einzelinstanzkonflikten und der Beibehaltung der Fenstergröße bei Vollbild-/Maximierungsübergängen wurde behoben.</translation>
         </message>
     </context>
     <context>

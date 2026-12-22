@@ -123,6 +123,26 @@
             <source>LNG_00925</source>
             <translation>Total</translation>
         </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Décodage vidéo matériel (GPU) en option avec commandes de fenêtre globales, par mise en page (par défaut/GPU/CPU) et auxiliaires, limites d'emplacements GPU simultanés partagés, repli automatique du processeur, badges de décodage détaillés et tableau d'utilisation de la VRAM à deux lignes.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Commutateur global de qualité du flux en direct (Auto / Principal / Sub) pour toutes les caméras réglées en mode Auto.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Contrôle à distance Web HTTPS LAN intégré (désactivé par défaut) avec sections séparées pour la fenêtre principale et chaque fenêtre auxiliaire, aperçu plein écran et grille en direct par fenêtre avec capture d'image à la demande, commandes de décodage par mise en page, graphiques de statistiques système, cases à cocher de superposition/menu contextuel et exportation/importation de configuration.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Onglets dédiés Décodage, Qualité et Contrôle à distance dans Paramètres, ainsi qu'une option de canal de mise à jour personnalisé protégé.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Correction du blocage/plantage de l'interface utilisateur du bureau lors du changement de langue, du conflit de redémarrage à distance avec une seule instance et de la persistance de la taille de la fenêtre lors des transitions plein écran/agrandissement.</translation>
+        </message>
     </context>
     <context>
         <name>AuxiliaryWindow</name>
@@ -3119,7 +3139,19 @@
             <source>LNG_00841</source>
             <translation>Autoriser le décodage GPU dans les fenêtres auxiliaires</translation>
         </message>
-    <message><source>LNG_00942</source><translation>Fenêtre principale</translation></message><message><source>LNG_00943</source><translation>Clair</translation></message></context>
+        <message>
+            <source>LNG_00942</source>
+            <translation>Fenêtre principale</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>Clair</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>Décodage vidéo par mise en page</translation>
+        </message>
+    </context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -6074,6 +6106,26 @@ Protections de sécurité intégrées (3 couches) :
         <message>
             <source>LNG_00924</source>
             <translation>Chemins de certificat TLS personnalisés facultatifs</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Décodage vidéo matériel (GPU) en option avec commandes de fenêtre globales, par mise en page (par défaut/GPU/CPU) et auxiliaires, limites d'emplacements GPU simultanés partagés, repli automatique du processeur, badges de décodage détaillés et tableau d'utilisation de la VRAM à deux lignes.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Commutateur global de qualité du flux en direct (Auto / Principal / Sub) pour toutes les caméras réglées en mode Auto.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Contrôle à distance Web HTTPS LAN intégré (désactivé par défaut) avec sections séparées pour la fenêtre principale et chaque fenêtre auxiliaire, aperçu plein écran et grille en direct par fenêtre avec capture d'image à la demande, commandes de décodage par mise en page, graphiques de statistiques système, cases à cocher de superposition/menu contextuel et exportation/importation de configuration.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Onglets dédiés Décodage, Qualité et Contrôle à distance dans Paramètres, ainsi qu'une option de canal de mise à jour personnalisé protégé.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Correction du blocage/plantage de l'interface utilisateur du bureau lors du changement de langue, du conflit de redémarrage à distance avec une seule instance et de la persistance de la taille de la fenêtre lors des transitions plein écran/agrandissement.</translation>
         </message>
     </context>
     <context>

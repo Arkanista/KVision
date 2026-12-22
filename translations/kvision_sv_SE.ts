@@ -123,6 +123,26 @@
             <source>LNG_00925</source>
             <translation>Total</translation>
         </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Valfri hårdvara (GPU) videoavkodning med global, per-layout (Standard/GPU/CPU) och extra fönsterkontroller, delade samtidiga GPU-platsgränser, automatisk CPU-återgång, detaljerade avkodningsmärken och ett VRAM-användningsdiagram med dubbla linjer.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Global livestream-kvalitetsomkopplare (Auto / Main / Sub) för alla kameror inställda på Auto-läge.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Inbyggd HTTPS LAN-webbfjärrkontroll (inaktiverad som standard) med separata sektioner för huvudfönstret och varje extra fönster, helskärms- och liverutnätsförhandsvisning per fönster med ramfångst på begäran, avkodningskontroller per layout, systemstatistikdiagram, kryssrutor för överlagring/kontextmeny och export/import för konfigurering.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Dedikerade flikar för avkodning och kvalitet och fjärrkontroll i Inställningar, plus ett skyddat alternativ för anpassad uppdateringskanal.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Fixat skrivbordsgränssnitt fryser/kraschar vid språkändring, fjärrstart av en instanskonflikt och fönsterstorleksbeständighet över helskärms-/maximeringsövergångar.</translation>
+        </message>
     </context>
     <context>
         <name>AuxiliaryWindow</name>
@@ -3119,7 +3139,19 @@
             <source>LNG_00841</source>
             <translation>Tillåt GPU-avkodning i extra fönster</translation>
         </message>
-    <message><source>LNG_00942</source><translation>Huvudfönster</translation></message><message><source>LNG_00943</source><translation>Rensa</translation></message></context>
+        <message>
+            <source>LNG_00942</source>
+            <translation>Huvudfönster</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>Rensa</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>Videoavkodning per layout</translation>
+        </message>
+    </context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -6074,6 +6106,26 @@ Inbyggda säkerhetsskydd (3 lager):
         <message>
             <source>LNG_00924</source>
             <translation>Valfria anpassade TLS-certifikatsökvägar</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Valfri hårdvara (GPU) videoavkodning med global, per-layout (Standard/GPU/CPU) och extra fönsterkontroller, delade samtidiga GPU-platsgränser, automatisk CPU-återgång, detaljerade avkodningsmärken och ett VRAM-användningsdiagram med dubbla linjer.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Global livestream-kvalitetsomkopplare (Auto / Main / Sub) för alla kameror inställda på Auto-läge.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Inbyggd HTTPS LAN-webbfjärrkontroll (inaktiverad som standard) med separata sektioner för huvudfönstret och varje extra fönster, helskärms- och liverutnätsförhandsvisning per fönster med ramfångst på begäran, avkodningskontroller per layout, systemstatistikdiagram, kryssrutor för överlagring/kontextmeny och export/import för konfigurering.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Dedikerade flikar för avkodning och kvalitet och fjärrkontroll i Inställningar, plus ett skyddat alternativ för anpassad uppdateringskanal.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Fixat skrivbordsgränssnitt fryser/kraschar vid språkändring, fjärrstart av en instanskonflikt och fönsterstorleksbeständighet över helskärms-/maximeringsövergångar.</translation>
         </message>
     </context>
     <context>

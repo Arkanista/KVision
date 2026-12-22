@@ -123,6 +123,26 @@
             <source>LNG_00925</source>
             <translation>Celkom</translation>
         </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Voliteľné hardvérové ​​dekódovanie videa (GPU) s globálnym, pre jednotlivé rozloženie (predvolené/GPU/CPU) a pomocnými ovládacími prvkami okien, zdieľané limity súbežných slotov GPU, automatický núdzový režim CPU, podrobné odznaky dekódovania a dvojriadkový graf využitia VRAM.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Globálny prepínač kvality živého vysielania (Auto / Main / Sub) pre všetky kamery nastavený na automatický režim.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Vstavané webové diaľkové ovládanie HTTPS LAN (v predvolenom nastavení vypnuté) so samostatnými sekciami pre hlavné okno a každé pomocné okno, náhľad na celú obrazovku a živú mriežku pre jednotlivé okná so snímaním snímok na požiadanie, ovládacie prvky dekódovania podľa rozloženia, tabuľky systémových štatistík, začiarkavacie políčka prekrytia/kontextovej ponuky a export/import konfigurácie.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Vyhradené karty Dekódovanie a kvalita a Diaľkové ovládanie v Nastaveniach, plus možnosť chráneného kanála vlastnej aktualizácie.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Opravené zamrznutie/zrútenie používateľského rozhrania pracovnej plochy pri zmene jazyka, konflikt pri vzdialenom reštarte v jednej inštancii a pretrvávanie veľkosti okna pri prechodoch na celú obrazovku/maximalizáciu.</translation>
+        </message>
     </context>
     <context>
         <name>AuxiliaryWindow</name>
@@ -3119,7 +3139,19 @@
             <source>LNG_00841</source>
             <translation>Povoliť dekódovanie GPU v pomocných oknách</translation>
         </message>
-    <message><source>LNG_00942</source><translation>Hlavné okno</translation></message><message><source>LNG_00943</source><translation>Jasné</translation></message></context>
+        <message>
+            <source>LNG_00942</source>
+            <translation>Hlavné okno</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>Jasné</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>Dekódovanie videa podľa rozloženia</translation>
+        </message>
+    </context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -6074,6 +6106,26 @@ Zabudované bezpečnostné ochrany (3 vrstvy):
         <message>
             <source>LNG_00924</source>
             <translation>Voliteľné vlastné cesty certifikátu TLS</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Voliteľné hardvérové ​​dekódovanie videa (GPU) s globálnym, pre jednotlivé rozloženie (predvolené/GPU/CPU) a pomocnými ovládacími prvkami okien, zdieľané limity súbežných slotov GPU, automatický núdzový režim CPU, podrobné odznaky dekódovania a dvojriadkový graf využitia VRAM.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Globálny prepínač kvality živého vysielania (Auto / Main / Sub) pre všetky kamery nastavený na automatický režim.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Vstavané webové diaľkové ovládanie HTTPS LAN (v predvolenom nastavení vypnuté) so samostatnými sekciami pre hlavné okno a každé pomocné okno, náhľad na celú obrazovku a živú mriežku pre jednotlivé okná so snímaním snímok na požiadanie, ovládacie prvky dekódovania podľa rozloženia, tabuľky systémových štatistík, začiarkavacie políčka prekrytia/kontextovej ponuky a export/import konfigurácie.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Vyhradené karty Dekódovanie a kvalita a Diaľkové ovládanie v Nastaveniach, plus možnosť chráneného kanála vlastnej aktualizácie.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Opravené zamrznutie/zrútenie používateľského rozhrania pracovnej plochy pri zmene jazyka, konflikt pri vzdialenom reštarte v jednej inštancii a pretrvávanie veľkosti okna pri prechodoch na celú obrazovku/maximalizáciu.</translation>
         </message>
     </context>
     <context>

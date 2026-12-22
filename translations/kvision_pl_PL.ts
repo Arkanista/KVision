@@ -127,6 +127,26 @@
             <source>LNG_00925</source>
             <translation>Całość</translation>
         </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Opcjonalne sprzętowe dekodowanie wideo (GPU) z ustawieniami globalnymi, per układ (Domyślne/GPU/CPU) i dla okien pomocniczych, współdzielonym limitem slotów GPU, automatycznym powrotem na CPU, szczegółowymi plakietkami dekodowania oraz wykresem zużycia VRAM.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Globalny przełącznik jakości strumienia na żywo (Auto / Główny / Pomocniczy) dla wszystkich kamer w trybie Auto.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Wbudowany panel zdalnego zarządzania w sieci LAN przez HTTPS (domyślnie wyłączony) z osobnymi sekcjami dla okna głównego i okien pomocniczych, pełnym ekranem i podglądem siatki per okno (z przechwytywaniem klatek), sterowaniem dekodowaniem układów, wykresami statystyk, checkboxami nakładek/menu podręcznego oraz eksportem/importem konfiguracji.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Osobne podzakładki Dekodowanie i jakość oraz Zarządzanie zdalne w Ustawieniach oraz chroniona opcja własnego kanału aktualizacji.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Naprawiono zawieszanie/crash GUI przy zmianie języka, konflikt ponownego uruchomienia z panelu webowego oraz zapamiętywanie rozmiaru okna po pełnym ekranie i maksymalizacji.</translation>
+        </message>
     </context>
     <context>
         <name>AuxiliaryWindow</name>
@@ -3177,7 +3197,19 @@
             <source>LNG_00841</source>
             <translation>Zezwalaj na dekodowanie GPU w oknach pomocniczych</translation>
         </message>
-    <message><source>LNG_00942</source><translation>Okno główne</translation></message><message><source>LNG_00943</source><translation>Wyczyść</translation></message></context>
+        <message>
+            <source>LNG_00942</source>
+            <translation>Okno główne</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>Wyczyść</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>Dekodowanie wideo dla układów</translation>
+        </message>
+    </context>
     <context>
         <name>SettingsDialog</name>
         <message>
@@ -6263,6 +6295,26 @@ Wbudowane 3 warstwy ochrony:
         <message>
             <source>LNG_00924</source>
             <translation>Opcjonalne ścieżki do własnego certyfikatu TLS</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Opcjonalne sprzętowe dekodowanie wideo (GPU) z ustawieniami globalnymi, per układ (Domyślne/GPU/CPU) i dla okien pomocniczych, współdzielonym limitem slotów GPU, automatycznym powrotem na CPU, szczegółowymi plakietkami dekodowania oraz wykresem zużycia VRAM.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Globalny przełącznik jakości strumienia na żywo (Auto / Główny / Pomocniczy) dla wszystkich kamer w trybie Auto.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Wbudowany panel zdalnego zarządzania w sieci LAN przez HTTPS (domyślnie wyłączony) z osobnymi sekcjami dla okna głównego i okien pomocniczych, pełnym ekranem i podglądem siatki per okno (z przechwytywaniem klatek), sterowaniem dekodowaniem układów, wykresami statystyk, checkboxami nakładek/menu podręcznego oraz eksportem/importem konfiguracji.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Osobne podzakładki Dekodowanie i jakość oraz Zarządzanie zdalne w Ustawieniach oraz chroniona opcja własnego kanału aktualizacji.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Naprawiono zawieszanie/crash GUI przy zmianie języka, konflikt ponownego uruchomienia z panelu webowego oraz zapamiętywanie rozmiaru okna po pełnym ekranie i maksymalizacji.</translation>
         </message>
     </context>
     <context>

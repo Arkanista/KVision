@@ -123,6 +123,26 @@
             <source>LNG_00925</source>
             <translation>Total</translation>
         </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Valgfri maskinvare (GPU) videodekoding med global, per-layout (Standard/GPU/CPU) og ekstra vinduskontroller, delte samtidige GPU-sporgrenser, automatisk CPU-reservering, detaljerte dekodingsmerker og et VRAM-bruksdiagram med to linjer.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Global direktestrømkvalitetsbryter (Auto / Main / Sub) for alle kameraer satt til Auto-modus.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Innebygd HTTPS LAN-nettfjernkontroll (deaktivert som standard) med separate seksjoner for hovedvinduet og hvert tilleggsvindu, forhåndsvisning per vindu i fullskjerm og live rutenett med rammefangst på forespørsel, dekodingskontroller per layout, systemstatistikkdiagrammer, avmerkingsbokser for overlegg/kontekstmeny og konfig eksport/import.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Dedikerte kategorier for dekoding og kvalitet og fjernkontroll i Innstillinger, pluss et beskyttet tilpasset oppdateringskanalalternativ.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Fast skrivebordsgrensesnitt fryser/krasjer ved språkendring, ekstern omstart av enkeltforekomstkonflikter og vedvarende vindusstørrelse på tvers av fullskjerms-/maksimeringsoverganger.</translation>
+        </message>
     </context>
     <context>
         <name>AuxiliaryWindow</name>
@@ -3119,7 +3139,19 @@
             <source>LNG_00841</source>
             <translation>Tillat GPU-dekoding i tilleggsvinduer</translation>
         </message>
-    <message><source>LNG_00942</source><translation>Hovedvindu</translation></message><message><source>LNG_00943</source><translation>Klar</translation></message></context>
+        <message>
+            <source>LNG_00942</source>
+            <translation>Hovedvindu</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>Klar</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>Videodekoding per layout</translation>
+        </message>
+    </context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -6074,6 +6106,26 @@ Innebygd sikkerhetsbeskyttelse (3 lag):
         <message>
             <source>LNG_00924</source>
             <translation>Valgfrie tilpassede TLS-sertifikatbaner</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Valgfri maskinvare (GPU) videodekoding med global, per-layout (Standard/GPU/CPU) og ekstra vinduskontroller, delte samtidige GPU-sporgrenser, automatisk CPU-reservering, detaljerte dekodingsmerker og et VRAM-bruksdiagram med to linjer.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Global direktestrømkvalitetsbryter (Auto / Main / Sub) for alle kameraer satt til Auto-modus.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Innebygd HTTPS LAN-nettfjernkontroll (deaktivert som standard) med separate seksjoner for hovedvinduet og hvert tilleggsvindu, forhåndsvisning per vindu i fullskjerm og live rutenett med rammefangst på forespørsel, dekodingskontroller per layout, systemstatistikkdiagrammer, avmerkingsbokser for overlegg/kontekstmeny og konfig eksport/import.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Dedikerte kategorier for dekoding og kvalitet og fjernkontroll i Innstillinger, pluss et beskyttet tilpasset oppdateringskanalalternativ.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Fast skrivebordsgrensesnitt fryser/krasjer ved språkendring, ekstern omstart av enkeltforekomstkonflikter og vedvarende vindusstørrelse på tvers av fullskjerms-/maksimeringsoverganger.</translation>
         </message>
     </context>
     <context>

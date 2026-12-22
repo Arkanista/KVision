@@ -123,6 +123,26 @@
             <source>LNG_00925</source>
             <translation>Totaal</translation>
         </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Optionele hardware (GPU) videodecodering met globale, per-layout (standaard/GPU/CPU) en hulpvensterbedieningen, gedeelde gelijktijdige GPU-slotlimieten, automatische CPU-fallback, gedetailleerde decoderingsbadges en een VRAM-gebruiksgrafiek met twee regels.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Globale livestreamkwaliteitsschakelaar (Auto / Main / Sub) voor alle camera's die zijn ingesteld op Auto-modus.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Ingebouwde HTTPS LAN Web Remote Control (standaard uitgeschakeld) met afzonderlijke secties voor het hoofdvenster en elk hulpvenster, volledig scherm per venster en live rastervoorbeeld met on-demand frame-opname, decoderingsbedieningen per lay-out, diagrammen met systeemstatistieken, selectievakjes voor overlay/contextmenu en configuratie-export/-import.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Speciale tabbladen Decodering &amp; Kwaliteit en Afstandsbediening in Instellingen, plus een beveiligde aangepaste updatekanaaloptie.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Probleem opgelost dat de gebruikersinterface van het bureaublad vastloopt/crasht bij taalverandering, conflicten bij herstarten op afstand in één exemplaar en persistentie van de venstergrootte op volledig scherm/maximale overgangen.</translation>
+        </message>
     </context>
     <context>
         <name>AuxiliaryWindow</name>
@@ -3119,7 +3139,19 @@
             <source>LNG_00841</source>
             <translation>Laat GPU-decodering toe in hulpvensters</translation>
         </message>
-    <message><source>LNG_00942</source><translation>Hoofdvenster</translation></message><message><source>LNG_00943</source><translation>Duidelijk</translation></message></context>
+        <message>
+            <source>LNG_00942</source>
+            <translation>Hoofdvenster</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>Duidelijk</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>Videodecodering per lay-out</translation>
+        </message>
+    </context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -6074,6 +6106,26 @@ Ingebouwde veiligheidsbeschermingen (3 lagen):
         <message>
             <source>LNG_00924</source>
             <translation>Optionele aangepaste TLS-certificaatpaden</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Optionele hardware (GPU) videodecodering met globale, per-layout (standaard/GPU/CPU) en hulpvensterbedieningen, gedeelde gelijktijdige GPU-slotlimieten, automatische CPU-fallback, gedetailleerde decoderingsbadges en een VRAM-gebruiksgrafiek met twee regels.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Globale livestreamkwaliteitsschakelaar (Auto / Main / Sub) voor alle camera's die zijn ingesteld op Auto-modus.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Ingebouwde HTTPS LAN Web Remote Control (standaard uitgeschakeld) met afzonderlijke secties voor het hoofdvenster en elk hulpvenster, volledig scherm per venster en live rastervoorbeeld met on-demand frame-opname, decoderingsbedieningen per lay-out, diagrammen met systeemstatistieken, selectievakjes voor overlay/contextmenu en configuratie-export/-import.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Speciale tabbladen Decodering &amp; Kwaliteit en Afstandsbediening in Instellingen, plus een beveiligde aangepaste updatekanaaloptie.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Probleem opgelost dat de gebruikersinterface van het bureaublad vastloopt/crasht bij taalverandering, conflicten bij herstarten op afstand in één exemplaar en persistentie van de venstergrootte op volledig scherm/maximale overgangen.</translation>
         </message>
     </context>
     <context>

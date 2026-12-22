@@ -114,6 +114,26 @@
             <source>LNG_00925</source>
             <translation>Total</translation>
         </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Optional hardware (GPU) video decoding with global, per-layout (Default/GPU/CPU), and auxiliary window controls, shared concurrent GPU slot limits, automatic CPU fallback, detailed decoding badges, and a dual-line VRAM usage chart.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Global live stream quality switch (Auto / Main / Sub) for all cameras set to Auto mode.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Built-in HTTPS LAN Web Remote Control (disabled by default) with separate sections for the main window and each auxiliary window, per-window fullscreen and live grid preview with on-demand frame capture, per-layout decoding controls, system statistics charts, overlay/context-menu checkboxes, and config export/import.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Dedicated Decoding &amp; Quality and Remote Control tabs in Settings, plus a protected custom update channel option.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Fixed desktop UI freezes/crashes on language change, remote restart single-instance conflict, and window size persistence across fullscreen/maximize transitions.</translation>
+        </message>
     </context>
     <context>
         <name>AuxiliaryWindow</name>
@@ -2263,7 +2283,19 @@
             <source>LNG_00841</source>
             <translation>Allow GPU decoding in auxiliary windows</translation>
         </message>
-    <message><source>LNG_00942</source><translation>Main window</translation></message><message><source>LNG_00943</source><translation>Clear</translation></message></context>
+        <message>
+            <source>LNG_00942</source>
+            <translation>Main window</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>Clear</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>Video decoding per layout</translation>
+        </message>
+    </context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -4551,6 +4583,26 @@ Built-in safety protections (3 layers):
         <message>
             <source>LNG_00924</source>
             <translation>Optional custom TLS certificate paths</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Optional hardware (GPU) video decoding with global, per-layout (Default/GPU/CPU), and auxiliary window controls, shared concurrent GPU slot limits, automatic CPU fallback, detailed decoding badges, and a dual-line VRAM usage chart.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Global live stream quality switch (Auto / Main / Sub) for all cameras set to Auto mode.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Built-in HTTPS LAN Web Remote Control (disabled by default) with separate sections for the main window and each auxiliary window, per-window fullscreen and live grid preview with on-demand frame capture, per-layout decoding controls, system statistics charts, overlay/context-menu checkboxes, and config export/import.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Dedicated Decoding &amp; Quality and Remote Control tabs in Settings, plus a protected custom update channel option.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Fixed desktop UI freezes/crashes on language change, remote restart single-instance conflict, and window size persistence across fullscreen/maximize transitions.</translation>
         </message>
     </context>
     <context>

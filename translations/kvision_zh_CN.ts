@@ -123,6 +123,26 @@
             <source>LNG_00925</source>
             <translation>全部的</translation>
         </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>可选硬件 (GPU) 视频解码，具有全局、按布局（默认/GPU/CPU）和辅助窗口控制、共享并发 GPU 插槽限制、自动 CPU 回退、详细解码标记和双线 VRAM 使用图表。</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>所有设置为自动模式的摄像机的全局直播质量开关（自动/主/子）。</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>内置 HTTPS LAN Web 远程控制（默认情况下禁用），主窗口和每个辅助窗口具有单独的部分、每个窗口全屏和实时网格预览以及按需帧捕获、每个布局解码控件、系统统计图表、覆盖/上下文菜单复选框以及配置导出/导入。</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>设置中的专用解码和质量以及远程控制选项卡，以及受保护的自定义更新通道选项。</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>修复了桌面 UI 在语言更改时冻结/崩溃、远程重启单实例冲突以及全屏/最大化转换时窗口大小持续存在的问题。</translation>
+        </message>
     </context>
     <context>
         <name>AuxiliaryWindow</name>
@@ -3119,7 +3139,19 @@
             <source>LNG_00841</source>
             <translation>允许在辅助窗口中进行 GPU 解码</translation>
         </message>
-    <message><source>LNG_00942</source><translation>主窗口</translation></message><message><source>LNG_00943</source><translation>清除</translation></message></context>
+        <message>
+            <source>LNG_00942</source>
+            <translation>主窗口</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>清除</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>每个布局的视频解码</translation>
+        </message>
+    </context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -6074,6 +6106,26 @@
         <message>
             <source>LNG_00924</source>
             <translation>可选的自定义 TLS 证书路径</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>可选硬件 (GPU) 视频解码，具有全局、按布局（默认/GPU/CPU）和辅助窗口控制、共享并发 GPU 插槽限制、自动 CPU 回退、详细解码标记和双线 VRAM 使用图表。</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>所有设置为自动模式的摄像机的全局直播质量开关（自动/主/子）。</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>内置 HTTPS LAN Web 远程控制（默认情况下禁用），主窗口和每个辅助窗口具有单独的部分、每个窗口全屏和实时网格预览以及按需帧捕获、每个布局解码控件、系统统计图表、覆盖/上下文菜单复选框以及配置导出/导入。</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>设置中的专用解码和质量以及远程控制选项卡，以及受保护的自定义更新通道选项。</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>修复了桌面 UI 在语言更改时冻结/崩溃、远程重启单实例冲突以及全屏/最大化转换时窗口大小持续存在的问题。</translation>
         </message>
     </context>
     <context>

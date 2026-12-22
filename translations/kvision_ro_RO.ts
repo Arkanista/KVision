@@ -123,6 +123,26 @@
             <source>LNG_00925</source>
             <translation>Total</translation>
         </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Decodare video hardware opțională (GPU) cu comenzi globale, per-aspect (implicit/GPU/CPU) și ferestre auxiliare, limite partajate de sloturi GPU simultane, fallback automat al procesorului, insigne detaliate de decodare și o diagramă de utilizare a VRAM-ului cu două linii.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Comutator global pentru calitatea fluxului live (Auto / Principal / Sub) pentru toate camerele setate pe modul Auto.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Control de la distanță web HTTPS LAN încorporat (dezactivat implicit) cu secțiuni separate pentru fereastra principală și fiecare fereastră auxiliară, ecran complet pe fereastră și previzualizare grilă live cu captură de cadre la cerere, controale de decodare per layout, diagrame cu statistici de sistem, casete de selectare suprapuse/meniu contextual și export/import configurație.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>File dedicate Decodare și calitate și Control de la distanță în Setări, plus o opțiune de canal de actualizare personalizat protejat.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>S-au remediat blocarea/blocarea interfeței de utilizare pentru desktop la schimbarea limbii, conflictul de repornire de la distanță într-o singură instanță și persistența dimensiunii ferestrei pe ecran complet/tranziții de maximizare.</translation>
+        </message>
     </context>
     <context>
         <name>AuxiliaryWindow</name>
@@ -3119,7 +3139,19 @@
             <source>LNG_00841</source>
             <translation>Permite decodarea GPU în ferestre auxiliare</translation>
         </message>
-    <message><source>LNG_00942</source><translation>Fereastra principală</translation></message><message><source>LNG_00943</source><translation>Clar</translation></message></context>
+        <message>
+            <source>LNG_00942</source>
+            <translation>Fereastra principală</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>Clar</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>Decodare video pe aspect</translation>
+        </message>
+    </context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -6074,6 +6106,26 @@ Protecții de siguranță încorporate (3 straturi):
         <message>
             <source>LNG_00924</source>
             <translation>Căi opționale personalizate pentru certificate TLS</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Decodare video hardware opțională (GPU) cu comenzi globale, per-aspect (implicit/GPU/CPU) și ferestre auxiliare, limite partajate de sloturi GPU simultane, fallback automat al procesorului, insigne detaliate de decodare și o diagramă de utilizare a VRAM-ului cu două linii.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Comutator global pentru calitatea fluxului live (Auto / Principal / Sub) pentru toate camerele setate pe modul Auto.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Control de la distanță web HTTPS LAN încorporat (dezactivat implicit) cu secțiuni separate pentru fereastra principală și fiecare fereastră auxiliară, ecran complet pe fereastră și previzualizare grilă live cu captură de cadre la cerere, controale de decodare per layout, diagrame cu statistici de sistem, casete de selectare suprapuse/meniu contextual și export/import configurație.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>File dedicate Decodare și calitate și Control de la distanță în Setări, plus o opțiune de canal de actualizare personalizat protejat.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>S-au remediat blocarea/blocarea interfeței de utilizare pentru desktop la schimbarea limbii, conflictul de repornire de la distanță într-o singură instanță și persistența dimensiunii ferestrei pe ecran complet/tranziții de maximizare.</translation>
         </message>
     </context>
     <context>

@@ -525,6 +525,64 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .dec-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .dec-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 8px 10px;
+    background: #10161d;
+    border: 1px solid #22303c;
+    border-radius: 6px;
+  }
+  .dec-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 180px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .dec-label .dec-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dec-seg {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: 0 0 auto;
+  }
+  .dec-seg button {
+    min-height: 28px;
+    padding: 3px 10px;
+    font-size: 11px;
+    border-radius: 5px;
+  }
+  .dec-seg button.active-def {
+    background: #0f2230;
+    border-color: #38bdf8;
+    color: #38bdf8;
+  }
+  .dec-seg button.active-gpu {
+    background: #102819;
+    border-color: #22c55e;
+    color: #22c55e;
+  }
+  .dec-seg button.active-cpu {
+    background: #1a2027;
+    border-color: #94a3b8;
+    color: #e2e8f0;
+  }
   .layout-main .layout-name {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -587,8 +645,7 @@
       </div>
     </div>
     <div class="header-actions">
-      <button type="button" class="primary" id="openGridBtn" data-l="gridPreview">Live grid preview</button>
-      <button type="button" id="openStatsBtn">System statistics</button>
+      <button type="button" class="primary" id="openStatsBtn">System statistics</button>
     </div>
   </div>
 
@@ -605,7 +662,7 @@
         <button type="button" class="primary" id="mainGridBtn" data-l="gridPreview">Live grid preview</button>
       </div>
     </div>
-    <div class="row" id="layouts"></div>
+    <div class="row aux-layouts" id="layouts"></div>
   </fieldset>
 
   <div id="auxSections"></div>
@@ -629,6 +686,11 @@
       <input type="checkbox" id="allowGpuAuxChk">
       <span data-l="allowGpuInAux">Allow GPU decoding in auxiliary windows</span>
     </label>
+  </fieldset>
+
+  <fieldset>
+    <legend data-l="layoutDecodingSection">Video decoding per layout</legend>
+    <div class="dec-list" id="layoutDecodingList"></div>
   </fieldset>
 
   <fieldset>
@@ -1108,25 +1170,46 @@ function render(s) {
   mainFsBtn.setAttribute("aria-pressed", !!s.fullScreen);
   mainFsBtn.onclick = () => send("fullscreen", s.fullScreen ? "off" : "on");
 
-  el("layouts").replaceChildren(...(s.layouts || []).map(l => {
-    const wrap = document.createElement("div");
-    wrap.className = "layout-item";
-    const mainBtn = mkBtn(l.name, l.index === s.currentLayout, () => send("layout", l.index), "layout-main", l.badgeColor || "#00f5d4");
-    const nameSpan = mainBtn.querySelector("span:last-child");
-    if (nameSpan) nameSpan.className = "layout-name";
-    const mode = l.videoDecodingMode || "";
-    const modeBtn = document.createElement("button");
-    modeBtn.type = "button";
-    modeBtn.className = "mode-pill " + (mode === "gpu" ? "gpu" : (mode === "cpu" ? "cpu" : "def"));
-    modeBtn.innerHTML = modeIconSvg(mode) + "<span>" + (mode === "cpu" ? "CPU" : "GPU") + "</span>";
-    modeBtn.title = mode === "gpu" ? (labels.modeGpu || "GPU") : (mode === "cpu" ? (labels.modeCpu || "CPU") : (labels.modeDefault || "Default"));
-    modeBtn.onclick = () => {
-      const next = mode === "" ? "gpu" : (mode === "gpu" ? "cpu" : "");
-      send("layout-decoding", l.index + ":" + next);
-    };
-    wrap.appendChild(mainBtn);
-    wrap.appendChild(modeBtn);
-    return wrap;
+  el("layouts").replaceChildren(...(s.layouts || []).map(l =>
+    mkBtn(l.name, l.index === s.currentLayout, () => send("layout", l.index), "aux-layout-btn", l.badgeColor || "#00f5d4")
+  ));
+
+  el("layoutDecodingList").replaceChildren(...(s.layouts || []).map(l => {
+    const item = document.createElement("div");
+    item.className = "dec-item";
+
+    const lbl = document.createElement("div");
+    lbl.className = "dec-label";
+    const dot = document.createElement("span");
+    dot.className = "dot";
+    dot.style.background = l.badgeColor || "#00f5d4";
+    lbl.appendChild(dot);
+    const nameSpan = document.createElement("span");
+    nameSpan.className = "dec-name";
+    nameSpan.textContent = l.name;
+    lbl.appendChild(nameSpan);
+    item.appendChild(lbl);
+
+    const seg = document.createElement("div");
+    seg.className = "dec-seg";
+    const curMode = l.videoDecodingMode || "";
+    const opts = [
+      ["", labels.modeDefault || "Default", "active-def"],
+      ["gpu", labels.modeGpu || "GPU", "active-gpu"],
+      ["cpu", labels.modeCpu || "CPU", "active-cpu"]
+    ];
+    for (const [m, text, cls] of opts) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = text;
+      const isActive = (curMode === m);
+      if (isActive) b.className = cls;
+      b.setAttribute("aria-pressed", isActive);
+      b.onclick = () => send("layout-decoding", l.index + ":" + m);
+      seg.appendChild(b);
+    }
+    item.appendChild(seg);
+    return item;
   }));
 
   const auxList = Array.isArray(s.auxiliaryWindows) ? s.auxiliaryWindows : [];
@@ -1313,7 +1396,6 @@ async function captureGridFrames() {
     btn.textContent = labels.captureFrames || "Capture frames to view";
   }
 }
-el("openGridBtn").addEventListener("click", () => openGridModal(0));
 el("mainGridBtn").addEventListener("click", () => openGridModal(0));
 el("closeGridBtn").addEventListener("click", closeGridModal);
 el("captureFramesBtn").addEventListener("click", captureGridFrames);

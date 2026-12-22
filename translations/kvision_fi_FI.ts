@@ -123,6 +123,26 @@
             <source>LNG_00925</source>
             <translation>Kokonais</translation>
         </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Valinnainen laitteisto (GPU) -videon dekoodaus globaaleilla, asettelukohtaisilla (oletus/GPU/CPU) ja apuikkunasäätimillä, jaetuilla samanaikaisten GPU-paikkojen rajoituksilla, automaattisella prosessorilla, yksityiskohtaisella dekoodausmerkillä ja kaksirivisellä VRAM-käyttökaaviolla.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Globaali suoratoiston laadun kytkin (Auto / Main / Sub) kaikille kameroille, jotka on asetettu automaattiseen tilaan.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Sisäänrakennettu HTTPS LAN -verkkokaukosäädin (oletusarvoisesti pois käytöstä), jossa on erilliset osiot pääikkunalle ja jokaiselle lisäikkunalle, ikkunakohtainen koko näyttö ja live-ruudukon esikatselu, jossa on tarvittaessa kehysten kaappaus, asettelukohtaiset dekoodausohjaimet, järjestelmän tilastokaaviot, peittokuva/kontekstivalikon valintaruudut ja asetusten vienti/tuonti.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Dekoodaus- ja laatu- ja Kaukosäädin-välilehdet asetuksissa sekä suojattu mukautettu päivityskanavavaihtoehto.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Korjattu työpöydän käyttöliittymä jumiutuu/kaatuu kielen vaihdon yhteydessä, etäkäynnistyksen yksittäistapauksen ristiriita ja ikkunan koon pysyvyys koko näytön/maksimoinnin aikana.</translation>
+        </message>
     </context>
     <context>
         <name>AuxiliaryWindow</name>
@@ -3119,7 +3139,19 @@
             <source>LNG_00841</source>
             <translation>Salli GPU-dekoodaus lisäikkunoissa</translation>
         </message>
-    <message><source>LNG_00942</source><translation>Pääikkuna</translation></message><message><source>LNG_00943</source><translation>Selkeä</translation></message></context>
+        <message>
+            <source>LNG_00942</source>
+            <translation>Pääikkuna</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>Selkeä</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>Videon dekoodaus asettelun mukaan</translation>
+        </message>
+    </context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -6074,6 +6106,26 @@ Sisäänrakennetut turvasuojat (3 kerrosta):
         <message>
             <source>LNG_00924</source>
             <translation>Valinnaiset mukautetut TLS-varmennepolut</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Valinnainen laitteisto (GPU) -videon dekoodaus globaaleilla, asettelukohtaisilla (oletus/GPU/CPU) ja apuikkunasäätimillä, jaetuilla samanaikaisten GPU-paikkojen rajoituksilla, automaattisella prosessorilla, yksityiskohtaisella dekoodausmerkillä ja kaksirivisellä VRAM-käyttökaaviolla.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Globaali suoratoiston laadun kytkin (Auto / Main / Sub) kaikille kameroille, jotka on asetettu automaattiseen tilaan.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Sisäänrakennettu HTTPS LAN -verkkokaukosäädin (oletusarvoisesti pois käytöstä), jossa on erilliset osiot pääikkunalle ja jokaiselle lisäikkunalle, ikkunakohtainen koko näyttö ja live-ruudukon esikatselu, jossa on tarvittaessa kehysten kaappaus, asettelukohtaiset dekoodausohjaimet, järjestelmän tilastokaaviot, peittokuva/kontekstivalikon valintaruudut ja asetusten vienti/tuonti.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Dekoodaus- ja laatu- ja Kaukosäädin-välilehdet asetuksissa sekä suojattu mukautettu päivityskanavavaihtoehto.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Korjattu työpöydän käyttöliittymä jumiutuu/kaatuu kielen vaihdon yhteydessä, etäkäynnistyksen yksittäistapauksen ristiriita ja ikkunan koon pysyvyys koko näytön/maksimoinnin aikana.</translation>
         </message>
     </context>
     <context>

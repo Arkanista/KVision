@@ -89,6 +89,7 @@ jobs:
         with:
           tag_name: ${{ github.ref_name }}
           name: KVision VMS ${{ github.ref_name }}
+          prerelease: ${{ contains(github.ref_name, '-') }}
           body_path: release-notes.md
           fail_on_unmatched_files: true
           files: |

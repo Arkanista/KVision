@@ -123,6 +123,26 @@
             <source>LNG_00925</source>
             <translation>Totale</translation>
         </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Decodifica video hardware (GPU) opzionale con controlli globali, per layout (predefinito/GPU/CPU) e finestre ausiliarie, limiti di slot GPU simultanei condivisi, fallback automatico della CPU, badge di decodifica dettagliati e un grafico di utilizzo della VRAM a doppia linea.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Selettore globale della qualità del live streaming (Auto/Principale/Sub) per tutte le telecamere impostate sulla modalità Auto.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Controllo remoto Web LAN HTTPS integrato (disabilitato per impostazione predefinita) con sezioni separate per la finestra principale e ciascuna finestra ausiliaria, schermo intero per finestra e anteprima della griglia live con acquisizione di frame su richiesta, controlli di decodifica per layout, grafici delle statistiche di sistema, caselle di controllo del menu di contesto/overlay ed esportazione/importazione di configurazione.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Schede dedicate Decodifica e qualità e Controllo remoto in Impostazioni, oltre a un'opzione di canale di aggiornamento personalizzato protetto.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Risolti i problemi relativi al blocco/arresto anomalo dell'interfaccia utente desktop al cambio di lingua, al conflitto di istanza singola di riavvio remoto e alla persistenza delle dimensioni della finestra durante le transizioni a schermo intero/massimizzazione.</translation>
+        </message>
     </context>
     <context>
         <name>AuxiliaryWindow</name>
@@ -3119,7 +3139,19 @@
             <source>LNG_00841</source>
             <translation>Consenti la decodifica GPU nelle finestre ausiliarie</translation>
         </message>
-    <message><source>LNG_00942</source><translation>Finestra principale</translation></message><message><source>LNG_00943</source><translation>Chiaro</translation></message></context>
+        <message>
+            <source>LNG_00942</source>
+            <translation>Finestra principale</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>Chiaro</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>Decodifica video per layout</translation>
+        </message>
+    </context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -6074,6 +6106,26 @@ Protezioni di sicurezza integrate (3 strati):
         <message>
             <source>LNG_00924</source>
             <translation>Percorsi di certificati TLS personalizzati facoltativi</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Decodifica video hardware (GPU) opzionale con controlli globali, per layout (predefinito/GPU/CPU) e finestre ausiliarie, limiti di slot GPU simultanei condivisi, fallback automatico della CPU, badge di decodifica dettagliati e un grafico di utilizzo della VRAM a doppia linea.</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Selettore globale della qualità del live streaming (Auto/Principale/Sub) per tutte le telecamere impostate sulla modalità Auto.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Controllo remoto Web LAN HTTPS integrato (disabilitato per impostazione predefinita) con sezioni separate per la finestra principale e ciascuna finestra ausiliaria, schermo intero per finestra e anteprima della griglia live con acquisizione di frame su richiesta, controlli di decodifica per layout, grafici delle statistiche di sistema, caselle di controllo del menu di contesto/overlay ed esportazione/importazione di configurazione.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Schede dedicate Decodifica e qualità e Controllo remoto in Impostazioni, oltre a un'opzione di canale di aggiornamento personalizzato protetto.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Risolti i problemi relativi al blocco/arresto anomalo dell'interfaccia utente desktop al cambio di lingua, al conflitto di istanza singola di riavvio remoto e alla persistenza delle dimensioni della finestra durante le transizioni a schermo intero/massimizzazione.</translation>
         </message>
     </context>
     <context>

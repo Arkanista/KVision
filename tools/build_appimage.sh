@@ -65,6 +65,10 @@ VER_MAJ="$(sed -n 's/^set(VER_MAJ \([0-9]*\))/\1/p' CMakeLists.txt | head -n1)"
 VER_MIN="$(sed -n 's/^set(VER_MIN \([0-9]*\))/\1/p' CMakeLists.txt | head -n1)"
 VER_PAT="$(sed -n 's/^set(VER_PAT \([0-9]*\))/\1/p' CMakeLists.txt | head -n1)"
 APP_VERSION="${VER_MAJ}.${VER_MIN}.${VER_PAT}"
+REL_STATUS="$(sed -n 's/^set(REL_STATUS "\([^"]*\)")/\1/p' CMakeLists.txt | head -n1)"
+if [ -n "$REL_STATUS" ]; then
+    APP_VERSION="${APP_VERSION}-${REL_STATUS}"
+fi
 ARCH="$(uname -m)"
 
 BUILD_DIR="${BUILD_DIR:-build-appimage}"
