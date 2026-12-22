@@ -134,6 +134,42 @@ FocusScope {
         };
     }
 
+    function rebalanceGpuSlots() {
+        if (!root.model || !root.effectiveVisible) {
+            return;
+        }
+        VideoDecoding.refreshStats();
+        var active = VideoDecoding.activeHwDecoders;
+        var max = VideoDecoding.maxHwDecoders;
+        var cnt = root.model.count;
+        if (active < max) {
+            var budget = max - active;
+            var scheduled = 0;
+            for (var i = 0; i < cnt && scheduled < budget; ++i) {
+                var item = root.model.get(i);
+                if (!item || item.visible === ViewportsLayoutItem.Hidden) continue;
+                if (String(item.url || "").trim() === "") continue;
+                var p = playerPool.activePlayersMap[i];
+                if (p && p.effectiveHwAccel === "auto" && !p.activeHwDecoding && typeof p.scheduleGpuUpgrade === "function") {
+                    p.scheduleGpuUpgrade(scheduled * 45);
+                    scheduled++;
+                }
+            }
+        } else if (active > max) {
+            var excess = active - max;
+            var dropped = 0;
+            for (var j = cnt - 1; j >= 0 && dropped < excess; --j) {
+                var itemD = root.model.get(j);
+                if (!itemD || itemD.visible === ViewportsLayoutItem.Hidden) continue;
+                var pd = playerPool.activePlayersMap[j];
+                if (pd && pd.activeHwDecoding && !pd.isFullScreen && typeof pd.scheduleGpuDowngrade === "function") {
+                    pd.scheduleGpuDowngrade(dropped * 30);
+                    dropped++;
+                }
+            }
+        }
+    }
+
     function captureGridSnapshots(requestId) {
         if (!root.model || !root.effectiveVisible) {
             RemoteControl.finishGridSnapshots(requestId);

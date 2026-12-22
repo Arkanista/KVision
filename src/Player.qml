@@ -66,11 +66,22 @@ FocusScope {
     Timer {
         id: hwSwitchTimer
         repeat: false
+        property bool forceDowngrade: false
         onTriggered: {
+            var doDowngrade = hwSwitchTimer.forceDowngrade;
+            hwSwitchTimer.forceDowngrade = false;
             root.updateSource();
             var activePlayer = root.activePlayerIndex === 1 ? qmlAvPlayer1 : qmlAvPlayer2;
             var inactivePlayer = root.activePlayerIndex === 1 ? qmlAvPlayer2 : qmlAvPlayer1;
             if (root.activeStreamUrl === "" || staggerStartTimer.running || String(inactivePlayer.source) !== "") {
+                return;
+            }
+            if (doDowngrade) {
+                if (!activePlayer.hwDecoding || root.useSdkLive || root.isDemoViewport || root.isQuickPlayback || root.pausedForArchive
+                    || VideoDecoding.activeHwDecoders <= VideoDecoding.maxHwDecoders) {
+                    return;
+                }
+                root.reload();
                 return;
             }
             var wantHw = (root.effectiveHwAccel === "auto");
@@ -86,6 +97,7 @@ FocusScope {
     onEffectiveHwAccelChanged: {
         if (_lastAppliedHwAccel !== effectiveHwAccel) {
             _lastAppliedHwAccel = effectiveHwAccel;
+            hwSwitchTimer.forceDowngrade = false;
             if (!root.useSdkLive && !root.isDemoViewport && !root.isQuickPlayback && !root.pausedForArchive
                 && root.activeStreamUrl !== "" && (!root.isHikvision || hikPlayerSettings.useRealStreams)) {
                 var wantHw = (root.effectiveHwAccel === "auto");
@@ -104,6 +116,26 @@ FocusScope {
                 hwSwitchTimer.stop();
             }
         }
+    }
+    function scheduleGpuUpgrade(delayMs) {
+        if (root.effectiveHwAccel !== "auto" || root.activeHwDecoding
+            || root.useSdkLive || root.isDemoViewport || root.isQuickPlayback || root.pausedForArchive
+            || root.activeStreamUrl === "" || (root.isHikvision && !hikPlayerSettings.useRealStreams)) {
+            return;
+        }
+        hwSwitchTimer.forceDowngrade = false;
+        hwSwitchTimer.interval = Math.max(0, delayMs);
+        hwSwitchTimer.restart();
+    }
+    function scheduleGpuDowngrade(delayMs) {
+        if (!root.activeHwDecoding
+            || root.useSdkLive || root.isDemoViewport || root.isQuickPlayback || root.pausedForArchive
+            || root.activeStreamUrl === "" || (root.isHikvision && !hikPlayerSettings.useRealStreams)) {
+            return;
+        }
+        hwSwitchTimer.forceDowngrade = true;
+        hwSwitchTimer.interval = Math.max(0, delayMs);
+        hwSwitchTimer.restart();
     }
     readonly property bool activeHwDecoding: {
         if (root.useSdkLive || root.isDemoViewport || root.isQuickPlayback) return false;

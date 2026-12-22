@@ -5,7 +5,7 @@ Configuration uses **`QSettings::IniFormat`** on all platforms:
 * **Windows**: `%APPDATA%\KVision\KVision.ini`
 * **Demo Mode (`--demo`)**: Isolated temporary INI under OS temp dir (`DemoMode::demoConfigPath()`)
 
-*(Schema documented as of **v3.3.0-beta.1** on `feat/gpu-decoding-and-remote`.)*
+*(Schema documented as of **v3.3.0-beta.2** on `feat/gpu-decoding-and-remote`.)*
 
 ---
 
@@ -43,7 +43,7 @@ Configuration uses **`QSettings::IniFormat`** on all platforms:
 | `preventScreenBlanking` | `bool` | `true` | Block screen blanking and screensaver while KVision runs. |
 | `videoDecodingMode` | `string` | `"cpu"` | Global decoding mode: `"cpu"` (default, opt-in) or `"auto"` (GPU). |
 | `maxGpuStreams` | `int` | `8` | Auto-mode layout camera threshold before staying on CPU. |
-| `maxGpuSlots` | `int` | `8` | Hard concurrent GPU decoder slot cap shared across all processes (`1–64`). |
+| `maxGpuSlots` | `int` | `8` | Hard concurrent GPU decoder slot cap shared across all processes (`1–64`). Runtime changes trigger debounced (300 ms) live viewport rebalancing (upgrading waiting CPU cameras up to the limit / VRAM guard, or releasing excess GPU streams). |
 | `allowGpuInAuxiliary` | `bool` | `false` | Allow auxiliary windows on extra monitors to use GPU decoding. |
 | `liveStreamMode` | `string` | `"auto"` | Global stream override for Auto-mode viewports: `"auto"`, `"main"`, or `"sub"`. |
 | `updateChannel` | `string` | `""` | Custom update source (empty = default `Arkanista/KVision`). |

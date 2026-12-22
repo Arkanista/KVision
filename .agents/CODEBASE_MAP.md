@@ -1,6 +1,6 @@
 # KVision Codebase Map & Comprehensive API Reference
 
-This document indexes C++ classes, QML singletons/components, properties, methods, signals, and relationships as of **v3.3.0-beta.1** (`feat/gpu-decoding-and-remote`).
+This document indexes C++ classes, QML singletons/components, properties, methods, signals, and relationships as of **v3.3.0-beta.2** (`feat/gpu-decoding-and-remote`).
 
 ---
 
@@ -34,7 +34,7 @@ This document indexes C++ classes, QML singletons/components, properties, method
 * [`hikvisionsdkopenssl.h`](../src/hikvisionsdkopenssl.h) – Configures private `hik-openssl/` OpenSSL 1.1 library paths via `NET_DVR_SetSDKInitCfg` before `NET_DVR_Init()` on Linux.
 * [`hikvisionsdkutils.h`](../src/hikvisionsdkutils.h) – Shared cross-platform SDK helpers: `hikvisionEnsureSdkInitialized()`, `hikvisionComputeSdkChannel()` (supports >256 channels via `byHighDChanNum`), `hikvisionApplyStreamKey()` (AES-128 `PlayM4_SetSecretKey` with zeroing), and `hikvisionDetectPcmSampleRate()`.
 * [`hcnetsdk_compat.h`](../src/hcnetsdk_compat.h) – Cross-platform header shim for Hikvision HCNetSDK / PlayM4.
-* [`QmlAVHWDevice`](../src/qmlav/src/qmlavhwoutput.h) – Shared HW device pool & cross-process GPU slot tracker (lives in [`src/qmlav/src/qmlavhwoutput.h`](../src/qmlav/src/qmlavhwoutput.h) / [`src/qmlav/src/qmlavhwoutput.cpp`](../src/qmlav/src/qmlavhwoutput.cpp) — there is **no** `qmlavhwdevice.cpp`).
+* [`QmlAVHWDevice`](../src/qmlav/src/qmlavhwoutput.h) – Shared HW device pool, cross-process GPU slot tracker, VRAM/RAM headroom safety guard (200 ms cached + 64 MB in-flight reservation), and 30 s allocation circuit breaker (`canAcquireSlot()`, `reportAllocationFailure()`, `isVramGuardActive()`) — lives in [`src/qmlav/src/qmlavhwoutput.h`](../src/qmlav/src/qmlavhwoutput.h) / [`src/qmlav/src/qmlavhwoutput.cpp`](../src/qmlav/src/qmlavhwoutput.cpp) (there is **no** `qmlavhwdevice.cpp`).
 * [`src/qmlav/`](../src/qmlav/) – FFmpeg-based live/media playback engine (`QmlAVDemuxer`, `QmlAVDecoder`, `QmlAVPlayer`, `QmlAVFrame`, `QmlAVVideoBuffer`, `QmlAVHWOutput`, `QmlAVResampler`, `QmlAVAudioIODevice`, `QmlAVOptions`, `QmlAVThread`).
 * Diagnostic binaries: [`src/diagnose_live.cpp`](../src/diagnose_live.cpp), [`src/diagnose_archive.cpp`](../src/diagnose_archive.cpp), [`src/diagnose_compression.cpp`](../src/diagnose_compression.cpp).
 
@@ -64,8 +64,8 @@ This document indexes C++ classes, QML singletons/components, properties, method
 
 ### [`VideoDecoding`](../src/videodecoding.h) (`CCTV_Viewer.Core`)
 * **Responsibilities**: Manages crash-isolated `--probe-gpu` subprocess probing, detected GPU list, active HW decoder name, and cross-process concurrent GPU slot counts via `QmlAVHWDevice`.
-* **Q_PROPERTY**: `graphicsCards`, `checked`, `checking`, `probeCrashed`, `isSandboxed`, `hardwareDecoder`, `activeHwDecoders`, `maxHwDecoders`.
-* **Key `Q_INVOKABLE` methods**: `check()`, `activity()` (`"gpu"` | `"cpu"` | `"mixed"` | `""`), `refreshStats()`.
+* **Q_PROPERTY**: `graphicsCards`, `checked`, `checking`, `probeCrashed`, `isSandboxed`, `hardwareDecoder`, `activeHwDecoders`, `maxHwDecoders`, `vramGuardActive`.
+* **Key `Q_INVOKABLE` methods**: `check()`, `activity()` (`"gpu"` | `"cpu"` | `"mixed"` | `""`), `refreshStats()`, `canAllocateGpuSlot(priority)`.
 
 ### [`RemoteControl`](../src/remotecontrol.h) (`CCTV_Viewer.Core`)
 * **Responsibilities**: Disabled-by-default LAN-only HTTPS/HTTP web server serving [`src/remote.html`](../src/remote.html) with TLS 1.2+ (auto-generated self-signed or custom cert/key), HTTP Digest auth, private-network-only filtering, IP lockout (5 failures -> 60s), and `QLocalServer`/`QLocalSocket` auxiliary IPC bridge (`kvision-aux-<hash>-<id>`).

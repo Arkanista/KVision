@@ -123,13 +123,25 @@ Resolved per viewport in `Player.qml`:
 [ RootWindow::resolveEffectiveHwAccel(layoutModel, isFullScreen) ]
   - Checks: !probeCrashed, layout != "cpu", (!isAuxiliary || allowGpuInAuxiliary)
   - Respects layout override ("gpu" / "cpu" / "" = global) & maxGpuStreams threshold
+  - Live maxGpuSlots change -> debounced 300ms ViewportsLayout::rebalanceGpuSlots()
+    (upgrades waiting CPU tiles up to budget or downgrades excess non-fullscreen GPU tiles)
+                          |
+                          v
+[ Player.qml hwSwitchTimer (45ms up / 30ms down stagger) ]
+  - Pre-checks VideoDecoding.canAllocateGpuSlot(isFullScreen) BEFORE reload()
+  - Excess tiles stay seamlessly on CPU with zero reconnect/flicker
                           |
                           v
 [ QmlAVVideoDecoder::initVideoDecoder() ]
   - Calls QmlAVHWDevice::tryAcquireSlot(priority) against kvision-hwstate-<hash>.json
-  - Fullscreen priority gets limit + 1; exhausted slots fall back to CPU
-  - Shares single AVHWDeviceContext across streams
-  - On avcodec_open2 failure or 12 consecutive decode errors -> reopenSoftwareCodec()
+  - Checks VRAM/RAM headroom (NVML / DRM sysfs / DXGI / iGPU RAM, 200ms cache)
+    + 64 MB/slot virtual in-flight reservation (2s window)
+  - Checks 30s allocation-failure circuit breaker (soft cap = current active)
+  - Fullscreen priority gets limit + 1; exhausted/guarded slots fall back to CPU
+  - Shares single AVHWDeviceContext across streams; tightens queue to
+    kHwVideoFramesLimit = 3 (extra_hw_frames = 5)
+  - On avcodec_open2 failure or 12 consecutive decode errors ->
+    QmlAVHWDevice::reportAllocationFailure() + reopenSoftwareCodec() (VIDEO_FRAMES_LIMIT = 8)
   - Decoded frames read back via av_hwframe_transfer_data() in qmlavvideobuffer.cpp
 ```
 

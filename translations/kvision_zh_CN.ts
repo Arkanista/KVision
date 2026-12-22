@@ -6127,7 +6127,7 @@
             <source>LNG_00949</source>
             <translation>修复了语言更改时桌面 UI 冻结/崩溃、远程重启单实例冲突、集成 GPU /proc/&lt;pid&gt;/fdinfo 统计信息读取、Web 面板中的默认 NVR 布局命名以及布局和网格工具、设置侧边栏版本换行以及全屏/最大化转换中的窗口大小持久性。</translation>
         </message>
-    <message><source>LNG_00950</source><translation>分配 GPU 插槽（NVML、Linux sysfs、Windows DXGI 和 iGPU RAM）之前自动 VRAM/RAM 安全防护 — 当内存不足时，将剩余摄像机安全地保留在 CPU 上，而不会减慢网格加载速度。</translation></message><message><source>LNG_00951</source><translation>无冻结实时 CPU/GPU 布局切换：无法获得 GPU 插槽的图块会保留在 CPU 上，而无需重新连接或闪烁，而切换图块会在帧之间轻轻交错。</translation></message><message><source>LNG_00952</source><translation>每个 GPU 流的 VRAM 使用量更低（更严格的硬件帧队列）、自动 30 秒分配失败断路器以及“设置”和 Web 远程控制面板中的 VRAM 限制指示器。</translation></message></context>
+    <message><source>LNG_00950</source><translation>分配 GPU 插槽（NVML、Linux sysfs、Windows DXGI 和 iGPU RAM）之前自动 VRAM/RAM 安全防护 — 当内存不足时，将剩余摄像机安全地保留在 CPU 上，而不会减慢网格加载速度。</translation></message><message><source>LNG_00951</source><translation>无冻结实时 CPU/GPU 布局切换和自动插槽重新平衡：没有可用插槽或 VRAM 余量的图块保留在 CPU 上而无需重新连接，而更改 GPU 插槽限制会立即升级等待的 CPU 摄像头或释放多余的 GPU 流。</translation></message><message><source>LNG_00952</source><translation>每个 GPU 流的 VRAM 使用量更低（更严格的硬件帧队列）、自动 30 秒分配失败断路器以及“设置”和 Web 远程控制面板中的 VRAM 限制指示器。</translation></message></context>
     <context>
         <name>SingleInstanceWarning</name>
         <message>

@@ -67,14 +67,15 @@ KVision uses a multi-process model so each monitor gets an independent QML engin
 * **Zero-Latency Realtime Pacing**: For live RTSP (`m_context->clock.realTime = true`), presentation delays are bypassed.
 * **Bounded Queues**:
   * Packet queue limit: `PACKETS_LIMIT = 64`.
-  * Video frame queue limit: `VIDEO_FRAMES_LIMIT = 8`.
+  * Video frame queue limit: `VIDEO_FRAMES_LIMIT = 8` for CPU decoding, tightened to `kHwVideoFramesLimit = 3` (`extra_hw_frames = 5`) for HW live streams to cut VRAM footprint.
   * Audio frame queue limit: `AUDIO_FRAMES_LIMIT = 32`.
   * Dropping overflowing frames (`m_counters.framesDiscarded++`) prevents unbounded RAM growth.
 * **Single Thread per Decoder**: `m_avCodecCtx->thread_count = 1` prevents thread explosion on 16–36 camera walls.
-* **3-Layer Opt-In Hardware (GPU) Decoding Safety** (default: `"cpu"`):
+* **Opt-In Hardware (GPU) Decoding Safety** (default: `"cpu"`):
   1. **Crash-isolated subprocess probe**: `VideoDecoding::check()` spawns `kvision --probe-gpu` with a 5s timeout before GPU decoding is ever activated (protecting native, AppImage, and Flatpak builds). If it crashes or times out, GPU decoding stays disabled for the session.
-  2. **Shared `AVHWDeviceContext` & cross-process slot cap**: `QmlAVHWDevice` opens one HW device per type (`VA-API`/`CUDA` on Linux, `D3D11VA`/`DXVA2` on Windows) and enforces `maxGpuSlots` globally across main + auxiliary processes via `kvision-hwstate-<hash>.json`. Fullscreen viewports get `hwAccelPriority` (`limit + 1`).
-  3. **Automatic CPU fallback & readback**: `QmlAVVideoDecoder` falls back to software decoding on `avcodec_open2` failure or 12 consecutive HW decode errors. Because Qt 5 uses no zero-copy EGL/DMABuf output here, `QmlAVVideoBuffer_GPU::map()` in [`qmlavvideobuffer.cpp`](../src/qmlav/src/qmlavvideobuffer.cpp) transfers decoded frames from VRAM back to RAM (`av_hwframe_transfer_data`) for Qt texture upload.
+  2. **Shared `AVHWDeviceContext`, cross-process slot cap & live rebalancing**: `QmlAVHWDevice` opens one HW device per type (`VA-API`/`CUDA` on Linux, `D3D11VA`/`DXVA2` on Windows) and enforces `maxGpuSlots` globally across main + auxiliary processes via `kvision-hwstate-<hash>.json`. Fullscreen viewports get `hwAccelPriority` (`limit + 1`). Changing `maxGpuSlots` at runtime triggers a debounced (300 ms) `ViewportsLayout::rebalanceGpuSlots()` call that upgrades waiting CPU cameras or releases excess GPU streams (skipping fullscreen tiles).
+  3. **Automatic VRAM/RAM safety guard & circuit breaker**: Before granting a slot, `QmlAVHWDevice` checks real available VRAM (NVIDIA NVML, Linux DRM sysfs, Windows DXGI via dynamic `QLibrary("dxgi")`) — or system RAM on iGPUs (`/proc/meminfo` via `readAll()`, Windows `GlobalMemoryStatusEx`) — cached for 200 ms with a 64 MB/slot virtual in-flight reservation (2 s window) so parallel startup stays fast without oversubscribing VRAM. On `avcodec_open2` failure or 12 consecutive HW decode errors, `reportAllocationFailure()` trips a 30 s circuit breaker (`softMax = active`) and exposes `vramGuardActive` (`VRAM limit` indicator in Settings and Web Remote Control).
+  4. **Freeze-free live switching & readback**: `Player.qml` checks `VideoDecoding.canAllocateGpuSlot()` via `hwSwitchTimer` before calling `reload()`, leaving excess viewports seamlessly on CPU with zero reconnect/flicker while gently staggering switching tiles (`45 ms` upgrade / `30 ms` downgrade). Because Qt 5 uses no zero-copy EGL/DMABuf output here, `QmlAVVideoBuffer_GPU::map()` in [`qmlavvideobuffer.cpp`](../src/qmlav/src/qmlavvideobuffer.cpp) transfers decoded frames from VRAM back to RAM (`av_hwframe_transfer_data`) for Qt texture upload.
 
 ### 3.1b. LAN Web Remote Control ([`RemoteControl`](../src/remotecontrol.h) + [`remote.html`](../src/remote.html))
 * Disabled by default; binds strictly to local/private networks (loopback + RFC1918/ULA) with 5-attempt / 60s IP lockout.

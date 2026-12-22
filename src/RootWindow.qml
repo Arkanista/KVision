@@ -484,6 +484,11 @@ ApplicationWindow {
         property string videoDecodingMode: "cpu" // "cpu" | "auto"
         property int maxGpuStreams: 8            // Auto-mode layout camera threshold
         property int maxGpuSlots: 8              // Hard concurrent GPU decoder slot cap in C++
+        onMaxGpuSlotsChanged: {
+            if (rootWindow.isStartupComplete) {
+                gpuSlotRebalanceTimer.restart();
+            }
+        }
         property bool allowGpuInAuxiliary: false
         // Global live stream preference for viewports with streamMode === 0 (Auto)
         property string liveStreamMode: "auto"   // "auto" | "main" | "sub"
@@ -661,6 +666,21 @@ ApplicationWindow {
         interval: 250
         repeat: false
         onTriggered: Context.restartApplication()
+    }
+
+    Timer {
+        id: gpuSlotRebalanceTimer
+        interval: 300
+        repeat: false
+        onTriggered: {
+            VideoDecoding.maxHwDecoders = generalSettings.maxGpuSlots;
+            var activeView = (stackLayout.currentIndex >= 0 && stackLayout.currentIndex < layoutRepeater.count)
+                ? layoutRepeater.itemAt(stackLayout.currentIndex)
+                : null;
+            if (activeView && typeof activeView.rebalanceGpuSlots === "function") {
+                activeView.rebalanceGpuSlots();
+            }
+        }
     }
 
     Timer {
