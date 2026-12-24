@@ -1,6 +1,6 @@
 # KVision Codebase Map & Comprehensive API Reference
 
-This document indexes C++ classes, QML singletons/components, properties, methods, signals, and relationships as of **v3.3.0-beta.2** (`feat/gpu-decoding-and-remote`).
+This document indexes C++ classes, QML singletons/components, properties, methods, signals, and relationships as of **v3.3.0-beta.3** (`feat/gpu-decoding-and-remote`).
 
 ---
 
@@ -54,7 +54,7 @@ This document indexes C++ classes, QML singletons/components, properties, method
 * **Signals**: `languageChanged()`, `configFileChanged()`, `demoMediaRevisionChanged()`.
 
 ### [`SystemIntegration`](../src/systemintegration.h) (`CCTV_Viewer.Core`)
-* **Responsibilities**: Unattended camera-station integration on Linux (XDG/D-Bus/logind) and Windows (Win32 execution state & `HKCU` Run registry key).
+* **Responsibilities**: Unattended camera-station integration on Linux (XDG/D-Bus/logind, with `QDBusServiceWatcher` re-acquiring inhibitors if `ScreenSaver`, `SessionManager`, or `PowerManagement.Inhibit` starts late or restarts) and Windows (Win32 execution state & `HKCU` Run registry key).
 * **Q_PROPERTY**: `preventSleep`, `preventScreenBlanking`, `keepAwakeActive` (read-only), `startAtLogin`, `startAtLoginSupported` (constant).
 * **Signals**: `preventSleepChanged()`, `preventScreenBlankingChanged()`, `keepAwakeActiveChanged()`, `startAtLoginChanged()`.
 

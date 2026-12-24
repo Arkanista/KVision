@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.3.0-beta.3] - 2026-12-24
+
+> [!NOTE]
+> **This is Beta 3 of KVision VMS 3.3.0.** It builds directly on top of **[v3.3.0-beta.2](https://github.com/Arkanista/KVision/releases/tag/v3.3.0-beta.2)** (and **[v3.3.0-beta.1](https://github.com/Arkanista/KVision/releases/tag/v3.3.0-beta.1)**). This update improves unattended Linux desktop reliability when KVision starts automatically at login.
+
+### Fixes & Improvements
+
+* **Keep Screen Awake After Late-Starting or Restarted Desktop Services (Linux)**: When KVision launched automatically at login before the desktop's screensaver or power-management D-Bus service was ready — or when the desktop shell restarted during a session — the *Prevent screen blanking* / *Prevent sleep* inhibitor could be lost, allowing the screen to lock after idle timeout. KVision now watches D-Bus service registrations (`org.freedesktop.ScreenSaver`, `org.gnome.SessionManager`, and `org.freedesktop.PowerManagement.Inhibit`) and automatically re-acquires active inhibitors whenever a service appears or changes owner (credit to `cloudit24/KVision` commit `cc1579d8` for the initial screensaver fix).
+
 ## [3.3.0-beta.2] - 2026-12-22
 
 > [!NOTE]

@@ -5,7 +5,7 @@ Configuration uses **`QSettings::IniFormat`** on all platforms:
 * **Windows**: `%APPDATA%\KVision\KVision.ini`
 * **Demo Mode (`--demo`)**: Isolated temporary INI under OS temp dir (`DemoMode::demoConfigPath()`)
 
-*(Schema documented as of **v3.3.0-beta.2** on `feat/gpu-decoding-and-remote`.)*
+*(Schema documented as of **v3.3.0-beta.3** on `feat/gpu-decoding-and-remote`.)*
 
 ---
 

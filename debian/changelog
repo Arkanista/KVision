@@ -1,3 +1,9 @@
+kvision (3.3.0~beta3-1) unstable; urgency=medium
+
+  * Re-acquire Linux D-Bus Keep Awake / Prevent Screen Blanking inhibitors (org.freedesktop.ScreenSaver, org.gnome.SessionManager, org.freedesktop.PowerManagement.Inhibit) whenever a desktop service starts late at login or restarts
+
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Thu, 24 Dec 2026 14:03:00 +0100
+
 kvision (3.3.0~beta2-1) unstable; urgency=medium
 
   * Add an automatic VRAM/RAM safety guard (NVML, Linux DRM sysfs, Windows DXGI, and iGPU RAM headroom) with a virtual in-flight reservation buffer so remaining cameras safely stay on CPU when graphics memory runs low, without slowing down grid startup

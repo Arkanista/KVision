@@ -90,6 +90,14 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="3.3.0-beta.3" date="2026-12-24" type="development">
+      <description>
+        <p>Reliability update building on v3.3.0-beta.2 for unattended Linux camera stations.</p>
+        <ul>
+          <li>Automatically re-acquire Linux D-Bus Keep Awake / Prevent Screen Blanking inhibitors (org.freedesktop.ScreenSaver, org.gnome.SessionManager, and org.freedesktop.PowerManagement.Inhibit) when a desktop service starts late at login or restarts</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.3.0-beta.2" date="2026-12-22" type="development">
       <description>
         <p>Stability-focused Beta 2 update building on v3.3.0-beta.1 to prevent UI freezes and VRAM exhaustion when switching active layouts to GPU decoding.</p>

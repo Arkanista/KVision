@@ -103,7 +103,7 @@ KVision uses a multi-process model so each monitor gets an independent QML engin
 
 ### 3.3. Desktop Integration ([`SystemIntegration`](../src/systemintegration.h))
 * **Keep Awake & Prevent Screen Blanking**: Enabled by default (`preventSleep = true`, `preventScreenBlanking = true`).
-  * Linux: D-Bus inhibitors (`org.freedesktop.ScreenSaver`, `org.gnome.SessionManager`, `org.freedesktop.PowerManagement.Inhibit`) + `systemd-logind` inhibitor FD.
+  * Linux: D-Bus inhibitors (`org.freedesktop.ScreenSaver`, `org.gnome.SessionManager`, `org.freedesktop.PowerManagement.Inhibit`) + `systemd-logind` inhibitor FD. A `QDBusServiceWatcher` tracks registrations/owner changes for all three session-bus services and automatically re-acquires active inhibitors when a desktop service starts late (e.g. during autostart at login) or restarts.
   * Windows: `SetThreadExecutionState`.
 * **Start at Login**: XDG `.desktop` autostart entry on Linux (outside Flatpak) or `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` on Windows, launching fullscreen.
 
