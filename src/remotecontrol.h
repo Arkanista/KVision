@@ -1,6 +1,9 @@
 #ifndef REMOTECONTROL_H
 #define REMOTECONTROL_H
 
+#include "ipaccesscontrol.h"
+#include "remoteauditlog.h"
+
 #include <QHash>
 #include <QImage>
 #include <QObject>
@@ -8,6 +11,7 @@
 #include <QSet>
 #include <QStringList>
 #include <QTcpServer>
+#include <QVariantList>
 #include <QVariantMap>
 
 #ifndef QT_NO_SSL
@@ -33,6 +37,11 @@ class RemoteControl : public QObject
     Q_PROPERTY(QString lastError READ lastError NOTIFY lastErrorChanged)
     Q_PROPERTY(QString certPath READ certPath NOTIFY certInfoChanged)
     Q_PROPERTY(QString certFingerprint READ certFingerprint NOTIFY certInfoChanged)
+    Q_PROPERTY(QString defaultStationName READ defaultStationName CONSTANT)
+    Q_PROPERTY(QVariantList recentBlockedIps READ recentBlockedIps NOTIFY recentBlockedIpsChanged)
+    Q_PROPERTY(int auditLogRetentionDays READ auditLogRetentionDays NOTIFY auditLogChanged)
+    Q_PROPERTY(int auditLogCount READ auditLogCount NOTIFY auditLogChanged)
+    Q_PROPERTY(QString auditLogPath READ auditLogPath CONSTANT)
 
 public:
     explicit RemoteControl(QObject *parent = nullptr);
@@ -45,6 +54,8 @@ public:
     QString lastError() const { return m_lastError; }
     QString certPath() const { return m_certPath; }
     QString certFingerprint() const { return m_certFingerprint; }
+    QString defaultStationName() const;
+    QVariantList recentBlockedIps() const { return m_recentBlockedIps; }
 
     Q_INVOKABLE QString hashPassword(const QString &username, const QString &password) const;
     Q_INVOKABLE bool start(int port, const QString &username, const QString &passwordHash,
@@ -54,6 +65,19 @@ public:
     Q_INVOKABLE void stop();
     Q_INVOKABLE void startAuxiliaryBridge(int auxiliaryId);
     Q_INVOKABLE bool regenerateSelfSignedCert();
+    Q_INVOKABLE void setAccessPolicy(bool allowPrivate, bool allowLoopback,
+                                     const QString &allowRules, const QString &blockRules);
+    Q_INVOKABLE QVariantMap validateIpRules(const QString &rulesText) const;
+    Q_INVOKABLE QVariantMap testIpAddress(const QString &ipStr,
+                                          bool allowPrivate, bool allowLoopback,
+                                          const QString &allowRules, const QString &blockRules) const;
+    Q_INVOKABLE void clearRecentBlockedIps();
+    Q_INVOKABLE void setAuditLogRetentionDays(int days);
+    Q_INVOKABLE QVariantList queryAuditLogs(const QString &category, const QString &searchText, int limit = 300) const;
+    Q_INVOKABLE void reloadAuditLogs();
+    int auditLogRetentionDays() const { return m_auditLog.retentionDays(); }
+    int auditLogCount() const { return m_auditLog.count(); }
+    QString auditLogPath() const { return m_auditLog.filePath(); }
     Q_INVOKABLE void setStatus(const QVariantMap &status) { m_status = status; }
     Q_INVOKABLE void setGridStatus(const QVariantMap &grid) { m_gridStatus = grid; }
     Q_INVOKABLE void setStatsStatus(const QVariantMap &stats) { m_statsStatus = stats; }
@@ -65,6 +89,8 @@ signals:
     void runningChanged();
     void lastErrorChanged();
     void certInfoChanged();
+    void recentBlockedIpsChanged();
+    void auditLogChanged();
     void statusRequested();
     void gridRequested();
     void statsRequested();
@@ -102,7 +128,11 @@ private:
     void forwardToAuxiliary(int auxId, const QByteArray &jsonLine, int timeoutMs,
                             const QPointer<QTcpSocket> &httpSocket, bool expectGridFallback);
     static QString auxPipeName(int auxId);
-    Auth authenticate(const Request &request);
+    bool checkIncomingPeer(const QHostAddress &peer);
+    void recordBlockedIp(const QString &ip, const QString &reason);
+    void logAudit(const QString &cat, const QString &type, const QString &ip,
+                  const QString &user, const QString &action, const QString &detail);
+    Auth authenticate(const Request &request, QString *outUser = nullptr);
     QByteArray challenge(bool stale);
     static void respond(QTcpSocket *socket, int code, const QByteArray &type, const QByteArray &body,
                         const QByteArray &extraHeaders = QByteArray());
@@ -123,6 +153,13 @@ private:
     QHash<QString, Failures> m_failures;
     int m_connections = 0;
     bool m_configImportOk = false;
+    IpAccessControl m_ipAccess;
+    RemoteAuditLog m_auditLog;
+    QVariantList m_recentBlockedIps;
+    QHash<QString, qint64> m_blockedLogLastMs;
+    QHash<QString, qint64> m_rateLimitAuditLastMs;
+    QHash<QString, qint64> m_sessionLastActivityMs;
+    QHash<QString, qint64> m_sessionLastLoginLogMs;
 
     int m_snapshotRequestId = 0;
     bool m_snapshotInFlight = false;

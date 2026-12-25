@@ -72,6 +72,9 @@ bool QmlAVDecoder::open(const AVStream *avStream, const QmlAVOptions &avOptions)
         m_avStream = avStream;
         m_avCodec = codec;
         m_avCodecCtx->thread_count = 1; // Prevent thread explosion on high-core-count machines
+        if (m_type == TypeVideo && m_fastDecode.load(std::memory_order_relaxed) && avOptions.avHWDeviceType() == AV_HWDEVICE_TYPE_NONE) {
+            m_avCodecCtx->flags2 |= AV_CODEC_FLAG2_FAST;
+        }
 
         if (!initVideoDecoder(avOptions)) {
             return false;
@@ -112,6 +115,9 @@ bool QmlAVDecoder::reopenSoftwareCodec()
         return false;
     }
     m_avCodecCtx->thread_count = 1;
+    if (m_type == TypeVideo && m_fastDecode.load(std::memory_order_relaxed)) {
+        m_avCodecCtx->flags2 |= AV_CODEC_FLAG2_FAST;
+    }
     if (avcodec_open2(m_avCodecCtx, m_avCodec, nullptr) < 0) {
         avcodec_free_context(&m_avCodecCtx);
         return false;
@@ -145,6 +151,17 @@ QmlAVLoopController QmlAVDecoder::worker(const AVPacketPtr &avPacket)
 
     assert(m_avCodecCtx);
 
+    if (m_type == TypeVideo && m_needResumeSync.load(std::memory_order_acquire)) {
+        const bool isKey = avPacket && (avPacket->flags & AV_PKT_FLAG_KEY);
+        if (!isKey && m_resumeDroppedPackets < 120) {
+            m_resumeDroppedPackets++;
+            return QmlAVLoopController::Continue;
+        }
+        avcodec_flush_buffers(m_avCodecCtx);
+        m_resumeDroppedPackets = 0;
+        m_needResumeSync.store(false, std::memory_order_release);
+    }
+
     // Get available frame from the decoder
     int ret = avcodec_receive_frame(m_avCodecCtx, avFrame);
     if (ret < 0) {
@@ -155,6 +172,19 @@ QmlAVLoopController QmlAVDecoder::worker(const AVPacketPtr &avPacket)
             if (isHwDecoderConfigured() && ret != AVERROR_INVALIDDATA) {
                 noteDecodeError();
             }
+        }
+
+        // Apply live performance tuning for video streams without reconnecting
+        if (m_type == TypeVideo) {
+            const bool keyOnly = m_keyFramesOnly.load(std::memory_order_relaxed);
+            if (keyOnly && avPacket && !(avPacket->flags & AV_PKT_FLAG_KEY)) {
+                return QmlAVLoopController::Continue;
+            }
+            const bool fast = !isHwDecoderConfigured() && m_fastDecode.load(std::memory_order_relaxed);
+            m_avCodecCtx->skip_loop_filter = fast ? AVDISCARD_ALL : AVDISCARD_DEFAULT;
+            m_avCodecCtx->skip_frame = keyOnly
+                ? AVDISCARD_NONKEY
+                : (m_skipNonRef.load(std::memory_order_relaxed) ? AVDISCARD_NONREF : AVDISCARD_DEFAULT);
         }
 
         // Submit the packet to the decoder

@@ -15,6 +15,7 @@ This document indexes C++ classes, QML singletons/components, properties, method
 | `RemoteControl` | `CCTV_Viewer.Core 1.0` | [`RemoteControl`](../src/remotecontrol.h) | Singleton Instance | [`src/remotecontrol.h`](../src/remotecontrol.h) / [`src/remotecontrol.cpp`](../src/remotecontrol.cpp) + [`src/remote.html`](../src/remote.html) |
 | `Clipboard` | `CCTV_Viewer.Utils 1.0` | [`Clipboard`](../src/clipboard.h) | Singleton | [`src/clipboard.h`](../src/clipboard.h) |
 | `EventFilter` | `CCTV_Viewer.Utils 1.0` | [`EventFilter`](../src/eventfilter.h) | Instantiable | [`src/eventfilter.h`](../src/eventfilter.h) / [`src/eventfilter.cpp`](../src/eventfilter.cpp) |
+| `WindowVisibilityWatcher` | `CCTV_Viewer.Utils 1.0` | [`WindowVisibilityWatcher`](../src/windowvisibilitywatcher.h) | Instantiable | [`src/windowvisibilitywatcher.h`](../src/windowvisibilitywatcher.h) / [`src/windowvisibilitywatcher.cpp`](../src/windowvisibilitywatcher.cpp) |
 | `ThumbnailProvider` | `CCTV_Viewer.Utils 1.0` | [`ThumbnailProvider`](../src/thumbnailprovider.h) | Singleton Instance | [`src/thumbnailprovider.h`](../src/thumbnailprovider.h) / [`src/thumbnailprovider.cpp`](../src/thumbnailprovider.cpp) |
 | `HikvisionManager` | `CCTV_Viewer.Hikvision 1.0` | [`HikvisionManager`](../src/hikvisionmanager.h) | Singleton Instance | [`src/hikvisionmanager.h`](../src/hikvisionmanager.h) / [`src/hikvisionmanager.cpp`](../src/hikvisionmanager.cpp) |
 | `NvrStatusManager` | `CCTV_Viewer.Hikvision 1.0` | [`NvrStatusManager`](../src/nvrstatusmanager.h) | Singleton Instance | [`src/nvrstatusmanager.h`](../src/nvrstatusmanager.h) / [`src/nvrstatusmanager.cpp`](../src/nvrstatusmanager.cpp) |
@@ -30,6 +31,8 @@ This document indexes C++ classes, QML singletons/components, properties, method
 | `image://thumbnail/...` | Image Provider | `ThumbnailImageProvider` | ImageProvider | [`src/thumbnailprovider.h`](../src/thumbnailprovider.h) / [`src/thumbnailprovider.cpp`](../src/thumbnailprovider.cpp) |
 
 ### Internal C++ Helpers (not directly registered in QML)
+* [`IpAccessControl`](../src/ipaccesscontrol.h) / [`src/ipaccesscontrol.cpp`](../src/ipaccesscontrol.cpp) – Pure QtCore/QtNetwork IP/CIDR/IPv4-range access control engine (IPv4-mapped IPv6 normalization, loopback safeguard, blocklist-over-allowlist precedence, RFC 1918 private network matching, Default-Deny, rule validation, public/wildcard warning detection).
+* [`RemoteAuditLog`](../src/remoteauditlog.h) / [`src/remoteauditlog.cpp`](../src/remoteauditlog.cpp) – Pure QtCore persistent JSONL audit log (`remote_audit.jsonl`, owner-only permissions) for remote logins, blocked peers, server lifecycle, and menu actions with configurable retention (default 30 days, max 10,000 entries), atomic pruning, `--verbose` `[RemoteAudit]` logging, and read-only filtering/search queries.
 * [`DemoMode`](../src/demomode.h) / [`src/demomode.cpp`](../src/demomode.cpp) – Isolated `--demo` mode controller: temporary INI config, CC0 sample media downloads, virtual PTZ cameras.
 * [`hikvisionsdkopenssl.h`](../src/hikvisionsdkopenssl.h) – Configures private `hik-openssl/` OpenSSL 1.1 library paths via `NET_DVR_SetSDKInitCfg` before `NET_DVR_Init()` on Linux.
 * [`hikvisionsdkutils.h`](../src/hikvisionsdkutils.h) – Shared cross-platform SDK helpers: `hikvisionEnsureSdkInitialized()`, `hikvisionComputeSdkChannel()` (supports >256 channels via `byHighDChanNum`), `hikvisionApplyStreamKey()` (AES-128 `PlayM4_SetSecretKey` with zeroing), and `hikvisionDetectPcmSampleRate()`.
@@ -68,10 +71,10 @@ This document indexes C++ classes, QML singletons/components, properties, method
 * **Key `Q_INVOKABLE` methods**: `check()`, `activity()` (`"gpu"` | `"cpu"` | `"mixed"` | `""`), `refreshStats()`, `canAllocateGpuSlot(priority)`.
 
 ### [`RemoteControl`](../src/remotecontrol.h) (`CCTV_Viewer.Core`)
-* **Responsibilities**: Disabled-by-default LAN-only HTTPS/HTTP web server serving [`src/remote.html`](../src/remote.html) with TLS 1.2+ (auto-generated self-signed or custom cert/key), HTTP Digest auth, private-network-only filtering, IP lockout (5 failures -> 60s), and `QLocalServer`/`QLocalSocket` auxiliary IPC bridge (`kvision-aux-<hash>-<id>`).
-* **Q_PROPERTY**: `running`, `useHttps`, `sslSupported`, `addresses`, `lastError`, `certPath`, `certFingerprint`.
-* **Key `Q_INVOKABLE` methods**: `hashPassword(user, pass)`, `start(port, user, passHash, useHttps, customCert, customKey)`, `stop()`, `startAuxiliaryBridge(auxId)`, `regenerateSelfSignedCert()`, `setStatus(map)`, `setGridStatus(map)`, `setStatsStatus(map)`, `setConfigImportResult(ok)`, `addGridSnapshot(reqId, cellIdx, img)`, `finishGridSnapshots(reqId)`.
-* **Signals**: `runningChanged`, `lastErrorChanged`, `certInfoChanged`, `statusRequested`, `gridRequested`, `statsRequested`, `configExportRequested`, `configImportRequested`, `gridSnapshotsRequested`, `commandReceived`.
+* **Responsibilities**: Disabled-by-default LAN-only HTTPS/HTTP web server serving [`src/remote.html`](../src/remote.html) with TLS 1.2+ (auto-generated self-signed or custom cert/key), HTTP Digest auth, pre-TLS `IpAccessControl` filtering (Default-Deny, rate-limited logging, recent blocked IP tracker), persistent `RemoteAuditLog` (`auditLogRetentionDays`, `auditLogCount`, `auditLogPath`, `setAuditLogRetentionDays()`, `queryAuditLogs()`, `reloadAuditLogs()`), workstation name (`QSysInfo::machineHostName()` fallback), IP lockout (5 failures -> 60s), and `QLocalServer`/`QLocalSocket` auxiliary IPC bridge (`kvision-aux-<hash>-<id>`).
+* **Q_PROPERTY**: `running`, `useHttps`, `sslSupported`, `addresses`, `lastError`, `certPath`, `certFingerprint`, `defaultStationName`, `recentBlockedIps`.
+* **Key `Q_INVOKABLE` methods**: `hashPassword(user, pass)`, `start(port, user, passHash, useHttps, customCert, customKey)`, `stop()`, `startAuxiliaryBridge(auxId)`, `regenerateSelfSignedCert()`, `setAccessPolicy(allowPrivate, allowLoopback, allowRules, blockRules)`, `validateIpRules(rulesText)`, `testIpAddress(ipStr, allowPrivate, allowLoopback, allowRules, blockRules)`, `clearRecentBlockedIps()`, `setStatus(map)`, `setGridStatus(map)`, `setStatsStatus(map)`, `setConfigImportResult(ok)`, `addGridSnapshot(reqId, cellIdx, img)`, `finishGridSnapshots(reqId)`.
+* **Signals**: `runningChanged`, `lastErrorChanged`, `certInfoChanged`, `recentBlockedIpsChanged`, `statusRequested`, `gridRequested`, `statsRequested`, `configExportRequested`, `configImportRequested`, `gridSnapshotsRequested`, `commandReceived`.
 
 ### [`HikvisionManager`](../src/hikvisionmanager.h) (`CCTV_Viewer.Hikvision`)
 * **Responsibilities**: Shared HCNetSDK session pooling (`loginShared` / `logoutShared` / `forceLogoutShared`), async camera discovery, async TCP port probing, background PTZ/I-frame worker queue.
@@ -113,8 +116,8 @@ This document indexes C++ classes, QML singletons/components, properties, method
 * **Key `Q_INVOKABLE` methods**: `requestThumbnail(...)`, `cancelAll()`, `generateThumbnails(recorderInfo)`, `generateSingleThumbnail(recorderInfo, channelId)`, `deleteRecorderThumbnails(ip)`, `isGenerating(ip)`, `thumbnailsDir()`.
 
 ### [`QmlAVPlayer`](../src/qmlav/src/qmlavplayer.h) (`CCTV_Viewer.Multimedia`)
-* **Responsibilities**: Low-latency RTSP and local media playback via FFmpeg.
-* **Q_PROPERTY**: `videoSurface`, `avOptions`, `autoLoad`, `autoPlay`, `loops`, `source`, `playbackState`, `status`, `bufferProgress`, `muted`, `volume`, `hasVideo`, `hasAudio`, `framePresented`, `fps`, `hwDecoding`, `hwDecoderName`, `videoCodecName`, `estimatedVramMB`, `hwAccelPriority`.
+* **Responsibilities**: Low-latency RTSP and local media playback via FFmpeg, with live zero-reconnect performance tuning (frame cap, grid downscaling, minimized video decode+render pause via `QmlAVDemuxer::setVideoPaused` / `QmlAVDecoder::requestResumeSync`, keyframe-only packet filter, fast CPU decode, non-ref skipping).
+* **Q_PROPERTY**: `videoSurface`, `avOptions`, `autoLoad`, `autoPlay`, `loops`, `source`, `playbackState`, `status`, `bufferProgress`, `muted`, `volume`, `hasVideo`, `hasAudio`, `framePresented`, `fps`, `hwDecoding`, `hwDecoderName`, `videoCodecName`, `estimatedVramMB`, `hwAccelPriority`, `maxPresentationFps`, `maxPresentationWidth`, `pauseVideoPresentation`, `keyFramesOnly`, `fastDecode`, `skipNonRef`.
 * **Invokables / Slots**: `play()`, `stop()`, `bytesRead()`.
 
 ### [`ViewportsLayoutItem`](../src/viewportslayoutmodel.h) & [`ViewportsLayoutModel`](../src/viewportslayoutmodel.h) (`CCTV_Viewer.Models`)

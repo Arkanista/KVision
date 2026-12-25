@@ -390,6 +390,11 @@ QVariant Context::readSetting(const QString &category, const QString &key, const
         return val.toInt();
     } else if (defaultValue.type() == QVariant::Double) {
         return val.toDouble();
+    } else if (defaultValue.type() == QVariant::String) {
+        if (val.type() == QVariant::StringList) {
+            return val.toStringList().join(QStringLiteral(", "));
+        }
+        return val.toString();
     }
     return val;
 }

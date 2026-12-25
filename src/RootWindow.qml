@@ -21,7 +21,14 @@ ApplicationWindow {
     visible: true
     visibility: Context.config.fullScreen ? Window.FullScreen : Window.Windowed
 
+    WindowVisibilityWatcher {
+        id: windowVisibilityWatcher
+        target: rootWindow
+        enabled: rootWindow.isStartupComplete && generalSettings.pauseRenderWhenMinimized
+    }
+
     property bool isWindowMinimized: rootWindow.visibility === Window.Minimized
+    readonly property bool isEffectivelyMinimized: windowVisibilityWatcher.paused
     property int lastNonMinimizedVisibility: Window.Windowed
     property bool closeAccepted: false
     property string lastLoadedModelsJson: ""
@@ -92,7 +99,11 @@ ApplicationWindow {
         }
 
         if (isWindowMinimized) {
-            return;
+            if (!Context.config.fullScreen) {
+                isWindowMinimized = false;
+            } else {
+                return;
+            }
         }
 
         if (visibility === Window.FullScreen) {
@@ -167,6 +178,7 @@ ApplicationWindow {
     property alias layoutIndex: stackLayout.currentIndex
     property alias generalSettings: generalSettings
     property alias viewSettings: viewSettings
+    property alias remoteSettings: remoteSettings
     property alias layoutsCollectionModel: layoutsCollectionModel
     property var auxWindowsList: []
     property var activeLayoutWindow: rootWindow
@@ -490,6 +502,10 @@ ApplicationWindow {
             }
         }
         property bool allowGpuInAuxiliary: false
+        // Performance profile for weaker machines (independent of CPU/GPU decoding!)
+        property string performanceProfile: "normal" // "normal" | "eco" | "ultra_eco"
+        property int ecoMaxFps: 12                   // Configurable grid FPS cap in Eco mode (5/8/10/12/15)
+        property bool pauseRenderWhenMinimized: false
         // Global live stream preference for viewports with streamMode === 0 (Auto)
         property string liveStreamMode: "auto"   // "auto" | "main" | "sub"
         // Custom update channel ("" = default Arkanista/KVision)
@@ -504,19 +520,33 @@ ApplicationWindow {
         category: "RemoteControl"
         property bool enabled: false
         property string username: ""
+        property string password: ""
         property string passwordHash: ""
         property int port: 8787
         property bool useHttps: true
         property string certPath: ""
         property string keyPath: ""
+        property string stationName: ""
+        property bool allowPrivateNetworks: true
+        property bool allowLoopback: true
+        property string allowedIps: ""
+        property string blockedIps: ""
+        property int auditLogRetentionDays: 30
+
+        Component.onCompleted: rootWindow.loadRemoteSettings()
     }
 
     function computeLayoutActiveCameraCount(layoutModel) {
-        if (!layoutModel || typeof layoutModel.count !== "function") {
+        if (!layoutModel) {
+            return 0;
+        }
+        var total = (typeof layoutModel.count === "function")
+            ? layoutModel.count()
+            : Number(layoutModel.count || 0);
+        if (isNaN(total) || total <= 0) {
             return 0;
         }
         var active = 0;
-        var total = layoutModel.count();
         for (var i = 0; i < total; ++i) {
             var item = layoutModel.get(i);
             if (!item) continue;
@@ -582,6 +612,10 @@ ApplicationWindow {
         if (Context.isAuxiliary && !generalSettings.allowGpuInAuxiliary) {
             return "none";
         }
+        var count = computeLayoutActiveCameraCount(layoutModel);
+        if (!isFullScreen && generalSettings.performanceProfile === "ultra_eco" && count > 4) {
+            return "none";
+        }
         if (layoutMode === "gpu") {
             if (!VideoDecoding.checked && !VideoDecoding.checking) {
                 VideoDecoding.check();
@@ -591,7 +625,6 @@ ApplicationWindow {
         if (generalSettings.videoDecodingMode !== "auto") {
             return "none";
         }
-        var count = computeLayoutActiveCameraCount(layoutModel);
         if (!isFullScreen && count > generalSettings.maxGpuStreams) {
             return "none";
         }
@@ -609,8 +642,137 @@ ApplicationWindow {
         Context.writeSetting("", "liveStreamMode", mode);
     }
 
+    function loadRemoteSettings() {
+        var rawEnabled = Context.readSetting("RemoteControl", "enabled", false);
+        var diskEnabled = (rawEnabled === true || String(rawEnabled).toLowerCase() === "true");
+        if (remoteSettings.enabled !== diskEnabled) {
+            remoteSettings.enabled = diskEnabled;
+        }
+        var diskUser = String(Context.readSetting("RemoteControl", "username", "") || "");
+        if (remoteSettings.username !== diskUser) {
+            remoteSettings.username = diskUser;
+        }
+        var diskPass = String(Context.readSetting("RemoteControl", "password", "") || "");
+        if (remoteSettings.password !== diskPass) {
+            remoteSettings.password = diskPass;
+        }
+        var diskHash = String(Context.readSetting("RemoteControl", "passwordHash", "") || "");
+        if (remoteSettings.passwordHash !== diskHash) {
+            remoteSettings.passwordHash = diskHash;
+        }
+        var diskPort = parseInt(Context.readSetting("RemoteControl", "port", 8787), 10);
+        if (isNaN(diskPort) || diskPort < 1024 || diskPort > 65535) {
+            diskPort = 8787;
+        }
+        if (remoteSettings.port !== diskPort) {
+            remoteSettings.port = diskPort;
+        }
+        var rawHttps = Context.readSetting("RemoteControl", "useHttps", true);
+        var diskHttps = (rawHttps === undefined || rawHttps === null || String(rawHttps) === "")
+            ? true
+            : (rawHttps === true || String(rawHttps).toLowerCase() === "true");
+        if (remoteSettings.useHttps !== diskHttps) {
+            remoteSettings.useHttps = diskHttps;
+        }
+        var diskCert = String(Context.readSetting("RemoteControl", "certPath", "") || "");
+        if (remoteSettings.certPath !== diskCert) {
+            remoteSettings.certPath = diskCert;
+        }
+        var diskKey = String(Context.readSetting("RemoteControl", "keyPath", "") || "");
+        if (remoteSettings.keyPath !== diskKey) {
+            remoteSettings.keyPath = diskKey;
+        }
+        var diskStation = String(Context.readSetting("RemoteControl", "stationName", "") || "");
+        if (remoteSettings.stationName !== diskStation) {
+            remoteSettings.stationName = diskStation;
+        }
+        var rawAllowPriv = Context.readSetting("RemoteControl", "allowPrivateNetworks", true);
+        var diskAllowPriv = (rawAllowPriv === undefined || rawAllowPriv === null || String(rawAllowPriv) === "")
+            ? true
+            : (rawAllowPriv === true || String(rawAllowPriv).toLowerCase() === "true");
+        if (remoteSettings.allowPrivateNetworks !== diskAllowPriv) {
+            remoteSettings.allowPrivateNetworks = diskAllowPriv;
+        }
+        var rawAllowLoop = Context.readSetting("RemoteControl", "allowLoopback", true);
+        var diskAllowLoop = (rawAllowLoop === undefined || rawAllowLoop === null || String(rawAllowLoop) === "")
+            ? true
+            : (rawAllowLoop === true || String(rawAllowLoop).toLowerCase() === "true");
+        if (remoteSettings.allowLoopback !== diskAllowLoop) {
+            remoteSettings.allowLoopback = diskAllowLoop;
+        }
+        var diskAllowedIps = String(Context.readSetting("RemoteControl", "allowedIps", "") || "");
+        if (remoteSettings.allowedIps !== diskAllowedIps) {
+            remoteSettings.allowedIps = diskAllowedIps;
+        }
+        var diskBlockedIps = String(Context.readSetting("RemoteControl", "blockedIps", "") || "");
+        if (remoteSettings.blockedIps !== diskBlockedIps) {
+            remoteSettings.blockedIps = diskBlockedIps;
+        }
+        RemoteControl.setAccessPolicy(diskAllowPriv, diskAllowLoop, diskAllowedIps, diskBlockedIps);
+        var rawRetention = Context.readSetting("RemoteControl", "auditLogRetentionDays", -1);
+        var diskRetention = parseInt(rawRetention, 10);
+        if (isNaN(diskRetention) || diskRetention < 1) {
+            diskRetention = 30;
+            Context.writeSetting("RemoteControl", "auditLogRetentionDays", 30);
+        } else if (diskRetention > 3650) {
+            diskRetention = 3650;
+        }
+        if (remoteSettings.auditLogRetentionDays !== diskRetention) {
+            remoteSettings.auditLogRetentionDays = diskRetention;
+        }
+        RemoteControl.setAuditLogRetentionDays(diskRetention);
+    }
+
+    function saveRemoteStationName(name) {
+        var trimmed = String(name || "").trim();
+        remoteSettings.stationName = trimmed;
+        Context.writeSetting("RemoteControl", "stationName", trimmed);
+    }
+
+    function saveRemoteAccessPolicy(allowPrivate, allowLoopback, allowRules, blockRules) {
+        var priv = !!allowPrivate;
+        var loop = !!allowLoopback;
+        var aRules = String(allowRules || "");
+        var bRules = String(blockRules || "");
+        remoteSettings.allowPrivateNetworks = priv;
+        remoteSettings.allowLoopback = loop;
+        remoteSettings.allowedIps = aRules;
+        remoteSettings.blockedIps = bRules;
+        Context.writeSetting("RemoteControl", "allowPrivateNetworks", priv);
+        Context.writeSetting("RemoteControl", "allowLoopback", loop);
+        Context.writeSetting("RemoteControl", "allowedIps", aRules);
+        Context.writeSetting("RemoteControl", "blockedIps", bRules);
+        RemoteControl.setAccessPolicy(priv, loop, aRules, bRules);
+    }
+
+    function saveRemoteFormDraft(username, password, port, useHttps, certPath, keyPath) {
+        var u = String(username || "").trim();
+        var pw = String(password || "");
+        var tls = (useHttps === undefined) ? true : !!useHttps;
+        var cp = String(certPath || "").trim();
+        var kp = String(keyPath || "").trim();
+        var p = parseInt(port, 10);
+
+        remoteSettings.username = u;
+        remoteSettings.password = pw;
+        remoteSettings.useHttps = tls;
+        remoteSettings.certPath = cp;
+        remoteSettings.keyPath = kp;
+        Context.writeSetting("RemoteControl", "username", u);
+        Context.writeSetting("RemoteControl", "password", pw);
+        Context.writeSetting("RemoteControl", "useHttps", tls);
+        Context.writeSetting("RemoteControl", "certPath", cp);
+        Context.writeSetting("RemoteControl", "keyPath", kp);
+
+        if (!isNaN(p) && p >= 1024 && p <= 65535) {
+            remoteSettings.port = p;
+            Context.writeSetting("RemoteControl", "port", p);
+        }
+    }
+
     function enableRemoteControl(username, password, port, useHttps, certPath, keyPath) {
         var u = String(username || "").trim();
+        var pw = String(password || "");
         var p = parseInt(port, 10);
         var tls = (useHttps === undefined) ? true : !!useHttps;
         var cp = String(certPath || "").trim();
@@ -619,11 +781,11 @@ ApplicationWindow {
             return false;
         }
         var hash = remoteSettings.passwordHash;
-        if (String(password || "") !== "" || u !== remoteSettings.username) {
-            if (String(password || "").length < 8) {
+        if (pw !== "" || u !== remoteSettings.username) {
+            if (pw.length < 8) {
                 return false;
             }
-            hash = RemoteControl.hashPassword(u, String(password));
+            hash = RemoteControl.hashPassword(u, pw);
         }
         if (hash.length !== 32) {
             return false;
@@ -632,6 +794,9 @@ ApplicationWindow {
             return false;
         }
         remoteSettings.username = u;
+        if (pw !== "") {
+            remoteSettings.password = pw;
+        }
         remoteSettings.passwordHash = hash;
         remoteSettings.port = p;
         remoteSettings.useHttps = tls;
@@ -639,6 +804,7 @@ ApplicationWindow {
         remoteSettings.keyPath = kp;
         remoteSettings.enabled = true;
         Context.writeSetting("RemoteControl", "username", u);
+        Context.writeSetting("RemoteControl", "password", remoteSettings.password);
         Context.writeSetting("RemoteControl", "passwordHash", hash);
         Context.writeSetting("RemoteControl", "port", p);
         Context.writeSetting("RemoteControl", "useHttps", tls);
@@ -743,6 +909,9 @@ ApplicationWindow {
             }
             RemoteControl.setStatus({
                 name: "KVision VMS",
+                stationName: (remoteSettings.stationName && remoteSettings.stationName.trim() !== "")
+                    ? remoteSettings.stationName.trim()
+                    : RemoteControl.defaultStationName,
                 version: Qt.application.version,
                 protocol: RemoteControl.useHttps ? "HTTPS" : "HTTP",
                 updateText: rootWindow.hasNewVersion ? qsTr("LNG_00885").arg(rootWindow.newVersionString) : "",
@@ -759,6 +928,8 @@ ApplicationWindow {
                 currentLayoutBadgeColor: mainCurrentLayoutBadgeColor,
                 streamMode: generalSettings.liveStreamMode,
                 videoDecodingMode: generalSettings.videoDecodingMode,
+                performanceProfile: generalSettings.performanceProfile,
+                ecoMaxFps: generalSettings.ecoMaxFps,
                 maxGpuSlots: generalSettings.maxGpuSlots,
                 allowGpuInAuxiliary: generalSettings.allowGpuInAuxiliary,
                 gpuSlotsUsed: VideoDecoding.activeHwDecoders,
@@ -790,6 +961,15 @@ ApplicationWindow {
                     auto: qsTr("LNG_00862"),
                     main: qsTr("LNG_00863"),
                     sub: qsTr("LNG_00864"),
+                    globalDecodingLabel: qsTranslate("OptionsPanel", "LNG_00837"),
+                    globalDecodingCpu: qsTranslate("OptionsPanel", "LNG_00838"),
+                    globalDecodingAuto: qsTranslate("OptionsPanel", "LNG_00839"),
+                    perfProfileLabel: qsTranslate("OptionsPanel", "LNG_00957"),
+                    perfNormal: qsTranslate("OptionsPanel", "LNG_00958"),
+                    perfEco: qsTranslate("OptionsPanel", "LNG_00959"),
+                    ecoMaxFpsLabel: qsTranslate("OptionsPanel", "LNG_00989"),
+                    perfUltraEco: qsTranslate("OptionsPanel", "LNG_00960"),
+                    applyAllLayoutsDecoding: qsTr("LNG_00954"),
                     maxGpuSlots: qsTr("LNG_00891"),
                     allowGpuInAux: qsTr("LNG_00841"),
                     auxWindowLabel: qsTr("LNG_00940"),
@@ -942,6 +1122,37 @@ ApplicationWindow {
                                 VideoDecoding.check();
                             }
                         }
+                    }
+                }
+            } else if (name === "video-decoding-mode") {
+                if (value === "cpu" || value === "auto") {
+                    generalSettings.videoDecodingMode = value;
+                    Context.writeSetting("", "videoDecodingMode", value);
+                    if (value === "auto" && !VideoDecoding.checked && !VideoDecoding.checking) {
+                        VideoDecoding.check();
+                    }
+                }
+            } else if (name === "performance-profile") {
+                if (value === "normal" || value === "eco" || value === "ultra_eco") {
+                    generalSettings.performanceProfile = value;
+                    Context.writeSetting("", "performanceProfile", value);
+                }
+            } else if (name === "eco-max-fps") {
+                var ef = parseInt(value, 10);
+                if (ef === 5 || ef === 8 || ef === 10 || ef === 12 || ef === 15) {
+                    generalSettings.ecoMaxFps = ef;
+                    Context.writeSetting("", "ecoMaxFps", ef);
+                }
+            } else if (name === "all-layouts-decoding") {
+                if (value === "" || value === "gpu" || value === "cpu") {
+                    for (var ai = 0; ai < layoutsCollectionModel.count; ++ai) {
+                        var am = layoutsCollectionModel.get(ai);
+                        if (am) {
+                            am.videoDecodingMode = value;
+                        }
+                    }
+                    if (value === "gpu" && !VideoDecoding.checked && !VideoDecoding.checking) {
+                        VideoDecoding.check();
                     }
                 }
             } else if (name === "max-gpu-slots") {
@@ -1160,6 +1371,24 @@ ApplicationWindow {
         if (generalSettings.allowGpuInAuxiliary !== diskAllowGpuAux) {
             generalSettings.allowGpuInAuxiliary = diskAllowGpuAux;
         }
+        var diskPerfProfile = String(Context.readSetting("", "performanceProfile", "normal"));
+        if (diskPerfProfile !== "eco" && diskPerfProfile !== "ultra_eco") {
+            diskPerfProfile = "normal";
+        }
+        if (generalSettings.performanceProfile !== diskPerfProfile) {
+            generalSettings.performanceProfile = diskPerfProfile;
+        }
+        var diskEcoMaxFps = parseInt(Context.readSetting("", "ecoMaxFps", 12), 10);
+        if (isNaN(diskEcoMaxFps) || diskEcoMaxFps < 5) diskEcoMaxFps = 12;
+        if (diskEcoMaxFps > 30) diskEcoMaxFps = 30;
+        if (generalSettings.ecoMaxFps !== diskEcoMaxFps) {
+            generalSettings.ecoMaxFps = diskEcoMaxFps;
+        }
+        var rawPauseMin = Context.readSetting("", "pauseRenderWhenMinimized", false);
+        var diskPauseMin = (rawPauseMin === true || String(rawPauseMin).toLowerCase() === "true");
+        if (generalSettings.pauseRenderWhenMinimized !== diskPauseMin) {
+            generalSettings.pauseRenderWhenMinimized = diskPauseMin;
+        }
         var diskLiveStreamMode = String(Context.readSetting("", "liveStreamMode", "auto"));
         if (diskLiveStreamMode !== "main" && diskLiveStreamMode !== "sub") {
             diskLiveStreamMode = "auto";
@@ -1219,6 +1448,15 @@ ApplicationWindow {
         }
         if (rootWindow.liveTopBarBgTransparency !== diskTopBarBgTransparency) {
             rootWindow.liveTopBarBgTransparency = diskTopBarBgTransparency;
+        }
+        var diskActionBarBgTransparency = parseInt(Context.readSetting("View", "actionBarBgTransparency", 20));
+        if (isNaN(diskActionBarBgTransparency) || diskActionBarBgTransparency < 0) diskActionBarBgTransparency = 0;
+        if (diskActionBarBgTransparency > 100) diskActionBarBgTransparency = 100;
+        if (viewSettings.actionBarBgTransparency !== diskActionBarBgTransparency) {
+            viewSettings.actionBarBgTransparency = diskActionBarBgTransparency;
+        }
+        if (rootWindow.liveActionBarBgTransparency !== diskActionBarBgTransparency) {
+            rootWindow.liveActionBarBgTransparency = diskActionBarBgTransparency;
         }
         var diskDisableViewportZoomAnimation = Context.readSetting("View", "disableViewportZoomAnimation", false);
         if (viewSettings.disableViewportZoomAnimation !== diskDisableViewportZoomAnimation) {
@@ -1867,6 +2105,7 @@ ApplicationWindow {
 
             // 3. Check and live-reload General Settings
             rootWindow.loadGeneralSettings();
+            rootWindow.loadRemoteSettings();
             if (!Context.isAuxiliary) {
                 var diskCurrentIndex = parseInt(Context.readSetting("MainLayout", "currentIndex", windowLayoutSettings.currentIndex), 10);
                 if (!isNaN(diskCurrentIndex) && layoutsCollectionModel.count > 0) {
@@ -2001,6 +2240,18 @@ ApplicationWindow {
     }
 
     property int liveTopBarBgTransparency: 40
+    property int liveActionBarBgTransparency: 20
+
+    function actionBarBgColor() {
+        var alpha = Math.max(0.0, Math.min(1.0, (100 - rootWindow.liveActionBarBgTransparency) / 100.0));
+        return Qt.rgba(0x12 / 255.0, 0x12 / 255.0, 0x14 / 255.0, alpha);
+    }
+
+    function actionBarBorderColor() {
+        var t = Math.max(0.0, Math.min(1.0, (100 - rootWindow.liveActionBarBgTransparency) / 100.0));
+        var alpha = (t <= 0.001) ? 0.0 : Math.max(0.18, t * 0.75);
+        return Qt.rgba(0x2a / 255.0, 0x35 / 255.0, 0x40 / 255.0, alpha);
+    }
 
     QtObject {
         id: viewSettings
@@ -2014,13 +2265,16 @@ ApplicationWindow {
         property int topBarTriggerHeight: 12
         property int topBarPersistenceMs: 500
         property int topBarBgTransparency: 40
+        property int actionBarBgTransparency: 20
         property bool disableViewportZoomAnimation: false
         property int viewportBadgeFontSize: 8
         property bool showDecodingDetails: false
         onTopBarBgTransparencyChanged: rootWindow.liveTopBarBgTransparency = topBarBgTransparency
+        onActionBarBgTransparencyChanged: rootWindow.liveActionBarBgTransparency = actionBarBgTransparency
         Component.onCompleted: {
             rootWindow.loadViewSettings();
             rootWindow.liveTopBarBgTransparency = topBarBgTransparency;
+            rootWindow.liveActionBarBgTransparency = actionBarBgTransparency;
         }
     }
 
@@ -2382,6 +2636,7 @@ ApplicationWindow {
             });
             rootWindow.rebuildTopBarEntries();
             rootWindow.loadGeneralSettings();
+            rootWindow.loadRemoteSettings();
 
             if (Context.isAuxiliary) {
                 stackLayout.currentIndex = -1;
@@ -3798,6 +4053,7 @@ ApplicationWindow {
                 try {
                     if (!visible) {
                         optionsPanelLoader.item.commitPendingTempPath();
+                        optionsPanelLoader.item.commitPendingRemoteAcl();
                     }
                     optionsPanelLoader.item.resetPathChangesCheckbox();
                 } catch(e) {}
@@ -3805,6 +4061,11 @@ ApplicationWindow {
             if (visible) {
                 if (optionsPanelLoader.source == "" && !Context.config.kioskMode) {
                     optionsPanelLoader.source = "OptionsPanel.qml";
+                } else if (optionsPanelLoader.item) {
+                    try {
+                        rootWindow.loadRemoteSettings();
+                        optionsPanelLoader.item.syncRemoteSettingsForm();
+                    } catch(e) {}
                 }
                 var defaultWidth = Math.round(rootWindow.width * 0.85);
                 var defaultHeight = Math.round(rootWindow.height * 0.85);
@@ -4055,6 +4316,9 @@ ApplicationWindow {
         Context.writeSetting("", "maxGpuStreams", generalSettings.maxGpuStreams);
         Context.writeSetting("", "maxGpuSlots", generalSettings.maxGpuSlots);
         Context.writeSetting("", "allowGpuInAuxiliary", generalSettings.allowGpuInAuxiliary);
+        Context.writeSetting("", "performanceProfile", generalSettings.performanceProfile);
+        Context.writeSetting("", "ecoMaxFps", generalSettings.ecoMaxFps);
+        Context.writeSetting("", "pauseRenderWhenMinimized", generalSettings.pauseRenderWhenMinimized);
         Context.writeSetting("", "liveStreamMode", generalSettings.liveStreamMode);
         Context.writeSetting("", "updateChannel", generalSettings.updateChannel);
         Context.writeSetting("", "language", Context.getLanguage());
@@ -4078,11 +4342,27 @@ ApplicationWindow {
         Context.writeSetting("View", "topBarTriggerHeight", viewSettings.topBarTriggerHeight);
         Context.writeSetting("View", "topBarPersistenceMs", viewSettings.topBarPersistenceMs);
         Context.writeSetting("View", "topBarBgTransparency", viewSettings.topBarBgTransparency);
+        Context.writeSetting("View", "actionBarBgTransparency", viewSettings.actionBarBgTransparency);
         Context.writeSetting("View", "disableViewportZoomAnimation", viewSettings.disableViewportZoomAnimation);
         Context.writeSetting("View", "viewportBadgeFontSize", viewSettings.viewportBadgeFontSize);
         Context.writeSetting("View", "showDecodingDetails", viewSettings.showDecodingDetails);
 
         Context.writeSetting("Viewport", "noUnmuteWhenFullScreen", viewportSettings.noUnmuteWhenFullScreen);
+
+        Context.writeSetting("RemoteControl", "enabled", remoteSettings.enabled);
+        Context.writeSetting("RemoteControl", "username", remoteSettings.username);
+        Context.writeSetting("RemoteControl", "password", remoteSettings.password);
+        Context.writeSetting("RemoteControl", "passwordHash", remoteSettings.passwordHash);
+        Context.writeSetting("RemoteControl", "port", remoteSettings.port);
+        Context.writeSetting("RemoteControl", "useHttps", remoteSettings.useHttps);
+        Context.writeSetting("RemoteControl", "certPath", remoteSettings.certPath);
+        Context.writeSetting("RemoteControl", "keyPath", remoteSettings.keyPath);
+        Context.writeSetting("RemoteControl", "stationName", remoteSettings.stationName);
+        Context.writeSetting("RemoteControl", "allowPrivateNetworks", remoteSettings.allowPrivateNetworks);
+        Context.writeSetting("RemoteControl", "allowLoopback", remoteSettings.allowLoopback);
+        Context.writeSetting("RemoteControl", "allowedIps", remoteSettings.allowedIps);
+        Context.writeSetting("RemoteControl", "blockedIps", remoteSettings.blockedIps);
+        Context.writeSetting("RemoteControl", "auditLogRetentionDays", remoteSettings.auditLogRetentionDays);
 
         if (!Context.isAuxiliary) {
             if (rootWindow.isStartupComplete && stackLayout.currentIndex >= 0 && rootWindow.isLayoutIndexVisible(stackLayout.currentIndex)) {

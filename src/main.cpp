@@ -42,6 +42,7 @@ extern "C" {
 #include "context.h"
 #include "demomode.h"
 #include "eventfilter.h"
+#include "windowvisibilitywatcher.h"
 #include "clipboard.h"
 #include "singleapplication.h"
 #include "viewportslayoutscollectionmodel.h"
@@ -225,6 +226,7 @@ void registerQmlTypes()
     qmlRegisterType<ViewportsLayoutsCollectionModel>("CCTV_Viewer.Models", 1, 0, "ViewportsLayoutsCollectionModel");
 
     qmlRegisterType<EventFilter>("CCTV_Viewer.Utils", 1, 0, "EventFilter");
+    qmlRegisterType<WindowVisibilityWatcher>("CCTV_Viewer.Utils", 1, 0, "WindowVisibilityWatcher");
 
     qmlRegisterSingletonType<SystemStats>("CCTV_Viewer.Core", 1, 0, "SystemStats",
                                           []([[maybe_unused]] QQmlEngine *engine,

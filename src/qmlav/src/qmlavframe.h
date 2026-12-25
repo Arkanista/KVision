@@ -70,6 +70,7 @@ public:
     QmlAVPixelFormat swPixelFormat() const;
     QmlAVColorSpace colorSpace() const;
 
+    QVideoFrame toVideoFrame(int maxWidth = 0) const;
     operator QVideoFrame() const;
 };
 

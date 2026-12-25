@@ -2,6 +2,51 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.3.0] - 2026-12-25
+
+KVision VMS **3.3.0** is a major release combining everything developed and tested across `v3.3.0-beta.1`, `beta.2`, and `beta.3` along with new security, performance, and interface improvements. All major new features — **hardware (GPU) video decoding** and the **Web Remote Control panel** — remain **opt-in and disabled by default**, so upgrading will never unexpectedly change your existing setup or open any network ports.
+
+### Optional Hardware (GPU) Video Decoding & Stability Guards
+
+* **Always opt-in & safe defaults**: After updating, KVision continues to use software (CPU) decoding exactly as before until you explicitly enable GPU acceleration in *Settings → Decoding & Quality*.
+* **Flexible control per layout and window**: Turn GPU decoding on globally (*CPU only / Auto (GPU)*), choose a separate mode (*Default / GPU / CPU*) for each saved layout in *Views*, *Layout & Grid Tools*, or the web remote panel, and independently control whether auxiliary multi-monitor windows are allowed to use GPU decoding.
+* **Best fit for hardware**: GPU decoding is most beneficial on systems with a weaker CPU and a dedicated graphics card (on high-end desktop CPUs, CPU usage differences may be modest while viewing small sub-streams).
+* **Automatic memory protection & freeze-free switching**: Before assigning a stream to the GPU, KVision checks available graphics memory (or system RAM on integrated GPUs) and keeps extra tiles safely on CPU if memory runs low — without slowing down grid startup. Switching active layouts between CPU and GPU happens smoothly without disconnecting every camera at once, and raising or lowering the GPU slot limit dynamically rebalances active viewports in real time.
+* **Lower VRAM usage & clear indicators**: Tighter hardware frame queues reduce memory usage per GPU stream, a 30-second safety breaker protects drivers if an allocation error occurs, and a persistent *VRAM limit* indicator appears in Settings and the web remote panel whenever memory protection is active. Optional detailed viewport badges show GPU/CPU status, decoder driver, and estimated VRAM per tile.
+* **Global live stream switch**: Quickly switch cameras configured as *Auto* between *Auto*, *Main*, and *Sub* streams from one place.
+
+### Built-in HTTPS LAN Web Remote Control Panel
+
+* **Disabled by default & encrypted**: Enable it manually in *Settings → Remote Control*. Defaults to **HTTPS** (TLS 1.2+) with an automatically generated self-signed certificate (or your own `.crt`/`.key` files) and digest password authentication.
+* **Per-window control & live grid preview**: Dedicated sections for the main window and each auxiliary window let you switch layouts, toggle fullscreen, and inspect a live status grid with optional on-demand frame snapshots (frames are only captured when requested to save resources).
+* **Remote configuration & workstation name**: Control global and per-layout GPU/CPU decoding, GPU slot limits, performance profiles, Eco FPS limits, display overlays, and right-click menu options; check live system statistics charts; export or import settings (with optional restart); check for updates; and remotely restart KVision. Each instance shows a configurable workstation name (defaults to your computer's hostname on both Linux and Windows).
+* **Remembered form & custom update channel**: Your remote control form settings (including port and HTTPS choice) are remembered across restarts, and a protected custom update channel field lets advanced users point update checks at their own repository.
+
+### Remote Access Security: IP Access Control & 30-Day Audit Log
+
+* **IP / CIDR Access Control (desktop-only, Default-Deny)**: Filter incoming remote control connections before the encrypted handshake begins. By default, only private/local networks (LAN) and localhost are allowed while everything else is denied. Supports individual IPs, CIDR subnets, and IPv4 ranges, with blocklist always taking priority over allowlist, a live IP tester, public/wildcard warnings, and a list of recently blocked addresses with one-click *+ Allow*.
+* **Persistent 30-day audit log**: Remote logins (successful, failed, and locked out after repeated attempts), blocked IP connections, server start/stop events, and actions triggered from the web remote menu are permanently recorded to `remote_audit.jsonl` (owner-only permissions) and printed in `--verbose` logs. View, filter (*All / Logins / Actions / Blocked*), and search the history read-only in *Settings → Remote Control*. For safety, retention (default `30` days) is intentionally editable only via `[RemoteControl] auditLogRetentionDays` in `KVision.conf` and cannot be cleared from the interface.
+
+### Performance Profiles for Weaker Hardware & Minimize Power Saving
+
+* **Three performance profiles**: Choose between **Normal (Full)** (native resolution, smooth scaling, uncapped FPS — unchanged default), **Eco (Smooth)** (configurable grid FPS limit of `5 / 8 / 10 / 12 / 15` FPS, disabled grid smoothing, smart downscaling of high-resolution streams wider than `960 px` while leaving regular sub-streams untouched, and B-frame skipping), and **Ultra-Eco (Keyframes)** (keyframes only on grids with more than 4 cameras, significantly lowering CPU and VRAM usage). Opening any camera in fullscreen, 1:1, or quick playback automatically restores full native quality and frame rate.
+* **True per-window pause when minimized**: Enabling *Pause video decoding & rendering when window is minimized* now pauses each window independently (main or auxiliary) across Windows, X11, and Linux Wayland/KWin (including hidden/unexposed windows), keeping camera connections alive in the background while cutting both CPU and GPU usage to near zero until the window is restored.
+
+### Interface & Monitoring Improvements
+
+* **Unified viewport & recorder action bars**: Action buttons in live viewports, archive playback, and the connected recorders list are now combined into a clean segmented toolbar with adjustable background transparency in Settings.
+* **Redesigned Layout Groups editor**: Easier two-column layout with a live top-bar preview, drag-and-drop ordering, separators, and clearer *Hidden / Group only / On bar* toggles.
+* **Dedicated Settings tabs & dual-line statistics**: Decoding & Quality and Remote Control now have their own tabs in Settings. System statistics include dual-line **CPU**, **GPU**, and **VRAM** charts comparing total system usage against KVision itself, including support for integrated GPUs (Intel, AMD, and Windows shared GPU memory).
+
+### Reliability & Bug Fixes
+
+* Automatically re-acquire Linux *Keep Awake* / *Prevent Screen Blanking* inhibitors if desktop screensaver or power services start late at login or restart during a session (credit to `cloudit24/KVision` commit `cc1579d8` for the initial fix).
+* Fixed desktop interface freezes and crashes when switching languages.
+* Fixed IP access control rules not displaying or persisting cleanly in the Settings form.
+* Fixed un-minimizing sometimes failing to resume live playback until maximizing the window.
+* Fixed remote restart triggering a false "already running" warning.
+* Fixed auxiliary window GPU startup timing, default NVR layout naming in the web panel and Tools window, Settings sidebar version wrapping, and window size persistence across fullscreen and maximize transitions.
+
 ## [3.3.0-beta.3] - 2026-12-24
 
 > [!NOTE]

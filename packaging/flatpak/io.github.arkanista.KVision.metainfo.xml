@@ -90,6 +90,19 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="3.3.0" date="2026-12-25">
+      <description>
+        <p>Major release combining all 3.3.0 beta updates with remote access security, performance profiles, and interface improvements. GPU decoding and the web remote control panel remain disabled by default.</p>
+        <ul>
+          <li>Added opt-in hardware (GPU) video decoding globally, per layout, and for auxiliary windows with automatic VRAM/RAM safety guards, freeze-free live switching, dynamic slot rebalancing, and detailed decoding badges</li>
+          <li>Added a disabled-by-default HTTPS LAN Web Remote Control panel with per-window sections, live grid preview and on-demand frame capture, system charts, display and context-menu toggles, config export/import, workstation name, and a custom update channel</li>
+          <li>Added desktop-only Default-Deny IP/CIDR Access Control and a persistent 30-day remote access audit log viewable read-only in Settings (retention configured via KVision.conf)</li>
+          <li>Added Normal, Eco (configurable 5/8/10/12/15 FPS cap and smart high-res grid downscaling), and Ultra-Eco performance profiles plus per-window pause of decoding and rendering when minimized (Windows, X11, and Wayland)</li>
+          <li>Redesigned Layout Groups editor, unified segmented action bars with adjustable transparency, dedicated Decoding &amp; Quality and Remote Control tabs, and dual-line CPU, GPU, and VRAM charts including integrated GPUs</li>
+          <li>Improved Linux Keep Awake D-Bus recovery and fixed language-switch freezes, IP ACL persistence, un-minimize playback resume, remote restart conflicts, NVR layout naming, and window size persistence</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.3.0-beta.3" date="2026-12-24" type="development">
       <description>
         <p>Reliability update building on v3.3.0-beta.2 for unattended Linux camera stations.</p>

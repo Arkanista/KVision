@@ -10,6 +10,7 @@
 #include <QFileDevice>
 #include <QFileInfo>
 #include <QHostAddress>
+#include <QHostInfo>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLocalServer>
@@ -19,11 +20,13 @@
 #include <QRandomGenerator>
 #include <QSettings>
 #include <QStandardPaths>
+#include <QSysInfo>
 #include <QTcpSocket>
 #include <QTemporaryFile>
 #include <QTimer>
 #include <QUrlQuery>
 #include <algorithm>
+#include <functional>
 #include <memory>
 
 #ifndef _WIN32
@@ -175,15 +178,36 @@ public:
         m_key = key;
     }
 
+    void setPeerFilter(std::function<bool(const QHostAddress &)> filter)
+    {
+        m_peerFilter = std::move(filter);
+    }
+
 protected:
     void incomingConnection(qintptr socketDescriptor) override
     {
         if (!m_tlsEnabled) {
-            QTcpServer::incomingConnection(socketDescriptor);
+            auto *tcpSocket = new QTcpSocket(this);
+            if (!tcpSocket->setSocketDescriptor(socketDescriptor)) {
+                delete tcpSocket;
+                return;
+            }
+            if (m_peerFilter && !m_peerFilter(tcpSocket->peerAddress())) {
+                tcpSocket->abort();
+                delete tcpSocket;
+                return;
+            }
+            addPendingConnection(tcpSocket);
             return;
         }
         auto *sslSocket = new QSslSocket(this);
         if (!sslSocket->setSocketDescriptor(socketDescriptor)) {
+            delete sslSocket;
+            return;
+        }
+        // Reject disallowed peers BEFORE spending CPU on TLS handshake!
+        if (m_peerFilter && !m_peerFilter(sslSocket->peerAddress())) {
+            sslSocket->abort();
             delete sslSocket;
             return;
         }
@@ -203,6 +227,7 @@ private:
     bool m_tlsEnabled = false;
     QSslCertificate m_cert;
     QSslKey m_key;
+    std::function<bool(const QHostAddress &)> m_peerFilter;
 };
 
 QString formatCertFingerprint(const QSslCertificate &cert)
@@ -328,10 +353,28 @@ RemoteControl::RemoteControl(QObject *parent)
     : QObject(parent)
 {
 #ifndef QT_NO_SSL
-    m_server = new TlsTcpServer(this);
+    auto *tlsServer = new TlsTcpServer(this);
+    tlsServer->setPeerFilter([this](const QHostAddress &peer) { return checkIncomingPeer(peer); });
+    m_server = tlsServer;
 #else
     m_server = new QTcpServer(this);
 #endif
+    m_ipAccess.configure(true, true, QString(), QString());
+    m_auditLog.setFilePath(QDir(defaultCertDir()).filePath(QStringLiteral("remote_audit.jsonl")));
+    m_auditLog.setRetentionDays(RemoteAuditLog::kDefaultRetentionDays);
+    if (!Context::isAuxiliary()) {
+        m_auditLog.loadAndPrune();
+        auto *pruneTimer = new QTimer(this);
+        pruneTimer->setInterval(6 * 60 * 60 * 1000);
+        connect(pruneTimer, &QTimer::timeout, this, [this]() {
+            const int before = m_auditLog.count();
+            m_auditLog.loadAndPrune();
+            if (m_auditLog.count() != before) {
+                emit auditLogChanged();
+            }
+        });
+        pruneTimer->start();
+    }
     connect(m_server, &QTcpServer::newConnection, this, &RemoteControl::onConnection);
 
 #ifndef QT_NO_SSL
@@ -366,6 +409,143 @@ bool RemoteControl::sslSupported() const
 #else
     return false;
 #endif
+}
+
+QString RemoteControl::defaultStationName() const
+{
+    QString name = QSysInfo::machineHostName().trimmed();
+    if (name.isEmpty()) {
+        name = QHostInfo::localHostName().trimmed();
+    }
+    return name.isEmpty() ? QStringLiteral("KVision") : name;
+}
+
+void RemoteControl::setAccessPolicy(bool allowPrivate, bool allowLoopback,
+                                    const QString &allowRules, const QString &blockRules)
+{
+    m_ipAccess.configure(allowPrivate, allowLoopback, allowRules, blockRules);
+    qInfo().noquote() << "[Remote] Updated IP access policy:"
+                      << "private=" << allowPrivate
+                      << "loopback=" << allowLoopback
+                      << "allowCount=" << IpAccessControl::parseRules(allowRules).count
+                      << "blockCount=" << IpAccessControl::parseRules(blockRules).count;
+}
+
+QVariantMap RemoteControl::validateIpRules(const QString &rulesText) const
+{
+    const auto res = IpAccessControl::parseRules(rulesText);
+    return {
+        { QStringLiteral("valid"), res.valid },
+        { QStringLiteral("count"), res.count },
+        { QStringLiteral("invalidLines"), res.invalidLines },
+        { QStringLiteral("hasPublicOrWildcard"), res.hasPublicOrWildcard }
+    };
+}
+
+QVariantMap RemoteControl::testIpAddress(const QString &ipStr,
+                                         bool allowPrivate, bool allowLoopback,
+                                         const QString &allowRules, const QString &blockRules) const
+{
+    const QHostAddress addr(ipStr.trimmed());
+    if (ipStr.trimmed().isEmpty() || addr.isNull()) {
+        return {
+            { QStringLiteral("valid"), false },
+            { QStringLiteral("allowed"), false },
+            { QStringLiteral("reason"), QStringLiteral("invalid") },
+            { QStringLiteral("matchedRule"), QString() }
+        };
+    }
+    IpAccessControl temp;
+    temp.configure(allowPrivate, allowLoopback, allowRules, blockRules);
+    const auto eval = temp.evaluate(addr);
+    return {
+        { QStringLiteral("valid"), true },
+        { QStringLiteral("allowed"), eval.allowed },
+        { QStringLiteral("reason"), eval.reason },
+        { QStringLiteral("matchedRule"), eval.matchedRule }
+    };
+}
+
+void RemoteControl::clearRecentBlockedIps()
+{
+    if (!m_recentBlockedIps.isEmpty()) {
+        m_recentBlockedIps.clear();
+        emit recentBlockedIpsChanged();
+    }
+}
+
+void RemoteControl::setAuditLogRetentionDays(int days)
+{
+    const int prevDays = m_auditLog.retentionDays();
+    const int prevCount = m_auditLog.count();
+    m_auditLog.setRetentionDays(days);
+    if (m_auditLog.retentionDays() != prevDays || m_auditLog.count() != prevCount) {
+        emit auditLogChanged();
+    }
+}
+
+QVariantList RemoteControl::queryAuditLogs(const QString &category, const QString &searchText, int limit) const
+{
+    return m_auditLog.query(category, searchText, limit);
+}
+
+void RemoteControl::reloadAuditLogs()
+{
+    if (!Context::isAuxiliary()) {
+        m_auditLog.loadAndPrune();
+        emit auditLogChanged();
+    }
+}
+
+void RemoteControl::logAudit(const QString &cat, const QString &type, const QString &ip,
+                             const QString &user, const QString &action, const QString &detail)
+{
+    if (Context::isAuxiliary()) {
+        return;
+    }
+    m_auditLog.append(cat, type, ip, user, action, detail);
+    emit auditLogChanged();
+}
+
+bool RemoteControl::checkIncomingPeer(const QHostAddress &peer)
+{
+    const auto eval = m_ipAccess.evaluate(peer);
+    if (eval.allowed) {
+        return true;
+    }
+    const QString ip = IpAccessControl::normalizeAddress(peer).toString();
+    recordBlockedIp(ip.isEmpty() ? peer.toString() : ip, eval.reason);
+    return false;
+}
+
+void RemoteControl::recordBlockedIp(const QString &ip, const QString &reason)
+{
+    const qint64 nowMs = QDateTime::currentMSecsSinceEpoch();
+    const qint64 lastLog = m_blockedLogLastMs.value(ip, 0);
+    if (nowMs - lastLog >= 60 * 1000) {
+        m_blockedLogLastMs.insert(ip, nowMs);
+        qWarning().noquote() << "[Remote] Blocked connection from" << ip << "(" << reason << ")";
+        logAudit(QStringLiteral("blocked"), QStringLiteral("ip_blocked"), ip, QString(),
+                 QStringLiteral("acl-deny"), reason);
+    }
+
+    QVariantList updated;
+    updated.append(QVariantMap{
+        { QStringLiteral("ip"), ip },
+        { QStringLiteral("reason"), reason },
+        { QStringLiteral("time"), QDateTime::currentDateTime().toString(QStringLiteral("HH:mm:ss")) }
+    });
+    for (const QVariant &entry : m_recentBlockedIps) {
+        if (updated.size() >= 10) {
+            break;
+        }
+        const QVariantMap map = entry.toMap();
+        if (map.value(QStringLiteral("ip")).toString() != ip) {
+            updated.append(map);
+        }
+    }
+    m_recentBlockedIps = updated;
+    emit recentBlockedIpsChanged();
 }
 
 void RemoteControl::setLastError(const QString &err)
@@ -530,6 +710,9 @@ bool RemoteControl::start(int port, const QString &username, const QString &pass
     }
     setLastError(QString());
     qInfo().noquote() << "[Remote] Listening on port" << port << (m_useHttps ? "(HTTPS)" : "(HTTP)");
+    logAudit(QStringLiteral("system"), QStringLiteral("server_start"), QStringLiteral("local"),
+             m_username, QStringLiteral("start"),
+             QStringLiteral("port=%1 %2").arg(port).arg(m_useHttps ? QStringLiteral("HTTPS") : QStringLiteral("HTTP")));
     emit runningChanged();
     return true;
 }
@@ -557,7 +740,11 @@ void RemoteControl::stop()
     m_server->close();
     m_nonces.clear();
     m_failures.clear();
+    m_sessionLastActivityMs.clear();
+    m_sessionLastLoginLogMs.clear();
     qInfo() << "[Remote] Stopped";
+    logAudit(QStringLiteral("system"), QStringLiteral("server_stop"), QStringLiteral("local"),
+             m_username, QStringLiteral("stop"), QStringLiteral("stopped"));
     emit runningChanged();
 }
 
@@ -820,7 +1007,7 @@ void RemoteControl::finishGridSnapshots(int requestId)
 void RemoteControl::onConnection()
 {
     while (QTcpSocket *socket = m_server->nextPendingConnection()) {
-        if (m_connections >= kMaxConnections || !isPrivateNetwork(normalized(socket->peerAddress()))) {
+        if (m_connections >= kMaxConnections || !checkIncomingPeer(socket->peerAddress())) {
             socket->abort();
             socket->deleteLater();
             continue;
@@ -889,6 +1076,11 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
     const qint64 now = QDateTime::currentMSecsSinceEpoch();
     const QString peer = normalized(socket->peerAddress()).toString();
     if (m_failures.value(peer).blockedUntilMs > now) {
+        if (now - m_rateLimitAuditLastMs.value(peer, 0) >= 60 * 1000) {
+            m_rateLimitAuditLastMs.insert(peer, now);
+            logAudit(QStringLiteral("auth"), QStringLiteral("login_locked"), peer, QString(),
+                     QStringLiteral("rate-limit"), QStringLiteral("429 Too Many Requests"));
+        }
         respond(socket, 429, "text/plain", "Too many wrong passwords. Try again in a minute.");
         return;
     }
@@ -906,16 +1098,36 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
         return;
     }
 
-    switch (authenticate(request)) {
-    case Auth::Ok:
+    QString authUser;
+    switch (authenticate(request, &authUser)) {
+    case Auth::Ok: {
         m_failures.remove(peer);
+        const QString sessionKey = peer + QLatin1Char('|') + authUser;
+        const qint64 lastAct = m_sessionLastActivityMs.value(sessionKey, 0);
+        const qint64 lastLoginLog = m_sessionLastLoginLogMs.value(sessionKey, 0);
+        const bool isNewOrIdle = (lastAct == 0) || ((now - lastAct) > 15 * 60 * 1000);
+        const bool isPageLoad = (request.method == "GET" && request.target == "/" && (now - lastLoginLog) > 60 * 1000);
+        if (isNewOrIdle || isPageLoad) {
+            m_sessionLastLoginLogMs.insert(sessionKey, now);
+            logAudit(QStringLiteral("auth"), QStringLiteral("login_ok"), peer, authUser,
+                     QStringLiteral("login"),
+                     m_useHttps ? QStringLiteral("HTTPS session") : QStringLiteral("HTTP session"));
+        }
+        m_sessionLastActivityMs.insert(sessionKey, now);
         break;
+    }
     case Auth::Wrong: {
         Failures &failures = m_failures[peer];
         if (++failures.count >= kMaxFailures) {
             failures.count = 0;
             failures.blockedUntilMs = now + kBlockMs;
             qWarning().noquote() << "[Remote]" << peer << "blocked for 60s after" << kMaxFailures << "wrong passwords";
+            logAudit(QStringLiteral("auth"), QStringLiteral("login_locked"), peer, authUser,
+                     QStringLiteral("login"),
+                     QStringLiteral("Locked 60s after %1 failed attempts").arg(kMaxFailures));
+        } else {
+            logAudit(QStringLiteral("auth"), QStringLiteral("login_fail"), peer, authUser,
+                     QStringLiteral("login"), QStringLiteral("Invalid credentials"));
         }
         respond(socket, 401, "text/plain", "Sign-in required", challenge(false));
         return;
@@ -954,6 +1166,8 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
                 QJsonDocument(QJsonObject::fromVariantMap(m_statsStatus)).toJson(QJsonDocument::Compact));
     } else if (request.method == "GET" && request.target == "/api/config/export") {
         emit configExportRequested();
+        logAudit(QStringLiteral("action"), QStringLiteral("config_export"), peer, authUser,
+                 QStringLiteral("config-export"), QStringLiteral("KVision.conf"));
         const QString cfgPath = Context::config() ? Context::config()->fileName() : QSettings().fileName();
         QFile cfgFile(cfgPath);
         if (!cfgFile.open(QIODevice::ReadOnly)) {
@@ -988,6 +1202,10 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
         const bool restartAfter = (request.headers.value("x-kvision-restart") == "1");
         m_configImportOk = false;
         emit configImportRequested(tmp.fileName(), restartAfter);
+        logAudit(QStringLiteral("action"), QStringLiteral("config_import"), peer, authUser,
+                 QStringLiteral("config-import"),
+                 QStringLiteral("ok=%1 restart=%2").arg(m_configImportOk ? QStringLiteral("true") : QStringLiteral("false"),
+                                                        restartAfter ? QStringLiteral("true") : QStringLiteral("false")));
         if (!m_configImportOk) {
             respond(socket, 500, "application/json", "{\"ok\":false}");
             return;
@@ -1000,6 +1218,9 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
             return;
         }
         const int winId = parseWindowParam(request.target);
+        logAudit(QStringLiteral("action"), QStringLiteral("grid_snapshots"), peer, authUser,
+                 QStringLiteral("grid-snapshots"),
+                 winId > 0 ? QStringLiteral("aux#%1").arg(winId) : QStringLiteral("main"));
         if (winId > 0) {
             forwardToAuxiliary(winId, "{\"cmd\":\"snapshots\"}\n", 8000, QPointer<QTcpSocket>(socket), false);
             return;
@@ -1033,6 +1254,7 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
                 const int layoutIdx = parts[1].toInt(&okIdx);
                 if (okAux && okIdx && auxId > 0 && layoutIdx >= -1) {
                     qInfo().noquote() << "[Remote] Command" << name << value << "from" << peer;
+                    logAudit(QStringLiteral("action"), QStringLiteral("command"), peer, authUser, name, value);
                     forwardToAuxiliary(auxId,
                                        QByteArray("{\"cmd\":\"layout\",\"index\":") + QByteArray::number(layoutIdx) + "}\n",
                                        2500, QPointer<QTcpSocket>(socket), false);
@@ -1048,6 +1270,7 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
                 const int auxId = parts[0].toInt(&okAux);
                 if (okAux && auxId > 0) {
                     qInfo().noquote() << "[Remote] Command" << name << value << "from" << peer;
+                    logAudit(QStringLiteral("action"), QStringLiteral("command"), peer, authUser, name, value);
                     forwardToAuxiliary(auxId,
                                        QByteArray("{\"cmd\":\"fullscreen\",\"on\":") + (parts[1] == QLatin1String("on") ? "true" : "false") + "}\n",
                                        2500, QPointer<QTcpSocket>(socket), false);
@@ -1058,6 +1281,7 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
             return;
         }
         qInfo().noquote() << "[Remote] Command" << name << value << "from" << peer;
+        logAudit(QStringLiteral("action"), QStringLiteral("command"), peer, authUser, name, value);
         respond(socket, 200, "application/json", "{\"ok\":true}");
         QTimer::singleShot(100, this, [this, name, value]() { emit commandReceived(name, value); });
     } else {
@@ -1065,13 +1289,16 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
     }
 }
 
-RemoteControl::Auth RemoteControl::authenticate(const Request &request)
+RemoteControl::Auth RemoteControl::authenticate(const Request &request, QString *outUser)
 {
     const QByteArray header = request.headers.value("authorization");
     if (!header.toLower().startsWith("digest ")) {
         return Auth::Missing;
     }
     const QHash<QByteArray, QByteArray> fields = parseDigest(header.mid(7));
+    if (outUser) {
+        *outUser = QString::fromUtf8(fields.value("username"));
+    }
     const QByteArray nonce = fields.value("nonce");
     const auto it = m_nonces.find(nonce);
     if (it == m_nonces.end() || QDateTime::currentMSecsSinceEpoch() - it->createdMs > kNonceLifetimeMs) {

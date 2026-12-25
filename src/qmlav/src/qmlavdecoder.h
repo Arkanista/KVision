@@ -76,6 +76,11 @@ public:
     int packetQueueLength() const { return m_threadTask.argsQueue()->length(); }
     int frameQueueLength() const { return m_counters.frameQueueLength; }
 
+    void setKeyFramesOnly(bool enabled) { m_keyFramesOnly.store(enabled, std::memory_order_relaxed); }
+    void setFastDecode(bool enabled) { m_fastDecode.store(enabled, std::memory_order_relaxed); }
+    void setSkipNonRef(bool enabled) { m_skipNonRef.store(enabled, std::memory_order_relaxed); }
+    void requestResumeSync() { m_needResumeSync.store(true, std::memory_order_release); }
+
     auto &counters() { return m_counters; }
     const auto &counters() const { return m_counters; }
 
@@ -115,6 +120,11 @@ private:
     QmlAVThreadLiveController<QmlAVLoopController> m_thread;
 
     Counters m_counters;
+    std::atomic<bool> m_keyFramesOnly{false};
+    std::atomic<bool> m_fastDecode{false};
+    std::atomic<bool> m_skipNonRef{false};
+    std::atomic<bool> m_needResumeSync{false};
+    int m_resumeDroppedPackets = 0;
 };
 
 class QmlAVVideoDecoder final : public QmlAVDecoder

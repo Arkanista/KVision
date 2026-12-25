@@ -25,6 +25,12 @@ class QmlAVPlayer : public QObject, public QQmlParserStatus
     Q_PROPERTY(QString videoCodecName READ videoCodecName NOTIFY decodingInfoChanged)
     Q_PROPERTY(double estimatedVramMB READ estimatedVramMB NOTIFY decodingInfoChanged)
     Q_PROPERTY(bool hwAccelPriority READ hwAccelPriority WRITE setHwAccelPriority NOTIFY hwAccelPriorityChanged)
+    Q_PROPERTY(int maxPresentationFps READ maxPresentationFps WRITE setMaxPresentationFps NOTIFY maxPresentationFpsChanged)
+    Q_PROPERTY(int maxPresentationWidth READ maxPresentationWidth WRITE setMaxPresentationWidth NOTIFY maxPresentationWidthChanged)
+    Q_PROPERTY(bool pauseVideoPresentation READ pauseVideoPresentation WRITE setPauseVideoPresentation NOTIFY pauseVideoPresentationChanged)
+    Q_PROPERTY(bool keyFramesOnly READ keyFramesOnly WRITE setKeyFramesOnly NOTIFY keyFramesOnlyChanged)
+    Q_PROPERTY(bool fastDecode READ fastDecode WRITE setFastDecode NOTIFY fastDecodeChanged)
+    Q_PROPERTY(bool skipNonRef READ skipNonRef WRITE setSkipNonRef NOTIFY skipNonRefChanged)
 
     QMLAV_PROPERTY_DECL(QVariantMap, avOptions, setAVOptions, avOptionsChanged);
     QMLAV_PROPERTY_DECL(bool, autoLoad, setAutoLoad, autoLoadChanged) = true;
@@ -54,6 +60,18 @@ public:
     double estimatedVramMB() const { return m_estimatedVramMB; }
     bool hwAccelPriority() const { return m_hwAccelPriority; }
     void setHwAccelPriority(bool priority);
+    int maxPresentationFps() const { return m_maxPresentationFps; }
+    void setMaxPresentationFps(int fps);
+    int maxPresentationWidth() const { return m_maxPresentationWidth; }
+    void setMaxPresentationWidth(int width);
+    bool pauseVideoPresentation() const { return m_pauseVideoPresentation; }
+    void setPauseVideoPresentation(bool pause);
+    bool keyFramesOnly() const { return m_keyFramesOnly; }
+    void setKeyFramesOnly(bool enabled);
+    bool fastDecode() const { return m_fastDecode; }
+    void setFastDecode(bool enabled);
+    bool skipNonRef() const { return m_skipNonRef; }
+    void setSkipNonRef(bool enabled);
     virtual void classBegin() override {}
     virtual void componentComplete() override;
 
@@ -61,6 +79,12 @@ signals:
     void fpsChanged();
     void decodingInfoChanged();
     void hwAccelPriorityChanged();
+    void maxPresentationFpsChanged();
+    void maxPresentationWidthChanged();
+    void pauseVideoPresentationChanged();
+    void keyFramesOnlyChanged();
+    void fastDecodeChanged();
+    void skipNonRefChanged();
 
 public slots:
     void play();
@@ -96,6 +120,13 @@ private:
     QString m_videoCodecName;
     double m_estimatedVramMB = 0.0;
     bool m_hwAccelPriority = false;
+    int m_maxPresentationFps = 0;
+    int m_maxPresentationWidth = 0;
+    bool m_pauseVideoPresentation = false;
+    bool m_keyFramesOnly = false;
+    bool m_fastDecode = false;
+    bool m_skipNonRef = false;
+    double m_nextPresentMs = 0.0;
 };
 
 #endif // QMLAVPLAYER_H

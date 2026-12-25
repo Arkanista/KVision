@@ -1,3 +1,12 @@
+3.3.0
+  * Added opt-in hardware (GPU) video decoding (global, per-layout, and auxiliary window controls) with shared slot limits, automatic VRAM/RAM safety guard, freeze-free live switching, dynamic slot rebalancing, tighter hardware frame queues, circuit breaker, and detailed decoding badges
+  * Added a global live stream quality switch (Auto / Main / Sub) and dedicated Decoding & Quality and Remote Control tabs in Settings
+  * Added a disabled-by-default HTTPS LAN Web Remote Control panel with per-window sections, live grid preview with on-demand frame capture, live system charts, display and context-menu toggles, config export/import with optional restart, remote restart, workstation name, remembered form settings, and a protected custom update channel
+  * Added desktop-only Default-Deny IP/CIDR Access Control with live IP tester and recently blocked list, plus a persistent 30-day remote access audit log viewable read-only in Settings (retention configurable only via KVision.conf)
+  * Added performance profiles for weaker hardware (Normal, Eco with configurable 5/8/10/12/15 FPS cap, smart >960px grid downscaling and non-smoothed tiles, Ultra-Eco keyframes-only for >4 camera grids) and true per-window pause of video decoding and rendering when minimized across Windows, X11, and Linux Wayland
+  * Redesigned Layout Groups editor with live top-bar preview and drag-and-drop, unified live/archive/recorder action bars with configurable transparency, and added dual-line CPU/GPU/VRAM charts (total system vs. KVision) including integrated GPUs
+  * Re-acquired Linux D-Bus Keep Awake / Prevent Screen Blanking inhibitors on late start or service restart; fixed language-switch freezes/crashes, IP ACL persistence, un-minimize resume, remote restart conflicts, NVR layout naming, version wrapping, and window size persistence
+
 3.3.0beta3
   * Re-acquire Linux D-Bus Keep Awake / Prevent Screen Blanking inhibitors (org.freedesktop.ScreenSaver, org.gnome.SessionManager, org.freedesktop.PowerManagement.Inhibit) whenever a desktop service starts late at login or restarts
 

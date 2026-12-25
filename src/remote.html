@@ -541,6 +541,11 @@
     border: 1px solid #22303c;
     border-radius: 6px;
   }
+  .dec-item-all {
+    background: #12202a;
+    border-color: #214f52;
+    margin-bottom: 10px;
+  }
   .dec-label {
     display: flex;
     align-items: center;
@@ -635,7 +640,10 @@
     <div class="brand">
       <img class="app-icon" src="/icon.png" alt="KVision" width="38" height="38">
       <div>
-        <h1 id="title">KVision VMS</h1>
+        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h1 id="title" style="margin:0;">KVision VMS</h1>
+          <span class="pill" id="stationPill" style="display:none; color:#00f5d4; border-color:#214f52; background:#10232b; font-size:11px;"></span>
+        </div>
         <div class="meta">
           <span id="versionText">&hellip;</span>
           <span class="pill" id="protoPill">HTTPS</span>
@@ -671,6 +679,24 @@
     <legend data-l="streams">Global stream</legend>
     <div class="row stack-mobile" id="streams"></div>
     <div class="divider"></div>
+    <div class="stepper-row" style="margin-bottom:8px;">
+      <div class="stepper-label">
+        <span data-l="globalDecodingLabel">Video Decoding (GPU / CPU)</span>
+      </div>
+      <div class="dec-seg" id="globalDecodingSeg"></div>
+    </div>
+    <div class="stepper-row" style="margin-bottom:8px;">
+      <div class="stepper-label">
+        <span data-l="perfProfileLabel">Performance profile (weak hardware)</span>
+      </div>
+      <div class="dec-seg" id="perfProfileSeg"></div>
+    </div>
+    <div class="stepper-row" id="ecoFpsRow" style="margin-bottom:8px; display:none;">
+      <div class="stepper-label">
+        <span data-l="ecoMaxFpsLabel">Grid FPS limit (Eco)</span>
+      </div>
+      <div class="dec-seg" id="ecoFpsSeg"></div>
+    </div>
     <div class="stepper-row">
       <div class="stepper-label">
         <span data-l="maxGpuSlots">Max concurrent GPU slots</span>
@@ -690,6 +716,7 @@
 
   <fieldset>
     <legend data-l="layoutDecodingSection">Video decoding per layout</legend>
+    <div class="dec-item dec-item-all" id="allLayoutsDecodingRow"></div>
     <div class="dec-list" id="layoutDecodingList"></div>
   </fieldset>
 
@@ -1084,8 +1111,16 @@ el("importConfigBtn").addEventListener("click", async () => {
 function render(s) {
   setOffline(false);
   labels = s.labels || {};
-  document.title = s.name || "KVision VMS";
+  const stationName = String(s.stationName || "").trim();
+  document.title = stationName ? ((s.name || "KVision VMS") + " \u2014 " + stationName) : (s.name || "KVision VMS");
   el("title").textContent = s.name || "KVision VMS";
+  const stPill = el("stationPill");
+  if (stationName) {
+    stPill.textContent = stationName;
+    stPill.style.display = "inline-flex";
+  } else {
+    stPill.style.display = "none";
+  }
   el("versionText").textContent = s.version || "";
 
   const proto = (s.protocol || "HTTPS").toUpperCase();
@@ -1156,8 +1191,11 @@ function render(s) {
   }
 
   const key = JSON.stringify({
+    stationName: s.stationName,
     layouts: s.layouts, aux: s.auxiliaryWindows, mainGpu: s.mainGpuActive,
-    cur: s.currentLayout, stream: s.streamMode,
+    cur: s.currentLayout, stream: s.streamMode, videoDecodingMode: s.videoDecodingMode,
+    performanceProfile: s.performanceProfile,
+    ecoMaxFps: s.ecoMaxFps,
     allowGpuAux: s.allowGpuInAuxiliary, fs: s.fullScreen, view: s.view, cm: s.contextMenu, labels: s.labels
   });
   if (key === shown) return;
@@ -1201,7 +1239,82 @@ function render(s) {
     mkBtn(l.name, l.index === s.currentLayout, () => send("layout", l.index), "aux-layout-btn", l.badgeColor || "#00f5d4")
   ));
 
-  el("layoutDecodingList").replaceChildren(...(s.layouts || []).map(l => {
+  const gDecSeg = el("globalDecodingSeg");
+  const curGlobalMode = s.videoDecodingMode || "cpu";
+  gDecSeg.replaceChildren(...[
+    ["cpu", labels.globalDecodingCpu || "CPU only (Default)", "active-cpu"],
+    ["auto", labels.globalDecodingAuto || "Auto (GPU)", "active-gpu"]
+  ].map(([m, text, cls]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = text;
+    const isActive = (curGlobalMode === m);
+    if (isActive) b.className = cls;
+    b.setAttribute("aria-pressed", isActive);
+    b.onclick = () => send("video-decoding-mode", m);
+    return b;
+  }));
+
+  const pProfSeg = el("perfProfileSeg");
+  const curPerf = s.performanceProfile || "normal";
+  const curEcoFps = s.ecoMaxFps || 12;
+  pProfSeg.replaceChildren(...[
+    ["normal", labels.perfNormal || "Normal", "active-def"],
+    ["eco", (labels.perfEco || "Eco") + " (" + curEcoFps + " FPS)", "active-gpu"],
+    ["ultra_eco", labels.perfUltraEco || "Ultra-Eco", "active-cpu"]
+  ].map(([m, text, cls]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = text;
+    const isActive = (curPerf === m);
+    if (isActive) b.className = cls;
+    b.setAttribute("aria-pressed", isActive);
+    b.onclick = () => send("performance-profile", m);
+    return b;
+  }));
+
+  const ecoFpsRow = el("ecoFpsRow");
+  const ecoFpsSeg = el("ecoFpsSeg");
+  ecoFpsRow.style.display = (curPerf === "eco") ? "" : "none";
+  ecoFpsSeg.replaceChildren(...[5, 8, 10, 12, 15].map(f => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = String(f);
+    const isActive = (curEcoFps === f);
+    if (isActive) b.className = "active-gpu";
+    b.setAttribute("aria-pressed", isActive);
+    b.onclick = () => send("eco-max-fps", f);
+    return b;
+  }));
+
+  const allDecRow = el("allLayoutsDecodingRow");
+  const allDecLbl = document.createElement("div");
+  allDecLbl.className = "dec-label";
+  const allDecSpan = document.createElement("span");
+  allDecSpan.className = "dec-name";
+  allDecSpan.textContent = labels.applyAllLayoutsDecoding || "Apply to all layouts";
+  allDecLbl.appendChild(allDecSpan);
+  const allDecSeg = document.createElement("div");
+  allDecSeg.className = "dec-seg";
+  const allLayouts = s.layouts || [];
+  const allOpts = [
+    ["", labels.modeDefault || "Default", "active-def"],
+    ["gpu", labels.modeGpu || "GPU", "active-gpu"],
+    ["cpu", labels.modeCpu || "CPU", "active-cpu"]
+  ];
+  for (const [m, text, cls] of allOpts) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = text;
+    const isActive = allLayouts.length > 0 && allLayouts.every(l => (l.videoDecodingMode || "") === m);
+    if (isActive) b.className = cls;
+    b.setAttribute("aria-pressed", isActive);
+    b.onclick = () => send("all-layouts-decoding", m);
+    allDecSeg.appendChild(b);
+  }
+  allDecRow.replaceChildren(allDecLbl, allDecSeg);
+
+  el("layoutDecodingList").replaceChildren(...allLayouts.map(l => {
     const item = document.createElement("div");
     item.className = "dec-item";
 

@@ -81,6 +81,8 @@ public:
     qint64 bytesRead() const { return m_bytesRead.load(std::memory_order_relaxed); }
     bool hasVideo() const { return m_context && m_context->videoDecoder && m_context->videoDecoder->isOpen(); }
     bool hasAudio() const { return m_context && m_context->audioDecoder && m_context->audioDecoder->isOpen(); }
+    void setVideoDecodeTuning(bool keyFramesOnly, bool fastDecode, bool skipNonRef);
+    void setVideoPaused(bool paused);
 
 signals:
     void playbackStateChanged(QMediaPlayer::State state);
@@ -103,6 +105,8 @@ private:
     QmlAVThreadLiveController<QmlAVLoopController> m_demuxerThread;
 
     std::atomic<qint64> m_bytesRead{0};
+    std::atomic<bool> m_videoPaused{false};
+    std::atomic<bool> m_wasVideoPaused{false};
     std::shared_ptr<QmlAVMediaContextHolder> m_context;
 
     friend class QmlAVDecoder;

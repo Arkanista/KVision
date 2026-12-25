@@ -45,6 +45,9 @@ Configuration uses **`QSettings::IniFormat`** on all platforms:
 | `maxGpuStreams` | `int` | `8` | Auto-mode layout camera threshold before staying on CPU. |
 | `maxGpuSlots` | `int` | `8` | Hard concurrent GPU decoder slot cap shared across all processes (`1–64`). Runtime changes trigger debounced (300 ms) live viewport rebalancing (upgrading waiting CPU cameras up to the limit / VRAM guard, or releasing excess GPU streams). |
 | `allowGpuInAuxiliary` | `bool` | `false` | Allow auxiliary windows on extra monitors to use GPU decoding. |
+| `performanceProfile` | `string` | `"normal"` | Performance profile for weaker machines (independent of CPU/GPU decoding): `"normal"`, `"eco"` (skip B-frames, fast CPU decode, configurable `ecoMaxFps` grid cap, `smooth: false`, >960px → 640px grid downscale), or `"ultra_eco"` (keyframes only on grids >4 cameras, CPU fallback for grid VRAM savings, `smooth: false`, >960px → 640px grid downscale). Full quality and smooth scaling restore on fullscreen/1:1/quick playback. |
+| `ecoMaxFps` | `int` | `12` | Configurable grid presentation FPS limit used when `performanceProfile == "eco"` (UI presets: `5`, `8`, `10`, `12`, `15`; clamped `5..30` on load). |
+| `pauseRenderWhenMinimized` | `bool` | `false` | Independently per window (main or auxiliary), pause video decoding (`QmlAVDemuxer::setVideoPaused`) and frame presentation while the window is minimized, unexposed, or Wayland-throttled (`WindowVisibilityWatcher`); RTSP sockets stay drained and connected until restored. |
 | `liveStreamMode` | `string` | `"auto"` | Global stream override for Auto-mode viewports: `"auto"`, `"main"`, or `"sub"`. |
 | `updateChannel` | `string` | `""` | Custom update source (empty = default `Arkanista/KVision`). |
 
@@ -65,6 +68,7 @@ Configuration uses **`QSettings::IniFormat`** on all platforms:
 | `[View]` | `topBarBgTransparency` | `int` | `40` | Top bar background transparency percentage. |
 | `[View]` | `disableViewportZoomAnimation` | `bool` | `false` | Disable transition animation on viewport zoom/fullscreen. |
 | `[View]` | `viewportBadgeFontSize` | `int` | `8` | Font size (pt/px) for viewport overlay badges. |
+| `[View]` | `actionBarBgTransparency` | `int` | `20` | Background transparency percentage (`0–100`) for unified viewport action & volume bars in live and archive viewports. |
 | `[View]` | `showDecodingDetails` | `bool` | `false` | Show decoding driver and estimated VRAM badge in top-left corner of viewports. |
 | `[Viewport]` | `noUnmuteWhenFullScreen` | `bool` | `false` | Do not automatically unmute audio when entering fullscreen. |
 
@@ -91,11 +95,18 @@ Configuration uses **`QSettings::IniFormat`** on all platforms:
 | :--- | :--- | :--- | :--- |
 | `enabled` | `bool` | `false` | Master switch for built-in LAN web server (disabled by default). |
 | `username` | `string` | `""` | HTTP Digest auth username. |
-| `passwordHash` | `string` | `""` | Stored Digest HA1 hash (plaintext password is never stored). |
+| `password` | `string` | `""` | Saved password displayed masked in the desktop Remote Control form (with reveal toggle), stored alongside `passwordHash`. |
+| `passwordHash` | `string` | `""` | Stored Digest HA1 hash used by the server for HTTP Digest authentication. |
 | `port` | `int` | `8787` | Listening port on local/private network interfaces. |
 | `useHttps` | `bool` | `true` | Serve over TLS 1.2+ (`true`) or plain HTTP (`false`). |
 | `certPath` | `string` | `""` | Custom TLS certificate path (empty = auto-generated self-signed). |
 | `keyPath` | `string` | `""` | Custom TLS private key path (empty = auto-generated self-signed). |
+| `stationName` | `string` | `""` | Custom workstation name displayed in the web panel header (empty = OS hostname via `QSysInfo::machineHostName()`). |
+| `allowPrivateNetworks` | `bool` | `true` | Allow private/local networks (RFC 1918, link-local, ULA). |
+| `allowLoopback` | `bool` | `true` | Always allow localhost (`127.0.0.1` / `::1`). |
+| `allowedIps` | `string` | `""` | Newline/comma-separated allowlist rules (IP, CIDR, or IPv4 range `A-B`). |
+| `blockedIps` | `string` | `""` | Newline/comma-separated blocklist rules (always overrides allow rules). |
+| `auditLogRetentionDays` | `int` | `30` | Retention period (days, clamped `1..3650`) for persistent remote access audit logs stored in `remote_audit.jsonl` alongside `KVision.conf`. Intentionally configurable only via the config file (not exposed in the UI). |
 
 ---
 

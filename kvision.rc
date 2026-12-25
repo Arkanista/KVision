@@ -19,7 +19,7 @@ BEGIN
             VALUE "InternalName",     "kvision\0"
             VALUE "OriginalFilename", "kvision.exe\0"
             VALUE "ProductName",      "KVision VMS\0"
-            VALUE "ProductVersion",   "3.3.0-beta.3\0"
+            VALUE "ProductVersion",   "3.3.0\0"
         END
     END
     BLOCK "VarFileInfo"

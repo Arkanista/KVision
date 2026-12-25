@@ -46,6 +46,9 @@ FocusScope {
         resetPathChangesCheckbox();
         if (visible) {
             refreshViewportFillOverridesCount();
+            if (typeof remotePageCol !== "undefined" && remotePageCol) {
+                remotePageCol.syncRemoteForm();
+            }
         }
     }
 
@@ -58,6 +61,18 @@ FocusScope {
         }
         if (typeof unlockUpdateChannelCheckbox !== "undefined" && unlockUpdateChannelCheckbox) {
             unlockUpdateChannelCheckbox.checked = false;
+        }
+    }
+
+    function syncRemoteSettingsForm() {
+        if (typeof remotePageCol !== "undefined" && remotePageCol) {
+            remotePageCol.syncRemoteForm();
+        }
+    }
+
+    function commitPendingRemoteAcl() {
+        if (typeof remotePageCol !== "undefined" && remotePageCol) {
+            remotePageCol.commitAclIfValid(false);
         }
     }
 
@@ -112,30 +127,15 @@ FocusScope {
 
     property var changelogData: [
         {
-            version: "v3.3.0-beta.3",
-            date: "24.12.2026",
+            version: "v3.3.0",
+            date: "25.12.2026",
             changes: [
-                QT_TR_NOOP("LNG_00953")
-            ]
-        },
-        {
-            version: "v3.3.0-beta.2",
-            date: "22.12.2026",
-            changes: [
-                QT_TR_NOOP("LNG_00950"),
-                QT_TR_NOOP("LNG_00951"),
-                QT_TR_NOOP("LNG_00952")
-            ]
-        },
-        {
-            version: "v3.3.0-beta.1",
-            date: "22.12.2026",
-            changes: [
-                QT_TR_NOOP("LNG_00945"),
-                QT_TR_NOOP("LNG_00946"),
-                QT_TR_NOOP("LNG_00947"),
-                QT_TR_NOOP("LNG_00948"),
-                QT_TR_NOOP("LNG_00949")
+                QT_TR_NOOP("LNG_01000"),
+                QT_TR_NOOP("LNG_01001"),
+                QT_TR_NOOP("LNG_01002"),
+                QT_TR_NOOP("LNG_01003"),
+                QT_TR_NOOP("LNG_01004"),
+                QT_TR_NOOP("LNG_01005")
             ]
         },
         {
@@ -4461,6 +4461,125 @@ FocusScope {
                                 }
                             }
 
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 4
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 8
+
+                                    Label {
+                                        text: qsTr("LNG_00955")
+                                        color: "white"
+                                        wrapMode: Text.WordWrap
+                                        Layout.fillWidth: true
+                                    }
+
+                                    Text {
+                                        text: Math.round(actionBarTransparencySlider.value) + "%"
+                                        color: "#00f5d4"
+                                        font.pixelSize: 11
+                                        font.bold: true
+                                    }
+                                }
+
+                                Slider {
+                                    id: actionBarTransparencySlider
+                                    Layout.fillWidth: true
+                                    Layout.preferredHeight: 24
+                                    from: 0
+                                    to: 100
+                                    stepSize: 1
+                                    value: (typeof rootWindow !== "undefined" && rootWindow) ? rootWindow.liveActionBarBgTransparency : viewSettings.actionBarBgTransparency
+
+                                    Timer {
+                                        id: saveActionBarTransparencyTimer
+                                        interval: 220
+                                        repeat: false
+                                        onTriggered: {
+                                            var val = Math.round(actionBarTransparencySlider.value);
+                                            if (viewSettings.actionBarBgTransparency !== val) {
+                                                viewSettings.actionBarBgTransparency = val;
+                                            }
+                                            Context.writeSetting("View", "actionBarBgTransparency", val);
+                                        }
+                                    }
+
+                                    background: Rectangle {
+                                        x: actionBarTransparencySlider.leftPadding
+                                        y: actionBarTransparencySlider.topPadding + actionBarTransparencySlider.availableHeight / 2 - height / 2
+                                        width: actionBarTransparencySlider.availableWidth
+                                        height: 6
+                                        radius: 3
+                                        color: "#0f151b"
+                                        border.color: "#2a3540"
+                                        border.width: 1
+
+                                        Rectangle {
+                                            width: actionBarTransparencySlider.visualPosition * parent.width
+                                            height: parent.height
+                                            radius: 3
+                                            color: "#00f5d4"
+                                        }
+                                    }
+
+                                    handle: Rectangle {
+                                        x: actionBarTransparencySlider.leftPadding + actionBarTransparencySlider.visualPosition * (actionBarTransparencySlider.availableWidth - width)
+                                        y: actionBarTransparencySlider.topPadding + actionBarTransparencySlider.availableHeight / 2 - height / 2
+                                        width: 16
+                                        height: 16
+                                        radius: 8
+                                        color: actionBarTransparencySlider.pressed ? "#ff9a00" : (actionBarTransparencySlider.hovered ? "#ffaa00" : "#ff7a00")
+                                        border.color: "#ffffff"
+                                        border.width: actionBarTransparencySlider.pressed ? 2 : 1
+                                    }
+
+                                    onMoved: {
+                                        var val = Math.round(value);
+                                        if (typeof rootWindow !== "undefined" && rootWindow) {
+                                            rootWindow.liveActionBarBgTransparency = val;
+                                        }
+                                        if (pressed) {
+                                            saveActionBarTransparencyTimer.stop();
+                                        } else {
+                                            saveActionBarTransparencyTimer.restart();
+                                        }
+                                    }
+
+                                    onPressedChanged: {
+                                        if (!pressed) {
+                                            saveActionBarTransparencyTimer.stop();
+                                            var val = Math.round(value);
+                                            if (typeof rootWindow !== "undefined" && rootWindow) {
+                                                rootWindow.liveActionBarBgTransparency = val;
+                                            }
+                                            if (viewSettings.actionBarBgTransparency !== val) {
+                                                viewSettings.actionBarBgTransparency = val;
+                                            }
+                                            Context.writeSetting("View", "actionBarBgTransparency", val);
+                                        }
+                                    }
+
+                                    Connections {
+                                        target: viewSettings
+                                        function onActionBarBgTransparencyChanged() {
+                                            if (!actionBarTransparencySlider.pressed && Math.round(actionBarTransparencySlider.value) !== viewSettings.actionBarBgTransparency) {
+                                                actionBarTransparencySlider.value = viewSettings.actionBarBgTransparency;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                Text {
+                                    text: qsTr("LNG_00956")
+                                    color: "#8898a6"
+                                    font.pixelSize: 10
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+                            }
+
                             CheckBox {
                                 text: qsTr("LNG_00255")
                                 checked: viewSettings.showTopBarByDefault
@@ -5544,6 +5663,146 @@ FocusScope {
                         }
                     }
 
+                    // Performance Profile for weaker machines (cleanly separated from CPU/GPU decoding!)
+                    GroupBox {
+                        title: qsTr("LNG_00957")
+                        Layout.fillWidth: true
+
+                        background: Rectangle {
+                            color: "#141a21"
+                            border.color: "#2a3540"
+                            border.width: 1
+                            radius: 8
+                        }
+                        label: Text {
+                            text: parent.title
+                            color: "#00f5d4"
+                            font.bold: true
+                            font.pixelSize: 12
+                        }
+
+                        ColumnLayout {
+                            anchors.fill: parent
+                            spacing: 10
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 8
+
+                                Repeater {
+                                    model: ["normal", "eco", "ultra_eco"]
+                                    delegate: Button {
+                                        id: perfBtn
+                                        text: modelData === "normal" ? qsTr("LNG_00958") : (modelData === "eco" ? (qsTr("LNG_00959") + " (" + generalSettings.ecoMaxFps + " FPS)") : qsTr("LNG_00960"))
+                                        highlighted: generalSettings.performanceProfile === modelData
+                                        Layout.fillWidth: true
+                                        Layout.preferredWidth: 1
+                                        implicitHeight: 34
+                                        contentItem: Text {
+                                            text: perfBtn.text
+                                            color: perfBtn.highlighted
+                                                ? (modelData === "eco" ? "#22c55e" : (modelData === "ultra_eco" ? "#ffbe80" : "#00f5d4"))
+                                                : "#cfd8dc"
+                                            font.bold: perfBtn.highlighted
+                                            font.pixelSize: 12
+                                            elide: Text.ElideRight
+                                            horizontalAlignment: Text.AlignHCenter
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
+                                        background: Rectangle {
+                                            radius: 6
+                                            color: perfBtn.down ? "#cc121214"
+                                                : (perfBtn.highlighted
+                                                    ? (modelData === "eco" ? "#102819" : (modelData === "ultra_eco" ? "#261b12" : "#122b2e"))
+                                                    : (perfBtn.hovered ? "#2a3540" : "#1c242c"))
+                                            border.color: perfBtn.highlighted
+                                                ? (modelData === "eco" ? "#22c55e" : (modelData === "ultra_eco" ? "#ff7a00" : "#00f5d4"))
+                                                : "#2a3540"
+                                            border.width: perfBtn.highlighted ? 1.5 : 1
+                                        }
+                                        onClicked: setPersistedSetting(generalSettings, "", "performanceProfile", modelData)
+                                    }
+                                }
+                            }
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 8
+                                visible: generalSettings.performanceProfile === "eco"
+
+                                Text {
+                                    text: qsTr("LNG_00989")
+                                    color: "#cfd8dc"
+                                    font.pixelSize: 12
+                                    Layout.fillWidth: true
+                                }
+
+                                RowLayout {
+                                    spacing: 4
+                                    Repeater {
+                                        model: [5, 8, 10, 12, 15]
+                                        delegate: Button {
+                                            id: ecoFpsBtn
+                                            text: String(modelData)
+                                            highlighted: generalSettings.ecoMaxFps === modelData
+                                            implicitWidth: 38
+                                            implicitHeight: 28
+                                            contentItem: Text {
+                                                text: ecoFpsBtn.text
+                                                color: ecoFpsBtn.highlighted ? "#22c55e" : "#cfd8dc"
+                                                font.bold: ecoFpsBtn.highlighted
+                                                font.pixelSize: 11
+                                                horizontalAlignment: Text.AlignHCenter
+                                                verticalAlignment: Text.AlignVCenter
+                                            }
+                                            background: Rectangle {
+                                                radius: 5
+                                                color: ecoFpsBtn.down ? "#cc121214"
+                                                    : (ecoFpsBtn.highlighted ? "#102819"
+                                                        : (ecoFpsBtn.hovered ? "#2a3540" : "#1c242c"))
+                                                border.color: ecoFpsBtn.highlighted ? "#22c55e" : "#2a3540"
+                                                border.width: ecoFpsBtn.highlighted ? 1.5 : 1
+                                            }
+                                            onClicked: setPersistedSetting(generalSettings, "", "ecoMaxFps", modelData)
+                                        }
+                                    }
+                                }
+                            }
+
+                            Text {
+                                text: qsTr("LNG_00961")
+                                color: "#8a96a3"
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
+                            Rectangle {
+                                Layout.fillWidth: true
+                                height: 1
+                                color: "#22303c"
+                            }
+
+                            CheckBox {
+                                text: qsTr("LNG_00962")
+                                checked: generalSettings.pauseRenderWhenMinimized
+                                onToggled: {
+                                    setPersistedSetting(generalSettings, "", "pauseRenderWhenMinimized", checked);
+                                    checked = Qt.binding(function() { return generalSettings.pauseRenderWhenMinimized; });
+                                }
+                                Layout.fillWidth: true
+                            }
+
+                            Text {
+                                text: qsTr("LNG_00963")
+                                color: "#8a96a3"
+                                font.pixelSize: 10
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+                        }
+                    }
+
                     // Global Camera Stream switcher (Auto / Main / Sub)
                     GroupBox {
                         title: qsTr("LNG_00861")
@@ -5629,15 +5888,177 @@ FocusScope {
                     width: pageRemoteScrollView.width - 48
                     spacing: 20
 
-                    property bool selectedUseHttps: rootWindow.remoteSettings.useHttps
+                    property bool isSyncingForm: false
+                    property bool selectedUseHttps: true
                     property bool showPassword: false
                     property bool startFailed: false
                     property bool certRegenOk: false
                     property bool copiedFeedback: false
+                    property bool aclSavedFeedback: false
+                    property var allowValidation: ({ valid: true, count: 0, invalidLines: [], hasPublicOrWildcard: false })
+                    property var blockValidation: ({ valid: true, count: 0, invalidLines: [], hasPublicOrWildcard: false })
+                    property var testIpResult: ({ valid: false, allowed: false, reason: "", matchedRule: "" })
+                    property string auditLogCategory: "all"
+                    property var auditLogRows: []
                     readonly property int minimumPasswordLength: 8
                     readonly property bool hasStoredPassword: rootWindow.remoteSettings.passwordHash !== ""
                                                               && rcUserField.text.trim() === rootWindow.remoteSettings.username
                                                               && rcPassField.text === ""
+
+                    function refreshAuditLogs() {
+                        if (Context.isAuxiliary) {
+                            auditLogRows = [];
+                            return;
+                        }
+                        var q = (typeof rcAuditSearchField !== "undefined" && rcAuditSearchField) ? rcAuditSearchField.text : "";
+                        auditLogRows = RemoteControl.queryAuditLogs(auditLogCategory, q, 300);
+                    }
+
+                    function auditBadgeLabel(entryType) {
+                        switch (String(entryType || "")) {
+                        case "login_ok": return "LOGIN OK";
+                        case "login_fail": return "LOGIN FAIL";
+                        case "login_locked": return "LOCKED";
+                        case "ip_blocked": return "BLOCKED";
+                        case "config_export": return "CONFIG EXP";
+                        case "config_import": return "CONFIG IMP";
+                        case "grid_snapshots": return "SNAPSHOTS";
+                        case "server_start": return "STARTED";
+                        case "server_stop": return "STOPPED";
+                        default: return "ACTION";
+                        }
+                    }
+
+                    function auditBadgeColor(entryType) {
+                        switch (String(entryType || "")) {
+                        case "login_ok": return "#22c55e";
+                        case "login_fail":
+                        case "login_locked":
+                        case "ip_blocked": return "#ef4444";
+                        case "server_start":
+                        case "server_stop": return "#f59e0b";
+                        default: return "#00f5d4";
+                        }
+                    }
+
+                    function auditBadgeBg(entryType) {
+                        switch (String(entryType || "")) {
+                        case "login_ok": return "#102819";
+                        case "login_fail":
+                        case "login_locked":
+                        case "ip_blocked": return "#2e1a1d";
+                        case "server_start":
+                        case "server_stop": return "#2b1d12";
+                        default: return "#10262a";
+                        }
+                    }
+
+                    Connections {
+                        target: RemoteControl
+                        function onAuditLogChanged() {
+                            if (rootOptionsPanel.visible) {
+                                remotePageCol.refreshAuditLogs();
+                            }
+                        }
+                    }
+
+                    function refreshAclValidation() {
+                        allowValidation = RemoteControl.validateIpRules(rcAllowIpsArea.text);
+                        blockValidation = RemoteControl.validateIpRules(rcBlockIpsArea.text);
+                        refreshIpTest();
+                    }
+
+                    function refreshIpTest() {
+                        var q = rcTestIpField.text.trim();
+                        if (q === "") {
+                            testIpResult = ({ valid: false, allowed: false, reason: "", matchedRule: "" });
+                        } else {
+                            testIpResult = RemoteControl.testIpAddress(
+                                q, rcAllowPrivateChk.checked, rcAllowLoopbackChk.checked,
+                                rcAllowIpsArea.text, rcBlockIpsArea.text
+                            );
+                        }
+                    }
+
+                    function syncRemoteForm() {
+                        if (typeof rootWindow === "undefined" || !rootWindow || !rootWindow.remoteSettings) {
+                            return;
+                        }
+                        isSyncingForm = true;
+                        try {
+                            selectedUseHttps = (rootWindow.remoteSettings.useHttps !== undefined)
+                                ? !!rootWindow.remoteSettings.useHttps
+                                : true;
+                            rcStationNameField.text = rootWindow.remoteSettings.stationName || "";
+                            rcUserField.text = rootWindow.remoteSettings.username || "";
+                            rcPassField.text = rootWindow.remoteSettings.password || "";
+                            var savedPort = rootWindow.remoteSettings.port;
+                            rcPortField.text = String((savedPort >= 1024 && savedPort <= 65535) ? savedPort : 8787);
+                            rcCertPathField.text = rootWindow.remoteSettings.certPath || "";
+                            rcKeyPathField.text = rootWindow.remoteSettings.keyPath || "";
+                            rcAllowPrivateChk.checked = (rootWindow.remoteSettings.allowPrivateNetworks !== false);
+                            rcAllowLoopbackChk.checked = (rootWindow.remoteSettings.allowLoopback !== false);
+                            rcAllowIpsArea.text = rootWindow.remoteSettings.allowedIps || "";
+                            rcBlockIpsArea.text = rootWindow.remoteSettings.blockedIps || "";
+                            showPassword = false;
+                            aclSavedFeedback = false;
+                            refreshAclValidation();
+                            refreshAuditLogs();
+                        } finally {
+                            isSyncingForm = false;
+                        }
+                    }
+
+                    function commitAclIfValid(showFeedback) {
+                        if (isSyncingForm || Context.isAuxiliary) {
+                            return;
+                        }
+                        if (typeof rootWindow === "undefined" || !rootWindow || !rootWindow.remoteSettings) {
+                            return;
+                        }
+                        refreshAclValidation();
+                        if (!allowValidation.valid || !blockValidation.valid) {
+                            return;
+                        }
+                        var curPriv = !!rcAllowPrivateChk.checked;
+                        var curLoop = !!rcAllowLoopbackChk.checked;
+                        var curAllow = String(rcAllowIpsArea.text || "");
+                        var curBlock = String(rcBlockIpsArea.text || "");
+                        var changed = (curPriv !== (rootWindow.remoteSettings.allowPrivateNetworks !== false))
+                            || (curLoop !== (rootWindow.remoteSettings.allowLoopback !== false))
+                            || (curAllow !== String(rootWindow.remoteSettings.allowedIps || ""))
+                            || (curBlock !== String(rootWindow.remoteSettings.blockedIps || ""));
+                        if (changed || showFeedback) {
+                            rootWindow.saveRemoteAccessPolicy(curPriv, curLoop, curAllow, curBlock);
+                        }
+                        if (showFeedback) {
+                            aclSavedFeedback = true;
+                            aclSavedResetTimer.restart();
+                        }
+                    }
+
+                    function persistDraft() {
+                        if (isSyncingForm || RemoteControl.running) {
+                            return;
+                        }
+                        rootWindow.saveRemoteFormDraft(
+                            rcUserField.text,
+                            rcPassField.text,
+                            rcPortField.text,
+                            selectedUseHttps,
+                            rcCertPathField.text,
+                            rcKeyPathField.text
+                        );
+                    }
+
+                    Component.onCompleted: syncRemoteForm()
+
+                    Timer {
+                        id: aclSavedResetTimer
+                        interval: 2500
+                        repeat: false
+                        onTriggered: remotePageCol.aclSavedFeedback = false
+                    }
 
                     Timer {
                         id: copiedResetTimer
@@ -5754,7 +6175,10 @@ FocusScope {
                                             border.color: protoBtn.highlighted ? (modelData ? "#22c55e" : "#f59e0b") : "#2a3540"
                                             border.width: protoBtn.highlighted ? 1.5 : 1
                                         }
-                                        onClicked: remotePageCol.selectedUseHttps = modelData
+                                        onClicked: {
+                                            remotePageCol.selectedUseHttps = modelData;
+                                            remotePageCol.persistDraft();
+                                        }
                                     }
                                 }
                             }
@@ -5840,13 +6264,13 @@ FocusScope {
                                     TextField {
                                         id: rcCertPathField
                                         Layout.fillWidth: true
-                                        enabled: !RemoteControl.running
-                                        text: rootWindow.remoteSettings.certPath
+                                        readOnly: RemoteControl.running
                                         selectByMouse: true
-                                        color: "white"
+                                        color: RemoteControl.running ? "#b8c7d4" : "white"
                                         font.pixelSize: 12
+                                        onTextEdited: remotePageCol.persistDraft()
                                         background: Rectangle {
-                                            color: "#0f151b"
+                                            color: RemoteControl.running ? "#0b1015" : "#0f151b"
                                             radius: 4
                                             border.color: rcCertPathField.activeFocus ? "#ff7a00" : "#2a3540"
                                         }
@@ -5856,13 +6280,13 @@ FocusScope {
                                     TextField {
                                         id: rcKeyPathField
                                         Layout.fillWidth: true
-                                        enabled: !RemoteControl.running
-                                        text: rootWindow.remoteSettings.keyPath
+                                        readOnly: RemoteControl.running
                                         selectByMouse: true
-                                        color: "white"
+                                        color: RemoteControl.running ? "#b8c7d4" : "white"
                                         font.pixelSize: 12
+                                        onTextEdited: remotePageCol.persistDraft()
                                         background: Rectangle {
-                                            color: "#0f151b"
+                                            color: RemoteControl.running ? "#0b1015" : "#0f151b"
                                             radius: 4
                                             border.color: rcKeyPathField.activeFocus ? "#ff7a00" : "#2a3540"
                                         }
@@ -5917,18 +6341,47 @@ FocusScope {
                                 columnSpacing: 10
                                 rowSpacing: 8
 
+                                Label { text: qsTr("LNG_00964"); color: "#eeeeee" }
+                                TextField {
+                                    id: rcStationNameField
+                                    Layout.fillWidth: true
+                                    maximumLength: 80
+                                    selectByMouse: true
+                                    color: "white"
+                                    placeholderText: RemoteControl.defaultStationName
+                                    onTextEdited: {
+                                        if (!remotePageCol.isSyncingForm) {
+                                            rootWindow.saveRemoteStationName(text);
+                                        }
+                                    }
+                                    background: Rectangle {
+                                        color: "#0f151b"
+                                        radius: 4
+                                        border.color: rcStationNameField.activeFocus ? "#ff7a00" : "#2a3540"
+                                    }
+                                }
+
+                                Item { width: 1; height: 1 }
+                                Text {
+                                    text: qsTr("LNG_00965").arg(RemoteControl.defaultStationName)
+                                    color: "#8a96a3"
+                                    font.pixelSize: 10
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+
                                 Label { text: qsTr("LNG_00868"); color: "#eeeeee" }
                                 TextField {
                                     id: rcUserField
                                     Layout.fillWidth: true
-                                    enabled: !RemoteControl.running
-                                    text: rootWindow.remoteSettings.username
+                                    readOnly: RemoteControl.running
                                     maximumLength: 64
                                     selectByMouse: true
-                                    color: "white"
+                                    color: RemoteControl.running ? "#b8c7d4" : "white"
                                     validator: RegExpValidator { regExp: /[A-Za-z0-9._-]+/ }
+                                    onTextEdited: remotePageCol.persistDraft()
                                     background: Rectangle {
-                                        color: "#0f151b"
+                                        color: RemoteControl.running ? "#0b1015" : "#0f151b"
                                         radius: 4
                                         border.color: rcUserField.activeFocus ? "#ff7a00" : "#2a3540"
                                     }
@@ -5942,16 +6395,17 @@ FocusScope {
                                     TextField {
                                         id: rcPassField
                                         Layout.fillWidth: true
-                                        enabled: !RemoteControl.running
+                                        readOnly: RemoteControl.running
                                         echoMode: remotePageCol.showPassword ? TextInput.Normal : TextInput.Password
                                         maximumLength: 128
                                         selectByMouse: true
-                                        color: "white"
+                                        color: RemoteControl.running ? "#b8c7d4" : "white"
                                         placeholderText: remotePageCol.hasStoredPassword
                                             ? qsTr("LNG_00870")
                                             : qsTr("LNG_00871").arg(remotePageCol.minimumPasswordLength)
+                                        onTextEdited: remotePageCol.persistDraft()
                                         background: Rectangle {
-                                            color: "#0f151b"
+                                            color: RemoteControl.running ? "#0b1015" : "#0f151b"
                                             radius: 4
                                             border.color: rcPassField.activeFocus ? "#ff7a00" : "#2a3540"
                                         }
@@ -5961,15 +6415,16 @@ FocusScope {
                                         id: rcEyeBtn
                                         implicitWidth: 32
                                         implicitHeight: 30
-                                        enabled: !RemoteControl.running
+                                        enabled: rcPassField.text.length > 0
                                         contentItem: Image {
                                             anchors.centerIn: parent
                                             width: 15
                                             height: 15
                                             sourceSize.width: 15
                                             sourceSize.height: 15
+                                            opacity: rcEyeBtn.enabled ? 1.0 : 0.4
                                             source: {
-                                                var c = rcEyeBtn.hovered ? "%2300f5d4" : "%238898a6";
+                                                var c = rcEyeBtn.hovered && rcEyeBtn.enabled ? "%2300f5d4" : "%238898a6";
                                                 if (remotePageCol.showPassword) {
                                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z'/><circle cx='12' cy='12' r='3'/></svg>";
                                                 }
@@ -5978,13 +6433,13 @@ FocusScope {
                                         }
                                         background: Rectangle {
                                             radius: 4
-                                            color: rcEyeBtn.hovered ? "#2a3540" : "#1c242c"
+                                            color: rcEyeBtn.hovered && rcEyeBtn.enabled ? "#2a3540" : "#1c242c"
                                             border.color: "#2a3540"
                                         }
                                         onClicked: remotePageCol.showPassword = !remotePageCol.showPassword
                                         ToolTip.delay: Compact.toolTipDelay
                                         ToolTip.timeout: Compact.toolTipTimeout
-                                        ToolTip.visible: rcEyeBtn.hovered
+                                        ToolTip.visible: rcEyeBtn.hovered && rcEyeBtn.enabled
                                         ToolTip.text: qsTr("LNG_00922")
                                     }
                                 }
@@ -5993,13 +6448,15 @@ FocusScope {
                                 TextField {
                                     id: rcPortField
                                     Layout.fillWidth: true
-                                    enabled: !RemoteControl.running
-                                    text: String(rootWindow.remoteSettings.port)
+                                    readOnly: RemoteControl.running
+                                    text: "8787"
+                                    placeholderText: "8787"
                                     selectByMouse: true
-                                    color: "white"
+                                    color: RemoteControl.running ? "#b8c7d4" : "white"
                                     validator: IntValidator { bottom: 1024; top: 65535 }
+                                    onTextEdited: remotePageCol.persistDraft()
                                     background: Rectangle {
-                                        color: "#0f151b"
+                                        color: RemoteControl.running ? "#0b1015" : "#0f151b"
                                         radius: 4
                                         border.color: rcPortField.activeFocus ? "#ff7a00" : "#2a3540"
                                     }
@@ -6023,12 +6480,14 @@ FocusScope {
                                         rootWindow.disableRemoteControl();
                                         remotePageCol.startFailed = false;
                                     } else {
+                                        if (rcPortField.text.trim() === "") {
+                                            rcPortField.text = "8787";
+                                        }
                                         remotePageCol.startFailed = !rootWindow.enableRemoteControl(
                                             rcUserField.text, rcPassField.text, Number(rcPortField.text),
                                             remotePageCol.selectedUseHttps, rcCertPathField.text, rcKeyPathField.text
                                         );
                                         if (!remotePageCol.startFailed) {
-                                            rcPassField.clear();
                                             remotePageCol.showPassword = false;
                                         }
                                     }
@@ -6129,6 +6588,557 @@ FocusScope {
                                 color: "#8a96a3"
                                 font.pixelSize: 11
                                 wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+                        }
+                    }
+
+                    // Desktop-only IP / CIDR Access Control card (Default-Deny, enforced before TLS handshake)
+                    GroupBox {
+                        visible: !Context.isAuxiliary
+                        title: qsTr("LNG_00966")
+                        Layout.fillWidth: true
+
+                        background: Rectangle {
+                            color: "#141a21"
+                            border.color: "#2a3540"
+                            border.width: 1
+                            radius: 8
+                        }
+                        label: Text {
+                            text: parent.title
+                            color: "#00f5d4"
+                            font.bold: true
+                            font.pixelSize: 12
+                        }
+
+                        ColumnLayout {
+                            anchors.fill: parent
+                            spacing: 10
+
+                            Text {
+                                text: qsTr("LNG_00967")
+                                color: "#8a96a3"
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
+                            CheckBox {
+                                id: rcAllowPrivateChk
+                                text: qsTr("LNG_00968")
+                                palette.highlight: "#00f5d4"
+                                onToggled: remotePageCol.commitAclIfValid(false)
+                                Layout.fillWidth: true
+                            }
+
+                            CheckBox {
+                                id: rcAllowLoopbackChk
+                                text: qsTr("LNG_00969")
+                                palette.highlight: "#00f5d4"
+                                onToggled: remotePageCol.commitAclIfValid(false)
+                                Layout.fillWidth: true
+                            }
+
+                            Label { text: qsTr("LNG_00970"); color: "#eeeeee"; font.pixelSize: 11 }
+                            Rectangle {
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: 86
+                                color: "#0f151b"
+                                radius: 4
+                                border.color: !remotePageCol.allowValidation.valid ? "#ef4444" : (rcAllowIpsArea.activeFocus ? "#ff7a00" : "#2a3540")
+                                border.width: 1
+
+                                ScrollView {
+                                    anchors.fill: parent
+                                    anchors.margins: 4
+                                    clip: true
+
+                                    TextArea {
+                                        id: rcAllowIpsArea
+                                        color: "white"
+                                        font.family: "monospace"
+                                        font.pixelSize: 11
+                                        selectByMouse: true
+                                        placeholderText: "10.192.1.0/24\n192.168.1.50\n192.168.1.10-192.168.1.25"
+                                        background: Item {}
+                                        onTextChanged: {
+                                            if (!remotePageCol.isSyncingForm) {
+                                                remotePageCol.refreshAclValidation();
+                                            }
+                                        }
+                                        onActiveFocusChanged: {
+                                            if (!activeFocus && !remotePageCol.isSyncingForm) {
+                                                remotePageCol.commitAclIfValid(false);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            Text {
+                                visible: !remotePageCol.allowValidation.valid
+                                text: qsTr("LNG_00974").arg((remotePageCol.allowValidation.invalidLines || []).join(", "))
+                                color: "#ef4444"
+                                font.pixelSize: 10
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
+                            Rectangle {
+                                visible: remotePageCol.allowValidation.hasPublicOrWildcard
+                                Layout.fillWidth: true
+                                radius: 6
+                                color: "#2b1d12"
+                                border.color: "#f59e0b"
+                                border.width: 1
+                                implicitHeight: pubWarnTxt.implicitHeight + 12
+
+                                Text {
+                                    id: pubWarnTxt
+                                    anchors.fill: parent
+                                    anchors.margins: 6
+                                    text: qsTr("LNG_00975")
+                                    color: "#fcd34d"
+                                    font.pixelSize: 10
+                                    wrapMode: Text.WordWrap
+                                }
+                            }
+
+                            Label { text: qsTr("LNG_00971"); color: "#eeeeee"; font.pixelSize: 11 }
+                            Rectangle {
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: 74
+                                color: "#0f151b"
+                                radius: 4
+                                border.color: !remotePageCol.blockValidation.valid ? "#ef4444" : (rcBlockIpsArea.activeFocus ? "#ff7a00" : "#2a3540")
+                                border.width: 1
+
+                                ScrollView {
+                                    anchors.fill: parent
+                                    anchors.margins: 4
+                                    clip: true
+
+                                    TextArea {
+                                        id: rcBlockIpsArea
+                                        color: "white"
+                                        font.family: "monospace"
+                                        font.pixelSize: 11
+                                        selectByMouse: true
+                                        placeholderText: "192.168.1.99\n192.168.2.0/24"
+                                        background: Item {}
+                                        onTextChanged: {
+                                            if (!remotePageCol.isSyncingForm) {
+                                                remotePageCol.refreshAclValidation();
+                                            }
+                                        }
+                                        onActiveFocusChanged: {
+                                            if (!activeFocus && !remotePageCol.isSyncingForm) {
+                                                remotePageCol.commitAclIfValid(false);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            Text {
+                                visible: !remotePageCol.blockValidation.valid
+                                text: qsTr("LNG_00974").arg((remotePageCol.blockValidation.invalidLines || []).join(", "))
+                                color: "#ef4444"
+                                font.pixelSize: 10
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 10
+
+                                CctvButton {
+                                    id: applyAclBtn
+                                    text: qsTr("LNG_00972")
+                                    isCeladon: true
+                                    cornerRadius: 6
+                                    implicitHeight: 32
+                                    implicitWidth: 160
+                                    enabled: remotePageCol.allowValidation.valid && remotePageCol.blockValidation.valid
+                                    onClicked: {
+                                        remotePageCol.commitAclIfValid(true);
+                                    }
+                                }
+
+                                Text {
+                                    visible: remotePageCol.aclSavedFeedback
+                                    text: qsTr("LNG_00973")
+                                    color: "#22c55e"
+                                    font.pixelSize: 11
+                                    font.bold: true
+                                    Layout.fillWidth: true
+                                }
+                            }
+
+                            Rectangle { Layout.fillWidth: true; height: 1; color: "#22303c" }
+
+                            // Live IP rule tester
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 8
+
+                                Label { text: qsTr("LNG_00976"); color: "#cfd8dc"; font.pixelSize: 11 }
+                                TextField {
+                                    id: rcTestIpField
+                                    Layout.preferredWidth: 170
+                                    placeholderText: "10.192.1.5"
+                                    selectByMouse: true
+                                    color: "white"
+                                    font.family: "monospace"
+                                    font.pixelSize: 11
+                                    onTextChanged: remotePageCol.refreshIpTest()
+                                    background: Rectangle {
+                                        color: "#0f151b"
+                                        radius: 4
+                                        border.color: rcTestIpField.activeFocus ? "#00f5d4" : "#2a3540"
+                                    }
+                                }
+
+                                Rectangle {
+                                    visible: rcTestIpField.text.trim() !== ""
+                                    implicitWidth: testIpTxt.implicitWidth + 14
+                                    implicitHeight: 24
+                                    radius: 5
+                                    color: !remotePageCol.testIpResult.valid ? "#2e1a1d" : (remotePageCol.testIpResult.allowed ? "#102819" : "#2e1a1d")
+                                    border.color: !remotePageCol.testIpResult.valid ? "#ef4444" : (remotePageCol.testIpResult.allowed ? "#22c55e" : "#ef4444")
+                                    Text {
+                                        id: testIpTxt
+                                        anchors.centerIn: parent
+                                        font.pixelSize: 10
+                                        font.bold: true
+                                        color: !remotePageCol.testIpResult.valid ? "#ff8080" : (remotePageCol.testIpResult.allowed ? "#4ade80" : "#ff8080")
+                                        text: !remotePageCol.testIpResult.valid
+                                            ? "Invalid IP"
+                                            : (remotePageCol.testIpResult.allowed
+                                                ? qsTr("LNG_00977").arg(remotePageCol.testIpResult.matchedRule || remotePageCol.testIpResult.reason)
+                                                : qsTr("LNG_00978").arg(remotePageCol.testIpResult.matchedRule || remotePageCol.testIpResult.reason))
+                                    }
+                                }
+
+                                Item { Layout.fillWidth: true }
+                            }
+
+                            // Recently blocked connections log with quick "+ Allow" action
+                            ColumnLayout {
+                                visible: RemoteControl.recentBlockedIps.length > 0
+                                Layout.fillWidth: true
+                                spacing: 6
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    Text {
+                                        text: qsTr("LNG_00979")
+                                        color: "#ffbe80"
+                                        font.pixelSize: 11
+                                        font.bold: true
+                                        Layout.fillWidth: true
+                                    }
+                                    Button {
+                                        id: clearBlockedBtn
+                                        text: qsTr("LNG_00981")
+                                        implicitHeight: 22
+                                        leftPadding: 8
+                                        rightPadding: 8
+                                        onClicked: RemoteControl.clearRecentBlockedIps()
+                                        contentItem: Text {
+                                            text: clearBlockedBtn.text
+                                            color: clearBlockedBtn.hovered ? "#ffffff" : "#94a3b8"
+                                            font.pixelSize: 10
+                                        }
+                                        background: Rectangle {
+                                            radius: 4
+                                            color: clearBlockedBtn.hovered ? "#2a3540" : "#1c242c"
+                                            border.color: "#2a3540"
+                                        }
+                                    }
+                                }
+
+                                Repeater {
+                                    model: RemoteControl.recentBlockedIps
+                                    delegate: Rectangle {
+                                        Layout.fillWidth: true
+                                        implicitHeight: 28
+                                        radius: 5
+                                        color: "#1b1416"
+                                        border.color: "#4a252a"
+
+                                        RowLayout {
+                                            anchors.fill: parent
+                                            anchors.leftMargin: 8
+                                            anchors.rightMargin: 6
+                                            spacing: 8
+                                            Text {
+                                                text: modelData.ip
+                                                color: "#ff8080"
+                                                font.family: "monospace"
+                                                font.pixelSize: 11
+                                                font.bold: true
+                                            }
+                                            Text {
+                                                text: modelData.time + " • " + modelData.reason
+                                                color: "#94a3b8"
+                                                font.pixelSize: 10
+                                                Layout.fillWidth: true
+                                                elide: Text.ElideRight
+                                            }
+                                            Button {
+                                                id: quickAllowBtn
+                                                text: qsTr("LNG_00980")
+                                                implicitHeight: 20
+                                                leftPadding: 8
+                                                rightPadding: 8
+                                                contentItem: Text {
+                                                    text: quickAllowBtn.text
+                                                    color: quickAllowBtn.hovered ? "#0f151b" : "#4ade80"
+                                                    font.pixelSize: 10
+                                                    font.bold: true
+                                                }
+                                                background: Rectangle {
+                                                    radius: 4
+                                                    color: quickAllowBtn.hovered ? "#22c55e" : "#102819"
+                                                    border.color: "#22c55e"
+                                                }
+                                                onClicked: {
+                                                    var cur = rcAllowIpsArea.text.trim();
+                                                    rcAllowIpsArea.text = cur === "" ? modelData.ip : (cur + "\n" + modelData.ip);
+                                                    rootWindow.saveRemoteAccessPolicy(
+                                                        rcAllowPrivateChk.checked,
+                                                        rcAllowLoopbackChk.checked,
+                                                        rcAllowIpsArea.text,
+                                                        rcBlockIpsArea.text
+                                                    );
+                                                    remotePageCol.aclSavedFeedback = true;
+                                                    aclSavedResetTimer.restart();
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Read-only Remote Control Audit Log viewer (retention configured strictly in KVision.conf)
+                    GroupBox {
+                        visible: !Context.isAuxiliary
+                        title: qsTr("LNG_00990")
+                        Layout.fillWidth: true
+
+                        background: Rectangle {
+                            color: "#141a21"
+                            border.color: "#2a3540"
+                            border.width: 1
+                            radius: 8
+                        }
+                        label: Text {
+                            text: parent.title
+                            color: "#00f5d4"
+                            font.bold: true
+                            font.pixelSize: 12
+                        }
+
+                        ColumnLayout {
+                            anchors.fill: parent
+                            spacing: 10
+
+                            Text {
+                                text: qsTr("LNG_00991").arg(RemoteControl.auditLogRetentionDays)
+                                color: "#8a96a3"
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 6
+
+                                Repeater {
+                                    model: ["all", "auth", "action", "blocked"]
+                                    delegate: Button {
+                                        id: auditCatBtn
+                                        text: modelData === "all" ? qsTr("LNG_00992")
+                                              : (modelData === "auth" ? qsTr("LNG_00993")
+                                                 : (modelData === "action" ? qsTr("LNG_00994") : qsTr("LNG_00995")))
+                                        highlighted: remotePageCol.auditLogCategory === modelData
+                                        implicitHeight: 28
+                                        leftPadding: 10
+                                        rightPadding: 10
+                                        contentItem: Text {
+                                            text: auditCatBtn.text
+                                            color: auditCatBtn.highlighted ? "#00f5d4" : "#cfd8dc"
+                                            font.bold: auditCatBtn.highlighted
+                                            font.pixelSize: 11
+                                            horizontalAlignment: Text.AlignHCenter
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
+                                        background: Rectangle {
+                                            radius: 5
+                                            color: auditCatBtn.highlighted ? "#122b2e" : (auditCatBtn.hovered ? "#2a3540" : "#1c242c")
+                                            border.color: auditCatBtn.highlighted ? "#00f5d4" : "#2a3540"
+                                            border.width: auditCatBtn.highlighted ? 1.5 : 1
+                                        }
+                                        onClicked: {
+                                            remotePageCol.auditLogCategory = modelData;
+                                            remotePageCol.refreshAuditLogs();
+                                        }
+                                    }
+                                }
+
+                                TextField {
+                                    id: rcAuditSearchField
+                                    Layout.fillWidth: true
+                                    Layout.minimumWidth: 120
+                                    placeholderText: qsTr("LNG_00996")
+                                    selectByMouse: true
+                                    color: "white"
+                                    font.pixelSize: 11
+                                    onTextChanged: remotePageCol.refreshAuditLogs()
+                                    background: Rectangle {
+                                        color: "#0f151b"
+                                        radius: 4
+                                        border.color: rcAuditSearchField.activeFocus ? "#00f5d4" : "#2a3540"
+                                    }
+                                }
+
+                                Button {
+                                    id: rcAuditRefreshBtn
+                                    text: qsTr("LNG_00997")
+                                    implicitHeight: 28
+                                    leftPadding: 12
+                                    rightPadding: 12
+                                    contentItem: Text {
+                                        text: rcAuditRefreshBtn.text
+                                        color: rcAuditRefreshBtn.hovered ? "#00f5d4" : "#cfd8dc"
+                                        font.pixelSize: 11
+                                        font.bold: true
+                                        horizontalAlignment: Text.AlignHCenter
+                                        verticalAlignment: Text.AlignVCenter
+                                    }
+                                    background: Rectangle {
+                                        radius: 5
+                                        color: rcAuditRefreshBtn.hovered ? "#2a3540" : "#1c242c"
+                                        border.color: rcAuditRefreshBtn.hovered ? "#00f5d4" : "#2a3540"
+                                        border.width: 1
+                                    }
+                                    onClicked: {
+                                        RemoteControl.reloadAuditLogs();
+                                        remotePageCol.refreshAuditLogs();
+                                    }
+                                }
+                            }
+
+                            Rectangle {
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: 280
+                                color: "#0f151b"
+                                radius: 6
+                                border.color: "#2a3540"
+                                border.width: 1
+                                clip: true
+
+                                ListView {
+                                    id: auditLogListView
+                                    anchors.fill: parent
+                                    anchors.margins: 4
+                                    clip: true
+                                    spacing: 2
+                                    model: remotePageCol.auditLogRows
+                                    boundsBehavior: Flickable.StopAtBounds
+                                    ScrollBar.vertical: ScrollBar {
+                                        policy: ScrollBar.AsNeeded
+                                    }
+
+                                    delegate: Rectangle {
+                                        width: auditLogListView.width - 10
+                                        implicitHeight: auditRowLayout.implicitHeight + 8
+                                        radius: 4
+                                        color: index % 2 === 0 ? "#121920" : "#0f151b"
+
+                                        RowLayout {
+                                            id: auditRowLayout
+                                            anchors.left: parent.left
+                                            anchors.right: parent.right
+                                            anchors.verticalCenter: parent.verticalCenter
+                                            anchors.leftMargin: 8
+                                            anchors.rightMargin: 8
+                                            spacing: 8
+
+                                            Text {
+                                                text: modelData.iso || ""
+                                                color: "#8a96a3"
+                                                font.family: "monospace"
+                                                font.pixelSize: 10
+                                                Layout.preferredWidth: 126
+                                            }
+
+                                            Rectangle {
+                                                radius: 4
+                                                color: remotePageCol.auditBadgeBg(modelData.type)
+                                                border.color: remotePageCol.auditBadgeColor(modelData.type)
+                                                border.width: 1
+                                                implicitWidth: 78
+                                                implicitHeight: 18
+
+                                                Text {
+                                                    anchors.centerIn: parent
+                                                    text: remotePageCol.auditBadgeLabel(modelData.type)
+                                                    color: remotePageCol.auditBadgeColor(modelData.type)
+                                                    font.pixelSize: 9
+                                                    font.bold: true
+                                                }
+                                            }
+
+                                            Text {
+                                                text: modelData.ip || ""
+                                                color: "#cbd5e1"
+                                                font.family: "monospace"
+                                                font.pixelSize: 11
+                                                Layout.preferredWidth: 110
+                                                elide: Text.ElideRight
+                                            }
+
+                                            Text {
+                                                visible: (modelData.user || "") !== ""
+                                                text: modelData.user || ""
+                                                color: "#e2e8f0"
+                                                font.pixelSize: 11
+                                                font.bold: true
+                                                Layout.maximumWidth: 120
+                                                elide: Text.ElideRight
+                                            }
+
+                                            Text {
+                                                text: (modelData.action || "") + ((modelData.detail || "") !== "" ? (" → " + modelData.detail) : "")
+                                                color: "#94a3b8"
+                                                font.pixelSize: 11
+                                                wrapMode: Text.WrapAnywhere
+                                                Layout.fillWidth: true
+                                            }
+                                        }
+                                    }
+                                }
+
+                                Text {
+                                    anchors.centerIn: parent
+                                    visible: remotePageCol.auditLogRows.length === 0
+                                    text: qsTr("LNG_00998")
+                                    color: "#64748b"
+                                    font.pixelSize: 12
+                                }
+                            }
+
+                            Text {
+                                text: qsTr("LNG_00999").arg(remotePageCol.auditLogRows.length).arg(RemoteControl.auditLogCount)
+                                color: "#8a96a3"
+                                font.pixelSize: 10
                                 Layout.fillWidth: true
                             }
                         }

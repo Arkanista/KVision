@@ -11,7 +11,7 @@ struct SwsContext;
 class QmlAVVideoBuffer : public QAbstractPlanarVideoBuffer
 {
 public:
-    QmlAVVideoBuffer(const QmlAVVideoFrame &videoFrame, QAbstractVideoBuffer::HandleType type);
+    QmlAVVideoBuffer(const QmlAVVideoFrame &videoFrame, QAbstractVideoBuffer::HandleType type, const QSize &targetSize = QSize());
 
     struct MapData final
     {
@@ -36,6 +36,7 @@ protected:
 
 protected:
     QmlAVVideoFrame m_videoFrame;
+    QSize m_targetSize;
 
 private:
     MapMode m_mapMode;
@@ -45,7 +46,7 @@ private:
 class QmlAVVideoBuffer_CPU : public QmlAVVideoBuffer
 {
 public:
-    QmlAVVideoBuffer_CPU(const QmlAVVideoFrame &videoFrame);
+    QmlAVVideoBuffer_CPU(const QmlAVVideoFrame &videoFrame, const QSize &targetSize = QSize());
 
     MapData map(QAbstractVideoBuffer::MapMode mapMode) override;
 
@@ -55,7 +56,7 @@ public:
 class QmlAVVideoBuffer_GPU : public QmlAVVideoBuffer_CPU
 {
 public:
-    QmlAVVideoBuffer_GPU(const QmlAVVideoFrame &videoFrame, std::shared_ptr<QmlAVHWOutput> hwOutput = nullptr);
+    QmlAVVideoBuffer_GPU(const QmlAVVideoFrame &videoFrame, std::shared_ptr<QmlAVHWOutput> hwOutput = nullptr, const QSize &targetSize = QSize());
 
     MapData map(QAbstractVideoBuffer::MapMode mapMode) override final;
     QVariant handle() const override final;

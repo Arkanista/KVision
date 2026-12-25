@@ -312,11 +312,13 @@ FocusScope {
                 var _gm = (typeof generalSettings !== "undefined") ? generalSettings.videoDecodingMode : "cpu";
                 var _mx = (typeof generalSettings !== "undefined") ? generalSettings.maxGpuStreams : 8;
                 var _ax = (typeof generalSettings !== "undefined") ? generalSettings.allowGpuInAuxiliary : false;
+                var _pp = (typeof generalSettings !== "undefined") ? generalSettings.performanceProfile : "normal";
+                var _cnt = root.model ? root.model.count : 0;
                 var _lm = root.model ? root.model.videoDecodingMode : "";
                 var _chk = (typeof VideoDecoding !== "undefined") ? VideoDecoding.checked : false;
                 var _cr = (typeof VideoDecoding !== "undefined") ? VideoDecoding.probeCrashed : false;
                 var _dec = (typeof VideoDecoding !== "undefined") ? VideoDecoding.hardwareDecoder : "";
-                void(_gm); void(_mx); void(_ax); void(_lm); void(_chk); void(_cr); void(_dec);
+                void(_gm); void(_mx); void(_ax); void(_pp); void(_cnt); void(_lm); void(_chk); void(_cr); void(_dec);
                 if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.resolveEffectiveHwAccel) {
                     return rootWindow.resolveEffectiveHwAccel(root.model, viewportItem.fullScreen);
                 }

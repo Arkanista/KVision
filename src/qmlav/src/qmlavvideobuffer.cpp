@@ -6,9 +6,10 @@ extern "C" {
 #include <libswscale/swscale.h>
 }
 
-QmlAVVideoBuffer::QmlAVVideoBuffer(const QmlAVVideoFrame &videoFrame, QAbstractVideoBuffer::HandleType type)
+QmlAVVideoBuffer::QmlAVVideoBuffer(const QmlAVVideoFrame &videoFrame, QAbstractVideoBuffer::HandleType type, const QSize &targetSize)
     : QAbstractPlanarVideoBuffer(type)
     , m_videoFrame(videoFrame)
+    , m_targetSize(targetSize)
     , m_mapMode(NotMapped)
     , m_swsCtx(nullptr)
 {
@@ -79,22 +80,29 @@ AVFramePtr QmlAVVideoBuffer::swsScale(const QmlAVPixelFormat &dstFormat)
     AVFramePtr avFrameSws;
     AVPixelFormat srcAVFormat = QmlAVPixelFormat(m_videoFrame.avFrame()->format); // Normalize
 
-    // TODO: Test different "flags" for performance improvement
+    const int srcW = m_videoFrame.avFrame()->width;
+    const int srcH = m_videoFrame.avFrame()->height;
+    const bool hasTargetSize = m_targetSize.isValid() && m_targetSize.width() > 0 && m_targetSize.height() > 0;
+    const int dstW = hasTargetSize ? m_targetSize.width() : srcW;
+    const int dstH = hasTargetSize ? m_targetSize.height() : srcH;
+    const bool needScale = (dstW != srcW || dstH != srcH);
+
+    // Use fast bilinear when downscaling high-res grid frames on weaker iGPUs/CPUs
     m_swsCtx = sws_getCachedContext(m_swsCtx,
-                                    m_videoFrame.avFrame()->width, m_videoFrame.avFrame()->height,
+                                    srcW, srcH,
                                     srcAVFormat,
-                                    m_videoFrame.avFrame()->width, m_videoFrame.avFrame()->height,
+                                    dstW, dstH,
                                     dstFormat,
-                                    SWS_BILINEAR,
+                                    needScale ? SWS_FAST_BILINEAR : SWS_BILINEAR,
                                     nullptr, nullptr, nullptr);
 
     if (m_swsCtx) {
-        avFrameSws->width = m_videoFrame.avFrame()->width;
-        avFrameSws->height = m_videoFrame.avFrame()->height;
+        avFrameSws->width = dstW;
+        avFrameSws->height = dstH;
         avFrameSws->format = dstFormat;
         av_frame_get_buffer(avFrameSws, FFMPEG_ALIGNMENT);
 
-        sws_scale(m_swsCtx, m_videoFrame.avFrame()->data, m_videoFrame.avFrame()->linesize, 0, m_videoFrame.avFrame()->height, avFrameSws->data, avFrameSws->linesize);
+        sws_scale(m_swsCtx, m_videoFrame.avFrame()->data, m_videoFrame.avFrame()->linesize, 0, srcH, avFrameSws->data, avFrameSws->linesize);
         sws_freeContext(m_swsCtx);
         m_swsCtx = nullptr;
     }
@@ -102,8 +110,8 @@ AVFramePtr QmlAVVideoBuffer::swsScale(const QmlAVPixelFormat &dstFormat)
     return avFrameSws;
 }
 
-QmlAVVideoBuffer_CPU::QmlAVVideoBuffer_CPU(const QmlAVVideoFrame &videoFrame)
-    : QmlAVVideoBuffer(videoFrame, QAbstractVideoBuffer::NoHandle)
+QmlAVVideoBuffer_CPU::QmlAVVideoBuffer_CPU(const QmlAVVideoFrame &videoFrame, const QSize &targetSize)
+    : QmlAVVideoBuffer(videoFrame, QAbstractVideoBuffer::NoHandle, targetSize)
 {
 }
 
@@ -114,8 +122,11 @@ QmlAVVideoBuffer::MapData QmlAVVideoBuffer_CPU::map(QAbstractVideoBuffer::MapMod
     if (mode != QAbstractVideoBuffer::NotMapped) {
         auto srcFormat = m_videoFrame.pixelFormat();
         auto dstFormat = pixelFormat();
+        const bool needScale = m_targetSize.isValid() && m_targetSize.width() > 0 && m_targetSize.height() > 0
+                               && (m_targetSize.width() != m_videoFrame.avFrame()->width
+                                   || m_targetSize.height() != m_videoFrame.avFrame()->height);
 
-        if (srcFormat != dstFormat) {
+        if (srcFormat != dstFormat || needScale) {
             AVFramePtr avFrameSws = swsScale(dstFormat);
             if (av_frame_copy_props(avFrameSws, m_videoFrame.avFrame()) == 0) {
                 m_videoFrame.avFrame() = avFrameSws;
@@ -140,8 +151,8 @@ QmlAVPixelFormat QmlAVVideoBuffer_CPU::pixelFormat() const
     return m_videoFrame.pixelFormat().nearestQtNative();
 }
 
-QmlAVVideoBuffer_GPU::QmlAVVideoBuffer_GPU(const QmlAVVideoFrame &videoFrame, std::shared_ptr<QmlAVHWOutput> hwOutput)
-    : QmlAVVideoBuffer_CPU(videoFrame)
+QmlAVVideoBuffer_GPU::QmlAVVideoBuffer_GPU(const QmlAVVideoFrame &videoFrame, std::shared_ptr<QmlAVHWOutput> hwOutput, const QSize &targetSize)
+    : QmlAVVideoBuffer_CPU(videoFrame, targetSize)
     , m_hwOutput(hwOutput)
 {
     if (m_hwOutput) {
