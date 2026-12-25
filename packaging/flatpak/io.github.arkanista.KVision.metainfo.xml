@@ -90,6 +90,16 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="3.3.1" date="2026-12-26">
+      <description>
+        <p>Adds headless SSH/console control for the Web Remote Control panel and live running-instance version inspection.</p>
+        <ul>
+          <li>Added headless CLI commands (kvision remote status, setup, enable, disable, config) to configure and toggle the LAN WebUI on a running instance over user-scoped local IPC, with offline KVision.conf fallback and live GUI sync</li>
+          <li>Added kvision version and kvision status commands (with --running and --json) to inspect the running KVision version, PID, uptime, and WebUI URLs without a display server</li>
+          <li>Lazy-loaded Hikvision libPlayCtrl.so on Linux so headless CLI output and JSON pipes stay clean without XOpenDisplay noise from libSuperRender.so</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.3.0" date="2026-12-25">
       <description>
         <p>Major release combining all 3.3.0 beta updates with remote access security, performance profiles, and interface improvements. GPU decoding and the web remote control panel remain disabled by default.</p>

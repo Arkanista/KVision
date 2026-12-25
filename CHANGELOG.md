@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.3.1] - 2026-12-26
+
+KVision VMS **3.3.1** adds **headless SSH / console control** for the built-in Web Remote Control panel and live instance inspection without needing a desktop display (`DISPLAY` / Wayland).
+
+### Headless CLI Remote Control & Live Version Inspection
+
+* **Control WebUI from SSH / console (`kvision remote`)**: Run `kvision remote status`, `setup` (interactive wizard with hidden password input), `enable`, `disable`, and `config` to configure and toggle the LAN HTTPS/HTTP Web Remote Control panel on a running KVision instance — with automatic live sync to the Settings form. Also supports offline validation and saving to `KVision.conf` when KVision is not running (use `--require-running` to fail instead).
+* **Inspect the running instance (`kvision version` & `kvision status`)**: Check both the binary version and the actually running KVision process version (plus PID, uptime, workstation name, and WebUI URLs), with `--running` and `--json` flags for scripting.
+* **Clean headless output on Linux & AppImage support**: Linux now lazy-loads Hikvision `libPlayCtrl.so` only on first `PlayM4_*` call (pre-warmed in the background during GUI startup), eliminating `XOpenDisplay Fail` stdout noise from `libSuperRender.so` when `DISPLAY` is unset so `--json` pipes cleanly to `jq`. Works identically with the `.AppImage` binary (scoped by user UID and config path).
+
 ## [3.3.0] - 2026-12-25
 
 KVision VMS **3.3.0** is a major release combining everything developed and tested across `v3.3.0-beta.1`, `beta.2`, and `beta.3` along with new security, performance, and interface improvements. All major new features — **hardware (GPU) video decoding** and the **Web Remote Control panel** — remain **opt-in and disabled by default**, so upgrading will never unexpectedly change your existing setup or open any network ports.
