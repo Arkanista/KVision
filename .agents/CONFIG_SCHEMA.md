@@ -16,6 +16,9 @@ Configuration uses **`QSettings::IniFormat`** on all platforms:
 | `language` | `string` | `"system"` | UI language code (e.g. `"en"`, `"pl"`, or `"system"`). |
 | `singleApplication` | `bool` | `true` | Enforce a single main instance per config path. |
 | `auxiliaryLimit` | `int` | `1` | Max concurrent auxiliary multi-monitor windows (0–3). |
+| `rememberWindowPlacement` | `bool` | `true` | Remember main & auxiliary window positions, monitors, states (`windowed`/`maximized`/`fullscreen`), and open auxiliary windows across restarts. |
+| `rememberAuxiliaryLayouts` | `bool` | `true` | Automatically restore each auxiliary window's last loaded camera layout from `[AuxiliaryLayout_<id>]/currentIndex` when reopened or after restart. |
+| `openAuxiliaryIds` | `string` | `""` | Comma-separated active auxiliary window IDs (e.g. `"1,2"`) restored automatically on startup when `rememberWindowPlacement == true`. |
 | `allowSwappingViewports` | `bool` | `true` | Enable drag-and-drop camera swapping between grid tiles. |
 | `enableContextMenu` | `bool` | `true` | Master toggle for right-click context menu on camera tiles. |
 | `enableRemoveCamera` | `bool` | `true` | Show remove/clear camera item in context menu. |
@@ -110,13 +113,21 @@ Configuration uses **`QSettings::IniFormat`** on all platforms:
 
 ---
 
-## 4. Window Geometry (`[RootWindow]` / `[AuxiliaryWindow_<id>]`)
+## 4. Window Placement & Geometry (`[RootWindow]` / `[AuxiliaryWindow_<id>]`)
 
 | Key | Type | Description |
 | :--- | :--- | :--- |
-| `width`, `height` | `int` | Saved window dimensions. |
-| `x`, `y` | `int` | Saved screen position. |
-| `fullScreen` | `bool` | Fullscreen state. |
+| `hasSavedPlacement` | `bool` | Whether a valid window placement snapshot has been recorded. |
+| `screenName` | `string` | Target monitor output/display name (`DP-1`, `HDMI-A-1`, `\\.\DISPLAY1`). |
+| `screenManufacturer` | `string` | Monitor manufacturer (fallback matching). |
+| `screenModel` | `string` | Monitor model (fallback matching). |
+| `screenSerial` | `string` | Monitor serial number (highest-priority matching across port changes). |
+| `screenIndex` | `int` | Saved screen list index (fallback). |
+| `relX`, `relY` | `int` | Saved windowed position relative to target monitor `availableGeometry()`. |
+| `x`, `y` | `int` | Saved global windowed coordinates (fallback if intersecting `availableGeometry()`). |
+| `width`, `height` | `int` | Saved normal windowed dimensions (never overwritten while maximized/fullscreen/minimized). |
+| `windowState` | `string` | `"windowed"`, `"maximized"`, or `"fullscreen"`. |
+| `fullScreen` | `bool` | Legacy fullscreen mirror kept in sync with `windowState == "fullscreen"`. |
 
 ---
 

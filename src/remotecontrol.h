@@ -74,6 +74,7 @@ public:
     Q_INVOKABLE void shutdownControlBridge();
     Q_INVOKABLE void syncWithConfig();
     Q_INVOKABLE void startAuxiliaryBridge(int auxiliaryId);
+    Q_INVOKABLE void broadcastAuxiliaryCommand(const QString &cmdName, int timeoutMs = 400);
     Q_INVOKABLE bool regenerateSelfSignedCert();
     Q_INVOKABLE void setAccessPolicy(bool allowPrivate, bool allowLoopback,
                                      const QString &allowRules, const QString &blockRules);

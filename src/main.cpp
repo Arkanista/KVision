@@ -43,6 +43,7 @@ extern "C" {
 #include "demomode.h"
 #include "eventfilter.h"
 #include "windowvisibilitywatcher.h"
+#include "windowplacement.h"
 #include "clipboard.h"
 #include "singleapplication.h"
 #include "viewportslayoutscollectionmodel.h"
@@ -431,6 +432,10 @@ int main(int argc, char *argv[])
 
         auto *remoteControl = new RemoteControl(&app);
         qmlRegisterSingletonInstance("CCTV_Viewer.Core", 1, 0, "RemoteControl", remoteControl);
+
+        auto *windowPlacement = new WindowPlacement(&app);
+        windowPlacement->setConfigPath(Context::config() ? Context::config()->fileName() : QSettings().fileName());
+        qmlRegisterSingletonInstance("CCTV_Viewer.Core", 1, 0, "WindowPlacement", windowPlacement);
 
         // Thumbnail provider for camera previews
         auto *thumbnailProvider = new ThumbnailProvider();

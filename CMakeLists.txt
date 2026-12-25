@@ -201,6 +201,7 @@ set(PROJ_FILES
     src/demomode.cpp src/demomode.h
     src/eventfilter.h src/eventfilter.cpp
     src/windowvisibilitywatcher.h src/windowvisibilitywatcher.cpp
+    src/windowplacement.h src/windowplacement.cpp
     src/viewportslayoutmodel.cpp src/viewportslayoutmodel.h
     src/viewportslayoutscollectionmodel.cpp src/viewportslayoutscollectionmodel.h
     src/hikvisionmanager.cpp src/hikvisionmanager.h
