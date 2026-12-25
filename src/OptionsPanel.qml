@@ -5960,6 +5960,9 @@ FocusScope {
                                 remotePageCol.refreshAuditLogs();
                             }
                         }
+                        function onRemoteConfigChangedByCli() {
+                            remotePageCol.syncRemoteForm();
+                        }
                     }
 
                     function refreshAclValidation() {

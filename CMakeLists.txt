@@ -214,6 +214,7 @@ set(PROJ_FILES
     src/systemintegration.cpp src/systemintegration.h
     src/videodecoding.cpp src/videodecoding.h
     src/remotecontrol.cpp src/remotecontrol.h
+    src/cli_control.cpp src/cli_control.h
     src/ipaccesscontrol.cpp src/ipaccesscontrol.h
     src/remoteauditlog.cpp src/remoteauditlog.h
     src/hikvisionsdkopenssl.h

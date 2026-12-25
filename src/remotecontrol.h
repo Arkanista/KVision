@@ -6,6 +6,7 @@
 
 #include <QHash>
 #include <QImage>
+#include <QJsonObject>
 #include <QObject>
 #include <QPointer>
 #include <QSet>
@@ -58,11 +59,20 @@ public:
     QVariantList recentBlockedIps() const { return m_recentBlockedIps; }
 
     Q_INVOKABLE QString hashPassword(const QString &username, const QString &password) const;
+    static QString computePasswordHash(const QString &username, const QString &password);
+    static QString controlPipeName(const QString &configPath = QString());
+    static bool generateSelfSignedCert(const QString &certDir,
+                                       QString *outCertPath = nullptr,
+                                       QString *outFingerprint = nullptr,
+                                       QString *outError = nullptr);
     Q_INVOKABLE bool start(int port, const QString &username, const QString &passwordHash,
                            bool useHttps = true,
                            const QString &customCertPath = QString(),
                            const QString &customKeyPath = QString());
     Q_INVOKABLE void stop();
+    Q_INVOKABLE void startControlBridge();
+    Q_INVOKABLE void shutdownControlBridge();
+    Q_INVOKABLE void syncWithConfig();
     Q_INVOKABLE void startAuxiliaryBridge(int auxiliaryId);
     Q_INVOKABLE bool regenerateSelfSignedCert();
     Q_INVOKABLE void setAccessPolicy(bool allowPrivate, bool allowLoopback,
@@ -91,6 +101,7 @@ signals:
     void certInfoChanged();
     void recentBlockedIpsChanged();
     void auditLogChanged();
+    void remoteConfigChangedByCli();
     void statusRequested();
     void gridRequested();
     void statsRequested();
@@ -125,6 +136,11 @@ private:
     void handle(QTcpSocket *socket, const Request &request);
     void onAuxConnection();
     void handleAuxSocket(QLocalSocket *socket);
+    void onControlConnection();
+    void handleControlSocket(QLocalSocket *socket);
+    QJsonObject buildInstanceInfoJson() const;
+    QJsonObject buildRemoteStatusJson() const;
+    QJsonObject handleControlConfigure(const QJsonObject &req);
     void forwardToAuxiliary(int auxId, const QByteArray &jsonLine, int timeoutMs,
                             const QPointer<QTcpSocket> &httpSocket, bool expectGridFallback);
     static QString auxPipeName(int auxId);
@@ -140,6 +156,12 @@ private:
     QTcpServer *m_server = nullptr;
     QLocalServer *m_auxServer = nullptr;
     QString m_auxPipeName;
+    QLocalServer *m_ctlServer = nullptr;
+    QString m_ctlPipeName;
+    qint64 m_startedAtMs = 0;
+    int m_activePort = 0;
+    QString m_activeCustomCertPath;
+    QString m_activeCustomKeyPath;
     bool m_useHttps = true;
     QString m_username;
     QByteArray m_passwordHash;
