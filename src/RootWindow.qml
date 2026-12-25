@@ -94,6 +94,9 @@ ApplicationWindow {
     }
 
     onVisibilityChanged: {
+        if (!placementRestored) {
+            return;
+        }
         if (visibility === Window.Minimized) {
             isWindowMinimized = true;
             return;
@@ -134,25 +137,25 @@ ApplicationWindow {
         }
     }
 
-    width: Math.max(320, rootWindowSettings.width)
-    height: Math.max(200, rootWindowSettings.height)
+    Connections {
+        target: WindowPlacement
+        function onPlacementSettled(win, finalState) {
+            if (win !== rootWindow) {
+                return;
+            }
+            Context.config.fullScreen = (finalState === "fullscreen");
+            rootWindow.lastNonMinimizedVisibility = (finalState === "maximized") ? Window.Maximized : Window.Windowed;
+            rootWindow.placementRestored = true;
+        }
+    }
+
+    width: 1328
+    height: 720
 
     // Right-to-left User Interfaces support
     LayoutMirroring.enabled: Qt.application.layoutDirection == Qt.RightToLeft
     LayoutMirroring.childrenInherit: true
 
-    Timer {
-        id: saveWindowSizeTimer
-        interval: 300
-        repeat: false
-        onTriggered: {
-            if (rootWindow.isStartupComplete && rootWindow.visibility === Window.Windowed
-                    && !Context.config.fullScreen && rootWindow.width >= 320 && rootWindow.height >= 200) {
-                rootWindowSettings.width = rootWindow.width;
-                rootWindowSettings.height = rootWindow.height;
-            }
-        }
-    }
     Timer {
         id: savePlacementTimer
         interval: 350
@@ -162,12 +165,6 @@ ApplicationWindow {
                 WindowPlacement.savePlacement(rootWindow, rootWindow.windowPlacementCategory, Context.config.fullScreen);
             }
         }
-    }
-    Timer {
-        id: placementSettleTimer
-        interval: 150
-        repeat: false
-        onTriggered: rootWindow.placementRestored = true
     }
     Timer {
         id: restoreAuxWindowsTimer
@@ -205,17 +202,11 @@ ApplicationWindow {
         }
     }
     onWidthChanged: {
-        if (isStartupComplete && visibility === Window.Windowed && !Context.config.fullScreen) {
-            saveWindowSizeTimer.restart();
-        }
         if (placementRestored && generalSettings.rememberWindowPlacement) {
             savePlacementTimer.restart();
         }
     }
     onHeightChanged: {
-        if (isStartupComplete && visibility === Window.Windowed && !Context.config.fullScreen) {
-            saveWindowSizeTimer.restart();
-        }
         if (placementRestored && generalSettings.rememberWindowPlacement) {
             savePlacementTimer.restart();
         }
@@ -547,6 +538,7 @@ ApplicationWindow {
         property bool disableAudio: false
         property int auxiliaryLimit: 1
         property bool rememberWindowPlacement: true
+        property bool rememberAuxiliaryLayouts: true
         property int playbackOffsetSeconds: 120
         property int playbackTimelineHours: 2
         property bool pauseLargeGridsOnArchive: false
@@ -890,6 +882,17 @@ ApplicationWindow {
     onRemoteStatsActiveChanged: updateSystemStatsActive()
     function updateSystemStatsActive() {
         SystemStats.active = statsPanel.visible || rootWindow.remoteStatsActive;
+    }
+
+    function saveAuxiliaryLayoutIndex() {
+        if (!Context.isAuxiliary || Context.auxiliaryId <= 0) {
+            return;
+        }
+        var idx = (stackLayout.currentIndex >= 0 && rootWindow.isLayoutIndexVisible(stackLayout.currentIndex))
+            ? stackLayout.currentIndex
+            : -1;
+        windowLayoutSettings.currentIndex = idx;
+        Context.writeSetting("AuxiliaryLayout_" + Context.auxiliaryId, "currentIndex", idx);
     }
 
     function performCleanRestart() {
@@ -1296,6 +1299,9 @@ ApplicationWindow {
                 if (generalSettings.rememberWindowPlacement) {
                     WindowPlacement.savePlacement(rootWindow, rootWindow.windowPlacementCategory, Context.config.fullScreen);
                 }
+                if (Context.isAuxiliary && generalSettings.rememberAuxiliaryLayouts) {
+                    rootWindow.saveAuxiliaryLayoutIndex();
+                }
             } else if (name === "reset-placement") {
                 savePlacementTimer.stop();
                 Context.config.fullScreen = false;
@@ -1404,6 +1410,13 @@ ApplicationWindow {
             : (rawRememberPlacement === true || String(rawRememberPlacement).toLowerCase() === "true");
         if (generalSettings.rememberWindowPlacement !== diskRememberPlacement) {
             generalSettings.rememberWindowPlacement = diskRememberPlacement;
+        }
+        var rawRememberAuxLayouts = Context.readSetting("", "rememberAuxiliaryLayouts", true);
+        var diskRememberAuxLayouts = (rawRememberAuxLayouts === undefined || rawRememberAuxLayouts === null || String(rawRememberAuxLayouts) === "")
+            ? true
+            : (rawRememberAuxLayouts === true || String(rawRememberAuxLayouts).toLowerCase() === "true");
+        if (generalSettings.rememberAuxiliaryLayouts !== diskRememberAuxLayouts) {
+            generalSettings.rememberAuxiliaryLayouts = diskRememberAuxLayouts;
         }
         var diskPlaybackOffsetSeconds = Context.readSetting("", "playbackOffsetSeconds", 120);
         if (generalSettings.playbackOffsetSeconds !== diskPlaybackOffsetSeconds) {
@@ -2127,22 +2140,6 @@ ApplicationWindow {
     }
 
     Settings {
-        id: rootWindowSettings
-
-        fileName: Context.config.fileName
-        category: Context.isAuxiliary ? "AuxiliaryWindow_" + Context.auxiliaryId : "RootWindow"
-        property int width: 1280 + 48 // Default window width
-        property int height: 720
-        property bool fullScreen
-
-        Component.onCompleted: {
-            // WindowPlacement.restoreAndShow() in rootWindow.Component.onCompleted owns initial fullScreen restoration
-            // so rememberWindowPlacement=false and multi-monitor screen assignment are always respected.
-            rootWindowSettings.fullScreen = Qt.binding(function() { return Context.config.fullScreen; });
-        }
-    }
-
-    Settings {
         id: windowLayoutSettings
         fileName: Context.config.fileName
         category: Context.isAuxiliary ? "AuxiliaryLayout_" + Context.auxiliaryId : "MainLayout"
@@ -2748,7 +2745,15 @@ ApplicationWindow {
             rootWindow.loadRemoteSettings();
 
             if (Context.isAuxiliary) {
-                stackLayout.currentIndex = -1;
+                var auxFinalIndex = -1;
+                if (generalSettings.rememberAuxiliaryLayouts && Context.auxiliaryId > 0) {
+                    var auxDiskIdx = parseInt(Context.readSetting("AuxiliaryLayout_" + Context.auxiliaryId, "currentIndex", -1), 10);
+                    if (!isNaN(auxDiskIdx) && auxDiskIdx >= 0 && rootWindow.isLayoutIndexVisible(auxDiskIdx)) {
+                        auxFinalIndex = auxDiskIdx;
+                    }
+                }
+                stackLayout.currentIndex = auxFinalIndex;
+                windowLayoutSettings.currentIndex = auxFinalIndex;
             } else {
                 var candidateIndex = -1;
                 if (Context.config.currentIndex >= 0) {
@@ -4125,7 +4130,14 @@ ApplicationWindow {
                 if (rootWindow.isStartupComplete && !rootWindow.isMovingLayout) {
                     rootWindow.reportCurrentWindowLayout();
                 }
-                if (!rootWindow.isStartupComplete || rootWindow.isMovingLayout || rootWindow.isSyncing || Context.isAuxiliary) {
+                if (!rootWindow.isStartupComplete || rootWindow.isMovingLayout || rootWindow.isSyncing) {
+                    return;
+                }
+                if (Context.isAuxiliary) {
+                    if (generalSettings.rememberAuxiliaryLayouts) {
+                        rootWindow.saveAuxiliaryLayoutIndex();
+                    }
+                    rootWindow.triggerGcDeferred();
                     return;
                 }
                 if (currentIndex >= 0 && rootWindow.isLayoutIndexVisible(currentIndex)) {
@@ -4416,6 +4428,7 @@ ApplicationWindow {
         Context.writeSetting("", "disableAudio", generalSettings.disableAudio);
         Context.writeSetting("", "auxiliaryLimit", generalSettings.auxiliaryLimit);
         Context.writeSetting("", "rememberWindowPlacement", generalSettings.rememberWindowPlacement);
+        Context.writeSetting("", "rememberAuxiliaryLayouts", generalSettings.rememberAuxiliaryLayouts);
         Context.writeSetting("", "playbackOffsetSeconds", generalSettings.playbackOffsetSeconds);
         Context.writeSetting("", "playbackTimelineHours", generalSettings.playbackTimelineHours);
         Context.writeSetting("", "pauseLargeGridsOnArchive", generalSettings.pauseLargeGridsOnArchive);
@@ -4500,7 +4513,6 @@ ApplicationWindow {
         );
         Context.config.fullScreen = (restoredState === "fullscreen");
         rootWindow.lastNonMinimizedVisibility = (restoredState === "maximized") ? Window.Maximized : Window.Windowed;
-        placementSettleTimer.start();
 
         if (!Context.isAuxiliary && generalSettings.rememberWindowPlacement) {
             restoreAuxWindowsTimer.start();
@@ -4571,6 +4583,9 @@ ApplicationWindow {
                 }
             } else if (!Context.isAuxiliary) {
                 Context.clearSavedOpenAuxiliaryIds();
+            }
+            if (Context.isAuxiliary && generalSettings.rememberAuxiliaryLayouts) {
+                rootWindow.saveAuxiliaryLayoutIndex();
             }
             rootWindow.closeAccepted = true;
             rootWindow.hide();

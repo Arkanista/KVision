@@ -2855,6 +2855,24 @@ FocusScope {
                                 Layout.fillWidth: true
                             }
 
+                            CheckBox {
+                                text: qsTr("LNG_01013")
+                                checked: generalSettings.rememberAuxiliaryLayouts
+                                onToggled: {
+                                    setPersistedSetting(generalSettings, "", "rememberAuxiliaryLayouts", checked);
+                                    checked = Qt.binding(function() { return generalSettings.rememberAuxiliaryLayouts; });
+                                }
+                                Layout.fillWidth: true
+                            }
+
+                            Text {
+                                text: qsTr("LNG_01014")
+                                color: "#8898a6"
+                                font.pixelSize: 10
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 10

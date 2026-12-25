@@ -204,12 +204,17 @@ Resolved per viewport in `Player.qml`:
     * Matches monitor: name+serial -> serial -> name -> unique model -> index -> primary
     * Clamps normal rect into availableGeometry() (handles negative X/Y & detached monitors)
     * Calls setScreen(target) BEFORE first showNormal()/showMaximized()/showFullScreen()
-      (Wayland: create() + setScreen() + showFullScreen() for native wl_output binding)
-  - placementSettleTimer (150ms) enables debounced savePlacementTimer (350ms)
+      (Wayland: create() + setScreen() + showFullScreen() for native wl_output binding;
+       multi-monitor maximized/windowed uses a 180ms fullscreen-anchor transition so
+       compositors like KWin bind the window to the target output instead of cursor monitor)
+  - WindowPlacement::placementSettled() sets placementRestored = true, enabling
+    debounced savePlacementTimer (350ms) and onVisibilityChanged() updates
+  - Auxiliary windows restore [AuxiliaryLayout_<id>]/currentIndex when
+    rememberAuxiliaryLayouts == true
   - Main process only: restoreAuxWindowsTimer (250ms) re-spawns openAuxiliaryIds
 
 [ Pre-Restart / Quit: performCleanRestart() / quitConfirmDialog.onAccepted ]
-  - Saves main window placement
+  - Saves main window placement (+ auxiliary layout index in aux windows)
   - Broadcasts {"cmd":"save-placement"} to active kvision-aux-<hash>-<id> sockets
   - Calls Context::prepareForExitOrRestart() (locks openAuxiliaryIds before terminating children)
 ```

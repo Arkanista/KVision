@@ -329,6 +329,9 @@ QString WindowPlacement::restoreAndShow(QWindow *window,
         window->setScreen(target);
     }
 
+    QPointer<QWindow> winPtr(window);
+    QPointer<QScreen> scrPtr(target);
+
     if (isWayland()) {
         window->resize(normalRect.size());
         if (targetState == QLatin1String("fullscreen")) {
@@ -337,39 +340,80 @@ QString WindowPlacement::restoreAndShow(QWindow *window,
                 window->setScreen(target);
             }
             window->showFullScreen();
-            QPointer<QWindow> winPtr(window);
-            QPointer<QScreen> scrPtr(target);
-            QTimer::singleShot(200, window, [winPtr, scrPtr]() {
-                if (winPtr && scrPtr && winPtr->isVisible()
+            QTimer::singleShot(200, this, [this, winPtr, scrPtr]() {
+                if (!winPtr) {
+                    return;
+                }
+                if (scrPtr && winPtr->isVisible()
                     && winPtr->visibility() == QWindow::FullScreen
                     && winPtr->screen() != scrPtr.data()) {
                     winPtr->setScreen(scrPtr.data());
                     winPtr->showFullScreen();
                 }
+                emit placementSettled(winPtr.data(), QStringLiteral("fullscreen"));
             });
-        } else if (targetState == QLatin1String("maximized")) {
-            window->showMaximized();
+        } else if (useSaved && target && screens.size() > 1) {
+            // Wayland multi-monitor anchor transition: xdg_toplevel::set_fullscreen(wl_output)
+            // is the only standard xdg-shell request that reliably binds a window to a specific
+            // monitor regardless of pointer position (e.g. KWin "Active Screen Follows Mouse").
+            window->create();
+            window->setScreen(target);
+            window->showFullScreen();
+            QTimer::singleShot(180, this, [this, winPtr, targetState, normalRect]() {
+                if (!winPtr) {
+                    return;
+                }
+                if (targetState == QLatin1String("maximized")) {
+                    winPtr->showMaximized();
+                } else {
+                    winPtr->showNormal();
+                    winPtr->resize(normalRect.size());
+                }
+                QTimer::singleShot(150, this, [this, winPtr, targetState]() {
+                    if (winPtr) {
+                        emit placementSettled(winPtr.data(), targetState);
+                    }
+                });
+            });
         } else {
-            window->showNormal();
+            if (targetState == QLatin1String("maximized")) {
+                window->showMaximized();
+            } else {
+                window->showNormal();
+            }
+            QTimer::singleShot(150, this, [this, winPtr, targetState]() {
+                if (winPtr) {
+                    emit placementSettled(winPtr.data(), targetState);
+                }
+            });
         }
     } else {
         window->setGeometry(normalRect);
         if (targetState == QLatin1String("fullscreen")) {
             window->showFullScreen();
-            QPointer<QWindow> winPtr(window);
-            QPointer<QScreen> scrPtr(target);
-            QTimer::singleShot(150, window, [winPtr, scrPtr, normalRect]() {
-                if (winPtr && scrPtr && winPtr->isVisible()
+            QTimer::singleShot(150, this, [this, winPtr, scrPtr, normalRect]() {
+                if (!winPtr) {
+                    return;
+                }
+                if (scrPtr && winPtr->isVisible()
                     && (winPtr->screen() != scrPtr.data() || winPtr->visibility() != QWindow::FullScreen)) {
                     winPtr->setScreen(scrPtr.data());
                     winPtr->setGeometry(normalRect);
                     winPtr->showFullScreen();
                 }
+                emit placementSettled(winPtr.data(), QStringLiteral("fullscreen"));
             });
-        } else if (targetState == QLatin1String("maximized")) {
-            window->showMaximized();
         } else {
-            window->showNormal();
+            if (targetState == QLatin1String("maximized")) {
+                window->showMaximized();
+            } else {
+                window->showNormal();
+            }
+            QTimer::singleShot(150, this, [this, winPtr, targetState]() {
+                if (winPtr) {
+                    emit placementSettled(winPtr.data(), targetState);
+                }
+            });
         }
     }
 

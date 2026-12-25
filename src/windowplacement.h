@@ -70,6 +70,9 @@ public:
     Q_INVOKABLE void resetWindowToDefault(QWindow *window);
     Q_INVOKABLE void clearAllSavedPlacements();
 
+signals:
+    void placementSettled(QWindow *window, const QString &finalState);
+
 private:
     QString effectiveConfigPath() const;
     QString m_configPath;

@@ -17,6 +17,7 @@ Configuration uses **`QSettings::IniFormat`** on all platforms:
 | `singleApplication` | `bool` | `true` | Enforce a single main instance per config path. |
 | `auxiliaryLimit` | `int` | `1` | Max concurrent auxiliary multi-monitor windows (0–3). |
 | `rememberWindowPlacement` | `bool` | `true` | Remember main & auxiliary window positions, monitors, states (`windowed`/`maximized`/`fullscreen`), and open auxiliary windows across restarts. |
+| `rememberAuxiliaryLayouts` | `bool` | `true` | Automatically restore each auxiliary window's last loaded camera layout from `[AuxiliaryLayout_<id>]/currentIndex` when reopened or after restart. |
 | `openAuxiliaryIds` | `string` | `""` | Comma-separated active auxiliary window IDs (e.g. `"1,2"`) restored automatically on startup when `rememberWindowPlacement == true`. |
 | `allowSwappingViewports` | `bool` | `true` | Enable drag-and-drop camera swapping between grid tiles. |
 | `enableContextMenu` | `bool` | `true` | Master toggle for right-click context menu on camera tiles. |
