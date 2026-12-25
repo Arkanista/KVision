@@ -81,7 +81,7 @@ bool readRawLine(std::string &out)
     return true;
 }
 
-QString readLinePrompt(const QString &prompt, const QString &defaultValue = QString())
+bool readLinePrompt(const QString &prompt, QString &out, const QString &defaultValue = QString())
 {
     if (defaultValue.isEmpty()) {
         std::fprintf(stderr, "%s: ", qPrintable(prompt));
@@ -91,35 +91,40 @@ QString readLinePrompt(const QString &prompt, const QString &defaultValue = QStr
     std::fflush(stderr);
     std::string line;
     if (!readRawLine(line)) {
-        return defaultValue;
+        return false;
     }
     const QString trimmed = QString::fromUtf8(line.c_str()).trimmed();
-    return trimmed.isEmpty() ? defaultValue : trimmed;
+    out = trimmed.isEmpty() ? defaultValue : trimmed;
+    return true;
 }
 
-bool readYesNoPrompt(const QString &prompt, bool defaultYes)
+bool readYesNoPrompt(const QString &prompt, bool defaultYes, bool &out)
 {
     const char *hint = defaultYes ? "Y/n" : "y/N";
     std::fprintf(stderr, "%s [%s]: ", qPrintable(prompt), hint);
     std::fflush(stderr);
     std::string line;
     if (!readRawLine(line)) {
-        return defaultYes;
+        return false;
     }
     const QString val = QString::fromUtf8(line.c_str()).trimmed().toLower();
     if (val.isEmpty()) {
-        return defaultYes;
+        out = defaultYes;
+        return true;
     }
     if (val == QLatin1String("y") || val == QLatin1String("yes") || val == QLatin1String("1") || val == QLatin1String("true") || val == QLatin1String("tak") || val == QLatin1String("t")) {
+        out = true;
         return true;
     }
     if (val == QLatin1String("n") || val == QLatin1String("no") || val == QLatin1String("0") || val == QLatin1String("false") || val == QLatin1String("nie")) {
-        return false;
+        out = false;
+        return true;
     }
-    return defaultYes;
+    out = defaultYes;
+    return true;
 }
 
-QString readPasswordHidden(const QString &prompt)
+bool readPasswordHidden(const QString &prompt, QString &out)
 {
     std::fprintf(stderr, "%s: ", qPrintable(prompt));
     std::fflush(stderr);
@@ -151,7 +156,11 @@ QString readPasswordHidden(const QString &prompt)
 #endif
     std::fprintf(stderr, "\n");
     std::fflush(stderr);
-    return ok ? QString::fromUtf8(line.c_str()) : QString();
+    if (!ok) {
+        return false;
+    }
+    out = QString::fromUtf8(line.c_str());
+    return true;
 }
 
 QString readPasswordFromStdin()
@@ -443,6 +452,14 @@ QJsonObject applyOfflineRemoteConfig(const QString &configPath, const QJsonObjec
     }
     if (newCert.isEmpty() != newKey.isEmpty()) {
         return errorResp(QStringLiteral("Provide both certificate and private key paths, or leave both empty for auto self-signed."));
+    }
+    if (newHttps && !newCert.isEmpty()) {
+        if (!QFileInfo::exists(newCert)) {
+            return errorResp(QStringLiteral("Certificate file not found: %1").arg(newCert));
+        }
+        if (!QFileInfo::exists(newKey)) {
+            return errorResp(QStringLiteral("Private key file not found: %1").arg(newKey));
+        }
     }
 
     QString newHash = curHash;
@@ -890,11 +907,20 @@ int cmdRemote(const QString &configPath, const QStringList &subArgs, bool jsonOu
         const QString curBlockIps = cur.value(QStringLiteral("blockedIps")).toString();
 
         const QString stationDefault = curStation.isEmpty() ? defaultStationName() : curStation;
-        const QString newStation = readLinePrompt(QStringLiteral("Station name"), stationDefault);
+        QString newStation;
+        if (!readLinePrompt(QStringLiteral("Station name"), newStation, stationDefault)) {
+            std::fprintf(stderr, "\nSetup cancelled.\n");
+            return 1;
+        }
 
         QString newUser;
         while (newUser.isEmpty()) {
-            newUser = readLinePrompt(QStringLiteral("Username"), curUser).trimmed();
+            QString entered;
+            if (!readLinePrompt(QStringLiteral("Username"), entered, curUser)) {
+                std::fprintf(stderr, "\nSetup cancelled.\n");
+                return 1;
+            }
+            newUser = entered.trimmed();
             if (newUser.isEmpty()) {
                 std::fprintf(stderr, "Username cannot be empty.\n");
             }
@@ -907,7 +933,11 @@ int cmdRemote(const QString &configPath, const QStringList &subArgs, bool jsonOu
             const QString pwPrompt = needPassword
                 ? QStringLiteral("Password (min 8 chars)")
                 : QStringLiteral("Password (leave empty to keep existing)");
-            const QString p1 = readPasswordHidden(pwPrompt);
+            QString p1;
+            if (!readPasswordHidden(pwPrompt, p1)) {
+                std::fprintf(stderr, "\nSetup cancelled.\n");
+                return 1;
+            }
             if (p1.isEmpty() && !needPassword) {
                 break;
             }
@@ -915,7 +945,11 @@ int cmdRemote(const QString &configPath, const QStringList &subArgs, bool jsonOu
                 std::fprintf(stderr, "Password must be at least 8 characters long.\n");
                 continue;
             }
-            const QString p2 = readPasswordHidden(QStringLiteral("Confirm password"));
+            QString p2;
+            if (!readPasswordHidden(QStringLiteral("Confirm password"), p2)) {
+                std::fprintf(stderr, "\nSetup cancelled.\n");
+                return 1;
+            }
             if (p1 != p2) {
                 std::fprintf(stderr, "Passwords do not match. Try again.\n");
                 continue;
@@ -927,7 +961,11 @@ int cmdRemote(const QString &configPath, const QStringList &subArgs, bool jsonOu
 
         int newPort = curPort;
         while (true) {
-            const QString portStr = readLinePrompt(QStringLiteral("Port (1024-65535)"), QString::number(curPort));
+            QString portStr;
+            if (!readLinePrompt(QStringLiteral("Port (1024-65535)"), portStr, QString::number(curPort))) {
+                std::fprintf(stderr, "\nSetup cancelled.\n");
+                return 1;
+            }
             bool portOk = false;
             const int parsed = portStr.toInt(&portOk);
             if (portOk && parsed >= 1024 && parsed <= 65535) {
@@ -937,25 +975,55 @@ int cmdRemote(const QString &configPath, const QStringList &subArgs, bool jsonOu
             std::fprintf(stderr, "Invalid port. Enter a number between 1024 and 65535.\n");
         }
 
-        const bool newHttps = readYesNoPrompt(QStringLiteral("Enable HTTPS (TLS 1.2+)"), curHttps);
+        bool newHttps = curHttps;
+        if (!readYesNoPrompt(QStringLiteral("Enable HTTPS (TLS 1.2+)"), curHttps, newHttps)) {
+            std::fprintf(stderr, "\nSetup cancelled.\n");
+            return 1;
+        }
         QString newCert = curCert;
         QString newKey = curKey;
         if (newHttps) {
-            const bool useCustomCert = readYesNoPrompt(QStringLiteral("Use custom TLS certificate/key files"),
-                                                       !curCert.isEmpty() && !curKey.isEmpty());
+            bool useCustomCert = false;
+            if (!readYesNoPrompt(QStringLiteral("Use custom TLS certificate/key files"),
+                                 !curCert.isEmpty() && !curKey.isEmpty(), useCustomCert)) {
+                std::fprintf(stderr, "\nSetup cancelled.\n");
+                return 1;
+            }
             if (useCustomCert) {
-                newCert = readLinePrompt(QStringLiteral("Certificate PEM path"), curCert).trimmed();
-                newKey = readLinePrompt(QStringLiteral("Private key PEM path"), curKey).trimmed();
+                QString certIn;
+                QString keyIn;
+                if (!readLinePrompt(QStringLiteral("Certificate PEM path"), certIn, curCert)
+                    || !readLinePrompt(QStringLiteral("Private key PEM path"), keyIn, curKey)) {
+                    std::fprintf(stderr, "\nSetup cancelled.\n");
+                    return 1;
+                }
+                newCert = certIn.trimmed();
+                newKey = keyIn.trimmed();
             } else {
                 newCert.clear();
                 newKey.clear();
             }
         }
 
-        const bool newAllowPriv = readYesNoPrompt(QStringLiteral("Allow private LAN networks (RFC 1918)"), curAllowPriv);
-        const QString newAllowIps = readLinePrompt(QStringLiteral("Additional allowed IPs/CIDR (comma-separated, optional)"), curAllowIps).trimmed();
-        const QString newBlockIps = readLinePrompt(QStringLiteral("Blocked IPs/CIDR (comma-separated, optional)"), curBlockIps).trimmed();
-        const bool enableNow = readYesNoPrompt(QStringLiteral("Enable WebUI now"), true);
+        bool newAllowPriv = curAllowPriv;
+        if (!readYesNoPrompt(QStringLiteral("Allow private LAN networks (RFC 1918)"), curAllowPriv, newAllowPriv)) {
+            std::fprintf(stderr, "\nSetup cancelled.\n");
+            return 1;
+        }
+        QString allowIn;
+        QString blockIn;
+        if (!readLinePrompt(QStringLiteral("Additional allowed IPs/CIDR (comma-separated, optional)"), allowIn, curAllowIps)
+            || !readLinePrompt(QStringLiteral("Blocked IPs/CIDR (comma-separated, optional)"), blockIn, curBlockIps)) {
+            std::fprintf(stderr, "\nSetup cancelled.\n");
+            return 1;
+        }
+        const QString newAllowIps = allowIn.trimmed();
+        const QString newBlockIps = blockIn.trimmed();
+        bool enableNow = true;
+        if (!readYesNoPrompt(QStringLiteral("Enable WebUI now"), true, enableNow)) {
+            std::fprintf(stderr, "\nSetup cancelled.\n");
+            return 1;
+        }
 
         QJsonObject patch;
         patch.insert(QStringLiteral("stationName"), newStation);
@@ -1121,8 +1189,13 @@ int cmdRemote(const QString &configPath, const QStringList &subArgs, bool jsonOu
                 std::fprintf(stderr, "Error: --password-prompt requires a terminal (TTY). Use --password-stdin instead.\n");
                 return 1;
             }
-            const QString p1 = readPasswordHidden(QStringLiteral("Password (min 8 chars)"));
-            const QString p2 = readPasswordHidden(QStringLiteral("Confirm password"));
+            QString p1;
+            QString p2;
+            if (!readPasswordHidden(QStringLiteral("Password (min 8 chars)"), p1)
+                || !readPasswordHidden(QStringLiteral("Confirm password"), p2)) {
+                std::fprintf(stderr, "\nSetup cancelled.\n");
+                return 1;
+            }
             if (p1 != p2) {
                 std::fprintf(stderr, "Error: Passwords do not match.\n");
                 return 1;
@@ -1146,15 +1219,25 @@ int cmdRemote(const QString &configPath, const QStringList &subArgs, bool jsonOu
                 ? patch.value(QStringLiteral("username")).toString().trimmed()
                 : curUser;
             if (effUser.isEmpty()) {
-                effUser = readLinePrompt(QStringLiteral("Username")).trimmed();
+                QString entered;
+                if (!readLinePrompt(QStringLiteral("Username"), entered)) {
+                    std::fprintf(stderr, "\nSetup cancelled.\n");
+                    return 1;
+                }
+                effUser = entered.trimmed();
                 if (!effUser.isEmpty()) {
                     patch.insert(QStringLiteral("username"), effUser);
                 }
             }
             const bool userChanged = (effUser != curUser);
             if (!curHasPass || userChanged) {
-                const QString p1 = readPasswordHidden(QStringLiteral("Password (min 8 chars)"));
-                const QString p2 = readPasswordHidden(QStringLiteral("Confirm password"));
+                QString p1;
+                QString p2;
+                if (!readPasswordHidden(QStringLiteral("Password (min 8 chars)"), p1)
+                    || !readPasswordHidden(QStringLiteral("Confirm password"), p2)) {
+                    std::fprintf(stderr, "\nSetup cancelled.\n");
+                    return 1;
+                }
                 if (p1 != p2) {
                     std::fprintf(stderr, "Error: Passwords do not match.\n");
                     return 1;
@@ -1262,6 +1345,10 @@ int runHeadlessCli(int argc, char *argv[])
     for (int i = 1; i < rawArgs.size(); ++i) {
         const QString &arg = rawArgs.at(i);
         if (arg == QLatin1String("-c") || arg == QLatin1String("--config")) {
+            if (i + 1 >= rawArgs.size()) {
+                std::fprintf(stderr, "Error: Option %s requires a file path.\n", qPrintable(arg));
+                return 1;
+            }
             ++i;
             continue;
         }
@@ -1305,9 +1392,17 @@ int runHeadlessCli(int argc, char *argv[])
 
     const QString cmd = positionals.first().toLower();
     if (cmd == QLatin1String("version")) {
+        if (positionals.contains(QStringLiteral("-h")) || positionals.contains(QStringLiteral("--help"))) {
+            printMainHelp();
+            return 0;
+        }
         return cmdVersion(configPath, jsonOut, runningOnly);
     }
     if (cmd == QLatin1String("status")) {
+        if (positionals.contains(QStringLiteral("-h")) || positionals.contains(QStringLiteral("--help"))) {
+            printMainHelp();
+            return 0;
+        }
         return cmdStatus(configPath, jsonOut);
     }
     if (cmd == QLatin1String("remote")) {

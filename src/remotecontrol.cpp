@@ -1113,10 +1113,8 @@ QJsonObject RemoteControl::handleControlConfigure(const QJsonObject &req)
         }
     }
 
-    // Apply policy and optional cert regeneration first.
-    setAccessPolicy(newAllowPriv, newAllowLoop, newAllowedIps, newBlockedIps);
-    setAuditLogRetentionDays(newRetention);
-
+    // Regenerate cert and start/stop server BEFORE mutating in-memory policy state
+    // so failed starts leave existing access/audit policies untouched.
     if (regenCert) {
         if (!regenerateSelfSignedCert()) {
             return errorResp(m_lastError.isEmpty() ? QStringLiteral("Failed to regenerate TLS certificate.") : m_lastError);
@@ -1140,6 +1138,9 @@ QJsonObject RemoteControl::handleControlConfigure(const QJsonObject &req)
     } else if (running()) {
         stop();
     }
+
+    setAccessPolicy(newAllowPriv, newAllowLoop, newAllowedIps, newBlockedIps);
+    setAuditLogRetentionDays(newRetention);
 
     settings.beginGroup(QStringLiteral("RemoteControl"));
     settings.setValue(QStringLiteral("enabled"), targetEnabled);
