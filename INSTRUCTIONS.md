@@ -26,6 +26,7 @@ The program has been optimized for stability, smooth operation (60 FPS), and min
 9. [Advanced Settings and Customization in Options Window](#9-advanced-settings-and-customization-in-options-window)
 10. [Keyboard Shortcuts and Mouse Controls](#10-keyboard-shortcuts-and-mouse-controls)
 11. [Taking Snapshots and Path Configuration](#11-taking-snapshots-and-path-configuration)
+12. [Headless CLI Remote Control & Version Inspection (SSH / Console)](#12-headless-cli-remote-control--version-inspection-ssh--console)
 
 ---
 
@@ -535,3 +536,62 @@ The application allows you to quickly capture high-quality snapshots from any ca
    * **Show camera info in the bottom left corner of the viewport** (default enabled) — Displays the camera name retrieved from the Hikvision recorder.
    * **Show control icons in the bottom right corner of the viewport only when hovering** (default enabled) — Automatically hides the control button panel (snapshot, archive, 1:1 pixel-to-pixel, region zoom) when the mouse cursor is outside of that specific camera viewport. The icons appear instantly as soon as you move your mouse over the viewport (no click required) and disappear when leaving, maximizing the visibility of your camera streams.
    * **Show info fields only when hovering** (default disabled) — Analogous option that hides the status on top-left and name on bottom-left of viewports, displaying a completely clean camera stream unless the cursor is moved over that specific camera tile.
+
+---
+
+## 12. Headless CLI Remote Control & Version Inspection (SSH / Console)
+
+KVision includes a headless console mode that runs **without a desktop display server (`DISPLAY` / Wayland)**, making it ideal for managing a camera workstation over SSH. It communicates with the running desktop instance over a user-scoped local IPC socket (`kvision-ctl-<hash>`) — on Linux, `libPlayCtrl.so` is lazy-loaded so stdout and `--json` output contain no `XOpenDisplay` noise.
+
+### Basic Commands
+
+```bash
+# Check binary version and the running KVision instance version (PID, uptime)
+kvision version
+kvision version --running          # prints only the running version (exit 1 if stopped)
+kvision version --running --json
+
+# Show running instance status, station name, config file, and active WebUI URLs
+kvision status
+kvision status --json
+
+# Inspect WebUI Remote Control status (live or saved KVision.conf if stopped)
+kvision remote status
+kvision remote status --json
+
+# Interactive setup wizard in the terminal (hidden password prompt)
+kvision remote setup
+
+# Enable and configure WebUI in one command (recommended: --password-stdin)
+printf 'StrongPass123\n' | kvision remote enable --user admin --port 8787 --https --station-name "Gate" --password-stdin
+
+# Update IP access rules or regenerate the self-signed TLS certificate on the fly
+kvision remote config --allow-private true --allow-ip "10.0.0.0/24" --block-ip "192.168.1.99"
+kvision remote config --regen-cert
+
+# Disable WebUI immediately (version/status/remote CLI remains available)
+kvision remote disable
+```
+
+### Common Options
+
+* `-c, --config <path>` — target a custom `KVision.conf` / `KVision.ini` file.
+* `--demo` — target an isolated `--demo` mode instance.
+* `--json` — output machine-readable JSON (works cleanly with `jq`).
+* `--require-running` — exit with an error if no matching KVision instance is running.
+* `-u, --user <name>` — HTTP Digest username.
+* `--password-prompt` / `--password-stdin` — enter password safely without leaving it in shell history or `ps` (min 8 characters).
+* `-p, --port <1024-65535>` — WebUI listening port (default `8787`).
+* `--https` / `--http` — serve over TLS 1.2+ (default) or plain HTTP.
+* `--cert <path>` / `--key <path>` / `--regen-cert` — use custom PEM certificate/key files or regenerate the auto self-signed certificate.
+* `--station-name <name>` — custom workstation name shown in the WebUI header.
+* `--allow-private <true|false>` / `--allow-loopback <true|false>` — toggle RFC 1918 LAN and localhost access.
+* `--allow-ip <rules>` / `--block-ip <rules>` — IP/CIDR/IPv4-range allowlist and blocklist (blocklist always overrides allowlist).
+* `--audit-retention <days>` — audit log retention period (`1–3650` days).
+
+### Offline Fallback & Security Notes
+
+* **When KVision is not running**, `kvision remote enable|config|disable` validates all inputs and saves them offline to `KVision.conf` (including the Digest `passwordHash`) so they apply automatically on the next startup. Pass `--require-running` in automation scripts to require a live instance.
+* **When KVision is running**, updates apply immediately and synchronize live to *Settings → Remote Control* if the Settings window is open.
+* **User ownership**: The local IPC socket is restricted to the same OS user running KVision on the desktop. If you connect via SSH as `root`, run `sudo -u <desktop-user> kvision remote ...`.
+* Works identically with packaged binaries and `.AppImage` files (use the full path to the `.AppImage` if it is not in `$PATH`).

@@ -24,6 +24,7 @@ Program został zoptymalizowany pod kątem stabilności, płynności działania 
 9. [Zaawansowane Ustawienia i Personalizacja w Panelu Opcji](#9-zaawansowane-ustawienia-i-personalizacja-w-panelu-opcji)
 10. [Skróty Klawiszowe i Sterowanie Myszami](#10-skróty-klawiszowe-i-sterowanie-myszami)
 11. [Wykonywanie Zrzutów Ekranu (Stopklatek) i Konfiguracja Ścieżek](#11-wykonywanie-zrzutów-ekranu-stopklatek-i-konfiguracja-ścieżek)
+12. [Zdalne Sterowanie WebUI i Sprawdzanie Wersji z Konsoli / SSH (CLI)](#12-zdalne-sterowanie-webui-i-sprawdzanie-wersji-z-konsoli--ssh-cli)
 
 ---
 
@@ -535,3 +536,62 @@ Aplikacja umożliwia szybkie wykonywanie wysokiej jakości stopklatek z dowolneg
    * **Pokazuj informację o kamerze w dolnym lewym rogu viewportu** (domyślnie włączony) — wyświetla nazwę kamery pobraną z rejestratora Hikvision.
    * **Pokazuj ikony sterowania w dolnym prawym rogu viewportu tylko po najechaniu kursorem na viewport** (domyślnie włączony) — automatycznie ukrywa panel przycisków sterujących (stopklatka, archiwum, tryb 1:1, powiększenie regionu), gdy kursor myszy znajduje się poza danym kafelkiem kamery. Ikony pokazują się natychmiast po przesunięciu wskaźnika myszy nad dany viewport (bez konieczności klikania), co zwiększa estetykę podglądu i nie przesłania detali obrazu. Po opuszczeniu kafelka ikony natychmiast znikają.
    * **Pokazuj pola informacyjne tylko po najechaniu kursorem na viewport** (domyślnie wyłączony) — analogiczna funkcja ukrywająca status w lewym górnym rogu oraz nazwę w lewym dolnym rogu viewportu, pozostawiając czysty kadr kamery, dopóki kursor myszy nie znajdzie się nad danym kafelkiem.
+
+---
+
+## 12. Zdalne Sterowanie WebUI i Sprawdzanie Wersji z Konsoli / SSH (CLI)
+
+KVision posiada tryb konsolowy (headless CLI), który działa **bez pulpitu (`DISPLAY` / Wayland)** — idealny do konfiguracji stanowiska kamer przez SSH. Polecenia łączą się z działającą instancją aplikacji po lokalnym sockecie IPC ograniczonym do właściciela procesu (`kvision-ctl-<hash>`). Na Linuxie biblioteka `libPlayCtrl.so` jest ładowana leniwie, dzięki czemu wyjście w terminalu i `--json` są całkowicie czyste (bez komunikatów `XOpenDisplay`).
+
+### Podstawowe polecenia
+
+```bash
+# Sprawdzenie wersji binarki oraz wersji aktualnie działającej instancji (PID, uptime)
+kvision version
+kvision version --running          # wypisuje tylko wersję działającego procesu (exit 1 gdy nie działa)
+kvision version --running --json
+
+# Pełny status działającej instancji, nazwa stacji, ścieżka konfiguracji i adresy WebUI
+kvision status
+kvision status --json
+
+# Podgląd stanu WebUI (na żywo lub zapisanego pliku KVision.conf gdy aplikacja jest wyłączona)
+kvision remote status
+kvision remote status --json
+
+# Interaktywny kreator konfiguracji w terminalu (ukryte wpisywanie hasła)
+kvision remote setup
+
+# Włączenie i konfiguracja WebUI jedną komendą (bezpieczne przekazanie hasła przez stdin)
+printf 'SilneHaslo123\n' | kvision remote enable --user admin --port 8787 --https --station-name "Portiernia" --password-stdin
+
+# Zmiana reguł dostępu IP lub wygenerowanie nowego certyfikatu TLS na żywo
+kvision remote config --allow-private true --allow-ip "10.0.0.0/24" --block-ip "192.168.1.99"
+kvision remote config --regen-cert
+
+# Natychmiastowe wyłączenie WebUI (kanał CLI/IPC zostaje dalej aktywny)
+kvision remote disable
+```
+
+### Najważniejsze flagi
+
+* `-c, --config <ścieżka>` — wskazanie własnego pliku `KVision.conf` / `KVision.ini`.
+* `--demo` — skierowanie polecenia do izolowanej instancji `--demo`.
+* `--json` — wyjście w formacie JSON (gotowe pod `jq`).
+* `--require-running` — zwróć błąd, jeśli żadna pasująca instancja KVision aktualnie nie działa.
+* `-u, --user <login>` — nazwa użytkownika HTTP Digest.
+* `--password-prompt` / `--password-stdin` — bezpieczne podanie hasła bez zostawiania go w historii powłoki i `ps` (min. 8 znaków).
+* `-p, --port <1024-65535>` — port nasłuchu WebUI (domyślnie `8787`).
+* `--https` / `--http` — szyfrowanie TLS 1.2+ (domyślnie) lub zwykłe HTTP.
+* `--cert <ścieżka>` / `--key <ścieżka>` / `--regen-cert` — własny certyfikat/klucz PEM albo wygenerowanie nowego certyfikatu self-signed.
+* `--station-name <nazwa>` — własna nazwa stacji roboczej w nagłówku panelu webowego.
+* `--allow-private <true|false>` / `--allow-loopback <true|false>` — zezwalanie na sieci lokalne LAN (RFC 1918) oraz localhost.
+* `--allow-ip <reguły>` / `--block-ip <reguły>` — listy IP/CIDR/zakresów IPv4 (lista blokowanych ma zawsze wyższy priorytet).
+* `--audit-retention <dni>` — czas przechowywania logów audytu (`1–3650` dni).
+
+### Tryb offline i bezpieczeństwo
+
+* **Gdy KVision nie działa**, polecenia `kvision remote enable|config|disable` walidują ustawienia i zapisują je bezpośrednio do `KVision.conf` (wraz z poprawnym `passwordHash`) — wejdą w życie przy następnym uruchomieniu. W skryptach możesz dodać `--require-running`, aby wymagać działającego procesu.
+* **Gdy KVision działa**, zmiany są stosowane natychmiast i od razu synchronizują się z otwartą zakładką *Ustawienia → Zdalne sterowanie*.
+* **Uprawnienia użytkownika**: socket IPC jest dostępny wyłącznie dla użytkownika systemu, na którym działa KVision. Jeśli logujesz się przez SSH jako `root`, wywołaj komendę przez `sudo -u <użytkownik> kvision remote ...`.
+* Działa tak samo dla paczek systemowych i pliku `.AppImage` (jeśli `.AppImage` nie jest w `$PATH`, podaj jego pełną ścieżkę).

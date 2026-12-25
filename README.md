@@ -105,6 +105,7 @@ It is designed for Linux users who need a robust, lightweight, and smooth altern
 * **Pause Large Live Grids While Archive Is Open**: Optionally pause live view streams automatically when opening Archive Playback on layouts with at least a configurable number of active cameras (`1–64`), freeing CPU/GPU and network bandwidth until Archive is closed.
 * **Multilingual UI**: Live language switching with 23 available UI languages (English plus 22 translations).
 * **Cross-Platform Settings Import / Export**: Dedicated **Import / Export** tab in the side panel (below Settings) allowing one-click backup and migration of configuration files (`*.conf` / `*.ini`) between Linux (`~/.config/KVision/KVision.conf`) and Windows (`%APPDATA%\KVision\KVision.ini`), with automatic OS path adaptation for snapshot and video directories.
+* **Multi-Monitor Window Placement & Auxiliary View Restoration**: Automatically remembers main and auxiliary window monitors (matched by serial number, output name, model, and index fallback), sizes, positions, states (`fullscreen`, `maximized`, or `windowed` — including Linux Wayland multi-monitor support via `wl_output` anchoring), open auxiliary windows, and the last loaded camera view in each auxiliary window (`rememberAuxiliaryLayouts`), with Settings toggles and a **Reset window positions to default** button.
 
 ### 🗂️ How Layout Grouping Works (`Settings → Layout Groups`)
 When managing multiple NVRs, locations, or custom camera grids, **Layout Groups** keep the top toolbar clean while keeping your live video streams running without interruption:
@@ -127,6 +128,40 @@ When managing multiple NVRs, locations, or custom camera grids, **Layout Groups*
 5. **Drag-and-Drop Ordering & Line-Break Separators (`↵`)**:
    * Drag view rows vertically in **Presets**, or drag group cards, group members, and chips inside **Main top bar sequence** to set the exact left-to-right top-bar layout — live camera streams keep running smoothly during reorders (`holdActiveDuringMove`).
    * Insert **Line break (`↵`)** separators to split rows neatly: collapsed group pills stay inline on the same row, while expanded groups trigger clean row breaks around the separator. All groups, pins, visibility flags, and ordering sync live to **Auxiliary (`New Window`)** monitors.
+
+### 💻 Headless CLI Remote Control & Live Inspection (SSH / Console)
+You can inspect a running KVision instance and configure or toggle the built-in LAN **Web Remote Control** panel directly from SSH or a terminal **without `DISPLAY` or Wayland**. Commands talk to the running desktop instance over a user-scoped local IPC socket (`kvision-ctl-<hash>`) as the same OS user (or `sudo -u <user>`), and work identically with installed packages and `.AppImage` binaries (supporting `--config <path>` and `--demo`). On Linux, `libPlayCtrl.so` is lazy-loaded so CLI output and `--json` stay completely clean without `XOpenDisplay` noise.
+
+```bash
+# Check binary version and the actually running instance version (PID, uptime, mismatch warning)
+kvision version
+kvision version --running          # print only the running version (exits 1 if not running)
+kvision version --running --json
+
+# Show running instance status, station name, config path, and WebUI URLs
+kvision status
+kvision status --json
+
+# Show live WebUI Remote Control status (or saved KVision.conf if not running)
+kvision remote status
+kvision remote status --json --require-running
+
+# Interactive terminal setup wizard (hidden password input — ideal over SSH)
+kvision remote setup
+
+# Configure and enable WebUI in one command (safe password input via stdin)
+printf 'StrongPass123\n' | kvision remote enable --user admin --port 8787 --https --station-name "Gate" --password-stdin
+
+# Update IP ACL rules or regenerate self-signed TLS cert live
+kvision remote config --allow-private true --allow-ip "10.0.0.0/24" --block-ip "192.168.1.99"
+kvision remote config --regen-cert
+
+# Disable WebUI immediately (the CLI IPC bridge stays active)
+kvision remote disable
+```
+
+* When KVision is **not** running, `kvision remote enable|config|disable` validates your settings and writes them offline to `KVision.conf` (including the Digest `passwordHash`) so they apply on next start — pass `--require-running` in scripts to fail instead.
+* When KVision **is** running, changes take effect immediately and sync live to the desktop *Settings → Remote Control* panel.
 
 ---
 

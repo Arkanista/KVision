@@ -12,6 +12,18 @@ KVision VMS **3.3.1** adds **headless SSH / console control** for the built-in W
 * **Inspect the running instance (`kvision version` & `kvision status`)**: Check both the binary version and the actually running KVision process version (plus PID, uptime, workstation name, and WebUI URLs), with `--running` and `--json` flags for scripting.
 * **Clean headless output on Linux & AppImage support**: Linux now lazy-loads Hikvision `libPlayCtrl.so` only on first `PlayM4_*` call (pre-warmed in the background during GUI startup), eliminating `XOpenDisplay Fail` stdout noise from `libSuperRender.so` when `DISPLAY` is unset so `--json` pipes cleanly to `jq`. Works identically with the `.AppImage` binary (scoped by user UID and config path).
 
+```bash
+kvision version                           # binary + running instance version (PID, uptime)
+kvision version --running --json          # running version only (exits 1 if stopped)
+kvision status                            # running state, station name, config path, WebUI URLs
+kvision remote status [--json]            # live WebUI status (or saved KVision.conf if offline)
+kvision remote setup                      # interactive SSH wizard (hidden password prompt)
+printf 'StrongPass123\n' | kvision remote enable --user admin --port 8787 --https --station-name "Gate" --password-stdin
+kvision remote config --allow-private true --allow-ip "10.0.0.0/24" --block-ip "192.168.1.99"
+kvision remote config --regen-cert        # regenerate self-signed TLS certificate
+kvision remote disable                    # stop WebUI (CLI IPC bridge stays active)
+```
+
 ### Multi-Monitor Window Placement & Auxiliary View Restoration
 
 * **Remember monitors, window states, and open auxiliary windows across restarts**: Main and auxiliary windows now record their target monitor (matched by serial number, output name, unique manufacturer/model, and index fallback), normal dimensions, screen-relative position (safely clamped to `availableGeometry()`), and state (`windowed`, `maximized`, or `fullscreen`), and automatically reopen previously active auxiliary windows after restart.
