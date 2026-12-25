@@ -45,7 +45,10 @@ const char kRealm[] = "KVision";
 const int kMaxRequestBytes = 16 * 1024;
 const int kMaxConfigUploadBytes = 2 * 1024 * 1024;
 const int kMaxConnections = 32;
-const int kRequestTimeoutMs = 20000;
+const int kRequestTimeoutMs = 30000;
+const int kSnapshotCaptureTimeoutMs = 12000;
+const int kAuxSnapshotForwardTimeoutMs = 15000;
+const int kMaxAuxResponseBytes = 16 * 1024 * 1024;
 const int kMaxNonces = 1000;
 const qint64 kNonceLifetimeMs = 10 * 60 * 1000;
 const int kMaxFailures = 5;
@@ -1340,7 +1343,7 @@ void RemoteControl::handleAuxSocket(QLocalSocket *socket)
                 m_snapshotInFlight = true;
                 m_buildingSnapshots.clear();
                 const int reqId = ++m_snapshotRequestId;
-                QTimer::singleShot(4000, this, [this, reqId]() { finishGridSnapshots(reqId); });
+                QTimer::singleShot(kSnapshotCaptureTimeoutMs, this, [this, reqId]() { finishGridSnapshots(reqId); });
                 emit gridSnapshotsRequested(reqId);
             }
         } else if (cmd == QLatin1String("layout")) {
@@ -1435,7 +1438,7 @@ void RemoteControl::forwardToAuxiliary(int auxId, const QByteArray &jsonLine, in
             return;
         }
         buf->append(ipc->readAll());
-        if (buf->size() > 8 * 1024 * 1024) {
+        if (buf->size() > kMaxAuxResponseBytes) {
             finish(500, "{\"ok\":false,\"error\":\"response_too_large\"}");
             return;
         }
@@ -1467,18 +1470,23 @@ void RemoteControl::forwardToAuxiliary(int auxId, const QByteArray &jsonLine, in
     ipc->connectToServer(auxPipeName(auxId));
 }
 
-void RemoteControl::addGridSnapshot(int requestId, int cellIndex, const QImage &image)
+void RemoteControl::addGridSnapshot(int requestId, int cellIndex, const QImage &image,
+                                    int maxWidth, int jpegQuality)
 {
     if (!m_snapshotInFlight || requestId != m_snapshotRequestId || image.isNull()) {
         return;
     }
-    QImage scaled = (image.width() > 320) ? image.scaledToWidth(320, Qt::SmoothTransformation) : image;
+    const int effectiveMaxW = qBound(64, maxWidth, 640);
+    const int effectiveQuality = qBound(30, jpegQuality, 90);
+    QImage scaled = (image.width() > effectiveMaxW)
+                        ? image.scaledToWidth(effectiveMaxW, Qt::SmoothTransformation)
+                        : image;
     QByteArray jpegBytes;
     QBuffer buf(&jpegBytes);
     if (!buf.open(QIODevice::WriteOnly)) {
         return;
     }
-    if (!scaled.save(&buf, "JPEG", 62)) {
+    if (!scaled.save(&buf, "JPEG", effectiveQuality)) {
         return;
     }
     m_buildingSnapshots.insert(QString::number(cellIndex),
@@ -1737,7 +1745,7 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
                  QStringLiteral("grid-snapshots"),
                  winId > 0 ? QStringLiteral("aux#%1").arg(winId) : QStringLiteral("main"));
         if (winId > 0) {
-            forwardToAuxiliary(winId, "{\"cmd\":\"snapshots\"}\n", 8000, QPointer<QTcpSocket>(socket), false);
+            forwardToAuxiliary(winId, "{\"cmd\":\"snapshots\"}\n", kAuxSnapshotForwardTimeoutMs, QPointer<QTcpSocket>(socket), false);
             return;
         }
         const qint64 nowMs = QDateTime::currentMSecsSinceEpoch();
@@ -1750,7 +1758,7 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
             m_snapshotInFlight = true;
             m_buildingSnapshots.clear();
             const int reqId = ++m_snapshotRequestId;
-            QTimer::singleShot(4000, this, [this, reqId]() { finishGridSnapshots(reqId); });
+            QTimer::singleShot(kSnapshotCaptureTimeoutMs, this, [this, reqId]() { finishGridSnapshots(reqId); });
             emit gridSnapshotsRequested(reqId);
         }
     } else if (request.method == "POST" && request.target == "/api/command") {

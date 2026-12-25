@@ -93,7 +93,8 @@ public:
     Q_INVOKABLE void setGridStatus(const QVariantMap &grid) { m_gridStatus = grid; }
     Q_INVOKABLE void setStatsStatus(const QVariantMap &stats) { m_statsStatus = stats; }
     Q_INVOKABLE void setConfigImportResult(bool ok) { m_configImportOk = ok; }
-    Q_INVOKABLE void addGridSnapshot(int requestId, int cellIndex, const QImage &image);
+    Q_INVOKABLE void addGridSnapshot(int requestId, int cellIndex, const QImage &image,
+                                     int maxWidth = 320, int jpegQuality = 62);
     Q_INVOKABLE void finishGridSnapshots(int requestId);
 
 signals:

@@ -170,12 +170,15 @@ FocusScope {
         }
     }
 
+    property int activeSnapshotRequestId: 0
+
     function captureGridSnapshots(requestId) {
         if (!root.model || !root.effectiveVisible) {
             RemoteControl.finishGridSnapshots(requestId);
             return;
         }
-        var total = Math.min(root.model.count, 36);
+        root.activeSnapshotRequestId = requestId;
+        var total = root.model.count;
         var targets = [];
         for (var i = 0; i < total; ++i) {
             var vItem = root.model.get(i);
@@ -190,24 +193,79 @@ FocusScope {
             RemoteControl.finishGridSnapshots(requestId);
             return;
         }
+
+        var grabW = 320;
+        var grabH = 180;
+        var jpegQuality = 62;
+        if (targets.length > 36) {
+            grabW = 224;
+            grabH = 126;
+            jpegQuality = 56;
+        } else if (targets.length > 16) {
+            grabW = 280;
+            grabH = 158;
+            jpegQuality = 60;
+        }
+
+        var maxConcurrent = 12;
+        var nextIdx = 0;
+        var inFlight = 0;
         var remaining = targets.length;
-        function captureOne(target) {
-            var started = target.player.captureRemoteFrame(function(img) {
-                if (img) {
-                    RemoteControl.addGridSnapshot(requestId, target.idx, img);
-                }
-                remaining--;
-                if (remaining <= 0) {
-                    RemoteControl.finishGridSnapshots(requestId);
-                }
-            });
-            if (!started) {
-                // callback(null) already decremented remaining if captureRemoteFrame returned false
+        var pumping = false;
+        var finished = false;
+
+        function finishIfDone() {
+            if (finished) return;
+            if (root.activeSnapshotRequestId !== requestId) {
+                finished = true;
+                return;
+            }
+            if (remaining <= 0) {
+                finished = true;
+                RemoteControl.finishGridSnapshots(requestId);
             }
         }
-        for (var t = 0; t < targets.length; ++t) {
-            captureOne(targets[t]);
+
+        function pump() {
+            if (pumping || finished) return;
+            pumping = true;
+            try {
+                while (!finished && inFlight < maxConcurrent && nextIdx < targets.length) {
+                    if (root.activeSnapshotRequestId !== requestId) {
+                        finished = true;
+                        break;
+                    }
+                    var t = targets[nextIdx++];
+                    inFlight++;
+                    (function(target) {
+                        var cbCalled = false;
+                        function onFrame(img) {
+                            if (cbCalled) return;
+                            cbCalled = true;
+                            inFlight--;
+                            if (root.activeSnapshotRequestId === requestId && img) {
+                                RemoteControl.addGridSnapshot(requestId, target.idx, img, grabW, jpegQuality);
+                            }
+                            remaining--;
+                            finishIfDone();
+                            if (!finished && !pumping) {
+                                pump();
+                            }
+                        }
+                        try {
+                            target.player.captureRemoteFrame(onFrame, grabW, grabH);
+                        } catch (e) {
+                            onFrame(null);
+                        }
+                    })(t);
+                }
+            } finally {
+                pumping = false;
+            }
+            finishIfDone();
         }
+
+        pump();
     }
 
     onModelChanged: updateActiveCameraCount()

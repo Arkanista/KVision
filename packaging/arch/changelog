@@ -5,6 +5,7 @@
   * Added cross-platform multi-monitor window placement and open auxiliary window restoration across restarts (`rememberWindowPlacement`), including Linux Wayland multi-monitor `wl_output` anchor support, monitor serial/name matching, and safe `availableGeometry()` clamping
   * Added auxiliary window loaded-view persistence (`rememberAuxiliaryLayouts`) and a Reset window positions to default button in General Settings
   * Fixed Flatpak and Nix CI linkage verification for lazy-loaded `libPlayCtrl.so`
+  * Fixed WebUI live grid preview snapshot capture on large grids (e.g. 9x9 / 81 cameras) by removing the 36-cell cap, batching grabs with adaptive resolution/quality, and increasing capture/IPC timeouts and buffer limits
 
 3.3.0
   * Added opt-in hardware (GPU) video decoding (global, per-layout, and auxiliary window controls) with shared slot limits, automatic VRAM/RAM safety guard, freeze-free live switching, dynamic slot rebalancing, tighter hardware frame queues, circuit breaker, and detailed decoding badges

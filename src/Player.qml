@@ -1195,15 +1195,17 @@ FocusScope {
         localSnapshotSavedDialog.open();
     }
 
-    function captureRemoteFrame(callback) {
+    function captureRemoteFrame(callback, targetWidth, targetHeight) {
         if (!root.visible || videoContainer.width <= 4 || videoContainer.height <= 4
                 || String(root.source || "").trim() === "" || root.pausedForArchive) {
             if (callback) callback(null);
             return false;
         }
+        var w = (targetWidth && targetWidth > 0) ? targetWidth : 320;
+        var h = (targetHeight && targetHeight > 0) ? targetHeight : 180;
         var ok = videoContainer.grabToImage(function(result) {
             if (callback) callback(result ? result.image : null);
-        }, Qt.size(320, 180));
+        }, Qt.size(w, h));
         if (!ok && callback) {
             callback(null);
         }

@@ -31,6 +31,10 @@ kvision remote disable                    # stop WebUI (CLI IPC bridge stays act
 * **Remember loaded view in auxiliary windows (`rememberAuxiliaryLayouts`)**: Auxiliary windows now persist and restore their last selected camera layout (`[AuxiliaryLayout_<id>]/currentIndex`) when reopened or after restart.
 * **New Settings controls**: Added toggles to enable/disable window placement and auxiliary view restoration along with a **Reset window positions to default** button in *Settings → General*.
 
+### WebUI & Stability Fixes
+
+* **Capture all snapshots on large grids (up to 9×9 / 81 cameras)**: Removed the hardcoded 36-cell cap in WebUI live grid preview snapshot capture, added bounded capture concurrency (12 frames in flight) with adaptive thumbnail resolution and JPEG quality for dense grids, and raised capture/IPC timeouts and response buffer limits so every active tile loads reliably in both main and auxiliary windows.
+
 ## [3.3.0] - 2026-12-25
 
 KVision VMS **3.3.0** is a major release combining everything developed and tested across `v3.3.0-beta.1`, `beta.2`, and `beta.3` along with new security, performance, and interface improvements. All major new features — **hardware (GPU) video decoding** and the **Web Remote Control panel** — remain **opt-in and disabled by default**, so upgrading will never unexpectedly change your existing setup or open any network ports.
