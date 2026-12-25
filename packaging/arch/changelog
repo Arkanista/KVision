@@ -1,3 +1,8 @@
+3.3.1
+  * Added headless SSH/console CLI control (`kvision remote status|setup|enable|disable|config`) over local user-scoped IPC with live GUI sync and offline KVision.conf fallback
+  * Added `kvision version [--running] [--json]` and `kvision status [--json]` to inspect the running instance version, PID, uptime, and WebUI URLs without X11/Wayland
+  * Lazy-loaded Hikvision `libPlayCtrl.so` on Linux to eliminate `libSuperRender.so` `XOpenDisplay` stdout noise in headless CLI mode while keeping background PlayM4 pre-warming on GUI startup
+
 3.3.0
   * Added opt-in hardware (GPU) video decoding (global, per-layout, and auxiliary window controls) with shared slot limits, automatic VRAM/RAM safety guard, freeze-free live switching, dynamic slot rebalancing, tighter hardware frame queues, circuit breaker, and detailed decoding badges
   * Added a global live stream quality switch (Auto / Main / Sub) and dedicated Decoding & Quality and Remote Control tabs in Settings
