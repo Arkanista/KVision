@@ -92,11 +92,13 @@
   <releases>
     <release version="3.3.1" date="2026-12-26">
       <description>
-        <p>Adds headless SSH/console control for the Web Remote Control panel and live running-instance version inspection.</p>
+        <p>Adds headless SSH/console control for the Web Remote Control panel, live running-instance version inspection, and cross-platform multi-monitor window placement with auxiliary view restoration.</p>
         <ul>
           <li>Added headless CLI commands (kvision remote status, setup, enable, disable, config) to configure and toggle the LAN WebUI on a running instance over user-scoped local IPC, with offline KVision.conf fallback and live GUI sync</li>
           <li>Added kvision version and kvision status commands (with --running and --json) to inspect the running KVision version, PID, uptime, and WebUI URLs without a display server</li>
           <li>Lazy-loaded Hikvision libPlayCtrl.so on Linux so headless CLI output and JSON pipes stay clean without XOpenDisplay noise from libSuperRender.so</li>
+          <li>Added cross-platform multi-monitor window placement and open auxiliary window restoration across restarts (including Linux Wayland multi-monitor support)</li>
+          <li>Added auxiliary window loaded-view persistence, Settings toggles, and a Reset window positions to default button</li>
         </ul>
       </description>
     </release>

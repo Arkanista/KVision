@@ -4,13 +4,20 @@ All notable changes to this project will be documented in this file.
 
 ## [3.3.1] - 2026-12-26
 
-KVision VMS **3.3.1** adds **headless SSH / console control** for the built-in Web Remote Control panel and live instance inspection without needing a desktop display (`DISPLAY` / Wayland).
+KVision VMS **3.3.1** adds **headless SSH / console control** for the built-in Web Remote Control panel, **live running-instance version inspection**, and **cross-platform multi-monitor window placement & auxiliary view restoration** (including Linux Wayland).
 
 ### Headless CLI Remote Control & Live Version Inspection
 
 * **Control WebUI from SSH / console (`kvision remote`)**: Run `kvision remote status`, `setup` (interactive wizard with hidden password input), `enable`, `disable`, and `config` to configure and toggle the LAN HTTPS/HTTP Web Remote Control panel on a running KVision instance — with automatic live sync to the Settings form. Also supports offline validation and saving to `KVision.conf` when KVision is not running (use `--require-running` to fail instead).
 * **Inspect the running instance (`kvision version` & `kvision status`)**: Check both the binary version and the actually running KVision process version (plus PID, uptime, workstation name, and WebUI URLs), with `--running` and `--json` flags for scripting.
 * **Clean headless output on Linux & AppImage support**: Linux now lazy-loads Hikvision `libPlayCtrl.so` only on first `PlayM4_*` call (pre-warmed in the background during GUI startup), eliminating `XOpenDisplay Fail` stdout noise from `libSuperRender.so` when `DISPLAY` is unset so `--json` pipes cleanly to `jq`. Works identically with the `.AppImage` binary (scoped by user UID and config path).
+
+### Multi-Monitor Window Placement & Auxiliary View Restoration
+
+* **Remember monitors, window states, and open auxiliary windows across restarts**: Main and auxiliary windows now record their target monitor (matched by serial number, output name, unique manufacturer/model, and index fallback), normal dimensions, screen-relative position (safely clamped to `availableGeometry()`), and state (`windowed`, `maximized`, or `fullscreen`), and automatically reopen previously active auxiliary windows after restart.
+* **Linux Wayland multi-monitor support**: Uses native `xdg_toplevel::set_fullscreen(wl_output)` binding for fullscreen windows and a brief fullscreen-anchor transition for multi-monitor maximized and windowed launches so compositors like KDE KWin assign each window to its saved output instead of the cursor screen.
+* **Remember loaded view in auxiliary windows (`rememberAuxiliaryLayouts`)**: Auxiliary windows now persist and restore their last selected camera layout (`[AuxiliaryLayout_<id>]/currentIndex`) when reopened or after restart.
+* **New Settings controls**: Added toggles to enable/disable window placement and auxiliary view restoration along with a **Reset window positions to default** button in *Settings → General*.
 
 ## [3.3.0] - 2026-12-25
 

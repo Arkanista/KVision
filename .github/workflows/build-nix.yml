@@ -70,7 +70,9 @@ jobs:
             exit 1
           fi
           echo "$LDD_BIN" | grep -q "/lib/kvision/libhcnetsdk.so"
-          echo "$LDD_BIN" | grep -q "/lib/kvision/libPlayCtrl.so"
+          # libPlayCtrl.so is lazy-loaded via dlopen (src/playctrl_loader.cpp) on Linux;
+          # verify it is installed and its dependencies are checked in the SDK loop below.
+          test -f ./result/lib/kvision/libPlayCtrl.so
 
           echo "[*] Checking bundled Hikvision SDK libraries with Nix dynamic linker..."
           for so in ./result/lib/kvision/*.so* ./result/lib/kvision/HCNetSDKCom/*.so* ./result/lib/kvision/hik-openssl/*.so*; do

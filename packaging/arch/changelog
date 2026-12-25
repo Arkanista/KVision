@@ -2,6 +2,9 @@
   * Added headless SSH/console CLI control (`kvision remote status|setup|enable|disable|config`) over local user-scoped IPC with live GUI sync and offline KVision.conf fallback
   * Added `kvision version [--running] [--json]` and `kvision status [--json]` to inspect the running instance version, PID, uptime, and WebUI URLs without X11/Wayland
   * Lazy-loaded Hikvision `libPlayCtrl.so` on Linux to eliminate `libSuperRender.so` `XOpenDisplay` stdout noise in headless CLI mode while keeping background PlayM4 pre-warming on GUI startup
+  * Added cross-platform multi-monitor window placement and open auxiliary window restoration across restarts (`rememberWindowPlacement`), including Linux Wayland multi-monitor `wl_output` anchor support, monitor serial/name matching, and safe `availableGeometry()` clamping
+  * Added auxiliary window loaded-view persistence (`rememberAuxiliaryLayouts`) and a Reset window positions to default button in General Settings
+  * Fixed Flatpak and Nix CI linkage verification for lazy-loaded `libPlayCtrl.so`
 
 3.3.0
   * Added opt-in hardware (GPU) video decoding (global, per-layout, and auxiliary window controls) with shared slot limits, automatic VRAM/RAM safety guard, freeze-free live switching, dynamic slot rebalancing, tighter hardware frame queues, circuit breaker, and detailed decoding badges
