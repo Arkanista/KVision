@@ -61,7 +61,7 @@ const int ipChanNum = static_cast<int>(devInfo.struDeviceV30.byIPChanNum)
 ## 3. Build, Test, Translate & Package Commands
 
 ```bash
-# 1. Configure & Build (runs 25 unit tests)
+# 1. Configure & Build (runs 28 unit tests)
 cmake -B build -S .
 cmake --build build -j$(nproc)
 

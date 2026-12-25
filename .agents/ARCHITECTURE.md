@@ -50,9 +50,10 @@ KVision uses a multi-process model so each monitor gets an independent QML engin
    * Acquires [`SingleApplication`](../src/singleapplication.h) lock scoped to the resolved config path (so `--demo` and custom `--config` instances stay isolated).
    * Hosts main controls, `OptionsPanel.qml`, `PlaybackWindow.qml`, `NvrStatusManager`, and primary grid matrix.
 2. **Auxiliary Windows (`--auxiliary [--auxiliary-id <id>]`)**:
-   * Spawned via `Context::startAuxiliaryProcess()`.
+   * Spawned via `Context::startAuxiliaryProcess(requestedId)`. Active IDs are persisted in `openAuxiliaryIds` and automatically restored when `rememberWindowPlacement` is enabled.
    * Acquires one of `auxiliaryLimit` (0–3) slot lock files via `QLockFile` in `main.cpp::acquireAuxiliarySlot()` (cross-platform on Linux and Windows; no `/proc` process counting).
    * If no slot is available, loads `AuxiliaryLimitWarning.qml`.
+   * [`WindowPlacement`](../src/windowplacement.h) starts main & auxiliary windows with `visible: false`, matches the saved monitor (serial → name → unique model → index → primary), clamps normal geometry inside `availableGeometry()`, and calls `QWindow::setScreen()` before the first `showNormal()` / `showMaximized()` / `showFullScreen()` (supporting native `xdg_toplevel.set_fullscreen(wl_output)` on Linux Wayland and full geometry restoration on X11/Windows).
 3. **Cross-Process Configuration & State Sync**:
    * All instances share the INI config file (`~/.config/KVision/KVision.conf` on Linux, `%APPDATA%\KVision\KVision.ini` on Windows, or temp INI in `--demo` mode) using `QSettings::IniFormat`.
    * [`QFileSystemWatcher`](../src/context.cpp) detects edits and emits debounced `Context::configFileChanged()` so open windows hot-reload models and settings.

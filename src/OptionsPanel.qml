@@ -2829,6 +2829,82 @@ FocusScope {
                             }
 
                             CheckBox {
+                                text: qsTr("LNG_01006")
+                                checked: generalSettings.rememberWindowPlacement
+                                onToggled: {
+                                    setPersistedSetting(generalSettings, "", "rememberWindowPlacement", checked);
+                                    checked = Qt.binding(function() { return generalSettings.rememberWindowPlacement; });
+                                }
+                                Layout.fillWidth: true
+                            }
+
+                            Text {
+                                text: qsTr("LNG_01007")
+                                color: "#8898a6"
+                                font.pixelSize: 10
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 10
+
+                                Button {
+                                    id: resetWindowPositionsButton
+                                    text: qsTr("LNG_01008")
+                                    Layout.preferredHeight: 30
+                                    leftPadding: 14
+                                    rightPadding: 14
+
+                                    contentItem: Text {
+                                        text: resetWindowPositionsButton.text
+                                        color: "white"
+                                        font.pixelSize: 12
+                                        horizontalAlignment: Text.AlignHCenter
+                                        verticalAlignment: Text.AlignVCenter
+                                    }
+
+                                    background: Rectangle {
+                                        color: resetWindowPositionsButton.pressed ? "#384754" : (resetWindowPositionsButton.hovered ? "#25313c" : "#1c242c")
+                                        border.color: resetWindowPositionsButton.hovered ? "#00f5d4" : "#2a3540"
+                                        radius: 4
+                                    }
+
+                                    onClicked: {
+                                        rootWindow.resetAllWindowPlacements();
+                                        resetPlacementFeedbackText.visible = true;
+                                        resetPlacementFeedbackTimer.restart();
+                                    }
+                                }
+
+                                Text {
+                                    id: resetPlacementFeedbackText
+                                    visible: false
+                                    text: qsTr("LNG_01009")
+                                    color: "#22c55e"
+                                    font.pixelSize: 11
+                                }
+
+                                Timer {
+                                    id: resetPlacementFeedbackTimer
+                                    interval: 2500
+                                    repeat: false
+                                    onTriggered: resetPlacementFeedbackText.visible = false
+                                }
+
+                                Item {
+                                    Layout.fillWidth: true
+                                }
+                            }
+
+                            Rectangle {
+                                Layout.fillWidth: true
+                                height: 1
+                                color: "#2a3540"
+                            }
+
+                            CheckBox {
                                 text: qsTr("LNG_00695")
                                 checked: generalSettings.checkForUpdatesEnabled
                                 onToggled: {

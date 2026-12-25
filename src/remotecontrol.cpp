@@ -1355,12 +1355,43 @@ void RemoteControl::handleAuxSocket(QLocalSocket *socket)
             socket->write("{\"ok\":true}\n");
             socket->flush();
             socket->disconnectFromServer();
+        } else if (cmd == QLatin1String("save-placement")) {
+            emit commandReceived(QStringLiteral("save-placement"), QString());
+            socket->write("{\"ok\":true}\n");
+            socket->flush();
+            socket->disconnectFromServer();
+        } else if (cmd == QLatin1String("reset-placement")) {
+            emit commandReceived(QStringLiteral("reset-placement"), QString());
+            socket->write("{\"ok\":true}\n");
+            socket->flush();
+            socket->disconnectFromServer();
         } else {
             socket->write("{\"ok\":false,\"error\":\"unknown_cmd\"}\n");
             socket->flush();
             socket->disconnectFromServer();
         }
     });
+}
+
+void RemoteControl::broadcastAuxiliaryCommand(const QString &cmdName, int timeoutMs)
+{
+    if (cmdName.isEmpty()) {
+        return;
+    }
+    const QByteArray payload = QJsonDocument(QJsonObject{{QStringLiteral("cmd"), cmdName}}).toJson(QJsonDocument::Compact) + '\n';
+    const int waitMs = qBound(50, timeoutMs, 3000);
+    for (int auxId = 1; auxId <= 3; ++auxId) {
+        QLocalSocket socket;
+        socket.connectToServer(auxPipeName(auxId));
+        if (!socket.waitForConnected(120)) {
+            continue;
+        }
+        socket.write(payload);
+        socket.flush();
+        socket.waitForBytesWritten(waitMs);
+        socket.waitForReadyRead(waitMs);
+        socket.disconnectFromServer();
+    }
 }
 
 void RemoteControl::forwardToAuxiliary(int auxId, const QByteArray &jsonLine, int timeoutMs,

@@ -42,6 +42,7 @@ Context::~Context()
 {
     m_instances.removeOne(this);
     if (m_instances.isEmpty()) {
+        m_isShuttingDown = true;
         for (QProcess *process : m_childProcesses) {
             if (process->state() != QProcess::NotRunning) {
                 process->terminate();
@@ -263,14 +264,75 @@ void Context::parseCommandLineOptions(const QList<QCommandLineOption> &options)
     }
 }
 
-void Context::startAuxiliaryProcess()
+void Context::persistOpenAuxiliaryIds()
+{
+    if (m_isAuxiliary) {
+        return;
+    }
+    const QString cfgPath = m_config ? m_config->fileName() : QSettings().fileName();
+    QList<int> ids = m_childIds.values();
+    std::sort(ids.begin(), ids.end());
+    ids.erase(std::unique(ids.begin(), ids.end()), ids.end());
+    QStringList parts;
+    for (int id : ids) {
+        if (id >= 1 && id <= 3) {
+            parts.append(QString::number(id));
+        }
+    }
+    QSettings settings(cfgPath, QSettings::IniFormat);
+    settings.setValue(QStringLiteral("openAuxiliaryIds"), parts.join(QLatin1Char(',')));
+    settings.sync();
+}
+
+QVariantList Context::savedOpenAuxiliaryIds() const
+{
+    QVariantList result;
+    const QString cfgPath = m_config ? m_config->fileName() : QSettings().fileName();
+    QSettings settings(cfgPath, QSettings::IniFormat);
+    settings.sync();
+    const QString raw = settings.value(QStringLiteral("openAuxiliaryIds"), QString()).toString();
+    QList<int> ids;
+    const QStringList parts = raw.split(QLatin1Char(','), Qt::SkipEmptyParts);
+    for (const QString &p : parts) {
+        bool ok = false;
+        const int id = p.trimmed().toInt(&ok);
+        if (ok && id >= 1 && id <= 3 && !ids.contains(id)) {
+            ids.append(id);
+        }
+    }
+    std::sort(ids.begin(), ids.end());
+    for (int id : ids) {
+        result.append(id);
+    }
+    return result;
+}
+
+void Context::clearSavedOpenAuxiliaryIds()
+{
+    const QString cfgPath = m_config ? m_config->fileName() : QSettings().fileName();
+    QSettings settings(cfgPath, QSettings::IniFormat);
+    settings.remove(QStringLiteral("openAuxiliaryIds"));
+    settings.sync();
+}
+
+void Context::prepareForExitOrRestart()
+{
+    m_isShuttingDown = true;
+    persistOpenAuxiliaryIds();
+}
+
+void Context::startAuxiliaryProcess(int requestedId)
 {
     QString exePath = QCoreApplication::applicationFilePath();
     QString mainConfigPath = m_config ? m_config->fileName() : QSettings().fileName();
 
     int nextId = 1;
-    while (m_childIds.values().contains(nextId)) {
-        nextId++;
+    if (requestedId >= 1 && requestedId <= 3 && !m_childIds.values().contains(requestedId)) {
+        nextId = requestedId;
+    } else {
+        while (m_childIds.values().contains(nextId)) {
+            nextId++;
+        }
     }
 
     QProcess *process = new QProcess();
@@ -286,11 +348,17 @@ void Context::startAuxiliaryProcess()
         Q_UNUSED(exitStatus);
         m_childIds.remove(process);
         m_childProcesses.removeOne(process);
+        if (!m_isShuttingDown) {
+            persistOpenAuxiliaryIds();
+        }
         process->deleteLater();
     });
 
     m_childIds[process] = nextId;
     m_childProcesses.append(process);
+    if (!m_isShuttingDown) {
+        persistOpenAuxiliaryIds();
+    }
     process->setProcessChannelMode(QProcess::ForwardedChannels);
     process->start(exePath, arguments);
 }
