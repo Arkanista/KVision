@@ -1,6 +1,6 @@
 # KVision Data Flows & Execution Lifecycles
 
-This document details step-by-step execution flows across KVision as of **v3.3.0-beta.1** (`feat/gpu-decoding-and-remote`).
+This document details step-by-step execution flows across KVision as of **v3.3.0+** (`feat/cli-remote-control`).
 
 ---
 
@@ -162,4 +162,32 @@ Resolved per viewport in `Player.qml`:
 [ RootWindow.qml updates RemoteControl ]    [ AuxiliaryWindow responds with live grid,
   (formats NVR names via                      snapshots, layout switch, or fullscreen ]
    formatLayoutViewLabel)
+```
+
+---
+
+## 8. Headless CLI Control & Live Version IPC Flow
+
+```text
+[ SSH / Console: kvision version | status | remote <...> ]
+  - Detected in main() before QApplication (runs QCoreApplication only)
+  - libPlayCtrl.so is NOT linked/loaded on Linux -> zero XOpenDisplay noise, clean --json
+                          |
+                          v
+       +------------------+------------------+
+       | Instance running                    | Instance NOT running
+       v                                     v
+[ QLocalSocket -> kvision-ctl-<sha256_16> ]  [ status / version --running: exit 1 ]
+  (UserAccessOption, scoped by OS user       [ remote status/enable/config/disable:
+   + canonical config path; stays alive        validates & writes KVision.conf offline
+   even when WebUI is stopped)                 (incl. Digest passwordHash) unless
+       |                                       --require-running is passed ]
+       v
+[ RemoteControl::handleControlSocket() ]
+  - "version" / "info" -> version, PID, uptime, stationName, WebUI state/URLs
+  - "remote.status"    -> live settings/URLs/cert fingerprint (no plaintext password)
+  - "remote.configure" -> validates port/IP ACL/cert/password, starts/restarts/stops
+                          WebUI live, writes KVision.conf, emits remoteConfigChangedByCli()
+                          (syncs RootWindow.qml + open OptionsPanel.qml form immediately)
+  - External KVision.conf edits -> QFileSystemWatcher -> RemoteControl::syncWithConfig()
 ```

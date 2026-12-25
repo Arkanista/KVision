@@ -214,6 +214,7 @@ set(PROJ_FILES
     src/systemintegration.cpp src/systemintegration.h
     src/videodecoding.cpp src/videodecoding.h
     src/remotecontrol.cpp src/remotecontrol.h
+    src/cli_control.cpp src/cli_control.h
     src/ipaccesscontrol.cpp src/ipaccesscontrol.h
     src/remoteauditlog.cpp src/remoteauditlog.h
     src/hikvisionsdkopenssl.h
@@ -228,6 +229,10 @@ set(PROJ_FILES
 set(QML_IMPORT_PATH "${CMAKE_SOURCE_DIR}/src/imports" CACHE STRING "Additional import path used to resolve QML modules in Qt Creator's code model")
 
 add_subdirectory(src/qmlav)
+
+if (UNIX AND NOT ANDROID)
+    list(APPEND PROJ_FILES src/playctrl_loader.cpp)
+endif()
 
 if (ANDROID)
     add_library(kvision SHARED ${PROJ_FILES} ${QMLAV_FILES})
@@ -258,7 +263,13 @@ endforeach()
 target_link_libraries(kvision PRIVATE ${QMLAV_LINK_DEPENDENCIES})
 target_include_directories(kvision PRIVATE "${CMAKE_SOURCE_DIR}/src/hikvision_sdk/inc")
 target_link_directories(kvision PRIVATE "${CMAKE_SOURCE_DIR}/src/hikvision_sdk/lib")
-target_link_libraries(kvision PRIVATE hcnetsdk PlayCtrl)
+if (UNIX AND NOT ANDROID)
+    # Lazy-load libPlayCtrl.so via src/playctrl_loader.cpp so headless CLI mode
+    # never triggers libSuperRender.so's XOpenDisplay static constructor.
+    target_link_libraries(kvision PRIVATE hcnetsdk ${CMAKE_DL_LIBS})
+else()
+    target_link_libraries(kvision PRIVATE hcnetsdk PlayCtrl)
+endif()
 # Use RPATH (not RUNPATH) so transitive deps (libAudioRender.so, libSuperRender.so) loaded
 # by libPlayCtrl.so/libhcnetsdk.so can also be found via this path.
 if(UNIX)

@@ -1,6 +1,6 @@
 # KVision Development Guide & SDK Gotchas
 
-Domain rules, SDK gotchas, troubleshooting runbook, and build/release commands as of **v3.3.0-beta.1** (`feat/gpu-decoding-and-remote`).
+Domain rules, SDK gotchas, troubleshooting runbook, and build/release commands as of **v3.3.0+** (`feat/cli-remote-control`).
 
 ---
 
@@ -21,7 +21,12 @@ const int ipChanNum = static_cast<int>(devInfo.struDeviceV30.byIPChanNum)
 ### C. Encrypted Streams (`streamKey`, AES-128)
 * Always call `hikvisionApplyStreamKey(port, key, logTag)` **after** `PlayM4_OpenStream` and **before** `PlayM4_Play`. The key buffer is zero-padded to 16 bytes and wiped immediately afterward.
 
-### D. Common SDK Error Codes
+### D. Linux Lazy `libPlayCtrl.so` Loading ([`playctrl_loader.cpp`](../src/playctrl_loader.cpp))
+* On Linux/Unix, `libPlayCtrl.so` pulls in `libSuperRender.so`, whose static constructor calls `XOpenDisplay(NULL)` before `main()` and writes `*******XOpenDisplay Fail *******` to stdout whenever `DISPLAY` is unset — breaking headless SSH CLI output and `--json` pipes.
+* `CMakeLists.txt` compiles `src/playctrl_loader.cpp` on `UNIX AND NOT ANDROID` and links `hcnetsdk ${CMAKE_DL_LIBS}` instead of `PlayCtrl`. All 23 `PlayM4_*` calls are resolved lazily via thread-safe `std::call_once` + `dlopen("libPlayCtrl.so", RTLD_LAZY | RTLD_LOCAL)`.
+* In GUI mode, `HikvisionManager`'s background init thread still calls `PlayM4_GetPort` / `PlayM4_FreePort` right after `NET_DVR_Init()`, pre-warming `libPlayCtrl.so` before encrypted live streams or archive playback start. Windows and Android keep direct `PlayCtrl` linking unchanged.
+
+### E. Common SDK Error Codes
 
 | Code | Constant | Meaning | Action |
 | :--- | :--- | :--- | :--- |
@@ -56,7 +61,7 @@ const int ipChanNum = static_cast<int>(devInfo.struDeviceV30.byIPChanNum)
 ## 3. Build, Test, Translate & Package Commands
 
 ```bash
-# 1. Configure & Build (runs 16 QmlAV unit tests)
+# 1. Configure & Build (runs 25 unit tests)
 cmake -B build -S .
 cmake --build build -j$(nproc)
 
@@ -71,6 +76,15 @@ cmake --build build -j$(nproc)
 ./build/kvision --mock-new-version               # Offline update UI test
 ./build/kvision --mock-current-version 3.0.0     # Test online update check
 ./build/kvision --probe-gpu                      # Isolated HW decoding probe (internal)
+
+# 2b. Headless SSH / Console CLI (QtCore/QtNetwork only — no DISPLAY/Wayland required)
+./build/kvision version [--running] [--json] [--config <path>] [--demo]
+./build/kvision status [--json] [--config <path>] [--demo]
+./build/kvision remote status [--json] [--require-running]
+./build/kvision remote setup
+./build/kvision remote enable --user admin --port 8787 --https --password-stdin
+./build/kvision remote config --allow-ip "10.0.0.0/24" --block-ip "192.168.1.99"
+./build/kvision remote disable
 
 # 3. Diagnostic Tools
 ./build/diagnose_live

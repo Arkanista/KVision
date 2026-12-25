@@ -56,6 +56,7 @@ extern "C" {
 #include "systemintegration.h"
 #include "videodecoding.h"
 #include "remotecontrol.h"
+#include "cli_control.h"
 // Include after Qt headers: pulls in GLX/X11 headers whose macros conflict with Qt enums
 #include "qmlavhwoutput.h"
 
@@ -297,6 +298,11 @@ int main(int argc, char *argv[])
         std::_Exit(0);
     }
 
+    // Headless CLI mode (SSH / console): runs with QCoreApplication only, no DISPLAY/Wayland required.
+    if (isHeadlessCliInvocation(argc, argv)) {
+        return runHeadlessCli(argc, argv);
+    }
+
     qInstallMessageHandler(customMessageHandler);
     av_log_set_callback(custom_ffmpeg_log_callback);
 #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
@@ -441,6 +447,7 @@ int main(int argc, char *argv[])
 
         exitCode = app.exec();
         remoteControl->stop();
+        remoteControl->shutdownControlBridge();
         QmlAVHWDevice::cleanupSharedProcess();
     }
 

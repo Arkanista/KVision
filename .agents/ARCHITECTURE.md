@@ -58,6 +58,7 @@ KVision uses a multi-process model so each monitor gets an independent QML engin
    * [`QFileSystemWatcher`](../src/context.cpp) detects edits and emits debounced `Context::configFileChanged()` so open windows hot-reload models and settings.
    * Shared cross-process GPU & window registry (`QmlAVHWDevice` in [`qmlavhwoutput.cpp`](../src/qmlav/src/qmlavhwoutput.cpp)): `<temp>/kvision-hwstate-<sha256_16>.json` + `.lock` tracks active HW decoders, active layout index/name, fullscreen state, and dead-PID reaping across main + all auxiliary processes.
    * Auxiliary IPC bridge (`RemoteControl`): each auxiliary window runs a `QLocalServer` on `kvision-aux-<sha256_16>-<auxId>` so the web panel can query per-window grids/snapshots and toggle layout/fullscreen on specific auxiliary monitors.
+   * Headless CLI control IPC (`RemoteControl` + [`cli_control.cpp`](../src/cli_control.cpp)): the primary instance always opens a `UserAccessOption` `QLocalServer` on `kvision-ctl-<sha256_16>` (scoped by user + canonical config path, independent of whether WebUI is enabled). Running `kvision version`, `kvision status`, or `kvision remote <status|setup|enable|disable|config>` starts only `QCoreApplication` (no X11/Wayland required) to inspect the running instance version or configure/toggle WebUI live over SSH (with offline `KVision.conf` fallback when KVision is not running).
 
 ---
 
@@ -82,6 +83,7 @@ KVision uses a multi-process model so each monitor gets an independent QML engin
 * Defaults to **HTTPS (TLS 1.2+)** using an auto-generated self-signed certificate (or user-provided `.crt`/`.key`), with HTTP Digest auth and 5-attempt / 60s IP lockout.
 * Displays a configurable workstation name (defaults to `QSysInfo::machineHostName()` across Windows and Linux) in the header and page title.
 * Exposes REST endpoints for status, layout switching (main & auxiliary), per-window fullscreen, live grid preview & on-demand snapshots, global stream/decoding/performance-profile controls, dual-line system stats, config export/import, update checks, and clean restart.
+* Also controllable headlessly over SSH via `kvision remote <status|setup|enable|disable|config>` (`kvision-ctl-<sha256_16>` IPC bridge, plus `syncWithConfig()` hot-reload for external `KVision.conf` edits).
 
 ### 3.1c. System Telemetry ([`SystemStats`](../src/systemstats.h))
 * Reports both **total system** and **KVision-only** metrics for CPU %, GPU %, and VRAM (`totalCpuUsage`/`cpuUsage`, `totalGpuUsage`/`gpuUsage`, `totalVramUsage`/`vramUsage`/`vramCapacity`).

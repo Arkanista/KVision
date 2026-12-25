@@ -859,6 +859,9 @@ ApplicationWindow {
     Connections {
         target: RemoteControl
         enabled: true
+        function onRemoteConfigChangedByCli() {
+            rootWindow.loadRemoteSettings();
+        }
         function onStatusRequested() {
             VideoDecoding.refreshStats();
             var layoutsList = [];
@@ -2106,6 +2109,9 @@ ApplicationWindow {
             // 3. Check and live-reload General Settings
             rootWindow.loadGeneralSettings();
             rootWindow.loadRemoteSettings();
+            if (rootWindow.isStartupComplete && !Context.isAuxiliary) {
+                RemoteControl.syncWithConfig();
+            }
             if (!Context.isAuxiliary) {
                 var diskCurrentIndex = parseInt(Context.readSetting("MainLayout", "currentIndex", windowLayoutSettings.currentIndex), 10);
                 if (!isNaN(diskCurrentIndex) && layoutsCollectionModel.count > 0) {
@@ -2669,6 +2675,10 @@ ApplicationWindow {
             rootWindow.reportCurrentWindowLayout();
             // Only probe GPU on startup if the user explicitly opted into GPU decoding
             rootWindow.maybeStartGpuProbe();
+            // Start local headless CLI control IPC bridge for the primary instance (independent of WebUI state)
+            if (!Context.isAuxiliary) {
+                RemoteControl.startControlBridge();
+            }
             // Start LAN remote control ONLY if explicitly enabled by the user
             if (!Context.isAuxiliary && remoteSettings.enabled && remoteSettings.username !== "" && remoteSettings.passwordHash.length === 32) {
                 RemoteControl.start(remoteSettings.port, remoteSettings.username, remoteSettings.passwordHash,

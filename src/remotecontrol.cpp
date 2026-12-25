@@ -2,6 +2,7 @@
 #include "context.h"
 
 #include <QBuffer>
+#include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QDateTime>
 #include <QDebug>
@@ -11,6 +12,7 @@
 #include <QFileInfo>
 #include <QHostAddress>
 #include <QHostInfo>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLocalServer>
@@ -350,7 +352,8 @@ bool readCertAndKey(const QString &certPath, const QString &keyPath, QSslCertifi
 }
 
 RemoteControl::RemoteControl(QObject *parent)
-    : QObject(parent)
+    : QObject(parent),
+      m_startedAtMs(QDateTime::currentMSecsSinceEpoch())
 {
 #ifndef QT_NO_SSL
     auto *tlsServer = new TlsTcpServer(this);
@@ -395,6 +398,7 @@ RemoteControl::RemoteControl(QObject *parent)
 RemoteControl::~RemoteControl()
 {
     stop();
+    shutdownControlBridge();
 }
 
 bool RemoteControl::running() const
@@ -639,6 +643,64 @@ bool RemoteControl::loadTlsMaterials(const QString &customCertPath, const QStrin
 #endif
 }
 
+bool RemoteControl::generateSelfSignedCert(const QString &certDir,
+                                           QString *outCertPath,
+                                           QString *outFingerprint,
+                                           QString *outError)
+{
+#ifdef QT_NO_SSL
+    Q_UNUSED(certDir);
+    Q_UNUSED(outCertPath);
+    Q_UNUSED(outFingerprint);
+    if (outError) {
+        *outError = QStringLiteral("Qt was built without SSL/TLS support.");
+    }
+    return false;
+#else
+    if (!QSslSocket::supportsSsl()) {
+        if (outError) {
+            *outError = QStringLiteral("OpenSSL / TLS support is unavailable on this system.");
+        }
+        return false;
+    }
+    QDir().mkpath(certDir);
+    const QString certPath = QDir(certDir).filePath(QStringLiteral("remote_cert.pem"));
+    const QString keyPath = QDir(certDir).filePath(QStringLiteral("remote_key.pem"));
+    QFile::remove(certPath);
+    QFile::remove(keyPath);
+    const QString sans = collectLanSanEntries().join(QLatin1Char(','));
+    bool generated = generateSelfSignedWithOpenSsl(certPath, keyPath, sans);
+#ifdef Q_OS_WIN
+    if (!generated) {
+        generated = generateSelfSignedWithPowerShell(certPath, keyPath);
+    }
+#endif
+    if (!generated) {
+        if (outError) {
+            *outError = QStringLiteral("Failed to generate self-signed TLS certificate (install OpenSSL or provide custom cert/key).");
+        }
+        return false;
+    }
+    QFile::setPermissions(keyPath, QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+    QSslCertificate cert;
+    QSslKey key;
+    QString err;
+    if (!readCertAndKey(certPath, keyPath, cert, key, err)) {
+        if (outError) {
+            *outError = err;
+        }
+        return false;
+    }
+    if (outCertPath) {
+        *outCertPath = certPath;
+    }
+    if (outFingerprint) {
+        *outFingerprint = formatCertFingerprint(cert);
+    }
+    return true;
+#endif
+}
+
 bool RemoteControl::regenerateSelfSignedCert()
 {
 #ifndef QT_NO_SSL
@@ -671,9 +733,35 @@ QStringList RemoteControl::addresses() const
     return result;
 }
 
-QString RemoteControl::hashPassword(const QString &username, const QString &password) const
+QString RemoteControl::computePasswordHash(const QString &username, const QString &password)
 {
     return QString::fromLatin1(md5Hex(username.toUtf8() + ':' + kRealm + ':' + password.toUtf8()));
+}
+
+QString RemoteControl::hashPassword(const QString &username, const QString &password) const
+{
+    return computePasswordHash(username, password);
+}
+
+QString RemoteControl::controlPipeName(const QString &configPath)
+{
+    QString userKey;
+#ifdef _WIN32
+    userKey = qEnvironmentVariable("USERNAME");
+    if (userKey.isEmpty()) {
+        userKey = QStringLiteral("winuser");
+    }
+#else
+    userKey = QString::number(static_cast<unsigned long>(::getuid()));
+#endif
+    QString effectiveCfg = configPath;
+    if (effectiveCfg.isEmpty()) {
+        effectiveCfg = Context::config() ? Context::config()->fileName() : QSettings().fileName();
+    }
+    const QString absCfg = QFileInfo(effectiveCfg).absoluteFilePath();
+    const QString canonical = userKey + QLatin1Char('|') + QDir::cleanPath(absCfg);
+    const QByteArray hash = QCryptographicHash::hash(canonical.toUtf8(), QCryptographicHash::Sha256).toHex().left(16);
+    return QStringLiteral("kvision-ctl-%1").arg(QString::fromLatin1(hash));
 }
 
 bool RemoteControl::start(int port, const QString &username, const QString &passwordHash,
@@ -701,6 +789,8 @@ bool RemoteControl::start(int port, const QString &username, const QString &pass
     m_useHttps = useHttps;
     m_username = username;
     m_passwordHash = passwordHash.toLatin1();
+    m_activeCustomCertPath = customCertPath.trimmed();
+    m_activeCustomKeyPath = customKeyPath.trimmed();
 
     if (!m_server->listen(QHostAddress::Any, static_cast<quint16>(port))) {
         const QString err = m_server->errorString();
@@ -708,6 +798,7 @@ bool RemoteControl::start(int port, const QString &username, const QString &pass
         qWarning() << "[Remote] Could not listen on port" << port << err;
         return false;
     }
+    m_activePort = static_cast<int>(m_server->serverPort());
     setLastError(QString());
     qInfo().noquote() << "[Remote] Listening on port" << port << (m_useHttps ? "(HTTPS)" : "(HTTP)");
     logAudit(QStringLiteral("system"), QStringLiteral("server_start"), QStringLiteral("local"),
@@ -730,6 +821,7 @@ void RemoteControl::stop()
         m_auxPipeName.clear();
     }
     if (!running()) {
+        m_activePort = 0;
         return;
     }
     m_pendingSnapshotSockets.clear();
@@ -738,6 +830,7 @@ void RemoteControl::stop()
     m_lastSnapshotMs = 0;
     m_snapshotInFlight = false;
     m_server->close();
+    m_activePort = 0;
     m_nonces.clear();
     m_failures.clear();
     m_sessionLastActivityMs.clear();
@@ -746,6 +839,397 @@ void RemoteControl::stop()
     logAudit(QStringLiteral("system"), QStringLiteral("server_stop"), QStringLiteral("local"),
              m_username, QStringLiteral("stop"), QStringLiteral("stopped"));
     emit runningChanged();
+}
+
+void RemoteControl::startControlBridge()
+{
+    if (m_ctlServer && m_ctlServer->isListening()) {
+        return;
+    }
+    if (m_ctlServer) {
+        m_ctlServer->close();
+        delete m_ctlServer;
+        m_ctlServer = nullptr;
+    }
+    m_ctlPipeName = controlPipeName();
+
+    // Only clean up a stale socket file if nothing is actively listening on it.
+    QLocalSocket probe;
+    probe.connectToServer(m_ctlPipeName);
+    if (probe.waitForConnected(50)) {
+        probe.disconnectFromServer();
+        qInfo().noquote() << "[Remote] Control IPC bridge already active on" << m_ctlPipeName;
+        m_ctlPipeName.clear();
+        return;
+    }
+    QLocalServer::removeServer(m_ctlPipeName);
+
+    m_ctlServer = new QLocalServer(this);
+    m_ctlServer->setSocketOptions(QLocalServer::UserAccessOption);
+    if (!m_ctlServer->listen(m_ctlPipeName)) {
+        qWarning().noquote() << "[Remote] Failed to start control IPC bridge" << m_ctlPipeName << ":" << m_ctlServer->errorString();
+        delete m_ctlServer;
+        m_ctlServer = nullptr;
+        m_ctlPipeName.clear();
+        return;
+    }
+    connect(m_ctlServer, &QLocalServer::newConnection, this, &RemoteControl::onControlConnection);
+    qInfo().noquote() << "[Remote] Control IPC bridge listening on" << m_ctlPipeName;
+}
+
+void RemoteControl::shutdownControlBridge()
+{
+    if (m_ctlServer) {
+        m_ctlServer->close();
+        delete m_ctlServer;
+        m_ctlServer = nullptr;
+    }
+    if (!m_ctlPipeName.isEmpty()) {
+        QLocalServer::removeServer(m_ctlPipeName);
+        m_ctlPipeName.clear();
+    }
+}
+
+void RemoteControl::syncWithConfig()
+{
+    const QString cfgPath = Context::config() ? Context::config()->fileName() : QSettings().fileName();
+    QSettings settings(cfgPath, QSettings::IniFormat);
+    settings.sync();
+    settings.beginGroup(QStringLiteral("RemoteControl"));
+    const bool enabled = settings.value(QStringLiteral("enabled"), false).toBool();
+    const QString user = settings.value(QStringLiteral("username"), QString()).toString().trimmed();
+    const QString passHash = settings.value(QStringLiteral("passwordHash"), QString()).toString();
+    int port = settings.value(QStringLiteral("port"), 8787).toInt();
+    if (port < 1024 || port > 65535) {
+        port = 8787;
+    }
+    const bool useHttps = settings.value(QStringLiteral("useHttps"), true).toBool();
+    const QString certPath = settings.value(QStringLiteral("certPath"), QString()).toString().trimmed();
+    const QString keyPath = settings.value(QStringLiteral("keyPath"), QString()).toString().trimmed();
+    const bool allowPriv = settings.value(QStringLiteral("allowPrivateNetworks"), true).toBool();
+    const bool allowLoop = settings.value(QStringLiteral("allowLoopback"), true).toBool();
+    const QString allowedIps = settings.value(QStringLiteral("allowedIps"), QString()).toString();
+    const QString blockedIps = settings.value(QStringLiteral("blockedIps"), QString()).toString();
+    const int retention = qBound(1, settings.value(QStringLiteral("auditLogRetentionDays"), 30).toInt(), 3650);
+    settings.endGroup();
+
+    setAccessPolicy(allowPriv, allowLoop, allowedIps, blockedIps);
+    setAuditLogRetentionDays(retention);
+
+    if (enabled && !user.isEmpty() && passHash.size() == 32) {
+        const bool needsStart = !running()
+            || m_activePort != port
+            || m_username != user
+            || m_passwordHash != passHash.toLatin1()
+            || m_useHttps != useHttps
+            || m_activeCustomCertPath != certPath
+            || m_activeCustomKeyPath != keyPath;
+        if (needsStart) {
+            start(port, user, passHash, useHttps, certPath, keyPath);
+        }
+    } else if (running()) {
+        stop();
+    }
+}
+
+void RemoteControl::onControlConnection()
+{
+    if (!m_ctlServer) {
+        return;
+    }
+    while (QLocalSocket *socket = m_ctlServer->nextPendingConnection()) {
+        handleControlSocket(socket);
+    }
+}
+
+QJsonObject RemoteControl::buildInstanceInfoJson() const
+{
+    const QString cfgPath = Context::config() ? Context::config()->fileName() : QSettings().fileName();
+    QSettings settings(cfgPath, QSettings::IniFormat);
+    settings.sync();
+    const QString savedStation = settings.value(QStringLiteral("RemoteControl/stationName"), QString()).toString().trimmed();
+    const QString effectiveStation = savedStation.isEmpty() ? defaultStationName() : savedStation;
+    const qint64 uptimeMs = qMax<qint64>(0, QDateTime::currentMSecsSinceEpoch() - m_startedAtMs);
+
+    QJsonObject obj;
+    obj.insert(QStringLiteral("ok"), true);
+    obj.insert(QStringLiteral("running"), true);
+    obj.insert(QStringLiteral("appName"), QCoreApplication::applicationName());
+    obj.insert(QStringLiteral("version"), QCoreApplication::applicationVersion());
+    obj.insert(QStringLiteral("pid"), static_cast<qint64>(QCoreApplication::applicationPid()));
+    obj.insert(QStringLiteral("uptimeSeconds"), static_cast<qint64>(uptimeMs / 1000));
+    obj.insert(QStringLiteral("configPath"), QFileInfo(cfgPath).absoluteFilePath());
+    obj.insert(QStringLiteral("demoMode"), Context::isDemoMode());
+    obj.insert(QStringLiteral("stationName"), effectiveStation);
+    obj.insert(QStringLiteral("remoteRunning"), running());
+    obj.insert(QStringLiteral("remoteProtocol"), m_useHttps ? QStringLiteral("HTTPS") : QStringLiteral("HTTP"));
+    obj.insert(QStringLiteral("remotePort"), m_activePort);
+    obj.insert(QStringLiteral("remoteAddresses"), QJsonArray::fromStringList(addresses()));
+    return obj;
+}
+
+QJsonObject RemoteControl::buildRemoteStatusJson() const
+{
+    const QString cfgPath = Context::config() ? Context::config()->fileName() : QSettings().fileName();
+    QSettings settings(cfgPath, QSettings::IniFormat);
+    settings.sync();
+    settings.beginGroup(QStringLiteral("RemoteControl"));
+    const bool enabled = settings.value(QStringLiteral("enabled"), false).toBool();
+    const QString user = settings.value(QStringLiteral("username"), QString()).toString().trimmed();
+    const QString passHash = settings.value(QStringLiteral("passwordHash"), QString()).toString();
+    int port = settings.value(QStringLiteral("port"), 8787).toInt();
+    if (port < 1024 || port > 65535) {
+        port = 8787;
+    }
+    const bool useHttps = settings.value(QStringLiteral("useHttps"), true).toBool();
+    const QString certPath = settings.value(QStringLiteral("certPath"), QString()).toString().trimmed();
+    const QString keyPath = settings.value(QStringLiteral("keyPath"), QString()).toString().trimmed();
+    const QString stationName = settings.value(QStringLiteral("stationName"), QString()).toString().trimmed();
+    const bool allowPriv = settings.value(QStringLiteral("allowPrivateNetworks"), true).toBool();
+    const bool allowLoop = settings.value(QStringLiteral("allowLoopback"), true).toBool();
+    const QString allowedIps = settings.value(QStringLiteral("allowedIps"), QString()).toString();
+    const QString blockedIps = settings.value(QStringLiteral("blockedIps"), QString()).toString();
+    const int retention = qBound(1, settings.value(QStringLiteral("auditLogRetentionDays"), 30).toInt(), 3650);
+    settings.endGroup();
+
+    QJsonObject obj;
+    obj.insert(QStringLiteral("ok"), true);
+    obj.insert(QStringLiteral("instanceRunning"), true);
+    obj.insert(QStringLiteral("appVersion"), QCoreApplication::applicationVersion());
+    obj.insert(QStringLiteral("pid"), static_cast<qint64>(QCoreApplication::applicationPid()));
+    obj.insert(QStringLiteral("configPath"), QFileInfo(cfgPath).absoluteFilePath());
+    obj.insert(QStringLiteral("running"), running());
+    obj.insert(QStringLiteral("enabled"), enabled);
+    obj.insert(QStringLiteral("port"), running() && m_activePort > 0 ? m_activePort : port);
+    obj.insert(QStringLiteral("useHttps"), running() ? m_useHttps : useHttps);
+    obj.insert(QStringLiteral("sslSupported"), sslSupported());
+    obj.insert(QStringLiteral("username"), user);
+    obj.insert(QStringLiteral("hasPassword"), passHash.size() == 32);
+    obj.insert(QStringLiteral("stationName"), stationName);
+    obj.insert(QStringLiteral("effectiveStationName"), stationName.isEmpty() ? defaultStationName() : stationName);
+    obj.insert(QStringLiteral("certPath"), certPath);
+    obj.insert(QStringLiteral("keyPath"), keyPath);
+    obj.insert(QStringLiteral("activeCertPath"), m_certPath);
+    obj.insert(QStringLiteral("certFingerprint"), m_certFingerprint);
+    obj.insert(QStringLiteral("allowPrivateNetworks"), allowPriv);
+    obj.insert(QStringLiteral("allowLoopback"), allowLoop);
+    obj.insert(QStringLiteral("allowedIps"), allowedIps);
+    obj.insert(QStringLiteral("blockedIps"), blockedIps);
+    obj.insert(QStringLiteral("auditLogRetentionDays"), retention);
+    obj.insert(QStringLiteral("addresses"), QJsonArray::fromStringList(addresses()));
+    obj.insert(QStringLiteral("lastError"), m_lastError);
+    return obj;
+}
+
+QJsonObject RemoteControl::handleControlConfigure(const QJsonObject &req)
+{
+    auto errorResp = [](const QString &msg) -> QJsonObject {
+        QJsonObject o;
+        o.insert(QStringLiteral("ok"), false);
+        o.insert(QStringLiteral("error"), msg);
+        return o;
+    };
+
+    const QString cfgPath = Context::config() ? Context::config()->fileName() : QSettings().fileName();
+    QSettings settings(cfgPath, QSettings::IniFormat);
+    settings.sync();
+    settings.beginGroup(QStringLiteral("RemoteControl"));
+    const bool curEnabled = settings.value(QStringLiteral("enabled"), false).toBool();
+    const QString curUser = settings.value(QStringLiteral("username"), QString()).toString().trimmed();
+    const QString curPass = settings.value(QStringLiteral("password"), QString()).toString();
+    const QString curHash = settings.value(QStringLiteral("passwordHash"), QString()).toString();
+    int curPort = settings.value(QStringLiteral("port"), 8787).toInt();
+    if (curPort < 1024 || curPort > 65535) {
+        curPort = 8787;
+    }
+    const bool curHttps = settings.value(QStringLiteral("useHttps"), true).toBool();
+    const QString curCert = settings.value(QStringLiteral("certPath"), QString()).toString().trimmed();
+    const QString curKey = settings.value(QStringLiteral("keyPath"), QString()).toString().trimmed();
+    const QString curStation = settings.value(QStringLiteral("stationName"), QString()).toString().trimmed();
+    const bool curAllowPriv = settings.value(QStringLiteral("allowPrivateNetworks"), true).toBool();
+    const bool curAllowLoop = settings.value(QStringLiteral("allowLoopback"), true).toBool();
+    const QString curAllowedIps = settings.value(QStringLiteral("allowedIps"), QString()).toString();
+    const QString curBlockedIps = settings.value(QStringLiteral("blockedIps"), QString()).toString();
+    const int curRetention = qBound(1, settings.value(QStringLiteral("auditLogRetentionDays"), 30).toInt(), 3650);
+    settings.endGroup();
+
+    const bool hasPassword = req.contains(QStringLiteral("password"));
+    const QString newUser = req.contains(QStringLiteral("username"))
+        ? req.value(QStringLiteral("username")).toString().trimmed()
+        : curUser;
+    const QString newPass = hasPassword ? req.value(QStringLiteral("password")).toString() : curPass;
+    const int newPort = req.contains(QStringLiteral("port")) ? req.value(QStringLiteral("port")).toInt(-1) : curPort;
+    const bool newHttps = req.contains(QStringLiteral("useHttps")) ? req.value(QStringLiteral("useHttps")).toBool() : curHttps;
+    const QString newCert = req.contains(QStringLiteral("certPath")) ? req.value(QStringLiteral("certPath")).toString().trimmed() : curCert;
+    const QString newKey = req.contains(QStringLiteral("keyPath")) ? req.value(QStringLiteral("keyPath")).toString().trimmed() : curKey;
+    const QString newStation = req.contains(QStringLiteral("stationName")) ? req.value(QStringLiteral("stationName")).toString().trimmed() : curStation;
+    const bool newAllowPriv = req.contains(QStringLiteral("allowPrivateNetworks")) ? req.value(QStringLiteral("allowPrivateNetworks")).toBool() : curAllowPriv;
+    const bool newAllowLoop = req.contains(QStringLiteral("allowLoopback")) ? req.value(QStringLiteral("allowLoopback")).toBool() : curAllowLoop;
+    const QString newAllowedIps = req.contains(QStringLiteral("allowedIps")) ? req.value(QStringLiteral("allowedIps")).toString() : curAllowedIps;
+    const QString newBlockedIps = req.contains(QStringLiteral("blockedIps")) ? req.value(QStringLiteral("blockedIps")).toString() : curBlockedIps;
+    const int newRetention = req.contains(QStringLiteral("auditLogRetentionDays"))
+        ? req.value(QStringLiteral("auditLogRetentionDays")).toInt(-1)
+        : curRetention;
+    const bool regenCert = req.value(QStringLiteral("regenCert")).toBool(false);
+    const bool targetEnabled = req.contains(QStringLiteral("enabled")) ? req.value(QStringLiteral("enabled")).toBool() : curEnabled;
+
+    if (newPort < 1024 || newPort > 65535) {
+        return errorResp(QStringLiteral("Invalid port: must be between 1024 and 65535."));
+    }
+    if (newRetention < 1 || newRetention > 3650) {
+        return errorResp(QStringLiteral("Invalid auditLogRetentionDays: must be between 1 and 3650."));
+    }
+    const IpAccessControl::ValidationResult allowVal = IpAccessControl::parseRules(newAllowedIps);
+    if (!allowVal.valid) {
+        return errorResp(QStringLiteral("Invalid allowlist IP rules: %1").arg(allowVal.invalidLines.join(QStringLiteral(", "))));
+    }
+    const IpAccessControl::ValidationResult blockVal = IpAccessControl::parseRules(newBlockedIps);
+    if (!blockVal.valid) {
+        return errorResp(QStringLiteral("Invalid blocklist IP rules: %1").arg(blockVal.invalidLines.join(QStringLiteral(", "))));
+    }
+    if (newCert.isEmpty() != newKey.isEmpty()) {
+        return errorResp(QStringLiteral("Provide both certificate and private key paths, or leave both empty for auto self-signed."));
+    }
+
+    QString newHash = curHash;
+    if (hasPassword) {
+        if (newPass.size() < 8) {
+            return errorResp(QStringLiteral("Password must be at least 8 characters long."));
+        }
+        newHash = computePasswordHash(newUser, newPass);
+    } else if (newUser != curUser) {
+        return errorResp(QStringLiteral("Changing username requires providing a new password (min 8 chars)."));
+    }
+
+    if (targetEnabled) {
+        if (newUser.isEmpty()) {
+            return errorResp(QStringLiteral("Username is required to enable WebUI."));
+        }
+        if (newHash.size() != 32) {
+            return errorResp(QStringLiteral("Password is required (min 8 chars) to enable WebUI."));
+        }
+        if (newHttps && !sslSupported()) {
+            return errorResp(QStringLiteral("HTTPS/TLS is not supported by this Qt/OpenSSL build."));
+        }
+    }
+
+    // Regenerate cert and start/stop server BEFORE mutating in-memory policy state
+    // so failed starts leave existing access/audit policies untouched.
+    if (regenCert) {
+        if (!regenerateSelfSignedCert()) {
+            return errorResp(m_lastError.isEmpty() ? QStringLiteral("Failed to regenerate TLS certificate.") : m_lastError);
+        }
+    }
+
+    if (targetEnabled) {
+        const bool needsRestart = !running()
+            || m_activePort != newPort
+            || m_username != newUser
+            || m_passwordHash != newHash.toLatin1()
+            || m_useHttps != newHttps
+            || m_activeCustomCertPath != newCert
+            || m_activeCustomKeyPath != newKey
+            || regenCert;
+        if (needsRestart) {
+            if (!start(newPort, newUser, newHash, newHttps, newCert, newKey)) {
+                return errorResp(m_lastError.isEmpty() ? QStringLiteral("Failed to start remote control server.") : m_lastError);
+            }
+        }
+    } else if (running()) {
+        stop();
+    }
+
+    setAccessPolicy(newAllowPriv, newAllowLoop, newAllowedIps, newBlockedIps);
+    setAuditLogRetentionDays(newRetention);
+
+    settings.beginGroup(QStringLiteral("RemoteControl"));
+    settings.setValue(QStringLiteral("enabled"), targetEnabled);
+    settings.setValue(QStringLiteral("username"), newUser);
+    settings.setValue(QStringLiteral("password"), newPass);
+    settings.setValue(QStringLiteral("passwordHash"), newHash);
+    settings.setValue(QStringLiteral("port"), newPort);
+    settings.setValue(QStringLiteral("useHttps"), newHttps);
+    settings.setValue(QStringLiteral("certPath"), newCert);
+    settings.setValue(QStringLiteral("keyPath"), newKey);
+    settings.setValue(QStringLiteral("stationName"), newStation);
+    settings.setValue(QStringLiteral("allowPrivateNetworks"), newAllowPriv);
+    settings.setValue(QStringLiteral("allowLoopback"), newAllowLoop);
+    settings.setValue(QStringLiteral("allowedIps"), newAllowedIps);
+    settings.setValue(QStringLiteral("blockedIps"), newBlockedIps);
+    settings.setValue(QStringLiteral("auditLogRetentionDays"), newRetention);
+    settings.endGroup();
+    settings.sync();
+
+    logAudit(QStringLiteral("system"), QStringLiteral("cli_config"), QStringLiteral("local-cli"),
+             newUser,
+             targetEnabled ? QStringLiteral("cli_enable_or_config") : QStringLiteral("cli_disable_or_config"),
+             QStringLiteral("enabled=%1 port=%2 %3")
+                 .arg(targetEnabled ? QStringLiteral("true") : QStringLiteral("false"))
+                 .arg(newPort)
+                 .arg(newHttps ? QStringLiteral("HTTPS") : QStringLiteral("HTTP")));
+
+    emit remoteConfigChangedByCli();
+    return buildRemoteStatusJson();
+}
+
+void RemoteControl::handleControlSocket(QLocalSocket *socket)
+{
+    connect(socket, &QLocalSocket::disconnected, socket, &QObject::deleteLater);
+    auto buf = std::make_shared<QByteArray>();
+    auto handled = std::make_shared<bool>(false);
+    auto *timer = new QTimer(socket);
+    timer->setSingleShot(true);
+    connect(timer, &QTimer::timeout, socket, [socket, handled]() {
+        if (!*handled) {
+            *handled = true;
+            socket->abort();
+        }
+    });
+    timer->start(5000);
+
+    connect(socket, &QLocalSocket::readyRead, this, [this, socket, buf, handled, timer]() {
+        if (*handled) {
+            return;
+        }
+        buf->append(socket->readAll());
+        if (buf->size() > 65536) {
+            *handled = true;
+            timer->stop();
+            socket->abort();
+            return;
+        }
+        const int nl = buf->indexOf('\n');
+        if (nl < 0) {
+            return;
+        }
+        *handled = true;
+        timer->stop();
+
+        QJsonParseError parseErr;
+        const QJsonDocument doc = QJsonDocument::fromJson(buf->left(nl), &parseErr);
+        QJsonObject resp;
+        if (parseErr.error != QJsonParseError::NoError || !doc.isObject()) {
+            resp.insert(QStringLiteral("ok"), false);
+            resp.insert(QStringLiteral("error"), QStringLiteral("invalid_json"));
+        } else {
+            const QJsonObject req = doc.object();
+            const QString cmd = req.value(QStringLiteral("cmd")).toString();
+            if (cmd == QLatin1String("version") || cmd == QLatin1String("info")) {
+                resp = buildInstanceInfoJson();
+            } else if (cmd == QLatin1String("remote.status")) {
+                resp = buildRemoteStatusJson();
+            } else if (cmd == QLatin1String("remote.configure")) {
+                resp = handleControlConfigure(req);
+            } else {
+                resp.insert(QStringLiteral("ok"), false);
+                resp.insert(QStringLiteral("error"), QStringLiteral("unknown_cmd"));
+            }
+        }
+        const QByteArray payload = QJsonDocument(resp).toJson(QJsonDocument::Compact) + '\n';
+        socket->write(payload);
+        socket->flush();
+        socket->disconnectFromServer();
+    });
 }
 
 QString RemoteControl::auxPipeName(int auxId)
