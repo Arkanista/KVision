@@ -2148,9 +2148,9 @@ Window {
                         Layout.alignment: Qt.AlignHCenter
                         
                         Repeater {
-                            model: [qsTr("LNG_00172"), qsTr("LNG_00171"), qsTr("LNG_00170"), qsTr("LNG_00169"), qsTr("LNG_00168"), qsTr("LNG_00167"), qsTr("LNG_00166")]
+                            model: [QT_TR_NOOP("LNG_00172"), QT_TR_NOOP("LNG_00171"), QT_TR_NOOP("LNG_00170"), QT_TR_NOOP("LNG_00169"), QT_TR_NOOP("LNG_00168"), QT_TR_NOOP("LNG_00167"), QT_TR_NOOP("LNG_00166")]
                             Text { 
-                                text: modelData; color: "#8898a6"; font.bold: true; 
+                                text: qsTr(modelData); color: "#8898a6"; font.bold: true; 
                                 horizontalAlignment: Text.AlignHCenter; 
                                 Layout.preferredWidth: 34
                             }
@@ -2264,9 +2264,9 @@ Window {
                         Layout.alignment: Qt.AlignHCenter
                         
                         Repeater {
-                            model: [qsTr("LNG_00172"), qsTr("LNG_00171"), qsTr("LNG_00170"), qsTr("LNG_00169"), qsTr("LNG_00168"), qsTr("LNG_00167"), qsTr("LNG_00166")]
+                            model: [QT_TR_NOOP("LNG_00172"), QT_TR_NOOP("LNG_00171"), QT_TR_NOOP("LNG_00170"), QT_TR_NOOP("LNG_00169"), QT_TR_NOOP("LNG_00168"), QT_TR_NOOP("LNG_00167"), QT_TR_NOOP("LNG_00166")]
                             Text { 
-                                text: modelData; color: "#8898a6"; font.bold: true; 
+                                text: qsTr(modelData); color: "#8898a6"; font.bold: true; 
                                 horizontalAlignment: Text.AlignHCenter; 
                                 Layout.preferredWidth: 34
                             }
@@ -3398,425 +3398,540 @@ Window {
                                         acceptedButtons: Qt.NoButton
                                     }
 
-                                    // Controls overlay on the bottom right
+                                    // Unified segmented action bar overlay on the bottom right
                                     Row {
                                         anchors {
-                                             right: parent.right
-                                             bottom: parent.bottom
-                                             rightMargin: 6
-                                             bottomMargin: bottomOverlap + 6
-                                         }
+                                            right: parent.right
+                                            bottom: parent.bottom
+                                            rightMargin: 6
+                                            bottomMargin: bottomOverlap + 6
+                                        }
                                         spacing: 6
                                         z: 10
                                         visible: slotData !== null
 
-                                        Row {
+                                        Rectangle {
                                             id: volumeControl
-                                            spacing: 4
+                                            height: 28
+                                            width: volumeRow.implicitWidth + 8
+                                            radius: 6
+                                            color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBgColor) ? rootWindow.actionBarBgColor() : "#cc121214"
+                                            border.color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBorderColor) ? rootWindow.actionBarBorderColor() : "#992a3540"
+                                            border.width: 1
                                             visible: tileContainer.isAudible
 
-                                            Control {
-                                                id: muteButton
-                                                implicitWidth: 24
-                                                implicitHeight: 24
-                                                padding: 5
+                                            Row {
+                                                id: volumeRow
+                                                anchors.centerIn: parent
+                                                spacing: 4
+                                                height: 26
 
-                                                background: Rectangle {
-                                                    radius: 12
-                                                    color: muteMouseArea.pressed ? "#4a5560" : (muteMouseArea.containsMouse ? "#3a4550" : "#cc121214")
-                                                    border.color: (muteMouseArea.containsMouse || muteMouseArea.pressed) ? "#cc8898a6" : "#802a3540"
-                                                    border.width: 1
-                                                }
+                                                Control {
+                                                    id: muteButton
+                                                    implicitWidth: 26
+                                                    implicitHeight: 26
+                                                    padding: 5
 
-                                                contentItem: Image {
-                                                    sourceSize: Qt.size(32, 32)
-                                                    fillMode: Image.PreserveAspectFit
-                                                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff3333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><line x1='23' y1='9' x2='17' y2='15'></line><line x1='17' y1='9' x2='23' y2='15'></line></svg>"
-                                                }
-
-                                                MouseArea {
-                                                    id: muteMouseArea
-                                                    anchors.fill: parent
-                                                    hoverEnabled: true
-                                                    cursorShape: Qt.PointingHandCursor
-                                                    onClicked: {
-                                                        tileContainer.userMuted = true;
-                                                        playerItem.volume = 0.0;
-                                                    }
-                                                }
-
-                                                ToolTip.delay: 500
-                                                ToolTip.timeout: 5000
-                                                ToolTip.visible: muteMouseArea.containsMouse
-                                                ToolTip.text: qsTr("LNG_00106")
-                                            }
-
-                                            Slider {
-                                                id: volumeSlider
-                                                width: 110
-                                                height: 24
-                                                padding: 0
-                                                from: 0.0
-                                                to: 1.0
-                                                value: playerItem.volume
-                                                onMoved: {
-                                                    playerItem.volume = value;
-                                                    if (value > 0.0) {
-                                                        tileContainer.userMuted = false;
-                                                    } else {
-                                                        tileContainer.userMuted = true;
-                                                    }
-                                                }
-
-                                                background: Rectangle {
-                                                    x: volumeSlider.leftPadding
-                                                    y: volumeSlider.topPadding + volumeSlider.availableHeight / 2 - height / 2
-                                                    implicitWidth: 110
-                                                    implicitHeight: 4
-                                                    width: volumeSlider.availableWidth
-                                                    height: implicitHeight
-                                                    radius: 2
-                                                    color: "#1c242c"
-
-                                                    Rectangle {
-                                                        width: volumeSlider.visualPosition * parent.width
-                                                        height: parent.height
-                                                        color: "#00f5d4"
-                                                        radius: 2
-                                                        layer.enabled: true
-                                                        layer.effect: Glow {
+                                                    background: Item {
+                                                        Rectangle {
+                                                            anchors.fill: parent
+                                                            anchors.margins: 1
                                                             radius: 4
-                                                            samples: 8
-                                                            color: "#00f5d4"
-                                                            transparentBorder: true
+                                                            color: muteMouseArea.pressed ? "#55ef4444" : (muteMouseArea.containsMouse ? "#38ef4444" : "transparent")
+                                                            Behavior on color { ColorAnimation { duration: 110 } }
                                                         }
                                                     }
+
+                                                    contentItem: Image {
+                                                        sourceSize: Qt.size(32, 32)
+                                                        fillMode: Image.PreserveAspectFit
+                                                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4d4d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><line x1='23' y1='9' x2='17' y2='15'></line><line x1='17' y1='9' x2='23' y2='15'></line></svg>"
+                                                    }
+
+                                                    MouseArea {
+                                                        id: muteMouseArea
+                                                        anchors.fill: parent
+                                                        hoverEnabled: true
+                                                        cursorShape: Qt.PointingHandCursor
+                                                        onClicked: {
+                                                            tileContainer.userMuted = true;
+                                                            playerItem.volume = 0.0;
+                                                        }
+                                                    }
+
+                                                    ToolTip.delay: 500
+                                                    ToolTip.timeout: 5000
+                                                    ToolTip.visible: muteMouseArea.containsMouse
+                                                    ToolTip.text: qsTr("LNG_00106")
                                                 }
 
-                                                handle: Rectangle {
-                                                    x: volumeSlider.leftPadding + volumeSlider.visualPosition * (volumeSlider.availableWidth - width)
-                                                    y: volumeSlider.topPadding + volumeSlider.availableHeight / 2 - height / 2
-                                                    implicitWidth: 12
-                                                    implicitHeight: 12
-                                                    radius: 6
-                                                    color: volumeSlider.pressed ? "#ff9a00" : (sliderMouseArea.containsMouse ? "#ffaa00" : "#ff7a00")
-                                                    border.color: "#ffffff"
-                                                    border.width: volumeSlider.pressed ? 2 : 1
-                                                }
+                                                Slider {
+                                                    id: volumeSlider
+                                                    width: 106
+                                                    height: 26
+                                                    padding: 0
+                                                    from: 0.0
+                                                    to: 1.0
+                                                    value: playerItem.volume
+                                                    onMoved: {
+                                                        playerItem.volume = value;
+                                                        if (value > 0.0) {
+                                                            tileContainer.userMuted = false;
+                                                        } else {
+                                                            tileContainer.userMuted = true;
+                                                        }
+                                                    }
 
-                                                MouseArea {
-                                                    id: sliderMouseArea
-                                                    anchors.fill: parent
-                                                    hoverEnabled: true
-                                                    acceptedButtons: Qt.NoButton
-                                                }
-                                            }
+                                                    background: Rectangle {
+                                                        x: volumeSlider.leftPadding
+                                                        y: volumeSlider.topPadding + volumeSlider.availableHeight / 2 - height / 2
+                                                        implicitWidth: 106
+                                                        implicitHeight: 4
+                                                        width: volumeSlider.availableWidth
+                                                        height: implicitHeight
+                                                        radius: 2
+                                                        color: "#1c242c"
 
-                                            Control {
-                                                id: maxVolButton
-                                                implicitWidth: 24
-                                                implicitHeight: 24
-                                                padding: 5
+                                                        Rectangle {
+                                                            width: volumeSlider.visualPosition * parent.width
+                                                            height: parent.height
+                                                            color: "#00f5d4"
+                                                            radius: 2
+                                                            layer.enabled: true
+                                                            layer.effect: Glow {
+                                                                radius: 4
+                                                                samples: 8
+                                                                color: "#00f5d4"
+                                                                transparentBorder: true
+                                                            }
+                                                        }
+                                                    }
 
-                                                background: Rectangle {
-                                                    radius: 12
-                                                    color: maxVolMouseArea.pressed ? "#4a5560" : (maxVolMouseArea.containsMouse ? "#3a4550" : "#cc121214")
-                                                    border.color: (maxVolMouseArea.containsMouse || maxVolMouseArea.pressed) ? "#cc8898a6" : "#802a3540"
-                                                    border.width: 1
-                                                }
+                                                    handle: Rectangle {
+                                                        x: volumeSlider.leftPadding + volumeSlider.visualPosition * (volumeSlider.availableWidth - width)
+                                                        y: volumeSlider.topPadding + volumeSlider.availableHeight / 2 - height / 2
+                                                        implicitWidth: 12
+                                                        implicitHeight: 12
+                                                        radius: 6
+                                                        color: volumeSlider.pressed ? "#ff9a00" : (sliderMouseArea.containsMouse ? "#ffaa00" : "#ff7a00")
+                                                        border.color: "#ffffff"
+                                                        border.width: volumeSlider.pressed ? 2 : 1
+                                                    }
 
-                                                contentItem: Image {
-                                                    sourceSize: Qt.size(32, 32)
-                                                    fillMode: Image.PreserveAspectFit
-                                                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><path d='M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07'></path></svg>"
-                                                }
-
-                                                MouseArea {
-                                                    id: maxVolMouseArea
-                                                    anchors.fill: parent
-                                                    hoverEnabled: true
-                                                    cursorShape: Qt.PointingHandCursor
-                                                    onClicked: {
-                                                        tileContainer.userMuted = false;
-                                                        playerItem.volume = 1.0;
+                                                    MouseArea {
+                                                        id: sliderMouseArea
+                                                        anchors.fill: parent
+                                                        hoverEnabled: true
+                                                        acceptedButtons: Qt.NoButton
                                                     }
                                                 }
 
-                                                ToolTip.delay: 500
-                                                ToolTip.timeout: 5000
-                                                ToolTip.visible: maxVolMouseArea.containsMouse
-                                                ToolTip.text: qsTr("LNG_00157")
-                                            }
-                                        }
+                                                Control {
+                                                    id: maxVolButton
+                                                    implicitWidth: 26
+                                                    implicitHeight: 26
+                                                    padding: 5
 
-                                        Control {
-                                             id: snapshotBadge
-
-                                             property bool isSavingSnapshot: false
-
-                                             Timer {
-                                                 id: snapshotBadgeTimer
-                                                 interval: 1000
-                                                 onTriggered: snapshotBadge.isSavingSnapshot = false
-                                             }
-
-                                             implicitWidth: 24
-                                             implicitHeight: 24
-                                             padding: 5
-
-                                             background: Rectangle {
-                                                 radius: 12
-                                                 color: snapshotBadge.isSavingSnapshot ?
-                                                     (snapshotMouseAreaBtn.pressed ? "#44ff7a00" : (snapshotMouseAreaBtn.containsMouse ? "#33ff7a00" : "#22ff7a00")) :
-                                                     (snapshotMouseAreaBtn.pressed ? "#4a5560" : (snapshotMouseAreaBtn.containsMouse ? "#3a4550" : "#cc121214"))
-                                                 border.color: snapshotBadge.isSavingSnapshot ?
-                                                     "#ccff7a00" :
-                                                     ((snapshotMouseAreaBtn.containsMouse || snapshotMouseAreaBtn.pressed) ? "#cc8898a6" : "#802a3540")
-                                                 border.width: 1
-                                             }
-
-                                             contentItem: Image {
-                                                 sourceSize: Qt.size(32, 32)
-                                                 fillMode: Image.PreserveAspectFit
-                                                 source: snapshotBadge.isSavingSnapshot ?
-                                                     "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff7a00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'></path><circle cx='12' cy='13' r='4'></circle></svg>" :
-                                                     (snapshotMouseAreaBtn.containsMouse ?
-                                                         "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'></path><circle cx='12' cy='13' r='4'></circle></svg>" :
-                                                         "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'></path><circle cx='12' cy='13' r='4'></circle></svg>")
-                                             }
-
-                                            MouseArea {
-                                                id: snapshotMouseAreaBtn
-                                                anchors.fill: parent
-                                                hoverEnabled: true
-                                                cursorShape: Qt.PointingHandCursor
-                                                onClicked: {
-                                                    var d = new Date();
-                                                    var dateStr = Qt.formatDateTime(d, "yyyy-MM-dd_HH-mm-ss");
-                                                    var nativeWidth = playerItem.videoWidth > 0 ? playerItem.videoWidth : 1920;
-                                                    var nativeHeight = playerItem.videoHeight > 0 ? playerItem.videoHeight : 1080;
-
-                                                    var rawCamName = slotData ? (slotData.cameraName + "_CH" + slotData.channelId) : "Camera";
-                                                    rawCamName = rawCamName.replace(/\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/g, "");
-                                                    rawCamName = rawCamName.replace(/([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}/g, "");
-                                                    rawCamName = rawCamName.trim().replace(/^[_-\s]+|[_-\s]+$/g, "");
-                                                    var camName = rawCamName.replace(/ /g, "_").replace(/[^a-zA-Z0-9_\-\.]/g, "");
-
-                                                    var path = "";
-                                                    if (typeof rootWindow !== "undefined" && rootWindow.generalSettings && rootWindow.generalSettings.snapshotPath !== "") {
-                                                        path = Context.sanitizePlatformPath(rootWindow.generalSettings.snapshotPath, Context.defaultPicturesPath());
-                                                    } else {
-                                                        path = Context.defaultPicturesPath();
+                                                    background: Item {
+                                                        Rectangle {
+                                                            anchors.fill: parent
+                                                            anchors.margins: 1
+                                                            radius: 4
+                                                            color: maxVolMouseArea.pressed ? "#5500f5d4" : (maxVolMouseArea.containsMouse ? "#3800f5d4" : "transparent")
+                                                            Behavior on color { ColorAnimation { duration: 110 } }
+                                                        }
                                                     }
-                                                    Context.mkpath(path);
-                                                    path = path + "/" + camName + "_ARCHIVE_" + dateStr + ".jpg";
 
-                                                    snapshotBadge.isSavingSnapshot = true;
-                                                    snapshotBadgeTimer.restart();
-
-                                                    var saved = playerItem.saveCurrentFrame(path);
-                                                    if (saved) {
-                                                        console.log("Saved full frame snapshot directly to", path);
-                                                        showSnapshotSaved(path);
-                                                    } else {
-                                                        console.log("Failed saving frame directly, falling back to grabToImage");
-                                                        playerItem.grabToImage(function(result) {
-                                                            result.saveToFile(path);
-                                                            console.log("Saved snapshot (viewport fallback) to", path);
-                                                            showSnapshotSaved(path);
-                                                        }, Qt.size(nativeWidth, nativeHeight));
+                                                    contentItem: Image {
+                                                        sourceSize: Qt.size(32, 32)
+                                                        fillMode: Image.PreserveAspectFit
+                                                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><path d='M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07'></path></svg>"
                                                     }
-                                                }
-                                            }
 
-                                            ToolTip.delay: 500
-                                            ToolTip.timeout: 5000
-                                            ToolTip.visible: snapshotMouseAreaBtn.containsMouse
-                                            ToolTip.text: qsTr("LNG_00156")
-                                        }
-
-                                        Control {
-                                            id: oneToOneBadge
-                                            implicitWidth: 24
-                                            implicitHeight: 24
-                                            padding: 5
-
-                                            background: Rectangle {
-                                                radius: 12
-                                                color: tileContainer.isOneToOne ?
-                                                    (oneToOneMouseAreaBtn.pressed ? "#4400f5d4" : (oneToOneMouseAreaBtn.containsMouse ? "#3300f5d4" : "#2200f5d4")) :
-                                                    (oneToOneMouseAreaBtn.pressed ? "#4a5560" : (oneToOneMouseAreaBtn.containsMouse ? "#3a4550" : "#cc121214"))
-                                                border.color: tileContainer.isOneToOne ?
-                                                    "#cc00f5d4" :
-                                                    ((oneToOneMouseAreaBtn.containsMouse || oneToOneMouseAreaBtn.pressed) ? "#cc8898a6" : "#802a3540")
-                                                border.width: 1
-                                            }
-
-                                            contentItem: Image {
-                                                sourceSize: Qt.size(32, 32)
-                                                fillMode: Image.PreserveAspectFit
-                                                source: (tileContainer.isOneToOne || oneToOneMouseAreaBtn.containsMouse) ?
-                                                    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='%2300f5d4' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='%2300f5d4' stroke='none'></circle></svg>" :
-                                                    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='%23ffffff' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='%23ffffff' stroke='none'></circle></svg>"
-                                            }
-
-                                            MouseArea {
-                                                id: oneToOneMouseAreaBtn
-                                                anchors.fill: parent
-                                                hoverEnabled: true
-                                                cursorShape: Qt.PointingHandCursor
-                                                onClicked: {
-                                                    tileContainer.isOneToOne = !tileContainer.isOneToOne;
-                                                }
-                                            }
-
-                                            ToolTip.delay: 500
-                                            ToolTip.timeout: 5000
-                                            ToolTip.visible: oneToOneMouseAreaBtn.containsMouse
-                                            ToolTip.text: tileContainer.isOneToOne ? qsTr("LNG_00155") : qsTr("LNG_00154")
-                                        }
-
-                                        Control {
-                                            id: zoomBadge
-                                            implicitWidth: 24
-                                            implicitHeight: 24
-                                            padding: 5
-
-                                            background: Rectangle {
-                                                radius: 12
-                                                color: tileContainer.isZoomed ?
-                                                    (zoomMouseAreaBtn.pressed ? "#44ff3333" : (zoomMouseAreaBtn.containsMouse ? "#33ff3333" : "#22121214")) :
-                                                    (tileContainer.isZoomSelectionMode ?
-                                                        (zoomMouseAreaBtn.pressed ? "#4400f5d4" : (zoomMouseAreaBtn.containsMouse ? "#3300f5d4" : "#2200f5d4")) :
-                                                        (zoomMouseAreaBtn.pressed ? "#4a5560" : (zoomMouseAreaBtn.containsMouse ? "#3a4550" : "#cc121214"))
-                                                    )
-                                                border.color: tileContainer.isZoomed ?
-                                                    (zoomMouseAreaBtn.containsMouse ? "#ccff3333" : "#80ff3333") :
-                                                    (tileContainer.isZoomSelectionMode ?
-                                                        "#cc00f5d4" :
-                                                        ((zoomMouseAreaBtn.containsMouse || zoomMouseAreaBtn.pressed) ? "#cc8898a6" : "#802a3540")
-                                                    )
-                                                border.width: 1
-                                            }
-
-                                            contentItem: Image {
-                                                sourceSize: Qt.size(32, 32)
-                                                fillMode: Image.PreserveAspectFit
-                                                source: tileContainer.isZoomed ?
-                                                    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff3333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
-                                                    ((tileContainer.isZoomSelectionMode || zoomMouseAreaBtn.containsMouse) ?
-                                                        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
-                                                        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>"
-                                                    )
-                                            }
-
-                                            MouseArea {
-                                                id: zoomMouseAreaBtn
-                                                anchors.fill: parent
-                                                hoverEnabled: true
-                                                cursorShape: Qt.PointingHandCursor
-                                                onClicked: {
-                                                    if (tileContainer.isZoomed) {
-                                                        tileContainer.isZoomed = false;
-                                                        tileContainer.zoomX = 0;
-                                                        tileContainer.zoomY = 0;
-                                                        tileContainer.zoomWidth = 1.0;
-                                                        tileContainer.zoomHeight = 1.0;
-                                                        tileContainer.isZoomSelectionMode = false;
-                                                    } else {
-                                                        tileContainer.isZoomSelectionMode = !tileContainer.isZoomSelectionMode;
+                                                    MouseArea {
+                                                        id: maxVolMouseArea
+                                                        anchors.fill: parent
+                                                        hoverEnabled: true
+                                                        cursorShape: Qt.PointingHandCursor
+                                                        onClicked: {
+                                                            tileContainer.userMuted = false;
+                                                            playerItem.volume = 1.0;
+                                                        }
                                                     }
+
+                                                    ToolTip.delay: 500
+                                                    ToolTip.timeout: 5000
+                                                    ToolTip.visible: maxVolMouseArea.containsMouse
+                                                    ToolTip.text: qsTr("LNG_00157")
                                                 }
                                             }
-
-                                            ToolTip.delay: 500
-                                            ToolTip.timeout: 5000
-                                            ToolTip.visible: zoomMouseAreaBtn.containsMouse
-                                            ToolTip.text: tileContainer.isZoomed ? qsTr("LNG_00153") : (tileContainer.isZoomSelectionMode ? qsTr("LNG_00152") : qsTr("LNG_00151"))
                                         }
 
-                                        Control {
-                                            id: fullScreenBadge
-                                            implicitWidth: 24
-                                            implicitHeight: 24
-                                            padding: 5
+                                        Rectangle {
+                                            id: archiveActionBarContainer
+                                            height: 28
+                                            width: archiveActionBarRow.implicitWidth + 2
+                                            radius: 6
+                                            color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBgColor) ? rootWindow.actionBarBgColor() : "#cc121214"
+                                            border.color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBorderColor) ? rootWindow.actionBarBorderColor() : "#992a3540"
+                                            border.width: 1
 
-                                            background: Rectangle {
-                                                radius: 12
-                                                color: tileContainer.fullScreen ?
-                                                    (fullScreenMouseAreaBtn.pressed ? "#4400f5d4" : (fullScreenMouseAreaBtn.containsMouse ? "#3300f5d4" : "#2200f5d4")) :
-                                                    (fullScreenMouseAreaBtn.pressed ? "#4a5560" : (fullScreenMouseAreaBtn.containsMouse ? "#3a4550" : "#cc121214"))
-                                                border.color: tileContainer.fullScreen ?
-                                                    "#cc00f5d4" :
-                                                    ((fullScreenMouseAreaBtn.containsMouse || fullScreenMouseAreaBtn.pressed) ? "#cc8898a6" : "#802a3540")
-                                                border.width: 1
-                                            }
+                                            Row {
+                                                id: archiveActionBarRow
+                                                anchors.centerIn: parent
+                                                spacing: 0
+                                                height: 26
 
-                                            contentItem: Image {
-                                                sourceSize: Qt.size(32, 32)
-                                                fillMode: Image.PreserveAspectFit
-                                                source: tileContainer.fullScreen ?
-                                                    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 14h6v6m10-6h-6v6M4 10h6V4m10 6h-6V4'></path></svg>" :
-                                                    (fullScreenMouseAreaBtn.containsMouse ?
-                                                        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3'></path></svg>" :
-                                                        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3'></path></svg>"
-                                                    )
-                                            }
+                                                Control {
+                                                    id: snapshotBadge
 
-                                            MouseArea {
-                                                id: fullScreenMouseAreaBtn
-                                                anchors.fill: parent
-                                                hoverEnabled: true
-                                                cursorShape: Qt.PointingHandCursor
-                                                onClicked: {
-                                                    selectedPlayerIndex = index;
-                                                    if (fullScreenPlayerIndex === index) {
-                                                        fullScreenPlayerIndex = -1;
-                                                    } else {
-                                                        fullScreenPlayerIndex = index;
+                                                    property bool isSavingSnapshot: false
+
+                                                    Timer {
+                                                        id: snapshotBadgeTimer
+                                                        interval: 1000
+                                                        onTriggered: snapshotBadge.isSavingSnapshot = false
                                                     }
+
+                                                    implicitWidth: 30
+                                                    implicitHeight: 26
+                                                    padding: 5
+
+                                                    background: Item {
+                                                        Rectangle {
+                                                            anchors.fill: parent
+                                                            anchors.margins: 1
+                                                            radius: 4
+                                                            color: (snapshotBadge.isSavingSnapshot || snapshotMouseAreaBtn.pressed) ? "#55ff7a00" :
+                                                                (snapshotMouseAreaBtn.containsMouse ? "#38ff7a00" : "transparent")
+                                                            Behavior on color { ColorAnimation { duration: 110 } }
+                                                        }
+                                                        Rectangle {
+                                                            visible: snapshotBadge.isSavingSnapshot
+                                                            anchors.left: parent.left
+                                                            anchors.right: parent.right
+                                                            anchors.bottom: parent.bottom
+                                                            anchors.leftMargin: 5
+                                                            anchors.rightMargin: 5
+                                                            anchors.bottomMargin: 1
+                                                            height: 2
+                                                            radius: 1
+                                                            color: "#ff7a00"
+                                                        }
+                                                    }
+
+                                                    contentItem: Image {
+                                                        sourceSize: Qt.size(32, 32)
+                                                        fillMode: Image.PreserveAspectFit
+                                                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
+                                                            ((snapshotBadge.isSavingSnapshot || snapshotMouseAreaBtn.pressed) ? "%23ff7a00" :
+                                                             (snapshotMouseAreaBtn.containsMouse ? "%23ff9f1c" : "%23e2e8f0")) +
+                                                            "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'></path><circle cx='12' cy='13' r='4'></circle></svg>"
+                                                    }
+
+                                                    MouseArea {
+                                                        id: snapshotMouseAreaBtn
+                                                        anchors.fill: parent
+                                                        hoverEnabled: true
+                                                        cursorShape: Qt.PointingHandCursor
+                                                        onClicked: {
+                                                            var d = new Date();
+                                                            var dateStr = Qt.formatDateTime(d, "yyyy-MM-dd_HH-mm-ss");
+                                                            var nativeWidth = playerItem.videoWidth > 0 ? playerItem.videoWidth : 1920;
+                                                            var nativeHeight = playerItem.videoHeight > 0 ? playerItem.videoHeight : 1080;
+
+                                                            var rawCamName = slotData ? (slotData.cameraName + "_CH" + slotData.channelId) : "Camera";
+                                                            rawCamName = rawCamName.replace(/\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/g, "");
+                                                            rawCamName = rawCamName.replace(/([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}/g, "");
+                                                            rawCamName = rawCamName.trim().replace(/^[_-\s]+|[_-\s]+$/g, "");
+                                                            var camName = rawCamName.replace(/ /g, "_").replace(/[^a-zA-Z0-9_\-\.]/g, "");
+
+                                                            var path = "";
+                                                            if (typeof rootWindow !== "undefined" && rootWindow.generalSettings && rootWindow.generalSettings.snapshotPath !== "") {
+                                                                path = Context.sanitizePlatformPath(rootWindow.generalSettings.snapshotPath, Context.defaultPicturesPath());
+                                                            } else {
+                                                                path = Context.defaultPicturesPath();
+                                                            }
+                                                            Context.mkpath(path);
+                                                            path = path + "/" + camName + "_ARCHIVE_" + dateStr + ".jpg";
+
+                                                            snapshotBadge.isSavingSnapshot = true;
+                                                            snapshotBadgeTimer.restart();
+
+                                                            var saved = playerItem.saveCurrentFrame(path);
+                                                            if (saved) {
+                                                                console.log("Saved full frame snapshot directly to", path);
+                                                                showSnapshotSaved(path);
+                                                            } else {
+                                                                console.log("Failed saving frame directly, falling back to grabToImage");
+                                                                playerItem.grabToImage(function(result) {
+                                                                    result.saveToFile(path);
+                                                                    console.log("Saved snapshot (viewport fallback) to", path);
+                                                                    showSnapshotSaved(path);
+                                                                }, Qt.size(nativeWidth, nativeHeight));
+                                                            }
+                                                        }
+                                                    }
+
+                                                    ToolTip.delay: 500
+                                                    ToolTip.timeout: 5000
+                                                    ToolTip.visible: snapshotMouseAreaBtn.containsMouse
+                                                    ToolTip.text: qsTr("LNG_00156")
+                                                }
+
+                                                Rectangle {
+                                                    width: 1
+                                                    height: 16
+                                                    anchors.verticalCenter: parent.verticalCenter
+                                                    color: "#408898a6"
+                                                }
+
+                                                Control {
+                                                    id: oneToOneBadge
+                                                    implicitWidth: 30
+                                                    implicitHeight: 26
+                                                    padding: 5
+
+                                                    background: Item {
+                                                        Rectangle {
+                                                            anchors.fill: parent
+                                                            anchors.margins: 1
+                                                            radius: 4
+                                                            color: tileContainer.isOneToOne ?
+                                                                ((oneToOneMouseAreaBtn.pressed || oneToOneMouseAreaBtn.containsMouse) ? "#55a855f7" : "#40a855f7") :
+                                                                (oneToOneMouseAreaBtn.pressed ? "#55a855f7" : (oneToOneMouseAreaBtn.containsMouse ? "#38a855f7" : "transparent"))
+                                                            Behavior on color { ColorAnimation { duration: 110 } }
+                                                        }
+                                                        Rectangle {
+                                                            visible: tileContainer.isOneToOne
+                                                            anchors.left: parent.left
+                                                            anchors.right: parent.right
+                                                            anchors.bottom: parent.bottom
+                                                            anchors.leftMargin: 5
+                                                            anchors.rightMargin: 5
+                                                            anchors.bottomMargin: 1
+                                                            height: 2
+                                                            radius: 1
+                                                            color: "#a855f7"
+                                                        }
+                                                    }
+
+                                                    contentItem: Image {
+                                                        sourceSize: Qt.size(32, 32)
+                                                        fillMode: Image.PreserveAspectFit
+                                                        source: (tileContainer.isOneToOne || oneToOneMouseAreaBtn.containsMouse || oneToOneMouseAreaBtn.pressed) ?
+                                                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c084fc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='%23c084fc' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='%23c084fc' stroke='none'></circle></svg>" :
+                                                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2e8f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='%23e2e8f0' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='%23e2e8f0' stroke='none'></circle></svg>"
+                                                    }
+
+                                                    MouseArea {
+                                                        id: oneToOneMouseAreaBtn
+                                                        anchors.fill: parent
+                                                        hoverEnabled: true
+                                                        cursorShape: Qt.PointingHandCursor
+                                                        onClicked: {
+                                                            tileContainer.isOneToOne = !tileContainer.isOneToOne;
+                                                        }
+                                                    }
+
+                                                    ToolTip.delay: 500
+                                                    ToolTip.timeout: 5000
+                                                    ToolTip.visible: oneToOneMouseAreaBtn.containsMouse
+                                                    ToolTip.text: tileContainer.isOneToOne ? qsTr("LNG_00155") : qsTr("LNG_00154")
+                                                }
+
+                                                Rectangle {
+                                                    width: 1
+                                                    height: 16
+                                                    anchors.verticalCenter: parent.verticalCenter
+                                                    color: "#408898a6"
+                                                }
+
+                                                Control {
+                                                    id: zoomBadge
+                                                    implicitWidth: 30
+                                                    implicitHeight: 26
+                                                    padding: 5
+
+                                                    background: Item {
+                                                        Rectangle {
+                                                            anchors.fill: parent
+                                                            anchors.margins: 1
+                                                            radius: 4
+                                                            color: tileContainer.isZoomed ?
+                                                                (zoomMouseAreaBtn.pressed ? "#70ef4444" : (zoomMouseAreaBtn.containsMouse ? "#55ef4444" : "#38ef4444")) :
+                                                                (tileContainer.isZoomSelectionMode ?
+                                                                    ((zoomMouseAreaBtn.pressed || zoomMouseAreaBtn.containsMouse) ? "#5500f5d4" : "#4000f5d4") :
+                                                                    (zoomMouseAreaBtn.pressed ? "#5500f5d4" : (zoomMouseAreaBtn.containsMouse ? "#3800f5d4" : "transparent"))
+                                                                )
+                                                            Behavior on color { ColorAnimation { duration: 110 } }
+                                                        }
+                                                        Rectangle {
+                                                            visible: tileContainer.isZoomed || tileContainer.isZoomSelectionMode
+                                                            anchors.left: parent.left
+                                                            anchors.right: parent.right
+                                                            anchors.bottom: parent.bottom
+                                                            anchors.leftMargin: 5
+                                                            anchors.rightMargin: 5
+                                                            anchors.bottomMargin: 1
+                                                            height: 2
+                                                            radius: 1
+                                                            color: tileContainer.isZoomed ? "#ef4444" : "#00f5d4"
+                                                        }
+                                                    }
+
+                                                    contentItem: Image {
+                                                        sourceSize: Qt.size(32, 32)
+                                                        fillMode: Image.PreserveAspectFit
+                                                        source: tileContainer.isZoomed ?
+                                                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4d4d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
+                                                            ((tileContainer.isZoomSelectionMode || zoomMouseAreaBtn.containsMouse || zoomMouseAreaBtn.pressed) ?
+                                                                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
+                                                                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2e8f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>"
+                                                            )
+                                                    }
+
+                                                    MouseArea {
+                                                        id: zoomMouseAreaBtn
+                                                        anchors.fill: parent
+                                                        hoverEnabled: true
+                                                        cursorShape: Qt.PointingHandCursor
+                                                        onClicked: {
+                                                            if (tileContainer.isZoomed) {
+                                                                tileContainer.isZoomed = false;
+                                                                tileContainer.zoomX = 0;
+                                                                tileContainer.zoomY = 0;
+                                                                tileContainer.zoomWidth = 1.0;
+                                                                tileContainer.zoomHeight = 1.0;
+                                                                tileContainer.isZoomSelectionMode = false;
+                                                            } else {
+                                                                tileContainer.isZoomSelectionMode = !tileContainer.isZoomSelectionMode;
+                                                            }
+                                                        }
+                                                    }
+
+                                                    ToolTip.delay: 500
+                                                    ToolTip.timeout: 5000
+                                                    ToolTip.visible: zoomMouseAreaBtn.containsMouse
+                                                    ToolTip.text: tileContainer.isZoomed ? qsTr("LNG_00153") : (tileContainer.isZoomSelectionMode ? qsTr("LNG_00152") : qsTr("LNG_00151"))
+                                                }
+
+                                                Rectangle {
+                                                    width: 1
+                                                    height: 16
+                                                    anchors.verticalCenter: parent.verticalCenter
+                                                    color: "#408898a6"
+                                                }
+
+                                                Control {
+                                                    id: fullScreenBadge
+                                                    implicitWidth: 30
+                                                    implicitHeight: 26
+                                                    padding: 5
+
+                                                    background: Item {
+                                                        Rectangle {
+                                                            anchors.fill: parent
+                                                            anchors.margins: 1
+                                                            radius: 4
+                                                            color: tileContainer.fullScreen ?
+                                                                ((fullScreenMouseAreaBtn.pressed || fullScreenMouseAreaBtn.containsMouse) ? "#5500f5d4" : "#4000f5d4") :
+                                                                (fullScreenMouseAreaBtn.pressed ? "#5500f5d4" : (fullScreenMouseAreaBtn.containsMouse ? "#3800f5d4" : "transparent"))
+                                                            Behavior on color { ColorAnimation { duration: 110 } }
+                                                        }
+                                                        Rectangle {
+                                                            visible: tileContainer.fullScreen
+                                                            anchors.left: parent.left
+                                                            anchors.right: parent.right
+                                                            anchors.bottom: parent.bottom
+                                                            anchors.leftMargin: 5
+                                                            anchors.rightMargin: 5
+                                                            anchors.bottomMargin: 1
+                                                            height: 2
+                                                            radius: 1
+                                                            color: "#00f5d4"
+                                                        }
+                                                    }
+
+                                                    contentItem: Image {
+                                                        sourceSize: Qt.size(32, 32)
+                                                        fillMode: Image.PreserveAspectFit
+                                                        source: tileContainer.fullScreen ?
+                                                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 14h6v6m10-6h-6v6M4 10h6V4m10 6h-6V4'></path></svg>" :
+                                                            ((fullScreenMouseAreaBtn.containsMouse || fullScreenMouseAreaBtn.pressed) ?
+                                                                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3'></path></svg>" :
+                                                                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2e8f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3'></path></svg>"
+                                                            )
+                                                    }
+
+                                                    MouseArea {
+                                                        id: fullScreenMouseAreaBtn
+                                                        anchors.fill: parent
+                                                        hoverEnabled: true
+                                                        cursorShape: Qt.PointingHandCursor
+                                                        onClicked: {
+                                                            selectedPlayerIndex = index;
+                                                            if (fullScreenPlayerIndex === index) {
+                                                                fullScreenPlayerIndex = -1;
+                                                            } else {
+                                                                fullScreenPlayerIndex = index;
+                                                            }
+                                                        }
+                                                    }
+
+                                                    ToolTip.delay: 500
+                                                    ToolTip.timeout: 5000
+                                                    ToolTip.visible: fullScreenMouseAreaBtn.containsMouse
+                                                    ToolTip.text: tileContainer.fullScreen ? qsTr("LNG_00150") : qsTr("LNG_00149")
+                                                }
+
+                                                Rectangle {
+                                                    width: 1
+                                                    height: 16
+                                                    anchors.verticalCenter: parent.verticalCenter
+                                                    color: "#408898a6"
+                                                }
+
+                                                Control {
+                                                    id: closeViewportBadge
+                                                    implicitWidth: 30
+                                                    implicitHeight: 26
+                                                    padding: 5
+
+                                                    background: Item {
+                                                        Rectangle {
+                                                            anchors.fill: parent
+                                                            anchors.margins: 1
+                                                            radius: 4
+                                                            color: closeViewportMouseAreaBtn.pressed ? "#66ef4444" : (closeViewportMouseAreaBtn.containsMouse ? "#44ef4444" : "transparent")
+                                                            Behavior on color { ColorAnimation { duration: 110 } }
+                                                        }
+                                                    }
+
+                                                    contentItem: Image {
+                                                        sourceSize: Qt.size(32, 32)
+                                                        fillMode: Image.PreserveAspectFit
+                                                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
+                                                            ((closeViewportMouseAreaBtn.containsMouse || closeViewportMouseAreaBtn.pressed) ? "%23ff4d4d" : "%23e2e8f0") +
+                                                            "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='6' x2='6' y2='18'></line><line x1='6' y1='6' x2='18' y2='18'></line></svg>"
+                                                    }
+
+                                                    MouseArea {
+                                                        id: closeViewportMouseAreaBtn
+                                                        anchors.fill: parent
+                                                        hoverEnabled: true
+                                                        cursorShape: Qt.PointingHandCursor
+                                                        onClicked: {
+                                                            removeCameraFromGrid(index);
+                                                        }
+                                                    }
+
+                                                    ToolTip.delay: 500
+                                                    ToolTip.timeout: 5000
+                                                    ToolTip.visible: closeViewportMouseAreaBtn.containsMouse
+                                                    ToolTip.text: qsTr("LNG_00148")
                                                 }
                                             }
-
-                                            ToolTip.delay: 500
-                                            ToolTip.timeout: 5000
-                                            ToolTip.visible: fullScreenMouseAreaBtn.containsMouse
-                                            ToolTip.text: tileContainer.fullScreen ? qsTr("LNG_00150") : qsTr("LNG_00149")
-                                        }
-
-                                        Control {
-                                            id: closeViewportBadge
-                                            implicitWidth: 24
-                                            implicitHeight: 24
-                                            padding: 5
-
-                                            background: Rectangle {
-                                                radius: 12
-                                                color: closeViewportMouseAreaBtn.pressed ? "#44ff3333" : (closeViewportMouseAreaBtn.containsMouse ? "#ccff3333" : "#cc121214")
-                                                border.color: closeViewportMouseAreaBtn.containsMouse ? "#ff3333" : "#802a3540"
-                                                border.width: 1
-                                            }
-
-                                            contentItem: Image {
-                                                sourceSize: Qt.size(32, 32)
-                                                fillMode: Image.PreserveAspectFit
-                                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='6' x2='6' y2='18'></line><line x1='6' y1='6' x2='18' y2='18'></line></svg>"
-                                            }
-
-                                            MouseArea {
-                                                id: closeViewportMouseAreaBtn
-                                                anchors.fill: parent
-                                                hoverEnabled: true
-                                                cursorShape: Qt.PointingHandCursor
-                                                onClicked: {
-                                                    removeCameraFromGrid(index);
-                                                }
-                                            }
-
-                                            ToolTip.delay: 500
-                                            ToolTip.timeout: 5000
-                                            ToolTip.visible: closeViewportMouseAreaBtn.containsMouse
-                                            ToolTip.text: qsTr("LNG_00148")
                                         }
                                     }
                                 }

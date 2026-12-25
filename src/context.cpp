@@ -22,10 +22,16 @@
 #include <QPen>
 #include <QFontMetrics>
 #include <QPolygonF>
+#include <QPointer>
 #include <QQuickItem>
 #include <QQuickWindow>
 #include "context.h"
 #include "demomode.h"
+// After Qt headers: qmlavhwoutput.h pulls in X11 headers on Linux.
+#include "qmlavhwoutput.h"
+#ifdef Bool
+#undef Bool
+#endif
 
 Context::Context(QObject *parent) : QObject(parent)
 {
@@ -198,6 +204,7 @@ void Context::init()
 
     // Ensure the config file exists so we can watch it
     QString configPath = m_config->fileName();
+    QmlAVHWDevice::setSharedScope(configPath, m_isAuxiliary ? m_auxiliaryId : 0);
     QFile file(configPath);
     if (!file.exists()) {
         QFileInfo fileInfo(configPath);
@@ -288,6 +295,29 @@ void Context::startAuxiliaryProcess()
     process->start(exePath, arguments);
 }
 
+void Context::reportActiveLayout(int layoutIndex, const QString &layoutName, bool fullScreen) const
+{
+    QmlAVHWDevice::updateWindowLayout(layoutIndex, layoutName, fullScreen);
+}
+
+QVariantList Context::activeWindows() const
+{
+    return QmlAVHWDevice::activeWindows();
+}
+
+static bool s_restartRequested = false;
+
+void Context::restartApplication() const
+{
+    s_restartRequested = true;
+    QCoreApplication::quit();
+}
+
+bool Context::restartRequested()
+{
+    return s_restartRequested;
+}
+
 void Context::scheduleConfigFileChanged(const QString &configPath)
 {
     if (m_watcher && !configPath.isEmpty()) {
@@ -360,6 +390,11 @@ QVariant Context::readSetting(const QString &category, const QString &key, const
         return val.toInt();
     } else if (defaultValue.type() == QVariant::Double) {
         return val.toDouble();
+    } else if (defaultValue.type() == QVariant::String) {
+        if (val.type() == QVariant::StringList) {
+            return val.toStringList().join(QStringLiteral(", "));
+        }
+        return val.toString();
     }
     return val;
 }
@@ -465,6 +500,9 @@ void Context::setLanguage(const QString &lang)
     if (normalizedLang.isEmpty()) {
         normalizedLang = QStringLiteral("system");
     }
+    if (m_language == normalizedLang && (m_translator || m_fallbackTranslator)) {
+        return;
+    }
     m_language = normalizedLang;
 
     installLanguageTranslators(getTransFileForLang(normalizedLang));
@@ -472,10 +510,16 @@ void Context::setLanguage(const QString &lang)
     QSettings settings(m_config ? m_config->fileName() : QSettings().fileName(), QSettings::IniFormat);
     settings.setValue("language", normalizedLang);
 
-    if (m_engine) {
-        m_engine->retranslate();
-    }
-    emit languageChanged();
+    QPointer<QQmlEngine> enginePtr(m_engine);
+    QPointer<Context> selfPtr(this);
+    QTimer::singleShot(60, QCoreApplication::instance(), [enginePtr, selfPtr]() {
+        if (enginePtr) {
+            enginePtr->retranslate();
+        }
+        if (selfPtr) {
+            emit selfPtr->languageChanged();
+        }
+    });
 }
 
 QString Context::getLanguage() const

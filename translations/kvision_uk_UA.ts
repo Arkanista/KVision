@@ -27,7 +27,122 @@
             <source>LNG_00001</source>
             <translation>ЗАКРИТИ</translation>
         </message>
-    </context>
+        <message>
+            <source>LNG_00889</source>
+            <translation>Декодування та якість</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>Пульт дистанційного керування</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Максимальна кількість одночасних слотів GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>Жорстке обмеження одночасних апаратних декодерів у всіх вікнах перегляду (навіть на макетах Force GPU). Збільште це значення (наприклад, 25), якщо ваш графічний процесор має достатньо відеопам’яті.</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>Безпека протоколу та TLS</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS (SSL/TLS — рекомендовано)</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP (незашифрований, лише локальна мережа)</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>Автентифікація та мережа</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>Сертифікат SHA-256: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>Відновити самопідписаний сертифікат</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>Спеціальний сертифікат (.crt / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>Спеціальний закритий ключ (.key / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>Залиште пустим, щоб використовувати автоматично згенерований самопідписаний сертифікат. Під час першого відвідування ваш браузер попросить довіряти йому.</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>TLS / OpenSSL недоступні в цій системі. Перейдіть на HTTP або встановіть OpenSSL.</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>Копіювати URL</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>Скопійовано!</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>Віддалене керування доступне лише у головному вікні KVision (не у допоміжних вікнах).</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>АКТИВНИЙ</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>ВИМКНЕНО</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>Сертифікат успішно відновлено.</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>Показати / приховати пароль</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>Залиште порожнім для замовчування (Arkanista/KVision)</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>Додаткові користувацькі шляхи сертифіката TLS</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>Всього</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Додаткове апаратне (GPU) декодування відео з глобальним макетом (за замовчуванням/GPU/CPU) і допоміжними елементами керування вікнами, спільними обмеженнями для одночасних слотів GPU, автоматичним резервним копіюванням CPU, детальними значками декодування та дворядковими діаграмами використання CPU, GPU та VRAM (загальна система проти KVision) із вбудованою підтримкою GPU (Intel i915/xe, AMD APU, спільна пам’ять GPU Windows).</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Глобальний перемикач якості прямого ефіру (Авто/Головна/Допоміжна) для всіх камер, установлених у автоматичний режим.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Вбудований HTTPS LAN Web Remote Control (вимкнено за замовчуванням) з окремими розділами для головного вікна та кожного допоміжного вікна, віконним повноекранним режимом і попереднім переглядом сітки в режимі реального часу із захопленням кадру на вимогу, елементами керування декодуванням для кожного макета, діаграмами системної статистики, прапорцями накладання/контекстного меню та експортом/імпортом конфігурації.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Спеціальні вкладки «Декодування та якість» і «Дистанційне керування» в налаштуваннях, а також опція захищеного спеціального каналу оновлення.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Виправлено зависання/збій інтерфейсу користувача робочого столу під час зміни мови, конфлікт одиничного примірника віддаленого перезапуску, зчитування статистики /proc/&lt;pid&gt;/fdinfo вбудованого графічного процесора, іменування макета NVR за замовчуванням на веб-панелі та в інструментах макета та сітки, перенесення версій бічної панелі налаштувань і збереження розміру вікна між повноекранним переходом/розгортанням.</translation>
+        </message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>
@@ -150,7 +265,15 @@
             <source>LNG_00004</source>
             <translation>НІ</translation>
         </message>
-    <message><source>LNG_00588</source><translation>Параметри блокування сітки</translation></message><message><source>LNG_00589</source><translation>Розблокувати параметри сітки</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>Параметри блокування сітки</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>Розблокувати параметри сітки</translation>
+        </message>
+    </context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -575,7 +698,39 @@
             <source>LNG_00021</source>
             <translation>Завантажити</translation>
         </message>
-    <message><source>LNG_00727</source><translation>Експортувати вибрані канали у файли MP4</translation></message><message><source>LNG_00728</source><translation>Діапазон часу експорту</translation></message><message><source>LNG_00729</source><translation>Тривалість:</translation></message><message><source>LNG_00730</source><translation>Камери та вихідні файли</translation></message><message><source>LNG_00731</source><translation>Вибрати все</translation></message><message><source>LNG_00732</source><translation>Зняти вибір</translation></message><message><source>LNG_00733</source><translation>Вибрано: %1 / %2</translation></message><message><source>LNG_00734</source><translation>Виберіть принаймні одну камеру, щоб почати завантаження</translation></message></context>
+        <message>
+            <source>LNG_00727</source>
+            <translation>Експортувати вибрані канали у файли MP4</translation>
+        </message>
+        <message>
+            <source>LNG_00728</source>
+            <translation>Діапазон часу експорту</translation>
+        </message>
+        <message>
+            <source>LNG_00729</source>
+            <translation>Тривалість:</translation>
+        </message>
+        <message>
+            <source>LNG_00730</source>
+            <translation>Камери та вихідні файли</translation>
+        </message>
+        <message>
+            <source>LNG_00731</source>
+            <translation>Вибрати все</translation>
+        </message>
+        <message>
+            <source>LNG_00732</source>
+            <translation>Зняти вибір</translation>
+        </message>
+        <message>
+            <source>LNG_00733</source>
+            <translation>Вибрано: %1 / %2</translation>
+        </message>
+        <message>
+            <source>LNG_00734</source>
+            <translation>Виберіть принаймні одну камеру, щоб почати завантаження</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionDownloader</name>
         <message>
@@ -720,7 +875,15 @@
             <source>LNG_00489</source>
             <translation>Помилка перетворення частини %1 на MP4: %2</translation>
         </message>
-    <message><source>LNG_00815</source><translation>Завантаження та дешифрування сегмента %1/%2...</translation></message><message><source>LNG_00816</source><translation>Не вдалося декодувати зашифрований потік (перевірте ключ потоку)</translation></message></context>
+        <message>
+            <source>LNG_00815</source>
+            <translation>Завантаження та дешифрування сегмента %1/%2...</translation>
+        </message>
+        <message>
+            <source>LNG_00816</source>
+            <translation>Не вдалося декодувати зашифрований потік (перевірте ключ потоку)</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionManager</name>
         <message>
@@ -897,7 +1060,103 @@
             <source>LNG_00058</source>
             <translation>зберегти</translation>
         </message>
-    <message><source>LNG_00644</source><translation>Додати всі канали до активного макета</translation></message><message><source>LNG_00645</source><translation>Додати вибрані канали до активного макета</translation></message><message><source>LNG_00647</source><translation>Виберіть камеру</translation></message><message><source>LNG_00648</source><translation>До активного макета додано %1 камери</translation></message><message><source>LNG_00760</source><translation>Вимкнути канал (сховати в архіві та пошуку)</translation></message><message><source>LNG_00761</source><translation>Увімкнути канал (показати в архіві та пошуку)</translation></message><message><source>LNG_00762</source><translation>ВИМКНЕНО</translation></message><message><source>LNG_00763</source><translation>Вимкнути вибрані канали</translation></message><message><source>LNG_00764</source><translation>Увімкнути вибрані канали</translation></message><message><source>LNG_00765</source><translation>Показати відключені канали</translation></message><message><source>LNG_00766</source><translation>IP: %1 | Порт: %2 | %3/%4 активних каналів</translation></message><message><source>LNG_00767</source><translation>Виберіть/скасуйте вибір усіх видимих ​​каналів</translation></message><message><source>LNG_00774</source><translation>PTZ вимкнено для цього рекордера (натисніть, щоб увімкнути)</translation></message><message><source>LNG_00775</source><translation>PTZ увімкнено для цієї камери (натисніть, щоб вимкнути)</translation></message><message><source>LNG_00776</source><translation>PTZ вимкнено для цієї камери (натисніть, щоб увімкнути)</translation></message><message><source>LNG_00786</source><translation>Заливка (обрізка)</translation></message><message><source>LNG_00787</source><translation>Fit (бари)</translation></message><message><source>LNG_00788</source><translation>Розтягнути</translation></message><message><source>LNG_00801</source><translation>Відповідність відео: глобальне (клацніть, щоб змінити)</translation></message><message><source>LNG_00802</source><translation>Підгонка відео: заливка (клацніть, щоб змінити)</translation></message><message><source>LNG_00803</source><translation>Підгонка відео: Fit (клацніть, щоб змінити)</translation></message><message><source>LNG_00804</source><translation>Підгонка відео: розтягнути (клацніть, щоб змінити)</translation></message><message><source>LNG_00805</source><translation>Установити відповідність відео для вибраних камер</translation></message><message><source>LNG_00806</source><translation>Глобальний (за замовчуванням)</translation></message></context>
+        <message>
+            <source>LNG_00644</source>
+            <translation>Додати всі канали до активного макета</translation>
+        </message>
+        <message>
+            <source>LNG_00645</source>
+            <translation>Додати вибрані канали до активного макета</translation>
+        </message>
+        <message>
+            <source>LNG_00647</source>
+            <translation>Виберіть камеру</translation>
+        </message>
+        <message>
+            <source>LNG_00648</source>
+            <translation>До активного макета додано %1 камери</translation>
+        </message>
+        <message>
+            <source>LNG_00760</source>
+            <translation>Вимкнути канал (сховати в архіві та пошуку)</translation>
+        </message>
+        <message>
+            <source>LNG_00761</source>
+            <translation>Увімкнути канал (показати в архіві та пошуку)</translation>
+        </message>
+        <message>
+            <source>LNG_00762</source>
+            <translation>ВИМКНЕНО</translation>
+        </message>
+        <message>
+            <source>LNG_00763</source>
+            <translation>Вимкнути вибрані канали</translation>
+        </message>
+        <message>
+            <source>LNG_00764</source>
+            <translation>Увімкнути вибрані канали</translation>
+        </message>
+        <message>
+            <source>LNG_00765</source>
+            <translation>Показати відключені канали</translation>
+        </message>
+        <message>
+            <source>LNG_00766</source>
+            <translation>IP: %1 | Порт: %2 | %3/%4 активних каналів</translation>
+        </message>
+        <message>
+            <source>LNG_00767</source>
+            <translation>Виберіть/скасуйте вибір усіх видимих ​​каналів</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>PTZ вимкнено для цього рекордера (натисніть, щоб увімкнути)</translation>
+        </message>
+        <message>
+            <source>LNG_00775</source>
+            <translation>PTZ увімкнено для цієї камери (натисніть, щоб вимкнути)</translation>
+        </message>
+        <message>
+            <source>LNG_00776</source>
+            <translation>PTZ вимкнено для цієї камери (натисніть, щоб увімкнути)</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Заливка (обрізка)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (бари)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Розтягнути</translation>
+        </message>
+        <message>
+            <source>LNG_00801</source>
+            <translation>Відповідність відео: глобальне (клацніть, щоб змінити)</translation>
+        </message>
+        <message>
+            <source>LNG_00802</source>
+            <translation>Підгонка відео: заливка (клацніть, щоб змінити)</translation>
+        </message>
+        <message>
+            <source>LNG_00803</source>
+            <translation>Підгонка відео: Fit (клацніть, щоб змінити)</translation>
+        </message>
+        <message>
+            <source>LNG_00804</source>
+            <translation>Підгонка відео: розтягнути (клацніть, щоб змінити)</translation>
+        </message>
+        <message>
+            <source>LNG_00805</source>
+            <translation>Установити відповідність відео для вибраних камер</translation>
+        </message>
+        <message>
+            <source>LNG_00806</source>
+            <translation>Глобальний (за замовчуванням)</translation>
+        </message>
+    </context>
     <context>
         <name>NvrSettingsPanel</name>
         <message>
@@ -1124,7 +1383,107 @@
             <source>LNG_00534</source>
             <translation>Порт RTSP (554)</translation>
         </message>
-    <message><source>LNG_00569</source><translation>Віддалений реєстратор (WAN / NAT)</translation></message><message><source>LNG_00570</source><translation>Оптимізує передавання через Інтернет/NAT: збільшує буфери аналізу й тайм-аути FFmpeg, примусово вмикає TCP, використовує додатковий потік (Sub) у сітці з перемиканням на основний (Main) при збільшенні (якщо Sub не задано вручну), каскадно запускає камери та пропускає недоступні порти HTTP.</translation></message><message><source>LNG_00571</source><translation>Перевірити порти</translation></message><message><source>LNG_00572</source><translation>Перевірка портів...</translation></message><message><source>LNG_00573</source><translation>Введіть IP-адресу реєстратора для перевірки портів.</translation></message><message><source>LNG_00574</source><translation>Відкритий (%1 мс) — вхід, стан та архів</translation></message><message><source>LNG_00575</source><translation>Недоступний — потрібен для входу SDK та архіву</translation></message><message><source>LNG_00576</source><translation>Відкритий (%1 мс) — перегляд наживо (Live View)</translation></message><message><source>LNG_00577</source><translation>Недоступний — ОБОВ'ЯЗКОВИЙ для перегляду наживо (перенаправте порт на роутері!)</translation></message><message><source>LNG_00578</source><translation>Відкритий (%1 мс) — швидке виявлення ISAPI</translation></message><message><source>LNG_00579</source><translation>Недоступний — необов'язковий, якщо порт SDK відкритий</translation></message><message><source>LNG_00580</source><translation>Камери знайдено через SDK, але порт RTSP (%1) недоступний — для перегляду наживо потрібно перенаправити порт RTSP!</translation></message><message><source>LNG_00632</source><translation>Зберегти зміни</translation></message><message><source>LNG_00646</source><translation>Мініатюри: %1/%2 (%3%)</translation></message><message><source>LNG_00773</source><translation>PTZ увімкнено (клацніть, щоб вимкнути PTZ для цього рекордера)</translation></message><message><source>LNG_00774</source><translation>PTZ вимкнено для цього рекордера (натисніть, щоб увімкнути)</translation></message><message><source>LNG_00782</source><translation>Макет NVR уже існує</translation></message><message><source>LNG_00783</source><translation>Відновити макет NVR</translation></message><message><source>LNG_00784</source><translation>Немає активних камер для створення макета NVR</translation></message><message><source>LNG_00795</source><translation>Ключ потоку (необов'язково)</translation></message><message><source>LNG_00796</source><translation>Код підтвердження (якщо шифрування потоку ввімкнено)</translation></message><message><source>LNG_00797</source><translation>Код перевірки Hik-Connect з урахуванням регістру для записувачів із увімкненим шифруванням потоку. Залиште порожнім для незашифрованих записувачів (використовує RTSP із прискоренням GPU).</translation></message><message><source>LNG_00800</source><translation>Показати/сховати ключ потоку</translation></message><message><source>LNG_00807</source><translation>Коли встановлено ключ потоку, Live View, відтворення, мініатюри та завантаження використовують Hikvision SDK (PlayM4) замість RTSP/FFmpeg. Відео розшифровується та декодується на ЦП без апаратного прискорення GPU (більше використання ЦП у великих мережах), а зашифровані завантаження повторно кодуються в MP4 на льоту. Залиште поле порожнім, якщо на диктофоні не ввімкнено шифрування потоку.</translation></message><message><source>LNG_00826</source><translation>БЕТА-ФУНКЦІЯ — може не працювати належним чином або не працювати взагалі.</translation></message></context>
+        <message>
+            <source>LNG_00569</source>
+            <translation>Віддалений реєстратор (WAN / NAT)</translation>
+        </message>
+        <message>
+            <source>LNG_00570</source>
+            <translation>Оптимізує передавання через Інтернет/NAT: збільшує буфери аналізу й тайм-аути FFmpeg, примусово вмикає TCP, використовує додатковий потік (Sub) у сітці з перемиканням на основний (Main) при збільшенні (якщо Sub не задано вручну), каскадно запускає камери та пропускає недоступні порти HTTP.</translation>
+        </message>
+        <message>
+            <source>LNG_00571</source>
+            <translation>Перевірити порти</translation>
+        </message>
+        <message>
+            <source>LNG_00572</source>
+            <translation>Перевірка портів...</translation>
+        </message>
+        <message>
+            <source>LNG_00573</source>
+            <translation>Введіть IP-адресу реєстратора для перевірки портів.</translation>
+        </message>
+        <message>
+            <source>LNG_00574</source>
+            <translation>Відкритий (%1 мс) — вхід, стан та архів</translation>
+        </message>
+        <message>
+            <source>LNG_00575</source>
+            <translation>Недоступний — потрібен для входу SDK та архіву</translation>
+        </message>
+        <message>
+            <source>LNG_00576</source>
+            <translation>Відкритий (%1 мс) — перегляд наживо (Live View)</translation>
+        </message>
+        <message>
+            <source>LNG_00577</source>
+            <translation>Недоступний — ОБОВ'ЯЗКОВИЙ для перегляду наживо (перенаправте порт на роутері!)</translation>
+        </message>
+        <message>
+            <source>LNG_00578</source>
+            <translation>Відкритий (%1 мс) — швидке виявлення ISAPI</translation>
+        </message>
+        <message>
+            <source>LNG_00579</source>
+            <translation>Недоступний — необов'язковий, якщо порт SDK відкритий</translation>
+        </message>
+        <message>
+            <source>LNG_00580</source>
+            <translation>Камери знайдено через SDK, але порт RTSP (%1) недоступний — для перегляду наживо потрібно перенаправити порт RTSP!</translation>
+        </message>
+        <message>
+            <source>LNG_00632</source>
+            <translation>Зберегти зміни</translation>
+        </message>
+        <message>
+            <source>LNG_00646</source>
+            <translation>Мініатюри: %1/%2 (%3%)</translation>
+        </message>
+        <message>
+            <source>LNG_00773</source>
+            <translation>PTZ увімкнено (клацніть, щоб вимкнути PTZ для цього рекордера)</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>PTZ вимкнено для цього рекордера (натисніть, щоб увімкнути)</translation>
+        </message>
+        <message>
+            <source>LNG_00782</source>
+            <translation>Макет NVR уже існує</translation>
+        </message>
+        <message>
+            <source>LNG_00783</source>
+            <translation>Відновити макет NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00784</source>
+            <translation>Немає активних камер для створення макета NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00795</source>
+            <translation>Ключ потоку (необов'язково)</translation>
+        </message>
+        <message>
+            <source>LNG_00796</source>
+            <translation>Код підтвердження (якщо шифрування потоку ввімкнено)</translation>
+        </message>
+        <message>
+            <source>LNG_00797</source>
+            <translation>Код перевірки Hik-Connect з урахуванням регістру для записувачів із увімкненим шифруванням потоку. Залиште порожнім для незашифрованих записувачів (використовує RTSP із прискоренням GPU).</translation>
+        </message>
+        <message>
+            <source>LNG_00800</source>
+            <translation>Показати/сховати ключ потоку</translation>
+        </message>
+        <message>
+            <source>LNG_00807</source>
+            <translation>Коли встановлено ключ потоку, Live View, відтворення, мініатюри та завантаження використовують Hikvision SDK (PlayM4) замість RTSP/FFmpeg. Відео розшифровується та декодується на ЦП без апаратного прискорення GPU (більше використання ЦП у великих мережах), а зашифровані завантаження повторно кодуються в MP4 на льоту. Залиште поле порожнім, якщо на диктофоні не ввімкнено шифрування потоку.</translation>
+        </message>
+        <message>
+            <source>LNG_00826</source>
+            <translation>БЕТА-ФУНКЦІЯ — може не працювати належним чином або не працювати взагалі.</translation>
+        </message>
+    </context>
     <context>
         <name>NvrStatusDialog</name>
         <message>
@@ -1957,7 +2316,35 @@
             <source>LNG_00111</source>
             <translation>Відкрити папку зі знімками</translation>
         </message>
-    <message><source>LNG_00068</source><translation>Призначити активному вікну перегляду</translation></message><message><source>LNG_00725</source><translation>Необхідно ввійти в SDK для запису — неможливо завантажити інформацію про запис.</translation></message><message><source>LNG_00736</source><translation>Приховати виявлення руху на часовій шкалі</translation></message><message><source>LNG_00737</source><translation>Показати виявлення руху на часовій шкалі</translation></message><message><source>LNG_00738</source><translation>Детектор руху активний</translation></message><message><source>LNG_00739</source><translation>Зберігання запису: %1</translation></message><message><source>LNG_00751</source><translation>Перейдіть до часу (ГГ:хв), натисніть Enter</translation></message></context>
+        <message>
+            <source>LNG_00068</source>
+            <translation>Призначити активному вікну перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>Необхідно ввійти в SDK для запису — неможливо завантажити інформацію про запис.</translation>
+        </message>
+        <message>
+            <source>LNG_00736</source>
+            <translation>Приховати виявлення руху на часовій шкалі</translation>
+        </message>
+        <message>
+            <source>LNG_00737</source>
+            <translation>Показати виявлення руху на часовій шкалі</translation>
+        </message>
+        <message>
+            <source>LNG_00738</source>
+            <translation>Детектор руху активний</translation>
+        </message>
+        <message>
+            <source>LNG_00739</source>
+            <translation>Зберігання запису: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00751</source>
+            <translation>Перейдіть до часу (ГГ:хв), натисніть Enter</translation>
+        </message>
+    </context>
     <context>
         <name>Player</name>
         <message>
@@ -2144,7 +2531,43 @@
             <source>LNG_00187</source>
             <translation>Закрити перегляд назад</translation>
         </message>
-    <message><source>LNG_00581</source><translation>Порт RTSP (%1) недоступний</translation></message><message><source>LNG_00754</source><translation>Live view призупинено (архів відкрито)</translation></message><message><source>LNG_00771</source><translation>Керування PTZ (клавіші зі стрілками переміщують камеру на весь екран)</translation></message><message><source>LNG_00772</source><translation>Швидкість PTZ (клацніть: швидше, клацніть правою кнопкою миші: повільніше)</translation></message><message><source>LNG_00100</source><translation>Закрити</translation></message><message><source>LNG_00798</source><translation>Розшифроване відео не отримано — перевірте ключ потоку</translation></message><message><source>LNG_00799</source><translation>Підключення до прямої трансляції...</translation></message><message><source>LNG_00725</source><translation>Необхідно ввійти в SDK для запису — неможливо завантажити інформацію про запис.</translation></message></context>
+        <message>
+            <source>LNG_00581</source>
+            <translation>Порт RTSP (%1) недоступний</translation>
+        </message>
+        <message>
+            <source>LNG_00754</source>
+            <translation>Live view призупинено (архів відкрито)</translation>
+        </message>
+        <message>
+            <source>LNG_00771</source>
+            <translation>Керування PTZ (клавіші зі стрілками переміщують камеру на весь екран)</translation>
+        </message>
+        <message>
+            <source>LNG_00772</source>
+            <translation>Швидкість PTZ (клацніть: швидше, клацніть правою кнопкою миші: повільніше)</translation>
+        </message>
+        <message>
+            <source>LNG_00100</source>
+            <translation>Закрити</translation>
+        </message>
+        <message>
+            <source>LNG_00798</source>
+            <translation>Розшифроване відео не отримано — перевірте ключ потоку</translation>
+        </message>
+        <message>
+            <source>LNG_00799</source>
+            <translation>Підключення до прямої трансляції...</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>Необхідно ввійти в SDK для запису — неможливо завантажити інформацію про запис.</translation>
+        </message>
+        <message>
+            <source>LNG_00888</source>
+            <translation>(Прибл. текс.)</translation>
+        </message>
+    </context>
     <context>
         <name>RootWindow</name>
         <message>
@@ -2427,7 +2850,307 @@
             <source>LNG_00201</source>
             <translation>Завантаження нового вікна...</translation>
         </message>
-    <message><source>LNG_00588</source><translation>Параметри блокування сітки</translation></message><message><source>LNG_00589</source><translation>Розблокувати параметри сітки</translation></message><message><source>LNG_00656</source><translation>Камера пошуку</translation></message><message><source>LNG_00309</source><translation>Доступна версія: %1</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>Параметри блокування сітки</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>Розблокувати параметри сітки</translation>
+        </message>
+        <message>
+            <source>LNG_00656</source>
+            <translation>Камера пошуку</translation>
+        </message>
+        <message>
+            <source>LNG_00309</source>
+            <translation>Доступна версія: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>Глобальний потік камери</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>Автоматично (для розміру сітки)</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>Основний потік</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>Підпотік</translation>
+        </message>
+        <message>
+            <source>LNG_00878</source>
+            <translation>Макети</translation>
+        </message>
+        <message>
+            <source>LNG_00879</source>
+            <translation>програма</translation>
+        </message>
+        <message>
+            <source>LNG_00880</source>
+            <translation>Повний екран</translation>
+        </message>
+        <message>
+            <source>LNG_00881</source>
+            <translation>Перевірте оновлення</translation>
+        </message>
+        <message>
+            <source>LNG_00882</source>
+            <translation>Перезапустіть</translation>
+        </message>
+        <message>
+            <source>LNG_00883</source>
+            <translation>Перезапустити KVision?</translation>
+        </message>
+        <message>
+            <source>LNG_00884</source>
+            <translation>З'єднання втрачено</translation>
+        </message>
+        <message>
+            <source>LNG_00885</source>
+            <translation>Доступне оновлення: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>Розблокуйте спеціальний канал оновлення</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>Типово: Arkanista/KVision. Приймає власника/сховище або повну URL-адресу https:// для version.json.</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>зберегти</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>За замовчуванням</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>Оновлення каналу збережено.</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>Недійсний формат (використовуйте власник/сховище або https://...).</translation>
+        </message>
+        <message>
+            <source>LNG_00912</source>
+            <translation>Попередній перегляд сітки в реальному часі</translation>
+        </message>
+        <message>
+            <source>LNG_00913</source>
+            <translation>тече</translation>
+        </message>
+        <message>
+            <source>LNG_00914</source>
+            <translation>Потік активний і плавний</translation>
+        </message>
+        <message>
+            <source>LNG_00915</source>
+            <translation>Підключення…</translation>
+        </message>
+        <message>
+            <source>LNG_00916</source>
+            <translation>Офлайн / помилка</translation>
+        </message>
+        <message>
+            <source>LNG_00917</source>
+            <translation>Призупинено</translation>
+        </message>
+        <message>
+            <source>LNG_00918</source>
+            <translation>Порожній слот</translation>
+        </message>
+        <message>
+            <source>LNG_00926</source>
+            <translation>Відео в реальному часі навмисно не відтворюється, щоб заощадити процесор, графічний процесор і мережеві ресурси.</translation>
+        </message>
+        <message>
+            <source>LNG_00927</source>
+            <translation>Захоплюйте кадри для перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00928</source>
+            <translation>Зйомка...</translation>
+        </message>
+        <message>
+            <source>LNG_00929</source>
+            <translation>Чіткі рамки</translation>
+        </message>
+        <message>
+            <source>LNG_00299</source>
+            <translation>Інструменти макета та сітки</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>Перевірка оновлень...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>Ви використовуєте останню версію.</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>Не вдалося перевірити наявність оновлень.</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>Закрити</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>Всього</translation>
+        </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Відображення та накладання вікна перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Конфігурація (імпорт/експорт)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Конфігурація експорту</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Імпорт конфігурації</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>Автоматично перезапустіть KVision після імпортування</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Імпортувати конфігурацію та перезаписати поточні налаштування?</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Конфігурацію імпортовано.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>Не вдалося імпортувати конфігурацію.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>Показувати верхню панель за умовчанням під час відкриття вікна</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Відображати інформаційні поля лише при наведенні</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>Показувати значки керування в нижньому правому куті вікна перегляду лише під час наведення курсора</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>Показати інформацію про камеру в нижньому лівому куті вікна перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Показати стан каналу у верхньому лівому куті вікна перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>За замовчуванням (глобальний)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Примусовий графічний процесор</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Примусовий процесор</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Показати деталі декодування на значку вікна перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Максимальна кількість одночасних слотів GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Виберіть файл...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Файл не вибрано</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Увімкніть опцію «Вибір потоку».</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>Дозволити змінювати налаштування вікна перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Увімкніть опцію «Видалити камеру».</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>Дозволити міняти місця вікна перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Увімкнути контекстне меню правої кнопки миші</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Параметри контекстного меню</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Увімкнути об’єднання та розділення вікон перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Увімкніть «Додати камеру» в контекстному меню</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Увімкніть параметр «Перейменувати».</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Дозволити змінювати співвідношення сторін вікна перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Допоміжне вікно #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Макет не вибрано</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Дозволити декодування GPU у допоміжних вікнах</translation>
+        </message>
+        <message>
+            <source>LNG_00942</source>
+            <translation>Головне вікно</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>ясно</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>Декодування відео на макет</translation>
+        </message>
+    <message><source>LNG_00954</source><translation>Застосувати до всіх макетів</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -4434,7 +5157,7 @@
             <source>LNG_00537</source>
             <translation>Мова та локалізація: повна багатомовна підтримка нових параметрів порту.</translation>
         </message>
-            <message>
+        <message>
             <source>LNG_00538</source>
             <translation>Транспорт RTSP для кожного NVR: Опція вибору транспортного протоколу RTSP (Auto/TCP/UDP) для кожного реєстратора для кращої сумісності з WAN/NAT.</translation>
         </message>
@@ -4442,7 +5165,968 @@
             <source>LNG_00539</source>
             <translation>Синхронізація інтерфейсу: Діалог налаштувань вікна перегляду тепер відображає конкретні перевизначення транспорту RTSP з реєстратора.</translation>
         </message>
-<message><source>LNG_00540</source><translation>Спрощені внутрішні URI: Очищено внутрішні адреси hikvision:// від зайвих параметрів портів та облікових даних.</translation></message><message><source>LNG_00541</source><translation>Обробка нестандартних портів: Виправлено пошук записів HTTP ISAPI на нестандартних портах.</translation></message><message><source>LNG_00542</source><translation>Міграція URI: Додано автоматичну міграцію при запуску для очищення старих збережених адрес hikvision://, видаляючи облікові дані та порти з інтерфейсу.</translation></message><message><source>LNG_00543</source><translation>Діагностичні журнали: Додано опцію в налаштуваннях для запису детальних діагностичних журналів FFmpeg та QML у файл kvision_diagnostic.log.</translation></message><message><source>LNG_00544</source><translation>Виправлення прямої трансляції на нестандартних портах: Виправлено відтворення прямого відео при використанні нестандартних портів HTTP/RTSP, додано реактивне оновлення переглядів та коректне кодування облікових даних у URL.</translation></message><message><source>LNG_00545</source><translation>Архітектура виявлення ISAPI: Перероблено виявлення камер для незалежного сканування каналів IP Proxy, аналогових та потокових каналів з автоматичним узгодженням Digest/Basic.</translation></message><message><source>LNG_00546</source><translation>Звіт про пам'ять у консолі: Фіксує точну кількість оперативної пам'яті, повернутої ядру системи після кожного періодичного звільнення пам'яті.</translation></message><message><source>LNG_00547</source><translation>Переробка китайської (zh_CN) локалізації: Усі рядки інтерфейсу китайською мовою переписано з використанням професійної термінології відеоспостереження (PR #6 від @kunxiang1).</translation></message><message><source>LNG_00548</source><translation>Інсталятор Ubuntu/Debian та усунення несправностей: Додано скрипт автоматичного встановлення (tools/install_ubuntu.sh) і посібник з діагностики RTSP/QtMultimedia у всіх 22 інструкціях.</translation></message><message><source>LNG_00549</source><translation>Створювати повні діагностичні журнали (потрібен перезапуск)</translation></message><message><source>LNG_00550</source><translation>Виправлення стабільності та потоків: Автоматичний перехід на програмне декодування при помилці апаратного прискорення, виправлено перемикання Auto/Sub потоку для каналів hikvision:// без вторинного URL, локалізовано опцію діагностичних журналів, збережено критичні помилки запуску QML у stderr та додано явну типізацію видаляча AVDictionary у C++17.</translation></message><message><source>LNG_00551</source><translation>Імпорт / Експорт</translation></message><message><source>LNG_00552</source><translation>Створюйте резервні копії та переносьте налаштування реєстраторів і розкладок камер між системами Linux та Windows.</translation></message><message><source>LNG_00553</source><translation>Експорт конфігурації</translation></message><message><source>LNG_00554</source><translation>Зберегти поточні налаштування у файл конфігурації, сумісний із Linux та Windows.</translation></message><message><source>LNG_00555</source><translation>Експортувати налаштування у файл...</translation></message><message><source>LNG_00556</source><translation>Імпорт конфігурації</translation></message><message><source>LNG_00557</source><translation>Завантажити налаштування з файлу (.conf / .ini). Шляхи збереження знімків та відео будуть автоматично адаптовані до поточної ОС.</translation></message><message><source>LNG_00558</source><translation>Імпортувати налаштування з файлу...</translation></message><message><source>LNG_00559</source><translation>Активний файл конфігурації</translation></message><message><source>LNG_00560</source><translation>Відкрити папку конфігурації</translation></message><message><source>LNG_00561</source><translation>Налаштування успішно експортовано до: %1</translation></message><message><source>LNG_00562</source><translation>Налаштування успішно імпортовано з: %1</translation></message><message><source>LNG_00563</source><translation>Помилка читання або запису файлу конфігурації.</translation></message><message><source>LNG_00564</source><translation>Додана підтримка створення програми для 64-бітної Windows (PR #7, @kunxiang1). Нова вкладка імпорту й експорту конфігурації передає файли конфігурації між Linux і Windows і автоматично налаштовує шляхи (.conf / .ini). У Windows конфігурація зберігається у форматі INI (%APPDATA%\KVision\KVision.ini). Виправлено початкову косу риску в шляхах до папок зі знімками та відео в Windows.</translation></message><message><source>LNG_00565</source><translation>Виправлення завантаження та конвертації архіву: Вирішено проблему конвертації .pspart у .mp4 на Windows шляхом додавання ffmpeg.exe до пакета, 3-рівневого конвеєра конвертації (ffmpeg CLI з AAC, повтор без аудіо -an та вбудований ремуксер libavformat), прямого читання розміру файлу NTFS і коректного завершення завантаження до таймауту SDK.</translation></message><message><source>LNG_00566</source><translation>Виправлення відкриття папки знімків: Відновлено роботу кнопки «Огляд» у вікні швидкого знімка (SnapshotSavedDialog) та у вікнах завантаження й налаштувань на Windows через Context.openLocalFolder() із підтримкою explorer.exe.</translation></message><message><source>LNG_00567</source><translation>Іконка виконуваного файлу Windows та візуальні покращення: Вбудовано багатороздільну іконку (kvision.ico) і метадані версії (kvision.rc) безпосередньо в kvision.exe, а також покращено темну тему Compact для прапорців CheckBox.</translation></message><message><source>LNG_00568</source><translation>Виправлення панелі системної статистики у Windows: додано нативний моніторинг CPU та RAM (Win32 API), виявлення дочірніх процесів і додаткових вікон через Toolhelp32, моніторинг GPU та VRAM через nvml.dll та універсальні лічильники Windows PDH (NVIDIA, AMD, Intel), а також стабілізовано 1-секундний вимір швидкості мережі (Mbps).</translation></message><message><source>LNG_00582</source><translation>Режим «Віддалений реєстратор (WAN / NAT)» і перевірка портів: Додано вбудований тестер TCP-портів (SDK, RTSP, HTTP) і профіль оптимізації WAN/NAT (збільшені буфери й тайм-аути FFmpeg, автоматичний TCP, потік Sub у сітці з перемиканням на Main при збільшенні, каскадний запуск камер та експоненціальна затримка перепідключення), а також OSD-повідомлення при недоступному порті RTSP.</translation></message><message><source>LNG_00583</source><translation>Виправлення виявлення камер і віддалених потоків (Issue #9): Виправлено виявлення аналогових (BNC/coax) та IP-каналів на гібридних DVR і NVR із закритим портом HTTP (точне зіставлення каналів RTSP, читання OSD-назв через SDK і резервний пошук шкали архіву через SDK NET_DVR_FindFile_V40), замінено зовнішній curl на нативну мережу Qt, усунено конфлікти timeout/stimeout між FFmpeg 4.x і 5.0+, додано MakeKeyFrameSub та автоматичний перехід із Sub на Main.</translation></message><message><source>LNG_00584</source><translation>Параметри FFmpeg керуються автоматично режимом «Віддалений реєстратор (WAN / NAT)».</translation></message><message><source>LNG_00587</source><translation>Висота зони активації верхньої панелі (px)</translation></message><message><source>LNG_00585</source><translation>Динамічне перенесення кнопок переглядів у верхній панелі: Верхню панель перебудовано так, щоб кнопки переглядів і реєстраторів динамічно переносилися на кілька рядків (макет Flow) залежно від ширини вікна та довжини назв, із вертикальною межею, однаковим заокругленням кутів та відстеженням курсора на рівні вікна для коректного автоприховування.</translation></message><message><source>LNG_00586</source><translation>Висококонтрастні вертикальні смуги прокрутки: Додано чітку вертикальну смугу прокрутки до списку реєстраторів у вікні стану NVR, а також виправлено розташування та видимість смуг прокрутки на всіх вкладках налаштувань у бічній панелі з виразним контуром і блакитним підсвічуванням.</translation></message><message><source>LNG_00590</source><translation>Час збереження верхньої смуги (мс)</translation></message><message><source>LNG_00591</source><translation>Увімкнути об’єднання та розділення вікон перегляду</translation></message><message><source>LNG_00595</source><translation>Розширювач сітки верхньої панелі та автоматичне налаштування приховування: замінено перемикач блокування сітки компактним розширювачем шеврона з динамічними підказками для блокування/розблокування, розташованими кнопками розміру сітки в матриці 3x3 всередині 4-рядного виступу з кнопкою параметрів у рядку 1, вирівняними праворуч кнопками попереднього перегляду та доданою настроюваною висотою тригерної зони верхньої смуги (px) і затримкою збереження. (мс, за замовчуванням 500 мс) синхронізовано в реальному часі між вікнами.</translation></message><message><source>LNG_00596</source><translation>Постійне об’єднане вікно перегляду та об’єднання/розділення контекстного меню: збережено об’єднані області перегляду (savedColumnSpan/savedRowSpan) під час перемикання між більшою та меншою сітками (наприклад, 4x4 -&gt; 2x2 -&gt; 4x4), виправлено помилку розподілу змінення розміру у ViewportsLayoutModel, додано підтримку ергономічного контекстного меню, що натискається правою кнопкою миші. для об’єднання (підменю 2x2+ із попереднім переглядом блакитних клітинок у реальному часі та інтелектуальним прив’язуванням країв) і розділення одним клацанням миші, а також перемикач «Налаштування», щоб увімкнути/вимкнути його.</translation></message><message><source>LNG_00597</source><translation>Контексти локалізації та автоматизація випуску тегів: оновлено translate_ts.py для автоматичного розміщення ключів перекладу в їхній точний контекст QML, перенесено останні ключі (LNG_00585–LNG_00594) на всі 23 мови та уніфіковані робочі процеси випуску тегів, щоб випуски v* чекали збірок Debian/Ubuntu, AppImage та Windows і публікували всі ресурси атомарно.</translation></message><message><source>LNG_00598</source><translation>Негайне виправлення збереження налаштувань: вирішено проблему конкуренції між налаштуваннями QML (таймер 500 мс) і перезавантаженнями засобу спостереження за конфігураційними файлами, які могли повернути «Вимкнути анімацію масштабування вікна перегляду» та інші параметри прапорців до попереднього стану диска; зберіг усі прапорці бічної панелі та lockGridSize негайно через Context.writeSetting(), відновив реактивні прив’язки CheckBox і скинув налаштування після виходу з програми.</translation></message><message><source>LNG_00599</source><translation>Російська локалізація (PR #10): додано каталог перекладів російського інтерфейсу користувача (Русский (ИИ)), наданий у PR #10 @demon-5656, зареєстровано його в контексті, бічній панелі та translate_ts.py, а також перекладено всі 30 нових рядків після PR (LNG_00569–LNG_00598).</translation></message><message><source>LNG_00600</source><translation>Групи макетів</translation></message><message><source>LNG_00621</source><translation>Прозорість тла верхньої панелі</translation></message><message><source>LNG_00622</source><translation>0% = непрозорий фон, 100% = повністю прозорий</translation></message><message><source>LNG_00635</source><translation>Групи перегляду та верхні панелі панелі, що згортаються: додано вкладку «Групи макетів» для групування користувацьких переглядів, переглядів NVR та сіток NVR у рамкові док-блоки з піктограмою мережі, постійні порожні групи до видалення, субтитри активного перегляду на кнопках згорнутих груп, перемикання закріплення на панелі заголовка, синхронізовані з «Згорнуто за замовчуванням», автоматичне згортання при клацанні за межами або виході/згортанні верхньої панелі та вбудовані роздільники розриву рядка.</translation></message><message><source>LNG_00636</source><translation>Зміна порядку перетягування без переривання потоку: додано зміну порядку перетягування в прямому ефірі в пресетах і групах макета (основна послідовність у верхній панелі, порядок груп і членів групи), а також перемикачі «Показувати також як не згруповані», зберігаючи при цьому активну пряму трансляцію з камери, що працює чітко та синхронізується в допоміжних вікнах.</translation></message><message><source>LNG_00637</source><translation>Прозорість і налаштування верхньої панелі / Інтерфейс користувача списку камер NVR: додано живий повзунок прозорості фону верхньої панелі (0%-100%), синхронізований між вікнами, пряму дію «Зберегти зміни» в редагуванні NVR без обов’язкового повторного відкриття, уніфіковані радіуси кутів на всіх вкладках налаштувань і у вікні списку камер NVR (включно з кнопками плитки та генератором ескізів), піктограмою заголовка векторного записуючого пристрою NVR і детальною документацією View Groups.</translation></message><message><source>LNG_00638</source><translation>Перевірка ресурсів і стабільності: перевірені шляхи розгортання/згортання динамічної групи, зміни порядку перегляду та редагування NVR для забезпечення належного об’єднання гравців і нульового збільшення пам’яті.</translation></message><message><source>LNG_00641</source><translation>Відновлення подання під час запуску та виправлення прихованих подання: завжди відновлює останній активний подання під час запуску без перезапису збереженого вибору, суворо забороняє активацію або пропонування прихованих подання (повернення до першого видимого подання або жодного, якщо всі приховані), і перемикається на версії виправлення (версія 2.7.10).</translation></message><message><source>LNG_00643</source><translation>Увімкніть «Додати камеру» в контекстному меню</translation></message><message><source>LNG_00649</source><translation>Зміна порядку перетягування NVR Recorder, контекстне меню додавання камери та пакетний вибір макета: додано анімоване перетягування перевпорядкування для записуючих пристроїв NVR у налаштуваннях із інтервалом у реальному часі, що синхронізується з підменю «Додати камеру» правою кнопкою миші у вікні перегляду. Додано багатофункціональний вибір сітки камери та пакетне додавання до активних макетів із пріоритетом порожніх слотів, автоматичне створення ескізів зі значками прогресу в реальному часі, очищення каскадного видалення запису та вирішено перегони збереження налаштувань NVR та створення дублікатів макета.</translation></message><message><source>LNG_00650</source><translation>Збій під час запуску чистої інсталяції та виправлення переносимості: виправлено збій рекурсії нескінченної синхронізації конфігурації (SIGSEGV) під час свіжих установок без наявного конфігураційного файлу шляхом відкладення сповіщень configFileChanged і збереження прапорів міграції формату AV перед записом параметрів, а також видалено невикористану залежність libavdevice, тому KVision працює чисто на мінімальних дистрибутивах Linux і середовищах AppImage без libjack.</translation></message><message><source>LNG_00651</source><translation>AppImage: виправлена ​​автентифікація RTSP SHA-256 Digest із Hikvision NVR (401 Unauthorized)</translation></message><message><source>LNG_00652</source><translation>Виправлено відсутні, змішані мови та несправні записи перекладу заповнювачів у всіх 23 мовних каталогах</translation></message><message><source>LNG_00653</source><translation>Інтерфейс користувача</translation></message><message><source>LNG_00654</source><translation>Розмір шрифту значка з інформацією про вікно перегляду</translation></message><message><source>LNG_00666</source><translation>Додано швидкий пошук камери (Ctrl+F / Ctrl+S) із верхньої панелі та контекстного меню вікна перегляду, що показує мініатюри, призначені види та дії для виділення на макеті, відтворення в архіві 1x1 або призначення для вибраного вікна перегляду.</translation></message><message><source>LNG_00667</source><translation>Додано засіб вибору кольорів у макетах, щоб налаштувати колір кнопок макета на верхній панелі, у групах макетів і в результатах пошуку камери.</translation></message><message><source>LNG_00668</source><translation>Параметри контекстного меню та інтерфейсу користувача переміщено на спеціальну підвкладку інтерфейсу користувача в розділі «Налаштування», додано розмір шрифту бейджа з інформацією про вікно перегляду (1–72 пікселя) і уніфіковані розміри шрифту мітки параметрів.</translation></message><message><source>LNG_00669</source><translation>Оновлено верхню панель вікна архіву, щоб забезпечити прозорість фону, модернізовано список + кнопку архівної камери та додано піктограми до всіх елементів контекстного меню вікна перегляду.</translation></message><message><source>LNG_00670</source><translation>Ці перегляди мають обмежену функціональність і призначені для додавання довільних камер безпосередньо через ONVIF/RTSP або окремі канали ONVIF/RTSP з інших типів записувачів.</translation></message><message><source>LNG_00671</source><translation>Ці макети є сітками за замовчуванням для рекордерів Hikvision NVR.</translation></message><message><source>LNG_00672</source><translation>РЕКОМЕНДОВАНО</translation></message><message><source>LNG_00673</source><translation>Це створені користувачем види, що складаються з доступних налаштованих камер із різних записуючих пристроїв NVR.</translation></message><message><source>LNG_00675</source><translation>Увімкніть параметр «Перейменувати».</translation></message><message><source>LNG_00679</source><translation>Перейменувати камери з режиму Live View: додано опцію «Перейменувати» до меню камери, що відкривається правою кнопкою миші (для камер Hikvision) із чистим спливаючим діалоговим вікном і перемикачем у налаштуваннях контекстного меню.</translation></message><message><source>LNG_00680</source><translation>Чіткіші параметри вимкненого меню: покращено меню правої кнопки миші у вікні перегляду, щоб недоступні параметри залишалися чіткими для читання в затемненому сірому відтінку та уніфікованих кольорах підсвічування при наведенні.</translation></message><message><source>LNG_00681</source><translation>Покращена організація макетів: Групи макетів переміщено на підвкладку в розділі Макети та розміщено макети переглядів NVR (перегляди сітки) у верхній частині сторінки макетів.</translation></message><message><source>LNG_00682</source><translation>Переклад мітки кількості камер: локалізовано мітку кількості камер у підменю «Додати камеру» на всі підтримувані мови.</translation></message><message><source>LNG_00683</source><translation>Послідовні нижні колонтитули діалогів і адаптивні кнопки: уніфіковані панелі нижнього колонтитула та адаптована ширина кнопок у діалогових вікнах «Перейменувати камеру», «Налаштування вікна перегляду», «Статус NVR» і «Збережений знімок», додано ім’я записуючого пристрою до «Перейменувати камеру» та зроблено попередній перегляд «Скинути» перед підтвердженням.</translation></message><message><source>LNG_00684</source><translation>Надійне збереження налаштувань: вирішено проблему, через яку такі параметри, як Повністю вимкнути обробку звуку та Вимкнути анімацію масштабування вікна перегляду, могли скинутися після закриття допоміжних вікон або оновлення. Налаштування, змінені в будь-якому вікні, тепер зберігаються та синхронізуються.</translation></message><message><source>LNG_00685</source><translation>Стабільність генерації ескізів: виправлено збій (особливо у Windows) під час генерації ескізів камери під час перегляду в режимі реального часу у фоновому режимі.</translation></message><message><source>LNG_00686</source><translation>Чистий запуск програми: вікно панелі не відкривалося порожнім під час запуску до того, як головне вікно закінчило завантажуватися після збою.</translation></message><message><source>LNG_00687</source><translation>Виправлення збою при відтворенні архіву: раніше пошкоджені кадри або кадри незвичайного розміру з декодера NVR могли переповнювати пам’ять і призводити до збою відтворення архіву. Тепер розміри та розміри буферів суворо перевіряються перед копіюванням кадрів.</translation></message><message><source>LNG_00688</source><translation>Архівні сеанси з декількома камерами: раніше відкриття кількох архівних камер з одного рекордера одночасно могло дублювати входи або від’єднувати інші вікна через помилку. Тепер одночасні входи спільно використовують один сеанс, і помилки поодинокі.</translation></message><message><source>LNG_00689</source><translation>Негайні зміни облікових даних: раніше зміна імені користувача або пароля записуючого пристрою повторювала повторне використання старого сеансу, кешованого за IP/портом, до перезапуску. Тепер облікові дані також перевіряються, тому зміни застосовуються негайно.</translation></message><message><source>LNG_00690</source><translation>Перевірки на помилки експорту запису: раніше часткові файли понад 4 КБ після помилки мережі/SDK могли позначатися як успішні завантаження MP4. Тепер помилки належним чином видаляють неповні файли, очікують запуску SDK і перевіряють дати пошуку.</translation></message><message><source>LNG_00691</source><translation>Обмеження вікон у Windows і спеціальні конфігурації: раніше обмеження допоміжних вікон не працювало в Windows (/proc був лише для Linux), а спеціальні конфігурації -c ігнорувалися під час запуску. Тепер кросплатформні блокування скрізь застосовують обмеження, а -c дотримується.</translation></message><message><source>LNG_00692</source><translation>Більш плавне керування архівуванням і банер статусу: раніше швидкий початок архівування з кількома камерами міг на короткий час блимати червоним попередженням про відсутність запису, а стан FPS/відтворення мав перегони потоків. Тепер оновлення стану є атомарними, а початок відтворення більше не блимає червоним.</translation></message><message><source>LNG_00693</source><translation>Зменште використання ЦП у режимі очікування в режимі Live View: раніше прихований застарілий імітаційний програвач відображався на 25 Гц на кожній плитці камери. Тепер він завантажується лише тоді, коли явно ввімкнено, і зупиняє свій таймер, коли його приховано.</translation></message><message><source>LNG_00694</source><translation>Flatpak &amp; RPM Linux Fixes: виправлені шляхи пошуку бібліотеки (INSTALL_RPATH) для Hikvision SDK у пакетах Flatpak і RPM, а також включений FFmpeg 9.1 у Flatpak для відтворення H.265 (HEVC) і аутентифікації SHA-256 RTSP Digest.</translation></message><message><source>LNG_00695</source><translation>Автоматично перевіряти наявність оновлень</translation></message><message><source>LNG_00696</source><translation>Перевірте наявність оновлень</translation></message><message><source>LNG_00697</source><translation>Перевірка оновлень...</translation></message><message><source>LNG_00698</source><translation>Ви використовуєте останню версію.</translation></message><message><source>LNG_00699</source><translation>Не вдалося перевірити наявність оновлень.</translation></message><message><source>LNG_00700</source><translation>Вимкнення пульсуючого оновлення індикатора світіння</translation></message><message><source>LNG_00701</source><translation>Конфігурація імпорту — Шляхи зберігання</translation></message><message><source>LNG_00702</source><translation>Виберіть місце збереження знімків і експортованих відео на цьому комп’ютері:</translation></message><message><source>LNG_00703</source><translation>Папка зі знімками (зображення):</translation></message><message><source>LNG_00704</source><translation>Папка записів (відео):</translation></message><message><source>LNG_00705</source><translation>Огляд...</translation></message><message><source>LNG_00706</source><translation>Будьте в курсі</translation></message><message><source>LNG_00707</source><translation>Системні параметри за замовчуванням</translation></message><message><source>LNG_00708</source><translation>В імпортованому файлі: %1 (налаштовано для цієї системи)</translation></message><message><source>LNG_00709</source><translation>В імпортованому файлі: %1</translation></message><message><source>LNG_00710</source><translation>Імпорт</translation></message><message><source>LNG_00711</source><translation>Скасувати</translation></message><message><source>LNG_00712</source><translation>Покращені сповіщення про оновлення: перевірки оновлень тепер використовують статичний файл випуску version.json (із застарілим резервним API) і запускаються кожні 12 годин у головному вікні з пульсуючим зеленим світлом на кнопці «Параметри» та верхньому краї, а також налаштуваннями для перевірки вручну, перемикання автоматичних перевірок або вимкнення світіння.</translation></message><message><source>LNG_00713</source><translation>Візуальні покращення верхньої панелі: перероблено кнопку «Архів» із сучасним темним стилем і піктограмою відтворення історії відео, а також замінено знак оклику на індикаторі помилки NVR на більший плаский попереджувальний трикутник SVG.</translation></message><message><source>LNG_00714</source><translation>Підтвердження шляху зберігання під час імпорту конфігурації: імпорт файлу конфігурації тепер відкриває модальне діалогове вікно для підтвердження або вибору папок знімків і відео, автоматично виявляючи несумісні шляхи з іншої ОС, облікового запису користувача або відсутнього диска.</translation></message><message><source>LNG_00715</source><translation>Очищення панелі параметрів: перейменовано внутрішній модуль бічної панелі на панель параметрів, видалено застарілі залишки бічної панелі та оновлено спливаючу підказку параметрів, зберігаючи повну сумісність існуючих налаштувань користувача.</translation></message><message><source>LNG_00716</source><translation>NixOS / Nix Flakes &amp; KVision VMS Branding: додано перевірену підтримку Nix Flakes для NixOS (x86_64-linux) і оновлений брендинг програм, призначених для користувача, у KVision VMS.</translation></message><message><source>LNG_00717</source><translation>Ізольований демонстраційний режим (--demo): запустіть KVision із зразками інтернет-камер, попередньо налаштованими макетами, мініатюрами та архівним відтворенням у тимчасовій конфігурації, не торкаючись локальних налаштувань.</translation></message><message><source>LNG_00718</source><translation>Готовність до Flatpak і Flathub: оновлено середовище виконання KDE до 5.15-25.08, додано метадані AppStream і маніфест Flathub, переключено на резервну версію x11 і враховано -DBUILD_TESTING=OFF у CMake.</translation></message><message><source>LNG_00719</source><translation>Узгодженість шляху до мініатюр: допоміжні вікна тепер узгоджено розпізнають мініатюри камери з активного каталогу конфігурації (-c / --demo).</translation></message><message><source>LNG_00720</source><translation>Виправлення повноекранного виходу з вибору: запобігає випадковому вибору кількох камер під час виходу з повноекранного перегляду за допомогою подвійного клацання, зберігаючи звичайну роботу Shift+клацання, Shift+стрілки та вибору діапазону сітки.</translation></message><message><source>LNG_00721</source><translation>Live View Drag &amp; Drop: перетягніть будь-яку плитку камери в інший слот, щоб поміняти місцями, або перемістіть камери безпосередньо з вікон Recorder і Camera Search.</translation></message><message><source>LNG_00722</source><translation>Архівне перетягування: перетягуйте камери з бічної панелі архіву в будь-який слот гравця або перетягуйте між слотами, щоб міняти місцями та змінювати порядок переглядів.</translation></message><message><source>LNG_00723</source><translation>Більш плавне відтворення з кількох камер: додавання нової камери до сітки відтворення архіву більше не перериває та не перезавантажує камери, які вже відтворюються.</translation></message><message><source>LNG_00724</source><translation>Виправлення запуску відтворення: вирішено проблему, через яку певні записи камери Hikvision могли зависати під час завантаження у вікні відтворення архіву.</translation></message><message><source>LNG_00726</source><translation>Повідомлення про помилку входу в Clear Archive: коли SDK не вдається ввійти до записуючого пристрою або не вдається завантажити деталі запису, програвач Archive тепер показує чітке попередження.</translation></message><message><source>LNG_00735</source><translation>Мова</translation></message><message><source>LNG_00740</source><translation>Класичні маркери часової шкали виявлення руху: додано тонку неоново-жовту лінію над смугами запису в архівному відтворенні та швидкому відтворенні для всіх режимів запису Hikvision NVR із швидкою попередньою перевіркою каналів і кнопкою перемикання часової шкали.</translation></message><message><source>LNG_00741</source><translation>Значки бічної панелі архіву: плитки камери тепер показують жовтий значок руху, коли класичне виявлення руху активне, а заголовки записуючого пристрою, що складаються, відображають значок збереження з найранішою датою запису при наведенні курсора.</translation></message><message><source>LNG_00742</source><translation>Кольорове кодування кількох камер і крапки календаря: у вікнах перегляду завантаженого архіву використовуються кольорові рамки розміром 1 піксель, які відповідають смугам часової шкали, у календарі відображаються кольорові крапки для кожної камери для днів із записами, а в заголовку календаря відображається вік зберігання кожної камери.</translation></message><message><source>LNG_00743</source><translation>Перероблене діалогове вікно завантаження запису: перебудоване вікно експорту з уніфікованими темними закругленими розділами, швидкими налаштуваннями тривалості (+15 хв, +30 хв, +1 год, +2 год), значком тривалості прямого ефіру, вирівняними полями шляху та узгодженими кнопками.</translation></message><message><source>LNG_00744</source><translation>Швидше завантаження часової шкали та опівнічне панорамування: прискорене щомісячне завантаження календаря та сегментів (ISAPI dailyDistribution, SDK MRD, швидкий пошук) і виправлене панорамування кількома камерами опівночі (00:00) із плавним усуненням стрибків.</translation></message><message><source>LNG_00745</source><translation>Підсвічування при швидкому відтворенні: додано висококонтрастне виділення червоною таблеткою до кнопки закриття швидкого відтворення, щоб вона залишалася чітко видимою на темних або яскравих відеосценах.</translation></message><message><source>LNG_00746</source><translation>Помітні параметри мови та резервна версія англійської мови: перенесено селектор мови у власний розділ верхнього рівня в налаштуваннях інтерфейсу користувача, покращено визначення мови ОС і додано постійний резервний варіант англійської мови для кожного ключа.</translation></message><message><source>LNG_00747</source><translation>Виправлення останнього відео при швидкому відтворенні: вікно пошуку запису швидкого відтворення розширено (від -6 до +2 год), щоб відеореєстратори Hikvision завжди повертали активні багатогодинні безперервні фрагменти запису та автоматично вирівнювали відтворення, навіть коли годинник NVR відстає від ПК.</translation></message><message><source>LNG_00748</source><translation>Виправлення пошуку локального часового поясу ISAPI: часові мітки запиту Hikvision ISAPI для запису та пошуку руху змінено з UTC на місцевий час настінного годинника, щоб відповідати семантиці NVR у всіх часових поясах.</translation></message><message><source>LNG_00749</source><translation>Автоматична компенсація дрейфу годинника NVR: автоматично визначає зсув годинника кожного записуючого пристрою (SDK/ISAPI), тому смужки часової шкали запису та руху як у швидкому відтворенні, так і в архіві узгоджуються з поточним часом ПК, а пошук відтворення та завантаження повертають часові мітки назад до годинника NVR.</translation></message><message><source>LNG_00750</source><translation>Налаштування зміщення початку швидкого відтворення: тепер у режимі швидкого відтворення враховується налаштована опція «Почати відтворення за секундами» (прив’язана до вікна 30-хвилинної смуги) замість використання жорстко закодованого зсуву на 60 секунд.</translation></message><message><source>LNG_00752</source><translation>Призупинити перегляд у реальному часі великих сіток, коли відкрито відтворення архіву</translation></message><message><source>LNG_00753</source><translation>Мінімальна кількість активних камер у сітці</translation></message><message><source>LNG_00755</source><translation>Перетягування покажчика відтворення архівної шкали часу та стрибок у часі ГГ:хх: перетягніть червону точку відтворення безпосередньо на часову шкалу архіву (з горизонтальним курсором зміни розміру та перетином півночі) або введіть час ГГ:хх на панелі інструментів, щоб негайно перейти.</translation></message><message><source>LNG_00756</source><translation>Призупинити перегляд у реальному часі для великих сіток під час відтворення архіву: додано опцію Загальних налаштувань (із настроюваним пороговим значенням активної камери 1–64, за замовчуванням 24), яка призупиняє прямі трансляції з камери та показує накладення паузи, коли відкрито відтворення архіву.</translation></message><message><source>LNG_00757</source><translation>Швидше декодування архіву та менше використання ЦП у режимі простою: перехід від архіву YV12 до BGRA у libswscale, прискорений за допомогою SIMD, попередньо розігрітий PlayM4 під час ініціалізації SDK і скорочений опитування статистики простою з 1 до 10 с.</translation></message><message><source>LNG_00758</source><translation>Archive Initial Seek Timeout Guard: додано 6-секундний резервний таймер, щоб початкове вирівнювання відтворення архіву не зупинялося, коли відповідь NVR про зсув годинника затримується або втрачається.</translation></message><message><source>LNG_00759</source><translation>Спрощений китайський інсталятор Windows: до інсталятора Windows Inno Setup додано підтримку спрощеної китайської мови (ChineseSimplified.isl).</translation></message><message><source>LNG_00768</source><translation>Вимкнути неактивні канали NVR/DVR (#18): додано елементи керування для кожного каналу та групового ввімкнення/вимкнення у вікні камер запису. Вимкнені канали залишаються прихованими від архівного відтворення (пропускаючи сканування утримання та руху), пошуку з камери, створення ескізів і попередньо встановлених сіток NVR.</translation></message><message><source>LNG_00769</source><translation>Швидше перетворення простору кольорів архіву: змінюйте лише деталі простору кольорів libswscale, коли змінюється SwsContext або розміри відео, а не повторюйте це в кожному кадрі.</translation></message><message><source>LNG_00770</source><translation>Чисте вимкнення фонового потоку Hikvision SDK: замінено відокремлений потік ініціалізації SDK на об’єднаний потік, об’єднаний у ~HikvisionManager() і створений HikvisionManager для QApplication.</translation></message><message><source>LNG_00777</source><translation>Керування панорамуванням/нахилом/масштабуванням PTZ (#19): додано повне керування Hikvision PTZ (8 напрямків, швидкість 1–7, оптичне масштабування) за допомогою чутливої ​​D-клавіатури на екрані, яку можна перетягувати (двічі клацніть, щоб скинути) і безвідмовної зупинки руху.</translation></message><message><source>LNG_00778</source><translation>PTZ і виправлення фокусу на клавіатурі: керуйте PTZ за допомогою клавіш зі стрілками в повноекранному режимі, перегляді 1x1 або будь-коли, коли панель PTZ відкрита (Esc закриває її), використовуйте уніфіковане +/- оптичне масштабування (з резервним функцією для камер, які використовують лише масштабування) і насолоджуйтесь покращеним утриманням фокуса клавіатури.</translation></message><message><source>LNG_00779</source><translation>Автоматичне виявлення PTZ і перемикання для кожного записуючого пристрою / для кожної камери: автоматично перевіряє можливості PTZ для кожного порту HTTP та приховує елементи керування на каналах, які не є PTZ, із швидкими перемикачами вимкнення PTZ у налаштуваннях записуючого пристрою та камерах записуючого пристрою, а також збільшені плитки камери та фіксовані співвідношення сторін значків.</translation></message><message><source>LNG_00780</source><translation>Демонстраційний режим Virtual PTZ (--demo): додано інтерактивне моделювання віртуального панорамування, нахилу, діагоналі, швидкості та масштабування зі зчитуванням телеметрії в реальному часі на 6 відкритих демонстраційних каналах.</translation></message><message><source>LNG_00781</source><translation>Кнопка закриття панелі PTZ: додано кнопку закриття (x) у верхньому правому куті екранної панелі PTZ, що відображає маркер перетягування. Він зупиняє будь-який рух, ховає панель і повертає фокус клавіатури на вікно перегляду.</translation></message><message><source>LNG_00785</source><translation>Підгонка відео</translation></message><message><source>LNG_00786</source><translation>Заливка (обрізка)</translation></message><message><source>LNG_00787</source><translation>Fit (бари)</translation></message><message><source>LNG_00788</source><translation>Розтягнути</translation></message><message><source>LNG_00789</source><translation>Керує тим, як масштабуються плитки живої камери, коли співвідношення сторін камери відрізняється від плитки. Заповнюють краю посівів без спотворення; Fit показує всю картинку з чорними смугами; Stretch заповнює плитку, розтягуючи малюнок.</translation></message><message><source>LNG_00790</source><translation>Станція камери</translation></message><message><source>LNG_00791</source><translation>Запобігання сну комп’ютера, коли KVision відкрито</translation></message><message><source>LNG_00792</source><translation>Запобігання гасіння екрана та заставки, коли KVision відкрито</translation></message><message><source>LNG_00793</source><translation>Запускати KVision на весь екран, коли я ввійду</translation></message><message><source>LNG_00794</source><translation>Автоматично запускає KVision у повноекранному режимі після входу користувача.</translation></message><message><source>LNG_00808</source><translation>Тимчасова папка для завантаження</translation></message><message><source>LNG_00809</source><translation>За замовчуванням (тека призначення)</translation></message><message><source>LNG_00810</source><translation>Custom</translation></message><message><source>LNG_00811</source><translation>Виберіть тимчасову папку для завантаження</translation></message><message><source>LNG_00812</source><translation>Зберігає проміжні файли .pspart під час завантаження (включно з дешифруванням на льоту). Виберіть швидкий локальний SSD/NVMe під час експорту на USB-накопичувачі, спільні мережеві папки або папки, синхронізовані з хмарою.</translation></message><message><source>LNG_00814</source><translation>Дозволити змінювати співвідношення сторін вікна перегляду</translation></message><message><source>LNG_00827</source><translation>Скинути вікна перегляду</translation></message><message><source>LNG_00828</source><translation>Скинути змінені вручну параметри співвідношення сторін на всіх вікнах перегляду в усіх макетах (%1)? Налаштування для кожної камери в параметрах запису залишаться незмінними.</translation></message><message><source>LNG_00829</source><translation>Наразі жодне вікно перегляду не має ручної зміни співвідношення сторін.</translation></message><message><source>LNG_00831</source><translation>Управління підгонкою/пропорціями відео (зберігати пропорції, заповнення/обрізання, розтягування) глобально, для кожної камери (з масовим виділенням) і для вікна перегляду за допомогою меню, що натискається правою кнопкою миші та інструментів макета та сітки, а також захищеної підтвердженням дії Скинути вікна перегляду</translation></message><message><source>LNG_00832</source><translation>Параметри Keep System Awake і Prevent Screen Blanking у Загальних налаштуваннях (увімкнено за замовчуванням, Windows і Linux/Flatpak), а також автоматичний запуск після входу та запуск у повноекранному режимі</translation></message><message><source>LNG_00833</source><translation>Підтримка зашифрованого потоку Hikvision (BETA) через ключ шифрування потоку (streamKey) у налаштуваннях записуючого пристрою для перегляду в реальному часі, відтворення архіву, мініатюр камери та завантаження розшифрованих записів MP4 на льоту (незашифровані пристрої запису залишаються незмінними)</translation></message><message><source>LNG_00834</source><translation>Спеціальний параметр тимчасової папки (за замовчуванням / Спеціальний) для запису завантажень із автоматичним резервним копіюванням, а також дію одним клацанням «Відновити перегляд NVR» у налаштуваннях записуючого пристрою</translation></message><message><source>LNG_00835</source><translation>Перероблене вікно інструментів макета та сітки з правильним розміром/прокручуванням, значком активного макета, розділеною виділеною коміркою та підтримкою допоміжних вікон; Esc, щоб закрити налаштування, камери запису та інструменти макета та сітки; кольорові піктограми дій і фіксоване мерехтіння плитки камери при наведенні</translation></message><message><source>LNG_00836</source><translation>Ізольовані бібліотеки Hikvision SDK OpenSSL 1.1 у приватному каталозі hik-openssl/ у Linux для запобігання конфліктам TLS, покращене декодування мініатюр RTSP із автоматичним резервним резервним потоком підпотоку та виправлена ​​видимість макета NVR у фільтрі No group та &gt;256-канальне індексування SDK</translation></message></context>
+        <message>
+            <source>LNG_00540</source>
+            <translation>Спрощені внутрішні URI: Очищено внутрішні адреси hikvision:// від зайвих параметрів портів та облікових даних.</translation>
+        </message>
+        <message>
+            <source>LNG_00541</source>
+            <translation>Обробка нестандартних портів: Виправлено пошук записів HTTP ISAPI на нестандартних портах.</translation>
+        </message>
+        <message>
+            <source>LNG_00542</source>
+            <translation>Міграція URI: Додано автоматичну міграцію при запуску для очищення старих збережених адрес hikvision://, видаляючи облікові дані та порти з інтерфейсу.</translation>
+        </message>
+        <message>
+            <source>LNG_00543</source>
+            <translation>Діагностичні журнали: Додано опцію в налаштуваннях для запису детальних діагностичних журналів FFmpeg та QML у файл kvision_diagnostic.log.</translation>
+        </message>
+        <message>
+            <source>LNG_00544</source>
+            <translation>Виправлення прямої трансляції на нестандартних портах: Виправлено відтворення прямого відео при використанні нестандартних портів HTTP/RTSP, додано реактивне оновлення переглядів та коректне кодування облікових даних у URL.</translation>
+        </message>
+        <message>
+            <source>LNG_00545</source>
+            <translation>Архітектура виявлення ISAPI: Перероблено виявлення камер для незалежного сканування каналів IP Proxy, аналогових та потокових каналів з автоматичним узгодженням Digest/Basic.</translation>
+        </message>
+        <message>
+            <source>LNG_00546</source>
+            <translation>Звіт про пам'ять у консолі: Фіксує точну кількість оперативної пам'яті, повернутої ядру системи після кожного періодичного звільнення пам'яті.</translation>
+        </message>
+        <message>
+            <source>LNG_00547</source>
+            <translation>Переробка китайської (zh_CN) локалізації: Усі рядки інтерфейсу китайською мовою переписано з використанням професійної термінології відеоспостереження (PR #6 від @kunxiang1).</translation>
+        </message>
+        <message>
+            <source>LNG_00548</source>
+            <translation>Інсталятор Ubuntu/Debian та усунення несправностей: Додано скрипт автоматичного встановлення (tools/install_ubuntu.sh) і посібник з діагностики RTSP/QtMultimedia у всіх 22 інструкціях.</translation>
+        </message>
+        <message>
+            <source>LNG_00549</source>
+            <translation>Створювати повні діагностичні журнали (потрібен перезапуск)</translation>
+        </message>
+        <message>
+            <source>LNG_00550</source>
+            <translation>Виправлення стабільності та потоків: Автоматичний перехід на програмне декодування при помилці апаратного прискорення, виправлено перемикання Auto/Sub потоку для каналів hikvision:// без вторинного URL, локалізовано опцію діагностичних журналів, збережено критичні помилки запуску QML у stderr та додано явну типізацію видаляча AVDictionary у C++17.</translation>
+        </message>
+        <message>
+            <source>LNG_00551</source>
+            <translation>Імпорт / Експорт</translation>
+        </message>
+        <message>
+            <source>LNG_00552</source>
+            <translation>Створюйте резервні копії та переносьте налаштування реєстраторів і розкладок камер між системами Linux та Windows.</translation>
+        </message>
+        <message>
+            <source>LNG_00553</source>
+            <translation>Експорт конфігурації</translation>
+        </message>
+        <message>
+            <source>LNG_00554</source>
+            <translation>Зберегти поточні налаштування у файл конфігурації, сумісний із Linux та Windows.</translation>
+        </message>
+        <message>
+            <source>LNG_00555</source>
+            <translation>Експортувати налаштування у файл...</translation>
+        </message>
+        <message>
+            <source>LNG_00556</source>
+            <translation>Імпорт конфігурації</translation>
+        </message>
+        <message>
+            <source>LNG_00557</source>
+            <translation>Завантажити налаштування з файлу (.conf / .ini). Шляхи збереження знімків та відео будуть автоматично адаптовані до поточної ОС.</translation>
+        </message>
+        <message>
+            <source>LNG_00558</source>
+            <translation>Імпортувати налаштування з файлу...</translation>
+        </message>
+        <message>
+            <source>LNG_00559</source>
+            <translation>Активний файл конфігурації</translation>
+        </message>
+        <message>
+            <source>LNG_00560</source>
+            <translation>Відкрити папку конфігурації</translation>
+        </message>
+        <message>
+            <source>LNG_00561</source>
+            <translation>Налаштування успішно експортовано до: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00562</source>
+            <translation>Налаштування успішно імпортовано з: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00563</source>
+            <translation>Помилка читання або запису файлу конфігурації.</translation>
+        </message>
+        <message>
+            <source>LNG_00564</source>
+            <translation>Додана підтримка створення програми для 64-бітної Windows (PR #7, @kunxiang1). Нова вкладка імпорту й експорту конфігурації передає файли конфігурації між Linux і Windows і автоматично налаштовує шляхи (.conf / .ini). У Windows конфігурація зберігається у форматі INI (%APPDATA%\KVision\KVision.ini). Виправлено початкову косу риску в шляхах до папок зі знімками та відео в Windows.</translation>
+        </message>
+        <message>
+            <source>LNG_00565</source>
+            <translation>Виправлення завантаження та конвертації архіву: Вирішено проблему конвертації .pspart у .mp4 на Windows шляхом додавання ffmpeg.exe до пакета, 3-рівневого конвеєра конвертації (ffmpeg CLI з AAC, повтор без аудіо -an та вбудований ремуксер libavformat), прямого читання розміру файлу NTFS і коректного завершення завантаження до таймауту SDK.</translation>
+        </message>
+        <message>
+            <source>LNG_00566</source>
+            <translation>Виправлення відкриття папки знімків: Відновлено роботу кнопки «Огляд» у вікні швидкого знімка (SnapshotSavedDialog) та у вікнах завантаження й налаштувань на Windows через Context.openLocalFolder() із підтримкою explorer.exe.</translation>
+        </message>
+        <message>
+            <source>LNG_00567</source>
+            <translation>Іконка виконуваного файлу Windows та візуальні покращення: Вбудовано багатороздільну іконку (kvision.ico) і метадані версії (kvision.rc) безпосередньо в kvision.exe, а також покращено темну тему Compact для прапорців CheckBox.</translation>
+        </message>
+        <message>
+            <source>LNG_00568</source>
+            <translation>Виправлення панелі системної статистики у Windows: додано нативний моніторинг CPU та RAM (Win32 API), виявлення дочірніх процесів і додаткових вікон через Toolhelp32, моніторинг GPU та VRAM через nvml.dll та універсальні лічильники Windows PDH (NVIDIA, AMD, Intel), а також стабілізовано 1-секундний вимір швидкості мережі (Mbps).</translation>
+        </message>
+        <message>
+            <source>LNG_00582</source>
+            <translation>Режим «Віддалений реєстратор (WAN / NAT)» і перевірка портів: Додано вбудований тестер TCP-портів (SDK, RTSP, HTTP) і профіль оптимізації WAN/NAT (збільшені буфери й тайм-аути FFmpeg, автоматичний TCP, потік Sub у сітці з перемиканням на Main при збільшенні, каскадний запуск камер та експоненціальна затримка перепідключення), а також OSD-повідомлення при недоступному порті RTSP.</translation>
+        </message>
+        <message>
+            <source>LNG_00583</source>
+            <translation>Виправлення виявлення камер і віддалених потоків (Issue #9): Виправлено виявлення аналогових (BNC/coax) та IP-каналів на гібридних DVR і NVR із закритим портом HTTP (точне зіставлення каналів RTSP, читання OSD-назв через SDK і резервний пошук шкали архіву через SDK NET_DVR_FindFile_V40), замінено зовнішній curl на нативну мережу Qt, усунено конфлікти timeout/stimeout між FFmpeg 4.x і 5.0+, додано MakeKeyFrameSub та автоматичний перехід із Sub на Main.</translation>
+        </message>
+        <message>
+            <source>LNG_00584</source>
+            <translation>Параметри FFmpeg керуються автоматично режимом «Віддалений реєстратор (WAN / NAT)».</translation>
+        </message>
+        <message>
+            <source>LNG_00587</source>
+            <translation>Висота зони активації верхньої панелі (px)</translation>
+        </message>
+        <message>
+            <source>LNG_00585</source>
+            <translation>Динамічне перенесення кнопок переглядів у верхній панелі: Верхню панель перебудовано так, щоб кнопки переглядів і реєстраторів динамічно переносилися на кілька рядків (макет Flow) залежно від ширини вікна та довжини назв, із вертикальною межею, однаковим заокругленням кутів та відстеженням курсора на рівні вікна для коректного автоприховування.</translation>
+        </message>
+        <message>
+            <source>LNG_00586</source>
+            <translation>Висококонтрастні вертикальні смуги прокрутки: Додано чітку вертикальну смугу прокрутки до списку реєстраторів у вікні стану NVR, а також виправлено розташування та видимість смуг прокрутки на всіх вкладках налаштувань у бічній панелі з виразним контуром і блакитним підсвічуванням.</translation>
+        </message>
+        <message>
+            <source>LNG_00590</source>
+            <translation>Час збереження верхньої смуги (мс)</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Увімкнути об’єднання та розділення вікон перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00595</source>
+            <translation>Розширювач сітки верхньої панелі та автоматичне налаштування приховування: замінено перемикач блокування сітки компактним розширювачем шеврона з динамічними підказками для блокування/розблокування, розташованими кнопками розміру сітки в матриці 3x3 всередині 4-рядного виступу з кнопкою параметрів у рядку 1, вирівняними праворуч кнопками попереднього перегляду та доданою настроюваною висотою тригерної зони верхньої смуги (px) і затримкою збереження. (мс, за замовчуванням 500 мс) синхронізовано в реальному часі між вікнами.</translation>
+        </message>
+        <message>
+            <source>LNG_00596</source>
+            <translation>Постійне об’єднане вікно перегляду та об’єднання/розділення контекстного меню: збережено об’єднані області перегляду (savedColumnSpan/savedRowSpan) під час перемикання між більшою та меншою сітками (наприклад, 4x4 -&gt; 2x2 -&gt; 4x4), виправлено помилку розподілу змінення розміру у ViewportsLayoutModel, додано підтримку ергономічного контекстного меню, що натискається правою кнопкою миші. для об’єднання (підменю 2x2+ із попереднім переглядом блакитних клітинок у реальному часі та інтелектуальним прив’язуванням країв) і розділення одним клацанням миші, а також перемикач «Налаштування», щоб увімкнути/вимкнути його.</translation>
+        </message>
+        <message>
+            <source>LNG_00597</source>
+            <translation>Контексти локалізації та автоматизація випуску тегів: оновлено translate_ts.py для автоматичного розміщення ключів перекладу в їхній точний контекст QML, перенесено останні ключі (LNG_00585–LNG_00594) на всі 23 мови та уніфіковані робочі процеси випуску тегів, щоб випуски v* чекали збірок Debian/Ubuntu, AppImage та Windows і публікували всі ресурси атомарно.</translation>
+        </message>
+        <message>
+            <source>LNG_00598</source>
+            <translation>Негайне виправлення збереження налаштувань: вирішено проблему конкуренції між налаштуваннями QML (таймер 500 мс) і перезавантаженнями засобу спостереження за конфігураційними файлами, які могли повернути «Вимкнути анімацію масштабування вікна перегляду» та інші параметри прапорців до попереднього стану диска; зберіг усі прапорці бічної панелі та lockGridSize негайно через Context.writeSetting(), відновив реактивні прив’язки CheckBox і скинув налаштування після виходу з програми.</translation>
+        </message>
+        <message>
+            <source>LNG_00599</source>
+            <translation>Російська локалізація (PR #10): додано каталог перекладів російського інтерфейсу користувача (Русский (ИИ)), наданий у PR #10 @demon-5656, зареєстровано його в контексті, бічній панелі та translate_ts.py, а також перекладено всі 30 нових рядків після PR (LNG_00569–LNG_00598).</translation>
+        </message>
+        <message>
+            <source>LNG_00600</source>
+            <translation>Групи макетів</translation>
+        </message>
+        <message>
+            <source>LNG_00621</source>
+            <translation>Прозорість тла верхньої панелі</translation>
+        </message>
+        <message>
+            <source>LNG_00622</source>
+            <translation>0% = непрозорий фон, 100% = повністю прозорий</translation>
+        </message>
+        <message>
+            <source>LNG_00635</source>
+            <translation>Групи перегляду та верхні панелі панелі, що згортаються: додано вкладку «Групи макетів» для групування користувацьких переглядів, переглядів NVR та сіток NVR у рамкові док-блоки з піктограмою мережі, постійні порожні групи до видалення, субтитри активного перегляду на кнопках згорнутих груп, перемикання закріплення на панелі заголовка, синхронізовані з «Згорнуто за замовчуванням», автоматичне згортання при клацанні за межами або виході/згортанні верхньої панелі та вбудовані роздільники розриву рядка.</translation>
+        </message>
+        <message>
+            <source>LNG_00636</source>
+            <translation>Зміна порядку перетягування без переривання потоку: додано зміну порядку перетягування в прямому ефірі в пресетах і групах макета (основна послідовність у верхній панелі, порядок груп і членів групи), а також перемикачі «Показувати також як не згруповані», зберігаючи при цьому активну пряму трансляцію з камери, що працює чітко та синхронізується в допоміжних вікнах.</translation>
+        </message>
+        <message>
+            <source>LNG_00637</source>
+            <translation>Прозорість і налаштування верхньої панелі / Інтерфейс користувача списку камер NVR: додано живий повзунок прозорості фону верхньої панелі (0%-100%), синхронізований між вікнами, пряму дію «Зберегти зміни» в редагуванні NVR без обов’язкового повторного відкриття, уніфіковані радіуси кутів на всіх вкладках налаштувань і у вікні списку камер NVR (включно з кнопками плитки та генератором ескізів), піктограмою заголовка векторного записуючого пристрою NVR і детальною документацією View Groups.</translation>
+        </message>
+        <message>
+            <source>LNG_00638</source>
+            <translation>Перевірка ресурсів і стабільності: перевірені шляхи розгортання/згортання динамічної групи, зміни порядку перегляду та редагування NVR для забезпечення належного об’єднання гравців і нульового збільшення пам’яті.</translation>
+        </message>
+        <message>
+            <source>LNG_00641</source>
+            <translation>Відновлення подання під час запуску та виправлення прихованих подання: завжди відновлює останній активний подання під час запуску без перезапису збереженого вибору, суворо забороняє активацію або пропонування прихованих подання (повернення до першого видимого подання або жодного, якщо всі приховані), і перемикається на версії виправлення (версія 2.7.10).</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Увімкніть «Додати камеру» в контекстному меню</translation>
+        </message>
+        <message>
+            <source>LNG_00649</source>
+            <translation>Зміна порядку перетягування NVR Recorder, контекстне меню додавання камери та пакетний вибір макета: додано анімоване перетягування перевпорядкування для записуючих пристроїв NVR у налаштуваннях із інтервалом у реальному часі, що синхронізується з підменю «Додати камеру» правою кнопкою миші у вікні перегляду. Додано багатофункціональний вибір сітки камери та пакетне додавання до активних макетів із пріоритетом порожніх слотів, автоматичне створення ескізів зі значками прогресу в реальному часі, очищення каскадного видалення запису та вирішено перегони збереження налаштувань NVR та створення дублікатів макета.</translation>
+        </message>
+        <message>
+            <source>LNG_00650</source>
+            <translation>Збій під час запуску чистої інсталяції та виправлення переносимості: виправлено збій рекурсії нескінченної синхронізації конфігурації (SIGSEGV) під час свіжих установок без наявного конфігураційного файлу шляхом відкладення сповіщень configFileChanged і збереження прапорів міграції формату AV перед записом параметрів, а також видалено невикористану залежність libavdevice, тому KVision працює чисто на мінімальних дистрибутивах Linux і середовищах AppImage без libjack.</translation>
+        </message>
+        <message>
+            <source>LNG_00651</source>
+            <translation>AppImage: виправлена ​​автентифікація RTSP SHA-256 Digest із Hikvision NVR (401 Unauthorized)</translation>
+        </message>
+        <message>
+            <source>LNG_00652</source>
+            <translation>Виправлено відсутні, змішані мови та несправні записи перекладу заповнювачів у всіх 23 мовних каталогах</translation>
+        </message>
+        <message>
+            <source>LNG_00653</source>
+            <translation>Інтерфейс користувача</translation>
+        </message>
+        <message>
+            <source>LNG_00654</source>
+            <translation>Розмір шрифту значка з інформацією про вікно перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00666</source>
+            <translation>Додано швидкий пошук камери (Ctrl+F / Ctrl+S) із верхньої панелі та контекстного меню вікна перегляду, що показує мініатюри, призначені види та дії для виділення на макеті, відтворення в архіві 1x1 або призначення для вибраного вікна перегляду.</translation>
+        </message>
+        <message>
+            <source>LNG_00667</source>
+            <translation>Додано засіб вибору кольорів у макетах, щоб налаштувати колір кнопок макета на верхній панелі, у групах макетів і в результатах пошуку камери.</translation>
+        </message>
+        <message>
+            <source>LNG_00668</source>
+            <translation>Параметри контекстного меню та інтерфейсу користувача переміщено на спеціальну підвкладку інтерфейсу користувача в розділі «Налаштування», додано розмір шрифту бейджа з інформацією про вікно перегляду (1–72 пікселя) і уніфіковані розміри шрифту мітки параметрів.</translation>
+        </message>
+        <message>
+            <source>LNG_00669</source>
+            <translation>Оновлено верхню панель вікна архіву, щоб забезпечити прозорість фону, модернізовано список + кнопку архівної камери та додано піктограми до всіх елементів контекстного меню вікна перегляду.</translation>
+        </message>
+        <message>
+            <source>LNG_00670</source>
+            <translation>Ці перегляди мають обмежену функціональність і призначені для додавання довільних камер безпосередньо через ONVIF/RTSP або окремі канали ONVIF/RTSP з інших типів записувачів.</translation>
+        </message>
+        <message>
+            <source>LNG_00671</source>
+            <translation>Ці макети є сітками за замовчуванням для рекордерів Hikvision NVR.</translation>
+        </message>
+        <message>
+            <source>LNG_00672</source>
+            <translation>РЕКОМЕНДОВАНО</translation>
+        </message>
+        <message>
+            <source>LNG_00673</source>
+            <translation>Це створені користувачем види, що складаються з доступних налаштованих камер із різних записуючих пристроїв NVR.</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Увімкніть параметр «Перейменувати».</translation>
+        </message>
+        <message>
+            <source>LNG_00679</source>
+            <translation>Перейменувати камери з режиму Live View: додано опцію «Перейменувати» до меню камери, що відкривається правою кнопкою миші (для камер Hikvision) із чистим спливаючим діалоговим вікном і перемикачем у налаштуваннях контекстного меню.</translation>
+        </message>
+        <message>
+            <source>LNG_00680</source>
+            <translation>Чіткіші параметри вимкненого меню: покращено меню правої кнопки миші у вікні перегляду, щоб недоступні параметри залишалися чіткими для читання в затемненому сірому відтінку та уніфікованих кольорах підсвічування при наведенні.</translation>
+        </message>
+        <message>
+            <source>LNG_00681</source>
+            <translation>Покращена організація макетів: Групи макетів переміщено на підвкладку в розділі Макети та розміщено макети переглядів NVR (перегляди сітки) у верхній частині сторінки макетів.</translation>
+        </message>
+        <message>
+            <source>LNG_00682</source>
+            <translation>Переклад мітки кількості камер: локалізовано мітку кількості камер у підменю «Додати камеру» на всі підтримувані мови.</translation>
+        </message>
+        <message>
+            <source>LNG_00683</source>
+            <translation>Послідовні нижні колонтитули діалогів і адаптивні кнопки: уніфіковані панелі нижнього колонтитула та адаптована ширина кнопок у діалогових вікнах «Перейменувати камеру», «Налаштування вікна перегляду», «Статус NVR» і «Збережений знімок», додано ім’я записуючого пристрою до «Перейменувати камеру» та зроблено попередній перегляд «Скинути» перед підтвердженням.</translation>
+        </message>
+        <message>
+            <source>LNG_00684</source>
+            <translation>Надійне збереження налаштувань: вирішено проблему, через яку такі параметри, як Повністю вимкнути обробку звуку та Вимкнути анімацію масштабування вікна перегляду, могли скинутися після закриття допоміжних вікон або оновлення. Налаштування, змінені в будь-якому вікні, тепер зберігаються та синхронізуються.</translation>
+        </message>
+        <message>
+            <source>LNG_00685</source>
+            <translation>Стабільність генерації ескізів: виправлено збій (особливо у Windows) під час генерації ескізів камери під час перегляду в режимі реального часу у фоновому режимі.</translation>
+        </message>
+        <message>
+            <source>LNG_00686</source>
+            <translation>Чистий запуск програми: вікно панелі не відкривалося порожнім під час запуску до того, як головне вікно закінчило завантажуватися після збою.</translation>
+        </message>
+        <message>
+            <source>LNG_00687</source>
+            <translation>Виправлення збою при відтворенні архіву: раніше пошкоджені кадри або кадри незвичайного розміру з декодера NVR могли переповнювати пам’ять і призводити до збою відтворення архіву. Тепер розміри та розміри буферів суворо перевіряються перед копіюванням кадрів.</translation>
+        </message>
+        <message>
+            <source>LNG_00688</source>
+            <translation>Архівні сеанси з декількома камерами: раніше відкриття кількох архівних камер з одного рекордера одночасно могло дублювати входи або від’єднувати інші вікна через помилку. Тепер одночасні входи спільно використовують один сеанс, і помилки поодинокі.</translation>
+        </message>
+        <message>
+            <source>LNG_00689</source>
+            <translation>Негайні зміни облікових даних: раніше зміна імені користувача або пароля записуючого пристрою повторювала повторне використання старого сеансу, кешованого за IP/портом, до перезапуску. Тепер облікові дані також перевіряються, тому зміни застосовуються негайно.</translation>
+        </message>
+        <message>
+            <source>LNG_00690</source>
+            <translation>Перевірки на помилки експорту запису: раніше часткові файли понад 4 КБ після помилки мережі/SDK могли позначатися як успішні завантаження MP4. Тепер помилки належним чином видаляють неповні файли, очікують запуску SDK і перевіряють дати пошуку.</translation>
+        </message>
+        <message>
+            <source>LNG_00691</source>
+            <translation>Обмеження вікон у Windows і спеціальні конфігурації: раніше обмеження допоміжних вікон не працювало в Windows (/proc був лише для Linux), а спеціальні конфігурації -c ігнорувалися під час запуску. Тепер кросплатформні блокування скрізь застосовують обмеження, а -c дотримується.</translation>
+        </message>
+        <message>
+            <source>LNG_00692</source>
+            <translation>Більш плавне керування архівуванням і банер статусу: раніше швидкий початок архівування з кількома камерами міг на короткий час блимати червоним попередженням про відсутність запису, а стан FPS/відтворення мав перегони потоків. Тепер оновлення стану є атомарними, а початок відтворення більше не блимає червоним.</translation>
+        </message>
+        <message>
+            <source>LNG_00693</source>
+            <translation>Зменште використання ЦП у режимі очікування в режимі Live View: раніше прихований застарілий імітаційний програвач відображався на 25 Гц на кожній плитці камери. Тепер він завантажується лише тоді, коли явно ввімкнено, і зупиняє свій таймер, коли його приховано.</translation>
+        </message>
+        <message>
+            <source>LNG_00694</source>
+            <translation>Flatpak &amp; RPM Linux Fixes: виправлені шляхи пошуку бібліотеки (INSTALL_RPATH) для Hikvision SDK у пакетах Flatpak і RPM, а також включений FFmpeg 9.1 у Flatpak для відтворення H.265 (HEVC) і аутентифікації SHA-256 RTSP Digest.</translation>
+        </message>
+        <message>
+            <source>LNG_00695</source>
+            <translation>Автоматично перевіряти наявність оновлень</translation>
+        </message>
+        <message>
+            <source>LNG_00696</source>
+            <translation>Перевірте наявність оновлень</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>Перевірка оновлень...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>Ви використовуєте останню версію.</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>Не вдалося перевірити наявність оновлень.</translation>
+        </message>
+        <message>
+            <source>LNG_00700</source>
+            <translation>Вимкнення пульсуючого оновлення індикатора світіння</translation>
+        </message>
+        <message>
+            <source>LNG_00701</source>
+            <translation>Конфігурація імпорту — Шляхи зберігання</translation>
+        </message>
+        <message>
+            <source>LNG_00702</source>
+            <translation>Виберіть місце збереження знімків і експортованих відео на цьому комп’ютері:</translation>
+        </message>
+        <message>
+            <source>LNG_00703</source>
+            <translation>Папка зі знімками (зображення):</translation>
+        </message>
+        <message>
+            <source>LNG_00704</source>
+            <translation>Папка записів (відео):</translation>
+        </message>
+        <message>
+            <source>LNG_00705</source>
+            <translation>Огляд...</translation>
+        </message>
+        <message>
+            <source>LNG_00706</source>
+            <translation>Будьте в курсі</translation>
+        </message>
+        <message>
+            <source>LNG_00707</source>
+            <translation>Системні параметри за замовчуванням</translation>
+        </message>
+        <message>
+            <source>LNG_00708</source>
+            <translation>В імпортованому файлі: %1 (налаштовано для цієї системи)</translation>
+        </message>
+        <message>
+            <source>LNG_00709</source>
+            <translation>В імпортованому файлі: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00710</source>
+            <translation>Імпорт</translation>
+        </message>
+        <message>
+            <source>LNG_00711</source>
+            <translation>Скасувати</translation>
+        </message>
+        <message>
+            <source>LNG_00712</source>
+            <translation>Покращені сповіщення про оновлення: перевірки оновлень тепер використовують статичний файл випуску version.json (із застарілим резервним API) і запускаються кожні 12 годин у головному вікні з пульсуючим зеленим світлом на кнопці «Параметри» та верхньому краї, а також налаштуваннями для перевірки вручну, перемикання автоматичних перевірок або вимкнення світіння.</translation>
+        </message>
+        <message>
+            <source>LNG_00713</source>
+            <translation>Візуальні покращення верхньої панелі: перероблено кнопку «Архів» із сучасним темним стилем і піктограмою відтворення історії відео, а також замінено знак оклику на індикаторі помилки NVR на більший плаский попереджувальний трикутник SVG.</translation>
+        </message>
+        <message>
+            <source>LNG_00714</source>
+            <translation>Підтвердження шляху зберігання під час імпорту конфігурації: імпорт файлу конфігурації тепер відкриває модальне діалогове вікно для підтвердження або вибору папок знімків і відео, автоматично виявляючи несумісні шляхи з іншої ОС, облікового запису користувача або відсутнього диска.</translation>
+        </message>
+        <message>
+            <source>LNG_00715</source>
+            <translation>Очищення панелі параметрів: перейменовано внутрішній модуль бічної панелі на панель параметрів, видалено застарілі залишки бічної панелі та оновлено спливаючу підказку параметрів, зберігаючи повну сумісність існуючих налаштувань користувача.</translation>
+        </message>
+        <message>
+            <source>LNG_00716</source>
+            <translation>NixOS / Nix Flakes &amp; KVision VMS Branding: додано перевірену підтримку Nix Flakes для NixOS (x86_64-linux) і оновлений брендинг програм, призначених для користувача, у KVision VMS.</translation>
+        </message>
+        <message>
+            <source>LNG_00717</source>
+            <translation>Ізольований демонстраційний режим (--demo): запустіть KVision із зразками інтернет-камер, попередньо налаштованими макетами, мініатюрами та архівним відтворенням у тимчасовій конфігурації, не торкаючись локальних налаштувань.</translation>
+        </message>
+        <message>
+            <source>LNG_00718</source>
+            <translation>Готовність до Flatpak і Flathub: оновлено середовище виконання KDE до 5.15-25.08, додано метадані AppStream і маніфест Flathub, переключено на резервну версію x11 і враховано -DBUILD_TESTING=OFF у CMake.</translation>
+        </message>
+        <message>
+            <source>LNG_00719</source>
+            <translation>Узгодженість шляху до мініатюр: допоміжні вікна тепер узгоджено розпізнають мініатюри камери з активного каталогу конфігурації (-c / --demo).</translation>
+        </message>
+        <message>
+            <source>LNG_00720</source>
+            <translation>Виправлення повноекранного виходу з вибору: запобігає випадковому вибору кількох камер під час виходу з повноекранного перегляду за допомогою подвійного клацання, зберігаючи звичайну роботу Shift+клацання, Shift+стрілки та вибору діапазону сітки.</translation>
+        </message>
+        <message>
+            <source>LNG_00721</source>
+            <translation>Live View Drag &amp; Drop: перетягніть будь-яку плитку камери в інший слот, щоб поміняти місцями, або перемістіть камери безпосередньо з вікон Recorder і Camera Search.</translation>
+        </message>
+        <message>
+            <source>LNG_00722</source>
+            <translation>Архівне перетягування: перетягуйте камери з бічної панелі архіву в будь-який слот гравця або перетягуйте між слотами, щоб міняти місцями та змінювати порядок переглядів.</translation>
+        </message>
+        <message>
+            <source>LNG_00723</source>
+            <translation>Більш плавне відтворення з кількох камер: додавання нової камери до сітки відтворення архіву більше не перериває та не перезавантажує камери, які вже відтворюються.</translation>
+        </message>
+        <message>
+            <source>LNG_00724</source>
+            <translation>Виправлення запуску відтворення: вирішено проблему, через яку певні записи камери Hikvision могли зависати під час завантаження у вікні відтворення архіву.</translation>
+        </message>
+        <message>
+            <source>LNG_00726</source>
+            <translation>Повідомлення про помилку входу в Clear Archive: коли SDK не вдається ввійти до записуючого пристрою або не вдається завантажити деталі запису, програвач Archive тепер показує чітке попередження.</translation>
+        </message>
+        <message>
+            <source>LNG_00735</source>
+            <translation>Мова</translation>
+        </message>
+        <message>
+            <source>LNG_00740</source>
+            <translation>Класичні маркери часової шкали виявлення руху: додано тонку неоново-жовту лінію над смугами запису в архівному відтворенні та швидкому відтворенні для всіх режимів запису Hikvision NVR із швидкою попередньою перевіркою каналів і кнопкою перемикання часової шкали.</translation>
+        </message>
+        <message>
+            <source>LNG_00741</source>
+            <translation>Значки бічної панелі архіву: плитки камери тепер показують жовтий значок руху, коли класичне виявлення руху активне, а заголовки записуючого пристрою, що складаються, відображають значок збереження з найранішою датою запису при наведенні курсора.</translation>
+        </message>
+        <message>
+            <source>LNG_00742</source>
+            <translation>Кольорове кодування кількох камер і крапки календаря: у вікнах перегляду завантаженого архіву використовуються кольорові рамки розміром 1 піксель, які відповідають смугам часової шкали, у календарі відображаються кольорові крапки для кожної камери для днів із записами, а в заголовку календаря відображається вік зберігання кожної камери.</translation>
+        </message>
+        <message>
+            <source>LNG_00743</source>
+            <translation>Перероблене діалогове вікно завантаження запису: перебудоване вікно експорту з уніфікованими темними закругленими розділами, швидкими налаштуваннями тривалості (+15 хв, +30 хв, +1 год, +2 год), значком тривалості прямого ефіру, вирівняними полями шляху та узгодженими кнопками.</translation>
+        </message>
+        <message>
+            <source>LNG_00744</source>
+            <translation>Швидше завантаження часової шкали та опівнічне панорамування: прискорене щомісячне завантаження календаря та сегментів (ISAPI dailyDistribution, SDK MRD, швидкий пошук) і виправлене панорамування кількома камерами опівночі (00:00) із плавним усуненням стрибків.</translation>
+        </message>
+        <message>
+            <source>LNG_00745</source>
+            <translation>Підсвічування при швидкому відтворенні: додано висококонтрастне виділення червоною таблеткою до кнопки закриття швидкого відтворення, щоб вона залишалася чітко видимою на темних або яскравих відеосценах.</translation>
+        </message>
+        <message>
+            <source>LNG_00746</source>
+            <translation>Помітні параметри мови та резервна версія англійської мови: перенесено селектор мови у власний розділ верхнього рівня в налаштуваннях інтерфейсу користувача, покращено визначення мови ОС і додано постійний резервний варіант англійської мови для кожного ключа.</translation>
+        </message>
+        <message>
+            <source>LNG_00747</source>
+            <translation>Виправлення останнього відео при швидкому відтворенні: вікно пошуку запису швидкого відтворення розширено (від -6 до +2 год), щоб відеореєстратори Hikvision завжди повертали активні багатогодинні безперервні фрагменти запису та автоматично вирівнювали відтворення, навіть коли годинник NVR відстає від ПК.</translation>
+        </message>
+        <message>
+            <source>LNG_00748</source>
+            <translation>Виправлення пошуку локального часового поясу ISAPI: часові мітки запиту Hikvision ISAPI для запису та пошуку руху змінено з UTC на місцевий час настінного годинника, щоб відповідати семантиці NVR у всіх часових поясах.</translation>
+        </message>
+        <message>
+            <source>LNG_00749</source>
+            <translation>Автоматична компенсація дрейфу годинника NVR: автоматично визначає зсув годинника кожного записуючого пристрою (SDK/ISAPI), тому смужки часової шкали запису та руху як у швидкому відтворенні, так і в архіві узгоджуються з поточним часом ПК, а пошук відтворення та завантаження повертають часові мітки назад до годинника NVR.</translation>
+        </message>
+        <message>
+            <source>LNG_00750</source>
+            <translation>Налаштування зміщення початку швидкого відтворення: тепер у режимі швидкого відтворення враховується налаштована опція «Почати відтворення за секундами» (прив’язана до вікна 30-хвилинної смуги) замість використання жорстко закодованого зсуву на 60 секунд.</translation>
+        </message>
+        <message>
+            <source>LNG_00752</source>
+            <translation>Призупинити перегляд у реальному часі великих сіток, коли відкрито відтворення архіву</translation>
+        </message>
+        <message>
+            <source>LNG_00753</source>
+            <translation>Мінімальна кількість активних камер у сітці</translation>
+        </message>
+        <message>
+            <source>LNG_00755</source>
+            <translation>Перетягування покажчика відтворення архівної шкали часу та стрибок у часі ГГ:хх: перетягніть червону точку відтворення безпосередньо на часову шкалу архіву (з горизонтальним курсором зміни розміру та перетином півночі) або введіть час ГГ:хх на панелі інструментів, щоб негайно перейти.</translation>
+        </message>
+        <message>
+            <source>LNG_00756</source>
+            <translation>Призупинити перегляд у реальному часі для великих сіток під час відтворення архіву: додано опцію Загальних налаштувань (із настроюваним пороговим значенням активної камери 1–64, за замовчуванням 24), яка призупиняє прямі трансляції з камери та показує накладення паузи, коли відкрито відтворення архіву.</translation>
+        </message>
+        <message>
+            <source>LNG_00757</source>
+            <translation>Швидше декодування архіву та менше використання ЦП у режимі простою: перехід від архіву YV12 до BGRA у libswscale, прискорений за допомогою SIMD, попередньо розігрітий PlayM4 під час ініціалізації SDK і скорочений опитування статистики простою з 1 до 10 с.</translation>
+        </message>
+        <message>
+            <source>LNG_00758</source>
+            <translation>Archive Initial Seek Timeout Guard: додано 6-секундний резервний таймер, щоб початкове вирівнювання відтворення архіву не зупинялося, коли відповідь NVR про зсув годинника затримується або втрачається.</translation>
+        </message>
+        <message>
+            <source>LNG_00759</source>
+            <translation>Спрощений китайський інсталятор Windows: до інсталятора Windows Inno Setup додано підтримку спрощеної китайської мови (ChineseSimplified.isl).</translation>
+        </message>
+        <message>
+            <source>LNG_00768</source>
+            <translation>Вимкнути неактивні канали NVR/DVR (#18): додано елементи керування для кожного каналу та групового ввімкнення/вимкнення у вікні камер запису. Вимкнені канали залишаються прихованими від архівного відтворення (пропускаючи сканування утримання та руху), пошуку з камери, створення ескізів і попередньо встановлених сіток NVR.</translation>
+        </message>
+        <message>
+            <source>LNG_00769</source>
+            <translation>Швидше перетворення простору кольорів архіву: змінюйте лише деталі простору кольорів libswscale, коли змінюється SwsContext або розміри відео, а не повторюйте це в кожному кадрі.</translation>
+        </message>
+        <message>
+            <source>LNG_00770</source>
+            <translation>Чисте вимкнення фонового потоку Hikvision SDK: замінено відокремлений потік ініціалізації SDK на об’єднаний потік, об’єднаний у ~HikvisionManager() і створений HikvisionManager для QApplication.</translation>
+        </message>
+        <message>
+            <source>LNG_00777</source>
+            <translation>Керування панорамуванням/нахилом/масштабуванням PTZ (#19): додано повне керування Hikvision PTZ (8 напрямків, швидкість 1–7, оптичне масштабування) за допомогою чутливої ​​D-клавіатури на екрані, яку можна перетягувати (двічі клацніть, щоб скинути) і безвідмовної зупинки руху.</translation>
+        </message>
+        <message>
+            <source>LNG_00778</source>
+            <translation>PTZ і виправлення фокусу на клавіатурі: керуйте PTZ за допомогою клавіш зі стрілками в повноекранному режимі, перегляді 1x1 або будь-коли, коли панель PTZ відкрита (Esc закриває її), використовуйте уніфіковане +/- оптичне масштабування (з резервним функцією для камер, які використовують лише масштабування) і насолоджуйтесь покращеним утриманням фокуса клавіатури.</translation>
+        </message>
+        <message>
+            <source>LNG_00779</source>
+            <translation>Автоматичне виявлення PTZ і перемикання для кожного записуючого пристрою / для кожної камери: автоматично перевіряє можливості PTZ для кожного порту HTTP та приховує елементи керування на каналах, які не є PTZ, із швидкими перемикачами вимкнення PTZ у налаштуваннях записуючого пристрою та камерах записуючого пристрою, а також збільшені плитки камери та фіксовані співвідношення сторін значків.</translation>
+        </message>
+        <message>
+            <source>LNG_00780</source>
+            <translation>Демонстраційний режим Virtual PTZ (--demo): додано інтерактивне моделювання віртуального панорамування, нахилу, діагоналі, швидкості та масштабування зі зчитуванням телеметрії в реальному часі на 6 відкритих демонстраційних каналах.</translation>
+        </message>
+        <message>
+            <source>LNG_00781</source>
+            <translation>Кнопка закриття панелі PTZ: додано кнопку закриття (x) у верхньому правому куті екранної панелі PTZ, що відображає маркер перетягування. Він зупиняє будь-який рух, ховає панель і повертає фокус клавіатури на вікно перегляду.</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Підгонка відео</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Заливка (обрізка)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (бари)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Розтягнути</translation>
+        </message>
+        <message>
+            <source>LNG_00789</source>
+            <translation>Керує тим, як масштабуються плитки живої камери, коли співвідношення сторін камери відрізняється від плитки. Заповнюють краю посівів без спотворення; Fit показує всю картинку з чорними смугами; Stretch заповнює плитку, розтягуючи малюнок.</translation>
+        </message>
+        <message>
+            <source>LNG_00790</source>
+            <translation>Станція камери</translation>
+        </message>
+        <message>
+            <source>LNG_00791</source>
+            <translation>Запобігання сну комп’ютера, коли KVision відкрито</translation>
+        </message>
+        <message>
+            <source>LNG_00792</source>
+            <translation>Запобігання гасіння екрана та заставки, коли KVision відкрито</translation>
+        </message>
+        <message>
+            <source>LNG_00793</source>
+            <translation>Запускати KVision на весь екран, коли я ввійду</translation>
+        </message>
+        <message>
+            <source>LNG_00794</source>
+            <translation>Автоматично запускає KVision у повноекранному режимі після входу користувача.</translation>
+        </message>
+        <message>
+            <source>LNG_00808</source>
+            <translation>Тимчасова папка для завантаження</translation>
+        </message>
+        <message>
+            <source>LNG_00809</source>
+            <translation>За замовчуванням (тека призначення)</translation>
+        </message>
+        <message>
+            <source>LNG_00810</source>
+            <translation>Custom</translation>
+        </message>
+        <message>
+            <source>LNG_00811</source>
+            <translation>Виберіть тимчасову папку для завантаження</translation>
+        </message>
+        <message>
+            <source>LNG_00812</source>
+            <translation>Зберігає проміжні файли .pspart під час завантаження (включно з дешифруванням на льоту). Виберіть швидкий локальний SSD/NVMe під час експорту на USB-накопичувачі, спільні мережеві папки або папки, синхронізовані з хмарою.</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Дозволити змінювати співвідношення сторін вікна перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>Скинути вікна перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00828</source>
+            <translation>Скинути змінені вручну параметри співвідношення сторін на всіх вікнах перегляду в усіх макетах (%1)? Налаштування для кожної камери в параметрах запису залишаться незмінними.</translation>
+        </message>
+        <message>
+            <source>LNG_00829</source>
+            <translation>Наразі жодне вікно перегляду не має ручної зміни співвідношення сторін.</translation>
+        </message>
+        <message>
+            <source>LNG_00831</source>
+            <translation>Управління підгонкою/пропорціями відео (зберігати пропорції, заповнення/обрізання, розтягування) глобально, для кожної камери (з масовим виділенням) і для вікна перегляду за допомогою меню, що натискається правою кнопкою миші та інструментів макета та сітки, а також захищеної підтвердженням дії Скинути вікна перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00832</source>
+            <translation>Параметри Keep System Awake і Prevent Screen Blanking у Загальних налаштуваннях (увімкнено за замовчуванням, Windows і Linux/Flatpak), а також автоматичний запуск після входу та запуск у повноекранному режимі</translation>
+        </message>
+        <message>
+            <source>LNG_00833</source>
+            <translation>Підтримка зашифрованого потоку Hikvision (BETA) через ключ шифрування потоку (streamKey) у налаштуваннях записуючого пристрою для перегляду в реальному часі, відтворення архіву, мініатюр камери та завантаження розшифрованих записів MP4 на льоту (незашифровані пристрої запису залишаються незмінними)</translation>
+        </message>
+        <message>
+            <source>LNG_00834</source>
+            <translation>Спеціальний параметр тимчасової папки (за замовчуванням / Спеціальний) для запису завантажень із автоматичним резервним копіюванням, а також дію одним клацанням «Відновити перегляд NVR» у налаштуваннях записуючого пристрою</translation>
+        </message>
+        <message>
+            <source>LNG_00835</source>
+            <translation>Перероблене вікно інструментів макета та сітки з правильним розміром/прокручуванням, значком активного макета, розділеною виділеною коміркою та підтримкою допоміжних вікон; Esc, щоб закрити налаштування, камери запису та інструменти макета та сітки; кольорові піктограми дій і фіксоване мерехтіння плитки камери при наведенні</translation>
+        </message>
+        <message>
+            <source>LNG_00836</source>
+            <translation>Ізольовані бібліотеки Hikvision SDK OpenSSL 1.1 у приватному каталозі hik-openssl/ у Linux для запобігання конфліктам TLS, покращене декодування мініатюр RTSP із автоматичним резервним резервним потоком підпотоку та виправлена ​​видимість макета NVR у фільтрі No group та &gt;256-канальне індексування SDK</translation>
+        </message>
+        <message>
+            <source>LNG_00837</source>
+            <translation>Декодування відео (GPU / CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00838</source>
+            <translation>Лише процесор (за замовчуванням)</translation>
+        </message>
+        <message>
+            <source>LNG_00839</source>
+            <translation>Авто (GPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00840</source>
+            <translation>Максимальна кількість камер для декодування GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Дозволити декодування GPU у допоміжних вікнах</translation>
+        </message>
+        <message>
+            <source>LNG_00842</source>
+            <translation>Відеокарти: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00843</source>
+            <translation>Не виявлено</translation>
+        </message>
+        <message>
+            <source>LNG_00844</source>
+            <translation>Перевірка апаратного декодера...</translation>
+        </message>
+        <message>
+            <source>LNG_00845</source>
+            <translation>Апаратний декодер: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00846</source>
+            <translation>Немає апаратного декодера (з використанням ЦП)</translation>
+        </message>
+        <message>
+            <source>LNG_00847</source>
+            <translation>Активні слоти GPU: %1 / %2</translation>
+        </message>
+        <message>
+            <source>LNG_00848</source>
+            <translation>Живе декодування: GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00849</source>
+            <translation>Живе декодування: CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00850</source>
+            <translation>Живе декодування: змішане (GPU + CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00851</source>
+            <translation>Живе декодування: неактивний</translation>
+        </message>
+        <message>
+            <source>LNG_00852</source>
+            <translation>Збій зондування графічного процесора або минув час очікування — декодування графічного процесора вимкнено з міркувань безпеки під час цього сеансу.</translation>
+        </message>
+        <message>
+            <source>LNG_00853</source>
+            <translation>Попередження: апаратне декодування збільшує використання відеопам’яті на великих сітках камери та кількох вікнах. Якщо ви помітили чорні плитки, артефакти або нестабільність, зменшіть ліміт камери GPU або поверніться до CPU.</translation>
+        </message>
+        <message>
+            <source>LNG_00854</source>
+            <translation>Про декодування відео GPU / CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00855</source>
+            <translation>Як це працює:
+За замовчуванням KVision декодує потоки H.264/H.265 на центральному процесорі, тоді як графічний процесор малює фрагменти відео на екрані. Увімкнення Auto (GPU) розвантажує декодування відео на виділений відеопроцесор вашого GPU (VA-API / CUDA в Linux, D3D11VA / DXVA2 в Windows), використовуючи один спільний апаратний контекст для потоків.
+
+Наслідки:
+• Значно менше використання ЦП для великих потоків/4K/H.265.
+• Більше використання VRAM (кожен потік графічного процесора резервує пул кадрів декодування ~10-18 кадрів).
+• Декодовані кадри все ще копіюються назад до RAM перед тим, як Qt Quick їх візуалізує.
+• Зашифровані потоки Hikvision (streamKey) завжди використовують PlayM4 на ЦП.
+• Споживчі графічні процесори (наприклад, NVIDIA NVDEC) можуть застосовувати обмеження на кількість одночасних сеансів.
+
+Вбудовані засоби захисту (3 шари):
+1. Порогове значення та перевизначення: графічний процесор суворо вибирається (процесор залишається за замовчуванням після оновлень), застосовується лише до налаштованого ліміту камери (плюс повноекранний режим), залишається вимкненим у допоміжних вікнах, якщо не ввімкнено, і може бути перевизначений для кожного макета (за замовчуванням / графічний процесор / процесор).
+2. Обмеження жорсткого слота та автоматичне відновлення: надлишкові потоки або несправні кодеки графічного процесора автоматично повертаються до центрального процесора без збоїв або залишаючи чорні плитки; пошкоджений контекст GPU стає недійсним і скидається.
+3. Ізольований тест (безпечний AppImage / Flatpak): виявлення апаратного забезпечення виконується в окремому підпроцесі --probe-gpu з тайм-аутом 5 секунд, тому драйвери з помилками ніколи не можуть призвести до збою KVision.</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Показати деталі декодування на значку вікна перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>Глобальний потік камери</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>Автоматично (для розміру сітки)</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>Основний потік</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>Підпотік</translation>
+        </message>
+        <message>
+            <source>LNG_00865</source>
+            <translation>Застосовується до всіх камер, налаштованих на режим автоматичної трансляції. Перевизначення для кожної камери залишаються дотриманими.</translation>
+        </message>
+        <message>
+            <source>LNG_00866</source>
+            <translation>Дистанційне керування (веб-панель LAN)</translation>
+        </message>
+        <message>
+            <source>LNG_00867</source>
+            <translation>Керуйте KVision із браузера у вашій локальній мережі. Вимкнено за замовчуванням. Використовує дайджест-автентифікацію HTTP (пароль зберігається лише як хеш) і відхиляє з’єднання, не пов’язані з локальною мережею.</translation>
+        </message>
+        <message>
+            <source>LNG_00868</source>
+            <translation>Ім'я користувача</translation>
+        </message>
+        <message>
+            <source>LNG_00869</source>
+            <translation>Пароль</translation>
+        </message>
+        <message>
+            <source>LNG_00870</source>
+            <translation>Зберігайте існуючий пароль</translation>
+        </message>
+        <message>
+            <source>LNG_00871</source>
+            <translation>Хв. %1 символів</translation>
+        </message>
+        <message>
+            <source>LNG_00872</source>
+            <translation>Порт</translation>
+        </message>
+        <message>
+            <source>LNG_00873</source>
+            <translation>Увімкнути дистанційне керування</translation>
+        </message>
+        <message>
+            <source>LNG_00874</source>
+            <translation>Вимкнути дистанційне керування</translation>
+        </message>
+        <message>
+            <source>LNG_00875</source>
+            <translation>Не вдалося запустити сервер віддаленого керування: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00876</source>
+            <translation>Відкрити в браузері (лише локальна мережа): %1</translation>
+        </message>
+        <message>
+            <source>LNG_00877</source>
+            <translation>Примітка. Вам може знадобитися дозволити цей порт TCP у брандмауері ОС для підключення пристроїв локальної мережі.</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>Закрити</translation>
+        </message>
+        <message>
+            <source>LNG_00889</source>
+            <translation>Декодування та якість</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>Пульт дистанційного керування</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Максимальна кількість одночасних слотів GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>Жорстке обмеження одночасних апаратних декодерів у всіх вікнах перегляду (навіть на макетах Force GPU). Збільште це значення (наприклад, 25), якщо ваш графічний процесор має достатньо відеопам’яті.</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>Розблокуйте спеціальний канал оновлення</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>Типово: Arkanista/KVision. Приймає власника/сховище або повну URL-адресу https:// для version.json.</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>зберегти</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>За замовчуванням</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>Оновлення каналу збережено.</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>Недійсний формат (використовуйте власник/сховище або https://...).</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>Безпека протоколу та TLS</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS (SSL/TLS — рекомендовано)</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP (незашифрований, лише локальна мережа)</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>Автентифікація та мережа</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>Сертифікат SHA-256: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>Відновити самопідписаний сертифікат</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>Спеціальний сертифікат (.crt / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>Спеціальний закритий ключ (.key / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>Залиште пустим, щоб використовувати автоматично згенерований самопідписаний сертифікат. Під час першого відвідування ваш браузер попросить довіряти йому.</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>TLS / OpenSSL недоступні в цій системі. Перейдіть на HTTP або встановіть OpenSSL.</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>Копіювати URL</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>Скопійовано!</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>Віддалене керування доступне лише у головному вікні KVision (не у допоміжних вікнах).</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>АКТИВНИЙ</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>ВИМКНЕНО</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>Сертифікат успішно відновлено.</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>Показати / приховати пароль</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>Залиште порожнім для замовчування (Arkanista/KVision)</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>Додаткові користувацькі шляхи сертифіката TLS</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Додаткове апаратне (GPU) декодування відео з глобальним макетом (за замовчуванням/GPU/CPU) і допоміжними елементами керування вікнами, спільними обмеженнями для одночасних слотів GPU, автоматичним резервним копіюванням CPU, детальними значками декодування та дворядковими діаграмами використання CPU, GPU та VRAM (загальна система проти KVision) із вбудованою підтримкою GPU (Intel i915/xe, AMD APU, спільна пам’ять GPU Windows).</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Глобальний перемикач якості прямого ефіру (Авто/Головна/Допоміжна) для всіх камер, установлених у автоматичний режим.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Вбудований HTTPS LAN Web Remote Control (вимкнено за замовчуванням) з окремими розділами для головного вікна та кожного допоміжного вікна, віконним повноекранним режимом і попереднім переглядом сітки в режимі реального часу із захопленням кадру на вимогу, елементами керування декодуванням для кожного макета, діаграмами системної статистики, прапорцями накладання/контекстного меню та експортом/імпортом конфігурації.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Спеціальні вкладки «Декодування та якість» і «Дистанційне керування» в налаштуваннях, а також опція захищеного спеціального каналу оновлення.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Виправлено зависання/збій інтерфейсу користувача робочого столу під час зміни мови, конфлікт одиничного примірника віддаленого перезапуску, зчитування статистики /proc/&lt;pid&gt;/fdinfo вбудованого графічного процесора, іменування макета NVR за замовчуванням на веб-панелі та в інструментах макета та сітки, перенесення версій бічної панелі налаштувань і збереження розміру вікна між повноекранним переходом/розгортанням.</translation>
+        </message>
+    <message><source>LNG_00950</source><translation>Автоматичний захист VRAM/RAM перед виділенням слотів GPU (NVML, Linux sysfs, Windows DXGI та iGPU RAM) — безпечно залишає камери, що залишилися, на ЦП, коли пам’яті мало, не сповільнюючи завантаження сітки.</translation></message><message><source>LNG_00951</source><translation>Живе перемикання CPU/GPU без зависання та автоматичне перебалансування слотів: плитки без вільного слота або запасу VRAM залишаються на CPU без повторного підключення, тоді як зміна ліміту слотів GPU негайно оновлює камери CPU, що очікують, або звільняє зайві потоки GPU.</translation></message><message><source>LNG_00952</source><translation>Менше використання відеопам’яті на потік графічного процесора (більш жорстка апаратна черга кадрів), автоматичний 30-секундний автоматичний вимикач у разі збою розподілу та індикатор обмеження VRAM у налаштуваннях і на панелі веб-дистанційного керування.</translation></message><message><source>LNG_00953</source><translation>Автоматично повторно отримувати інгібітори D-Bus Keep Awake / Prevent Screen Blanking для Linux, якщо заставка робочого столу або служба керування живленням запускаються із запізненням під час входу або перезапускаються.</translation></message><message><source>LNG_00955</source><translation>Прозорість фону панелі дій вікна перегляду</translation></message><message><source>LNG_00956</source><translation>Контролює непрозорість уніфікованої панелі дій і гучності у вікнах перегляду в реальному часі та архіві (0% = суцільний, 100% = прозорий).</translation></message><message><source>LNG_00957</source><translation>Профіль продуктивності (слабке обладнання)</translation></message><message><source>LNG_00958</source><translation>Нормальний (Повний)</translation></message><message><source>LNG_00959</source><translation>Еко (гладкий)</translation></message><message><source>LNG_00960</source><translation>Ultra-Eco (ключові кадри)</translation></message><message><source>LNG_00961</source><translation>Працює незалежно від декодування ЦП/ГП і застосовується лише до плиток сітки. Відкриття камери в повноекранному режимі, 1:1 або швидке відтворення автоматично відновлює повну якість і частоту кадрів. Eco використовує настроюване обмеження FPS, вимикає згладжування, зменшує масштаб потоків ширше 960 пікселів і пропускає B-кадри (здебільшого економить навантаження на GPU/композитор; підпотоки CCTV без B-кадрів усе ще декодують кожен P-кадр). Ultra-Eco декодує ключові кадри лише на сітках з більш ніж 4 камерами (на 80-90% менше ЦП і менше VRAM).</translation></message><message><source>LNG_00962</source><translation>Призупинити декодування та рендеринг відео, коли вікно згорнуто</translation></message><message><source>LNG_00963</source><translation>Застосовується окремо для кожного вікна (головного або кожного додаткового вікна). Зберігає підключення потоків RTSP, призупиняючи декодування та рендеринг відео, доки вікно не відновиться.</translation></message><message><source>LNG_00964</source><translation>Назва робочої станції</translation></message><message><source>LNG_00965</source><translation>Відображається в заголовку веб-дистанційного керування. Залиште пустим, щоб використовувати ім’я хоста цього комп’ютера (%1).</translation></message><message><source>LNG_00966</source><translation>Контроль IP-доступу (список дозволених/чорних)</translation></message><message><source>LNG_00967</source><translation>Підключення, які не відповідають жодному дозволеному правилу, забороняються за замовчуванням перед рукостисканням TLS. Чорний список завжди має пріоритет над дозволеними правилами. Можна редагувати лише з настільного додатка.</translation></message><message><source>LNG_00968</source><translation>Дозволити приватні/локальні мережі (LAN, RFC 1918, локальне посилання, ULA)</translation></message><message><source>LNG_00969</source><translation>Завжди дозволяти локальний хост (127.0.0.1 / ::1)</translation></message><message><source>LNG_00970</source><translation>Дозволені IP-адреси / CIDR / діапазони (один на рядок, # коментар)</translation></message><message><source>LNG_00971</source><translation>Заблоковані IP-адреси / CIDR / діапазони (найвищий пріоритет)</translation></message><message><source>LNG_00972</source><translation>Застосуйте правила IP</translation></message><message><source>LNG_00973</source><translation>Застосовуються правила IP-доступу.</translation></message><message><source>LNG_00974</source><translation>Недійсні записи IP/CIDR: %1</translation></message><message><source>LNG_00975</source><translation>Попередження: білий список містить загальнодоступні діапазони або діапазони підстановки (наприклад, 0.0.0.0/0). Переконайтеся, що HTTPS і надійний пароль увімкнено.</translation></message><message><source>LNG_00976</source><translation>Тест IP-адреси</translation></message><message><source>LNG_00977</source><translation>Дозволено (%1)</translation></message><message><source>LNG_00978</source><translation>Заблоковано (%1)</translation></message><message><source>LNG_00979</source><translation>Нещодавно заблоковані підключення</translation></message><message><source>LNG_00980</source><translation>+ Дозволити</translation></message><message><source>LNG_00981</source><translation>ясно</translation></message><message><source>LNG_00989</source><translation>Ліміт кадрів в секунду (Eco)</translation></message><message><source>LNG_00990</source><translation>Журнал аудиту віддаленого доступу</translation></message><message><source>LNG_00991</source><translation>Постійна історія віддалених входів, заблокованих з’єднань і дій віддаленого меню (зберігання: %1 днів). Перегляд лише для читання.</translation></message><message><source>LNG_00996</source><translation>Пошук IP, користувача, дії...</translation></message><message><source>LNG_00997</source><translation>Оновити</translation></message><message><source>LNG_00998</source><translation>Жоден запис журналу перевірок не відповідає поточному фільтру.</translation></message><message><source>LNG_00999</source><translation>Показано %1 із %2 записів</translation></message><message><source>LNG_00992</source><translation>все</translation></message><message><source>LNG_00993</source><translation>Логіни</translation></message><message><source>LNG_00994</source><translation>Дії</translation></message><message><source>LNG_00995</source><translation>заблоковано</translation></message><message><source>LNG_01000</source><translation>Додаткове апаратне (GPU) декодування відео (вимкнено за замовчуванням) із глобальними налаштуваннями, параметрами макета та допоміжним вікном, автоматичним захистом VRAM/RAM, плавним живим перемиканням CPU/GPU, динамічним перебалансуванням слотів і детальними позначками декодування (найкраще на слабкіших процесорах із виділеним GPU).</translation></message><message><source>LNG_01001</source><translation>Вбудована веб-панель віддаленого керування через локальну мережу HTTPS (вимкнено за замовчуванням) із віконними розділами для основного та допоміжних моніторів, попередній перегляд сітки із захопленням кадрів на вимогу, діаграми статистики в реальному часі, перемикання відображення та меню, що натискається правою кнопкою миші, експорт/імпорт конфігурації, ім’я робочої станції, запам’ятовані параметри форми та захищений спеціальний канал оновлення.</translation></message><message><source>LNG_01002</source><translation>Безпека віддаленого доступу лише для настільного комп’ютера: список дозволених і заборонених IP/CIDR лише для настільного комп’ютера (за замовчуванням дозволено локальну мережу та локальний хост) із тестером IP-адрес у реальному часі та нещодавно заблокованим списком, а також постійний 30-денний журнал аудиту віддаленого входу, заблокованих спроб і дій, доступний лише для читання в налаштуваннях (збереження можна редагувати лише в KVision.conf).</translation></message><message><source>LNG_01003</source><translation>Профілі продуктивності для слабшого апаратного забезпечення (Нормальний, Еко з настроюваним обмеженням сітки 5/8/10/12/15 FPS, інтелектуальним зменшенням розміру понад 960 пікселів і вимкненим згладжуванням і лише ключовими кадрами Ultra-Eco для сіток із 4 камерами), а також справжньою паузою для кожного вікна декодування та рендерингу відео під час мінімізації (Windows, X11 і Wayland).</translation></message><message><source>LNG_01004</source><translation>Уніфіковані сегментовані панелі дій у вікнах перегляду в режимі реального часу, відтворення архіву та список записувачів із настроюваною прозорістю, оновлений редактор груп макетів із попереднім переглядом верхньої панелі в реальному часі та перетягуванням, виділені вкладки «Декодування та якість» і «Дистанційне керування», глобальний перемикач потоків Auto/Main/Sub та дворядкові діаграми CPU/GPU/VRAM, включаючи інтегровані графічні процесори.</translation></message><message><source>LNG_01005</source><translation>Автоматичне відновлення служб Linux Keep Awake / Prevent Screen Blanking під час пізнього запуску або перезапуску, а також виправлення зависань/збоїв перемикання мов, збереження правил IP-доступу, відновлення відтворення після скасування мінімізації, конфлікти віддаленого перезапуску, іменування макета NVR за замовчуванням, перенесення версій і збереження розміру вікна.</translation></message></context>
     <context>
         <name>SingleInstanceWarning</name>
         <message>
@@ -4603,7 +6287,83 @@
             <source>LNG_00292</source>
             <translation>Об’єднати виділені клітинки</translation>
         </message>
-    <message><source>LNG_00817</source><translation>Немає активного макета</translation></message><message><source>LNG_00818</source><translation>Глобальний стандарт</translation></message><message><source>LNG_00819</source><translation>Вибране вікно перегляду (#%1)</translation></message><message><source>LNG_00820</source><translation>Клацніть вікно перегляду на сітці, щоб змінити його співвідношення сторін</translation></message><message><source>LNG_00821</source><translation>За замовчуванням</translation></message><message><source>LNG_00822</source><translation>Скинути перевизначення макета (%1)</translation></message><message><source>LNG_00823</source><translation>Розблокувати зміни розміру сітки</translation></message><message><source>LNG_00824</source><translation>Розділити виділену комірку</translation></message><message><source>LNG_00825</source><translation>Виберіть кілька суміжних клітинок (Shift + клацніть), щоб об’єднати їх, або клацніть об’єднану клітинку, щоб розділити її назад.</translation></message><message><source>LNG_00786</source><translation>Заливка (обрізка)</translation></message><message><source>LNG_00787</source><translation>Fit (бари)</translation></message><message><source>LNG_00788</source><translation>Розтягнути</translation></message><message><source>LNG_00785</source><translation>Підгонка відео</translation></message><message><source>LNG_00830</source><translation>Скинути змінені вручну параметри співвідношення сторін у вікнах перегляду в поточному макеті (%1)? Налаштування для кожної камери в параметрах запису залишаться незмінними.</translation></message><message><source>LNG_00827</source><translation>Скинути вікна перегляду</translation></message></context>
+        <message>
+            <source>LNG_00817</source>
+            <translation>Немає активного макета</translation>
+        </message>
+        <message>
+            <source>LNG_00818</source>
+            <translation>Глобальний стандарт</translation>
+        </message>
+        <message>
+            <source>LNG_00819</source>
+            <translation>Вибране вікно перегляду (#%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00820</source>
+            <translation>Клацніть вікно перегляду на сітці, щоб змінити його співвідношення сторін</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>За замовчуванням</translation>
+        </message>
+        <message>
+            <source>LNG_00822</source>
+            <translation>Скинути перевизначення макета (%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00823</source>
+            <translation>Розблокувати зміни розміру сітки</translation>
+        </message>
+        <message>
+            <source>LNG_00824</source>
+            <translation>Розділити виділену комірку</translation>
+        </message>
+        <message>
+            <source>LNG_00825</source>
+            <translation>Виберіть кілька суміжних клітинок (Shift + клацніть), щоб об’єднати їх, або клацніть об’єднану клітинку, щоб розділити її назад.</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Заливка (обрізка)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (бари)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Розтягнути</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Підгонка відео</translation>
+        </message>
+        <message>
+            <source>LNG_00830</source>
+            <translation>Скинути змінені вручну параметри співвідношення сторін у вікнах перегляду в поточному макеті (%1)? Налаштування для кожної камери в параметрах запису залишаться незмінними.</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>Скинути вікна перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>За замовчуванням (глобальний)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Примусовий графічний процесор</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Примусовий процесор</translation>
+        </message>
+        <message>
+            <source>LNG_00887</source>
+            <translation>Декодування відео для цього макета</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportSettingsDialog</name>
         <message>
@@ -4678,7 +6438,31 @@
             <source>LNG_00058</source>
             <translation>зберегти</translation>
         </message>
-    <message><source>LNG_00584</source><translation>Параметри FFmpeg керуються автоматично режимом «Віддалений реєстратор (WAN / NAT)».</translation></message><message><source>LNG_00821</source><translation>За замовчуванням</translation></message><message><source>LNG_00786</source><translation>Заливка (обрізка)</translation></message><message><source>LNG_00787</source><translation>Fit (бари)</translation></message><message><source>LNG_00788</source><translation>Розтягнути</translation></message><message><source>LNG_00785</source><translation>Підгонка відео</translation></message></context>
+        <message>
+            <source>LNG_00584</source>
+            <translation>Параметри FFmpeg керуються автоматично режимом «Віддалений реєстратор (WAN / NAT)».</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>За замовчуванням</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Заливка (обрізка)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (бари)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Розтягнути</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Підгонка відео</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportsLayout</name>
         <message>
@@ -4782,5 +6566,373 @@
             <source>LNG_00464</source>
             <translation>Ви впевнені, що хочете видалити камеру з цього вікна перегляду?</translation>
         </message>
-    <message><source>LNG_00592</source><translation>Об’єднати вікна перегляду</translation></message><message><source>LNG_00593</source><translation>Об’єднати вибрані (%1×%1)</translation></message><message><source>LNG_00594</source><translation>Розділені вікна перегляду (%1×%1)</translation></message><message><source>LNG_00642</source><translation>Додайте камеру</translation></message><message><source>LNG_00655</source><translation>пошук...</translation></message><message><source>LNG_00674</source><translation>Перейменувати</translation></message><message><source>LNG_00678</source><translation>камери</translation></message><message><source>LNG_00813</source><translation>Співвідношення сторін</translation></message><message><source>LNG_00786</source><translation>Заливка (обрізка)</translation></message><message><source>LNG_00787</source><translation>Fit (бари)</translation></message><message><source>LNG_00788</source><translation>Розтягнути</translation></message></context>
-<context><name>ReorderableViewRow</name><message><source>LNG_00278</source><translation>Видно</translation></message><message><source>LNG_00631</source><translation>Перетягніть, щоб змінити порядок</translation></message><message><source>LNG_00660</source><translation>Колір</translation></message><message><source>LNG_00661</source><translation>За замовчуванням</translation></message><message><source>LNG_00662</source><translation>Спеціальний...</translation></message></context><context><name>RecorderGroupsPanel</name></context><context><name>ViewGroupsPanel</name><message><source>LNG_00601</source><translation>Згрупуйте будь-які макети (користувацькі макети, режими перегляду NVR, сітки NVR), щоб обрамити та позначити їх разом у верхній панелі та вибрати порядок за допомогою перетягування.</translation></message><message><source>LNG_00607</source><translation>Усі макети</translation></message><message><source>LNG_00608</source><translation>Макети ще не налаштовано.</translation></message><message><source>LNG_00609</source><translation>Для цієї групи ще не призначено макетів.</translation></message><message><source>LNG_00610</source><translation>Перемістити групу вгору</translation></message><message><source>LNG_00611</source><translation>Перемістити групу вниз</translation></message><message><source>LNG_00612</source><translation>Макет</translation></message><message><source>LNG_00613</source><translation>Сітка NVR</translation></message><message><source>LNG_00614</source><translation>Розподілено на групи:</translation></message><message><source>LNG_00615</source><translation>Розподілити по групах:</translation></message><message><source>LNG_00616</source><translation>Порядок відображення верхньої панелі (перетягніть, щоб змінити порядок груп і незгрупованих макетів)</translation></message><message><source>LNG_00617</source><translation>Показати також як незгруповане</translation></message><message><source>LNG_00618</source><translation>Немає макетів, які не відображаються як розгруповані.</translation></message><message><source>LNG_00278</source><translation>Видно</translation></message><message><source>LNG_00602</source><translation>Нова назва групи...</translation></message><message><source>LNG_00603</source><translation>Створити групу</translation></message><message><source>LNG_00604</source><translation>Розгрупований</translation></message><message><source>LNG_00605</source><translation>Розгрупувати всіх</translation></message><message><source>LNG_00606</source><translation>Видалити з групи</translation></message><message><source>LNG_00619</source><translation>Перегляд NVR</translation></message><message><source>LNG_00620</source><translation>Клацніть, щоб розгорнути/згорнути макети груп для зміни порядку перетягування</translation></message><message><source>LNG_00623</source><translation>За умовчанням згорнуто</translation></message><message><source>LNG_00626</source><translation>Ви впевнені, що бажаєте видалити групу "%1"? Макети залишаться незмінними.</translation></message><message><source>LNG_00627</source><translation>Послідовність основної верхньої панелі (незгруповані перегляди та групи — перетягніть, щоб змінити порядок)</translation></message><message><source>LNG_00628</source><translation>Групи (перетягніть вертикально, щоб змінити порядок, розгорніть, щоб змінити порядок макетів усередині)</translation></message><message><source>LNG_00629</source><translation>Додайте роздільник</translation></message><message><source>LNG_00630</source><translation>Розрив рядка</translation></message><message><source>LNG_00631</source><translation>Перетягніть, щоб змінити порядок</translation></message><message><source>LNG_00639</source><translation>Приховані макети</translation></message><message><source>LNG_00640</source><translation>Жодних прихованих макетів.</translation></message></context><context><name>TopBarViewDelegate</name><message><source>LNG_00624</source><translation>Натисніть, щоб згорнути групу</translation></message><message><source>LNG_00633</source><translation>Закріпити групу відкрито</translation></message><message><source>LNG_00634</source><translation>Відкріпити групу (за умовчанням згорнути)</translation></message><message><source>LNG_00625</source><translation>Натисніть, щоб розгорнути групу</translation></message></context><context><name>TopBarViewsArea</name></context><context><name>CameraSearchWindow</name><message><source>LNG_00656</source><translation>Камера пошуку</translation></message><message><source>LNG_00657</source><translation>Пошук за назвою камери або рекордера...</translation></message><message><source>LNG_00658</source><translation>Відповідних камер не знайдено</translation></message><message><source>LNG_00659</source><translation>Не призначено жодному перегляду</translation></message><message><source>LNG_00069</source><translation>Призначена камера %1 Канал. %2 до вікна перегляду %3</translation></message><message><source>LNG_00068</source><translation>Призначити активному вікну перегляду</translation></message><message><source>LNG_00663</source><translation>Призначено переглядам:</translation></message><message><source>LNG_00469</source><translation>Відтворення</translation></message><message><source>LNG_00664</source><translation>Призначити вибраному вікну перегляду</translation></message><message><source>LNG_00665</source><translation>Виділіть на макеті</translation></message></context><context><name>CameraRenameWindow</name><message><source>LNG_00004</source><translation>НІ</translation></message><message><source>LNG_00065</source><translation>Змінити назву камери</translation></message><message><source>LNG_00064</source><translation>Канал: %1</translation></message><message><source>LNG_00063</source><translation>Оригінальна назва: %1</translation></message><message><source>LNG_00062</source><translation>Жодного</translation></message><message><source>LNG_00061</source><translation>Введіть нову назву камери...</translation></message><message><source>LNG_00060</source><translation>Скинути</translation></message><message><source>LNG_00059</source><translation>Скасувати</translation></message><message><source>LNG_00676</source><translation>Підтвердити</translation></message><message><source>LNG_00677</source><translation>Скасувати</translation></message></context><context><name>NvrStatusManager</name><message><source>LNG_00516</source><translation>Симуляція NVR</translation></message><message><source>LNG_00515</source><translation>Диск 1</translation></message><message><source>LNG_00514</source><translation>Критична помилка/збій диска (моделювання)</translation></message><message><source>LNG_00513</source><translation>Немає підключення або помилка входу (симуляція)</translation></message><message><source>LNG_00512</source><translation>Немає підключення або помилка входу</translation></message><message><source>LNG_00511</source><translation>Помилка читання статусу NVR (SDK)</translation></message><message><source>LNG_00510</source><translation>Високе навантаження на ЦП (&gt;85%)</translation></message><message><source>LNG_00509</source><translation>Апаратна помилка пристрою</translation></message><message><source>LNG_00508</source><translation>Диск %1</translation></message><message><source>LNG_00507</source><translation>Критична помилка/збій диска</translation></message><message><source>LNG_00506</source><translation>Диск не відформатований</translation></message><message><source>LNG_00505</source><translation>Диск заповнений (перезапис вимкнено)</translation></message></context></TS>
+        <message>
+            <source>LNG_00592</source>
+            <translation>Об’єднати вікна перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00593</source>
+            <translation>Об’єднати вибрані (%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00594</source>
+            <translation>Розділені вікна перегляду (%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00642</source>
+            <translation>Додайте камеру</translation>
+        </message>
+        <message>
+            <source>LNG_00655</source>
+            <translation>пошук...</translation>
+        </message>
+        <message>
+            <source>LNG_00674</source>
+            <translation>Перейменувати</translation>
+        </message>
+        <message>
+            <source>LNG_00678</source>
+            <translation>камери</translation>
+        </message>
+        <message>
+            <source>LNG_00813</source>
+            <translation>Співвідношення сторін</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Заливка (обрізка)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (бари)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Розтягнути</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReorderableViewRow</name>
+        <message>
+            <source>LNG_00278</source>
+            <translation>Видно</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>Перетягніть, щоб змінити порядок</translation>
+        </message>
+        <message>
+            <source>LNG_00660</source>
+            <translation>Колір</translation>
+        </message>
+        <message>
+            <source>LNG_00661</source>
+            <translation>За замовчуванням</translation>
+        </message>
+        <message>
+            <source>LNG_00662</source>
+            <translation>Спеціальний...</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>За замовчуванням (глобальний)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Примусовий графічний процесор</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Примусовий процесор</translation>
+        </message>
+        <message>
+            <source>LNG_00859</source>
+            <translation>Перевизначення декодування відео для кожного макета (клацніть, щоб змінити: за замовчуванням / GPU / CPU)</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecorderGroupsPanel</name>
+    </context>
+    <context>
+        <name>ViewGroupsPanel</name>
+        <message>
+            <source>LNG_00601</source>
+            <translation>Згрупуйте будь-які макети (користувацькі макети, режими перегляду NVR, сітки NVR), щоб обрамити та позначити їх разом у верхній панелі та вибрати порядок за допомогою перетягування.</translation>
+        </message>
+        <message>
+            <source>LNG_00607</source>
+            <translation>Усі макети</translation>
+        </message>
+        <message>
+            <source>LNG_00608</source>
+            <translation>Макети ще не налаштовано.</translation>
+        </message>
+        <message>
+            <source>LNG_00609</source>
+            <translation>Для цієї групи ще не призначено макетів.</translation>
+        </message>
+        <message>
+            <source>LNG_00610</source>
+            <translation>Перемістити групу вгору</translation>
+        </message>
+        <message>
+            <source>LNG_00611</source>
+            <translation>Перемістити групу вниз</translation>
+        </message>
+        <message>
+            <source>LNG_00612</source>
+            <translation>Макет</translation>
+        </message>
+        <message>
+            <source>LNG_00613</source>
+            <translation>Сітка NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00614</source>
+            <translation>Розподілено на групи:</translation>
+        </message>
+        <message>
+            <source>LNG_00615</source>
+            <translation>Розподілити по групах:</translation>
+        </message>
+        <message>
+            <source>LNG_00616</source>
+            <translation>Порядок відображення верхньої панелі (перетягніть, щоб змінити порядок груп і незгрупованих макетів)</translation>
+        </message>
+        <message>
+            <source>LNG_00617</source>
+            <translation>Показати також як незгруповане</translation>
+        </message>
+        <message>
+            <source>LNG_00618</source>
+            <translation>Немає макетів, які не відображаються як розгруповані.</translation>
+        </message>
+        <message>
+            <source>LNG_00278</source>
+            <translation>Видно</translation>
+        </message>
+        <message>
+            <source>LNG_00602</source>
+            <translation>Нова назва групи...</translation>
+        </message>
+        <message>
+            <source>LNG_00603</source>
+            <translation>Створити групу</translation>
+        </message>
+        <message>
+            <source>LNG_00604</source>
+            <translation>Розгрупований</translation>
+        </message>
+        <message>
+            <source>LNG_00605</source>
+            <translation>Розгрупувати всіх</translation>
+        </message>
+        <message>
+            <source>LNG_00606</source>
+            <translation>Видалити з групи</translation>
+        </message>
+        <message>
+            <source>LNG_00619</source>
+            <translation>Перегляд NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00620</source>
+            <translation>Клацніть, щоб розгорнути/згорнути макети груп для зміни порядку перетягування</translation>
+        </message>
+        <message>
+            <source>LNG_00623</source>
+            <translation>За умовчанням згорнуто</translation>
+        </message>
+        <message>
+            <source>LNG_00626</source>
+            <translation>Ви впевнені, що бажаєте видалити групу "%1"? Макети залишаться незмінними.</translation>
+        </message>
+        <message>
+            <source>LNG_00627</source>
+            <translation>Послідовність основної верхньої панелі (незгруповані перегляди та групи — перетягніть, щоб змінити порядок)</translation>
+        </message>
+        <message>
+            <source>LNG_00628</source>
+            <translation>Групи (перетягніть вертикально, щоб змінити порядок, розгорніть, щоб змінити порядок макетів усередині)</translation>
+        </message>
+        <message>
+            <source>LNG_00629</source>
+            <translation>Додайте роздільник</translation>
+        </message>
+        <message>
+            <source>LNG_00630</source>
+            <translation>Розрив рядка</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>Перетягніть, щоб змінити порядок</translation>
+        </message>
+        <message>
+            <source>LNG_00639</source>
+            <translation>Приховані макети</translation>
+        </message>
+        <message>
+            <source>LNG_00640</source>
+            <translation>Жодних прихованих макетів.</translation>
+        </message>
+    <message><source>LNG_00982</source><translation>Попередній перегляд і замовлення верхньої панелі</translation></message><message><source>LNG_00983</source><translation>Всі макети</translation></message><message><source>LNG_00984</source><translation>Прихований</translation></message><message><source>LNG_00985</source><translation>Тільки група</translation></message><message><source>LNG_00986</source><translation>На барі</translation></message><message><source>LNG_00987</source><translation>Макети в цій групі</translation></message><message><source>LNG_00988</source><translation>Перемкнути членство в групі</translation></message></context>
+    <context>
+        <name>TopBarViewDelegate</name>
+        <message>
+            <source>LNG_00624</source>
+            <translation>Натисніть, щоб згорнути групу</translation>
+        </message>
+        <message>
+            <source>LNG_00633</source>
+            <translation>Закріпити групу відкрито</translation>
+        </message>
+        <message>
+            <source>LNG_00634</source>
+            <translation>Відкріпити групу (за умовчанням згорнути)</translation>
+        </message>
+        <message>
+            <source>LNG_00625</source>
+            <translation>Натисніть, щоб розгорнути групу</translation>
+        </message>
+    </context>
+    <context>
+        <name>TopBarViewsArea</name>
+    </context>
+    <context>
+        <name>CameraSearchWindow</name>
+        <message>
+            <source>LNG_00656</source>
+            <translation>Камера пошуку</translation>
+        </message>
+        <message>
+            <source>LNG_00657</source>
+            <translation>Пошук за назвою камери або рекордера...</translation>
+        </message>
+        <message>
+            <source>LNG_00658</source>
+            <translation>Відповідних камер не знайдено</translation>
+        </message>
+        <message>
+            <source>LNG_00659</source>
+            <translation>Не призначено жодному перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00069</source>
+            <translation>Призначена камера %1 Канал. %2 до вікна перегляду %3</translation>
+        </message>
+        <message>
+            <source>LNG_00068</source>
+            <translation>Призначити активному вікну перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00663</source>
+            <translation>Призначено переглядам:</translation>
+        </message>
+        <message>
+            <source>LNG_00469</source>
+            <translation>Відтворення</translation>
+        </message>
+        <message>
+            <source>LNG_00664</source>
+            <translation>Призначити вибраному вікну перегляду</translation>
+        </message>
+        <message>
+            <source>LNG_00665</source>
+            <translation>Виділіть на макеті</translation>
+        </message>
+    </context>
+    <context>
+        <name>CameraRenameWindow</name>
+        <message>
+            <source>LNG_00004</source>
+            <translation>НІ</translation>
+        </message>
+        <message>
+            <source>LNG_00065</source>
+            <translation>Змінити назву камери</translation>
+        </message>
+        <message>
+            <source>LNG_00064</source>
+            <translation>Канал: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00063</source>
+            <translation>Оригінальна назва: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00062</source>
+            <translation>Жодного</translation>
+        </message>
+        <message>
+            <source>LNG_00061</source>
+            <translation>Введіть нову назву камери...</translation>
+        </message>
+        <message>
+            <source>LNG_00060</source>
+            <translation>Скинути</translation>
+        </message>
+        <message>
+            <source>LNG_00059</source>
+            <translation>Скасувати</translation>
+        </message>
+        <message>
+            <source>LNG_00676</source>
+            <translation>Підтвердити</translation>
+        </message>
+        <message>
+            <source>LNG_00677</source>
+            <translation>Скасувати</translation>
+        </message>
+    </context>
+    <context>
+        <name>NvrStatusManager</name>
+        <message>
+            <source>LNG_00516</source>
+            <translation>Симуляція NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00515</source>
+            <translation>Диск 1</translation>
+        </message>
+        <message>
+            <source>LNG_00514</source>
+            <translation>Критична помилка/збій диска (моделювання)</translation>
+        </message>
+        <message>
+            <source>LNG_00513</source>
+            <translation>Немає підключення або помилка входу (симуляція)</translation>
+        </message>
+        <message>
+            <source>LNG_00512</source>
+            <translation>Немає підключення або помилка входу</translation>
+        </message>
+        <message>
+            <source>LNG_00511</source>
+            <translation>Помилка читання статусу NVR (SDK)</translation>
+        </message>
+        <message>
+            <source>LNG_00510</source>
+            <translation>Високе навантаження на ЦП (&gt;85%)</translation>
+        </message>
+        <message>
+            <source>LNG_00509</source>
+            <translation>Апаратна помилка пристрою</translation>
+        </message>
+        <message>
+            <source>LNG_00508</source>
+            <translation>Диск %1</translation>
+        </message>
+        <message>
+            <source>LNG_00507</source>
+            <translation>Критична помилка/збій диска</translation>
+        </message>
+        <message>
+            <source>LNG_00506</source>
+            <translation>Диск не відформатований</translation>
+        </message>
+        <message>
+            <source>LNG_00505</source>
+            <translation>Диск заповнений (перезапис вимкнено)</translation>
+        </message>
+    </context>
+</TS>

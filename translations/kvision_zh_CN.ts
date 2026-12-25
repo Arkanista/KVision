@@ -27,7 +27,122 @@
             <source>LNG_00001</source>
             <translation>关闭</translation>
         </message>
-    </context>
+        <message>
+            <source>LNG_00889</source>
+            <translation>解码与质量</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>遥控</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>最大并发 GPU 插槽数</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>所有视口中同时硬件解码器的硬限制（即使在强制 GPU 布局上）。如果您的 GPU 有足够的 VRAM，请增加此值（例如 25）。</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>协议和 TLS 安全</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS（SSL/TLS — 推荐）</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP（未加密，仅限 LAN）</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>身份验证和网络</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>证书 SHA-256：%1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>重新生成自签名证书</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>自定义证书（.crt / .pem）</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>自定义私钥（.key / .pem）</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>留空以使用自动生成的自签名证书。您的浏览器将在第一次访问时要求信任它一次。</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>TLS / OpenSSL 在此系统上不可用。切换到 HTTP 或安装 OpenSSL。</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>复制网址</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>复制了！</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>远程控制仅在 KVision 主窗口（非辅助窗口）中可用。</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>积极的</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>禁用</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>证书重新生成成功。</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>显示/隐藏密码</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>默认留空（Arkanista/KVision）</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>可选的自定义 TLS 证书路径</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>全部的</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>可选硬件 (GPU) 视频解码，具有全局、按布局（默认/GPU/CPU）和辅助窗口控制、共享并发 GPU 插槽限制、自动 CPU 回退、详细解码标记以及双线 CPU、GPU 和 VRAM 使用图表（总体系统与 KVision），并具有集成 GPU 支持（Intel i915/xe、AMD APU、Windows 共享 GPU 内存）。</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>所有设置为自动模式的摄像机的全局直播质量开关（自动/主/子）。</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>内置 HTTPS LAN Web 远程控制（默认情况下禁用），主窗口和每个辅助窗口具有单独的部分、每个窗口全屏和实时网格预览以及按需帧捕获、每个布局解码控件、系统统计图表、覆盖/上下文菜单复选框以及配置导出/导入。</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>设置中的专用解码和质量以及远程控制选项卡，以及受保护的自定义更新通道选项。</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>修复了语言更改时桌面 UI 冻结/崩溃、远程重启单实例冲突、集成 GPU /proc/&lt;pid&gt;/fdinfo 统计信息读取、Web 面板中的默认 NVR 布局命名以及布局和网格工具、设置侧边栏版本换行以及全屏/最大化转换中的窗口大小持久性。</translation>
+        </message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>
@@ -150,7 +265,15 @@
             <source>LNG_00004</source>
             <translation>否</translation>
         </message>
-    <message><source>LNG_00588</source><translation>锁定网格选项</translation></message><message><source>LNG_00589</source><translation>解锁网格选项</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>锁定网格选项</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>解锁网格选项</translation>
+        </message>
+    </context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -575,7 +698,39 @@
             <source>LNG_00021</source>
             <translation>下载</translation>
         </message>
-    <message><source>LNG_00727</source><translation>将选定的频道导出为 MP4 文件</translation></message><message><source>LNG_00728</source><translation>导出时间范围</translation></message><message><source>LNG_00729</source><translation>期间：</translation></message><message><source>LNG_00730</source><translation>相机和输出文件</translation></message><message><source>LNG_00731</source><translation>选择全部</translation></message><message><source>LNG_00732</source><translation>取消选择</translation></message><message><source>LNG_00733</source><translation>已选择：%1/%2</translation></message><message><source>LNG_00734</source><translation>选择至少一台相机开始下载</translation></message></context>
+        <message>
+            <source>LNG_00727</source>
+            <translation>将选定的频道导出为 MP4 文件</translation>
+        </message>
+        <message>
+            <source>LNG_00728</source>
+            <translation>导出时间范围</translation>
+        </message>
+        <message>
+            <source>LNG_00729</source>
+            <translation>期间：</translation>
+        </message>
+        <message>
+            <source>LNG_00730</source>
+            <translation>相机和输出文件</translation>
+        </message>
+        <message>
+            <source>LNG_00731</source>
+            <translation>选择全部</translation>
+        </message>
+        <message>
+            <source>LNG_00732</source>
+            <translation>取消选择</translation>
+        </message>
+        <message>
+            <source>LNG_00733</source>
+            <translation>已选择：%1/%2</translation>
+        </message>
+        <message>
+            <source>LNG_00734</source>
+            <translation>选择至少一台相机开始下载</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionDownloader</name>
         <message>
@@ -720,7 +875,15 @@
             <source>LNG_00489</source>
             <translation>第 %1 段转 MP4 失败：%2</translation>
         </message>
-    <message><source>LNG_00815</source><translation>正在下载并解密段 %1/%2...</translation></message><message><source>LNG_00816</source><translation>无法解码加密流（验证流密钥）</translation></message></context>
+        <message>
+            <source>LNG_00815</source>
+            <translation>正在下载并解密段 %1/%2...</translation>
+        </message>
+        <message>
+            <source>LNG_00816</source>
+            <translation>无法解码加密流（验证流密钥）</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionManager</name>
         <message>
@@ -897,7 +1060,103 @@
             <source>LNG_00058</source>
             <translation>保存</translation>
         </message>
-    <message><source>LNG_00644</source><translation>将所有通道添加到活动布局</translation></message><message><source>LNG_00645</source><translation>将选定的通道添加到活动布局</translation></message><message><source>LNG_00647</source><translation>选择相机</translation></message><message><source>LNG_00648</source><translation>已将 %1 个摄像机添加到活动布局</translation></message><message><source>LNG_00760</source><translation>禁用频道（从存档和搜索中隐藏）</translation></message><message><source>LNG_00761</source><translation>启用频道（在存档和搜索中显示）</translation></message><message><source>LNG_00762</source><translation>禁用</translation></message><message><source>LNG_00763</source><translation>禁用选定的频道</translation></message><message><source>LNG_00764</source><translation>启用选定的通道</translation></message><message><source>LNG_00765</source><translation>显示禁用的频道</translation></message><message><source>LNG_00766</source><translation>IP：%1 |端口：%2 | %3/%4 个活动通道</translation></message><message><source>LNG_00767</source><translation>选择/取消选择所有可见通道</translation></message><message><source>LNG_00774</source><translation>该录像机禁用 PTZ（单击以启用）</translation></message><message><source>LNG_00775</source><translation>为此摄像机启用 PTZ（单击以禁用）</translation></message><message><source>LNG_00776</source><translation>该摄像机禁用 PTZ（单击以启用）</translation></message><message><source>LNG_00786</source><translation>填充（裁剪）</translation></message><message><source>LNG_00787</source><translation>适合（条）</translation></message><message><source>LNG_00788</source><translation>拉紧</translation></message><message><source>LNG_00801</source><translation>视频适配：全局（点击循环）</translation></message><message><source>LNG_00802</source><translation>视频适配：填充（点击循环）</translation></message><message><source>LNG_00803</source><translation>视频适配：适配（点击循环）</translation></message><message><source>LNG_00804</source><translation>视频适配：拉伸（点击循环）</translation></message><message><source>LNG_00805</source><translation>设置适合所选摄像机的视频</translation></message><message><source>LNG_00806</source><translation>全局（默认）</translation></message></context>
+        <message>
+            <source>LNG_00644</source>
+            <translation>将所有通道添加到活动布局</translation>
+        </message>
+        <message>
+            <source>LNG_00645</source>
+            <translation>将选定的通道添加到活动布局</translation>
+        </message>
+        <message>
+            <source>LNG_00647</source>
+            <translation>选择相机</translation>
+        </message>
+        <message>
+            <source>LNG_00648</source>
+            <translation>已将 %1 个摄像机添加到活动布局</translation>
+        </message>
+        <message>
+            <source>LNG_00760</source>
+            <translation>禁用频道（从存档和搜索中隐藏）</translation>
+        </message>
+        <message>
+            <source>LNG_00761</source>
+            <translation>启用频道（在存档和搜索中显示）</translation>
+        </message>
+        <message>
+            <source>LNG_00762</source>
+            <translation>禁用</translation>
+        </message>
+        <message>
+            <source>LNG_00763</source>
+            <translation>禁用选定的频道</translation>
+        </message>
+        <message>
+            <source>LNG_00764</source>
+            <translation>启用选定的通道</translation>
+        </message>
+        <message>
+            <source>LNG_00765</source>
+            <translation>显示禁用的频道</translation>
+        </message>
+        <message>
+            <source>LNG_00766</source>
+            <translation>IP：%1 |端口：%2 | %3/%4 个活动通道</translation>
+        </message>
+        <message>
+            <source>LNG_00767</source>
+            <translation>选择/取消选择所有可见通道</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>该录像机禁用 PTZ（单击以启用）</translation>
+        </message>
+        <message>
+            <source>LNG_00775</source>
+            <translation>为此摄像机启用 PTZ（单击以禁用）</translation>
+        </message>
+        <message>
+            <source>LNG_00776</source>
+            <translation>该摄像机禁用 PTZ（单击以启用）</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>填充（裁剪）</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>适合（条）</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>拉紧</translation>
+        </message>
+        <message>
+            <source>LNG_00801</source>
+            <translation>视频适配：全局（点击循环）</translation>
+        </message>
+        <message>
+            <source>LNG_00802</source>
+            <translation>视频适配：填充（点击循环）</translation>
+        </message>
+        <message>
+            <source>LNG_00803</source>
+            <translation>视频适配：适配（点击循环）</translation>
+        </message>
+        <message>
+            <source>LNG_00804</source>
+            <translation>视频适配：拉伸（点击循环）</translation>
+        </message>
+        <message>
+            <source>LNG_00805</source>
+            <translation>设置适合所选摄像机的视频</translation>
+        </message>
+        <message>
+            <source>LNG_00806</source>
+            <translation>全局（默认）</translation>
+        </message>
+    </context>
     <context>
         <name>NvrSettingsPanel</name>
         <message>
@@ -1124,7 +1383,107 @@
             <source>LNG_00534</source>
             <translation>RTSP 端口（554）</translation>
         </message>
-    <message><source>LNG_00569</source><translation>远程录像机（WAN / NAT）</translation></message><message><source>LNG_00570</source><translation>针对公网/NAT 跨网访问优化：增大 FFmpeg 码流探测缓冲与超时时间，强制启用 TCP 传输，多画面下使用子码流并在放大画面时无缝切换至主码流（手动锁定子码流除外），多路画面错峰启动，并自动跳过不可达的 HTTP 端口。</translation></message><message><source>LNG_00571</source><translation>检测端口连通性</translation></message><message><source>LNG_00572</source><translation>正在检测端口...</translation></message><message><source>LNG_00573</source><translation>请先输入录像机 IP 地址再检测端口。</translation></message><message><source>LNG_00574</source><translation>已开放（%1 ms）— 设备登录、状态与录像回放</translation></message><message><source>LNG_00575</source><translation>不可达 — SDK 登录与录像回放必需端口</translation></message><message><source>LNG_00576</source><translation>已开放（%1 ms）— 实时预览拉流（Live View）</translation></message><message><source>LNG_00577</source><translation>不可达 — 实时预览必需端口（请在路由器上配置端口映射！）</translation></message><message><source>LNG_00578</source><translation>已开放（%1 ms）— ISAPI 快速通道搜索</translation></message><message><source>LNG_00579</source><translation>不可达 — SDK 端口已开放时为可选项</translation></message><message><source>LNG_00580</source><translation>已通过 SDK 发现通道，但 RTSP 端口（%1）不可达 — 实时预览需要在路由器上映射 RTSP 端口！</translation></message><message><source>LNG_00632</source><translation>保存更改</translation></message><message><source>LNG_00646</source><translation>缩略图：%1/%2 (%3%)</translation></message><message><source>LNG_00773</source><translation>启用 PTZ（单击可禁用此录像机的 PTZ）</translation></message><message><source>LNG_00774</source><translation>该录像机禁用 PTZ（单击以启用）</translation></message><message><source>LNG_00782</source><translation>NVR 布局已存在</translation></message><message><source>LNG_00783</source><translation>恢复NVR布局</translation></message><message><source>LNG_00784</source><translation>没有活动摄像机来创建 NVR 布局</translation></message><message><source>LNG_00795</source><translation>流密钥（可选）</translation></message><message><source>LNG_00796</source><translation>验证码（如果启用流加密）</translation></message><message><source>LNG_00797</source><translation>用于启用流加密的录像机的区分大小写的 Hik-Connect 验证码。对于未加密的记录器留空（使用 GPU 加速 RTSP）。</translation></message><message><source>LNG_00800</source><translation>显示/隐藏流密钥</translation></message><message><source>LNG_00807</source><translation>When a stream key is set, Live View, Playback, Thumbnails, and Downloads use the Hikvision SDK (PlayM4) instead of RTSP/FFmpeg.视频在 CPU 上解密和解码，无需 GPU 硬件加速（大型网格上的 CPU 使用率较高），加密的下载内容会动态重新编码为 MP4。留空，除非在刻录机上启用流加密。</translation></message><message><source>LNG_00826</source><translation>测试版功能 — 可能无法按预期工作或根本无法工作。</translation></message></context>
+        <message>
+            <source>LNG_00569</source>
+            <translation>远程录像机（WAN / NAT）</translation>
+        </message>
+        <message>
+            <source>LNG_00570</source>
+            <translation>针对公网/NAT 跨网访问优化：增大 FFmpeg 码流探测缓冲与超时时间，强制启用 TCP 传输，多画面下使用子码流并在放大画面时无缝切换至主码流（手动锁定子码流除外），多路画面错峰启动，并自动跳过不可达的 HTTP 端口。</translation>
+        </message>
+        <message>
+            <source>LNG_00571</source>
+            <translation>检测端口连通性</translation>
+        </message>
+        <message>
+            <source>LNG_00572</source>
+            <translation>正在检测端口...</translation>
+        </message>
+        <message>
+            <source>LNG_00573</source>
+            <translation>请先输入录像机 IP 地址再检测端口。</translation>
+        </message>
+        <message>
+            <source>LNG_00574</source>
+            <translation>已开放（%1 ms）— 设备登录、状态与录像回放</translation>
+        </message>
+        <message>
+            <source>LNG_00575</source>
+            <translation>不可达 — SDK 登录与录像回放必需端口</translation>
+        </message>
+        <message>
+            <source>LNG_00576</source>
+            <translation>已开放（%1 ms）— 实时预览拉流（Live View）</translation>
+        </message>
+        <message>
+            <source>LNG_00577</source>
+            <translation>不可达 — 实时预览必需端口（请在路由器上配置端口映射！）</translation>
+        </message>
+        <message>
+            <source>LNG_00578</source>
+            <translation>已开放（%1 ms）— ISAPI 快速通道搜索</translation>
+        </message>
+        <message>
+            <source>LNG_00579</source>
+            <translation>不可达 — SDK 端口已开放时为可选项</translation>
+        </message>
+        <message>
+            <source>LNG_00580</source>
+            <translation>已通过 SDK 发现通道，但 RTSP 端口（%1）不可达 — 实时预览需要在路由器上映射 RTSP 端口！</translation>
+        </message>
+        <message>
+            <source>LNG_00632</source>
+            <translation>保存更改</translation>
+        </message>
+        <message>
+            <source>LNG_00646</source>
+            <translation>缩略图：%1/%2 (%3%)</translation>
+        </message>
+        <message>
+            <source>LNG_00773</source>
+            <translation>启用 PTZ（单击可禁用此录像机的 PTZ）</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>该录像机禁用 PTZ（单击以启用）</translation>
+        </message>
+        <message>
+            <source>LNG_00782</source>
+            <translation>NVR 布局已存在</translation>
+        </message>
+        <message>
+            <source>LNG_00783</source>
+            <translation>恢复NVR布局</translation>
+        </message>
+        <message>
+            <source>LNG_00784</source>
+            <translation>没有活动摄像机来创建 NVR 布局</translation>
+        </message>
+        <message>
+            <source>LNG_00795</source>
+            <translation>流密钥（可选）</translation>
+        </message>
+        <message>
+            <source>LNG_00796</source>
+            <translation>验证码（如果启用流加密）</translation>
+        </message>
+        <message>
+            <source>LNG_00797</source>
+            <translation>用于启用流加密的录像机的区分大小写的 Hik-Connect 验证码。对于未加密的记录器留空（使用 GPU 加速 RTSP）。</translation>
+        </message>
+        <message>
+            <source>LNG_00800</source>
+            <translation>显示/隐藏流密钥</translation>
+        </message>
+        <message>
+            <source>LNG_00807</source>
+            <translation>When a stream key is set, Live View, Playback, Thumbnails, and Downloads use the Hikvision SDK (PlayM4) instead of RTSP/FFmpeg.视频在 CPU 上解密和解码，无需 GPU 硬件加速（大型网格上的 CPU 使用率较高），加密的下载内容会动态重新编码为 MP4。留空，除非在刻录机上启用流加密。</translation>
+        </message>
+        <message>
+            <source>LNG_00826</source>
+            <translation>测试版功能 — 可能无法按预期工作或根本无法工作。</translation>
+        </message>
+    </context>
     <context>
         <name>NvrStatusDialog</name>
         <message>
@@ -1957,7 +2316,35 @@
             <source>LNG_00111</source>
             <translation>打开抓图目录</translation>
         </message>
-    <message><source>LNG_00068</source><translation>分配到当前窗格</translation></message><message><source>LNG_00725</source><translation>需要SDK登录录音机——无法加载录音信息。</translation></message><message><source>LNG_00736</source><translation>隐藏时间轴上的运动检测</translation></message><message><source>LNG_00737</source><translation>在时间轴上显示运动检测</translation></message><message><source>LNG_00738</source><translation>运动检测激活</translation></message><message><source>LNG_00739</source><translation>记录器保留：%1</translation></message><message><source>LNG_00751</source><translation>跳至时间 (HH:mm)，按 Enter</translation></message></context>
+        <message>
+            <source>LNG_00068</source>
+            <translation>分配到当前窗格</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>需要SDK登录录音机——无法加载录音信息。</translation>
+        </message>
+        <message>
+            <source>LNG_00736</source>
+            <translation>隐藏时间轴上的运动检测</translation>
+        </message>
+        <message>
+            <source>LNG_00737</source>
+            <translation>在时间轴上显示运动检测</translation>
+        </message>
+        <message>
+            <source>LNG_00738</source>
+            <translation>运动检测激活</translation>
+        </message>
+        <message>
+            <source>LNG_00739</source>
+            <translation>记录器保留：%1</translation>
+        </message>
+        <message>
+            <source>LNG_00751</source>
+            <translation>跳至时间 (HH:mm)，按 Enter</translation>
+        </message>
+    </context>
     <context>
         <name>Player</name>
         <message>
@@ -2144,7 +2531,43 @@
             <source>LNG_00187</source>
             <translation>关闭回退视图</translation>
         </message>
-    <message><source>LNG_00581</source><translation>RTSP 端口（%1）不可达</translation></message><message><source>LNG_00754</source><translation>实时查看已暂停（存档打开）</translation></message><message><source>LNG_00771</source><translation>PTZ控制（方向键全屏移动摄像机）</translation></message><message><source>LNG_00772</source><translation>云台速度（点击：加快，右键：减慢）</translation></message><message><source>LNG_00100</source><translation>关闭</translation></message><message><source>LNG_00798</source><translation>未收到解密视频 — 检查流密钥</translation></message><message><source>LNG_00799</source><translation>正在连接直播...</translation></message><message><source>LNG_00725</source><translation>需要SDK登录录音机——无法加载录音信息。</translation></message></context>
+        <message>
+            <source>LNG_00581</source>
+            <translation>RTSP 端口（%1）不可达</translation>
+        </message>
+        <message>
+            <source>LNG_00754</source>
+            <translation>实时查看已暂停（存档打开）</translation>
+        </message>
+        <message>
+            <source>LNG_00771</source>
+            <translation>PTZ控制（方向键全屏移动摄像机）</translation>
+        </message>
+        <message>
+            <source>LNG_00772</source>
+            <translation>云台速度（点击：加快，右键：减慢）</translation>
+        </message>
+        <message>
+            <source>LNG_00100</source>
+            <translation>关闭</translation>
+        </message>
+        <message>
+            <source>LNG_00798</source>
+            <translation>未收到解密视频 — 检查流密钥</translation>
+        </message>
+        <message>
+            <source>LNG_00799</source>
+            <translation>正在连接直播...</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>需要SDK登录录音机——无法加载录音信息。</translation>
+        </message>
+        <message>
+            <source>LNG_00888</source>
+            <translation>（预计德克萨斯州）</translation>
+        </message>
+    </context>
     <context>
         <name>RootWindow</name>
         <message>
@@ -2427,7 +2850,307 @@
             <source>LNG_00201</source>
             <translation>正在加载新窗口…</translation>
         </message>
-    <message><source>LNG_00588</source><translation>锁定网格选项</translation></message><message><source>LNG_00589</source><translation>解锁网格选项</translation></message><message><source>LNG_00656</source><translation>搜索相机</translation></message><message><source>LNG_00309</source><translation>可用版本：%1</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>锁定网格选项</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>解锁网格选项</translation>
+        </message>
+        <message>
+            <source>LNG_00656</source>
+            <translation>搜索相机</translation>
+        </message>
+        <message>
+            <source>LNG_00309</source>
+            <translation>可用版本：%1</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>全球摄像机流</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>自动（每个网格大小）</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>主流</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>子码流</translation>
+        </message>
+        <message>
+            <source>LNG_00878</source>
+            <translation>布局</translation>
+        </message>
+        <message>
+            <source>LNG_00879</source>
+            <translation>程序</translation>
+        </message>
+        <message>
+            <source>LNG_00880</source>
+            <translation>全屏</translation>
+        </message>
+        <message>
+            <source>LNG_00881</source>
+            <translation>检查更新</translation>
+        </message>
+        <message>
+            <source>LNG_00882</source>
+            <translation>重新启动</translation>
+        </message>
+        <message>
+            <source>LNG_00883</source>
+            <translation>重启KVision？</translation>
+        </message>
+        <message>
+            <source>LNG_00884</source>
+            <translation>连接丢失</translation>
+        </message>
+        <message>
+            <source>LNG_00885</source>
+            <translation>可用更新：%1</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>解锁自定义更新通道</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>默认值：Arkanista/KVision。接受所有者/存储库或 version.json 的完整 https:// URL。</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>节省</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>默认</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>已保存更新频道。</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>格式无效（使用所有者/存储库或 https://...）。</translation>
+        </message>
+        <message>
+            <source>LNG_00912</source>
+            <translation>实时网格预览</translation>
+        </message>
+        <message>
+            <source>LNG_00913</source>
+            <translation>流淌</translation>
+        </message>
+        <message>
+            <source>LNG_00914</source>
+            <translation>直播活跃且流畅</translation>
+        </message>
+        <message>
+            <source>LNG_00915</source>
+            <translation>正在连接…</translation>
+        </message>
+        <message>
+            <source>LNG_00916</source>
+            <translation>离线/错误</translation>
+        </message>
+        <message>
+            <source>LNG_00917</source>
+            <translation>已暂停</translation>
+        </message>
+        <message>
+            <source>LNG_00918</source>
+            <translation>空槽位</translation>
+        </message>
+        <message>
+            <source>LNG_00926</source>
+            <translation>故意省略实时视频以节省 CPU、GPU 和网络资源。</translation>
+        </message>
+        <message>
+            <source>LNG_00927</source>
+            <translation>捕获帧以查看</translation>
+        </message>
+        <message>
+            <source>LNG_00928</source>
+            <translation>捕捉...</translation>
+        </message>
+        <message>
+            <source>LNG_00929</source>
+            <translation>清晰的框架</translation>
+        </message>
+        <message>
+            <source>LNG_00299</source>
+            <translation>布局与网格工具</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>正在检查更新...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>您正在使用最新版本。</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>无法检查更新。</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>关闭</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>全部的</translation>
+        </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>显示和视口叠加</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>配置（导入/导出）</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>导出配置</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>导入配置</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>导入后自动重启KVision</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>导入配置并覆盖当前设置？</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>配置已导入。</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>配置导入失败。</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>打开窗口时默认显示顶栏</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>仅悬停时显示信息栏</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>仅悬停时显示窗格右下角控制图标</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>在窗格左下角显示摄像机信息</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>在窗格左上角显示通道状态</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>默认（全局）</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>强制 GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>强制CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>在视口徽章中显示解码详细信息</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>最大并发 GPU 插槽数</translation>
+        </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>选择文件...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>未选择文件</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>启用“码流选择”功能</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>允许修改窗格设置</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>启用“移除摄像机”功能</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>允许交换窗格位置</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>启用右键菜单</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>右键菜单设置</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>启用合并和分割视口</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>在上下文菜单中启用“添加摄像头”</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>启用“重命名”选项</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>允许更改视口纵横比</translation>
+        </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>辅助窗口 #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>未选择布局</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>允许在辅助窗口中进行 GPU 解码</translation>
+        </message>
+        <message>
+            <source>LNG_00942</source>
+            <translation>主窗口</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>清除</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>每个布局的视频解码</translation>
+        </message>
+    <message><source>LNG_00954</source><translation>适用于所有布局</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -4434,7 +5157,7 @@
             <source>LNG_00537</source>
             <translation>语言与本地化：新增端口选项完成多语言支持。</translation>
         </message>
-            <message>
+        <message>
             <source>LNG_00538</source>
             <translation>按录像机设置 RTSP 传输：每台录像机可单独选择 RTSP 传输协议（自动/TCP/UDP），提升广域网与 NAT 环境兼容性。</translation>
         </message>
@@ -4442,7 +5165,968 @@
             <source>LNG_00539</source>
             <translation>界面同步：窗格设置对话框正确反映录像机的 RTSP 传输协议设置。</translation>
         </message>
-<message><source>LNG_00540</source><translation>简化内部 URI：清理内部 hikvision:// 地址，去除多余的端口与凭据参数。</translation></message><message><source>LNG_00541</source><translation>自定义端口处理：修复自定义 HTTP 端口下 ISAPI 录像检索的回退逻辑。</translation></message><message><source>LNG_00542</source><translation>URI 迁移：启动时自动清理历史保存的 hikvision:// 地址，界面不再显示凭据与端口。</translation></message><message><source>LNG_00543</source><translation>诊断日志：设置中新增选项，可将完整的 FFmpeg 与 QML 诊断日志写入 kvision_diagnostic.log。</translation></message><message><source>LNG_00544</source><translation>自定义端口预览修复：修复自定义 HTTP/RTSP 端口下的实时预览，录像机设置变更后窗格即时刷新，并正确处理地址中的凭据编码。</translation></message><message><source>LNG_00545</source><translation>ISAPI 搜索架构：重构摄像机搜索流程，分别扫描 IP 代理、模拟与码流通道，并自动协商 Digest/Basic 认证。</translation></message><message><source>LNG_00546</source><translation>控制台内存报告：记录每次周期性内存回收后归还系统内核的确切内存量。</translation></message><message><source>LNG_00547</source><translation>简体中文（zh_CN）翻译重构：采用规范的安防监控行业术语重写全部界面翻译（PR #6，由 @kunxiang1 贡献）。</translation></message><message><source>LNG_00548</source><translation>Ubuntu/Debian 安装脚本与故障排除：新增一键安装脚本（tools/install_ubuntu.sh），并在全部 22 种语言的用户手册中补充 RTSP 码流与 QtMultimedia 故障排除指南。</translation></message><message><source>LNG_00549</source><translation>生成完整诊断日志（需重启）</translation></message><message><source>LNG_00550</source><translation>稳定性与码流修复：硬件加速初始化失败时自动回退至软件解码，修复无备用地址时 hikvision:// 通道的自动/子码流切换，补充诊断日志选项的多语言翻译，保留 stderr 上的严重 QML 启动错误，并显式指定 C++17 AVDictionary 删除器类型。</translation></message><message><source>LNG_00551</source><translation>导入 / 导出</translation></message><message><source>LNG_00552</source><translation>在 Linux 和 Windows 系统之间备份与迁移录像机、画面布局及应用配置。</translation></message><message><source>LNG_00553</source><translation>导出配置</translation></message><message><source>LNG_00554</source><translation>将当前设置（录像机、画面布局、系统选项）保存为跨平台兼容的配置文件。</translation></message><message><source>LNG_00555</source><translation>导出配置到文件...</translation></message><message><source>LNG_00556</source><translation>导入配置</translation></message><message><source>LNG_00557</source><translation>从配置文件（.conf / .ini）加载设置。截图和录像保存路径将自动适配当前操作系统。</translation></message><message><source>LNG_00558</source><translation>从文件导入配置...</translation></message><message><source>LNG_00559</source><translation>当前活动配置文件</translation></message><message><source>LNG_00560</source><translation>打开配置文件夹</translation></message><message><source>LNG_00561</source><translation>配置已成功导出至：%1</translation></message><message><source>LNG_00562</source><translation>已成功从文件导入配置：%1</translation></message><message><source>LNG_00563</source><translation>读取或写入配置文件时发生错误。</translation></message><message><source>LNG_00564</source><translation>跨平台支持（Linux / Windows）与配置导入/导出：合并 Windows x64 构建支持（PR #7，由 @kunxiang1 提交），新增“导入 / 导出”标签页以支持在 Linux 和 Windows 之间迁移配置文件（.conf / .ini）并自动适配录像与截图保存路径，在 Windows 上统一使用 INI 配置文件格式（%APPDATA%\KVision\KVision.ini），并修复了 Windows 路径开头多余斜杠（/）的问题。</translation></message><message><source>LNG_00565</source><translation>录像回放下载与转换修复：通过在 Windows 发布包中内置 ffmpeg.exe、新增三级转换流水线（带 AAC 音频的 ffmpeg CLI、无音频 -an 重试及进程内 libavformat 混流回退）、实时读取 NTFS 文件大小以及在 SDK 超时前自动完成停滞下载，彻底解决了 .pspart 转 .mp4 失败的问题。</translation></message><message><source>LNG_00566</source><translation>抓图与录像文件夹浏览修复：新增支持原生 explorer.exe 回退的 Context.openLocalFolder() 方法，修复了 Windows 下快捷抓图弹窗（SnapshotSavedDialog）及下载/设置界面中“浏览”按钮无法打开文件夹的问题。</translation></message><message><source>LNG_00567</source><translation>Windows 可执行文件图标与视觉优化：将多分辨率应用图标（kvision.ico）与版本资源信息（kvision.rc）直接嵌入 kvision.exe，并优化了深色 Compact 主题下复选框（CheckBox）的视觉样式。</translation></message><message><source>LNG_00568</source><translation>Windows 系统统计面板修复：新增原生 Win32 CPU 与内存（RAM）占用监测、基于 Toolhelp32 的多窗口与子进程识别、通过 Windows nvml.dll 与通用 Windows PDH 性能计数器（支持 NVIDIA、AMD、Intel）读取 GPU 与显存（VRAM）占用，并消除了打开面板时的网络速率（Mbps）与 CPU 采样抖动。</translation></message><message><source>LNG_00582</source><translation>“远程录像机（WAN / NAT）”模式与端口连通性检测：新增内置 TCP 端口检测工具（SDK、RTSP、HTTP）及单台录像机公网/NAT 优化配置（扩大 FFmpeg 探测缓冲与超时阈值、自动强制 TCP 传输、多画面使用子码流且放大时切换主码流、多通道错峰启动与指数退避重连），并在 RTSP 端口未映射时直接在画面上给出明确提示。</translation></message><message><source>LNG_00583</source><translation>通道发现与跨网拉流修复（Issue #9）：修复 HTTP 端口关闭时混合型 DVR（同轴 BNC + IP）及 NVR 的模拟与数字通道发现问题（修正 RTSP 通道号映射、通过 SDK 读取 OSD 通道名称，并新增 SDK NET_DVR_FindFile_V40 录像时间轴备用检索），以原生 Qt 网络请求替代外部 curl 调用，解决 FFmpeg 4.x 与 5.0+ 的 RTSP timeout/stimeout 选项冲突，支持子码流关键帧请求（MakeKeyFrameSub），并修复子码流失败自动回退主码流机制。</translation></message><message><source>LNG_00584</source><translation>当前通道已启用“远程录像机（WAN / NAT）”模式，FFmpeg 参数由系统自动管理。</translation></message><message><source>LNG_00587</source><translation>顶部栏激活区域高度（px）</translation></message><message><source>LNG_00585</source><translation>顶部工具栏多行视图动态换行：重构了顶部停靠栏，使视图和录像机按钮根据窗口宽度和名称长度自动换行显示为多行（Flow 布局）；扩展背景仅在视图区域下方呈垂直边缘并带统一圆角向下延伸，并通过窗口级指针追踪防止悬停在任意行按钮上时误触发自动隐藏。</translation></message><message><source>LNG_00586</source><translation>高对比度垂直滚动条：在 NVR 状态对话框的录像机列表中添加了清晰可见的垂直滚动条，并修复了侧边栏所有设置选项卡中垂直滚动条的位置与可见性，配备清晰的轨道边框和青色悬停高亮。</translation></message><message><source>LNG_00590</source><translation>顶栏持续时间（毫秒）</translation></message><message><source>LNG_00591</source><translation>启用合并和分割视口</translation></message><message><source>LNG_00595</source><translation>顶部栏网格扩展器和自动隐藏调整：用紧凑的 V 形扩展器替换网格锁定开关，具有动态锁定/解锁工具提示，在 4 行突出内以 3x3 矩阵排列网格大小按钮，选项按钮位于第 1 行，右对齐预设视图按钮，并添加了可配置的顶部栏触发区域高度 (px) 和持久延迟（毫秒，默认 500 毫秒），跨窗口实时同步。</translation></message><message><source>LNG_00596</source><translation>持久合并视口和上下文菜单合并/分割：在较大和较小网格（例如 4x4 -&gt; 2x2 -&gt; 4x4）之间切换时保留合并视口跨度（savedColumnSpan/savedRowSpan），修复了 ViewportsLayoutModel 中的调整大小分配段错误，添加了符合人体工程学的右键单击上下文菜单支持以进行合并（具有实时青色单元预览和智能边缘锚定的 2x2+ 子菜单）和一键分割，以及用于启用/禁用它的设置切换。</translation></message><message><source>LNG_00597</source><translation>本地化上下文和标签发布自动化：升级了translate_ts.py以自动将翻译密钥放入其确切的QML上下文中，在所有23种语言中重新定位最近的密钥（LNG_00585–LNG_00594），并统一标签发布工作流程，以便v*版本等待Debian/Ubuntu、AppImage和Windows自动构建并发布所有资产。</translation></message><message><source>LNG_00598</source><translation>立即设置持久性修复：解决了 QML 设置（500 毫秒计时器）和配置文件观察器重新加载之间的竞争条件，该条件可能会将“禁用视口缩放动画”和其他复选框选项恢复到之前的磁盘状态；通过 Context.writeSetting() 立即保留所有侧边栏复选框和 lockGridSize，恢复反应式 CheckBox 绑定，并在应用程序退出时刷新设置。</translation></message><message><source>LNG_00599</source><translation>俄语本地化（PR #10）：添加了 @demon-5656 在 PR #10 中贡献的俄语 UI 翻译目录（Русский (ИИ)），将其注册到 Context、SideBar 和 translate_ts.py 中，并翻译了所有 30 个较新的 PR 后字符串 (LNG_00569–LNG_00598)。</translation></message><message><source>LNG_00600</source><translation>布局组</translation></message><message><source>LNG_00621</source><translation>顶部栏背景透明度</translation></message><message><source>LNG_00622</source><translation>0% = 不透明背景，100% = 完全透明</translation></message><message><source>LNG_00635</source><translation>视图组和可折叠顶栏框：添加了“布局组”选项卡，将自定义视图、NVR 视图和 NVR 网格分组到带有网络图标的框架停靠框中、在删除之前保留空组、折叠组按钮上的活动视图字幕、与“默认折叠”同步的标题栏 Pin 切换、单击外部或离开/折叠顶栏时自动折叠以及内联换行分隔符。</translation></message><message><source>LNG_00636</source><translation>无需流中断的拖放重新排序：添加了跨预设和布局组（顶栏主序列、组顺序和组成员）的实时拖放重新排序以及“也显示为未分组”切换，同时保持活动实时摄像机流干净运行并在辅助窗口之间同步。</translation></message><message><source>LNG_00637</source><translation>顶部栏透明度和设置/NVR 摄像机列表 UI 改进：添加了跨窗口同步的实时顶部栏背景透明度 (0%-100%) 滑块、NVR 编辑中的直接“保存更改”操作，无需强制重新发现、所有设置选项卡和 NVR 摄像机列表窗口（包括平铺按钮和缩略图生成器）的统一角半径、矢量 NVR 录像机标题图标以及详细的视图组文档。</translation></message><message><source>LNG_00638</source><translation>资源和稳定性验证：审核动态组展开/折叠、视图重新排序和 NVR 编辑路径，以确保正确的玩家池和零内存增长。</translation></message><message><source>LNG_00641</source><translation>启动视图恢复和隐藏视图修复：始终在启动时恢复最后一个活动视图，而不覆盖保存的选择，严格防止激活或建议隐藏视图（如果全部隐藏，则回退到第一个可见视图或无），并切换到补丁版本控制（v2.7.10）。</translation></message><message><source>LNG_00643</source><translation>在上下文菜单中启用“添加摄像头”</translation></message><message><source>LNG_00649</source><translation>NVR 录像机拖放重新排序、添加摄像机上下文菜单和批量布局选择：在设置中添加了 NVR 录像机的动画拖放重新排序，具有实时推开间距，与视口右键单击“添加摄像机”子菜单同步。添加了摄像机网格多重选择和批量添加到具有空槽优先级的活动布局、带有实时进度徽章的自动缩略图生成、级联记录器删除清理，并解决了 NVR 设置持久性竞争和重复布局创建。</translation></message><message><source>LNG_00650</source><translation>全新安装启动崩溃和可移植性修复：通过推迟 configFileChanged 通知并在写入选项之前保留 AV 格式迁移标志，修复了在没有现有配置文件的全新安装中出现的无限配置同步递归崩溃 (SIGSEGV)，并删除了未使用的 libavdevice 依赖项，以便 KVision 在没有 libjack 的最小 Linux 发行版和 AppImage 环境中干净运行。</translation></message><message><source>LNG_00651</source><translation>AppImage：修复了 Hikvision NVR 的 RTSP SHA-256 摘要身份验证（401 未经授权）</translation></message><message><source>LNG_00652</source><translation>修复了所有 23 种语言目录中缺失、混合语言和损坏的占位符翻译条目</translation></message><message><source>LNG_00653</source><translation>用户界面</translation></message><message><source>LNG_00654</source><translation>视口信息徽章字体大小</translation></message><message><source>LNG_00666</source><translation>从顶栏和视口上下文菜单中添加了快速摄像机搜索 (Ctrl+F / Ctrl+S)，显示缩略图、分配的视图以及要在布局上突出显示、在 1x1 存档中播放或分配到选定视口的操作。</translation></message><message><source>LNG_00667</source><translation>在布局中添加了颜色选择器，以自定义顶部栏、布局组和相机搜索结果中的布局按钮的颜色。</translation></message><message><source>LNG_00668</source><translation>将上下文菜单和用户界面设置移至“设置”下的专用用户界面子选项卡中，添加了可配置的视口信息徽章字体大小（1-72 像素）以及统一的选项标签字体大小。</translation></message><message><source>LNG_00669</source><translation>更新了存档窗口顶部栏以尊重背景透明度，对存档摄像机列表 + 按钮进行了现代化改造，并向所有视口上下文菜单项添加了图标。</translation></message><message><source>LNG_00670</source><translation>这些视图的功能有限，旨在通过 ONVIF/RTSP 或来自其他类型录像机的单独 ONVIF/RTSP 通道直接添加任意摄像机。</translation></message><message><source>LNG_00671</source><translation>这些布局是海康威视 NVR 录像机的默认网格。</translation></message><message><source>LNG_00672</source><translation>受到推崇的</translation></message><message><source>LNG_00673</source><translation>这些是用户构建的视图，由来自各种 NVR 录像机的可用配置摄像机组成。</translation></message><message><source>LNG_00675</source><translation>启用“重命名”选项</translation></message><message><source>LNG_00679</source><translation>从实时视图重命名摄像机：在摄像机右键菜单（适用于海康威视摄像机）中添加了重命名选项，并带有干净的弹出对话框和上下文菜单设置中的切换开关。</translation></message><message><source>LNG_00680</source><translation>更清晰的禁用菜单选项：改进了视口右键单击菜单，使不可用的选项在暗灰色阴影和统一的悬停突出显示颜色中保持清晰可读。</translation></message><message><source>LNG_00681</source><translation>改进的布局组织：将布局组移动到布局下的子选项卡中，并将 NVR 视图布局（网格视图）放置在布局页面的顶部。</translation></message><message><source>LNG_00682</source><translation>翻译的摄像机计数标签：在所有支持的语言中本地化了“添加摄像机”子菜单中的摄像机计数标签。</translation></message><message><source>LNG_00683</source><translation>一致的对话框页脚和自适应按钮：在重命名摄像机、视口设置、NVR 状态和快照保存对话框中统一页脚栏和自适应按钮宽度，将录像机名称添加到重命名摄像机，并在确认前进行重置预览。</translation></message><message><source>LNG_00684</source><translation>可靠的设置保存：修复了关闭辅助窗口或更新后可能会重置“完全禁用音频处理”和“禁用视口缩放动画”等选项的问题。现在，在任何窗口中更改的设置都会保存并同步。</translation></message><message><source>LNG_00685</source><translation>缩略图生成稳定性：修复了在后台运行实时视图时生成相机缩略图时发生的崩溃（尤其是在 Windows 上）。</translation></message><message><source>LNG_00686</source><translation>干净的应用程序启动：防止面板窗口在崩溃后主窗口完成加载之前启动时打开为空。</translation></message><message><source>LNG_00687</source><translation>存档播放崩溃修复：以前，NVR 解码器中损坏或大小异常的帧可能会溢出内存并导致存档播放崩溃。现在，在复制帧之前，会严格验证尺寸和缓冲区大小。</translation></message><message><source>LNG_00688</source><translation>多摄像机存档会话：以前，从一台录像机一次打开多个存档摄像机可能会重复登录或在出错时断开其他窗口的连接。现在，并发登录可以干净地共享一个会话，并且可以隔离错误。</translation></message><message><source>LNG_00689</source><translation>立即凭证更改：以前，更改记录器用户名或密码会继续重复使用 IP/端口缓存的旧会话，直到重新启动。现在也会检查凭据，因此更改会立即应用。</translation></message><message><source>LNG_00690</source><translation>记录导出错误检查：以前，网络/SDK 错误后超过 4 KB 的部分文件可能会被标记为成功的 MP4 下载。现在，错误会正确删除不完整的文件、等待 SDK 启动并验证搜索日期。</translation></message><message><source>LNG_00691</source><translation>Windows 上的窗口限制和自定义配置：以前，辅助窗口限制在 Windows 上不起作用（/proc 仅适用于 Linux），并且启动时会忽略自定义 -c 配置。现在，跨平台锁在任何地方都强制执行限制，并且 -c 受到尊重。</translation></message><message><source>LNG_00692</source><translation>更流畅的存档控制和状态横幅：以前，快速多摄像机存档启动可能会短暂闪烁红色“无录制警告”，并且 FPS/播放状态存在线程争用。现在状态更新是原子的，并且播放启动不再闪烁红色。</translation></message><message><source>LNG_00693</source><translation>实时视图中较低的空闲 CPU 使用率：以前，隐藏的传统模拟播放器在每个摄像头图块上以 25 Hz 的频率运行。现在，它仅在显式启用时加载，并在隐藏时停止计时器。</translation></message><message><source>LNG_00694</source><translation>Flatpak 和 RPM Linux 修复：修复了 Flatpak 和 RPM 包中 Hikvision SDK 的库搜索路径 (INSTALL_RPATH)，并在 Flatpak 中捆绑了 FFmpeg 9.1，用于 H.265 (HEVC) 播放和 SHA-256 RTSP 摘要身份验证。</translation></message><message><source>LNG_00695</source><translation>自动检查更新</translation></message><message><source>LNG_00696</source><translation>检查更新</translation></message><message><source>LNG_00697</source><translation>正在检查更新...</translation></message><message><source>LNG_00698</source><translation>您正在使用最新版本。</translation></message><message><source>LNG_00699</source><translation>无法检查更新。</translation></message><message><source>LNG_00700</source><translation>静音脉冲更新发光指示器</translation></message><message><source>LNG_00701</source><translation>导入配置——存储路径</translation></message><message><source>LNG_00702</source><translation>选择快照和导出视频在此计算机上的保存位置：</translation></message><message><source>LNG_00703</source><translation>快照文件夹（图像）：</translation></message><message><source>LNG_00704</source><translation>录音文件夹（视频）：</translation></message><message><source>LNG_00705</source><translation>浏览...</translation></message><message><source>LNG_00706</source><translation>保持最新状态</translation></message><message><source>LNG_00707</source><translation>系统默认值</translation></message><message><source>LNG_00708</source><translation>在导入的文件中：%1（针对此系统进行了调整）</translation></message><message><source>LNG_00709</source><translation>在导入的文件中：%1</translation></message><message><source>LNG_00710</source><translation>进口</translation></message><message><source>LNG_00711</source><translation>取消</translation></message><message><source>LNG_00712</source><translation>改进的更新通知：更新检查现在使用静态 version.json 发布文件（具有旧版 API 回退），并在主窗口中每 12 小时运行一次，选项按钮和顶部边缘上有绿色脉冲发光，以及手动检查、切换自动检查或静音发光的设置。</translation></message><message><source>LNG_00713</source><translation>顶栏视觉改进：使用现代深色风格和视频历史播放图标重新设计了存档按钮，并用更大的平面 SVG 警告三角形替换了 NVR 错误指示器上的感叹号。</translation></message><message><source>LNG_00714</source><translation>配置导入时的存储路径确认：导入配置文件现在会打开一个模式对话框来确认或选择快照和视频文件夹，自动检测来自其他操作系统、用户帐户或丢失驱动器的不兼容路径。</translation></message><message><source>LNG_00715</source><translation>选项面板清理：将内部侧边栏模块重命名为OptionsPanel，删除了旧的侧边栏残留物，并更新了选项工具提示，同时保持现有用户设置完全兼容。</translation></message><message><source>LNG_00716</source><translation>NixOS / Nix Flakes 和 KVision VMS 品牌：添加了经过验证的 Nix Flakes 对 NixOS (x86_64-linux) 的支持，并更新了 KVision VMS 面向用户的应用程序品牌。</translation></message><message><source>LNG_00717</source><translation>独立演示模式 (--demo)：在临时配置中启动带有示例网络摄像机、预配置布局、缩略图和存档播放的 KVision，而无需触及本地设置。</translation></message><message><source>LNG_00718</source><translation>Flatpak 和 Flathub 准备情况：将 KDE 运行时更新到 5.15-25.08，添加了 AppStream 元数据和 Flathub 清单，切换到 Fallback-x11，并在 CMake 中启用 -DBUILD_TESTING=OFF。</translation></message><message><source>LNG_00719</source><translation>缩略图路径一致性：辅助窗口现在一致地解析活动配置目录 (-c / --demo) 中的相机缩略图。</translation></message><message><source>LNG_00720</source><translation>全屏退出选择修复：防止通过双击退出全屏视图时意外选择多个摄像机，同时保持 Shift+Click、Shift+Arrow 和网格范围选择正常工作。</translation></message><message><source>LNG_00721</source><translation>实时视图拖放：将任何摄像机图块拖到另一个插槽上以交换位置，或直接从“录像机”和“摄像机搜索”窗口中放置摄像机。</translation></message><message><source>LNG_00722</source><translation>存档拖放：将摄像机从存档侧栏拖动到任何播放器插槽中，或在插槽之间拖动以交换和重新排列视图。</translation></message><message><source>LNG_00723</source><translation>更流畅的多摄像机播放：将新摄像机添加到存档播放网格中不再中断或重新加载正在播放的摄像机。</translation></message><message><source>LNG_00724</source><translation>回放启动修复：解决了某些海康威视摄像机录像在存档回放窗口中加载时可能卡住的问题。</translation></message><message><source>LNG_00726</source><translation>清除存档登录错误通知：当 SDK 登录录音机失败或无法加载录音详细信息时，存档播放器现在会显示清晰的警告消息。</translation></message><message><source>LNG_00735</source><translation>语言</translation></message><message><source>LNG_00740</source><translation>经典运动检测时间线标记：在所有海康威视 NVR 录制模式的存档回放和快速回放中的录制条上方添加了一条细霓虹黄色线，并具有快速通道预检查和时间线切换按钮。</translation></message><message><source>LNG_00741</source><translation>存档侧边栏徽章：当经典运动检测处于活动状态时，摄像机图块现在会显示黄色运动徽章，并且可折叠录音机标题会在悬停时显示带有最早录制日期的保留徽章。</translation></message><message><source>LNG_00742</source><translation>多摄像机颜色编码和日历点：加载的存档视口使用与其时间线条相匹配的 1 px 颜色边框，日历显示每个摄像机的记录天数的彩色点，日历标题显示每个摄像机的保留期限。</translation></message><message><source>LNG_00743</source><translation>重新设计的录音下载对话框：重建导出窗口，具有统一的黑色圆形部分、快速持续时间预设（+15m、+30m、+1h、+2h）、实时持续时间徽章、对齐的路径字段和一致的按钮。</translation></message><message><source>LNG_00744</source><translation>更快的时间线加载和午夜平移：加速月度日历和分段加载（ISAPI dailyDistribution、SDK MRD、快速搜索）和固定多摄像机跨午夜 (00:00) 平移，并具有平滑的去抖动更新。</translation></message><message><source>LNG_00745</source><translation>快速播放关闭突出显示：向快速播放关闭按钮添加了高对比度的红色药丸突出显示，使其在黑暗或明亮的视频场景中保持清晰可见。</translation></message><message><source>LNG_00746</source><translation>突出的语言设置和英语后备：将语言选择器移至用户界面设置中自己的顶级部分，改进了操作系统语言检测，并添加了永久的每键英语后备。</translation></message><message><source>LNG_00747</source><translation>快速播放最近的镜头修复：扩大了快速播放录制搜索窗口（-6h 至 +2h），因此即使 NVR 时钟落后于 PC，海康威视 NVR 也始终返回活动的多小时连续录制块并自动对齐播放。</translation></message><message><source>LNG_00748</source><translation>ISAPI 本地时区搜索修复：将 Hikvision ISAPI 记录和运动搜索查询时间戳从 UTC 切换为本地挂钟时间，以匹配所有时区的 NVR 语义。</translation></message><message><source>LNG_00749</source><translation>自动 NVR 时钟漂移补偿：自动检测每个录像机的时钟偏移 (SDK/ISAPI)，以便快速播放和存档中的录制和运动时间线栏与当前 PC 时间对齐，而播放搜索和下载则将时间戳转换回 NVR 时钟。</translation></message><message><source>LNG_00750</source><translation>快速播放开始偏移设置：快速播放现在支持配置的“按秒开始播放”选项（固定到 30 分钟条形窗口），而不是使用硬编码的 60 秒偏移。</translation></message><message><source>LNG_00752</source><translation>存档播放打开时暂停大网格的实时视图</translation></message><message><source>LNG_00753</source><translation>网格中活动摄像机的最小数量</translation></message><message><source>LNG_00755</source><translation>存档时间线播放头拖动和 HH:mm 时间跳跃：直接在存档时间轴上拖动红色播放头（带有水平调整光标和午夜交叉点）或在工具栏中输入 HH:mm 时间以立即跳转。</translation></message><message><source>LNG_00756</source><translation>在存档播放期间暂停大网格的实时视图：添加了“常规设置”选项（具有可配置的活动摄像机阈值 1-64，默认为 24​​），该选项可在存档播放打开时暂停实时摄像机流并显示暂停叠加。</translation></message><message><source>LNG_00757</source><translation>更快的存档解码和更低的空闲 CPU 使用率：将存档 YV12 到 BGRA 转换切换为 SIMD 加速的 libswscale，在 SDK 初始化期间预热 PlayM4，并将空闲系统统计数据轮询从 1 秒减少到 10 秒。</translation></message><message><source>LNG_00758</source><translation>存档初始搜索超时保护：添加了 6 秒回退计时器，因此当 NVR 时钟偏移回复延迟或丢失时，初始存档播放对齐不会停止。</translation></message><message><source>LNG_00759</source><translation>简体中文 Windows 安装程序：向 Windows Inno Setup 安装程序添加了简体中文语言支持 (ChineseSimplified.isl)。</translation></message><message><source>LNG_00768</source><translation>禁用不活动的 NVR/DVR 通道 (#18)：在“录像机摄像机”窗口中添加了每个通道和批量启用/禁用控件。禁用的频道对存档播放（跳过保留和运动扫描）、摄像机搜索、缩略图生成和 NVR 预设网格保持隐藏状态。</translation></message><message><source>LNG_00769</source><translation>更快的存档色彩空间转换：仅在 SwsContext 或视频尺寸发生变化时重新配置 libswscale 色彩空间详细信息，而不是在每一帧上重复配置。</translation></message><message><source>LNG_00770</source><translation>清理 Hikvision SDK 后台线程关闭：将分离的 SDK 初始化线程替换为加入 ~HikvisionManager() 中的可连接线程，并将 HikvisionManager 的父级设置为 QApplication。</translation></message><message><source>LNG_00777</source><translation>PTZ 平移/倾斜/变焦控制（#19）：添加了完整的海康威视 PTZ 控制（8 个方向，速度 1-7，光学变焦），带有响应灵敏、可拖动的屏幕方向键（双击重置）和故障安全移动停止。</translation></message><message><source>LNG_00778</source><translation>键盘 PTZ 和焦点修复：在全屏、1x1 视图或 PTZ 板打开（Esc 将其关闭）时使用箭头键控制 PTZ，使用统一的 +/- 光学变焦（仅支持变焦相机的回退），并享受改进的键盘焦点保留。</translation></message><message><source>LNG_00779</source><translation>自动 PTZ 检测和每个录像机/每个摄像机切换：自动探测每个 HTTP 端口的 PTZ 功能并隐藏非 PTZ 通道上的控件，在录像机设置和录像机摄像机中快速禁用 PTZ 切换，以及放大的摄像机图块和固定图标宽高比。</translation></message><message><source>LNG_00780</source><translation>演示模式虚拟 PTZ (--demo)：添加了交互式虚拟平移、倾斜、对角线、速度和变焦模拟，并在 6 个室外演示通道上提供实时遥测读数。</translation></message><message><source>LNG_00781</source><translation>PTZ 板关闭按钮：在屏幕 PTZ 板的右上角添加了一个关闭 (x) 按钮，镜像拖动手柄。它会停止任何移动，隐藏键盘，并将键盘焦点返回到视口。</translation></message><message><source>LNG_00785</source><translation>视频适配</translation></message><message><source>LNG_00786</source><translation>填充（裁剪）</translation></message><message><source>LNG_00787</source><translation>适合（条）</translation></message><message><source>LNG_00788</source><translation>拉紧</translation></message><message><source>LNG_00789</source><translation>控制当相机纵横比与图块不同时实时相机图块的缩放方式。填充作物边缘而不变形； Fit 显示全图，带有黑条；拉伸通过拉伸图片来填充图块。</translation></message><message><source>LNG_00790</source><translation>摄像站</translation></message><message><source>LNG_00791</source><translation>KVision 打开时防止计算机进入睡眠状态</translation></message><message><source>LNG_00792</source><translation>KVision 打开时防止屏幕消隐和屏幕保护程序</translation></message><message><source>LNG_00793</source><translation>登录时全屏启动 KVision</translation></message><message><source>LNG_00794</source><translation>用户登录时自动以全屏模式启动 KVision。</translation></message><message><source>LNG_00808</source><translation>临时下载文件夹</translation></message><message><source>LNG_00809</source><translation>默认（目标文件夹）</translation></message><message><source>LNG_00810</source><translation>风俗</translation></message><message><source>LNG_00811</source><translation>选择临时下载文件夹</translation></message><message><source>LNG_00812</source><translation>下载时存储中间 .pspart 文件（包括即时解密）。导出到 USB 驱动器、网络共享或云同步文件夹时，选择快速的本地 SSD/NVMe。</translation></message><message><source>LNG_00814</source><translation>允许更改视口纵横比</translation></message><message><source>LNG_00827</source><translation>重置视口</translation></message><message><source>LNG_00828</source><translation>重置所有布局中所有视口上手动覆盖的宽高比设置 (%1)？录像机选项中的每个摄像机设置将保持不变。</translation></message><message><source>LNG_00829</source><translation>当前没有视口具有手动纵横比覆盖。</translation></message><message><source>LNG_00831</source><translation>通过右键单击菜单和布局和网格工具，以及受确认保护的重置视口操作，在全局、每个摄像机（批量选择）和每个视口中进行视频适合/宽高比控制（保持宽高比、填充/裁剪、拉伸）</translation></message><message><source>LNG_00832</source><translation>常规设置中的“保持系统唤醒”和“防止屏幕消隐”选项（Windows 和 Linux/Flatpak 默认启用），以及登录时自动启动和以全屏模式启动</translation></message><message><source>LNG_00833</source><translation>通过录像机设置中的流加密密钥 (streamKey) 提供加密海康威视流支持 (BETA)，用于实时查看、存档回放、摄像机缩略图和动态解密 MP4 录像下载（未加密的录像机保持不变）</translation></message><message><source>LNG_00834</source><translation>自定义临时文件夹选项（默认/自定义）用于记录下载并自动回退，以及记录器设置中的一键恢复 NVR 视图操作</translation></message><message><source>LNG_00835</source><translation>重新设计的布局和网格工具窗口，具有适当的大小/滚动、活动布局徽章、拆分选定单元格和辅助窗口支持；按 Esc 键关闭“设置”、“录像机相机”以及“布局和网格工具”；彩色动作图标和固定相机磁贴悬停闪烁</translation></message><message><source>LNG_00836</source><translation>在 Linux 上的私有 hik-openssl/ 目录中隔离 Hikvision SDK OpenSSL 1.1 库，以防止 TLS 冲突，通过自动子流回退改进 RTSP 缩略图解码，并修复无组过滤器和 &gt;256 通道 SDK 索引中的 NVR 布局可见性</translation></message></context>
+        <message>
+            <source>LNG_00540</source>
+            <translation>简化内部 URI：清理内部 hikvision:// 地址，去除多余的端口与凭据参数。</translation>
+        </message>
+        <message>
+            <source>LNG_00541</source>
+            <translation>自定义端口处理：修复自定义 HTTP 端口下 ISAPI 录像检索的回退逻辑。</translation>
+        </message>
+        <message>
+            <source>LNG_00542</source>
+            <translation>URI 迁移：启动时自动清理历史保存的 hikvision:// 地址，界面不再显示凭据与端口。</translation>
+        </message>
+        <message>
+            <source>LNG_00543</source>
+            <translation>诊断日志：设置中新增选项，可将完整的 FFmpeg 与 QML 诊断日志写入 kvision_diagnostic.log。</translation>
+        </message>
+        <message>
+            <source>LNG_00544</source>
+            <translation>自定义端口预览修复：修复自定义 HTTP/RTSP 端口下的实时预览，录像机设置变更后窗格即时刷新，并正确处理地址中的凭据编码。</translation>
+        </message>
+        <message>
+            <source>LNG_00545</source>
+            <translation>ISAPI 搜索架构：重构摄像机搜索流程，分别扫描 IP 代理、模拟与码流通道，并自动协商 Digest/Basic 认证。</translation>
+        </message>
+        <message>
+            <source>LNG_00546</source>
+            <translation>控制台内存报告：记录每次周期性内存回收后归还系统内核的确切内存量。</translation>
+        </message>
+        <message>
+            <source>LNG_00547</source>
+            <translation>简体中文（zh_CN）翻译重构：采用规范的安防监控行业术语重写全部界面翻译（PR #6，由 @kunxiang1 贡献）。</translation>
+        </message>
+        <message>
+            <source>LNG_00548</source>
+            <translation>Ubuntu/Debian 安装脚本与故障排除：新增一键安装脚本（tools/install_ubuntu.sh），并在全部 22 种语言的用户手册中补充 RTSP 码流与 QtMultimedia 故障排除指南。</translation>
+        </message>
+        <message>
+            <source>LNG_00549</source>
+            <translation>生成完整诊断日志（需重启）</translation>
+        </message>
+        <message>
+            <source>LNG_00550</source>
+            <translation>稳定性与码流修复：硬件加速初始化失败时自动回退至软件解码，修复无备用地址时 hikvision:// 通道的自动/子码流切换，补充诊断日志选项的多语言翻译，保留 stderr 上的严重 QML 启动错误，并显式指定 C++17 AVDictionary 删除器类型。</translation>
+        </message>
+        <message>
+            <source>LNG_00551</source>
+            <translation>导入 / 导出</translation>
+        </message>
+        <message>
+            <source>LNG_00552</source>
+            <translation>在 Linux 和 Windows 系统之间备份与迁移录像机、画面布局及应用配置。</translation>
+        </message>
+        <message>
+            <source>LNG_00553</source>
+            <translation>导出配置</translation>
+        </message>
+        <message>
+            <source>LNG_00554</source>
+            <translation>将当前设置（录像机、画面布局、系统选项）保存为跨平台兼容的配置文件。</translation>
+        </message>
+        <message>
+            <source>LNG_00555</source>
+            <translation>导出配置到文件...</translation>
+        </message>
+        <message>
+            <source>LNG_00556</source>
+            <translation>导入配置</translation>
+        </message>
+        <message>
+            <source>LNG_00557</source>
+            <translation>从配置文件（.conf / .ini）加载设置。截图和录像保存路径将自动适配当前操作系统。</translation>
+        </message>
+        <message>
+            <source>LNG_00558</source>
+            <translation>从文件导入配置...</translation>
+        </message>
+        <message>
+            <source>LNG_00559</source>
+            <translation>当前活动配置文件</translation>
+        </message>
+        <message>
+            <source>LNG_00560</source>
+            <translation>打开配置文件夹</translation>
+        </message>
+        <message>
+            <source>LNG_00561</source>
+            <translation>配置已成功导出至：%1</translation>
+        </message>
+        <message>
+            <source>LNG_00562</source>
+            <translation>已成功从文件导入配置：%1</translation>
+        </message>
+        <message>
+            <source>LNG_00563</source>
+            <translation>读取或写入配置文件时发生错误。</translation>
+        </message>
+        <message>
+            <source>LNG_00564</source>
+            <translation>跨平台支持（Linux / Windows）与配置导入/导出：合并 Windows x64 构建支持（PR #7，由 @kunxiang1 提交），新增“导入 / 导出”标签页以支持在 Linux 和 Windows 之间迁移配置文件（.conf / .ini）并自动适配录像与截图保存路径，在 Windows 上统一使用 INI 配置文件格式（%APPDATA%\KVision\KVision.ini），并修复了 Windows 路径开头多余斜杠（/）的问题。</translation>
+        </message>
+        <message>
+            <source>LNG_00565</source>
+            <translation>录像回放下载与转换修复：通过在 Windows 发布包中内置 ffmpeg.exe、新增三级转换流水线（带 AAC 音频的 ffmpeg CLI、无音频 -an 重试及进程内 libavformat 混流回退）、实时读取 NTFS 文件大小以及在 SDK 超时前自动完成停滞下载，彻底解决了 .pspart 转 .mp4 失败的问题。</translation>
+        </message>
+        <message>
+            <source>LNG_00566</source>
+            <translation>抓图与录像文件夹浏览修复：新增支持原生 explorer.exe 回退的 Context.openLocalFolder() 方法，修复了 Windows 下快捷抓图弹窗（SnapshotSavedDialog）及下载/设置界面中“浏览”按钮无法打开文件夹的问题。</translation>
+        </message>
+        <message>
+            <source>LNG_00567</source>
+            <translation>Windows 可执行文件图标与视觉优化：将多分辨率应用图标（kvision.ico）与版本资源信息（kvision.rc）直接嵌入 kvision.exe，并优化了深色 Compact 主题下复选框（CheckBox）的视觉样式。</translation>
+        </message>
+        <message>
+            <source>LNG_00568</source>
+            <translation>Windows 系统统计面板修复：新增原生 Win32 CPU 与内存（RAM）占用监测、基于 Toolhelp32 的多窗口与子进程识别、通过 Windows nvml.dll 与通用 Windows PDH 性能计数器（支持 NVIDIA、AMD、Intel）读取 GPU 与显存（VRAM）占用，并消除了打开面板时的网络速率（Mbps）与 CPU 采样抖动。</translation>
+        </message>
+        <message>
+            <source>LNG_00582</source>
+            <translation>“远程录像机（WAN / NAT）”模式与端口连通性检测：新增内置 TCP 端口检测工具（SDK、RTSP、HTTP）及单台录像机公网/NAT 优化配置（扩大 FFmpeg 探测缓冲与超时阈值、自动强制 TCP 传输、多画面使用子码流且放大时切换主码流、多通道错峰启动与指数退避重连），并在 RTSP 端口未映射时直接在画面上给出明确提示。</translation>
+        </message>
+        <message>
+            <source>LNG_00583</source>
+            <translation>通道发现与跨网拉流修复（Issue #9）：修复 HTTP 端口关闭时混合型 DVR（同轴 BNC + IP）及 NVR 的模拟与数字通道发现问题（修正 RTSP 通道号映射、通过 SDK 读取 OSD 通道名称，并新增 SDK NET_DVR_FindFile_V40 录像时间轴备用检索），以原生 Qt 网络请求替代外部 curl 调用，解决 FFmpeg 4.x 与 5.0+ 的 RTSP timeout/stimeout 选项冲突，支持子码流关键帧请求（MakeKeyFrameSub），并修复子码流失败自动回退主码流机制。</translation>
+        </message>
+        <message>
+            <source>LNG_00584</source>
+            <translation>当前通道已启用“远程录像机（WAN / NAT）”模式，FFmpeg 参数由系统自动管理。</translation>
+        </message>
+        <message>
+            <source>LNG_00587</source>
+            <translation>顶部栏激活区域高度（px）</translation>
+        </message>
+        <message>
+            <source>LNG_00585</source>
+            <translation>顶部工具栏多行视图动态换行：重构了顶部停靠栏，使视图和录像机按钮根据窗口宽度和名称长度自动换行显示为多行（Flow 布局）；扩展背景仅在视图区域下方呈垂直边缘并带统一圆角向下延伸，并通过窗口级指针追踪防止悬停在任意行按钮上时误触发自动隐藏。</translation>
+        </message>
+        <message>
+            <source>LNG_00586</source>
+            <translation>高对比度垂直滚动条：在 NVR 状态对话框的录像机列表中添加了清晰可见的垂直滚动条，并修复了侧边栏所有设置选项卡中垂直滚动条的位置与可见性，配备清晰的轨道边框和青色悬停高亮。</translation>
+        </message>
+        <message>
+            <source>LNG_00590</source>
+            <translation>顶栏持续时间（毫秒）</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>启用合并和分割视口</translation>
+        </message>
+        <message>
+            <source>LNG_00595</source>
+            <translation>顶部栏网格扩展器和自动隐藏调整：用紧凑的 V 形扩展器替换网格锁定开关，具有动态锁定/解锁工具提示，在 4 行突出内以 3x3 矩阵排列网格大小按钮，选项按钮位于第 1 行，右对齐预设视图按钮，并添加了可配置的顶部栏触发区域高度 (px) 和持久延迟（毫秒，默认 500 毫秒），跨窗口实时同步。</translation>
+        </message>
+        <message>
+            <source>LNG_00596</source>
+            <translation>持久合并视口和上下文菜单合并/分割：在较大和较小网格（例如 4x4 -&gt; 2x2 -&gt; 4x4）之间切换时保留合并视口跨度（savedColumnSpan/savedRowSpan），修复了 ViewportsLayoutModel 中的调整大小分配段错误，添加了符合人体工程学的右键单击上下文菜单支持以进行合并（具有实时青色单元预览和智能边缘锚定的 2x2+ 子菜单）和一键分割，以及用于启用/禁用它的设置切换。</translation>
+        </message>
+        <message>
+            <source>LNG_00597</source>
+            <translation>本地化上下文和标签发布自动化：升级了translate_ts.py以自动将翻译密钥放入其确切的QML上下文中，在所有23种语言中重新定位最近的密钥（LNG_00585–LNG_00594），并统一标签发布工作流程，以便v*版本等待Debian/Ubuntu、AppImage和Windows自动构建并发布所有资产。</translation>
+        </message>
+        <message>
+            <source>LNG_00598</source>
+            <translation>立即设置持久性修复：解决了 QML 设置（500 毫秒计时器）和配置文件观察器重新加载之间的竞争条件，该条件可能会将“禁用视口缩放动画”和其他复选框选项恢复到之前的磁盘状态；通过 Context.writeSetting() 立即保留所有侧边栏复选框和 lockGridSize，恢复反应式 CheckBox 绑定，并在应用程序退出时刷新设置。</translation>
+        </message>
+        <message>
+            <source>LNG_00599</source>
+            <translation>俄语本地化（PR #10）：添加了 @demon-5656 在 PR #10 中贡献的俄语 UI 翻译目录（Русский (ИИ)），将其注册到 Context、SideBar 和 translate_ts.py 中，并翻译了所有 30 个较新的 PR 后字符串 (LNG_00569–LNG_00598)。</translation>
+        </message>
+        <message>
+            <source>LNG_00600</source>
+            <translation>布局组</translation>
+        </message>
+        <message>
+            <source>LNG_00621</source>
+            <translation>顶部栏背景透明度</translation>
+        </message>
+        <message>
+            <source>LNG_00622</source>
+            <translation>0% = 不透明背景，100% = 完全透明</translation>
+        </message>
+        <message>
+            <source>LNG_00635</source>
+            <translation>视图组和可折叠顶栏框：添加了“布局组”选项卡，将自定义视图、NVR 视图和 NVR 网格分组到带有网络图标的框架停靠框中、在删除之前保留空组、折叠组按钮上的活动视图字幕、与“默认折叠”同步的标题栏 Pin 切换、单击外部或离开/折叠顶栏时自动折叠以及内联换行分隔符。</translation>
+        </message>
+        <message>
+            <source>LNG_00636</source>
+            <translation>无需流中断的拖放重新排序：添加了跨预设和布局组（顶栏主序列、组顺序和组成员）的实时拖放重新排序以及“也显示为未分组”切换，同时保持活动实时摄像机流干净运行并在辅助窗口之间同步。</translation>
+        </message>
+        <message>
+            <source>LNG_00637</source>
+            <translation>顶部栏透明度和设置/NVR 摄像机列表 UI 改进：添加了跨窗口同步的实时顶部栏背景透明度 (0%-100%) 滑块、NVR 编辑中的直接“保存更改”操作，无需强制重新发现、所有设置选项卡和 NVR 摄像机列表窗口（包括平铺按钮和缩略图生成器）的统一角半径、矢量 NVR 录像机标题图标以及详细的视图组文档。</translation>
+        </message>
+        <message>
+            <source>LNG_00638</source>
+            <translation>资源和稳定性验证：审核动态组展开/折叠、视图重新排序和 NVR 编辑路径，以确保正确的玩家池和零内存增长。</translation>
+        </message>
+        <message>
+            <source>LNG_00641</source>
+            <translation>启动视图恢复和隐藏视图修复：始终在启动时恢复最后一个活动视图，而不覆盖保存的选择，严格防止激活或建议隐藏视图（如果全部隐藏，则回退到第一个可见视图或无），并切换到补丁版本控制（v2.7.10）。</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>在上下文菜单中启用“添加摄像头”</translation>
+        </message>
+        <message>
+            <source>LNG_00649</source>
+            <translation>NVR 录像机拖放重新排序、添加摄像机上下文菜单和批量布局选择：在设置中添加了 NVR 录像机的动画拖放重新排序，具有实时推开间距，与视口右键单击“添加摄像机”子菜单同步。添加了摄像机网格多重选择和批量添加到具有空槽优先级的活动布局、带有实时进度徽章的自动缩略图生成、级联记录器删除清理，并解决了 NVR 设置持久性竞争和重复布局创建。</translation>
+        </message>
+        <message>
+            <source>LNG_00650</source>
+            <translation>全新安装启动崩溃和可移植性修复：通过推迟 configFileChanged 通知并在写入选项之前保留 AV 格式迁移标志，修复了在没有现有配置文件的全新安装中出现的无限配置同步递归崩溃 (SIGSEGV)，并删除了未使用的 libavdevice 依赖项，以便 KVision 在没有 libjack 的最小 Linux 发行版和 AppImage 环境中干净运行。</translation>
+        </message>
+        <message>
+            <source>LNG_00651</source>
+            <translation>AppImage：修复了 Hikvision NVR 的 RTSP SHA-256 摘要身份验证（401 未经授权）</translation>
+        </message>
+        <message>
+            <source>LNG_00652</source>
+            <translation>修复了所有 23 种语言目录中缺失、混合语言和损坏的占位符翻译条目</translation>
+        </message>
+        <message>
+            <source>LNG_00653</source>
+            <translation>用户界面</translation>
+        </message>
+        <message>
+            <source>LNG_00654</source>
+            <translation>视口信息徽章字体大小</translation>
+        </message>
+        <message>
+            <source>LNG_00666</source>
+            <translation>从顶栏和视口上下文菜单中添加了快速摄像机搜索 (Ctrl+F / Ctrl+S)，显示缩略图、分配的视图以及要在布局上突出显示、在 1x1 存档中播放或分配到选定视口的操作。</translation>
+        </message>
+        <message>
+            <source>LNG_00667</source>
+            <translation>在布局中添加了颜色选择器，以自定义顶部栏、布局组和相机搜索结果中的布局按钮的颜色。</translation>
+        </message>
+        <message>
+            <source>LNG_00668</source>
+            <translation>将上下文菜单和用户界面设置移至“设置”下的专用用户界面子选项卡中，添加了可配置的视口信息徽章字体大小（1-72 像素）以及统一的选项标签字体大小。</translation>
+        </message>
+        <message>
+            <source>LNG_00669</source>
+            <translation>更新了存档窗口顶部栏以尊重背景透明度，对存档摄像机列表 + 按钮进行了现代化改造，并向所有视口上下文菜单项添加了图标。</translation>
+        </message>
+        <message>
+            <source>LNG_00670</source>
+            <translation>这些视图的功能有限，旨在通过 ONVIF/RTSP 或来自其他类型录像机的单独 ONVIF/RTSP 通道直接添加任意摄像机。</translation>
+        </message>
+        <message>
+            <source>LNG_00671</source>
+            <translation>这些布局是海康威视 NVR 录像机的默认网格。</translation>
+        </message>
+        <message>
+            <source>LNG_00672</source>
+            <translation>受到推崇的</translation>
+        </message>
+        <message>
+            <source>LNG_00673</source>
+            <translation>这些是用户构建的视图，由来自各种 NVR 录像机的可用配置摄像机组成。</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>启用“重命名”选项</translation>
+        </message>
+        <message>
+            <source>LNG_00679</source>
+            <translation>从实时视图重命名摄像机：在摄像机右键菜单（适用于海康威视摄像机）中添加了重命名选项，并带有干净的弹出对话框和上下文菜单设置中的切换开关。</translation>
+        </message>
+        <message>
+            <source>LNG_00680</source>
+            <translation>更清晰的禁用菜单选项：改进了视口右键单击菜单，使不可用的选项在暗灰色阴影和统一的悬停突出显示颜色中保持清晰可读。</translation>
+        </message>
+        <message>
+            <source>LNG_00681</source>
+            <translation>改进的布局组织：将布局组移动到布局下的子选项卡中，并将 NVR 视图布局（网格视图）放置在布局页面的顶部。</translation>
+        </message>
+        <message>
+            <source>LNG_00682</source>
+            <translation>翻译的摄像机计数标签：在所有支持的语言中本地化了“添加摄像机”子菜单中的摄像机计数标签。</translation>
+        </message>
+        <message>
+            <source>LNG_00683</source>
+            <translation>一致的对话框页脚和自适应按钮：在重命名摄像机、视口设置、NVR 状态和快照保存对话框中统一页脚栏和自适应按钮宽度，将录像机名称添加到重命名摄像机，并在确认前进行重置预览。</translation>
+        </message>
+        <message>
+            <source>LNG_00684</source>
+            <translation>可靠的设置保存：修复了关闭辅助窗口或更新后可能会重置“完全禁用音频处理”和“禁用视口缩放动画”等选项的问题。现在，在任何窗口中更改的设置都会保存并同步。</translation>
+        </message>
+        <message>
+            <source>LNG_00685</source>
+            <translation>缩略图生成稳定性：修复了在后台运行实时视图时生成相机缩略图时发生的崩溃（尤其是在 Windows 上）。</translation>
+        </message>
+        <message>
+            <source>LNG_00686</source>
+            <translation>干净的应用程序启动：防止面板窗口在崩溃后主窗口完成加载之前启动时打开为空。</translation>
+        </message>
+        <message>
+            <source>LNG_00687</source>
+            <translation>存档播放崩溃修复：以前，NVR 解码器中损坏或大小异常的帧可能会溢出内存并导致存档播放崩溃。现在，在复制帧之前，会严格验证尺寸和缓冲区大小。</translation>
+        </message>
+        <message>
+            <source>LNG_00688</source>
+            <translation>多摄像机存档会话：以前，从一台录像机一次打开多个存档摄像机可能会重复登录或在出错时断开其他窗口的连接。现在，并发登录可以干净地共享一个会话，并且可以隔离错误。</translation>
+        </message>
+        <message>
+            <source>LNG_00689</source>
+            <translation>立即凭证更改：以前，更改记录器用户名或密码会继续重复使用 IP/端口缓存的旧会话，直到重新启动。现在也会检查凭据，因此更改会立即应用。</translation>
+        </message>
+        <message>
+            <source>LNG_00690</source>
+            <translation>记录导出错误检查：以前，网络/SDK 错误后超过 4 KB 的部分文件可能会被标记为成功的 MP4 下载。现在，错误会正确删除不完整的文件、等待 SDK 启动并验证搜索日期。</translation>
+        </message>
+        <message>
+            <source>LNG_00691</source>
+            <translation>Windows 上的窗口限制和自定义配置：以前，辅助窗口限制在 Windows 上不起作用（/proc 仅适用于 Linux），并且启动时会忽略自定义 -c 配置。现在，跨平台锁在任何地方都强制执行限制，并且 -c 受到尊重。</translation>
+        </message>
+        <message>
+            <source>LNG_00692</source>
+            <translation>更流畅的存档控制和状态横幅：以前，快速多摄像机存档启动可能会短暂闪烁红色“无录制警告”，并且 FPS/播放状态存在线程争用。现在状态更新是原子的，并且播放启动不再闪烁红色。</translation>
+        </message>
+        <message>
+            <source>LNG_00693</source>
+            <translation>实时视图中较低的空闲 CPU 使用率：以前，隐藏的传统模拟播放器在每个摄像头图块上以 25 Hz 的频率运行。现在，它仅在显式启用时加载，并在隐藏时停止计时器。</translation>
+        </message>
+        <message>
+            <source>LNG_00694</source>
+            <translation>Flatpak 和 RPM Linux 修复：修复了 Flatpak 和 RPM 包中 Hikvision SDK 的库搜索路径 (INSTALL_RPATH)，并在 Flatpak 中捆绑了 FFmpeg 9.1，用于 H.265 (HEVC) 播放和 SHA-256 RTSP 摘要身份验证。</translation>
+        </message>
+        <message>
+            <source>LNG_00695</source>
+            <translation>自动检查更新</translation>
+        </message>
+        <message>
+            <source>LNG_00696</source>
+            <translation>检查更新</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>正在检查更新...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>您正在使用最新版本。</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>无法检查更新。</translation>
+        </message>
+        <message>
+            <source>LNG_00700</source>
+            <translation>静音脉冲更新发光指示器</translation>
+        </message>
+        <message>
+            <source>LNG_00701</source>
+            <translation>导入配置——存储路径</translation>
+        </message>
+        <message>
+            <source>LNG_00702</source>
+            <translation>选择快照和导出视频在此计算机上的保存位置：</translation>
+        </message>
+        <message>
+            <source>LNG_00703</source>
+            <translation>快照文件夹（图像）：</translation>
+        </message>
+        <message>
+            <source>LNG_00704</source>
+            <translation>录音文件夹（视频）：</translation>
+        </message>
+        <message>
+            <source>LNG_00705</source>
+            <translation>浏览...</translation>
+        </message>
+        <message>
+            <source>LNG_00706</source>
+            <translation>保持最新状态</translation>
+        </message>
+        <message>
+            <source>LNG_00707</source>
+            <translation>系统默认值</translation>
+        </message>
+        <message>
+            <source>LNG_00708</source>
+            <translation>在导入的文件中：%1（针对此系统进行了调整）</translation>
+        </message>
+        <message>
+            <source>LNG_00709</source>
+            <translation>在导入的文件中：%1</translation>
+        </message>
+        <message>
+            <source>LNG_00710</source>
+            <translation>进口</translation>
+        </message>
+        <message>
+            <source>LNG_00711</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>LNG_00712</source>
+            <translation>改进的更新通知：更新检查现在使用静态 version.json 发布文件（具有旧版 API 回退），并在主窗口中每 12 小时运行一次，选项按钮和顶部边缘上有绿色脉冲发光，以及手动检查、切换自动检查或静音发光的设置。</translation>
+        </message>
+        <message>
+            <source>LNG_00713</source>
+            <translation>顶栏视觉改进：使用现代深色风格和视频历史播放图标重新设计了存档按钮，并用更大的平面 SVG 警告三角形替换了 NVR 错误指示器上的感叹号。</translation>
+        </message>
+        <message>
+            <source>LNG_00714</source>
+            <translation>配置导入时的存储路径确认：导入配置文件现在会打开一个模式对话框来确认或选择快照和视频文件夹，自动检测来自其他操作系统、用户帐户或丢失驱动器的不兼容路径。</translation>
+        </message>
+        <message>
+            <source>LNG_00715</source>
+            <translation>选项面板清理：将内部侧边栏模块重命名为OptionsPanel，删除了旧的侧边栏残留物，并更新了选项工具提示，同时保持现有用户设置完全兼容。</translation>
+        </message>
+        <message>
+            <source>LNG_00716</source>
+            <translation>NixOS / Nix Flakes 和 KVision VMS 品牌：添加了经过验证的 Nix Flakes 对 NixOS (x86_64-linux) 的支持，并更新了 KVision VMS 面向用户的应用程序品牌。</translation>
+        </message>
+        <message>
+            <source>LNG_00717</source>
+            <translation>独立演示模式 (--demo)：在临时配置中启动带有示例网络摄像机、预配置布局、缩略图和存档播放的 KVision，而无需触及本地设置。</translation>
+        </message>
+        <message>
+            <source>LNG_00718</source>
+            <translation>Flatpak 和 Flathub 准备情况：将 KDE 运行时更新到 5.15-25.08，添加了 AppStream 元数据和 Flathub 清单，切换到 Fallback-x11，并在 CMake 中启用 -DBUILD_TESTING=OFF。</translation>
+        </message>
+        <message>
+            <source>LNG_00719</source>
+            <translation>缩略图路径一致性：辅助窗口现在一致地解析活动配置目录 (-c / --demo) 中的相机缩略图。</translation>
+        </message>
+        <message>
+            <source>LNG_00720</source>
+            <translation>全屏退出选择修复：防止通过双击退出全屏视图时意外选择多个摄像机，同时保持 Shift+Click、Shift+Arrow 和网格范围选择正常工作。</translation>
+        </message>
+        <message>
+            <source>LNG_00721</source>
+            <translation>实时视图拖放：将任何摄像机图块拖到另一个插槽上以交换位置，或直接从“录像机”和“摄像机搜索”窗口中放置摄像机。</translation>
+        </message>
+        <message>
+            <source>LNG_00722</source>
+            <translation>存档拖放：将摄像机从存档侧栏拖动到任何播放器插槽中，或在插槽之间拖动以交换和重新排列视图。</translation>
+        </message>
+        <message>
+            <source>LNG_00723</source>
+            <translation>更流畅的多摄像机播放：将新摄像机添加到存档播放网格中不再中断或重新加载正在播放的摄像机。</translation>
+        </message>
+        <message>
+            <source>LNG_00724</source>
+            <translation>回放启动修复：解决了某些海康威视摄像机录像在存档回放窗口中加载时可能卡住的问题。</translation>
+        </message>
+        <message>
+            <source>LNG_00726</source>
+            <translation>清除存档登录错误通知：当 SDK 登录录音机失败或无法加载录音详细信息时，存档播放器现在会显示清晰的警告消息。</translation>
+        </message>
+        <message>
+            <source>LNG_00735</source>
+            <translation>语言</translation>
+        </message>
+        <message>
+            <source>LNG_00740</source>
+            <translation>经典运动检测时间线标记：在所有海康威视 NVR 录制模式的存档回放和快速回放中的录制条上方添加了一条细霓虹黄色线，并具有快速通道预检查和时间线切换按钮。</translation>
+        </message>
+        <message>
+            <source>LNG_00741</source>
+            <translation>存档侧边栏徽章：当经典运动检测处于活动状态时，摄像机图块现在会显示黄色运动徽章，并且可折叠录音机标题会在悬停时显示带有最早录制日期的保留徽章。</translation>
+        </message>
+        <message>
+            <source>LNG_00742</source>
+            <translation>多摄像机颜色编码和日历点：加载的存档视口使用与其时间线条相匹配的 1 px 颜色边框，日历显示每个摄像机的记录天数的彩色点，日历标题显示每个摄像机的保留期限。</translation>
+        </message>
+        <message>
+            <source>LNG_00743</source>
+            <translation>重新设计的录音下载对话框：重建导出窗口，具有统一的黑色圆形部分、快速持续时间预设（+15m、+30m、+1h、+2h）、实时持续时间徽章、对齐的路径字段和一致的按钮。</translation>
+        </message>
+        <message>
+            <source>LNG_00744</source>
+            <translation>更快的时间线加载和午夜平移：加速月度日历和分段加载（ISAPI dailyDistribution、SDK MRD、快速搜索）和固定多摄像机跨午夜 (00:00) 平移，并具有平滑的去抖动更新。</translation>
+        </message>
+        <message>
+            <source>LNG_00745</source>
+            <translation>快速播放关闭突出显示：向快速播放关闭按钮添加了高对比度的红色药丸突出显示，使其在黑暗或明亮的视频场景中保持清晰可见。</translation>
+        </message>
+        <message>
+            <source>LNG_00746</source>
+            <translation>突出的语言设置和英语后备：将语言选择器移至用户界面设置中自己的顶级部分，改进了操作系统语言检测，并添加了永久的每键英语后备。</translation>
+        </message>
+        <message>
+            <source>LNG_00747</source>
+            <translation>快速播放最近的镜头修复：扩大了快速播放录制搜索窗口（-6h 至 +2h），因此即使 NVR 时钟落后于 PC，海康威视 NVR 也始终返回活动的多小时连续录制块并自动对齐播放。</translation>
+        </message>
+        <message>
+            <source>LNG_00748</source>
+            <translation>ISAPI 本地时区搜索修复：将 Hikvision ISAPI 记录和运动搜索查询时间戳从 UTC 切换为本地挂钟时间，以匹配所有时区的 NVR 语义。</translation>
+        </message>
+        <message>
+            <source>LNG_00749</source>
+            <translation>自动 NVR 时钟漂移补偿：自动检测每个录像机的时钟偏移 (SDK/ISAPI)，以便快速播放和存档中的录制和运动时间线栏与当前 PC 时间对齐，而播放搜索和下载则将时间戳转换回 NVR 时钟。</translation>
+        </message>
+        <message>
+            <source>LNG_00750</source>
+            <translation>快速播放开始偏移设置：快速播放现在支持配置的“按秒开始播放”选项（固定到 30 分钟条形窗口），而不是使用硬编码的 60 秒偏移。</translation>
+        </message>
+        <message>
+            <source>LNG_00752</source>
+            <translation>存档播放打开时暂停大网格的实时视图</translation>
+        </message>
+        <message>
+            <source>LNG_00753</source>
+            <translation>网格中活动摄像机的最小数量</translation>
+        </message>
+        <message>
+            <source>LNG_00755</source>
+            <translation>存档时间线播放头拖动和 HH:mm 时间跳跃：直接在存档时间轴上拖动红色播放头（带有水平调整光标和午夜交叉点）或在工具栏中输入 HH:mm 时间以立即跳转。</translation>
+        </message>
+        <message>
+            <source>LNG_00756</source>
+            <translation>在存档播放期间暂停大网格的实时视图：添加了“常规设置”选项（具有可配置的活动摄像机阈值 1-64，默认为 24​​），该选项可在存档播放打开时暂停实时摄像机流并显示暂停叠加。</translation>
+        </message>
+        <message>
+            <source>LNG_00757</source>
+            <translation>更快的存档解码和更低的空闲 CPU 使用率：将存档 YV12 到 BGRA 转换切换为 SIMD 加速的 libswscale，在 SDK 初始化期间预热 PlayM4，并将空闲系统统计数据轮询从 1 秒减少到 10 秒。</translation>
+        </message>
+        <message>
+            <source>LNG_00758</source>
+            <translation>存档初始搜索超时保护：添加了 6 秒回退计时器，因此当 NVR 时钟偏移回复延迟或丢失时，初始存档播放对齐不会停止。</translation>
+        </message>
+        <message>
+            <source>LNG_00759</source>
+            <translation>简体中文 Windows 安装程序：向 Windows Inno Setup 安装程序添加了简体中文语言支持 (ChineseSimplified.isl)。</translation>
+        </message>
+        <message>
+            <source>LNG_00768</source>
+            <translation>禁用不活动的 NVR/DVR 通道 (#18)：在“录像机摄像机”窗口中添加了每个通道和批量启用/禁用控件。禁用的频道对存档播放（跳过保留和运动扫描）、摄像机搜索、缩略图生成和 NVR 预设网格保持隐藏状态。</translation>
+        </message>
+        <message>
+            <source>LNG_00769</source>
+            <translation>更快的存档色彩空间转换：仅在 SwsContext 或视频尺寸发生变化时重新配置 libswscale 色彩空间详细信息，而不是在每一帧上重复配置。</translation>
+        </message>
+        <message>
+            <source>LNG_00770</source>
+            <translation>清理 Hikvision SDK 后台线程关闭：将分离的 SDK 初始化线程替换为加入 ~HikvisionManager() 中的可连接线程，并将 HikvisionManager 的父级设置为 QApplication。</translation>
+        </message>
+        <message>
+            <source>LNG_00777</source>
+            <translation>PTZ 平移/倾斜/变焦控制（#19）：添加了完整的海康威视 PTZ 控制（8 个方向，速度 1-7，光学变焦），带有响应灵敏、可拖动的屏幕方向键（双击重置）和故障安全移动停止。</translation>
+        </message>
+        <message>
+            <source>LNG_00778</source>
+            <translation>键盘 PTZ 和焦点修复：在全屏、1x1 视图或 PTZ 板打开（Esc 将其关闭）时使用箭头键控制 PTZ，使用统一的 +/- 光学变焦（仅支持变焦相机的回退），并享受改进的键盘焦点保留。</translation>
+        </message>
+        <message>
+            <source>LNG_00779</source>
+            <translation>自动 PTZ 检测和每个录像机/每个摄像机切换：自动探测每个 HTTP 端口的 PTZ 功能并隐藏非 PTZ 通道上的控件，在录像机设置和录像机摄像机中快速禁用 PTZ 切换，以及放大的摄像机图块和固定图标宽高比。</translation>
+        </message>
+        <message>
+            <source>LNG_00780</source>
+            <translation>演示模式虚拟 PTZ (--demo)：添加了交互式虚拟平移、倾斜、对角线、速度和变焦模拟，并在 6 个室外演示通道上提供实时遥测读数。</translation>
+        </message>
+        <message>
+            <source>LNG_00781</source>
+            <translation>PTZ 板关闭按钮：在屏幕 PTZ 板的右上角添加了一个关闭 (x) 按钮，镜像拖动手柄。它会停止任何移动，隐藏键盘，并将键盘焦点返回到视口。</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>视频适配</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>填充（裁剪）</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>适合（条）</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>拉紧</translation>
+        </message>
+        <message>
+            <source>LNG_00789</source>
+            <translation>控制当相机纵横比与图块不同时实时相机图块的缩放方式。填充作物边缘而不变形； Fit 显示全图，带有黑条；拉伸通过拉伸图片来填充图块。</translation>
+        </message>
+        <message>
+            <source>LNG_00790</source>
+            <translation>摄像站</translation>
+        </message>
+        <message>
+            <source>LNG_00791</source>
+            <translation>KVision 打开时防止计算机进入睡眠状态</translation>
+        </message>
+        <message>
+            <source>LNG_00792</source>
+            <translation>KVision 打开时防止屏幕消隐和屏幕保护程序</translation>
+        </message>
+        <message>
+            <source>LNG_00793</source>
+            <translation>登录时全屏启动 KVision</translation>
+        </message>
+        <message>
+            <source>LNG_00794</source>
+            <translation>用户登录时自动以全屏模式启动 KVision。</translation>
+        </message>
+        <message>
+            <source>LNG_00808</source>
+            <translation>临时下载文件夹</translation>
+        </message>
+        <message>
+            <source>LNG_00809</source>
+            <translation>默认（目标文件夹）</translation>
+        </message>
+        <message>
+            <source>LNG_00810</source>
+            <translation>风俗</translation>
+        </message>
+        <message>
+            <source>LNG_00811</source>
+            <translation>选择临时下载文件夹</translation>
+        </message>
+        <message>
+            <source>LNG_00812</source>
+            <translation>下载时存储中间 .pspart 文件（包括即时解密）。导出到 USB 驱动器、网络共享或云同步文件夹时，选择快速的本地 SSD/NVMe。</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>允许更改视口纵横比</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>重置视口</translation>
+        </message>
+        <message>
+            <source>LNG_00828</source>
+            <translation>重置所有布局中所有视口上手动覆盖的宽高比设置 (%1)？录像机选项中的每个摄像机设置将保持不变。</translation>
+        </message>
+        <message>
+            <source>LNG_00829</source>
+            <translation>当前没有视口具有手动纵横比覆盖。</translation>
+        </message>
+        <message>
+            <source>LNG_00831</source>
+            <translation>通过右键单击菜单和布局和网格工具，以及受确认保护的重置视口操作，在全局、每个摄像机（批量选择）和每个视口中进行视频适合/宽高比控制（保持宽高比、填充/裁剪、拉伸）</translation>
+        </message>
+        <message>
+            <source>LNG_00832</source>
+            <translation>常规设置中的“保持系统唤醒”和“防止屏幕消隐”选项（Windows 和 Linux/Flatpak 默认启用），以及登录时自动启动和以全屏模式启动</translation>
+        </message>
+        <message>
+            <source>LNG_00833</source>
+            <translation>通过录像机设置中的流加密密钥 (streamKey) 提供加密海康威视流支持 (BETA)，用于实时查看、存档回放、摄像机缩略图和动态解密 MP4 录像下载（未加密的录像机保持不变）</translation>
+        </message>
+        <message>
+            <source>LNG_00834</source>
+            <translation>自定义临时文件夹选项（默认/自定义）用于记录下载并自动回退，以及记录器设置中的一键恢复 NVR 视图操作</translation>
+        </message>
+        <message>
+            <source>LNG_00835</source>
+            <translation>重新设计的布局和网格工具窗口，具有适当的大小/滚动、活动布局徽章、拆分选定单元格和辅助窗口支持；按 Esc 键关闭“设置”、“录像机相机”以及“布局和网格工具”；彩色动作图标和固定相机磁贴悬停闪烁</translation>
+        </message>
+        <message>
+            <source>LNG_00836</source>
+            <translation>在 Linux 上的私有 hik-openssl/ 目录中隔离 Hikvision SDK OpenSSL 1.1 库，以防止 TLS 冲突，通过自动子流回退改进 RTSP 缩略图解码，并修复无组过滤器和 &gt;256 通道 SDK 索引中的 NVR 布局可见性</translation>
+        </message>
+        <message>
+            <source>LNG_00837</source>
+            <translation>视频解码（GPU/CPU）</translation>
+        </message>
+        <message>
+            <source>LNG_00838</source>
+            <translation>仅 CPU（默认）</translation>
+        </message>
+        <message>
+            <source>LNG_00839</source>
+            <translation>自动（GPU）</translation>
+        </message>
+        <message>
+            <source>LNG_00840</source>
+            <translation>GPU 解码最大相机数</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>允许在辅助窗口中进行 GPU 解码</translation>
+        </message>
+        <message>
+            <source>LNG_00842</source>
+            <translation>显卡：%1</translation>
+        </message>
+        <message>
+            <source>LNG_00843</source>
+            <translation>未检测到</translation>
+        </message>
+        <message>
+            <source>LNG_00844</source>
+            <translation>正在检查硬件解码器...</translation>
+        </message>
+        <message>
+            <source>LNG_00845</source>
+            <translation>硬件解码器：%1</translation>
+        </message>
+        <message>
+            <source>LNG_00846</source>
+            <translation>没有可用的硬件解码器（使用CPU）</translation>
+        </message>
+        <message>
+            <source>LNG_00847</source>
+            <translation>活动 GPU 插槽：%1 / %2</translation>
+        </message>
+        <message>
+            <source>LNG_00848</source>
+            <translation>实时解码：GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00849</source>
+            <translation>实时解码：CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00850</source>
+            <translation>实时解码：混合（GPU + CPU）</translation>
+        </message>
+        <message>
+            <source>LNG_00851</source>
+            <translation>实时解码：空闲</translation>
+        </message>
+        <message>
+            <source>LNG_00852</source>
+            <translation>GPU 探测器崩溃或超时 - 为了安全起见，在此会话中禁用 GPU 解码。</translation>
+        </message>
+        <message>
+            <source>LNG_00853</source>
+            <translation>警告：硬件解码会增加大型摄像机网格和多个窗口上的 VRAM 使用率。如果您发现黑色瓷砖、伪影或不稳定，请降低 GPU 摄像头限制或切换回 CPU。</translation>
+        </message>
+        <message>
+            <source>LNG_00854</source>
+            <translation>关于 GPU/CPU 视频解码</translation>
+        </message>
+        <message>
+            <source>LNG_00855</source>
+            <translation>工作原理：
+默认情况下，KVision 在 CPU 上解码 H.264/H.265 流，而 GPU 在屏幕上绘制视频图块。启用自动 (GPU) 将视频解码卸载到 GPU 的专用视频引擎（Linux 上的 VA-API / CUDA，Windows 上的 D3D11VA / DXVA2），使用跨流的一个共享硬件上下文。
+
+后果：
+• 显着降低大型/4K/H.265 流上的CPU 使用率。
+• 更高的VRAM 使用率（每个GPU 流保留约10-18 帧的解码帧池）。
+• 在Qt Quick 渲染解码帧之前，它们仍会被复制回RAM。
+• 加密的Hikvision 流(streamKey) 始终在CPU 上使用PlayM4。
+• 消费类 GPU（例如 NVIDIA NVDEC）可能会强制执行并发会话限制。
+
+内置安全保护（3层）：
+1. 阈值和覆盖：GPU 是严格选择加入的（更新后 CPU 保持默认值），仅适用于配置的相机限制（加上全屏），除非启用，否则在辅助窗口中保持关闭状态，并且可以按布局覆盖（默认/GPU/CPU）。
+2. 硬插槽上限和自动回退：多余的流或失败的 GPU 编解码器会自动回退到 CPU，而不会崩溃或留下黑块；损坏的 GPU 上下文将失效并重置。
+3. 隔离探针（AppImage / Flatpak 安全）：硬件检测在单独的 --probe-gpu 子进程中运行，超时时间为 5 秒，因此有缺陷的驱动程序永远不会导致 KVision 崩溃。</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>在视口徽章中显示解码详细信息</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>全球摄像机流</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>自动（每个网格大小）</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>主流</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>子码流</translation>
+        </message>
+        <message>
+            <source>LNG_00865</source>
+            <translation>适用于设置为自动流模式的所有摄像机。每个摄像机的覆盖仍然受到尊重。</translation>
+        </message>
+        <message>
+            <source>LNG_00866</source>
+            <translation>远程控制（LAN Web 面板）</translation>
+        </message>
+        <message>
+            <source>LNG_00867</source>
+            <translation>从本地网络上的浏览器控制 KVision。默认禁用。使用 HTTP 摘要式身份验证（密码仅存储为哈希值）并拒绝非 LAN 连接。</translation>
+        </message>
+        <message>
+            <source>LNG_00868</source>
+            <translation>用户名</translation>
+        </message>
+        <message>
+            <source>LNG_00869</source>
+            <translation>密码</translation>
+        </message>
+        <message>
+            <source>LNG_00870</source>
+            <translation>保留现有密码</translation>
+        </message>
+        <message>
+            <source>LNG_00871</source>
+            <translation>分钟。 %1 个字符</translation>
+        </message>
+        <message>
+            <source>LNG_00872</source>
+            <translation>港口</translation>
+        </message>
+        <message>
+            <source>LNG_00873</source>
+            <translation>启用远程控制</translation>
+        </message>
+        <message>
+            <source>LNG_00874</source>
+            <translation>禁用远程控制</translation>
+        </message>
+        <message>
+            <source>LNG_00875</source>
+            <translation>无法启动远程控制服务器：%1</translation>
+        </message>
+        <message>
+            <source>LNG_00876</source>
+            <translation>在浏览器中打开（仅限 LAN）：%1</translation>
+        </message>
+        <message>
+            <source>LNG_00877</source>
+            <translation>注意：您可能需要在操作系统防火墙中允许此 TCP 端口，以便 LAN 设备进行连接。</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>关闭</translation>
+        </message>
+        <message>
+            <source>LNG_00889</source>
+            <translation>解码与质量</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>遥控</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>最大并发 GPU 插槽数</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>所有视口中同时硬件解码器的硬限制（即使在强制 GPU 布局上）。如果您的 GPU 有足够的 VRAM，请增加此值（例如 25）。</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>解锁自定义更新通道</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>默认值：Arkanista/KVision。接受所有者/存储库或 version.json 的完整 https:// URL。</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>节省</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>默认</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>已保存更新频道。</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>格式无效（使用所有者/存储库或 https://...）。</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>协议和 TLS 安全</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS（SSL/TLS — 推荐）</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP（未加密，仅限 LAN）</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>身份验证和网络</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>证书 SHA-256：%1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>重新生成自签名证书</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>自定义证书（.crt / .pem）</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>自定义私钥（.key / .pem）</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>留空以使用自动生成的自签名证书。您的浏览器将在第一次访问时要求信任它一次。</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>TLS / OpenSSL 在此系统上不可用。切换到 HTTP 或安装 OpenSSL。</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>复制网址</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>复制了！</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>远程控制仅在 KVision 主窗口（非辅助窗口）中可用。</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>积极的</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>禁用</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>证书重新生成成功。</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>显示/隐藏密码</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>默认留空（Arkanista/KVision）</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>可选的自定义 TLS 证书路径</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>可选硬件 (GPU) 视频解码，具有全局、按布局（默认/GPU/CPU）和辅助窗口控制、共享并发 GPU 插槽限制、自动 CPU 回退、详细解码标记以及双线 CPU、GPU 和 VRAM 使用图表（总体系统与 KVision），并具有集成 GPU 支持（Intel i915/xe、AMD APU、Windows 共享 GPU 内存）。</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>所有设置为自动模式的摄像机的全局直播质量开关（自动/主/子）。</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>内置 HTTPS LAN Web 远程控制（默认情况下禁用），主窗口和每个辅助窗口具有单独的部分、每个窗口全屏和实时网格预览以及按需帧捕获、每个布局解码控件、系统统计图表、覆盖/上下文菜单复选框以及配置导出/导入。</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>设置中的专用解码和质量以及远程控制选项卡，以及受保护的自定义更新通道选项。</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>修复了语言更改时桌面 UI 冻结/崩溃、远程重启单实例冲突、集成 GPU /proc/&lt;pid&gt;/fdinfo 统计信息读取、Web 面板中的默认 NVR 布局命名以及布局和网格工具、设置侧边栏版本换行以及全屏/最大化转换中的窗口大小持久性。</translation>
+        </message>
+    <message><source>LNG_00950</source><translation>分配 GPU 插槽（NVML、Linux sysfs、Windows DXGI 和 iGPU RAM）之前自动 VRAM/RAM 安全防护 — 当内存不足时，将剩余摄像机安全地保留在 CPU 上，而不会减慢网格加载速度。</translation></message><message><source>LNG_00951</source><translation>无冻结实时 CPU/GPU 布局切换和自动插槽重新平衡：没有可用插槽或 VRAM 余量的图块保留在 CPU 上而无需重新连接，而更改 GPU 插槽限制会立即升级等待的 CPU 摄像头或释放多余的 GPU 流。</translation></message><message><source>LNG_00952</source><translation>每个 GPU 流的 VRAM 使用量更低（更严格的硬件帧队列）、自动 30 秒分配失败断路器以及“设置”和 Web 远程控制面板中的 VRAM 限制指示器。</translation></message><message><source>LNG_00953</source><translation>如果桌面屏幕保护程序或电源管理服务在登录或重新启动时启动较晚，则自动重新获取 Linux 保持唤醒/防止屏幕消隐 D-Bus 抑制剂。</translation></message><message><source>LNG_00955</source><translation>视口操作栏背景透明度</translation></message><message><source>LNG_00956</source><translation>控制实时视图和存档视口中统一操作和音量栏的不透明度（0% = 实心，100% = 透明）。</translation></message><message><source>LNG_00957</source><translation>性能概况（弱硬件）</translation></message><message><source>LNG_00958</source><translation>正常（完整）</translation></message><message><source>LNG_00959</source><translation>生态（平滑）</translation></message><message><source>LNG_00960</source><translation>超生态（关键帧）</translation></message><message><source>LNG_00961</source><translation>独立于 CPU/GPU 解码工作，仅适用于网格图块。以全屏、1:1 或快速播放方式打开相机会自动恢复完整质量和帧速率。 Eco 使用可配置的 FPS 上限，禁用平滑，缩小宽度超过 960 像素的流，并跳过 B 帧（主要节省 GPU/合成器负载；没有 B 帧的 CCTV 子流仍然解码每个 P 帧）。 Ultra-Eco 仅在具有 4 个以上摄像头的网格上解码关键帧（CPU 减少高达 80-90%，VRAM 降低）。</translation></message><message><source>LNG_00962</source><translation>窗口最小化时暂停视频解码和渲染</translation></message><message><source>LNG_00963</source><translation>独立应用于每个窗口（主窗口或每个辅助窗口）。保持 RTSP 流连接，同时暂停视频解码和渲染，直到窗口恢复。</translation></message><message><source>LNG_00964</source><translation>工作站名称</translation></message><message><source>LNG_00965</source><translation>显示在网络远程控制标题中。留空以使用该计算机的主机名 (%1)。</translation></message><message><source>LNG_00966</source><translation>IP 访问控制（允许列表/阻止列表）</translation></message><message><source>LNG_00967</source><translation>在 TLS 握手之前，默认情况下会拒绝不匹配任何允许规则的连接。阻止列表始终优先于允许规则。只能从桌面应用程序编辑。</translation></message><message><source>LNG_00968</source><translation>允许专用/本地网络（LAN、RFC 1918、链路本地、ULA）</translation></message><message><source>LNG_00969</source><translation>始终允许 localhost (127.0.0.1 / ::1)</translation></message><message><source>LNG_00970</source><translation>允许的 IP/CIDR/范围（每行一个，# 注释）</translation></message><message><source>LNG_00971</source><translation>阻止的 IP/CIDR/范围（最高优先级）</translation></message><message><source>LNG_00972</source><translation>应用 IP 规则</translation></message><message><source>LNG_00973</source><translation>应用 IP 访问规则。</translation></message><message><source>LNG_00974</source><translation>无效的 IP/CIDR 条目：%1</translation></message><message><source>LNG_00975</source><translation>警告：允许列表包含公共或通配符范围（例如 0.0.0.0/0）。确保启用 HTTPS 和强密码。</translation></message><message><source>LNG_00976</source><translation>测试IP地址</translation></message><message><source>LNG_00977</source><translation>允许 (%1)</translation></message><message><source>LNG_00978</source><translation>已阻止 (%1)</translation></message><message><source>LNG_00979</source><translation>最近被阻止的连接</translation></message><message><source>LNG_00980</source><translation>+ 允许</translation></message><message><source>LNG_00981</source><translation>清除</translation></message><message><source>LNG_00989</source><translation>网格 FPS 限制（经济）</translation></message><message><source>LNG_00990</source><translation>远程访问审核日志</translation></message><message><source>LNG_00991</source><translation>远程登录、阻止的连接和远程菜单操作的持久历史记录（保留：%1 天）。只读视图。</translation></message><message><source>LNG_00996</source><translation>搜索IP、用户、操作...</translation></message><message><source>LNG_00997</source><translation>刷新</translation></message><message><source>LNG_00998</source><translation>没有审核日志条目与当前过滤器匹配。</translation></message><message><source>LNG_00999</source><translation>显示 %1 个条目（共 %2 个条目）</translation></message><message><source>LNG_00992</source><translation>全部</translation></message><message><source>LNG_00993</source><translation>登录</translation></message><message><source>LNG_00994</source><translation>行动</translation></message><message><source>LNG_00995</source><translation>被阻止</translation></message><message><source>LNG_01000</source><translation>可选硬件 (GPU) 视频解码（默认关闭），具有全局、按布局和辅助窗口设置、自动 VRAM/RAM 安全防护、流畅的实时 CPU/GPU 切换、动态插槽重新平衡和详细的解码标记（最适合具有专用 GPU 的较弱 CPU）。</translation></message><message><source>LNG_01001</source><translation>内置 HTTPS LAN Web 远程控制面板（默认情况下关闭），具有主监视器和辅助监视器的每个窗口部分、带按需帧捕获的实时网格预览、实时统计图表、显示和右键菜单切换、配置导出/导入、工作站名称、记住的表单设置以及受保护的自定义更新通道。</translation></message><message><source>LNG_01002</source><translation>远程访问安全性：仅限桌面的默认拒绝 IP/CIDR 允许列表和阻止列表（默认情况下允许 LAN 和本地主机），带有实时 IP 测试器和最近阻止列表，以及远程登录、阻止的尝试和可在“设置”中只读查看的操作的 30 天持久审核日志（仅在 KVision.conf 中可编辑保留）。</translation></message><message><source>LNG_01003</source><translation>较弱硬件的性能配置文件（正常、具有可配置 5/8/10/12/15 FPS 网格上限的 Eco、960 像素以上的智能缩小并禁用平滑、以及 Ultra-Eco 关键帧 - 仅适用于超过 4 个摄像头的网格）以及最小化时视频解码和渲染的真正每窗口暂停（Windows、X11 和 Wayland）。</translation></message><message><source>LNG_01004</source><translation>实时视口中的统一分段操作栏、存档播放和具有可配置透明度的记录器列表、重新设计的布局组编辑器（具有实时顶部栏预览和拖放功能）、专用解码和质量以及远程控制选项卡、全局自动/主/子流切换以及双线 CPU/GPU/VRAM 图表（包括集成 GPU）。</translation></message><message><source>LNG_01005</source><translation>在延迟启动或重新启动时自动恢复 Linux 保持唤醒/防止屏幕消隐服务，并修复语言切换冻结/崩溃、IP 访问规则持久性、取消最小化后恢复播放、远程重新启动冲突、默认 NVR 布局命名、版本换行和窗口大小持久性。</translation></message></context>
     <context>
         <name>SingleInstanceWarning</name>
         <message>
@@ -4603,7 +6287,83 @@
             <source>LNG_00292</source>
             <translation>合并选中窗格</translation>
         </message>
-    <message><source>LNG_00817</source><translation>无活动布局</translation></message><message><source>LNG_00818</source><translation>全局默认</translation></message><message><source>LNG_00819</source><translation>选定的视口 (#%1)</translation></message><message><source>LNG_00820</source><translation>单击网格上的视口以覆盖其纵横比</translation></message><message><source>LNG_00821</source><translation>默认</translation></message><message><source>LNG_00822</source><translation>重置布局覆盖 (%1)</translation></message><message><source>LNG_00823</source><translation>解锁网格大小更改</translation></message><message><source>LNG_00824</source><translation>拆分选定的单元格</translation></message><message><source>LNG_00825</source><translation>选择多个相邻单元格（Shift + 单击）将其合并，或单击合并的单元格将其拆分回来。</translation></message><message><source>LNG_00786</source><translation>填充（裁剪）</translation></message><message><source>LNG_00787</source><translation>适合（条）</translation></message><message><source>LNG_00788</source><translation>拉紧</translation></message><message><source>LNG_00785</source><translation>视频适配</translation></message><message><source>LNG_00830</source><translation>重置当前布局 (%1) 中视口上手动覆盖的宽高比设置？录像机选项中的每个摄像机设置将保持不变。</translation></message><message><source>LNG_00827</source><translation>重置视口</translation></message></context>
+        <message>
+            <source>LNG_00817</source>
+            <translation>无活动布局</translation>
+        </message>
+        <message>
+            <source>LNG_00818</source>
+            <translation>全局默认</translation>
+        </message>
+        <message>
+            <source>LNG_00819</source>
+            <translation>选定的视口 (#%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00820</source>
+            <translation>单击网格上的视口以覆盖其纵横比</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>默认</translation>
+        </message>
+        <message>
+            <source>LNG_00822</source>
+            <translation>重置布局覆盖 (%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00823</source>
+            <translation>解锁网格大小更改</translation>
+        </message>
+        <message>
+            <source>LNG_00824</source>
+            <translation>拆分选定的单元格</translation>
+        </message>
+        <message>
+            <source>LNG_00825</source>
+            <translation>选择多个相邻单元格（Shift + 单击）将其合并，或单击合并的单元格将其拆分回来。</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>填充（裁剪）</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>适合（条）</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>拉紧</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>视频适配</translation>
+        </message>
+        <message>
+            <source>LNG_00830</source>
+            <translation>重置当前布局 (%1) 中视口上手动覆盖的宽高比设置？录像机选项中的每个摄像机设置将保持不变。</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>重置视口</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>默认（全局）</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>强制 GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>强制CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00887</source>
+            <translation>此布局的视频解码</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportSettingsDialog</name>
         <message>
@@ -4678,7 +6438,31 @@
             <source>LNG_00058</source>
             <translation>保存</translation>
         </message>
-    <message><source>LNG_00584</source><translation>当前通道已启用“远程录像机（WAN / NAT）”模式，FFmpeg 参数由系统自动管理。</translation></message><message><source>LNG_00821</source><translation>默认</translation></message><message><source>LNG_00786</source><translation>填充（裁剪）</translation></message><message><source>LNG_00787</source><translation>适合（条）</translation></message><message><source>LNG_00788</source><translation>拉紧</translation></message><message><source>LNG_00785</source><translation>视频适配</translation></message></context>
+        <message>
+            <source>LNG_00584</source>
+            <translation>当前通道已启用“远程录像机（WAN / NAT）”模式，FFmpeg 参数由系统自动管理。</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>默认</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>填充（裁剪）</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>适合（条）</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>拉紧</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>视频适配</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportsLayout</name>
         <message>
@@ -4782,5 +6566,373 @@
             <source>LNG_00464</source>
             <translation>确定要从该窗格移除摄像机吗？</translation>
         </message>
-    <message><source>LNG_00592</source><translation>合并视口</translation></message><message><source>LNG_00593</source><translation>合并所选内容(%1×%1)</translation></message><message><source>LNG_00594</source><translation>分割视口 (%1×%1)</translation></message><message><source>LNG_00642</source><translation>添加相机</translation></message><message><source>LNG_00655</source><translation>搜索...</translation></message><message><source>LNG_00674</source><translation>重命名</translation></message><message><source>LNG_00678</source><translation>相机</translation></message><message><source>LNG_00813</source><translation>纵横比</translation></message><message><source>LNG_00786</source><translation>填充（裁剪）</translation></message><message><source>LNG_00787</source><translation>适合（条）</translation></message><message><source>LNG_00788</source><translation>拉紧</translation></message></context>
-<context><name>ReorderableViewRow</name><message><source>LNG_00278</source><translation>可见</translation></message><message><source>LNG_00631</source><translation>拖动以重新排序</translation></message><message><source>LNG_00660</source><translation>颜色</translation></message><message><source>LNG_00661</source><translation>默认</translation></message><message><source>LNG_00662</source><translation>风俗...</translation></message></context><context><name>RecorderGroupsPanel</name></context><context><name>ViewGroupsPanel</name><message><source>LNG_00601</source><translation>对任何布局（自定义布局、NVR 视图、NVR 网格）进行分组，以在顶部栏中将它们框架和标签在一起，并通过拖放选择顺序。</translation></message><message><source>LNG_00607</source><translation>所有布局</translation></message><message><source>LNG_00608</source><translation>尚未配置布局。</translation></message><message><source>LNG_00609</source><translation>尚未分配给该组的布局。</translation></message><message><source>LNG_00610</source><translation>向上移动组</translation></message><message><source>LNG_00611</source><translation>下移组</translation></message><message><source>LNG_00612</source><translation>布局</translation></message><message><source>LNG_00613</source><translation>NVR网格</translation></message><message><source>LNG_00614</source><translation>分配给组：</translation></message><message><source>LNG_00615</source><translation>分配给组：</translation></message><message><source>LNG_00616</source><translation>顶部栏显示顺序（拖动以重新排序组和未分组的布局）</translation></message><message><source>LNG_00617</source><translation>也显示为未分组</translation></message><message><source>LNG_00618</source><translation>没有布局显示为未分组。</translation></message><message><source>LNG_00278</source><translation>可见</translation></message><message><source>LNG_00602</source><translation>新组名...</translation></message><message><source>LNG_00603</source><translation>创建群组</translation></message><message><source>LNG_00604</source><translation>未分组</translation></message><message><source>LNG_00605</source><translation>全部取消分组</translation></message><message><source>LNG_00606</source><translation>从组中删除</translation></message><message><source>LNG_00619</source><translation>NVR查看</translation></message><message><source>LNG_00620</source><translation>单击以展开/折叠组布局以进行拖放重新排序</translation></message><message><source>LNG_00623</source><translation>默认折叠</translation></message><message><source>LNG_00626</source><translation>您确定要删除组“%1”吗？布局将保持不变。</translation></message><message><source>LNG_00627</source><translation>主顶部栏序列（未分组的视图和组 - 拖动以重新排序）</translation></message><message><source>LNG_00628</source><translation>组（垂直拖动以重新排序，展开以重新排序内部布局）</translation></message><message><source>LNG_00629</source><translation>添加分隔符</translation></message><message><source>LNG_00630</source><translation>换行符</translation></message><message><source>LNG_00631</source><translation>拖动以重新排序</translation></message><message><source>LNG_00639</source><translation>隐藏布局</translation></message><message><source>LNG_00640</source><translation>没有隐藏的布局。</translation></message></context><context><name>TopBarViewDelegate</name><message><source>LNG_00624</source><translation>单击以折叠组</translation></message><message><source>LNG_00633</source><translation>引脚组打开</translation></message><message><source>LNG_00634</source><translation>取消固定组（默认折叠）</translation></message><message><source>LNG_00625</source><translation>单击展开组</translation></message></context><context><name>TopBarViewsArea</name></context><context><name>CameraSearchWindow</name><message><source>LNG_00656</source><translation>搜索相机</translation></message><message><source>LNG_00657</source><translation>按摄像机或录像机名称搜索...</translation></message><message><source>LNG_00658</source><translation>未找到匹配的相机</translation></message><message><source>LNG_00659</source><translation>未分配给任何视图</translation></message><message><source>LNG_00069</source><translation>已将摄像机 %1（通道 %2）分配到窗格 %3</translation></message><message><source>LNG_00068</source><translation>分配到当前窗格</translation></message><message><source>LNG_00663</source><translation>分配给视图：</translation></message><message><source>LNG_00469</source><translation>回放</translation></message><message><source>LNG_00664</source><translation>分配到选定的视口</translation></message><message><source>LNG_00665</source><translation>布局上突出显示</translation></message></context><context><name>CameraRenameWindow</name><message><source>LNG_00004</source><translation>否</translation></message><message><source>LNG_00065</source><translation>修改摄像机名称</translation></message><message><source>LNG_00064</source><translation>通道：%1</translation></message><message><source>LNG_00063</source><translation>原名称：%1</translation></message><message><source>LNG_00062</source><translation>无</translation></message><message><source>LNG_00061</source><translation>输入新的摄像机名称…</translation></message><message><source>LNG_00060</source><translation>重置</translation></message><message><source>LNG_00059</source><translation>取消</translation></message><message><source>LNG_00676</source><translation>确认</translation></message><message><source>LNG_00677</source><translation>取消</translation></message></context><context><name>NvrStatusManager</name><message><source>LNG_00516</source><translation>模拟 NVR</translation></message><message><source>LNG_00515</source><translation>硬盘 1</translation></message><message><source>LNG_00514</source><translation>硬盘严重故障（模拟）</translation></message><message><source>LNG_00513</source><translation>未连接或登录失败（模拟）</translation></message><message><source>LNG_00512</source><translation>未连接或登录失败</translation></message><message><source>LNG_00511</source><translation>读取 NVR 状态失败（SDK）</translation></message><message><source>LNG_00510</source><translation>CPU 负载过高（&gt;85%）</translation></message><message><source>LNG_00509</source><translation>设备硬件故障</translation></message><message><source>LNG_00508</source><translation>硬盘 %1</translation></message><message><source>LNG_00507</source><translation>硬盘严重故障</translation></message><message><source>LNG_00506</source><translation>硬盘未格式化</translation></message><message><source>LNG_00505</source><translation>硬盘已满（未开启覆盖）</translation></message></context></TS>
+        <message>
+            <source>LNG_00592</source>
+            <translation>合并视口</translation>
+        </message>
+        <message>
+            <source>LNG_00593</source>
+            <translation>合并所选内容(%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00594</source>
+            <translation>分割视口 (%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00642</source>
+            <translation>添加相机</translation>
+        </message>
+        <message>
+            <source>LNG_00655</source>
+            <translation>搜索...</translation>
+        </message>
+        <message>
+            <source>LNG_00674</source>
+            <translation>重命名</translation>
+        </message>
+        <message>
+            <source>LNG_00678</source>
+            <translation>相机</translation>
+        </message>
+        <message>
+            <source>LNG_00813</source>
+            <translation>纵横比</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>填充（裁剪）</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>适合（条）</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>拉紧</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReorderableViewRow</name>
+        <message>
+            <source>LNG_00278</source>
+            <translation>可见</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>拖动以重新排序</translation>
+        </message>
+        <message>
+            <source>LNG_00660</source>
+            <translation>颜色</translation>
+        </message>
+        <message>
+            <source>LNG_00661</source>
+            <translation>默认</translation>
+        </message>
+        <message>
+            <source>LNG_00662</source>
+            <translation>风俗...</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>默认（全局）</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>强制 GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>强制CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00859</source>
+            <translation>按布局视频解码覆盖（点击循环：默认/GPU/CPU）</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecorderGroupsPanel</name>
+    </context>
+    <context>
+        <name>ViewGroupsPanel</name>
+        <message>
+            <source>LNG_00601</source>
+            <translation>对任何布局（自定义布局、NVR 视图、NVR 网格）进行分组，以在顶部栏中将它们框架和标签在一起，并通过拖放选择顺序。</translation>
+        </message>
+        <message>
+            <source>LNG_00607</source>
+            <translation>所有布局</translation>
+        </message>
+        <message>
+            <source>LNG_00608</source>
+            <translation>尚未配置布局。</translation>
+        </message>
+        <message>
+            <source>LNG_00609</source>
+            <translation>尚未分配给该组的布局。</translation>
+        </message>
+        <message>
+            <source>LNG_00610</source>
+            <translation>向上移动组</translation>
+        </message>
+        <message>
+            <source>LNG_00611</source>
+            <translation>下移组</translation>
+        </message>
+        <message>
+            <source>LNG_00612</source>
+            <translation>布局</translation>
+        </message>
+        <message>
+            <source>LNG_00613</source>
+            <translation>NVR网格</translation>
+        </message>
+        <message>
+            <source>LNG_00614</source>
+            <translation>分配给组：</translation>
+        </message>
+        <message>
+            <source>LNG_00615</source>
+            <translation>分配给组：</translation>
+        </message>
+        <message>
+            <source>LNG_00616</source>
+            <translation>顶部栏显示顺序（拖动以重新排序组和未分组的布局）</translation>
+        </message>
+        <message>
+            <source>LNG_00617</source>
+            <translation>也显示为未分组</translation>
+        </message>
+        <message>
+            <source>LNG_00618</source>
+            <translation>没有布局显示为未分组。</translation>
+        </message>
+        <message>
+            <source>LNG_00278</source>
+            <translation>可见</translation>
+        </message>
+        <message>
+            <source>LNG_00602</source>
+            <translation>新组名...</translation>
+        </message>
+        <message>
+            <source>LNG_00603</source>
+            <translation>创建群组</translation>
+        </message>
+        <message>
+            <source>LNG_00604</source>
+            <translation>未分组</translation>
+        </message>
+        <message>
+            <source>LNG_00605</source>
+            <translation>全部取消分组</translation>
+        </message>
+        <message>
+            <source>LNG_00606</source>
+            <translation>从组中删除</translation>
+        </message>
+        <message>
+            <source>LNG_00619</source>
+            <translation>NVR查看</translation>
+        </message>
+        <message>
+            <source>LNG_00620</source>
+            <translation>单击以展开/折叠组布局以进行拖放重新排序</translation>
+        </message>
+        <message>
+            <source>LNG_00623</source>
+            <translation>默认折叠</translation>
+        </message>
+        <message>
+            <source>LNG_00626</source>
+            <translation>您确定要删除组“%1”吗？布局将保持不变。</translation>
+        </message>
+        <message>
+            <source>LNG_00627</source>
+            <translation>主顶部栏序列（未分组的视图和组 - 拖动以重新排序）</translation>
+        </message>
+        <message>
+            <source>LNG_00628</source>
+            <translation>组（垂直拖动以重新排序，展开以重新排序内部布局）</translation>
+        </message>
+        <message>
+            <source>LNG_00629</source>
+            <translation>添加分隔符</translation>
+        </message>
+        <message>
+            <source>LNG_00630</source>
+            <translation>换行符</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>拖动以重新排序</translation>
+        </message>
+        <message>
+            <source>LNG_00639</source>
+            <translation>隐藏布局</translation>
+        </message>
+        <message>
+            <source>LNG_00640</source>
+            <translation>没有隐藏的布局。</translation>
+        </message>
+    <message><source>LNG_00982</source><translation>顶栏预览和排序</translation></message><message><source>LNG_00983</source><translation>所有布局</translation></message><message><source>LNG_00984</source><translation>隐</translation></message><message><source>LNG_00985</source><translation>仅限团体</translation></message><message><source>LNG_00986</source><translation>在酒吧</translation></message><message><source>LNG_00987</source><translation>该组中的布局</translation></message><message><source>LNG_00988</source><translation>切换组成员资格</translation></message></context>
+    <context>
+        <name>TopBarViewDelegate</name>
+        <message>
+            <source>LNG_00624</source>
+            <translation>单击以折叠组</translation>
+        </message>
+        <message>
+            <source>LNG_00633</source>
+            <translation>引脚组打开</translation>
+        </message>
+        <message>
+            <source>LNG_00634</source>
+            <translation>取消固定组（默认折叠）</translation>
+        </message>
+        <message>
+            <source>LNG_00625</source>
+            <translation>单击展开组</translation>
+        </message>
+    </context>
+    <context>
+        <name>TopBarViewsArea</name>
+    </context>
+    <context>
+        <name>CameraSearchWindow</name>
+        <message>
+            <source>LNG_00656</source>
+            <translation>搜索相机</translation>
+        </message>
+        <message>
+            <source>LNG_00657</source>
+            <translation>按摄像机或录像机名称搜索...</translation>
+        </message>
+        <message>
+            <source>LNG_00658</source>
+            <translation>未找到匹配的相机</translation>
+        </message>
+        <message>
+            <source>LNG_00659</source>
+            <translation>未分配给任何视图</translation>
+        </message>
+        <message>
+            <source>LNG_00069</source>
+            <translation>已将摄像机 %1（通道 %2）分配到窗格 %3</translation>
+        </message>
+        <message>
+            <source>LNG_00068</source>
+            <translation>分配到当前窗格</translation>
+        </message>
+        <message>
+            <source>LNG_00663</source>
+            <translation>分配给视图：</translation>
+        </message>
+        <message>
+            <source>LNG_00469</source>
+            <translation>回放</translation>
+        </message>
+        <message>
+            <source>LNG_00664</source>
+            <translation>分配到选定的视口</translation>
+        </message>
+        <message>
+            <source>LNG_00665</source>
+            <translation>布局上突出显示</translation>
+        </message>
+    </context>
+    <context>
+        <name>CameraRenameWindow</name>
+        <message>
+            <source>LNG_00004</source>
+            <translation>否</translation>
+        </message>
+        <message>
+            <source>LNG_00065</source>
+            <translation>修改摄像机名称</translation>
+        </message>
+        <message>
+            <source>LNG_00064</source>
+            <translation>通道：%1</translation>
+        </message>
+        <message>
+            <source>LNG_00063</source>
+            <translation>原名称：%1</translation>
+        </message>
+        <message>
+            <source>LNG_00062</source>
+            <translation>无</translation>
+        </message>
+        <message>
+            <source>LNG_00061</source>
+            <translation>输入新的摄像机名称…</translation>
+        </message>
+        <message>
+            <source>LNG_00060</source>
+            <translation>重置</translation>
+        </message>
+        <message>
+            <source>LNG_00059</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>LNG_00676</source>
+            <translation>确认</translation>
+        </message>
+        <message>
+            <source>LNG_00677</source>
+            <translation>取消</translation>
+        </message>
+    </context>
+    <context>
+        <name>NvrStatusManager</name>
+        <message>
+            <source>LNG_00516</source>
+            <translation>模拟 NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00515</source>
+            <translation>硬盘 1</translation>
+        </message>
+        <message>
+            <source>LNG_00514</source>
+            <translation>硬盘严重故障（模拟）</translation>
+        </message>
+        <message>
+            <source>LNG_00513</source>
+            <translation>未连接或登录失败（模拟）</translation>
+        </message>
+        <message>
+            <source>LNG_00512</source>
+            <translation>未连接或登录失败</translation>
+        </message>
+        <message>
+            <source>LNG_00511</source>
+            <translation>读取 NVR 状态失败（SDK）</translation>
+        </message>
+        <message>
+            <source>LNG_00510</source>
+            <translation>CPU 负载过高（&gt;85%）</translation>
+        </message>
+        <message>
+            <source>LNG_00509</source>
+            <translation>设备硬件故障</translation>
+        </message>
+        <message>
+            <source>LNG_00508</source>
+            <translation>硬盘 %1</translation>
+        </message>
+        <message>
+            <source>LNG_00507</source>
+            <translation>硬盘严重故障</translation>
+        </message>
+        <message>
+            <source>LNG_00506</source>
+            <translation>硬盘未格式化</translation>
+        </message>
+        <message>
+            <source>LNG_00505</source>
+            <translation>硬盘已满（未开启覆盖）</translation>
+        </message>
+    </context>
+</TS>

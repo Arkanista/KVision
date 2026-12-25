@@ -27,7 +27,122 @@
             <source>LNG_00001</source>
             <translation>ZÁRJA</translation>
         </message>
-    </context>
+        <message>
+            <source>LNG_00889</source>
+            <translation>Dekódolás és minőség</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>Távirányító</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Maximális egyidejű GPU bővítőhelyek</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>Az egyidejű hardveres dekóderek kemény korlátja az összes nézetablakban (még a Force GPU elrendezéseknél is). Növelje ezt az értéket (például 25), ha a GPU elegendő VRAM-mal rendelkezik.</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>Protokoll és TLS biztonság</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS (SSL/TLS – ajánlott)</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP (titkosítatlan, csak LAN)</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>Hitelesítés és hálózat</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>SHA-256 tanúsítvány: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>Önaláírt tanúsítvány újragenerálása</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>Egyéni tanúsítvány (.crt / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>Egyéni privát kulcs (.key / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>Hagyja üresen az automatikusan generált önaláírt tanúsítvány használatához. A böngészője az első látogatás alkalmával egyszer megkérdezi, hogy bízik-e benne.</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>A TLS / OpenSSL nem érhető el ezen a rendszeren. Váltson HTTP-re, vagy telepítse az OpenSSL-t.</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>URL másolása</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>Másolva!</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>A távirányító csak a KVision főablakában érhető el (a segédablakokban nem).</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>AKTÍV</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>LETILTVA</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>A tanúsítvány sikeresen újragenerálva.</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>Jelszó megjelenítése/elrejtése</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>Alapértelmezés szerint hagyja üresen (Arkanista/KVision)</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>Választható egyéni TLS-tanúsítvány-útvonalak</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>Teljes</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Opcionális hardveres (GPU) videodekódolás globális, elrendezésenkénti (Alapértelmezett/GPU/CPU) és kiegészítő ablakvezérlőkkel, megosztott egyidejű GPU-helykorlátokkal, automatikus CPU-visszaállítással, részletes dekódolási jelvényekkel és kétsoros CPU-, GPU- és VRAM-használati diagramokkal (teljes rendszer vs. KVision, Windows megosztott APUMD-vel, APUMD-vel, integrált GPU-19, A5-tel) GPU memória).</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Globális élő közvetítés minőségi kapcsolója (Automatikus / Fő / Sub) az összes Auto módban lévő kamerához.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Beépített HTTPS LAN webes távirányító (alapértelmezés szerint letiltva), külön szakaszokkal a főablak és az egyes kiegészítő ablakok számára, ablakonkénti teljes képernyős és élő rács előnézeti igény szerinti keretrögzítéssel, elrendezésenkénti dekódolási vezérlőkkel, rendszerstatisztikai diagramokkal, átfedő/környezeti menü jelölőnégyzetekkel és konfigurációk exportálásával/importálásával.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Dedikált Dekódolás és minőség és Távirányító lapok a Beállításokban, valamint egy védett egyéni frissítési csatorna opció.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Javítva az asztali felhasználói felület lefagyása/összeomlása nyelvváltoztatáskor, távoli újraindítási egypéldányos ütközés, integrált GPU /proc/&lt;pid&gt;/fdinfo statisztikaolvasás, alapértelmezett NVR elrendezés elnevezése a webpanelen és az Elrendezés és rács eszközök, a Beállítások oldalsáv verziójának burkolása, valamint az ablakméret fennmaradása a teljes képernyőn/maximális átmeneteken.</translation>
+        </message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>
@@ -150,7 +265,15 @@
             <source>LNG_00004</source>
             <translation>NEM</translation>
         </message>
-    <message><source>LNG_00588</source><translation>Lezárási rács opciók</translation></message><message><source>LNG_00589</source><translation>Oldja fel a rácsbeállításokat</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>Lezárási rács opciók</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>Oldja fel a rácsbeállításokat</translation>
+        </message>
+    </context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -575,7 +698,39 @@
             <source>LNG_00021</source>
             <translation>Letöltés</translation>
         </message>
-    <message><source>LNG_00727</source><translation>Exportálja a kiválasztott csatornákat MP4-fájlokba</translation></message><message><source>LNG_00728</source><translation>Exportálási időtartomány</translation></message><message><source>LNG_00729</source><translation>Időtartam:</translation></message><message><source>LNG_00730</source><translation>Kamerák és kimeneti fájlok</translation></message><message><source>LNG_00731</source><translation>Válassza ki az összeset</translation></message><message><source>LNG_00732</source><translation>Törölje a kijelölést</translation></message><message><source>LNG_00733</source><translation>Kiválasztva: %1 / %2</translation></message><message><source>LNG_00734</source><translation>A letöltés megkezdéséhez válasszon legalább egy kamerát</translation></message></context>
+        <message>
+            <source>LNG_00727</source>
+            <translation>Exportálja a kiválasztott csatornákat MP4-fájlokba</translation>
+        </message>
+        <message>
+            <source>LNG_00728</source>
+            <translation>Exportálási időtartomány</translation>
+        </message>
+        <message>
+            <source>LNG_00729</source>
+            <translation>Időtartam:</translation>
+        </message>
+        <message>
+            <source>LNG_00730</source>
+            <translation>Kamerák és kimeneti fájlok</translation>
+        </message>
+        <message>
+            <source>LNG_00731</source>
+            <translation>Válassza ki az összeset</translation>
+        </message>
+        <message>
+            <source>LNG_00732</source>
+            <translation>Törölje a kijelölést</translation>
+        </message>
+        <message>
+            <source>LNG_00733</source>
+            <translation>Kiválasztva: %1 / %2</translation>
+        </message>
+        <message>
+            <source>LNG_00734</source>
+            <translation>A letöltés megkezdéséhez válasszon legalább egy kamerát</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionDownloader</name>
         <message>
@@ -720,7 +875,15 @@
             <source>LNG_00489</source>
             <translation>A(z) %1 rész átalakítása MP4-re nem sikerült: %2</translation>
         </message>
-    <message><source>LNG_00815</source><translation>%1/%2 szegmens letöltése és visszafejtése...</translation></message><message><source>LNG_00816</source><translation>Nem sikerült dekódolni a titkosított adatfolyamot (ellenőrizze az adatfolyam kulcsát)</translation></message></context>
+        <message>
+            <source>LNG_00815</source>
+            <translation>%1/%2 szegmens letöltése és visszafejtése...</translation>
+        </message>
+        <message>
+            <source>LNG_00816</source>
+            <translation>Nem sikerült dekódolni a titkosított adatfolyamot (ellenőrizze az adatfolyam kulcsát)</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionManager</name>
         <message>
@@ -897,7 +1060,103 @@
             <source>LNG_00058</source>
             <translation>Mentés</translation>
         </message>
-    <message><source>LNG_00644</source><translation>Az összes csatorna hozzáadása az aktív elrendezéshez</translation></message><message><source>LNG_00645</source><translation>A kiválasztott csatornák hozzáadása az aktív elrendezéshez</translation></message><message><source>LNG_00647</source><translation>Válassza ki a kamerát</translation></message><message><source>LNG_00648</source><translation>%1 kamera hozzáadva az aktív elrendezéshez</translation></message><message><source>LNG_00760</source><translation>Csatorna letiltása (elrejtés az archívumból és a keresésből)</translation></message><message><source>LNG_00761</source><translation>Csatorna engedélyezése (megjelenítés az Archívumban és a Keresésben)</translation></message><message><source>LNG_00762</source><translation>LETILTVA</translation></message><message><source>LNG_00763</source><translation>A kiválasztott csatornák letiltása</translation></message><message><source>LNG_00764</source><translation>A kiválasztott csatornák engedélyezése</translation></message><message><source>LNG_00765</source><translation>Letiltott csatornák megjelenítése</translation></message><message><source>LNG_00766</source><translation>IP: %1 | Port: %2 | %3/%4 aktív csatorna</translation></message><message><source>LNG_00767</source><translation>Az összes látható csatorna kijelölése/kijelölésének megszüntetése</translation></message><message><source>LNG_00774</source><translation>A PTZ le van tiltva ennél a felvevőnél (kattintson az engedélyezéshez)</translation></message><message><source>LNG_00775</source><translation>PTZ engedélyezve ehhez a kamerához (kattintson a letiltáshoz)</translation></message><message><source>LNG_00776</source><translation>A PTZ le van tiltva ennél a kameránál (kattintson az engedélyezéshez)</translation></message><message><source>LNG_00786</source><translation>Kitöltés (kivágás)</translation></message><message><source>LNG_00787</source><translation>Fit (rudak)</translation></message><message><source>LNG_00788</source><translation>Nyújtsd</translation></message><message><source>LNG_00801</source><translation>Videó illeszkedése: globális (kattintson a ciklushoz)</translation></message><message><source>LNG_00802</source><translation>Videó illesztése: Kitöltés (kattintson a ciklushoz)</translation></message><message><source>LNG_00803</source><translation>Videó illeszkedése: Fit (kattintson a ciklushoz)</translation></message><message><source>LNG_00804</source><translation>Videó illeszkedése: Nyújtás (kattintson a ciklushoz)</translation></message><message><source>LNG_00805</source><translation>Állítsa be a videó illeszkedését a kiválasztott kamerákhoz</translation></message><message><source>LNG_00806</source><translation>Globális (alapértelmezett)</translation></message></context>
+        <message>
+            <source>LNG_00644</source>
+            <translation>Az összes csatorna hozzáadása az aktív elrendezéshez</translation>
+        </message>
+        <message>
+            <source>LNG_00645</source>
+            <translation>A kiválasztott csatornák hozzáadása az aktív elrendezéshez</translation>
+        </message>
+        <message>
+            <source>LNG_00647</source>
+            <translation>Válassza ki a kamerát</translation>
+        </message>
+        <message>
+            <source>LNG_00648</source>
+            <translation>%1 kamera hozzáadva az aktív elrendezéshez</translation>
+        </message>
+        <message>
+            <source>LNG_00760</source>
+            <translation>Csatorna letiltása (elrejtés az archívumból és a keresésből)</translation>
+        </message>
+        <message>
+            <source>LNG_00761</source>
+            <translation>Csatorna engedélyezése (megjelenítés az Archívumban és a Keresésben)</translation>
+        </message>
+        <message>
+            <source>LNG_00762</source>
+            <translation>LETILTVA</translation>
+        </message>
+        <message>
+            <source>LNG_00763</source>
+            <translation>A kiválasztott csatornák letiltása</translation>
+        </message>
+        <message>
+            <source>LNG_00764</source>
+            <translation>A kiválasztott csatornák engedélyezése</translation>
+        </message>
+        <message>
+            <source>LNG_00765</source>
+            <translation>Letiltott csatornák megjelenítése</translation>
+        </message>
+        <message>
+            <source>LNG_00766</source>
+            <translation>IP: %1 | Port: %2 | %3/%4 aktív csatorna</translation>
+        </message>
+        <message>
+            <source>LNG_00767</source>
+            <translation>Az összes látható csatorna kijelölése/kijelölésének megszüntetése</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>A PTZ le van tiltva ennél a felvevőnél (kattintson az engedélyezéshez)</translation>
+        </message>
+        <message>
+            <source>LNG_00775</source>
+            <translation>PTZ engedélyezve ehhez a kamerához (kattintson a letiltáshoz)</translation>
+        </message>
+        <message>
+            <source>LNG_00776</source>
+            <translation>A PTZ le van tiltva ennél a kameránál (kattintson az engedélyezéshez)</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Kitöltés (kivágás)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (rudak)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Nyújtsd</translation>
+        </message>
+        <message>
+            <source>LNG_00801</source>
+            <translation>Videó illeszkedése: globális (kattintson a ciklushoz)</translation>
+        </message>
+        <message>
+            <source>LNG_00802</source>
+            <translation>Videó illesztése: Kitöltés (kattintson a ciklushoz)</translation>
+        </message>
+        <message>
+            <source>LNG_00803</source>
+            <translation>Videó illeszkedése: Fit (kattintson a ciklushoz)</translation>
+        </message>
+        <message>
+            <source>LNG_00804</source>
+            <translation>Videó illeszkedése: Nyújtás (kattintson a ciklushoz)</translation>
+        </message>
+        <message>
+            <source>LNG_00805</source>
+            <translation>Állítsa be a videó illeszkedését a kiválasztott kamerákhoz</translation>
+        </message>
+        <message>
+            <source>LNG_00806</source>
+            <translation>Globális (alapértelmezett)</translation>
+        </message>
+    </context>
     <context>
         <name>NvrSettingsPanel</name>
         <message>
@@ -1124,7 +1383,107 @@
             <source>LNG_00534</source>
             <translation>RTSP port (554)</translation>
         </message>
-    <message><source>LNG_00569</source><translation>Távoli rögzítő (WAN / NAT)</translation></message><message><source>LNG_00570</source><translation>Optimalizálja az interneten/NAT-on keresztüli adatfolyamot: növeli az FFmpeg elemzési puffereit és időkorlátait, TCP átvitelt kényszerít, rácsnézetben a másodlagos folyamot (Sub) használja és nagyításkor főfolyamra (Main) vált (kivéve kézi Sub kényszerítésnél), ütemezetten indítja a kamerákat, és kihagyja az elérhetetlen HTTP portokat.</translation></message><message><source>LNG_00571</source><translation>Portok tesztelése</translation></message><message><source>LNG_00572</source><translation>Portok tesztelése...</translation></message><message><source>LNG_00573</source><translation>Adja meg a rögzítő IP-címét a portok teszteléséhez.</translation></message><message><source>LNG_00574</source><translation>Nyitva (%1 ms) — bejelentkezés, állapot és archívum</translation></message><message><source>LNG_00575</source><translation>Elérhetetlen — szükséges az SDK-bejelentkezéshez és archívumhoz</translation></message><message><source>LNG_00576</source><translation>Nyitva (%1 ms) — élőkép (Live View)</translation></message><message><source>LNG_00577</source><translation>Elérhetetlen — KÖTELEZŐ az élőképhez (irányítsa át ezt a portot a routeren!)</translation></message><message><source>LNG_00578</source><translation>Nyitva (%1 ms) — gyors ISAPI-felderítés</translation></message><message><source>LNG_00579</source><translation>Elérhetetlen — opcionális, ha az SDK-port nyitva van</translation></message><message><source>LNG_00580</source><translation>Kamerák felismerve SDK-n keresztül, de az RTSP-port (%1) elérhetetlen — az élőképhez át kell irányítani az RTSP-portot!</translation></message><message><source>LNG_00632</source><translation>Módosítások mentése</translation></message><message><source>LNG_00646</source><translation>Miniatűrök: %1/%2 (%3%)</translation></message><message><source>LNG_00773</source><translation>PTZ engedélyezve (kattintson a PTZ letiltásához ennél a felvevőnél)</translation></message><message><source>LNG_00774</source><translation>A PTZ le van tiltva ennél a felvevőnél (kattintson az engedélyezéshez)</translation></message><message><source>LNG_00782</source><translation>Az NVR-elrendezés már létezik</translation></message><message><source>LNG_00783</source><translation>NVR-elrendezés visszaállítása</translation></message><message><source>LNG_00784</source><translation>Nincsenek aktív kamerák az NVR-elrendezés létrehozásához</translation></message><message><source>LNG_00795</source><translation>Streamelési kulcs (opcionális)</translation></message><message><source>LNG_00796</source><translation>Ellenőrző kód (ha az adatfolyam titkosítás engedélyezve van)</translation></message><message><source>LNG_00797</source><translation>A kis- és nagybetűket megkülönböztető Hik-Connect ellenőrző kód az adatfolyamtitkosítással rendelkező felvevőkhöz. Hagyja üresen a titkosítatlan rögzítőknél (GPU-gyorsított RTSP-t használ).</translation></message><message><source>LNG_00800</source><translation>Az adatfolyam kulcsának megjelenítése/elrejtése</translation></message><message><source>LNG_00807</source><translation>Ha be van állítva egy adatfolyam-kulcs, az Élő nézet, a lejátszás, a miniatűrök és a letöltések a Hikvision SDK-t (PlayM4) használják az RTSP/FFmpeg helyett. A videó dekódolása és dekódolása a CPU-n történik GPU hardveres gyorsítás nélkül (nagyobb CPU-használat a nagy rácsokon), a titkosított letöltéseket pedig menet közben újrakódolják MP4 formátumba. Hagyja üresen, hacsak nincs engedélyezve a Stream Encryption a felvevőn.</translation></message><message><source>LNG_00826</source><translation>BÉTA funkció – előfordulhat, hogy nem a várt módon vagy egyáltalán nem működik.</translation></message></context>
+        <message>
+            <source>LNG_00569</source>
+            <translation>Távoli rögzítő (WAN / NAT)</translation>
+        </message>
+        <message>
+            <source>LNG_00570</source>
+            <translation>Optimalizálja az interneten/NAT-on keresztüli adatfolyamot: növeli az FFmpeg elemzési puffereit és időkorlátait, TCP átvitelt kényszerít, rácsnézetben a másodlagos folyamot (Sub) használja és nagyításkor főfolyamra (Main) vált (kivéve kézi Sub kényszerítésnél), ütemezetten indítja a kamerákat, és kihagyja az elérhetetlen HTTP portokat.</translation>
+        </message>
+        <message>
+            <source>LNG_00571</source>
+            <translation>Portok tesztelése</translation>
+        </message>
+        <message>
+            <source>LNG_00572</source>
+            <translation>Portok tesztelése...</translation>
+        </message>
+        <message>
+            <source>LNG_00573</source>
+            <translation>Adja meg a rögzítő IP-címét a portok teszteléséhez.</translation>
+        </message>
+        <message>
+            <source>LNG_00574</source>
+            <translation>Nyitva (%1 ms) — bejelentkezés, állapot és archívum</translation>
+        </message>
+        <message>
+            <source>LNG_00575</source>
+            <translation>Elérhetetlen — szükséges az SDK-bejelentkezéshez és archívumhoz</translation>
+        </message>
+        <message>
+            <source>LNG_00576</source>
+            <translation>Nyitva (%1 ms) — élőkép (Live View)</translation>
+        </message>
+        <message>
+            <source>LNG_00577</source>
+            <translation>Elérhetetlen — KÖTELEZŐ az élőképhez (irányítsa át ezt a portot a routeren!)</translation>
+        </message>
+        <message>
+            <source>LNG_00578</source>
+            <translation>Nyitva (%1 ms) — gyors ISAPI-felderítés</translation>
+        </message>
+        <message>
+            <source>LNG_00579</source>
+            <translation>Elérhetetlen — opcionális, ha az SDK-port nyitva van</translation>
+        </message>
+        <message>
+            <source>LNG_00580</source>
+            <translation>Kamerák felismerve SDK-n keresztül, de az RTSP-port (%1) elérhetetlen — az élőképhez át kell irányítani az RTSP-portot!</translation>
+        </message>
+        <message>
+            <source>LNG_00632</source>
+            <translation>Módosítások mentése</translation>
+        </message>
+        <message>
+            <source>LNG_00646</source>
+            <translation>Miniatűrök: %1/%2 (%3%)</translation>
+        </message>
+        <message>
+            <source>LNG_00773</source>
+            <translation>PTZ engedélyezve (kattintson a PTZ letiltásához ennél a felvevőnél)</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>A PTZ le van tiltva ennél a felvevőnél (kattintson az engedélyezéshez)</translation>
+        </message>
+        <message>
+            <source>LNG_00782</source>
+            <translation>Az NVR-elrendezés már létezik</translation>
+        </message>
+        <message>
+            <source>LNG_00783</source>
+            <translation>NVR-elrendezés visszaállítása</translation>
+        </message>
+        <message>
+            <source>LNG_00784</source>
+            <translation>Nincsenek aktív kamerák az NVR-elrendezés létrehozásához</translation>
+        </message>
+        <message>
+            <source>LNG_00795</source>
+            <translation>Streamelési kulcs (opcionális)</translation>
+        </message>
+        <message>
+            <source>LNG_00796</source>
+            <translation>Ellenőrző kód (ha az adatfolyam titkosítás engedélyezve van)</translation>
+        </message>
+        <message>
+            <source>LNG_00797</source>
+            <translation>A kis- és nagybetűket megkülönböztető Hik-Connect ellenőrző kód az adatfolyamtitkosítással rendelkező felvevőkhöz. Hagyja üresen a titkosítatlan rögzítőknél (GPU-gyorsított RTSP-t használ).</translation>
+        </message>
+        <message>
+            <source>LNG_00800</source>
+            <translation>Az adatfolyam kulcsának megjelenítése/elrejtése</translation>
+        </message>
+        <message>
+            <source>LNG_00807</source>
+            <translation>Ha be van állítva egy adatfolyam-kulcs, az Élő nézet, a lejátszás, a miniatűrök és a letöltések a Hikvision SDK-t (PlayM4) használják az RTSP/FFmpeg helyett. A videó dekódolása és dekódolása a CPU-n történik GPU hardveres gyorsítás nélkül (nagyobb CPU-használat a nagy rácsokon), a titkosított letöltéseket pedig menet közben újrakódolják MP4 formátumba. Hagyja üresen, hacsak nincs engedélyezve a Stream Encryption a felvevőn.</translation>
+        </message>
+        <message>
+            <source>LNG_00826</source>
+            <translation>BÉTA funkció – előfordulhat, hogy nem a várt módon vagy egyáltalán nem működik.</translation>
+        </message>
+    </context>
     <context>
         <name>NvrStatusDialog</name>
         <message>
@@ -1957,7 +2316,35 @@
             <source>LNG_00111</source>
             <translation>Nyissa meg a pillanatképek mappát</translation>
         </message>
-    <message><source>LNG_00068</source><translation>Hozzárendelés aktív nézetablakhoz</translation></message><message><source>LNG_00725</source><translation>SDK bejelentkezés szükséges a felvevőhöz – nem lehet betölteni a felvételi információkat.</translation></message><message><source>LNG_00736</source><translation>A mozgásérzékelés elrejtése az idővonalon</translation></message><message><source>LNG_00737</source><translation>A mozgásérzékelés megjelenítése az idővonalon</translation></message><message><source>LNG_00738</source><translation>Mozgásérzékelés aktív</translation></message><message><source>LNG_00739</source><translation>Felvevő megtartása: %1</translation></message><message><source>LNG_00751</source><translation>Ugrás az időre (ÓÓ:pp), nyomja meg az Enter billentyűt</translation></message></context>
+        <message>
+            <source>LNG_00068</source>
+            <translation>Hozzárendelés aktív nézetablakhoz</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>SDK bejelentkezés szükséges a felvevőhöz – nem lehet betölteni a felvételi információkat.</translation>
+        </message>
+        <message>
+            <source>LNG_00736</source>
+            <translation>A mozgásérzékelés elrejtése az idővonalon</translation>
+        </message>
+        <message>
+            <source>LNG_00737</source>
+            <translation>A mozgásérzékelés megjelenítése az idővonalon</translation>
+        </message>
+        <message>
+            <source>LNG_00738</source>
+            <translation>Mozgásérzékelés aktív</translation>
+        </message>
+        <message>
+            <source>LNG_00739</source>
+            <translation>Felvevő megtartása: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00751</source>
+            <translation>Ugrás az időre (ÓÓ:pp), nyomja meg az Enter billentyűt</translation>
+        </message>
+    </context>
     <context>
         <name>Player</name>
         <message>
@@ -2144,7 +2531,43 @@
             <source>LNG_00187</source>
             <translation>Visszatekerési nézet bezárása</translation>
         </message>
-    <message><source>LNG_00581</source><translation>RTSP-port (%1) elérhetetlen</translation></message><message><source>LNG_00754</source><translation>Élő nézet szünetel (archívum nyitva)</translation></message><message><source>LNG_00771</source><translation>PTZ vezérlés (a nyílbillentyűk mozgatják a kamerát teljes képernyőn)</translation></message><message><source>LNG_00772</source><translation>PTZ sebesség (kattintás: gyorsabb, jobb klikk: lassabb)</translation></message><message><source>LNG_00100</source><translation>Bezárás</translation></message><message><source>LNG_00798</source><translation>Nem érkezett visszafejtett videó – jelölje be a Stream kulcsot</translation></message><message><source>LNG_00799</source><translation>Csatlakozás az élő közvetítéshez...</translation></message><message><source>LNG_00725</source><translation>SDK bejelentkezés szükséges a felvevőhöz – nem lehet betölteni a felvételi információkat.</translation></message></context>
+        <message>
+            <source>LNG_00581</source>
+            <translation>RTSP-port (%1) elérhetetlen</translation>
+        </message>
+        <message>
+            <source>LNG_00754</source>
+            <translation>Élő nézet szünetel (archívum nyitva)</translation>
+        </message>
+        <message>
+            <source>LNG_00771</source>
+            <translation>PTZ vezérlés (a nyílbillentyűk mozgatják a kamerát teljes képernyőn)</translation>
+        </message>
+        <message>
+            <source>LNG_00772</source>
+            <translation>PTZ sebesség (kattintás: gyorsabb, jobb klikk: lassabb)</translation>
+        </message>
+        <message>
+            <source>LNG_00100</source>
+            <translation>Bezárás</translation>
+        </message>
+        <message>
+            <source>LNG_00798</source>
+            <translation>Nem érkezett visszafejtett videó – jelölje be a Stream kulcsot</translation>
+        </message>
+        <message>
+            <source>LNG_00799</source>
+            <translation>Csatlakozás az élő közvetítéshez...</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>SDK bejelentkezés szükséges a felvevőhöz – nem lehet betölteni a felvételi információkat.</translation>
+        </message>
+        <message>
+            <source>LNG_00888</source>
+            <translation>(Becs. tex)</translation>
+        </message>
+    </context>
     <context>
         <name>RootWindow</name>
         <message>
@@ -2427,7 +2850,307 @@
             <source>LNG_00201</source>
             <translation>Új ablak betöltése...</translation>
         </message>
-    <message><source>LNG_00588</source><translation>Lezárási rács opciók</translation></message><message><source>LNG_00589</source><translation>Oldja fel a rácsbeállításokat</translation></message><message><source>LNG_00656</source><translation>Keresés a kamerában</translation></message><message><source>LNG_00309</source><translation>Elérhető verzió: %1</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>Lezárási rács opciók</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>Oldja fel a rácsbeállításokat</translation>
+        </message>
+        <message>
+            <source>LNG_00656</source>
+            <translation>Keresés a kamerában</translation>
+        </message>
+        <message>
+            <source>LNG_00309</source>
+            <translation>Elérhető verzió: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>Globális kamerafolyam</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>Automatikus (rácsméretenként)</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>Main stream</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>Alfolyam</translation>
+        </message>
+        <message>
+            <source>LNG_00878</source>
+            <translation>Elrendezések</translation>
+        </message>
+        <message>
+            <source>LNG_00879</source>
+            <translation>Program</translation>
+        </message>
+        <message>
+            <source>LNG_00880</source>
+            <translation>Teljes képernyő</translation>
+        </message>
+        <message>
+            <source>LNG_00881</source>
+            <translation>Ellenőrizze a frissítéseket</translation>
+        </message>
+        <message>
+            <source>LNG_00882</source>
+            <translation>Indítsa újra</translation>
+        </message>
+        <message>
+            <source>LNG_00883</source>
+            <translation>Újraindítja a KVisiont?</translation>
+        </message>
+        <message>
+            <source>LNG_00884</source>
+            <translation>Megszakadt a kapcsolat</translation>
+        </message>
+        <message>
+            <source>LNG_00885</source>
+            <translation>Elérhető frissítés: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>Egyéni frissítési csatorna feloldása</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>Alapértelmezés: Arkanista/KVision. Elfogadja a tulajdonos/repót vagy a teljes https:// URL-t a version.json fájlhoz.</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>Megtakarítás</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>Alapértelmezett</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>A csatorna frissítése mentve.</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>Érvénytelen formátum (használja a tulajdonos/repót vagy a https://...).</translation>
+        </message>
+        <message>
+            <source>LNG_00912</source>
+            <translation>Élő rács előnézet</translation>
+        </message>
+        <message>
+            <source>LNG_00913</source>
+            <translation>Folyó</translation>
+        </message>
+        <message>
+            <source>LNG_00914</source>
+            <translation>Aktív és folyó adatfolyam</translation>
+        </message>
+        <message>
+            <source>LNG_00915</source>
+            <translation>Csatlakozás…</translation>
+        </message>
+        <message>
+            <source>LNG_00916</source>
+            <translation>Offline / hiba</translation>
+        </message>
+        <message>
+            <source>LNG_00917</source>
+            <translation>Szüneteltetve</translation>
+        </message>
+        <message>
+            <source>LNG_00918</source>
+            <translation>Üres nyílás</translation>
+        </message>
+        <message>
+            <source>LNG_00926</source>
+            <translation>A CPU, a GPU és a hálózati erőforrások megtakarítása érdekében az élő videót szándékosan kihagytuk.</translation>
+        </message>
+        <message>
+            <source>LNG_00927</source>
+            <translation>Rögzítse a képkockákat a megtekintéshez</translation>
+        </message>
+        <message>
+            <source>LNG_00928</source>
+            <translation>Rögzítés...</translation>
+        </message>
+        <message>
+            <source>LNG_00929</source>
+            <translation>Tiszta keretek</translation>
+        </message>
+        <message>
+            <source>LNG_00299</source>
+            <translation>Elrendezés és rács eszközök</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>Frissítések keresése...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>Ön a legújabb verziót használja.</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>Nem sikerült ellenőrizni a frissítéseket.</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>Közeli</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>Teljes</translation>
+        </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Megjelenítési és nézetablak fedvények</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Konfiguráció (importálás/exportálás)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Konfiguráció exportálása</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Konfiguráció importálása</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>A KVision automatikus újraindítása az importálás után</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Importálja a konfigurációt és felülírja a jelenlegi beállításokat?</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Konfiguráció importálva.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>A konfiguráció importálása sikertelen.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>Alapértelmezés szerint a felső sáv megjelenítése ablak megnyitásakor</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Az információs mezők csak akkor jelenjenek meg, amikor az egérmutatót lebegteti</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>A vezérlőikonok megjelenítése a nézetablak jobb alsó sarkában csak akkor, ha lebeg</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>A kameraadatok megjelenítése a nézetablak bal alsó sarkában</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Csatorna állapotának megjelenítése a nézetablak bal felső sarkában</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Alapértelmezett (globális)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>GPU kényszerítése</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>CPU kényszerítése</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>A dekódolás részleteinek megjelenítése a nézetablak jelvényében</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Maximális egyidejű GPU bővítőhelyek</translation>
+        </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Válasszon fájlt...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Nincs kiválasztva fájl</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Engedélyezze a „Streamválasztás” opciót</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>A nézetablak beállításainak módosításának engedélyezése</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Engedélyezze a „Kamera eltávolítása” opciót</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>A nézetablak helyeinek cseréjének engedélyezése</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Jobb gombbal kattintson a helyi menüre</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Helyi menü beállításai</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>A nézetablakok egyesítésének és felosztásának engedélyezése</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Engedélyezze a „Kamera hozzáadása” lehetőséget a helyi menüben</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Engedélyezze az „Átnevezés” opciót</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>A nézetablak képarányának módosításának engedélyezése</translation>
+        </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Segédablak #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Nincs kiválasztva elrendezés</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>GPU-dekódolás engedélyezése a kiegészítő ablakokban</translation>
+        </message>
+        <message>
+            <source>LNG_00942</source>
+            <translation>Fő ablak</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>Világos</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>Videó dekódolás elrendezésenként</translation>
+        </message>
+    <message><source>LNG_00954</source><translation>Alkalmazni minden elrendezésre</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -4434,7 +5157,7 @@
             <source>LNG_00537</source>
             <translation>Nyelv és lokalizáció: Teljes többnyelvű támogatás az új portbeállításokhoz.</translation>
         </message>
-            <message>
+        <message>
             <source>LNG_00538</source>
             <translation>RTSP átvitel NVR-enként: Lehetőség az RTSP átviteli protokoll (Auto/TCP/UDP) kiválasztására rögzítőnként a jobb WAN/NAT kompatibilitás érdekében.</translation>
         </message>
@@ -4442,7 +5165,968 @@
             <source>LNG_00539</source>
             <translation>UI szinkronizáció: A nézet beállításai párbeszédablak most tükrözi a rögzítőspecifikus RTSP átviteli felülbírálásokat.</translation>
         </message>
-<message><source>LNG_00540</source><translation>Egyszerűsített belső URI-k: Megtisztított belső hikvision:// URI-k a felesleges port- és hitelesítőadat-paraméterek eltávolításával.</translation></message><message><source>LNG_00541</source><translation>Egyéni portok kezelése: Javítva a HTTP ISAPI felvételkeresés az egyéni portokon.</translation></message><message><source>LNG_00542</source><translation>URI migráció: Automatikus indítási migráció hozzáadva a régi mentett hikvision:// URI-k megtisztítására, eltávolítva a hitelesítő adatokat és portokat a felületről.</translation></message><message><source>LNG_00543</source><translation>Diagnosztikai naplók: Új beállítási lehetőség hozzáadva a részletes FFmpeg és QML diagnosztikai naplók kvision_diagnostic.log fájlba írásához.</translation></message><message><source>LNG_00544</source><translation>Egyéni portos élő közvetítés javítása: Javítva az élő videostreaming egyéni HTTP/RTSP portok használatakor, reaktív nézetfrissítések és megfelelő URL-hitelesítőadat-kódolás hozzáadva.</translation></message><message><source>LNG_00545</source><translation>ISAPI felderítési architektúra: Újraalkotott kamerafelderítés az IP Proxy, analóg és streaming csatornák független vizsgálatához automatikus Digest/Basic egyeztetéssel.</translation></message><message><source>LNG_00546</source><translation>Konzol memóriajelentés: Naplózza a rendszerkernelnek visszaadott RAM pontos mennyiségét minden periodikus memóriafelszabadítás után.</translation></message><message><source>LNG_00547</source><translation>Kínai (zh_CN) honosítás átdolgozása: Az összes kínai felületi szöveg újraírása szakszerű videómegfigyelési terminológiával (PR #6, @kunxiang1).</translation></message><message><source>LNG_00548</source><translation>Ubuntu/Debian telepítő és hibaelhárítás: Automatikus telepítőszkript (tools/install_ubuntu.sh) és RTSP/QtMultimedia hibaelhárítási útmutató hozzáadása mind a 22 nyelvi kézikönyvhöz.</translation></message><message><source>LNG_00549</source><translation>Teljes diagnosztikai naplók létrehozása (újraindítást igényel)</translation></message><message><source>LNG_00550</source><translation>Stabilitási és adatfolyam-javítások: Automatikus visszaváltás szoftveres dekódolásra hardveres gyorsítási hiba esetén, javított Auto/Sub adatfolyam-váltás másodlagos URL nélküli hikvision:// csatornáknál, honosított diagnosztikai napló opció, kritikus QML indítási hibák megtartása az stderr kimeneten és explicit C++17 AVDictionary törlő típusmegadás.</translation></message><message><source>LNG_00551</source><translation>Import és export</translation></message><message><source>LNG_00552</source><translation>Készítsen biztonsági másolatot, és zökkenőmentesen vigye át felvevőit, kameraelrendezéseit és alkalmazásbeállításait Linux és Windows között.</translation></message><message><source>LNG_00553</source><translation>Konfiguráció exportálása</translation></message><message><source>LNG_00554</source><translation>Mentse el az aktuális beállításokat (felvevők, kameraelrendezések, beállítások) egy Linux és Windows rendszerrel kompatibilis konfigurációs fájlba.</translation></message><message><source>LNG_00555</source><translation>Beállítások exportálása fájlba...</translation></message><message><source>LNG_00556</source><translation>Konfiguráció importálása</translation></message><message><source>LNG_00557</source><translation>Beállítások betöltése konfigurációs fájlból (.conf / .ini). A pillanatfelvételek és a videofelvételi útvonalak automatikusan az aktuális operációs rendszerhez igazodnak.</translation></message><message><source>LNG_00558</source><translation>Beállítások importálása fájlból...</translation></message><message><source>LNG_00559</source><translation>Aktív konfigurációs fájl</translation></message><message><source>LNG_00560</source><translation>Nyissa meg a konfigurációs mappát</translation></message><message><source>LNG_00561</source><translation>A beállítások sikeresen exportálva ide: %1</translation></message><message><source>LNG_00562</source><translation>A beállítások sikeresen importálva innen: %1</translation></message><message><source>LNG_00563</source><translation>Hiba történt a konfigurációs fájl olvasása vagy írása közben.</translation></message><message><source>LNG_00564</source><translation>Támogatás hozzáadva az alkalmazás 64 bites Windowshoz való készítéséhez (PR #7, @kunxiang1). Az új konfigurációs importálás és exportálás lap a konfigurációs fájlokat továbbítja a Linux és a Windows között, és automatikusan beállítja az elérési utat (.conf / .ini). Windows rendszeren a konfiguráció INI formátumban kerül tárolásra (%APPDATA%\KVision\KVision.ini). Javítva a bevezető perjel a pillanatkép- és videómappák elérési útjában a Windows rendszeren.</translation></message><message><source>LNG_00565</source><translation>Archívum letöltési és konvertálási javítás: Megoldódott a .pspart–.mp4 konvertálási hiba Windowson az ffmpeg.exe mellékelésével, a 3 szintű konvertálási folyamattal (ffmpeg CLI AAC hanggal, újrapróbálás hang nélkül -an, valamint beépített libavformat remuxer), a valós NTFS fájlméret olvasásával és a letöltés SDK időtúllépés előtti lezárásával.</translation></message><message><source>LNG_00566</source><translation>Pillanatkép mappa tallózásának javítása: Javítva a „Tallózás” gomb működése a gyors pillanatkép ablakban (SnapshotSavedDialog) és a letöltési/beállítási nézetekben Windowson a Context.openLocalFolder() és az explorer.exe segítségével.</translation></message><message><source>LNG_00567</source><translation>Windows alkalmazásikon (.exe) és vizuális finomítások: A több felbontású ikon (kvision.ico) és a verzió-metaadatok (kvision.rc) közvetlenül a kvision.exe fájlba kerültek, valamint finomhangoltuk a sötét Compact téma CheckBox megjelenését.</translation></message><message><source>LNG_00568</source><translation>Windows rendszerstatisztika panel javítása: natív Win32 CPU- és RAM-figyelés, alfolyamatok felismerése Toolhelp32-vel, GPU- és VRAM-mérés nvml.dll és univerzális Windows PDH számlálók (NVIDIA, AMD, Intel) segítségével, valamint stabilizált 1 másodperces hálózati sebesség (Mbps) mintavételezés.</translation></message><message><source>LNG_00582</source><translation>„Távoli rögzítő (WAN / NAT)” mód és portellenőrző: Beépített TCP-porttesztelő (SDK, RTSP, HTTP) és rögzítőnkénti WAN/NAT optimalizálási profil került bevezetésre (megnövelt FFmpeg pufferek és időkorlátok, automatikus TCP, Sub-folyam rácsnézetben Main-re váltással nagyításkor, ütemezett kameraindítás és exponenciális újracsatlakozás), valamint OSD-üzenet zárt RTSP-port esetén.</translation></message><message><source>LNG_00583</source><translation>Kamerafelderítési és távoli streamelési javítások (Issue #9): Javítva az analóg (BNC/koax) és IP-csatornák felderítése hibrid DVR és NVR eszközökön zárt HTTP-port mellett (pontos RTSP csatornaleképezés, SDK OSD kameranevek és SDK NET_DVR_FindFile_V40 tartalék archívumkeresés), a külső curl kiváltva natív Qt hálózattal, az FFmpeg 4.x/5.0+ timeout/stimeout ütközés feloldva, MakeKeyFrameSub támogatás és automatikus Sub -&gt; Main átváltás javítva.</translation></message><message><source>LNG_00584</source><translation>Az FFmpeg paramétereket a „Távoli rögzítő (WAN / NAT)” mód automatikusan kezeli.</translation></message><message><source>LNG_00587</source><translation>Felső sáv aktiválási zóna magassága (px)</translation></message><message><source>LNG_00585</source><translation>Felső sáv dinamikus több-soros nézettördelése: A felső dokksáv átalakítva úgy, hogy a nézet- és rögzítőgombok az ablak szélességéhez és a feliratok hosszához igazodva dinamikusan több sorba törjenek (Flow elrendezés), függőleges éllel, egységesen lekerekített sarkokkal és ablak szintű kurzorkövetéssel.</translation></message><message><source>LNG_00586</source><translation>Nagy kontrasztú függőleges görgetősávok: Jól látható függőleges görgetősáv hozzáadva az NVR állapotablak rögzítőlistájához, valamint javítva a görgetősávok elhelyezkedése és láthatósága az oldalsáv minden beállítási fülén határozott kerettel és ciánkék kiemeléssel.</translation></message><message><source>LNG_00590</source><translation>Felső sáv fennmaradási ideje (ms)</translation></message><message><source>LNG_00591</source><translation>A nézetablakok egyesítésének és felosztásának engedélyezése</translation></message><message><source>LNG_00595</source><translation>Felső sáv rácsbővítő és automatikus elrejtési hangolás: A rácszár kapcsolót egy kompakt chevron bővítőre cserélték, amely dinamikus zárolási/feloldási eszköztippeket tartalmaz, a rácsméret gombokat egy 3x3-as mátrixban rendezte el egy 4 soros kiemelkedésen belül, az 1. sorban található Opciók gombbal, jobbra igazított előre beállított nézet gombok (alapértelmezett késleltetési zóna (top-xmp) és hozzáadott konfigurálható trigger-magasság) 500 ms) élőben szinkronizálva a Windows között.</translation></message><message><source>LNG_00596</source><translation>Állandó egyesített nézetablakok és helyi menü egyesítése/felosztása: Megőrizte az egyesített nézetablak-intervallumokat (savedColumnSpan/savedRowSpan) a nagyobb és a kisebb rácsok közötti váltáskor (pl. 4x4 -&gt; 2x2 -&gt; 4x4), kijavította az átméretezési kiosztási szegfaultot a Nézetablakok összevonása/felosztása2 ergonómikus kontextus2 menüvel a jobb-kattintási modellben, hozzáadott x támogatás ciánkék cella előnézete és intelligens élrögzítés) és egykattintásos felosztás, valamint egy Beállítások kapcsoló az engedélyezéséhez/letiltásához.</translation></message><message><source>LNG_00597</source><translation>Lokalizációs kontextusok és címkék kiadásának automatizálása: A translate_ts.py frissítése, amely automatikusan elhelyezi a fordítási kulcsokat a pontos QML-környezetükbe, áthelyezte a legutóbbi kulcsokat (LNG_00585–LNG_00594) mind a 23 nyelven, és egységes címkekibocsátási munkafolyamatok, így a v*-kiadások megvárják a Debian/Ubuntu, az App builds atomImage és az összes Windows-eszközt.</translation></message><message><source>LNG_00598</source><translation>Azonnali beállítások állandó javítása: Megoldott egy versenyfeltételt a QML beállítások (500 ms-os időzítő) és a konfigurációs fájlfigyelő újratöltései között, amely visszaállíthatja a "Nézetablak nagyítási animációjának letiltása" és más jelölőnégyzet opciókat az előző lemezállapotra; Az oldalsáv minden jelölőnégyzete és a lockGridSize azonnal megmaradt a Context.writeSetting() segítségével, visszaállította a reaktív CheckBox-összerendeléseket, és az alkalmazás bezárásakor törölte a beállításokat.</translation></message><message><source>LNG_00599</source><translation>Orosz lokalizáció (PR #10): Az orosz felhasználói felület fordítási katalógusa (Русский (ИИ)) hozzáadva a PR #10-hez @demon-5656 által, regisztrálta a Context, SideBar és translate_ts.py alkalmazásban, és lefordította mind a 30 újabb, PR utáni karakterláncot (LNG_00569–LNG_005).</translation></message><message><source>LNG_00600</source><translation>Elrendezési csoportok</translation></message><message><source>LNG_00621</source><translation>Felső sáv háttér átlátszósága</translation></message><message><source>LNG_00622</source><translation>0% = átlátszatlan háttér, 100% = teljesen átlátszó</translation></message><message><source>LNG_00635</source><translation>Csoportok és összecsukható felső sávdobozok megtekintése: Elrendezési csoportok lap hozzáadása az egyéni nézetek, NVR-nézetek és NVR-rácsok keretes dokkolódobozokba történő csoportosításához hálózati ikonnal, törlésig fennmaradó üres csoportok, aktív nézet feliratok az összecsukott csoportgombokon, címsor Pin-váltók szinkronizálása „Alapértelmezés szerint összecsukva/összecsukva” sávval, kattintás a felső soron kívülre vagy összecsukás. sortörés elválasztók.</translation></message><message><source>LNG_00636</source><translation>Fogd és vidd átrendezés a közvetítés megszakítása nélkül: Élő fogd és vidd átrendezés hozzáadva az előre beállított és elrendezési csoportokhoz (felső sáv fő sorrend, csoportsorrend és csoporttagok), valamint a „Megjelenítés csoportosítatlanként is” kapcsolók, miközben az aktív élő kamerafolyamok tisztán futnak és szinkronizálódnak a kiegészítő ablakokban.</translation></message><message><source>LNG_00637</source><translation>Felső sáv átlátszósága és beállításai / NVR-kameralista UI lengyel: Élő felső sáv háttérátlátszóság (0%-100%) csúszkával szinkronizálva az ablakok között, közvetlen „Változtatások mentése” művelet az NVR-szerkesztésben, kötelező újrafelfedezés nélkül, egységes saroksugár az összes Beállítások lapon és az NVR-kameralista ablakában (beleértve a csempék és a VR-fejléc-generátorok nézetét, valamint a vektorkép-generátort is). Csoportok dokumentációja.</translation></message><message><source>LNG_00638</source><translation>Erőforrás- és stabilitásellenőrzés: Ellenőrzött dinamikus csoportbővítés/összecsukás, átrendezési és NVR-szerkesztési útvonalak megtekintése a megfelelő játékostárolás és a memória nulla növekedésének biztosítása érdekében.</translation></message><message><source>LNG_00641</source><translation>Indítási nézet visszaállítása és rejtett nézetek javítása: Indításkor mindig visszaállítja az utolsó aktív nézetet anélkül, hogy felülírná a mentett kijelölést, szigorúan megakadályozza a rejtett nézetek aktiválását vagy felkínálását (visszaesik az első látható nézetre, vagy egyikre sem, ha az összes rejtett), és átvált patch verzióra (v2.7.10).</translation></message><message><source>LNG_00643</source><translation>Engedélyezze a „Kamera hozzáadása” lehetőséget a helyi menüben</translation></message><message><source>LNG_00649</source><translation>Az NVR-rögzítő húzással történő átrendezése, kamera hozzáadása helyi menü és kötegelt elrendezés kiválasztása: animált fogd és vidd átrendezés hozzáadva az NVR-felvevőkhöz a Beállításokban élő tolható távolsággal, szinkronizálva a nézetablakkal, kattintson a jobb gombbal a „Kamera hozzáadása” almenüre. Hozzáadott kamerarács többszörös kiválasztás és kötegelt hozzáadás az aktív elrendezésekhez üres helyek prioritással, automatikus miniatűr generálással élő állapotjelvényekkel, lépcsőzetes rögzítőtörlés-tisztítással, valamint megoldott NVR-beállítások perzisztenciájával és duplikált elrendezés létrehozásával.</translation></message><message><source>LNG_00650</source><translation>Tiszta telepítés indítási összeomlása és hordozhatóság javítása: Javítottuk a végtelen konfigurációs szinkronizálási rekurziós összeomlást (SIGSEGV) friss telepítéseknél, meglévő konfigurációs fájl nélkül a configFileChanged értesítések elhalasztásával és az AV formátumú migrációs jelzők megőrzésével a beállítások írása előtt, valamint eltávolították a nem használt libavdevice függőséget, így a KVision minimális Linux disztribúciós környezet és Ilibja tisztán fut.</translation></message><message><source>LNG_00651</source><translation>AppImage: Javítva az RTSP SHA-256 Digest hitelesítés Hikvision NVR-ekkel (401 jogosulatlan)</translation></message><message><source>LNG_00652</source><translation>Mind a 23 nyelvi katalógusban kijavítottuk a hiányzó, vegyes nyelvű és hibás helyőrző-bejegyzéseket</translation></message><message><source>LNG_00653</source><translation>Felhasználói felület</translation></message><message><source>LNG_00654</source><translation>A nézetablak információs jelvényének betűmérete</translation></message><message><source>LNG_00666</source><translation>Gyors kamerakeresés (Ctrl+F / Ctrl+S) hozzáadva a felső sávból és a nézetablak helyi menüjéből, megjelenítve az indexképeket, a hozzárendelt nézeteket és az elrendezésen kiemelendő, 1x1-es archívumban való lejátszást vagy a kiválasztott nézetablakhoz rendelhető műveleteket.</translation></message><message><source>LNG_00667</source><translation>Színválasztó hozzáadva az Elrendezésekhez a felső sávon, az elrendezéscsoportokban és a kamera keresési eredményeiben található elrendezés gombok színének testreszabásához.</translation></message><message><source>LNG_00668</source><translation>A helyi menü és a felhasználói felület beállításait áthelyezte egy külön felhasználói felület allapra a Beállítások alatt, hozzáadott egy konfigurálható nézetablak információs jelvény betűméretet (1–72 px) és egységesítette az opciócímkék betűméreteit.</translation></message><message><source>LNG_00669</source><translation>Frissítettük az archív ablak felső sávját, hogy tiszteletben tartsák a háttér átlátszóságát, korszerűsítettük az archív kameralista + gombot, és ikonokat adtunk a nézetablak helyi menüelemeihez.</translation></message><message><source>LNG_00670</source><translation>Ezek a nézetek korlátozott funkcionalitásúak, és tetszőleges kamerák hozzáadására szolgálnak közvetlenül ONVIF/RTSP-n keresztül, vagy más típusú felvevők egyedi ONVIF/RTSP csatornáin keresztül.</translation></message><message><source>LNG_00671</source><translation>Ezek az elrendezések a Hikvision NVR-felvevők alapértelmezett rácsjai.</translation></message><message><source>LNG_00672</source><translation>AJÁNLOTT</translation></message><message><source>LNG_00673</source><translation>Ezek a felhasználók által készített nézetek, amelyek különböző NVR-felvevők elérhető konfigurált kameráiból állnak.</translation></message><message><source>LNG_00675</source><translation>Engedélyezze az „Átnevezés” opciót</translation></message><message><source>LNG_00679</source><translation>Kamerák átnevezése élő nézetből: Átnevezés opciót adtunk a kamera jobb gombbal kattintva menüjéhez (Hikvision kamerák esetén), tiszta felugró párbeszédpanel és kapcsolóval a helyi menü beállításaiban.</translation></message><message><source>LNG_00680</source><translation>Világosabb letiltott menüopciók: Javítottuk a nézetablak jobb kattintási menüjét, így a nem elérhető opciók világosan olvashatóak maradnak halvány szürke árnyalatban és egységesített lefelé mutató kiemelési színekben.</translation></message><message><source>LNG_00681</source><translation>Továbbfejlesztett elrendezésszervezés: Az elrendezéscsoportokat áthelyezte egy allapra az Elrendezések alatt, és az NVR-nézetek elrendezéseit (rácsnézeteket) helyezte el az Elrendezések oldal tetején.</translation></message><message><source>LNG_00682</source><translation>Lefordított kameraszám-címke: A kameraszám-címkét a Kamera hozzáadása almenüben lokalizálta az összes támogatott nyelven.</translation></message><message><source>LNG_00683</source><translation>Konzisztens párbeszédpanelláblécek és adaptív gombok: Egységes láblécsávok és adaptív gombszélességek a Kamera átnevezése, a Nézetablakok beállításai, az NVR állapota és a Pillanatfelvétel mentett párbeszédpaneleken, hozzáadták a rögzítő nevét a Kamera átnevezéséhez, és a megerősítés előtt elvégezték a Reset előnézetet.</translation></message><message><source>LNG_00684</source><translation>Megbízható beállítások mentése: Kijavítottuk azt a hibát, amelynél az olyan opciók, mint például a hangkezelés teljes letiltása és a nézetablak zoom-animációjának letiltása, visszaállhattak a segédablak bezárása vagy a frissítés után. A bármely ablakban módosított beállítások mostantól mentve és szinkronizálva maradnak.</translation></message><message><source>LNG_00685</source><translation>Bélyegkép-generálási stabilitás: Kijavítottuk azt az összeomlást (különösen Windows rendszeren), amikor az élő nézet a háttérben futó bélyegképeket generált.</translation></message><message><source>LNG_00686</source><translation>Tiszta alkalmazásindítás: Megakadályozza, hogy a panelablak üresen nyíljon meg indításkor, mielőtt a főablak betöltése befejeződik egy összeomlás után.</translation></message><message><source>LNG_00687</source><translation>Archív lejátszási hibajavítás: Az NVR-dekóder korábban sérült vagy szokatlan méretű képkockái túlcsordíthatják a memóriát, és összeomolhatták az archív lejátszást. A méreteket és a pufferméreteket a keretek másolása előtt szigorúan ellenőrzik.</translation></message><message><source>LNG_00688</source><translation>Többkamerás archív munkamenetek: Korábban több archív kamera megnyitása egy rögzítőről megkettőzhette a bejelentkezéseket, vagy hiba esetén leválaszthatta volna a többi ablakot. Mostantól a párhuzamos bejelentkezések tisztán osztoznak egy munkameneten, és a hibák elkülönítve vannak.</translation></message><message><source>LNG_00689</source><translation>Azonnali módosítások a hitelesítő adatokban: Korábban a rögzítő felhasználónevének vagy jelszavának megváltoztatása az újraindításig az IP/porton keresztül gyorsítótárazott régi munkamenetet használta újra. Most a hitelesítési adatokat is ellenőrzik, így a változások azonnal érvénybe lépnek.</translation></message><message><source>LNG_00690</source><translation>Exportálási hibaellenőrzések rögzítése: Korábban a 4 KB-nál nagyobb részfájlokat hálózati/SDK-hiba után sikeres MP4-letöltésként lehetett megjelölni. Mostantól a hibák megfelelően eltávolítják a hiányos fájlokat, megvárják az SDK indítását, és érvényesítik a keresési dátumokat.</translation></message><message><source>LNG_00691</source><translation>Ablakkorlát a Windowsban és az egyéni konfigurációkban: Korábban a kiegészítő ablakkorlát nem működött Windows rendszeren (a /proc csak Linux alatt volt), és az egyéni -c konfigurációkat figyelmen kívül hagyták az indításkor. Mostantól a platformok közötti zárolások mindenhol érvényesítik a korlátot, és a -c tiszteletben van.</translation></message><message><source>LNG_00692</source><translation>Simább archiválási vezérlők és állapotjelző szalag: Korábban a többkamerás archiválás gyors indítása rövid időre pirosan villoghatott a Nincs felvétel figyelmeztetés és az FPS/lejátszás állapotában szálak futottak. Mostantól az állapotfrissítések atomi, és a lejátszás indítása már nem villog pirosan.</translation></message><message><source>LNG_00693</source><translation>Alacsonyabb üresjárati CPU-használat élő nézetben: Korábban egy rejtett örökölt állejátszó 25 Hz-en ketyegett minden kameralapkán. Most csak akkor tölt be, ha kifejezetten engedélyezve van, és leállítja az időzítőt, ha rejtve van.</translation></message><message><source>LNG_00694</source><translation>Flatpak és RPM Linux javítások: Javított könyvtárkeresési útvonalak (INSTALL_RPATH) a Hikvision SDK-hoz Flatpak és RPM csomagokban, valamint a Flatpak csomagban lévő FFmpeg 9.1 a H.265 (HEVC) lejátszáshoz és az SHA-256 RTSP Digest hitelesítéshez.</translation></message><message><source>LNG_00695</source><translation>Frissítések automatikus keresése</translation></message><message><source>LNG_00696</source><translation>Ellenőrizze a frissítéseket</translation></message><message><source>LNG_00697</source><translation>Frissítések keresése...</translation></message><message><source>LNG_00698</source><translation>Ön a legújabb verziót használja.</translation></message><message><source>LNG_00699</source><translation>Nem sikerült ellenőrizni a frissítéseket.</translation></message><message><source>LNG_00700</source><translation>Elnémítás pulzáló frissítési fényjelző</translation></message><message><source>LNG_00701</source><translation>Konfiguráció importálása — Tárolási útvonalak</translation></message><message><source>LNG_00702</source><translation>Válassza ki, hogy a pillanatképeket és az exportált videókat hova mentse ezen a számítógépen:</translation></message><message><source>LNG_00703</source><translation>Pillanatképek mappa (képek):</translation></message><message><source>LNG_00704</source><translation>Felvételek mappa (videók):</translation></message><message><source>LNG_00705</source><translation>Tallózás...</translation></message><message><source>LNG_00706</source><translation>Tartsa naprakészen</translation></message><message><source>LNG_00707</source><translation>A rendszer alapértelmezett beállításai</translation></message><message><source>LNG_00708</source><translation>Az importált fájlban: %1 (ehhez a rendszerhez igazítva)</translation></message><message><source>LNG_00709</source><translation>Az importált fájlban: %1</translation></message><message><source>LNG_00710</source><translation>Importálás</translation></message><message><source>LNG_00711</source><translation>Mégse</translation></message><message><source>LNG_00712</source><translation>Továbbfejlesztett frissítési értesítések: A frissítés-ellenőrzések most egy statikus version.json kiadási fájlt használnak (régi API-visszaállítással), és 12 óránként futnak a főablakban, a Beállítások gombon és a felső szélen zölden villogó fénnyel, valamint a manuális ellenőrzésre, az automatikus ellenőrzések váltására vagy a fény elnémítására szolgáló beállításokkal.</translation></message><message><source>LNG_00713</source><translation>A felső sáv vizuális fejlesztései: Újraterveztük az Archívum gombot modern, sötét stílussal és videoelőzmények lejátszási ikonnal, és az NVR hibajelző felkiáltójelét egy nagyobb lapos SVG elakadásjelző háromszögre cseréltük.</translation></message><message><source>LNG_00714</source><translation>Tárolási útvonal megerősítése a konfigurációs importáláskor: A konfigurációs fájl importálásakor megnyílik egy modális párbeszédpanel a pillanatkép- és videomappák megerősítéséhez vagy kiválasztásához, és automatikusan észleli a nem kompatibilis elérési utat egy másik operációs rendszerből, felhasználói fiókból vagy hiányzó meghajtóból.</translation></message><message><source>LNG_00715</source><translation>Beállítások panel tisztítása: A belső SideBar modult OptionsPanelre nevezték át, eltávolították a régi oldalsáv maradványokat, és frissítették a Beállítások eszköztippet, miközben a meglévő felhasználói beállításokat teljesen kompatibilisnek tartották.</translation></message><message><source>LNG_00716</source><translation>NixOS / Nix Flakes és KVision VMS márkajelzés: Ellenőrzött Nix Flakes támogatás hozzáadása a NixOS (x86_64-linux) rendszerhez, és frissített felhasználói felületű alkalmazások márkajelzése a KVision VMS-hez.</translation></message><message><source>LNG_00717</source><translation>Elszigetelt bemutató mód (--demo): Indítsa el a KVisiont minta internetes kamerákkal, előre konfigurált elrendezésekkel, miniatűrökkel és archív lejátszással egy ideiglenes konfigurációban anélkül, hogy a helyi beállításokat érintené.</translation></message><message><source>LNG_00718</source><translation>Flatpak és Flathub készenlét: Frissítettük a KDE futtatókörnyezetét 5.15-25.08-ra, hozzáadtuk az AppStream metaadatokat és a Flathub jegyzéket, átváltott a backback-x11-re, és a -DBUILD_TESTING=OFF a CMake-ben.</translation></message><message><source>LNG_00719</source><translation>Bélyegkép elérési út konzisztenciája: A kiegészítő ablakok mostantól következetesen feloldják a kamera bélyegképeit az aktív konfigurációs könyvtárból (-c / --demo).</translation></message><message><source>LNG_00720</source><translation>Teljes képernyős kilépési kijelölés javítása: Megakadályozza több kamera véletlen kiválasztását, amikor dupla kattintással kilép a teljes képernyős nézetből, miközben a Shift+Click, Shift+Nyíl és a rácstartomány-kiválasztás normálisan működik.</translation></message><message><source>LNG_00721</source><translation>Élő nézet Drag &amp; Drop: Húzza át bármelyik kameracsempét egy másik nyílásba, hogy helyet cseréljen, vagy dobjon kamerákat közvetlenül a Rögzítő és a Kamerakereső ablakból.</translation></message><message><source>LNG_00722</source><translation>Archiválás Drag &amp; Drop: Húzza a kamerákat az archívum oldalsávjáról bármelyik játékoshelyre, vagy húzza a nyílások között a nézetek cseréjéhez és átrendezéséhez.</translation></message><message><source>LNG_00723</source><translation>Simább többkamerás lejátszás: Ha új kamerát ad hozzá az archív lejátszási rácshoz, az már nem szakítja meg vagy tölti újra a már lejátszott kamerákat.</translation></message><message><source>LNG_00724</source><translation>Javítás a lejátszás indításakor: Kijavítottuk azt a problémát, amely miatt bizonyos Hikvision-kamerafelvételek elakadhattak betöltéskor az Archív lejátszás ablakban.</translation></message><message><source>LNG_00726</source><translation>Az archívum bejelentkezési hibájának törlése: Ha az SDK-ba való bejelentkezés meghiúsul, vagy a felvétel részleteit nem lehet betölteni, az Archívum lejátszó most egyértelmű figyelmeztető üzenetet jelenít meg.</translation></message><message><source>LNG_00735</source><translation>Nyelv</translation></message><message><source>LNG_00740</source><translation>Klasszikus mozgásérzékelési idővonal-jelölők: Vékony neonsárga vonal hozzáadva a rögzítési sávok fölé az archív lejátszás és a gyors lejátszás minden Hikvision NVR felvételi módban, gyors csatorna-előellenőrzéssel és idővonal-váltó gombbal.</translation></message><message><source>LNG_00741</source><translation>Archív oldalsáv-jelvények: A kameracsempéken mostantól sárga mozgásjelvény látható, ha a klasszikus mozgásérzékelés aktív, az összecsukható felvevőfejek pedig egy megőrzési jelvényt jelenítenek meg a legkorábbi felvételi dátummal, amikor az egérmutatót lebegteti.</translation></message><message><source>LNG_00742</source><translation>Többkamerás színkódolás és naptárpontok: A betöltött archív nézetablakok 1 képpontos színes szegélyeket használnak, amelyek megfelelnek az idővonal sávjainak, a naptár kameránként színes pontokat jelenít meg a felvételekkel ellátott napokon, a naptár fejléce pedig az egyes kamerák megőrzési korát.</translation></message><message><source>LNG_00743</source><translation>Újratervezett felvételletöltési párbeszédpanel: Újraépítette az exportálási ablakot egységes, sötét, lekerekített szakaszokkal, gyors időtartam-előbeállításokkal (+15m, +30m, +1h, +2h), élő időtartamú jelvényekkel, igazított útvonalmezőkkel és következetes gombokkal.</translation></message><message><source>LNG_00744</source><translation>Gyorsabb idővonal-betöltés és éjféli pásztázás: Gyorsított havi naptár- és szegmensbetöltés (ISAPI dailyDistribution, SDK MRD, gyorskeresés) és rögzített többkamerás pásztázás éjfélig (00:00) zökkenőmentesen visszaugrott frissítésekkel.</translation></message><message><source>LNG_00745</source><translation>Gyors lejátszás bezárás kiemelése: A gyors lejátszás bezárása gombhoz egy nagy kontrasztú piros színű kiemelés került, így jól látható marad a sötét vagy világos videojelenetek felett.</translation></message><message><source>LNG_00746</source><translation>Kiemelkedő nyelvi beállítások és angol tartalék: A Nyelvválasztót áthelyezte a felhasználói felület beállításaiban a saját legfelső szintű részébe, továbbfejlesztette az operációs rendszer nyelvének észlelését, és hozzáadott egy állandó, kulcsonkénti angol tartalékot.</translation></message><message><source>LNG_00747</source><translation>Gyors lejátszás Legutóbbi felvételek javítása: Kiszélesítette a Gyors lejátszás felvételkereső ablakát (-6 óráról +2 órára), így a Hikvision NVR-ek mindig aktív többórás folyamatos felvételi darabokat adnak vissza, és automatikusan beállítják a lejátszást, még akkor is, ha az NVR órája elmarad a PC-től.</translation></message><message><source>LNG_00748</source><translation>ISAPI helyi időzóna keresés javítása: A Hikvision ISAPI rögzítési és mozgáskeresési lekérdezési időbélyegei UTC-ről helyi falióra időre váltottak, hogy az NVR szemantikája minden időzónában megfeleljen.</translation></message><message><source>LNG_00749</source><translation>Automatikus NVR óraeltolódás-kompenzáció: Automatikusan észleli az egyes felvevők óraeltolását (SDK/ISAPI), így a gyorslejátszásban és az archívumban a rögzítési és mozgási idővonal sávjai az aktuális PC-időhöz igazodnak, míg a lejátszási keresések és letöltések az időbélyegeket visszafordítják az NVR órájára.</translation></message><message><source>LNG_00750</source><translation>Gyors lejátszás indítási eltolás beállítása: A Quick Playback mostantól tiszteletben tartja a konfigurált „Lejátszás indítása másodpercenként” opciót (a 30 perces sávablakhoz rögzítve) a kódolt 60 másodperces eltolás helyett.</translation></message><message><source>LNG_00752</source><translation>A nagy rácsok élő nézetének szüneteltetése, amíg az Archív lejátszás meg van nyitva</translation></message><message><source>LNG_00753</source><translation>Az aktív kamerák minimális száma a rácsban</translation></message><message><source>LNG_00755</source><translation>Archív idővonal lejátszási fejének húzása és ÓÓ:mm Időugrás: Húzza a piros lejátszófejet közvetlenül az archívum idővonalára (vízszintes átméretező kurzorral és éjféli keresztezéssel), vagy írjon be egy Ó:mm időt az eszköztárba az azonnali ugráshoz.</translation></message><message><source>LNG_00756</source><translation>Élő nézet szüneteltetése nagy rácsokhoz az archív lejátszás során: hozzáadtunk egy Általános beállítások opciót (konfigurálható aktív kamera 1-64-es küszöbértékkel, alapértelmezés szerint 24), amely szünetelteti a kamera élő közvetítését, és szüneteltetést jelenít meg, amíg az archív lejátszás nyitva van.</translation></message><message><source>LNG_00757</source><translation>Gyorsabb archívum-dekódolás és alacsonyabb tétlen CPU-használat: Váltott archívum YV12-ről BGRA-ra konvertálás SIMD-gyorsított libswscale-re, előmelegített PlayM4 az SDK inicializálása során, és az üresjárati rendszerstatisztikák lekérdezése 1 másodpercről 10 másodpercre csökkentve.</translation></message><message><source>LNG_00758</source><translation>Archívum kezdeti keresési időkorlátja: 6 másodperces tartalék időzítő hozzáadva, így a kezdeti archív lejátszási igazítás nem akad el, ha az NVR óraeltolási válasza késik vagy elveszik.</translation></message><message><source>LNG_00759</source><translation>Egyszerűsített kínai Windows Installer: Az egyszerűsített kínai nyelv támogatása (ChineseSimplified.isl) hozzáadva a Windows Inno Setup telepítőhöz.</translation></message><message><source>LNG_00768</source><translation>Inaktív NVR/DVR csatornák letiltása (#18): Csatornánkénti és tömeges engedélyezési/letiltási vezérlők hozzáadva a Rögzítő kamerák ablakban. A letiltott csatornák rejtve maradnak az archív lejátszás (a megőrzés és a mozgási pásztázás kihagyása), a kamerakeresés, a miniatűrök generálása és az NVR előre beállított rácsok elől.</translation></message><message><source>LNG_00769</source><translation>Gyorsabb archív színtér-konverzió: Csak akkor konfigurálja újra a libswscale színtér részleteit, amikor az SwsContext vagy a videó mérete megváltozik, ahelyett, hogy minden képkockán megismételné.</translation></message><message><source>LNG_00770</source><translation>Tiszta Hikvision SDK háttérszál leállítása: A leválasztott SDK indítószálat lecseréltük egy összekapcsolható szálra, amely a ~HikvisionManager()-ben van összekapcsolva, és a HikvisionManager szülője a QApplication-hez.</translation></message><message><source>LNG_00777</source><translation>PTZ Pásztázás/Döntés/Zoomvezérlés (#19): Teljes Hikvision PTZ vezérlés (8 irány, 1-7 sebesség, optikai zoom) érzékeny, húzható képernyőn megjelenő D-paddal (dupla kattintással visszaállíthatja) és hibamentes mozgásleállítóval.</translation></message><message><source>LNG_00778</source><translation>Billentyűzet PTZ és fókuszjavítások: Vezérelje a PTZ-t a nyílbillentyűkkel teljes képernyőn, 1x1 nézetben, vagy amikor a PTZ pad nyitva van (az Esc bezárja), használjon egységes +/- optikai zoomot (csak zoommal rendelkező kameráknál tartalékkal), és élvezze a jobb billentyűzet fókusz megtartását.</translation></message><message><source>LNG_00779</source><translation>Automatikus PTZ-észlelés és felvevőnkénti/kameránkénti váltás: Automatikusan megvizsgálja a PTZ-képességet HTTP-portonként, és elrejti a vezérlőket a nem PTZ-csatornákon, gyors PTZ-letiltás kapcsolókkal a Rögzítő beállításaiban és a Rögzítő kamerákban, valamint a kinagyított kameracsempék és a rögzített ikonok képaránya.</translation></message><message><source>LNG_00780</source><translation>Demo mód Virtuális PTZ (--demo): Hozzáadott interaktív virtuális pásztázás, döntés, átló, sebesség és zoom szimuláció élő telemetriai kiolvasással 6 kültéri bemutató csatornán.</translation></message><message><source>LNG_00781</source><translation>PTZ Pad Close Button: A képernyőn megjelenő PTZ pad jobb felső sarkában egy bezárás (x) gomb került, amely tükrözi a fogantyút. Leállít minden mozgást, elrejti a padot, és visszaállítja a billentyűzet fókuszát a nézetablakra.</translation></message><message><source>LNG_00785</source><translation>Videó illeszkedik</translation></message><message><source>LNG_00786</source><translation>Kitöltés (kivágás)</translation></message><message><source>LNG_00787</source><translation>Fit (rudak)</translation></message><message><source>LNG_00788</source><translation>Nyújtsd</translation></message><message><source>LNG_00789</source><translation>Azt szabályozza, hogy az élő kameracsempék hogyan skálázódnak, ha a kamera képaránya eltér a csempétől. Töltse ki a bevágás széleit torzítás nélkül; A Fit a teljes képet fekete sávokkal mutatja; A nyújtás a kép nyújtásával kitölti a csempét.</translation></message><message><source>LNG_00790</source><translation>Kamera állomás</translation></message><message><source>LNG_00791</source><translation>Megakadályozza a számítógép alvó állapotát, amíg a KVision nyitva van</translation></message><message><source>LNG_00792</source><translation>Megakadályozza a képernyő kiürülését és a képernyővédőt, amíg a KVision nyitva van</translation></message><message><source>LNG_00793</source><translation>A KVision indítása teljes képernyős bejelentkezéskor</translation></message><message><source>LNG_00794</source><translation>A felhasználói bejelentkezéskor automatikusan elindítja a KVisiont teljes képernyős módban.</translation></message><message><source>LNG_00808</source><translation>Ideiglenes letöltési mappa</translation></message><message><source>LNG_00809</source><translation>Alapértelmezett (célmappa)</translation></message><message><source>LNG_00810</source><translation>Szokás</translation></message><message><source>LNG_00811</source><translation>Válassza ki az ideiglenes letöltési mappát</translation></message><message><source>LNG_00812</source><translation>Letöltés közben tárolja a közbenső .pspart fájlokat (beleértve a menet közbeni visszafejtést is). Válasszon gyors helyi SSD/NVMe-t, ha USB-meghajtókra, hálózati megosztásokra vagy felhőszinkronizált mappákra exportál.</translation></message><message><source>LNG_00814</source><translation>A nézetablak képarányának módosításának engedélyezése</translation></message><message><source>LNG_00827</source><translation>Nézetablakok visszaállítása</translation></message><message><source>LNG_00828</source><translation>Visszaállítja a manuálisan felülírt képarány-beállításokat az összes nézetablakban az összes elrendezésben (%1)? A rögzítőbeállítások kameránkénti beállításai változatlanok maradnak.</translation></message><message><source>LNG_00829</source><translation>Jelenleg egyetlen nézetablak sem rendelkezik kézi képarány-felülbírálással.</translation></message><message><source>LNG_00831</source><translation>Videó illeszkedés/képarány vezérlők (Méretarány megtartása, Kitöltés/Kivágás, Nyújtás) globálisan, kameránként (tömeges kijelöléssel) és nézetablakonként a jobb egérgombos menü és az Elrendezés és rács eszközök segítségével, valamint egy megerősítéssel védett Nézetablakok visszaállítása művelet</translation></message><message><source>LNG_00832</source><translation>A rendszer ébren tartása és a Képernyőürítés megakadályozása opciók az Általános beállításokban (alapértelmezés szerint engedélyezve, Windows és Linux/Flatpak), valamint automatikus indítás bejelentkezéskor és teljes képernyős módban való indítás</translation></message><message><source>LNG_00833</source><translation>Titkosított Hikvision adatfolyam-támogatás (BETA) a Stream Encryption Key (streamKey) segítségével a Felvevő beállításaiban az élő nézethez, az archív lejátszáshoz, a kamera bélyegképéhez és a menet közbeni dekódolt MP4-felvételek letöltéséhez (a titkosítatlan felvevők változatlanok maradnak)</translation></message><message><source>LNG_00834</source><translation>Egyéni ideiglenes mappabeállítás (Alapértelmezett / Egyéni) a letöltések rögzítéséhez automatikus tartalék visszaállítással, valamint egy egykattintásos NVR-nézet visszaállítása a Felvevő beállításaiban</translation></message><message><source>LNG_00835</source><translation>Újratervezett Layout &amp; Grid Tools ablak megfelelő méretezéssel/görgetéssel, aktív elrendezési jelvénnyel, Split Selected Cell és kiegészítő ablak támogatással; Esc a bezáráshoz a Beállításokban, a Rögzítőkamerákban és az Elrendezés- és rácseszközökben; színes akcióikonok és rögzített kameracsempék villogása</translation></message><message><source>LNG_00836</source><translation>Izolált Hikvision SDK OpenSSL 1.1 könyvtárak egy privát hik-openssl/ könyvtárban Linuxon a TLS-ütközések megelőzésére, továbbfejlesztett RTSP-bélyegkép-dekódolás automatikus alfolyam-visszaeséssel, valamint rögzített NVR-elrendezés láthatósága a Nincs csoport szűrőben és &gt;256 csatornás SDK indexelés</translation></message></context>
+        <message>
+            <source>LNG_00540</source>
+            <translation>Egyszerűsített belső URI-k: Megtisztított belső hikvision:// URI-k a felesleges port- és hitelesítőadat-paraméterek eltávolításával.</translation>
+        </message>
+        <message>
+            <source>LNG_00541</source>
+            <translation>Egyéni portok kezelése: Javítva a HTTP ISAPI felvételkeresés az egyéni portokon.</translation>
+        </message>
+        <message>
+            <source>LNG_00542</source>
+            <translation>URI migráció: Automatikus indítási migráció hozzáadva a régi mentett hikvision:// URI-k megtisztítására, eltávolítva a hitelesítő adatokat és portokat a felületről.</translation>
+        </message>
+        <message>
+            <source>LNG_00543</source>
+            <translation>Diagnosztikai naplók: Új beállítási lehetőség hozzáadva a részletes FFmpeg és QML diagnosztikai naplók kvision_diagnostic.log fájlba írásához.</translation>
+        </message>
+        <message>
+            <source>LNG_00544</source>
+            <translation>Egyéni portos élő közvetítés javítása: Javítva az élő videostreaming egyéni HTTP/RTSP portok használatakor, reaktív nézetfrissítések és megfelelő URL-hitelesítőadat-kódolás hozzáadva.</translation>
+        </message>
+        <message>
+            <source>LNG_00545</source>
+            <translation>ISAPI felderítési architektúra: Újraalkotott kamerafelderítés az IP Proxy, analóg és streaming csatornák független vizsgálatához automatikus Digest/Basic egyeztetéssel.</translation>
+        </message>
+        <message>
+            <source>LNG_00546</source>
+            <translation>Konzol memóriajelentés: Naplózza a rendszerkernelnek visszaadott RAM pontos mennyiségét minden periodikus memóriafelszabadítás után.</translation>
+        </message>
+        <message>
+            <source>LNG_00547</source>
+            <translation>Kínai (zh_CN) honosítás átdolgozása: Az összes kínai felületi szöveg újraírása szakszerű videómegfigyelési terminológiával (PR #6, @kunxiang1).</translation>
+        </message>
+        <message>
+            <source>LNG_00548</source>
+            <translation>Ubuntu/Debian telepítő és hibaelhárítás: Automatikus telepítőszkript (tools/install_ubuntu.sh) és RTSP/QtMultimedia hibaelhárítási útmutató hozzáadása mind a 22 nyelvi kézikönyvhöz.</translation>
+        </message>
+        <message>
+            <source>LNG_00549</source>
+            <translation>Teljes diagnosztikai naplók létrehozása (újraindítást igényel)</translation>
+        </message>
+        <message>
+            <source>LNG_00550</source>
+            <translation>Stabilitási és adatfolyam-javítások: Automatikus visszaváltás szoftveres dekódolásra hardveres gyorsítási hiba esetén, javított Auto/Sub adatfolyam-váltás másodlagos URL nélküli hikvision:// csatornáknál, honosított diagnosztikai napló opció, kritikus QML indítási hibák megtartása az stderr kimeneten és explicit C++17 AVDictionary törlő típusmegadás.</translation>
+        </message>
+        <message>
+            <source>LNG_00551</source>
+            <translation>Import és export</translation>
+        </message>
+        <message>
+            <source>LNG_00552</source>
+            <translation>Készítsen biztonsági másolatot, és zökkenőmentesen vigye át felvevőit, kameraelrendezéseit és alkalmazásbeállításait Linux és Windows között.</translation>
+        </message>
+        <message>
+            <source>LNG_00553</source>
+            <translation>Konfiguráció exportálása</translation>
+        </message>
+        <message>
+            <source>LNG_00554</source>
+            <translation>Mentse el az aktuális beállításokat (felvevők, kameraelrendezések, beállítások) egy Linux és Windows rendszerrel kompatibilis konfigurációs fájlba.</translation>
+        </message>
+        <message>
+            <source>LNG_00555</source>
+            <translation>Beállítások exportálása fájlba...</translation>
+        </message>
+        <message>
+            <source>LNG_00556</source>
+            <translation>Konfiguráció importálása</translation>
+        </message>
+        <message>
+            <source>LNG_00557</source>
+            <translation>Beállítások betöltése konfigurációs fájlból (.conf / .ini). A pillanatfelvételek és a videofelvételi útvonalak automatikusan az aktuális operációs rendszerhez igazodnak.</translation>
+        </message>
+        <message>
+            <source>LNG_00558</source>
+            <translation>Beállítások importálása fájlból...</translation>
+        </message>
+        <message>
+            <source>LNG_00559</source>
+            <translation>Aktív konfigurációs fájl</translation>
+        </message>
+        <message>
+            <source>LNG_00560</source>
+            <translation>Nyissa meg a konfigurációs mappát</translation>
+        </message>
+        <message>
+            <source>LNG_00561</source>
+            <translation>A beállítások sikeresen exportálva ide: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00562</source>
+            <translation>A beállítások sikeresen importálva innen: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00563</source>
+            <translation>Hiba történt a konfigurációs fájl olvasása vagy írása közben.</translation>
+        </message>
+        <message>
+            <source>LNG_00564</source>
+            <translation>Támogatás hozzáadva az alkalmazás 64 bites Windowshoz való készítéséhez (PR #7, @kunxiang1). Az új konfigurációs importálás és exportálás lap a konfigurációs fájlokat továbbítja a Linux és a Windows között, és automatikusan beállítja az elérési utat (.conf / .ini). Windows rendszeren a konfiguráció INI formátumban kerül tárolásra (%APPDATA%\KVision\KVision.ini). Javítva a bevezető perjel a pillanatkép- és videómappák elérési útjában a Windows rendszeren.</translation>
+        </message>
+        <message>
+            <source>LNG_00565</source>
+            <translation>Archívum letöltési és konvertálási javítás: Megoldódott a .pspart–.mp4 konvertálási hiba Windowson az ffmpeg.exe mellékelésével, a 3 szintű konvertálási folyamattal (ffmpeg CLI AAC hanggal, újrapróbálás hang nélkül -an, valamint beépített libavformat remuxer), a valós NTFS fájlméret olvasásával és a letöltés SDK időtúllépés előtti lezárásával.</translation>
+        </message>
+        <message>
+            <source>LNG_00566</source>
+            <translation>Pillanatkép mappa tallózásának javítása: Javítva a „Tallózás” gomb működése a gyors pillanatkép ablakban (SnapshotSavedDialog) és a letöltési/beállítási nézetekben Windowson a Context.openLocalFolder() és az explorer.exe segítségével.</translation>
+        </message>
+        <message>
+            <source>LNG_00567</source>
+            <translation>Windows alkalmazásikon (.exe) és vizuális finomítások: A több felbontású ikon (kvision.ico) és a verzió-metaadatok (kvision.rc) közvetlenül a kvision.exe fájlba kerültek, valamint finomhangoltuk a sötét Compact téma CheckBox megjelenését.</translation>
+        </message>
+        <message>
+            <source>LNG_00568</source>
+            <translation>Windows rendszerstatisztika panel javítása: natív Win32 CPU- és RAM-figyelés, alfolyamatok felismerése Toolhelp32-vel, GPU- és VRAM-mérés nvml.dll és univerzális Windows PDH számlálók (NVIDIA, AMD, Intel) segítségével, valamint stabilizált 1 másodperces hálózati sebesség (Mbps) mintavételezés.</translation>
+        </message>
+        <message>
+            <source>LNG_00582</source>
+            <translation>„Távoli rögzítő (WAN / NAT)” mód és portellenőrző: Beépített TCP-porttesztelő (SDK, RTSP, HTTP) és rögzítőnkénti WAN/NAT optimalizálási profil került bevezetésre (megnövelt FFmpeg pufferek és időkorlátok, automatikus TCP, Sub-folyam rácsnézetben Main-re váltással nagyításkor, ütemezett kameraindítás és exponenciális újracsatlakozás), valamint OSD-üzenet zárt RTSP-port esetén.</translation>
+        </message>
+        <message>
+            <source>LNG_00583</source>
+            <translation>Kamerafelderítési és távoli streamelési javítások (Issue #9): Javítva az analóg (BNC/koax) és IP-csatornák felderítése hibrid DVR és NVR eszközökön zárt HTTP-port mellett (pontos RTSP csatornaleképezés, SDK OSD kameranevek és SDK NET_DVR_FindFile_V40 tartalék archívumkeresés), a külső curl kiváltva natív Qt hálózattal, az FFmpeg 4.x/5.0+ timeout/stimeout ütközés feloldva, MakeKeyFrameSub támogatás és automatikus Sub -&gt; Main átváltás javítva.</translation>
+        </message>
+        <message>
+            <source>LNG_00584</source>
+            <translation>Az FFmpeg paramétereket a „Távoli rögzítő (WAN / NAT)” mód automatikusan kezeli.</translation>
+        </message>
+        <message>
+            <source>LNG_00587</source>
+            <translation>Felső sáv aktiválási zóna magassága (px)</translation>
+        </message>
+        <message>
+            <source>LNG_00585</source>
+            <translation>Felső sáv dinamikus több-soros nézettördelése: A felső dokksáv átalakítva úgy, hogy a nézet- és rögzítőgombok az ablak szélességéhez és a feliratok hosszához igazodva dinamikusan több sorba törjenek (Flow elrendezés), függőleges éllel, egységesen lekerekített sarkokkal és ablak szintű kurzorkövetéssel.</translation>
+        </message>
+        <message>
+            <source>LNG_00586</source>
+            <translation>Nagy kontrasztú függőleges görgetősávok: Jól látható függőleges görgetősáv hozzáadva az NVR állapotablak rögzítőlistájához, valamint javítva a görgetősávok elhelyezkedése és láthatósága az oldalsáv minden beállítási fülén határozott kerettel és ciánkék kiemeléssel.</translation>
+        </message>
+        <message>
+            <source>LNG_00590</source>
+            <translation>Felső sáv fennmaradási ideje (ms)</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>A nézetablakok egyesítésének és felosztásának engedélyezése</translation>
+        </message>
+        <message>
+            <source>LNG_00595</source>
+            <translation>Felső sáv rácsbővítő és automatikus elrejtési hangolás: A rácszár kapcsolót egy kompakt chevron bővítőre cserélték, amely dinamikus zárolási/feloldási eszköztippeket tartalmaz, a rácsméret gombokat egy 3x3-as mátrixban rendezte el egy 4 soros kiemelkedésen belül, az 1. sorban található Opciók gombbal, jobbra igazított előre beállított nézet gombok (alapértelmezett késleltetési zóna (top-xmp) és hozzáadott konfigurálható trigger-magasság) 500 ms) élőben szinkronizálva a Windows között.</translation>
+        </message>
+        <message>
+            <source>LNG_00596</source>
+            <translation>Állandó egyesített nézetablakok és helyi menü egyesítése/felosztása: Megőrizte az egyesített nézetablak-intervallumokat (savedColumnSpan/savedRowSpan) a nagyobb és a kisebb rácsok közötti váltáskor (pl. 4x4 -&gt; 2x2 -&gt; 4x4), kijavította az átméretezési kiosztási szegfaultot a Nézetablakok összevonása/felosztása2 ergonómikus kontextus2 menüvel a jobb-kattintási modellben, hozzáadott x támogatás ciánkék cella előnézete és intelligens élrögzítés) és egykattintásos felosztás, valamint egy Beállítások kapcsoló az engedélyezéséhez/letiltásához.</translation>
+        </message>
+        <message>
+            <source>LNG_00597</source>
+            <translation>Lokalizációs kontextusok és címkék kiadásának automatizálása: A translate_ts.py frissítése, amely automatikusan elhelyezi a fordítási kulcsokat a pontos QML-környezetükbe, áthelyezte a legutóbbi kulcsokat (LNG_00585–LNG_00594) mind a 23 nyelven, és egységes címkekibocsátási munkafolyamatok, így a v*-kiadások megvárják a Debian/Ubuntu, az App builds atomImage és az összes Windows-eszközt.</translation>
+        </message>
+        <message>
+            <source>LNG_00598</source>
+            <translation>Azonnali beállítások állandó javítása: Megoldott egy versenyfeltételt a QML beállítások (500 ms-os időzítő) és a konfigurációs fájlfigyelő újratöltései között, amely visszaállíthatja a "Nézetablak nagyítási animációjának letiltása" és más jelölőnégyzet opciókat az előző lemezállapotra; Az oldalsáv minden jelölőnégyzete és a lockGridSize azonnal megmaradt a Context.writeSetting() segítségével, visszaállította a reaktív CheckBox-összerendeléseket, és az alkalmazás bezárásakor törölte a beállításokat.</translation>
+        </message>
+        <message>
+            <source>LNG_00599</source>
+            <translation>Orosz lokalizáció (PR #10): Az orosz felhasználói felület fordítási katalógusa (Русский (ИИ)) hozzáadva a PR #10-hez @demon-5656 által, regisztrálta a Context, SideBar és translate_ts.py alkalmazásban, és lefordította mind a 30 újabb, PR utáni karakterláncot (LNG_00569–LNG_005).</translation>
+        </message>
+        <message>
+            <source>LNG_00600</source>
+            <translation>Elrendezési csoportok</translation>
+        </message>
+        <message>
+            <source>LNG_00621</source>
+            <translation>Felső sáv háttér átlátszósága</translation>
+        </message>
+        <message>
+            <source>LNG_00622</source>
+            <translation>0% = átlátszatlan háttér, 100% = teljesen átlátszó</translation>
+        </message>
+        <message>
+            <source>LNG_00635</source>
+            <translation>Csoportok és összecsukható felső sávdobozok megtekintése: Elrendezési csoportok lap hozzáadása az egyéni nézetek, NVR-nézetek és NVR-rácsok keretes dokkolódobozokba történő csoportosításához hálózati ikonnal, törlésig fennmaradó üres csoportok, aktív nézet feliratok az összecsukott csoportgombokon, címsor Pin-váltók szinkronizálása „Alapértelmezés szerint összecsukva/összecsukva” sávval, kattintás a felső soron kívülre vagy összecsukás. sortörés elválasztók.</translation>
+        </message>
+        <message>
+            <source>LNG_00636</source>
+            <translation>Fogd és vidd átrendezés a közvetítés megszakítása nélkül: Élő fogd és vidd átrendezés hozzáadva az előre beállított és elrendezési csoportokhoz (felső sáv fő sorrend, csoportsorrend és csoporttagok), valamint a „Megjelenítés csoportosítatlanként is” kapcsolók, miközben az aktív élő kamerafolyamok tisztán futnak és szinkronizálódnak a kiegészítő ablakokban.</translation>
+        </message>
+        <message>
+            <source>LNG_00637</source>
+            <translation>Felső sáv átlátszósága és beállításai / NVR-kameralista UI lengyel: Élő felső sáv háttérátlátszóság (0%-100%) csúszkával szinkronizálva az ablakok között, közvetlen „Változtatások mentése” művelet az NVR-szerkesztésben, kötelező újrafelfedezés nélkül, egységes saroksugár az összes Beállítások lapon és az NVR-kameralista ablakában (beleértve a csempék és a VR-fejléc-generátorok nézetét, valamint a vektorkép-generátort is). Csoportok dokumentációja.</translation>
+        </message>
+        <message>
+            <source>LNG_00638</source>
+            <translation>Erőforrás- és stabilitásellenőrzés: Ellenőrzött dinamikus csoportbővítés/összecsukás, átrendezési és NVR-szerkesztési útvonalak megtekintése a megfelelő játékostárolás és a memória nulla növekedésének biztosítása érdekében.</translation>
+        </message>
+        <message>
+            <source>LNG_00641</source>
+            <translation>Indítási nézet visszaállítása és rejtett nézetek javítása: Indításkor mindig visszaállítja az utolsó aktív nézetet anélkül, hogy felülírná a mentett kijelölést, szigorúan megakadályozza a rejtett nézetek aktiválását vagy felkínálását (visszaesik az első látható nézetre, vagy egyikre sem, ha az összes rejtett), és átvált patch verzióra (v2.7.10).</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Engedélyezze a „Kamera hozzáadása” lehetőséget a helyi menüben</translation>
+        </message>
+        <message>
+            <source>LNG_00649</source>
+            <translation>Az NVR-rögzítő húzással történő átrendezése, kamera hozzáadása helyi menü és kötegelt elrendezés kiválasztása: animált fogd és vidd átrendezés hozzáadva az NVR-felvevőkhöz a Beállításokban élő tolható távolsággal, szinkronizálva a nézetablakkal, kattintson a jobb gombbal a „Kamera hozzáadása” almenüre. Hozzáadott kamerarács többszörös kiválasztás és kötegelt hozzáadás az aktív elrendezésekhez üres helyek prioritással, automatikus miniatűr generálással élő állapotjelvényekkel, lépcsőzetes rögzítőtörlés-tisztítással, valamint megoldott NVR-beállítások perzisztenciájával és duplikált elrendezés létrehozásával.</translation>
+        </message>
+        <message>
+            <source>LNG_00650</source>
+            <translation>Tiszta telepítés indítási összeomlása és hordozhatóság javítása: Javítottuk a végtelen konfigurációs szinkronizálási rekurziós összeomlást (SIGSEGV) friss telepítéseknél, meglévő konfigurációs fájl nélkül a configFileChanged értesítések elhalasztásával és az AV formátumú migrációs jelzők megőrzésével a beállítások írása előtt, valamint eltávolították a nem használt libavdevice függőséget, így a KVision minimális Linux disztribúciós környezet és Ilibja tisztán fut.</translation>
+        </message>
+        <message>
+            <source>LNG_00651</source>
+            <translation>AppImage: Javítva az RTSP SHA-256 Digest hitelesítés Hikvision NVR-ekkel (401 jogosulatlan)</translation>
+        </message>
+        <message>
+            <source>LNG_00652</source>
+            <translation>Mind a 23 nyelvi katalógusban kijavítottuk a hiányzó, vegyes nyelvű és hibás helyőrző-bejegyzéseket</translation>
+        </message>
+        <message>
+            <source>LNG_00653</source>
+            <translation>Felhasználói felület</translation>
+        </message>
+        <message>
+            <source>LNG_00654</source>
+            <translation>A nézetablak információs jelvényének betűmérete</translation>
+        </message>
+        <message>
+            <source>LNG_00666</source>
+            <translation>Gyors kamerakeresés (Ctrl+F / Ctrl+S) hozzáadva a felső sávból és a nézetablak helyi menüjéből, megjelenítve az indexképeket, a hozzárendelt nézeteket és az elrendezésen kiemelendő, 1x1-es archívumban való lejátszást vagy a kiválasztott nézetablakhoz rendelhető műveleteket.</translation>
+        </message>
+        <message>
+            <source>LNG_00667</source>
+            <translation>Színválasztó hozzáadva az Elrendezésekhez a felső sávon, az elrendezéscsoportokban és a kamera keresési eredményeiben található elrendezés gombok színének testreszabásához.</translation>
+        </message>
+        <message>
+            <source>LNG_00668</source>
+            <translation>A helyi menü és a felhasználói felület beállításait áthelyezte egy külön felhasználói felület allapra a Beállítások alatt, hozzáadott egy konfigurálható nézetablak információs jelvény betűméretet (1–72 px) és egységesítette az opciócímkék betűméreteit.</translation>
+        </message>
+        <message>
+            <source>LNG_00669</source>
+            <translation>Frissítettük az archív ablak felső sávját, hogy tiszteletben tartsák a háttér átlátszóságát, korszerűsítettük az archív kameralista + gombot, és ikonokat adtunk a nézetablak helyi menüelemeihez.</translation>
+        </message>
+        <message>
+            <source>LNG_00670</source>
+            <translation>Ezek a nézetek korlátozott funkcionalitásúak, és tetszőleges kamerák hozzáadására szolgálnak közvetlenül ONVIF/RTSP-n keresztül, vagy más típusú felvevők egyedi ONVIF/RTSP csatornáin keresztül.</translation>
+        </message>
+        <message>
+            <source>LNG_00671</source>
+            <translation>Ezek az elrendezések a Hikvision NVR-felvevők alapértelmezett rácsjai.</translation>
+        </message>
+        <message>
+            <source>LNG_00672</source>
+            <translation>AJÁNLOTT</translation>
+        </message>
+        <message>
+            <source>LNG_00673</source>
+            <translation>Ezek a felhasználók által készített nézetek, amelyek különböző NVR-felvevők elérhető konfigurált kameráiból állnak.</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Engedélyezze az „Átnevezés” opciót</translation>
+        </message>
+        <message>
+            <source>LNG_00679</source>
+            <translation>Kamerák átnevezése élő nézetből: Átnevezés opciót adtunk a kamera jobb gombbal kattintva menüjéhez (Hikvision kamerák esetén), tiszta felugró párbeszédpanel és kapcsolóval a helyi menü beállításaiban.</translation>
+        </message>
+        <message>
+            <source>LNG_00680</source>
+            <translation>Világosabb letiltott menüopciók: Javítottuk a nézetablak jobb kattintási menüjét, így a nem elérhető opciók világosan olvashatóak maradnak halvány szürke árnyalatban és egységesített lefelé mutató kiemelési színekben.</translation>
+        </message>
+        <message>
+            <source>LNG_00681</source>
+            <translation>Továbbfejlesztett elrendezésszervezés: Az elrendezéscsoportokat áthelyezte egy allapra az Elrendezések alatt, és az NVR-nézetek elrendezéseit (rácsnézeteket) helyezte el az Elrendezések oldal tetején.</translation>
+        </message>
+        <message>
+            <source>LNG_00682</source>
+            <translation>Lefordított kameraszám-címke: A kameraszám-címkét a Kamera hozzáadása almenüben lokalizálta az összes támogatott nyelven.</translation>
+        </message>
+        <message>
+            <source>LNG_00683</source>
+            <translation>Konzisztens párbeszédpanelláblécek és adaptív gombok: Egységes láblécsávok és adaptív gombszélességek a Kamera átnevezése, a Nézetablakok beállításai, az NVR állapota és a Pillanatfelvétel mentett párbeszédpaneleken, hozzáadták a rögzítő nevét a Kamera átnevezéséhez, és a megerősítés előtt elvégezték a Reset előnézetet.</translation>
+        </message>
+        <message>
+            <source>LNG_00684</source>
+            <translation>Megbízható beállítások mentése: Kijavítottuk azt a hibát, amelynél az olyan opciók, mint például a hangkezelés teljes letiltása és a nézetablak zoom-animációjának letiltása, visszaállhattak a segédablak bezárása vagy a frissítés után. A bármely ablakban módosított beállítások mostantól mentve és szinkronizálva maradnak.</translation>
+        </message>
+        <message>
+            <source>LNG_00685</source>
+            <translation>Bélyegkép-generálási stabilitás: Kijavítottuk azt az összeomlást (különösen Windows rendszeren), amikor az élő nézet a háttérben futó bélyegképeket generált.</translation>
+        </message>
+        <message>
+            <source>LNG_00686</source>
+            <translation>Tiszta alkalmazásindítás: Megakadályozza, hogy a panelablak üresen nyíljon meg indításkor, mielőtt a főablak betöltése befejeződik egy összeomlás után.</translation>
+        </message>
+        <message>
+            <source>LNG_00687</source>
+            <translation>Archív lejátszási hibajavítás: Az NVR-dekóder korábban sérült vagy szokatlan méretű képkockái túlcsordíthatják a memóriát, és összeomolhatták az archív lejátszást. A méreteket és a pufferméreteket a keretek másolása előtt szigorúan ellenőrzik.</translation>
+        </message>
+        <message>
+            <source>LNG_00688</source>
+            <translation>Többkamerás archív munkamenetek: Korábban több archív kamera megnyitása egy rögzítőről megkettőzhette a bejelentkezéseket, vagy hiba esetén leválaszthatta volna a többi ablakot. Mostantól a párhuzamos bejelentkezések tisztán osztoznak egy munkameneten, és a hibák elkülönítve vannak.</translation>
+        </message>
+        <message>
+            <source>LNG_00689</source>
+            <translation>Azonnali módosítások a hitelesítő adatokban: Korábban a rögzítő felhasználónevének vagy jelszavának megváltoztatása az újraindításig az IP/porton keresztül gyorsítótárazott régi munkamenetet használta újra. Most a hitelesítési adatokat is ellenőrzik, így a változások azonnal érvénybe lépnek.</translation>
+        </message>
+        <message>
+            <source>LNG_00690</source>
+            <translation>Exportálási hibaellenőrzések rögzítése: Korábban a 4 KB-nál nagyobb részfájlokat hálózati/SDK-hiba után sikeres MP4-letöltésként lehetett megjelölni. Mostantól a hibák megfelelően eltávolítják a hiányos fájlokat, megvárják az SDK indítását, és érvényesítik a keresési dátumokat.</translation>
+        </message>
+        <message>
+            <source>LNG_00691</source>
+            <translation>Ablakkorlát a Windowsban és az egyéni konfigurációkban: Korábban a kiegészítő ablakkorlát nem működött Windows rendszeren (a /proc csak Linux alatt volt), és az egyéni -c konfigurációkat figyelmen kívül hagyták az indításkor. Mostantól a platformok közötti zárolások mindenhol érvényesítik a korlátot, és a -c tiszteletben van.</translation>
+        </message>
+        <message>
+            <source>LNG_00692</source>
+            <translation>Simább archiválási vezérlők és állapotjelző szalag: Korábban a többkamerás archiválás gyors indítása rövid időre pirosan villoghatott a Nincs felvétel figyelmeztetés és az FPS/lejátszás állapotában szálak futottak. Mostantól az állapotfrissítések atomi, és a lejátszás indítása már nem villog pirosan.</translation>
+        </message>
+        <message>
+            <source>LNG_00693</source>
+            <translation>Alacsonyabb üresjárati CPU-használat élő nézetben: Korábban egy rejtett örökölt állejátszó 25 Hz-en ketyegett minden kameralapkán. Most csak akkor tölt be, ha kifejezetten engedélyezve van, és leállítja az időzítőt, ha rejtve van.</translation>
+        </message>
+        <message>
+            <source>LNG_00694</source>
+            <translation>Flatpak és RPM Linux javítások: Javított könyvtárkeresési útvonalak (INSTALL_RPATH) a Hikvision SDK-hoz Flatpak és RPM csomagokban, valamint a Flatpak csomagban lévő FFmpeg 9.1 a H.265 (HEVC) lejátszáshoz és az SHA-256 RTSP Digest hitelesítéshez.</translation>
+        </message>
+        <message>
+            <source>LNG_00695</source>
+            <translation>Frissítések automatikus keresése</translation>
+        </message>
+        <message>
+            <source>LNG_00696</source>
+            <translation>Ellenőrizze a frissítéseket</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>Frissítések keresése...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>Ön a legújabb verziót használja.</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>Nem sikerült ellenőrizni a frissítéseket.</translation>
+        </message>
+        <message>
+            <source>LNG_00700</source>
+            <translation>Elnémítás pulzáló frissítési fényjelző</translation>
+        </message>
+        <message>
+            <source>LNG_00701</source>
+            <translation>Konfiguráció importálása — Tárolási útvonalak</translation>
+        </message>
+        <message>
+            <source>LNG_00702</source>
+            <translation>Válassza ki, hogy a pillanatképeket és az exportált videókat hova mentse ezen a számítógépen:</translation>
+        </message>
+        <message>
+            <source>LNG_00703</source>
+            <translation>Pillanatképek mappa (képek):</translation>
+        </message>
+        <message>
+            <source>LNG_00704</source>
+            <translation>Felvételek mappa (videók):</translation>
+        </message>
+        <message>
+            <source>LNG_00705</source>
+            <translation>Tallózás...</translation>
+        </message>
+        <message>
+            <source>LNG_00706</source>
+            <translation>Tartsa naprakészen</translation>
+        </message>
+        <message>
+            <source>LNG_00707</source>
+            <translation>A rendszer alapértelmezett beállításai</translation>
+        </message>
+        <message>
+            <source>LNG_00708</source>
+            <translation>Az importált fájlban: %1 (ehhez a rendszerhez igazítva)</translation>
+        </message>
+        <message>
+            <source>LNG_00709</source>
+            <translation>Az importált fájlban: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00710</source>
+            <translation>Importálás</translation>
+        </message>
+        <message>
+            <source>LNG_00711</source>
+            <translation>Mégse</translation>
+        </message>
+        <message>
+            <source>LNG_00712</source>
+            <translation>Továbbfejlesztett frissítési értesítések: A frissítés-ellenőrzések most egy statikus version.json kiadási fájlt használnak (régi API-visszaállítással), és 12 óránként futnak a főablakban, a Beállítások gombon és a felső szélen zölden villogó fénnyel, valamint a manuális ellenőrzésre, az automatikus ellenőrzések váltására vagy a fény elnémítására szolgáló beállításokkal.</translation>
+        </message>
+        <message>
+            <source>LNG_00713</source>
+            <translation>A felső sáv vizuális fejlesztései: Újraterveztük az Archívum gombot modern, sötét stílussal és videoelőzmények lejátszási ikonnal, és az NVR hibajelző felkiáltójelét egy nagyobb lapos SVG elakadásjelző háromszögre cseréltük.</translation>
+        </message>
+        <message>
+            <source>LNG_00714</source>
+            <translation>Tárolási útvonal megerősítése a konfigurációs importáláskor: A konfigurációs fájl importálásakor megnyílik egy modális párbeszédpanel a pillanatkép- és videomappák megerősítéséhez vagy kiválasztásához, és automatikusan észleli a nem kompatibilis elérési utat egy másik operációs rendszerből, felhasználói fiókból vagy hiányzó meghajtóból.</translation>
+        </message>
+        <message>
+            <source>LNG_00715</source>
+            <translation>Beállítások panel tisztítása: A belső SideBar modult OptionsPanelre nevezték át, eltávolították a régi oldalsáv maradványokat, és frissítették a Beállítások eszköztippet, miközben a meglévő felhasználói beállításokat teljesen kompatibilisnek tartották.</translation>
+        </message>
+        <message>
+            <source>LNG_00716</source>
+            <translation>NixOS / Nix Flakes és KVision VMS márkajelzés: Ellenőrzött Nix Flakes támogatás hozzáadása a NixOS (x86_64-linux) rendszerhez, és frissített felhasználói felületű alkalmazások márkajelzése a KVision VMS-hez.</translation>
+        </message>
+        <message>
+            <source>LNG_00717</source>
+            <translation>Elszigetelt bemutató mód (--demo): Indítsa el a KVisiont minta internetes kamerákkal, előre konfigurált elrendezésekkel, miniatűrökkel és archív lejátszással egy ideiglenes konfigurációban anélkül, hogy a helyi beállításokat érintené.</translation>
+        </message>
+        <message>
+            <source>LNG_00718</source>
+            <translation>Flatpak és Flathub készenlét: Frissítettük a KDE futtatókörnyezetét 5.15-25.08-ra, hozzáadtuk az AppStream metaadatokat és a Flathub jegyzéket, átváltott a backback-x11-re, és a -DBUILD_TESTING=OFF a CMake-ben.</translation>
+        </message>
+        <message>
+            <source>LNG_00719</source>
+            <translation>Bélyegkép elérési út konzisztenciája: A kiegészítő ablakok mostantól következetesen feloldják a kamera bélyegképeit az aktív konfigurációs könyvtárból (-c / --demo).</translation>
+        </message>
+        <message>
+            <source>LNG_00720</source>
+            <translation>Teljes képernyős kilépési kijelölés javítása: Megakadályozza több kamera véletlen kiválasztását, amikor dupla kattintással kilép a teljes képernyős nézetből, miközben a Shift+Click, Shift+Nyíl és a rácstartomány-kiválasztás normálisan működik.</translation>
+        </message>
+        <message>
+            <source>LNG_00721</source>
+            <translation>Élő nézet Drag &amp; Drop: Húzza át bármelyik kameracsempét egy másik nyílásba, hogy helyet cseréljen, vagy dobjon kamerákat közvetlenül a Rögzítő és a Kamerakereső ablakból.</translation>
+        </message>
+        <message>
+            <source>LNG_00722</source>
+            <translation>Archiválás Drag &amp; Drop: Húzza a kamerákat az archívum oldalsávjáról bármelyik játékoshelyre, vagy húzza a nyílások között a nézetek cseréjéhez és átrendezéséhez.</translation>
+        </message>
+        <message>
+            <source>LNG_00723</source>
+            <translation>Simább többkamerás lejátszás: Ha új kamerát ad hozzá az archív lejátszási rácshoz, az már nem szakítja meg vagy tölti újra a már lejátszott kamerákat.</translation>
+        </message>
+        <message>
+            <source>LNG_00724</source>
+            <translation>Javítás a lejátszás indításakor: Kijavítottuk azt a problémát, amely miatt bizonyos Hikvision-kamerafelvételek elakadhattak betöltéskor az Archív lejátszás ablakban.</translation>
+        </message>
+        <message>
+            <source>LNG_00726</source>
+            <translation>Az archívum bejelentkezési hibájának törlése: Ha az SDK-ba való bejelentkezés meghiúsul, vagy a felvétel részleteit nem lehet betölteni, az Archívum lejátszó most egyértelmű figyelmeztető üzenetet jelenít meg.</translation>
+        </message>
+        <message>
+            <source>LNG_00735</source>
+            <translation>Nyelv</translation>
+        </message>
+        <message>
+            <source>LNG_00740</source>
+            <translation>Klasszikus mozgásérzékelési idővonal-jelölők: Vékony neonsárga vonal hozzáadva a rögzítési sávok fölé az archív lejátszás és a gyors lejátszás minden Hikvision NVR felvételi módban, gyors csatorna-előellenőrzéssel és idővonal-váltó gombbal.</translation>
+        </message>
+        <message>
+            <source>LNG_00741</source>
+            <translation>Archív oldalsáv-jelvények: A kameracsempéken mostantól sárga mozgásjelvény látható, ha a klasszikus mozgásérzékelés aktív, az összecsukható felvevőfejek pedig egy megőrzési jelvényt jelenítenek meg a legkorábbi felvételi dátummal, amikor az egérmutatót lebegteti.</translation>
+        </message>
+        <message>
+            <source>LNG_00742</source>
+            <translation>Többkamerás színkódolás és naptárpontok: A betöltött archív nézetablakok 1 képpontos színes szegélyeket használnak, amelyek megfelelnek az idővonal sávjainak, a naptár kameránként színes pontokat jelenít meg a felvételekkel ellátott napokon, a naptár fejléce pedig az egyes kamerák megőrzési korát.</translation>
+        </message>
+        <message>
+            <source>LNG_00743</source>
+            <translation>Újratervezett felvételletöltési párbeszédpanel: Újraépítette az exportálási ablakot egységes, sötét, lekerekített szakaszokkal, gyors időtartam-előbeállításokkal (+15m, +30m, +1h, +2h), élő időtartamú jelvényekkel, igazított útvonalmezőkkel és következetes gombokkal.</translation>
+        </message>
+        <message>
+            <source>LNG_00744</source>
+            <translation>Gyorsabb idővonal-betöltés és éjféli pásztázás: Gyorsított havi naptár- és szegmensbetöltés (ISAPI dailyDistribution, SDK MRD, gyorskeresés) és rögzített többkamerás pásztázás éjfélig (00:00) zökkenőmentesen visszaugrott frissítésekkel.</translation>
+        </message>
+        <message>
+            <source>LNG_00745</source>
+            <translation>Gyors lejátszás bezárás kiemelése: A gyors lejátszás bezárása gombhoz egy nagy kontrasztú piros színű kiemelés került, így jól látható marad a sötét vagy világos videojelenetek felett.</translation>
+        </message>
+        <message>
+            <source>LNG_00746</source>
+            <translation>Kiemelkedő nyelvi beállítások és angol tartalék: A Nyelvválasztót áthelyezte a felhasználói felület beállításaiban a saját legfelső szintű részébe, továbbfejlesztette az operációs rendszer nyelvének észlelését, és hozzáadott egy állandó, kulcsonkénti angol tartalékot.</translation>
+        </message>
+        <message>
+            <source>LNG_00747</source>
+            <translation>Gyors lejátszás Legutóbbi felvételek javítása: Kiszélesítette a Gyors lejátszás felvételkereső ablakát (-6 óráról +2 órára), így a Hikvision NVR-ek mindig aktív többórás folyamatos felvételi darabokat adnak vissza, és automatikusan beállítják a lejátszást, még akkor is, ha az NVR órája elmarad a PC-től.</translation>
+        </message>
+        <message>
+            <source>LNG_00748</source>
+            <translation>ISAPI helyi időzóna keresés javítása: A Hikvision ISAPI rögzítési és mozgáskeresési lekérdezési időbélyegei UTC-ről helyi falióra időre váltottak, hogy az NVR szemantikája minden időzónában megfeleljen.</translation>
+        </message>
+        <message>
+            <source>LNG_00749</source>
+            <translation>Automatikus NVR óraeltolódás-kompenzáció: Automatikusan észleli az egyes felvevők óraeltolását (SDK/ISAPI), így a gyorslejátszásban és az archívumban a rögzítési és mozgási idővonal sávjai az aktuális PC-időhöz igazodnak, míg a lejátszási keresések és letöltések az időbélyegeket visszafordítják az NVR órájára.</translation>
+        </message>
+        <message>
+            <source>LNG_00750</source>
+            <translation>Gyors lejátszás indítási eltolás beállítása: A Quick Playback mostantól tiszteletben tartja a konfigurált „Lejátszás indítása másodpercenként” opciót (a 30 perces sávablakhoz rögzítve) a kódolt 60 másodperces eltolás helyett.</translation>
+        </message>
+        <message>
+            <source>LNG_00752</source>
+            <translation>A nagy rácsok élő nézetének szüneteltetése, amíg az Archív lejátszás meg van nyitva</translation>
+        </message>
+        <message>
+            <source>LNG_00753</source>
+            <translation>Az aktív kamerák minimális száma a rácsban</translation>
+        </message>
+        <message>
+            <source>LNG_00755</source>
+            <translation>Archív idővonal lejátszási fejének húzása és ÓÓ:mm Időugrás: Húzza a piros lejátszófejet közvetlenül az archívum idővonalára (vízszintes átméretező kurzorral és éjféli keresztezéssel), vagy írjon be egy Ó:mm időt az eszköztárba az azonnali ugráshoz.</translation>
+        </message>
+        <message>
+            <source>LNG_00756</source>
+            <translation>Élő nézet szüneteltetése nagy rácsokhoz az archív lejátszás során: hozzáadtunk egy Általános beállítások opciót (konfigurálható aktív kamera 1-64-es küszöbértékkel, alapértelmezés szerint 24), amely szünetelteti a kamera élő közvetítését, és szüneteltetést jelenít meg, amíg az archív lejátszás nyitva van.</translation>
+        </message>
+        <message>
+            <source>LNG_00757</source>
+            <translation>Gyorsabb archívum-dekódolás és alacsonyabb tétlen CPU-használat: Váltott archívum YV12-ről BGRA-ra konvertálás SIMD-gyorsított libswscale-re, előmelegített PlayM4 az SDK inicializálása során, és az üresjárati rendszerstatisztikák lekérdezése 1 másodpercről 10 másodpercre csökkentve.</translation>
+        </message>
+        <message>
+            <source>LNG_00758</source>
+            <translation>Archívum kezdeti keresési időkorlátja: 6 másodperces tartalék időzítő hozzáadva, így a kezdeti archív lejátszási igazítás nem akad el, ha az NVR óraeltolási válasza késik vagy elveszik.</translation>
+        </message>
+        <message>
+            <source>LNG_00759</source>
+            <translation>Egyszerűsített kínai Windows Installer: Az egyszerűsített kínai nyelv támogatása (ChineseSimplified.isl) hozzáadva a Windows Inno Setup telepítőhöz.</translation>
+        </message>
+        <message>
+            <source>LNG_00768</source>
+            <translation>Inaktív NVR/DVR csatornák letiltása (#18): Csatornánkénti és tömeges engedélyezési/letiltási vezérlők hozzáadva a Rögzítő kamerák ablakban. A letiltott csatornák rejtve maradnak az archív lejátszás (a megőrzés és a mozgási pásztázás kihagyása), a kamerakeresés, a miniatűrök generálása és az NVR előre beállított rácsok elől.</translation>
+        </message>
+        <message>
+            <source>LNG_00769</source>
+            <translation>Gyorsabb archív színtér-konverzió: Csak akkor konfigurálja újra a libswscale színtér részleteit, amikor az SwsContext vagy a videó mérete megváltozik, ahelyett, hogy minden képkockán megismételné.</translation>
+        </message>
+        <message>
+            <source>LNG_00770</source>
+            <translation>Tiszta Hikvision SDK háttérszál leállítása: A leválasztott SDK indítószálat lecseréltük egy összekapcsolható szálra, amely a ~HikvisionManager()-ben van összekapcsolva, és a HikvisionManager szülője a QApplication-hez.</translation>
+        </message>
+        <message>
+            <source>LNG_00777</source>
+            <translation>PTZ Pásztázás/Döntés/Zoomvezérlés (#19): Teljes Hikvision PTZ vezérlés (8 irány, 1-7 sebesség, optikai zoom) érzékeny, húzható képernyőn megjelenő D-paddal (dupla kattintással visszaállíthatja) és hibamentes mozgásleállítóval.</translation>
+        </message>
+        <message>
+            <source>LNG_00778</source>
+            <translation>Billentyűzet PTZ és fókuszjavítások: Vezérelje a PTZ-t a nyílbillentyűkkel teljes képernyőn, 1x1 nézetben, vagy amikor a PTZ pad nyitva van (az Esc bezárja), használjon egységes +/- optikai zoomot (csak zoommal rendelkező kameráknál tartalékkal), és élvezze a jobb billentyűzet fókusz megtartását.</translation>
+        </message>
+        <message>
+            <source>LNG_00779</source>
+            <translation>Automatikus PTZ-észlelés és felvevőnkénti/kameránkénti váltás: Automatikusan megvizsgálja a PTZ-képességet HTTP-portonként, és elrejti a vezérlőket a nem PTZ-csatornákon, gyors PTZ-letiltás kapcsolókkal a Rögzítő beállításaiban és a Rögzítő kamerákban, valamint a kinagyított kameracsempék és a rögzített ikonok képaránya.</translation>
+        </message>
+        <message>
+            <source>LNG_00780</source>
+            <translation>Demo mód Virtuális PTZ (--demo): Hozzáadott interaktív virtuális pásztázás, döntés, átló, sebesség és zoom szimuláció élő telemetriai kiolvasással 6 kültéri bemutató csatornán.</translation>
+        </message>
+        <message>
+            <source>LNG_00781</source>
+            <translation>PTZ Pad Close Button: A képernyőn megjelenő PTZ pad jobb felső sarkában egy bezárás (x) gomb került, amely tükrözi a fogantyút. Leállít minden mozgást, elrejti a padot, és visszaállítja a billentyűzet fókuszát a nézetablakra.</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Videó illeszkedik</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Kitöltés (kivágás)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (rudak)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Nyújtsd</translation>
+        </message>
+        <message>
+            <source>LNG_00789</source>
+            <translation>Azt szabályozza, hogy az élő kameracsempék hogyan skálázódnak, ha a kamera képaránya eltér a csempétől. Töltse ki a bevágás széleit torzítás nélkül; A Fit a teljes képet fekete sávokkal mutatja; A nyújtás a kép nyújtásával kitölti a csempét.</translation>
+        </message>
+        <message>
+            <source>LNG_00790</source>
+            <translation>Kamera állomás</translation>
+        </message>
+        <message>
+            <source>LNG_00791</source>
+            <translation>Megakadályozza a számítógép alvó állapotát, amíg a KVision nyitva van</translation>
+        </message>
+        <message>
+            <source>LNG_00792</source>
+            <translation>Megakadályozza a képernyő kiürülését és a képernyővédőt, amíg a KVision nyitva van</translation>
+        </message>
+        <message>
+            <source>LNG_00793</source>
+            <translation>A KVision indítása teljes képernyős bejelentkezéskor</translation>
+        </message>
+        <message>
+            <source>LNG_00794</source>
+            <translation>A felhasználói bejelentkezéskor automatikusan elindítja a KVisiont teljes képernyős módban.</translation>
+        </message>
+        <message>
+            <source>LNG_00808</source>
+            <translation>Ideiglenes letöltési mappa</translation>
+        </message>
+        <message>
+            <source>LNG_00809</source>
+            <translation>Alapértelmezett (célmappa)</translation>
+        </message>
+        <message>
+            <source>LNG_00810</source>
+            <translation>Szokás</translation>
+        </message>
+        <message>
+            <source>LNG_00811</source>
+            <translation>Válassza ki az ideiglenes letöltési mappát</translation>
+        </message>
+        <message>
+            <source>LNG_00812</source>
+            <translation>Letöltés közben tárolja a közbenső .pspart fájlokat (beleértve a menet közbeni visszafejtést is). Válasszon gyors helyi SSD/NVMe-t, ha USB-meghajtókra, hálózati megosztásokra vagy felhőszinkronizált mappákra exportál.</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>A nézetablak képarányának módosításának engedélyezése</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>Nézetablakok visszaállítása</translation>
+        </message>
+        <message>
+            <source>LNG_00828</source>
+            <translation>Visszaállítja a manuálisan felülírt képarány-beállításokat az összes nézetablakban az összes elrendezésben (%1)? A rögzítőbeállítások kameránkénti beállításai változatlanok maradnak.</translation>
+        </message>
+        <message>
+            <source>LNG_00829</source>
+            <translation>Jelenleg egyetlen nézetablak sem rendelkezik kézi képarány-felülbírálással.</translation>
+        </message>
+        <message>
+            <source>LNG_00831</source>
+            <translation>Videó illeszkedés/képarány vezérlők (Méretarány megtartása, Kitöltés/Kivágás, Nyújtás) globálisan, kameránként (tömeges kijelöléssel) és nézetablakonként a jobb egérgombos menü és az Elrendezés és rács eszközök segítségével, valamint egy megerősítéssel védett Nézetablakok visszaállítása művelet</translation>
+        </message>
+        <message>
+            <source>LNG_00832</source>
+            <translation>A rendszer ébren tartása és a Képernyőürítés megakadályozása opciók az Általános beállításokban (alapértelmezés szerint engedélyezve, Windows és Linux/Flatpak), valamint automatikus indítás bejelentkezéskor és teljes képernyős módban való indítás</translation>
+        </message>
+        <message>
+            <source>LNG_00833</source>
+            <translation>Titkosított Hikvision adatfolyam-támogatás (BETA) a Stream Encryption Key (streamKey) segítségével a Felvevő beállításaiban az élő nézethez, az archív lejátszáshoz, a kamera bélyegképéhez és a menet közbeni dekódolt MP4-felvételek letöltéséhez (a titkosítatlan felvevők változatlanok maradnak)</translation>
+        </message>
+        <message>
+            <source>LNG_00834</source>
+            <translation>Egyéni ideiglenes mappabeállítás (Alapértelmezett / Egyéni) a letöltések rögzítéséhez automatikus tartalék visszaállítással, valamint egy egykattintásos NVR-nézet visszaállítása a Felvevő beállításaiban</translation>
+        </message>
+        <message>
+            <source>LNG_00835</source>
+            <translation>Újratervezett Layout &amp; Grid Tools ablak megfelelő méretezéssel/görgetéssel, aktív elrendezési jelvénnyel, Split Selected Cell és kiegészítő ablak támogatással; Esc a bezáráshoz a Beállításokban, a Rögzítőkamerákban és az Elrendezés- és rácseszközökben; színes akcióikonok és rögzített kameracsempék villogása</translation>
+        </message>
+        <message>
+            <source>LNG_00836</source>
+            <translation>Izolált Hikvision SDK OpenSSL 1.1 könyvtárak egy privát hik-openssl/ könyvtárban Linuxon a TLS-ütközések megelőzésére, továbbfejlesztett RTSP-bélyegkép-dekódolás automatikus alfolyam-visszaeséssel, valamint rögzített NVR-elrendezés láthatósága a Nincs csoport szűrőben és &gt;256 csatornás SDK indexelés</translation>
+        </message>
+        <message>
+            <source>LNG_00837</source>
+            <translation>Videó dekódolás (GPU / CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00838</source>
+            <translation>Csak CPU (alapértelmezett)</translation>
+        </message>
+        <message>
+            <source>LNG_00839</source>
+            <translation>Automatikus (GPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00840</source>
+            <translation>Max kamerák a GPU dekódolásához</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>GPU-dekódolás engedélyezése a kiegészítő ablakokban</translation>
+        </message>
+        <message>
+            <source>LNG_00842</source>
+            <translation>Grafikus kártyák: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00843</source>
+            <translation>Nem észlelhető</translation>
+        </message>
+        <message>
+            <source>LNG_00844</source>
+            <translation>Hardveres dekódoló ellenőrzése...</translation>
+        </message>
+        <message>
+            <source>LNG_00845</source>
+            <translation>Hardveres dekóder: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00846</source>
+            <translation>Nem érhető el hardveres dekódoló (CPU-t használva)</translation>
+        </message>
+        <message>
+            <source>LNG_00847</source>
+            <translation>Aktív GPU-helyek: %1 / %2</translation>
+        </message>
+        <message>
+            <source>LNG_00848</source>
+            <translation>Élő dekódolás: GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00849</source>
+            <translation>Élő dekódolás: CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00850</source>
+            <translation>Élő dekódolás: vegyes (GPU + CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00851</source>
+            <translation>Élő dekódolás: Idle</translation>
+        </message>
+        <message>
+            <source>LNG_00852</source>
+            <translation>A GPU-próba összeomlott vagy időtúllépést szenvedett – a GPU-dekódolás a biztonság kedvéért le van tiltva ebben a munkamenetben.</translation>
+        </message>
+        <message>
+            <source>LNG_00853</source>
+            <translation>Figyelmeztetés: A hardveres dekódolás növeli a VRAM-használatot nagy kamerarácsokon és több ablakon. Ha fekete csempéket, műtermékeket vagy instabilitást észlel, csökkentse a GPU-kamera korlátját, vagy váltson vissza CPU-ra.</translation>
+        </message>
+        <message>
+            <source>LNG_00854</source>
+            <translation>A GPU/CPU videódekódolásról</translation>
+        </message>
+        <message>
+            <source>LNG_00855</source>
+            <translation>Hogyan működik:
+A KVision alapértelmezés szerint dekódolja a H.264/H.265 adatfolyamokat a CPU-n, míg a GPU a videocsempéket rajzolja a képernyőre. Az Auto (GPU) engedélyezése a videodekódolást a GPU dedikált videomotorjára tölti le (VA-API / CUDA Linux alatt, D3D11VA / DXVA2 Windows rendszeren), egyetlen megosztott hardverkontextus használatával a streamek között.
+
+Következmények:
+• Jelentősen alacsonyabb CPU-használat a nagy/4K/H.265 adatfolyamokon.
+• Magasabb VRAM-használat (minden GPU-adatfolyam körülbelül 10-18 képkocka dekódolási keretkészletet foglal le).
+• A dekódolt képkockákat a program továbbra is visszamásolja a RAM-ba, mielőtt a Qt Quick megjeleníti őket.
+• A titkosított Hikvision adatfolyamok (streamKey) mindig a PlayM4-et használják CPU-n.
+• A fogyasztói GPU-k (pl. NVIDIA NVDEC) egyidejű munkamenet-korlátokat kényszeríthetnek ki.
+
+Beépített biztonsági védelem (3 rétegű):
+1. Küszöb és felülírások: A GPU szigorúan be van kapcsolva (a CPU a frissítések után is alapértelmezett marad), csak a konfigurált kamerakorlátig (plusz teljes képernyő), kikapcsolva marad a segédablakokban, hacsak nincs engedélyezve, és elrendezésenként felülbírálható (alapértelmezett / GPU / CPU).
+2. Merevhelysapka és automatikus visszaesés: A felesleges adatfolyamok vagy a meghibásodott GPU-kodekek automatikusan visszakerülnek a CPU-ra anélkül, hogy összeomolnának vagy fekete csempék maradnának; a meghibásodott GPU-környezet érvénytelenítésre és visszaállításra kerül.
+3. Elszigetelt vizsgáló (AppImage / Flatpak biztonságos): A hardverészlelés egy külön --probe-gpu alfolyamatban fut, 5 másodperces időtúllépéssel, így a hibás illesztőprogramok soha nem tudják összeomlani a KVisiont.</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>A dekódolás részleteinek megjelenítése a nézetablak jelvényében</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>Globális kamerafolyam</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>Automatikus (rácsméretenként)</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>Main stream</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>Alfolyam</translation>
+        </message>
+        <message>
+            <source>LNG_00865</source>
+            <translation>Minden olyan kamerára vonatkozik, amely Auto stream módra van állítva. A kameránkénti felülírásokat továbbra is tiszteletben tartják.</translation>
+        </message>
+        <message>
+            <source>LNG_00866</source>
+            <translation>Távirányító (LAN webpanel)</translation>
+        </message>
+        <message>
+            <source>LNG_00867</source>
+            <translation>A KVision vezérlése a helyi hálózat böngészőjéből. Alapértelmezés szerint letiltva. HTTP Digest hitelesítést használ (a jelszó csak hashként kerül tárolásra), és elutasítja a nem LAN kapcsolatokat.</translation>
+        </message>
+        <message>
+            <source>LNG_00868</source>
+            <translation>Felhasználónév</translation>
+        </message>
+        <message>
+            <source>LNG_00869</source>
+            <translation>Jelszó</translation>
+        </message>
+        <message>
+            <source>LNG_00870</source>
+            <translation>A meglévő jelszó megtartása</translation>
+        </message>
+        <message>
+            <source>LNG_00871</source>
+            <translation>Min. %1 karakter</translation>
+        </message>
+        <message>
+            <source>LNG_00872</source>
+            <translation>Kikötő</translation>
+        </message>
+        <message>
+            <source>LNG_00873</source>
+            <translation>Távirányító engedélyezése</translation>
+        </message>
+        <message>
+            <source>LNG_00874</source>
+            <translation>Távirányító letiltása</translation>
+        </message>
+        <message>
+            <source>LNG_00875</source>
+            <translation>Nem sikerült elindítani a távvezérlő szervert: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00876</source>
+            <translation>Megnyitás böngészőben (csak LAN): %1</translation>
+        </message>
+        <message>
+            <source>LNG_00877</source>
+            <translation>Megjegyzés: Előfordulhat, hogy engedélyeznie kell ezt a TCP-portot az operációs rendszer tűzfalában a LAN-eszközök csatlakozásához.</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>Közeli</translation>
+        </message>
+        <message>
+            <source>LNG_00889</source>
+            <translation>Dekódolás és minőség</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>Távirányító</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Maximális egyidejű GPU bővítőhelyek</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>Az egyidejű hardveres dekóderek kemény korlátja az összes nézetablakban (még a Force GPU elrendezéseknél is). Növelje ezt az értéket (például 25), ha a GPU elegendő VRAM-mal rendelkezik.</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>Egyéni frissítési csatorna feloldása</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>Alapértelmezés: Arkanista/KVision. Elfogadja a tulajdonos/repót vagy a teljes https:// URL-t a version.json fájlhoz.</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>Megtakarítás</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>Alapértelmezett</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>A csatorna frissítése mentve.</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>Érvénytelen formátum (használja a tulajdonos/repót vagy a https://...).</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>Protokoll és TLS biztonság</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS (SSL/TLS – ajánlott)</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP (titkosítatlan, csak LAN)</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>Hitelesítés és hálózat</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>SHA-256 tanúsítvány: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>Önaláírt tanúsítvány újragenerálása</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>Egyéni tanúsítvány (.crt / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>Egyéni privát kulcs (.key / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>Hagyja üresen az automatikusan generált önaláírt tanúsítvány használatához. A böngészője az első látogatás alkalmával egyszer megkérdezi, hogy bízik-e benne.</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>A TLS / OpenSSL nem érhető el ezen a rendszeren. Váltson HTTP-re, vagy telepítse az OpenSSL-t.</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>URL másolása</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>Másolva!</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>A távirányító csak a KVision főablakában érhető el (a segédablakokban nem).</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>AKTÍV</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>LETILTVA</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>A tanúsítvány sikeresen újragenerálva.</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>Jelszó megjelenítése/elrejtése</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>Alapértelmezés szerint hagyja üresen (Arkanista/KVision)</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>Választható egyéni TLS-tanúsítvány-útvonalak</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Opcionális hardveres (GPU) videodekódolás globális, elrendezésenkénti (Alapértelmezett/GPU/CPU) és kiegészítő ablakvezérlőkkel, megosztott egyidejű GPU-helykorlátokkal, automatikus CPU-visszaállítással, részletes dekódolási jelvényekkel és kétsoros CPU-, GPU- és VRAM-használati diagramokkal (teljes rendszer vs. KVision, Windows megosztott APUMD-vel, APUMD-vel, integrált GPU-19, A5-tel) GPU memória).</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Globális élő közvetítés minőségi kapcsolója (Automatikus / Fő / Sub) az összes Auto módban lévő kamerához.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Beépített HTTPS LAN webes távirányító (alapértelmezés szerint letiltva), külön szakaszokkal a főablak és az egyes kiegészítő ablakok számára, ablakonkénti teljes képernyős és élő rács előnézeti igény szerinti keretrögzítéssel, elrendezésenkénti dekódolási vezérlőkkel, rendszerstatisztikai diagramokkal, átfedő/környezeti menü jelölőnégyzetekkel és konfigurációk exportálásával/importálásával.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Dedikált Dekódolás és minőség és Távirányító lapok a Beállításokban, valamint egy védett egyéni frissítési csatorna opció.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Javítva az asztali felhasználói felület lefagyása/összeomlása nyelvváltoztatáskor, távoli újraindítási egypéldányos ütközés, integrált GPU /proc/&lt;pid&gt;/fdinfo statisztikaolvasás, alapértelmezett NVR elrendezés elnevezése a webpanelen és az Elrendezés és rács eszközök, a Beállítások oldalsáv verziójának burkolása, valamint az ablakméret fennmaradása a teljes képernyőn/maximális átmeneteken.</translation>
+        </message>
+    <message><source>LNG_00950</source><translation>Automatikus VRAM/RAM biztonsági védelem a GPU-helyek kiosztása előtt (NVML, Linux sysf, Windows DXGI és iGPU RAM) – biztonságosan a CPU-n hagyja a fennmaradó kamerákat, ha a memória kifogy, anélkül, hogy lelassítaná a rács betöltését.</translation></message><message><source>LNG_00951</source><translation>Lefagyásmentes élő CPU/GPU elrendezés váltás és automatikus bővítőhely-kiegyenlítés: a szabad slot vagy VRAM-magasság nélküli csempék a CPU-n maradnak újracsatlakozás nélkül, míg a GPU slot korlát megváltoztatása azonnal frissíti a várakozó CPU kamerákat vagy felszabadítja a felesleges GPU adatfolyamokat.</translation></message><message><source>LNG_00952</source><translation>Alacsonyabb GPU-adatfolyamonkénti VRAM-használat (szűkebb hardveres keretsor), automatikus 30 másodperces kiosztás-hiba-megszakító, valamint VRAM-korlátjelző a Beállításokban és a Web Remote Control panelen.</translation></message><message><source>LNG_00953</source><translation>A Linux Keep Awake / Prevent Screen Blanking D-Bus gátlók automatikus újrabeszerzése, ha az asztali képernyővédő vagy az energiagazdálkodási szolgáltatás későn indul a bejelentkezéskor vagy újraindul.</translation></message><message><source>LNG_00955</source><translation>A nézetablak műveletsorának háttér átlátszósága</translation></message><message><source>LNG_00956</source><translation>Szabályozza az egyesített művelet- és hangerősáv átlátszatlanságát élő nézetben és archív nézetablakban (0% = szilárd, 100% = átlátszó).</translation></message><message><source>LNG_00957</source><translation>Teljesítményprofil (gyenge hardver)</translation></message><message><source>LNG_00958</source><translation>Normál (teljes)</translation></message><message><source>LNG_00959</source><translation>Eco (sima)</translation></message><message><source>LNG_00960</source><translation>Ultra-Eco (kulcskeretek)</translation></message><message><source>LNG_00961</source><translation>A CPU/GPU dekódolástól függetlenül működik, és csak a rácscsempékre vonatkozik. A kamera teljes képernyős, 1:1 arányú vagy gyors lejátszási módban történő megnyitása automatikusan visszaállítja a teljes minőséget és a képkockasebességet. Az Eco konfigurálható FPS-sapkát használ, letiltja a simítást, leskálázza a 960 képpontnál szélesebb adatfolyamokat, és kihagyja a B-kockákat (főleg GPU/kompozitor terhelést takarít meg; a B-kockák nélküli CCTV alfolyamok továbbra is dekódolnak minden P-kockát). Az Ultra-Eco csak 4-nél több kamerával rendelkező grideken dekódolja a kulcskockákat (akár 80-90%-kal kevesebb CPU és alacsonyabb VRAM).</translation></message><message><source>LNG_00962</source><translation>Szüneteltetheti a videó dekódolását és megjelenítését, ha az ablak le van állítva</translation></message><message><source>LNG_00963</source><translation>Ablakonként (fő vagy minden segédablak) függetlenül érvényes. Csatlakoztatva tartja az RTSP adatfolyamokat, miközben szünetelteti a videó dekódolását és megjelenítését, amíg az ablak vissza nem áll.</translation></message><message><source>LNG_00964</source><translation>Munkaállomás neve</translation></message><message><source>LNG_00965</source><translation>Megjelenik a webes távirányító fejlécében. Hagyja üresen a számítógép gazdagépnevének (%1) használatához.</translation></message><message><source>LNG_00966</source><translation>IP-hozzáférés vezérlése (engedélyezőlista / tiltólista)</translation></message><message><source>LNG_00967</source><translation>Az engedélyezési szabálynak nem megfelelő kapcsolatok alapértelmezés szerint meg vannak tiltva a TLS kézfogás előtt. A tiltólista mindig elsőbbséget élvez az engedélyezési szabályokkal szemben. Csak az asztali alkalmazásból szerkeszthető.</translation></message><message><source>LNG_00968</source><translation>Privát/helyi hálózatok engedélyezése (LAN, RFC 1918, link-local, ULA)</translation></message><message><source>LNG_00969</source><translation>Mindig a localhost engedélyezése (127.0.0.1 / ::1)</translation></message><message><source>LNG_00970</source><translation>Engedélyezett IP-címek / CIDR / tartományok (soronként egy, # megjegyzés)</translation></message><message><source>LNG_00971</source><translation>Blokkolt IP-címek / CIDR / tartományok (legmagasabb prioritás)</translation></message><message><source>LNG_00972</source><translation>IP-szabályok alkalmazása</translation></message><message><source>LNG_00973</source><translation>IP hozzáférési szabályok érvényesek.</translation></message><message><source>LNG_00974</source><translation>Érvénytelen IP/CIDR bejegyzések: %1</translation></message><message><source>LNG_00975</source><translation>Figyelmeztetés: az engedélyezési lista nyilvános vagy helyettesítő karakteres tartományokat tartalmaz (pl. 0.0.0.0/0). Győződjön meg arról, hogy a HTTPS és az erős jelszó engedélyezve van.</translation></message><message><source>LNG_00976</source><translation>Teszt IP-cím</translation></message><message><source>LNG_00977</source><translation>Engedélyezett (%1)</translation></message><message><source>LNG_00978</source><translation>Letiltva (%1)</translation></message><message><source>LNG_00979</source><translation>Nemrég blokkolt kapcsolatok</translation></message><message><source>LNG_00980</source><translation>+ Engedélyezés</translation></message><message><source>LNG_00981</source><translation>Világos</translation></message><message><source>LNG_00989</source><translation>Grid FPS limit (Eco)</translation></message><message><source>LNG_00990</source><translation>Távoli hozzáférés ellenőrzési naplója</translation></message><message><source>LNG_00991</source><translation>A távoli bejelentkezések, blokkolt kapcsolatok és távoli menüműveletek állandó előzményei (megőrzés: %1 nap). Csak olvasható nézet.</translation></message><message><source>LNG_00996</source><translation>Keresés IP, felhasználó, művelet...</translation></message><message><source>LNG_00997</source><translation>Frissítés</translation></message><message><source>LNG_00998</source><translation>Egyetlen naplóbejegyzés sem felel meg az aktuális szűrőnek.</translation></message><message><source>LNG_00999</source><translation>%1/%2 bejegyzés megjelenítése</translation></message><message><source>LNG_00992</source><translation>Minden</translation></message><message><source>LNG_00993</source><translation>Bejelentkezések</translation></message><message><source>LNG_00994</source><translation>Akciók</translation></message><message><source>LNG_00995</source><translation>Zárolt</translation></message><message><source>LNG_01000</source><translation>Opcionális hardveres (GPU) videodekódolás (alapértelmezés szerint) globális, elrendezésenkénti és kiegészítő ablakbeállításokkal, automatikus VRAM/RAM biztonsági védelemmel, zökkenőmentes élő CPU/GPU váltással, dinamikus slot-kiegyenlítéssel és részletes dekódoló jelvényekkel (a legjobb a dedikált GPU-val rendelkező gyengébb CPU-k esetén).</translation></message><message><source>LNG_01001</source><translation>Beépített HTTPS LAN webes távvezérlő panel (alapértelmezés szerint ki van kapcsolva), ablakonkénti részekkel a fő- és kiegészítő monitorokhoz, élő rács előnézeti igény szerinti képrögzítéssel, élő statisztikai diagramok, megjelenítési és jobb gombos menüváltások, konfigurációk exportálása/importálása, munkaállomás neve, megjegyzett űrlapbeállítások és védett egyéni frissítési csatorna.</translation></message><message><source>LNG_01002</source><translation>Távoli hozzáférés biztonsága: csak asztali alapértelmezett IP/CIDR engedélyezési lista és blokkolási lista (a LAN és a localhost alapértelmezés szerint engedélyezett) élő IP-tesztelővel és a közelmúltban blokkolt listával, valamint a távoli bejelentkezések, blokkolt próbálkozások és műveletek állandó 30 napos auditnaplójával, amely csak olvasható a Beállításokban (a megőrzés csak a KVision.conf-ban szerkeszthető).</translation></message><message><source>LNG_01003</source><translation>Teljesítményprofilok gyengébb hardverekhez (Normál, Eco konfigurálható 5/8/10/12/15 FPS rácssapkával, 960 képpont feletti intelligens lekicsinyítés és letiltott simítás, valamint Ultra-Eco kulcsképkockák csak 4 kamerát meghaladó rácsokhoz), valamint valódi ablakonkénti videodekódolási és renderelési szünet (Wayland minimálisra csökkentve, X111, Wayland).</translation></message><message><source>LNG_01004</source><translation>Egységesített szegmentált műveletsorok élő nézetablakban, archív lejátszás és a rögzítők listája konfigurálható átlátszósággal, újratervezett Elrendezéscsoport-szerkesztő élő felső sáv előnézetével és húzással, dedikált Dekódolás és minőség, valamint Távvezérlő lapok, globális automatikus/fő/aladatfolyam kapcsoló, valamint kétsoros integrált CPU/GPU/VRAM diagramok.</translation></message><message><source>LNG_01005</source><translation>A Linux Keep Awake / Prevent Screen Blanking szolgáltatások automatikus helyreállítása késői indításkor vagy újraindításkor, valamint javítások a nyelvváltás lefagyása/összeomlása esetén, az IP-hozzáférési szabályok fennmaradása, a lejátszás folytatása a minimalizálás megszüntetése után, a távoli újraindítási ütközések, az alapértelmezett NVR-elrendezés elnevezése, a verzió tördelése és az ablakméret fennmaradása.</translation></message></context>
     <context>
         <name>SingleInstanceWarning</name>
         <message>
@@ -4603,7 +6287,83 @@
             <source>LNG_00292</source>
             <translation>Kiemelt cellák egyesítése</translation>
         </message>
-    <message><source>LNG_00817</source><translation>Nincs aktív elrendezés</translation></message><message><source>LNG_00818</source><translation>Globális alapértelmezett</translation></message><message><source>LNG_00819</source><translation>Kiválasztott nézet (#%1)</translation></message><message><source>LNG_00820</source><translation>Kattintson egy nézetablakra a rácson a képarány felülbírálásához</translation></message><message><source>LNG_00821</source><translation>Alapértelmezett</translation></message><message><source>LNG_00822</source><translation>Elrendezés felülírásainak visszaállítása (%1)</translation></message><message><source>LNG_00823</source><translation>A rácsméret módosításainak feloldása</translation></message><message><source>LNG_00824</source><translation>Kiválasztott cella felosztása</translation></message><message><source>LNG_00825</source><translation>Jelöljön ki több szomszédos cellát (Shift + kattintás) az egyesítéshez, vagy kattintson egy egyesített cellára a felosztáshoz.</translation></message><message><source>LNG_00786</source><translation>Kitöltés (kivágás)</translation></message><message><source>LNG_00787</source><translation>Fit (rudak)</translation></message><message><source>LNG_00788</source><translation>Nyújtsd</translation></message><message><source>LNG_00785</source><translation>Videó illeszkedik</translation></message><message><source>LNG_00830</source><translation>Visszaállítja a manuálisan felülírt képarány-beállításokat az aktuális elrendezésben (%1) lévő nézetablakokon? A rögzítőbeállítások kameránkénti beállításai változatlanok maradnak.</translation></message><message><source>LNG_00827</source><translation>Nézetablakok visszaállítása</translation></message></context>
+        <message>
+            <source>LNG_00817</source>
+            <translation>Nincs aktív elrendezés</translation>
+        </message>
+        <message>
+            <source>LNG_00818</source>
+            <translation>Globális alapértelmezett</translation>
+        </message>
+        <message>
+            <source>LNG_00819</source>
+            <translation>Kiválasztott nézet (#%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00820</source>
+            <translation>Kattintson egy nézetablakra a rácson a képarány felülbírálásához</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>Alapértelmezett</translation>
+        </message>
+        <message>
+            <source>LNG_00822</source>
+            <translation>Elrendezés felülírásainak visszaállítása (%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00823</source>
+            <translation>A rácsméret módosításainak feloldása</translation>
+        </message>
+        <message>
+            <source>LNG_00824</source>
+            <translation>Kiválasztott cella felosztása</translation>
+        </message>
+        <message>
+            <source>LNG_00825</source>
+            <translation>Jelöljön ki több szomszédos cellát (Shift + kattintás) az egyesítéshez, vagy kattintson egy egyesített cellára a felosztáshoz.</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Kitöltés (kivágás)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (rudak)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Nyújtsd</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Videó illeszkedik</translation>
+        </message>
+        <message>
+            <source>LNG_00830</source>
+            <translation>Visszaállítja a manuálisan felülírt képarány-beállításokat az aktuális elrendezésben (%1) lévő nézetablakokon? A rögzítőbeállítások kameránkénti beállításai változatlanok maradnak.</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>Nézetablakok visszaállítása</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Alapértelmezett (globális)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>GPU kényszerítése</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>CPU kényszerítése</translation>
+        </message>
+        <message>
+            <source>LNG_00887</source>
+            <translation>Videó dekódolás ehhez az elrendezéshez</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportSettingsDialog</name>
         <message>
@@ -4678,7 +6438,31 @@
             <source>LNG_00058</source>
             <translation>Mentés</translation>
         </message>
-    <message><source>LNG_00584</source><translation>Az FFmpeg paramétereket a „Távoli rögzítő (WAN / NAT)” mód automatikusan kezeli.</translation></message><message><source>LNG_00821</source><translation>Alapértelmezett</translation></message><message><source>LNG_00786</source><translation>Kitöltés (kivágás)</translation></message><message><source>LNG_00787</source><translation>Fit (rudak)</translation></message><message><source>LNG_00788</source><translation>Nyújtsd</translation></message><message><source>LNG_00785</source><translation>Videó illeszkedik</translation></message></context>
+        <message>
+            <source>LNG_00584</source>
+            <translation>Az FFmpeg paramétereket a „Távoli rögzítő (WAN / NAT)” mód automatikusan kezeli.</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>Alapértelmezett</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Kitöltés (kivágás)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (rudak)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Nyújtsd</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Videó illeszkedik</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportsLayout</name>
         <message>
@@ -4782,5 +6566,373 @@
             <source>LNG_00464</source>
             <translation>Biztosan eltávolítja a kamerát ebből a nézetből?</translation>
         </message>
-    <message><source>LNG_00592</source><translation>Nézetablakok egyesítése</translation></message><message><source>LNG_00593</source><translation>Kijelölt egyesítés (%1×%1)</translation></message><message><source>LNG_00594</source><translation>Nézetablakok felosztása (%1×%1)</translation></message><message><source>LNG_00642</source><translation>Kamera hozzáadása</translation></message><message><source>LNG_00655</source><translation>Keresés...</translation></message><message><source>LNG_00674</source><translation>Átnevezés</translation></message><message><source>LNG_00678</source><translation>kamerák</translation></message><message><source>LNG_00813</source><translation>Képarány</translation></message><message><source>LNG_00786</source><translation>Kitöltés (kivágás)</translation></message><message><source>LNG_00787</source><translation>Fit (rudak)</translation></message><message><source>LNG_00788</source><translation>Nyújtsd</translation></message></context>
-<context><name>ReorderableViewRow</name><message><source>LNG_00278</source><translation>Látható</translation></message><message><source>LNG_00631</source><translation>Húzza át az átrendezéshez</translation></message><message><source>LNG_00660</source><translation>Szín</translation></message><message><source>LNG_00661</source><translation>Alapértelmezett</translation></message><message><source>LNG_00662</source><translation>Szokás...</translation></message></context><context><name>RecorderGroupsPanel</name></context><context><name>ViewGroupsPanel</name><message><source>LNG_00601</source><translation>Csoportosítsa az elrendezéseket (egyéni elrendezések, NVR-nézetek, NVR-rácsok), hogy keretezze és címkézze össze őket a felső sávban, és válassza ki a sorrendet húzással.</translation></message><message><source>LNG_00607</source><translation>Minden elrendezés</translation></message><message><source>LNG_00608</source><translation>Még nincsenek konfigurálva elrendezések.</translation></message><message><source>LNG_00609</source><translation>Ehhez a csoporthoz még nincsenek hozzárendelve elrendezések.</translation></message><message><source>LNG_00610</source><translation>Csoport mozgatása feljebb</translation></message><message><source>LNG_00611</source><translation>Csoport mozgatása lefelé</translation></message><message><source>LNG_00612</source><translation>Elrendezés</translation></message><message><source>LNG_00613</source><translation>NVR rács</translation></message><message><source>LNG_00614</source><translation>Csoportokhoz rendelve:</translation></message><message><source>LNG_00615</source><translation>Hozzárendelés csoportokhoz:</translation></message><message><source>LNG_00616</source><translation>A felső sáv megjelenítési sorrendje (a csoportok és a csoportosítatlan elrendezések átrendezéséhez húzással)</translation></message><message><source>LNG_00617</source><translation>Megjelenítés csoportosítatlanként is</translation></message><message><source>LNG_00618</source><translation>Egyetlen elrendezés sem jelenik meg csoportosítatlanként.</translation></message><message><source>LNG_00278</source><translation>Látható</translation></message><message><source>LNG_00602</source><translation>Új csoportnév...</translation></message><message><source>LNG_00603</source><translation>Csoport létrehozása</translation></message><message><source>LNG_00604</source><translation>Csoportosítás nélkül</translation></message><message><source>LNG_00605</source><translation>Csoportbontás feloldása</translation></message><message><source>LNG_00606</source><translation>Eltávolítás a csoportból</translation></message><message><source>LNG_00619</source><translation>NVR nézet</translation></message><message><source>LNG_00620</source><translation>Kattintson ide a csoportelrendezések kibontásához/összecsukásához a fogd és vidd átrendezéshez</translation></message><message><source>LNG_00623</source><translation>Alapértelmezés szerint összecsukva</translation></message><message><source>LNG_00626</source><translation>Biztosan törli a "%1" csoportot? Az elrendezések érintetlenek maradnak.</translation></message><message><source>LNG_00627</source><translation>Fő felső sáv sorrendje (csoportosítatlan nézetek és csoportok – húzással átrendezheti)</translation></message><message><source>LNG_00628</source><translation>Csoportok (függőlegesen húzva átrendezéshez, kibontáshoz a belső elrendezések átrendezéséhez)</translation></message><message><source>LNG_00629</source><translation>Adjon hozzá elválasztót</translation></message><message><source>LNG_00630</source><translation>Sortörés</translation></message><message><source>LNG_00631</source><translation>Húzza át az átrendezéshez</translation></message><message><source>LNG_00639</source><translation>Rejtett elrendezések</translation></message><message><source>LNG_00640</source><translation>Nincsenek rejtett elrendezések.</translation></message></context><context><name>TopBarViewDelegate</name><message><source>LNG_00624</source><translation>Kattintson a csoport összecsukásához</translation></message><message><source>LNG_00633</source><translation>Csoport rögzítése nyitva</translation></message><message><source>LNG_00634</source><translation>Csoport rögzítésének feloldása (alapértelmezés szerint összecsukása)</translation></message><message><source>LNG_00625</source><translation>Kattintson a csoport kibontásához</translation></message></context><context><name>TopBarViewsArea</name></context><context><name>CameraSearchWindow</name><message><source>LNG_00656</source><translation>Keresés a kamerában</translation></message><message><source>LNG_00657</source><translation>Keresés kamera vagy felvevő neve alapján...</translation></message><message><source>LNG_00658</source><translation>Nem található megfelelő kamera</translation></message><message><source>LNG_00659</source><translation>Nincs hozzárendelve egyetlen nézethez sem</translation></message><message><source>LNG_00069</source><translation>Hozzárendelt kamera %1 Ch. %2 a %3 nézetablakhoz</translation></message><message><source>LNG_00068</source><translation>Hozzárendelés aktív nézetablakhoz</translation></message><message><source>LNG_00663</source><translation>Nézetekhez rendelve:</translation></message><message><source>LNG_00469</source><translation>Lejátszás</translation></message><message><source>LNG_00664</source><translation>Hozzárendelés a kiválasztott nézetablakhoz</translation></message><message><source>LNG_00665</source><translation>Kiemelés az elrendezésen</translation></message></context><context><name>CameraRenameWindow</name><message><source>LNG_00004</source><translation>NEM</translation></message><message><source>LNG_00065</source><translation>Változtassa meg a kamera nevét</translation></message><message><source>LNG_00064</source><translation>Csatorna: %1</translation></message><message><source>LNG_00063</source><translation>Eredeti név: %1</translation></message><message><source>LNG_00062</source><translation>Egyik sem</translation></message><message><source>LNG_00061</source><translation>Adja meg az új kamera nevét...</translation></message><message><source>LNG_00060</source><translation>Visszaállítás</translation></message><message><source>LNG_00059</source><translation>Mégse</translation></message><message><source>LNG_00676</source><translation>Erősítse meg</translation></message><message><source>LNG_00677</source><translation>Mégse</translation></message></context><context><name>NvrStatusManager</name><message><source>LNG_00516</source><translation>Szimulált NVR</translation></message><message><source>LNG_00515</source><translation>1. lemez</translation></message><message><source>LNG_00514</source><translation>Kritikus lemezhiba/hiba (szimuláció)</translation></message><message><source>LNG_00513</source><translation>Nincs kapcsolat vagy bejelentkezési hiba (szimuláció)</translation></message><message><source>LNG_00512</source><translation>Nincs kapcsolat vagy bejelentkezési hiba</translation></message><message><source>LNG_00511</source><translation>Hiba az NVR állapotának (SDK) olvasásakor</translation></message><message><source>LNG_00510</source><translation>Magas CPU terhelés (&gt;85%)</translation></message><message><source>LNG_00509</source><translation>Eszköz hardverhiba</translation></message><message><source>LNG_00508</source><translation>%1 lemez</translation></message><message><source>LNG_00507</source><translation>Kritikus lemezhiba/hiba</translation></message><message><source>LNG_00506</source><translation>A lemez formázatlan</translation></message><message><source>LNG_00505</source><translation>Lemez megtelt (felülírás letiltva)</translation></message></context></TS>
+        <message>
+            <source>LNG_00592</source>
+            <translation>Nézetablakok egyesítése</translation>
+        </message>
+        <message>
+            <source>LNG_00593</source>
+            <translation>Kijelölt egyesítés (%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00594</source>
+            <translation>Nézetablakok felosztása (%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00642</source>
+            <translation>Kamera hozzáadása</translation>
+        </message>
+        <message>
+            <source>LNG_00655</source>
+            <translation>Keresés...</translation>
+        </message>
+        <message>
+            <source>LNG_00674</source>
+            <translation>Átnevezés</translation>
+        </message>
+        <message>
+            <source>LNG_00678</source>
+            <translation>kamerák</translation>
+        </message>
+        <message>
+            <source>LNG_00813</source>
+            <translation>Képarány</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Kitöltés (kivágás)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (rudak)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Nyújtsd</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReorderableViewRow</name>
+        <message>
+            <source>LNG_00278</source>
+            <translation>Látható</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>Húzza át az átrendezéshez</translation>
+        </message>
+        <message>
+            <source>LNG_00660</source>
+            <translation>Szín</translation>
+        </message>
+        <message>
+            <source>LNG_00661</source>
+            <translation>Alapértelmezett</translation>
+        </message>
+        <message>
+            <source>LNG_00662</source>
+            <translation>Szokás...</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Alapértelmezett (globális)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>GPU kényszerítése</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>CPU kényszerítése</translation>
+        </message>
+        <message>
+            <source>LNG_00859</source>
+            <translation>Elrendezésenkénti videó dekódolás felülírása (kattintson a ciklushoz: Alapértelmezett / GPU / CPU)</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecorderGroupsPanel</name>
+    </context>
+    <context>
+        <name>ViewGroupsPanel</name>
+        <message>
+            <source>LNG_00601</source>
+            <translation>Csoportosítsa az elrendezéseket (egyéni elrendezések, NVR-nézetek, NVR-rácsok), hogy keretezze és címkézze össze őket a felső sávban, és válassza ki a sorrendet húzással.</translation>
+        </message>
+        <message>
+            <source>LNG_00607</source>
+            <translation>Minden elrendezés</translation>
+        </message>
+        <message>
+            <source>LNG_00608</source>
+            <translation>Még nincsenek konfigurálva elrendezések.</translation>
+        </message>
+        <message>
+            <source>LNG_00609</source>
+            <translation>Ehhez a csoporthoz még nincsenek hozzárendelve elrendezések.</translation>
+        </message>
+        <message>
+            <source>LNG_00610</source>
+            <translation>Csoport mozgatása feljebb</translation>
+        </message>
+        <message>
+            <source>LNG_00611</source>
+            <translation>Csoport mozgatása lefelé</translation>
+        </message>
+        <message>
+            <source>LNG_00612</source>
+            <translation>Elrendezés</translation>
+        </message>
+        <message>
+            <source>LNG_00613</source>
+            <translation>NVR rács</translation>
+        </message>
+        <message>
+            <source>LNG_00614</source>
+            <translation>Csoportokhoz rendelve:</translation>
+        </message>
+        <message>
+            <source>LNG_00615</source>
+            <translation>Hozzárendelés csoportokhoz:</translation>
+        </message>
+        <message>
+            <source>LNG_00616</source>
+            <translation>A felső sáv megjelenítési sorrendje (a csoportok és a csoportosítatlan elrendezések átrendezéséhez húzással)</translation>
+        </message>
+        <message>
+            <source>LNG_00617</source>
+            <translation>Megjelenítés csoportosítatlanként is</translation>
+        </message>
+        <message>
+            <source>LNG_00618</source>
+            <translation>Egyetlen elrendezés sem jelenik meg csoportosítatlanként.</translation>
+        </message>
+        <message>
+            <source>LNG_00278</source>
+            <translation>Látható</translation>
+        </message>
+        <message>
+            <source>LNG_00602</source>
+            <translation>Új csoportnév...</translation>
+        </message>
+        <message>
+            <source>LNG_00603</source>
+            <translation>Csoport létrehozása</translation>
+        </message>
+        <message>
+            <source>LNG_00604</source>
+            <translation>Csoportosítás nélkül</translation>
+        </message>
+        <message>
+            <source>LNG_00605</source>
+            <translation>Csoportbontás feloldása</translation>
+        </message>
+        <message>
+            <source>LNG_00606</source>
+            <translation>Eltávolítás a csoportból</translation>
+        </message>
+        <message>
+            <source>LNG_00619</source>
+            <translation>NVR nézet</translation>
+        </message>
+        <message>
+            <source>LNG_00620</source>
+            <translation>Kattintson ide a csoportelrendezések kibontásához/összecsukásához a fogd és vidd átrendezéshez</translation>
+        </message>
+        <message>
+            <source>LNG_00623</source>
+            <translation>Alapértelmezés szerint összecsukva</translation>
+        </message>
+        <message>
+            <source>LNG_00626</source>
+            <translation>Biztosan törli a "%1" csoportot? Az elrendezések érintetlenek maradnak.</translation>
+        </message>
+        <message>
+            <source>LNG_00627</source>
+            <translation>Fő felső sáv sorrendje (csoportosítatlan nézetek és csoportok – húzással átrendezheti)</translation>
+        </message>
+        <message>
+            <source>LNG_00628</source>
+            <translation>Csoportok (függőlegesen húzva átrendezéshez, kibontáshoz a belső elrendezések átrendezéséhez)</translation>
+        </message>
+        <message>
+            <source>LNG_00629</source>
+            <translation>Adjon hozzá elválasztót</translation>
+        </message>
+        <message>
+            <source>LNG_00630</source>
+            <translation>Sortörés</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>Húzza át az átrendezéshez</translation>
+        </message>
+        <message>
+            <source>LNG_00639</source>
+            <translation>Rejtett elrendezések</translation>
+        </message>
+        <message>
+            <source>LNG_00640</source>
+            <translation>Nincsenek rejtett elrendezések.</translation>
+        </message>
+    <message><source>LNG_00982</source><translation>Felső sáv előnézete és rendelése</translation></message><message><source>LNG_00983</source><translation>Minden elrendezés</translation></message><message><source>LNG_00984</source><translation>Rejtett</translation></message><message><source>LNG_00985</source><translation>Csak csoport</translation></message><message><source>LNG_00986</source><translation>A bárban</translation></message><message><source>LNG_00987</source><translation>Elrendezések ebben a csoportban</translation></message><message><source>LNG_00988</source><translation>Csoporttagság váltása</translation></message></context>
+    <context>
+        <name>TopBarViewDelegate</name>
+        <message>
+            <source>LNG_00624</source>
+            <translation>Kattintson a csoport összecsukásához</translation>
+        </message>
+        <message>
+            <source>LNG_00633</source>
+            <translation>Csoport rögzítése nyitva</translation>
+        </message>
+        <message>
+            <source>LNG_00634</source>
+            <translation>Csoport rögzítésének feloldása (alapértelmezés szerint összecsukása)</translation>
+        </message>
+        <message>
+            <source>LNG_00625</source>
+            <translation>Kattintson a csoport kibontásához</translation>
+        </message>
+    </context>
+    <context>
+        <name>TopBarViewsArea</name>
+    </context>
+    <context>
+        <name>CameraSearchWindow</name>
+        <message>
+            <source>LNG_00656</source>
+            <translation>Keresés a kamerában</translation>
+        </message>
+        <message>
+            <source>LNG_00657</source>
+            <translation>Keresés kamera vagy felvevő neve alapján...</translation>
+        </message>
+        <message>
+            <source>LNG_00658</source>
+            <translation>Nem található megfelelő kamera</translation>
+        </message>
+        <message>
+            <source>LNG_00659</source>
+            <translation>Nincs hozzárendelve egyetlen nézethez sem</translation>
+        </message>
+        <message>
+            <source>LNG_00069</source>
+            <translation>Hozzárendelt kamera %1 Ch. %2 a %3 nézetablakhoz</translation>
+        </message>
+        <message>
+            <source>LNG_00068</source>
+            <translation>Hozzárendelés aktív nézetablakhoz</translation>
+        </message>
+        <message>
+            <source>LNG_00663</source>
+            <translation>Nézetekhez rendelve:</translation>
+        </message>
+        <message>
+            <source>LNG_00469</source>
+            <translation>Lejátszás</translation>
+        </message>
+        <message>
+            <source>LNG_00664</source>
+            <translation>Hozzárendelés a kiválasztott nézetablakhoz</translation>
+        </message>
+        <message>
+            <source>LNG_00665</source>
+            <translation>Kiemelés az elrendezésen</translation>
+        </message>
+    </context>
+    <context>
+        <name>CameraRenameWindow</name>
+        <message>
+            <source>LNG_00004</source>
+            <translation>NEM</translation>
+        </message>
+        <message>
+            <source>LNG_00065</source>
+            <translation>Változtassa meg a kamera nevét</translation>
+        </message>
+        <message>
+            <source>LNG_00064</source>
+            <translation>Csatorna: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00063</source>
+            <translation>Eredeti név: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00062</source>
+            <translation>Egyik sem</translation>
+        </message>
+        <message>
+            <source>LNG_00061</source>
+            <translation>Adja meg az új kamera nevét...</translation>
+        </message>
+        <message>
+            <source>LNG_00060</source>
+            <translation>Visszaállítás</translation>
+        </message>
+        <message>
+            <source>LNG_00059</source>
+            <translation>Mégse</translation>
+        </message>
+        <message>
+            <source>LNG_00676</source>
+            <translation>Erősítse meg</translation>
+        </message>
+        <message>
+            <source>LNG_00677</source>
+            <translation>Mégse</translation>
+        </message>
+    </context>
+    <context>
+        <name>NvrStatusManager</name>
+        <message>
+            <source>LNG_00516</source>
+            <translation>Szimulált NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00515</source>
+            <translation>1. lemez</translation>
+        </message>
+        <message>
+            <source>LNG_00514</source>
+            <translation>Kritikus lemezhiba/hiba (szimuláció)</translation>
+        </message>
+        <message>
+            <source>LNG_00513</source>
+            <translation>Nincs kapcsolat vagy bejelentkezési hiba (szimuláció)</translation>
+        </message>
+        <message>
+            <source>LNG_00512</source>
+            <translation>Nincs kapcsolat vagy bejelentkezési hiba</translation>
+        </message>
+        <message>
+            <source>LNG_00511</source>
+            <translation>Hiba az NVR állapotának (SDK) olvasásakor</translation>
+        </message>
+        <message>
+            <source>LNG_00510</source>
+            <translation>Magas CPU terhelés (&gt;85%)</translation>
+        </message>
+        <message>
+            <source>LNG_00509</source>
+            <translation>Eszköz hardverhiba</translation>
+        </message>
+        <message>
+            <source>LNG_00508</source>
+            <translation>%1 lemez</translation>
+        </message>
+        <message>
+            <source>LNG_00507</source>
+            <translation>Kritikus lemezhiba/hiba</translation>
+        </message>
+        <message>
+            <source>LNG_00506</source>
+            <translation>A lemez formázatlan</translation>
+        </message>
+        <message>
+            <source>LNG_00505</source>
+            <translation>Lemez megtelt (felülírás letiltva)</translation>
+        </message>
+    </context>
+</TS>

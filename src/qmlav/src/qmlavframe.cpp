@@ -108,21 +108,37 @@ QmlAVColorSpace QmlAVVideoFrame::colorSpace() const
     return avFrame()->colorspace;
 }
 
-QmlAVVideoFrame::operator QVideoFrame() const
+QVideoFrame QmlAVVideoFrame::toVideoFrame(int maxWidth) const
 {
     QmlAVVideoBuffer *buffer;
 
-    if (isValid())  {
-        if (isHWDecoded()) {
-            buffer = new QmlAVVideoBuffer_GPU(*this, decoder<QmlAVVideoDecoder>()->hwOutput());
-        } else {
-            buffer = new QmlAVVideoBuffer_CPU(*this);
+    if (isValid()) {
+        const QSize srcSize = size();
+        const bool hwDecoded = isHWDecoded();
+        std::shared_ptr<QmlAVHWOutput> hwOut = hwDecoded ? decoder<QmlAVVideoDecoder>()->hwOutput() : nullptr;
+
+        QSize targetSize;
+        if (!hwOut && maxWidth >= 160 && srcSize.width() > 960 && srcSize.width() > maxWidth) {
+            const int dstW = maxWidth & ~1;
+            const int dstH = qMax(2, (srcSize.height() * dstW / srcSize.width()) & ~1);
+            targetSize = QSize(dstW, dstH);
         }
 
-        return QVideoFrame(buffer, size(), buffer->pixelFormat());
+        if (hwDecoded) {
+            buffer = new QmlAVVideoBuffer_GPU(*this, hwOut, targetSize);
+        } else {
+            buffer = new QmlAVVideoBuffer_CPU(*this, targetSize);
+        }
+
+        return QVideoFrame(buffer, targetSize.isValid() ? targetSize : srcSize, buffer->pixelFormat());
     } else {
         return QVideoFrame();
     }
+}
+
+QmlAVVideoFrame::operator QVideoFrame() const
+{
+    return toVideoFrame(0);
 }
 
 QmlAVAudioFrame::QmlAVAudioFrame(const AVFramePtr &avFrame, const std::shared_ptr<QmlAVMediaContextHolder> &context)

@@ -35,6 +35,7 @@ public:
     int64_t pts() const;
 
 protected:
+    friend class QmlAVPlayer;
     std::shared_ptr<QmlAVMediaContextHolder> context() const { return m_context.lock(); }
 
     QmlAVDecoder *decoder() const {
@@ -69,6 +70,7 @@ public:
     QmlAVPixelFormat swPixelFormat() const;
     QmlAVColorSpace colorSpace() const;
 
+    QVideoFrame toVideoFrame(int maxWidth = 0) const;
     operator QVideoFrame() const;
 };
 

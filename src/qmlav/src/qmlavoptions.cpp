@@ -48,7 +48,10 @@ AVDictionaryPtr QmlAVOptions::toAVDictionary(const QUrl &url) const
     }
 
     for (const auto &[key, value] : asKeyValueRange(effectiveOpts)) {
-        if (key == QLatin1String("demuxer_timeout")) {
+        if (key == QLatin1String("demuxer_timeout") ||
+            key == QLatin1String("hwaccel") ||
+            key == QLatin1String("hwaccel_output") ||
+            key == QLatin1String("hwaccel_priority")) {
             continue;
         }
         const QString valStr = value.toString();
@@ -80,8 +83,15 @@ AVHWDeviceType QmlAVOptions::avHWDeviceType() const
 {
     AVHWDeviceType type = AV_HWDEVICE_TYPE_NONE;
 
-    // TODO: Implement support for "auto" value
     find("hwaccel", [&](std::string value) {
+        if (value == "auto") {
+            type = QmlAVHWDevice::autoType();
+            return;
+        }
+        if (value.empty() || value == "none" || value == "cpu") {
+            type = AV_HWDEVICE_TYPE_NONE;
+            return;
+        }
         type = av_hwdevice_find_type_by_name(value.c_str());
         if (type == AV_HWDEVICE_TYPE_NONE) {
             logWarning() << "Device type \"" << value << "\" is not supported!";
@@ -89,6 +99,17 @@ AVHWDeviceType QmlAVOptions::avHWDeviceType() const
     });
 
     return type;
+}
+
+bool QmlAVOptions::hwAccelPriority() const
+{
+    bool priority = false;
+
+    find("hwaccel_priority", [&](bool value) {
+        priority = value;
+    });
+
+    return priority;
 }
 
 std::shared_ptr<QmlAVHWOutput> QmlAVOptions::hwOutput() const

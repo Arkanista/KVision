@@ -27,7 +27,122 @@
             <source>LNG_00001</source>
             <translation>FECHAR</translation>
         </message>
-    </context>
+        <message>
+            <source>LNG_00889</source>
+            <translation>Decodificação e qualidade</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>Controle remoto</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Máximo de slots de GPU simultâneos</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>Limite rígido de decodificadores de hardware simultâneos em todas as janelas de visualização (mesmo em layouts Force GPU). Aumente este valor (por exemplo, 25) se sua GPU tiver VRAM suficiente.</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>Protocolo e segurança TLS</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS (SSL/TLS – recomendado)</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP (não criptografado, somente LAN)</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>Autenticação e Rede</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>Certificado SHA-256: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>Gerar novamente certificado autoassinado</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>Certificado personalizado (.crt/.pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>Chave privada personalizada (.key/.pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>Deixe em branco para usar o certificado autoassinado gerado automaticamente. Seu navegador pedirá para confiar nele uma vez na primeira visita.</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>TLS/OpenSSL não está disponível neste sistema. Mude para HTTP ou instale OpenSSL.</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>Copiar URL</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>Copiado!</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>O Controle Remoto só está disponível na janela principal do KVision (não nas janelas auxiliares).</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>ATIVO</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>DESABILITADO</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>Certificado regenerado com sucesso.</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>Mostrar/ocultar senha</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>Deixe em branco por padrão (Arkanista/KVision)</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>Caminhos de certificado TLS personalizados opcionais</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>Total</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Decodificação de vídeo de hardware (GPU) opcional com controles globais, por layout (Padrão/GPU/CPU) e de janela auxiliar, limites de slot de GPU simultâneos compartilhados, fallback automático de CPU, emblemas de decodificação detalhados e gráficos de uso de CPU, GPU e VRAM de linha dupla (sistema total vs. KVision) com suporte de GPU integrado (Intel i915/xe, AMD APU, memória de GPU compartilhada do Windows).</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Chave global de qualidade de transmissão ao vivo (Auto/Principal/Sub) para todas as câmeras configuradas no modo Automático.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Controle remoto HTTPS LAN Web integrado (desativado por padrão) com seções separadas para a janela principal e cada janela auxiliar, tela cheia por janela e visualização de grade ao vivo com captura de quadros sob demanda, controles de decodificação por layout, gráficos de estatísticas do sistema, caixas de seleção de sobreposição/menu de contexto e exportação/importação de configuração.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Guias dedicadas de decodificação e qualidade e controle remoto em configurações, além de uma opção de canal de atualização personalizado protegido.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Corrigidos congelamentos/travamentos da interface de usuário da área de trabalho na mudança de idioma, conflito de instância única de reinicialização remota, leitura integrada de estatísticas de GPU /proc/&lt;pid&gt;/fdinfo, nomenclatura de layout NVR padrão no painel da web e ferramentas de layout e grade, ajuste de versão da barra lateral de configurações e persistência de tamanho de janela em transições de tela cheia/maximização.</translation>
+        </message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>
@@ -150,7 +265,15 @@
             <source>LNG_00004</source>
             <translation>NÃO</translation>
         </message>
-    <message><source>LNG_00588</source><translation>Opções de grade de bloqueio</translation></message><message><source>LNG_00589</source><translation>Desbloquear opções de grade</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>Opções de grade de bloqueio</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>Desbloquear opções de grade</translation>
+        </message>
+    </context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -575,7 +698,39 @@
             <source>LNG_00021</source>
             <translation>Baixar</translation>
         </message>
-    <message><source>LNG_00727</source><translation>Exporte canais selecionados para arquivos MP4</translation></message><message><source>LNG_00728</source><translation>Intervalo de tempo de exportação</translation></message><message><source>LNG_00729</source><translation>Duração:</translation></message><message><source>LNG_00730</source><translation>Câmeras e arquivos de saída</translation></message><message><source>LNG_00731</source><translation>Selecionar tudo</translation></message><message><source>LNG_00732</source><translation>Desmarcar</translation></message><message><source>LNG_00733</source><translation>Selecionado: %1 / %2</translation></message><message><source>LNG_00734</source><translation>Selecione pelo menos uma câmera para iniciar o download</translation></message></context>
+        <message>
+            <source>LNG_00727</source>
+            <translation>Exporte canais selecionados para arquivos MP4</translation>
+        </message>
+        <message>
+            <source>LNG_00728</source>
+            <translation>Intervalo de tempo de exportação</translation>
+        </message>
+        <message>
+            <source>LNG_00729</source>
+            <translation>Duração:</translation>
+        </message>
+        <message>
+            <source>LNG_00730</source>
+            <translation>Câmeras e arquivos de saída</translation>
+        </message>
+        <message>
+            <source>LNG_00731</source>
+            <translation>Selecionar tudo</translation>
+        </message>
+        <message>
+            <source>LNG_00732</source>
+            <translation>Desmarcar</translation>
+        </message>
+        <message>
+            <source>LNG_00733</source>
+            <translation>Selecionado: %1 / %2</translation>
+        </message>
+        <message>
+            <source>LNG_00734</source>
+            <translation>Selecione pelo menos uma câmera para iniciar o download</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionDownloader</name>
         <message>
@@ -720,7 +875,15 @@
             <source>LNG_00489</source>
             <translation>A conversão da parte %1 para MP4 falhou: %2</translation>
         </message>
-    <message><source>LNG_00815</source><translation>Baixando e descriptografando o segmento %1/%2...</translation></message><message><source>LNG_00816</source><translation>Não foi possível decodificar o stream criptografado (verifique a chave do stream)</translation></message></context>
+        <message>
+            <source>LNG_00815</source>
+            <translation>Baixando e descriptografando o segmento %1/%2...</translation>
+        </message>
+        <message>
+            <source>LNG_00816</source>
+            <translation>Não foi possível decodificar o stream criptografado (verifique a chave do stream)</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionManager</name>
         <message>
@@ -897,7 +1060,103 @@
             <source>LNG_00058</source>
             <translation>Salvar</translation>
         </message>
-    <message><source>LNG_00644</source><translation>Adicione todos os canais ao layout ativo</translation></message><message><source>LNG_00645</source><translation>Adicione canais selecionados ao layout ativo</translation></message><message><source>LNG_00647</source><translation>Selecione a câmera</translation></message><message><source>LNG_00648</source><translation>Adicionadas %1 câmeras ao layout ativo</translation></message><message><source>LNG_00760</source><translation>Desativar canal (ocultar de Arquivo e Pesquisa)</translation></message><message><source>LNG_00761</source><translation>Ativar canal (mostrar em Arquivo e Pesquisa)</translation></message><message><source>LNG_00762</source><translation>DESABILITADO</translation></message><message><source>LNG_00763</source><translation>Desativar canais selecionados</translation></message><message><source>LNG_00764</source><translation>Habilitar canais selecionados</translation></message><message><source>LNG_00765</source><translation>Mostrar canais desativados</translation></message><message><source>LNG_00766</source><translation>IP: %1 | Porta: %2 | %3/%4 canais ativos</translation></message><message><source>LNG_00767</source><translation>Selecionar/desmarcar todos os canais visíveis</translation></message><message><source>LNG_00774</source><translation>PTZ desativado para este gravador (clique para ativar)</translation></message><message><source>LNG_00775</source><translation>PTZ ativado para esta câmera (clique para desativar)</translation></message><message><source>LNG_00776</source><translation>PTZ desativado para esta câmera (clique para ativar)</translation></message><message><source>LNG_00786</source><translation>Preencher (cortar)</translation></message><message><source>LNG_00787</source><translation>Ajuste (barras)</translation></message><message><source>LNG_00788</source><translation>Esticar</translation></message><message><source>LNG_00801</source><translation>Ajuste do vídeo: Global (clique para alternar)</translation></message><message><source>LNG_00802</source><translation>Ajuste do vídeo: preenchimento (clique para alternar)</translation></message><message><source>LNG_00803</source><translation>Ajuste do vídeo: Ajuste (clique para alternar)</translation></message><message><source>LNG_00804</source><translation>Ajuste do vídeo: Alongamento (clique para pedalar)</translation></message><message><source>LNG_00805</source><translation>Definir ajuste de vídeo para câmeras selecionadas</translation></message><message><source>LNG_00806</source><translation>Global (padrão)</translation></message></context>
+        <message>
+            <source>LNG_00644</source>
+            <translation>Adicione todos os canais ao layout ativo</translation>
+        </message>
+        <message>
+            <source>LNG_00645</source>
+            <translation>Adicione canais selecionados ao layout ativo</translation>
+        </message>
+        <message>
+            <source>LNG_00647</source>
+            <translation>Selecione a câmera</translation>
+        </message>
+        <message>
+            <source>LNG_00648</source>
+            <translation>Adicionadas %1 câmeras ao layout ativo</translation>
+        </message>
+        <message>
+            <source>LNG_00760</source>
+            <translation>Desativar canal (ocultar de Arquivo e Pesquisa)</translation>
+        </message>
+        <message>
+            <source>LNG_00761</source>
+            <translation>Ativar canal (mostrar em Arquivo e Pesquisa)</translation>
+        </message>
+        <message>
+            <source>LNG_00762</source>
+            <translation>DESABILITADO</translation>
+        </message>
+        <message>
+            <source>LNG_00763</source>
+            <translation>Desativar canais selecionados</translation>
+        </message>
+        <message>
+            <source>LNG_00764</source>
+            <translation>Habilitar canais selecionados</translation>
+        </message>
+        <message>
+            <source>LNG_00765</source>
+            <translation>Mostrar canais desativados</translation>
+        </message>
+        <message>
+            <source>LNG_00766</source>
+            <translation>IP: %1 | Porta: %2 | %3/%4 canais ativos</translation>
+        </message>
+        <message>
+            <source>LNG_00767</source>
+            <translation>Selecionar/desmarcar todos os canais visíveis</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>PTZ desativado para este gravador (clique para ativar)</translation>
+        </message>
+        <message>
+            <source>LNG_00775</source>
+            <translation>PTZ ativado para esta câmera (clique para desativar)</translation>
+        </message>
+        <message>
+            <source>LNG_00776</source>
+            <translation>PTZ desativado para esta câmera (clique para ativar)</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Preencher (cortar)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Ajuste (barras)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Esticar</translation>
+        </message>
+        <message>
+            <source>LNG_00801</source>
+            <translation>Ajuste do vídeo: Global (clique para alternar)</translation>
+        </message>
+        <message>
+            <source>LNG_00802</source>
+            <translation>Ajuste do vídeo: preenchimento (clique para alternar)</translation>
+        </message>
+        <message>
+            <source>LNG_00803</source>
+            <translation>Ajuste do vídeo: Ajuste (clique para alternar)</translation>
+        </message>
+        <message>
+            <source>LNG_00804</source>
+            <translation>Ajuste do vídeo: Alongamento (clique para pedalar)</translation>
+        </message>
+        <message>
+            <source>LNG_00805</source>
+            <translation>Definir ajuste de vídeo para câmeras selecionadas</translation>
+        </message>
+        <message>
+            <source>LNG_00806</source>
+            <translation>Global (padrão)</translation>
+        </message>
+    </context>
     <context>
         <name>NvrSettingsPanel</name>
         <message>
@@ -1124,7 +1383,107 @@
             <source>LNG_00534</source>
             <translation>Porta RTSP (554)</translation>
         </message>
-    <message><source>LNG_00569</source><translation>Gravador remoto (WAN / NAT)</translation></message><message><source>LNG_00570</source><translation>Otimiza a transmissão via Internet/NAT: alarga os buffers de análise e limites de tempo do FFmpeg, força o transporte TCP, utiliza o fluxo secundário (Sub) em grelha e muda para o principal (Main) ao ampliar (exceto se Sub for forçado), escalona o arranque das câmaras e ignora portas HTTP inacessíveis.</translation></message><message><source>LNG_00571</source><translation>Testar portas</translation></message><message><source>LNG_00572</source><translation>A testar portas...</translation></message><message><source>LNG_00573</source><translation>Introduza o endereço IP do gravador para testar as portas.</translation></message><message><source>LNG_00574</source><translation>Aberta (%1 ms) — autenticação, estado e arquivo</translation></message><message><source>LNG_00575</source><translation>Inacessível — necessária para autenticação SDK e arquivo</translation></message><message><source>LNG_00576</source><translation>Aberta (%1 ms) — visualização em direto (Live View)</translation></message><message><source>LNG_00577</source><translation>Inacessível — OBRIGATÓRIA para visualização em direto (encaminhe esta porta no router!)</translation></message><message><source>LNG_00578</source><translation>Aberta (%1 ms) — deteção rápida ISAPI</translation></message><message><source>LNG_00579</source><translation>Inacessível — opcional quando a porta SDK está aberta</translation></message><message><source>LNG_00580</source><translation>Câmaras detetadas via SDK, mas a porta RTSP (%1) está inacessível — a visualização em direto requer o encaminhamento da porta RTSP!</translation></message><message><source>LNG_00632</source><translation>Salvar alterações</translation></message><message><source>LNG_00646</source><translation>Miniaturas: %1/%2 (%3%)</translation></message><message><source>LNG_00773</source><translation>PTZ ativado (clique para desativar o PTZ para este gravador)</translation></message><message><source>LNG_00774</source><translation>PTZ desativado para este gravador (clique para ativar)</translation></message><message><source>LNG_00782</source><translation>O layout do NVR já existe</translation></message><message><source>LNG_00783</source><translation>Restaurar layout do NVR</translation></message><message><source>LNG_00784</source><translation>Nenhuma câmera ativa para criar o layout do NVR</translation></message><message><source>LNG_00795</source><translation>Chave de transmissão (opcional)</translation></message><message><source>LNG_00796</source><translation>Código de verificação (se o Stream Encryption estiver ativado)</translation></message><message><source>LNG_00797</source><translation>Código de verificação Hik-Connect com distinção entre maiúsculas e minúsculas para gravadores com criptografia de fluxo habilitada. Deixe em branco para gravadores não criptografados (usa RTSP acelerado por GPU).</translation></message><message><source>LNG_00800</source><translation>Mostrar/ocultar chave do stream</translation></message><message><source>LNG_00807</source><translation>Quando uma chave de transmissão é definida, a visualização ao vivo, a reprodução, as miniaturas e os downloads usam o Hikvision SDK (PlayM4) em vez de RTSP/FFmpeg. O vídeo é descriptografado e decodificado na CPU sem aceleração de hardware da GPU (maior uso da CPU em grades grandes) e os downloads criptografados são recodificados para MP4 instantaneamente. Deixe em branco, a menos que o Stream Encryption esteja ativado no gravador.</translation></message><message><source>LNG_00826</source><translation>Recurso BETA – pode não funcionar conforme o esperado ou nem funcionar.</translation></message></context>
+        <message>
+            <source>LNG_00569</source>
+            <translation>Gravador remoto (WAN / NAT)</translation>
+        </message>
+        <message>
+            <source>LNG_00570</source>
+            <translation>Otimiza a transmissão via Internet/NAT: alarga os buffers de análise e limites de tempo do FFmpeg, força o transporte TCP, utiliza o fluxo secundário (Sub) em grelha e muda para o principal (Main) ao ampliar (exceto se Sub for forçado), escalona o arranque das câmaras e ignora portas HTTP inacessíveis.</translation>
+        </message>
+        <message>
+            <source>LNG_00571</source>
+            <translation>Testar portas</translation>
+        </message>
+        <message>
+            <source>LNG_00572</source>
+            <translation>A testar portas...</translation>
+        </message>
+        <message>
+            <source>LNG_00573</source>
+            <translation>Introduza o endereço IP do gravador para testar as portas.</translation>
+        </message>
+        <message>
+            <source>LNG_00574</source>
+            <translation>Aberta (%1 ms) — autenticação, estado e arquivo</translation>
+        </message>
+        <message>
+            <source>LNG_00575</source>
+            <translation>Inacessível — necessária para autenticação SDK e arquivo</translation>
+        </message>
+        <message>
+            <source>LNG_00576</source>
+            <translation>Aberta (%1 ms) — visualização em direto (Live View)</translation>
+        </message>
+        <message>
+            <source>LNG_00577</source>
+            <translation>Inacessível — OBRIGATÓRIA para visualização em direto (encaminhe esta porta no router!)</translation>
+        </message>
+        <message>
+            <source>LNG_00578</source>
+            <translation>Aberta (%1 ms) — deteção rápida ISAPI</translation>
+        </message>
+        <message>
+            <source>LNG_00579</source>
+            <translation>Inacessível — opcional quando a porta SDK está aberta</translation>
+        </message>
+        <message>
+            <source>LNG_00580</source>
+            <translation>Câmaras detetadas via SDK, mas a porta RTSP (%1) está inacessível — a visualização em direto requer o encaminhamento da porta RTSP!</translation>
+        </message>
+        <message>
+            <source>LNG_00632</source>
+            <translation>Salvar alterações</translation>
+        </message>
+        <message>
+            <source>LNG_00646</source>
+            <translation>Miniaturas: %1/%2 (%3%)</translation>
+        </message>
+        <message>
+            <source>LNG_00773</source>
+            <translation>PTZ ativado (clique para desativar o PTZ para este gravador)</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>PTZ desativado para este gravador (clique para ativar)</translation>
+        </message>
+        <message>
+            <source>LNG_00782</source>
+            <translation>O layout do NVR já existe</translation>
+        </message>
+        <message>
+            <source>LNG_00783</source>
+            <translation>Restaurar layout do NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00784</source>
+            <translation>Nenhuma câmera ativa para criar o layout do NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00795</source>
+            <translation>Chave de transmissão (opcional)</translation>
+        </message>
+        <message>
+            <source>LNG_00796</source>
+            <translation>Código de verificação (se o Stream Encryption estiver ativado)</translation>
+        </message>
+        <message>
+            <source>LNG_00797</source>
+            <translation>Código de verificação Hik-Connect com distinção entre maiúsculas e minúsculas para gravadores com criptografia de fluxo habilitada. Deixe em branco para gravadores não criptografados (usa RTSP acelerado por GPU).</translation>
+        </message>
+        <message>
+            <source>LNG_00800</source>
+            <translation>Mostrar/ocultar chave do stream</translation>
+        </message>
+        <message>
+            <source>LNG_00807</source>
+            <translation>Quando uma chave de transmissão é definida, a visualização ao vivo, a reprodução, as miniaturas e os downloads usam o Hikvision SDK (PlayM4) em vez de RTSP/FFmpeg. O vídeo é descriptografado e decodificado na CPU sem aceleração de hardware da GPU (maior uso da CPU em grades grandes) e os downloads criptografados são recodificados para MP4 instantaneamente. Deixe em branco, a menos que o Stream Encryption esteja ativado no gravador.</translation>
+        </message>
+        <message>
+            <source>LNG_00826</source>
+            <translation>Recurso BETA – pode não funcionar conforme o esperado ou nem funcionar.</translation>
+        </message>
+    </context>
     <context>
         <name>NvrStatusDialog</name>
         <message>
@@ -1957,7 +2316,35 @@
             <source>LNG_00111</source>
             <translation>Abra a pasta de instantâneos</translation>
         </message>
-    <message><source>LNG_00068</source><translation>Atribuir à viewport ativa</translation></message><message><source>LNG_00725</source><translation>É necessário fazer login do SDK no gravador – não é possível carregar informações de gravação.</translation></message><message><source>LNG_00736</source><translation>Ocultar detecção de movimento na linha do tempo</translation></message><message><source>LNG_00737</source><translation>Mostrar detecção de movimento na linha do tempo</translation></message><message><source>LNG_00738</source><translation>Detecção de movimento ativa</translation></message><message><source>LNG_00739</source><translation>Retenção do gravador: %1</translation></message><message><source>LNG_00751</source><translation>Vá para a hora (HH:mm), pressione Enter</translation></message></context>
+        <message>
+            <source>LNG_00068</source>
+            <translation>Atribuir à viewport ativa</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>É necessário fazer login do SDK no gravador – não é possível carregar informações de gravação.</translation>
+        </message>
+        <message>
+            <source>LNG_00736</source>
+            <translation>Ocultar detecção de movimento na linha do tempo</translation>
+        </message>
+        <message>
+            <source>LNG_00737</source>
+            <translation>Mostrar detecção de movimento na linha do tempo</translation>
+        </message>
+        <message>
+            <source>LNG_00738</source>
+            <translation>Detecção de movimento ativa</translation>
+        </message>
+        <message>
+            <source>LNG_00739</source>
+            <translation>Retenção do gravador: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00751</source>
+            <translation>Vá para a hora (HH:mm), pressione Enter</translation>
+        </message>
+    </context>
     <context>
         <name>Player</name>
         <message>
@@ -2144,7 +2531,43 @@
             <source>LNG_00187</source>
             <translation>Fechar visualização de retrocesso</translation>
         </message>
-    <message><source>LNG_00581</source><translation>Porta RTSP (%1) inacessível</translation></message><message><source>LNG_00754</source><translation>Visualização ao vivo pausada (arquivo aberto)</translation></message><message><source>LNG_00771</source><translation>Controle PTZ (as teclas de seta movem a câmera em tela cheia)</translation></message><message><source>LNG_00772</source><translation>Velocidade PTZ (clique: mais rápido, clique com o botão direito: mais lento)</translation></message><message><source>LNG_00100</source><translation>Fechar</translation></message><message><source>LNG_00798</source><translation>Nenhum vídeo descriptografado recebido – verifique a chave do stream</translation></message><message><source>LNG_00799</source><translation>Conectando à transmissão ao vivo...</translation></message><message><source>LNG_00725</source><translation>É necessário fazer login do SDK no gravador – não é possível carregar informações de gravação.</translation></message></context>
+        <message>
+            <source>LNG_00581</source>
+            <translation>Porta RTSP (%1) inacessível</translation>
+        </message>
+        <message>
+            <source>LNG_00754</source>
+            <translation>Visualização ao vivo pausada (arquivo aberto)</translation>
+        </message>
+        <message>
+            <source>LNG_00771</source>
+            <translation>Controle PTZ (as teclas de seta movem a câmera em tela cheia)</translation>
+        </message>
+        <message>
+            <source>LNG_00772</source>
+            <translation>Velocidade PTZ (clique: mais rápido, clique com o botão direito: mais lento)</translation>
+        </message>
+        <message>
+            <source>LNG_00100</source>
+            <translation>Fechar</translation>
+        </message>
+        <message>
+            <source>LNG_00798</source>
+            <translation>Nenhum vídeo descriptografado recebido – verifique a chave do stream</translation>
+        </message>
+        <message>
+            <source>LNG_00799</source>
+            <translation>Conectando à transmissão ao vivo...</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>É necessário fazer login do SDK no gravador – não é possível carregar informações de gravação.</translation>
+        </message>
+        <message>
+            <source>LNG_00888</source>
+            <translation>(Est. texto)</translation>
+        </message>
+    </context>
     <context>
         <name>RootWindow</name>
         <message>
@@ -2427,7 +2850,307 @@
             <source>LNG_00201</source>
             <translation>Carregando nova janela...</translation>
         </message>
-    <message><source>LNG_00588</source><translation>Opções de grade de bloqueio</translation></message><message><source>LNG_00589</source><translation>Desbloquear opções de grade</translation></message><message><source>LNG_00656</source><translation>Pesquisar câmera</translation></message><message><source>LNG_00309</source><translation>Versão disponível: %1</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>Opções de grade de bloqueio</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>Desbloquear opções de grade</translation>
+        </message>
+        <message>
+            <source>LNG_00656</source>
+            <translation>Pesquisar câmera</translation>
+        </message>
+        <message>
+            <source>LNG_00309</source>
+            <translation>Versão disponível: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>Fluxo global de câmeras</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>Automático (por tamanho de grade)</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>Convencional</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>Transmissão secundária</translation>
+        </message>
+        <message>
+            <source>LNG_00878</source>
+            <translation>Layouts</translation>
+        </message>
+        <message>
+            <source>LNG_00879</source>
+            <translation>Programa</translation>
+        </message>
+        <message>
+            <source>LNG_00880</source>
+            <translation>Tela cheia</translation>
+        </message>
+        <message>
+            <source>LNG_00881</source>
+            <translation>Verifique as atualizações</translation>
+        </message>
+        <message>
+            <source>LNG_00882</source>
+            <translation>Reiniciar</translation>
+        </message>
+        <message>
+            <source>LNG_00883</source>
+            <translation>Reiniciar o KVision?</translation>
+        </message>
+        <message>
+            <source>LNG_00884</source>
+            <translation>Conexão perdida</translation>
+        </message>
+        <message>
+            <source>LNG_00885</source>
+            <translation>Atualização disponível: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>Desbloquear canal de atualização personalizado</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>Padrão: Arkanista/KVision. Aceita proprietário/repo ou um URL https:// completo para version.json.</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>Salvar</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>Padrão</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>Atualizar canal salvo.</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>Formato inválido (use proprietário/repo ou https://...).</translation>
+        </message>
+        <message>
+            <source>LNG_00912</source>
+            <translation>Visualização da grade ao vivo</translation>
+        </message>
+        <message>
+            <source>LNG_00913</source>
+            <translation>Fluindo</translation>
+        </message>
+        <message>
+            <source>LNG_00914</source>
+            <translation>Transmissão ativa e fluida</translation>
+        </message>
+        <message>
+            <source>LNG_00915</source>
+            <translation>Conectando…</translation>
+        </message>
+        <message>
+            <source>LNG_00916</source>
+            <translation>Off-line/erro</translation>
+        </message>
+        <message>
+            <source>LNG_00917</source>
+            <translation>Pausado</translation>
+        </message>
+        <message>
+            <source>LNG_00918</source>
+            <translation>Slot vazio</translation>
+        </message>
+        <message>
+            <source>LNG_00926</source>
+            <translation>O vídeo ao vivo é omitido intencionalmente para economizar CPU, GPU e recursos de rede.</translation>
+        </message>
+        <message>
+            <source>LNG_00927</source>
+            <translation>Capture quadros para visualizar</translation>
+        </message>
+        <message>
+            <source>LNG_00928</source>
+            <translation>Capturando...</translation>
+        </message>
+        <message>
+            <source>LNG_00929</source>
+            <translation>Quadros claros</translation>
+        </message>
+        <message>
+            <source>LNG_00299</source>
+            <translation>Ferramentas de layout e grade</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>Verificando atualizações...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>Você está usando a versão mais recente.</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>Não foi possível verificar se há atualizações.</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>Fechar</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>Total</translation>
+        </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Sobreposições de exibição e viewport</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Configuração (Importação/Exportação)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Exportar configuração</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Configuração de importação</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>Reinicie o KVision automaticamente após a importação</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Importar configuração e substituir as configurações atuais?</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Configuração importada.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>Falha na importação da configuração.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>Mostrar barra superior por padrão ao abrir a janela</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Mostrar campos de informações apenas ao passar o mouse</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>Mostrar ícones de controle no canto inferior direito da janela de visualização somente ao passar o mouse</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>Mostrar informações da câmera no canto inferior esquerdo da janela de visualização</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Mostrar o status do canal no canto superior esquerdo da janela de visualização</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Padrão (global)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Forçar GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Forçar CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Mostrar detalhes de decodificação no emblema da janela de visualização</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Máximo de slots de GPU simultâneos</translation>
+        </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Escolha o arquivo...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Nenhum arquivo selecionado</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Habilite a opção ‘Seleção de stream’</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>Permitir alterar as configurações da janela de visualização</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Ative a opção ‘Remover câmera’</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>Permitir troca de locais da viewport</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Habilitar menu de contexto do botão direito</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Configurações do menu de contexto</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Habilitar mesclagem e divisão de viewports</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Ative 'Adicionar câmera' no menu de contexto</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Habilite a opção ‘Renomear’</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Permitir alterar a proporção da janela de visualização</translation>
+        </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Janela auxiliar #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Nenhum layout selecionado</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Permitir decodificação de GPU em janelas auxiliares</translation>
+        </message>
+        <message>
+            <source>LNG_00942</source>
+            <translation>Janela principal</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>Claro</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>Decodificação de vídeo por layout</translation>
+        </message>
+    <message><source>LNG_00954</source><translation>Aplicar a todos os layouts</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -4434,7 +5157,7 @@
             <source>LNG_00537</source>
             <translation>Idioma e localização: suporte multilíngue completo para novas opções de porta.</translation>
         </message>
-            <message>
+        <message>
             <source>LNG_00538</source>
             <translation>Transporte RTSP por NVR: Opção para selecionar o protocolo de transporte RTSP (Auto/TCP/UDP) por gravador para melhor compatibilidade com WAN/NAT.</translation>
         </message>
@@ -4442,7 +5165,968 @@
             <source>LNG_00539</source>
             <translation>Sincronização da interface: A caixa de diálogo de configurações de exibição agora reflete as sobreposições de transporte RTSP específicas do gravador.</translation>
         </message>
-<message><source>LNG_00540</source><translation>URIs internos simplificados: Limpeza dos URIs internos hikvision:// removendo parâmetros desnecessários de porta e credenciais.</translation></message><message><source>LNG_00541</source><translation>Gestão de portas personalizadas: Corrigida a pesquisa de gravações HTTP ISAPI em portas personalizadas.</translation></message><message><source>LNG_00542</source><translation>Migração de URI: Adicionada migração automática na inicialização para limpar URIs hikvision:// antigos, removendo credenciais e portas da interface.</translation></message><message><source>LNG_00543</source><translation>Registos de diagnóstico: Adicionada opção nas configurações para gravar registos de diagnóstico detalhados do FFmpeg e QML em kvision_diagnostic.log.</translation></message><message><source>LNG_00544</source><translation>Correção de transmissão em direto em portas personalizadas: Corrigida a transmissão de vídeo em direto ao usar portas HTTP/RTSP personalizadas, adicionadas atualizações reativas de visualização e codificação de credenciais em URL.</translation></message><message><source>LNG_00545</source><translation>Arquitetura de descoberta ISAPI: Reformulação da descoberta de câmaras para verificar independentemente canais de IP Proxy, analógicos e de transmissão com negociação automática Digest/Basic.</translation></message><message><source>LNG_00546</source><translation>Relatório de memória na consola: Regista a quantidade exata de RAM devolvida ao kernel do sistema após cada libertação periódica de memória.</translation></message><message><source>LNG_00547</source><translation>Reformulação da tradução chinesa (zh_CN): Todas as mensagens da interface em chinês foram reescritas com terminologia profissional de videovigilância (PR #6 por @kunxiang1).</translation></message><message><source>LNG_00548</source><translation>Instalador Ubuntu/Debian e resolução de problemas: Adicionado script de instalação automática (tools/install_ubuntu.sh) e guia RTSP/QtMultimedia nos 22 manuais.</translation></message><message><source>LNG_00549</source><translation>Gerar registos de diagnóstico completos (requer reinício)</translation></message><message><source>LNG_00550</source><translation>Correções de estabilidade e transmissão: Alternância automática para descodificação por software quando a aceleração por hardware falha, correção da mudança de fluxo Auto/Sub para canais hikvision:// sem URL secundário, localização da opção de registos de diagnóstico, preservação de erros críticos QML no stderr e tipagem explícita do deleter AVDictionary em C++17.</translation></message><message><source>LNG_00551</source><translation>Importar/Exportar</translation></message><message><source>LNG_00552</source><translation>Faça backup e transfira seus gravadores, layouts de câmera e configurações de aplicativos perfeitamente entre Linux e Windows.</translation></message><message><source>LNG_00553</source><translation>Exportar configuração</translation></message><message><source>LNG_00554</source><translation>Salve as configurações atuais (gravadores, layouts de câmera, preferências) em um arquivo de configuração compatível com Linux e Windows.</translation></message><message><source>LNG_00555</source><translation>Exportar configurações para arquivo...</translation></message><message><source>LNG_00556</source><translation>Configuração de importação</translation></message><message><source>LNG_00557</source><translation>Carregue as configurações de um arquivo de configuração (.conf/.ini). Os caminhos de gravação de instantâneos e vídeos são automaticamente adaptados ao sistema operacional atual.</translation></message><message><source>LNG_00558</source><translation>Importar configurações do arquivo...</translation></message><message><source>LNG_00559</source><translation>Arquivo de configuração ativa</translation></message><message><source>LNG_00560</source><translation>Abra a pasta de configuração</translation></message><message><source>LNG_00561</source><translation>Configurações exportadas com sucesso para: %1</translation></message><message><source>LNG_00562</source><translation>Configurações importadas com sucesso de: %1</translation></message><message><source>LNG_00563</source><translation>Ocorreu um erro ao ler ou gravar o arquivo de configuração.</translation></message><message><source>LNG_00564</source><translation>Adicionado suporte para construção do aplicativo para Windows de 64 bits (PR #7, @kunxiang1). A nova guia de importação e exportação de configuração transfere arquivos de configuração entre Linux e Windows e ajusta os caminhos automaticamente (.conf / .ini). No Windows, a configuração é armazenada no formato INI (%APPDATA%\KVision\KVision.ini). Corrigida a barra inicial nos caminhos para as pastas de instantâneos e vídeos no Windows.</translation></message><message><source>LNG_00565</source><translation>Correção de transferência e conversão de arquivo: Resolvidas as falhas de conversão de .pspart para .mp4 no Windows incluindo o ffmpeg.exe no pacote, pipeline de conversão em 3 níveis (ffmpeg CLI com AAC, nova tentativa sem áudio -an e remuxer interno libavformat), leitura direta do tamanho NTFS e conclusão limpa antes do tempo limite do SDK.</translation></message><message><source>LNG_00566</source><translation>Correção da abertura de pastas de capturas: Corrigido o botão 'Procurar' no diálogo de captura rápida (SnapshotSavedDialog) e nas janelas de transferência/definições no Windows através de Context.openLocalFolder() com suporte nativo ao explorer.exe.</translation></message><message><source>LNG_00567</source><translation>Ícone do executável Windows e melhorias visuais: Incorporado o ícone multirresolução (kvision.ico) e metadados de versão (kvision.rc) no kvision.exe, e aperfeiçoado o estilo escuro Compact das caixas de seleção CheckBox.</translation></message><message><source>LNG_00568</source><translation>Correção do painel de estatísticas do sistema no Windows: adicionada monitorização nativa de CPU e RAM (Win32), deteção de janelas auxiliares e processos filhos via Toolhelp32, monitorização de GPU e VRAM via nvml.dll e contadores universais Windows PDH (NVIDIA, AMD, Intel) e estabilização da amostragem de rede (Mbps).</translation></message><message><source>LNG_00582</source><translation>Modo «Gravador remoto (WAN / NAT)» e verificador de portas: Adicionado teste integrado de portas TCP (SDK, RTSP, HTTP) e perfil de otimização WAN/NAT por gravador (buffers e tempos limite FFmpeg alargados, transporte TCP automático, fluxo Sub em grelha com mudança para Main ao ampliar, arranque escalonado e reconexão exponencial), além de diagnóstico OSD quando a porta RTSP está inacessível.</translation></message><message><source>LNG_00583</source><translation>Correções na deteção de câmaras e transmissão remota (Issue #9): Corrigida a deteção de canais analógicos (BNC/coaxial) e IP em DVRs híbridos e NVRs com porta HTTP fechada (mapeamento RTSP exato, nomes OSD via SDK e pesquisa de arquivo de recurso via SDK NET_DVR_FindFile_V40), substituição do curl externo por rede nativa Qt, compatibilidade timeout/stimeout entre FFmpeg 4.x e 5.0+, suporte MakeKeyFrameSub e correção da transição automática de Sub para Main.</translation></message><message><source>LNG_00584</source><translation>Os parâmetros do FFmpeg são geridos automaticamente pelo modo «Gravador remoto (WAN / NAT)».</translation></message><message><source>LNG_00587</source><translation>Altura da zona de ativação da barra superior (px)</translation></message><message><source>LNG_00585</source><translation>Quebra dinâmica de vistas em várias linhas na barra superior: A barra superior foi reconstruída para distribuir dinamicamente os botões de vistas e gravadores em várias linhas (layout Flow) consoante a largura da janela, com margem vertical, cantos arredondados uniformes sob a secção de vistas e rastreamento do ponteiro ao nível da janela.</translation></message><message><source>LNG_00586</source><translation>Barras de deslocamento verticais de alto contraste: Adicionada uma barra de deslocamento vertical bem visível à lista de gravadores no diálogo de estado do NVR e corrigido o posicionamento e visibilidade em todos os separadores de definições da barra lateral com contornos nítidos e destaque ciano.</translation></message><message><source>LNG_00590</source><translation>Tempo de persistência da barra superior (ms)</translation></message><message><source>LNG_00591</source><translation>Habilitar mesclagem e divisão de viewports</translation></message><message><source>LNG_00595</source><translation>Expansor de grade da barra superior e ajuste de ocultação automática: Substituído o interruptor de bloqueio de grade por um expansor chevron compacto com dicas de ferramentas de bloqueio/desbloqueio dinâmico, botões de tamanho de grade organizados em uma matriz 3x3 dentro de uma saliência de 4 linhas com o botão de opções na linha 1, botões de visualização predefinidos alinhados à direita e adição de altura da zona de acionamento da barra superior configurável (px) e atraso de persistência (ms, padrão 500 ms) sincronizados ao vivo entre janelas.</translation></message><message><source>LNG_00596</source><translation>Viewports mescladas persistentes e mesclagem/divisão de menu de contexto: intervalos de viewport mesclados preservados (savedColumnSpan/savedRowSpan) ao alternar entre grades maiores e menores (por exemplo, 4x4 -&gt; 2x2 -&gt; 4x4), corrigido um segfault de alocação de redimensionamento em ViewportsLayoutModel, adicionado suporte ergonômico de menu de contexto de clique com o botão direito para mesclagem (2x2 + submenu com visualização de célula ciano ao vivo e borda inteligente ancoragem) e divisão com um clique, além de um botão de alternância de configurações para ativá-lo/desativá-lo.</translation></message><message><source>LNG_00597</source><translation>Contextos de localização e automação de liberação de tags: Translate_ts.py atualizado para colocar automaticamente as chaves de tradução em seus contextos QML exatos, chaves recentes realocadas (LNG_00585 – LNG_00594) em todos os 23 idiomas e fluxos de trabalho de liberação de tags unificados para que versões v* aguardem as compilações do Debian/Ubuntu, AppImage e Windows e publiquem todos os ativos atomicamente.</translation></message><message><source>LNG_00598</source><translation>Correção imediata de persistência de configurações: Resolvida uma condição de corrida entre as configurações de QML (temporizador de 500 ms) e recarregamentos do inspetor de arquivo de configuração que poderia reverter "Desativar animação de zoom da janela de visualização" e outras opções de caixa de seleção de volta ao estado anterior do disco; persistiu todas as caixas de seleção da barra lateral e lockGridSize imediatamente por meio de Context.writeSetting(), restaurou as ligações reativas de CheckBox e liberou as configurações ao encerrar o aplicativo.</translation></message><message><source>LNG_00599</source><translation>Localização russa (PR #10): Adicionado catálogo de tradução de UI em russo (Русский (ИИ)) contribuído no PR #10 por @demon-5656, registrou-o em Context, SideBar e translate_ts.py, e traduziu todas as 30 strings pós-PR mais recentes (LNG_00569 – LNG_00598).</translation></message><message><source>LNG_00600</source><translation>Grupos de layouts</translation></message><message><source>LNG_00621</source><translation>Transparência do fundo da barra superior</translation></message><message><source>LNG_00622</source><translation>0% = fundo opaco, 100% = totalmente transparente</translation></message><message><source>LNG_00635</source><translation>Grupos de visualização e caixas da barra superior recolhíveis: Adicionada uma guia Grupos de layout para agrupar visualizações personalizadas, visualizações NVR e grades NVR em caixas de encaixe emolduradas com um ícone de rede, grupos vazios persistentes até serem excluídos, legendas de visualização ativa em botões de grupo recolhidos, alternadores de pinos da barra de título sincronizados com 'Recolhido por padrão', recolhimento automático ao clicar fora ou sair/recolher a barra superior e separadores de quebra de linha embutidos.</translation></message><message><source>LNG_00636</source><translation>Reordenação de arrastar e soltar sem interrupção de transmissão: Adicionada reordenação de arrastar e soltar ao vivo em predefinições e grupos de layout (sequência mestre da barra superior, ordem de grupo e membros do grupo), além de alternâncias 'Mostrar também como desagrupados', mantendo os fluxos de câmera ao vivo ativos funcionando de forma limpa e sincronizando em janelas auxiliares.</translation></message><message><source>LNG_00637</source><translation>Transparência e configurações da barra superior / UI da lista de câmeras NVR polonês: Adicionado um controle deslizante de transparência de fundo da barra superior ao vivo (0% -100%) sincronizado entre janelas, uma ação direta 'Salvar alterações' na edição NVR sem redescoberta obrigatória, raios de canto unificados em todas as guias Configurações e na janela da lista de câmeras NVR (incluindo botões de bloco e gerador de miniaturas), um ícone de cabeçalho de gravador NVR vetorial e documentação detalhada de grupos de visualização.</translation></message><message><source>LNG_00638</source><translation>Verificação de recursos e estabilidade: expansão/recolhimento de grupo dinâmico auditado, reordenação de visualização e caminhos de edição NVR para garantir pool de jogadores adequado e crescimento zero de memória.</translation></message><message><source>LNG_00641</source><translation>Restauração da visualização de inicialização e correção de visualizações ocultas: sempre restaura a última visualização ativa na inicialização sem substituir a seleção salva, evita estritamente a ativação ou proposta de visualizações ocultas (voltando para a primeira visualização visível ou nenhuma se todas estiverem ocultas) e muda para o controle de versão de patch (v2.7.10).</translation></message><message><source>LNG_00643</source><translation>Ative 'Adicionar câmera' no menu de contexto</translation></message><message><source>LNG_00649</source><translation>Reordenação de arrastar e soltar do gravador NVR, adicionar menu de contexto de câmera e seleção de layout em lote: Adicionada reordenação animada de arrastar e soltar para gravadores NVR em Configurações com espaçamento de separação ao vivo, sincronizado com o submenu 'Adicionar câmera' do botão direito do mouse na janela de visualização. Adicionada seleção múltipla de grade de câmera e adição em lote a layouts ativos com prioridade de slot vazio, geração automática de miniaturas com emblemas de progresso ao vivo, limpeza de exclusão de gravador em cascata e corridas de persistência de configurações de NVR resolvidas e criação de layout duplicado.</translation></message><message><source>LNG_00650</source><translation>Correção de travamento e portabilidade de inicialização de instalação limpa: corrigido um travamento de recursão de sincronização de configuração infinita (SIGSEGV) em novas instalações sem um arquivo de configuração existente, adiando notificações configFileChanged e sinalizadores de migração de formato AV persistentes antes de escrever opções, e removeu a dependência libavdevice não utilizada para que o KVision seja executado de forma limpa em distribuições Linux mínimas e ambientes AppImage sem libjack.</translation></message><message><source>LNG_00651</source><translation>AppImage: Corrigida a autenticação RTSP SHA-256 Digest com Hikvision NVRs (401 não autorizado)</translation></message><message><source>LNG_00652</source><translation>Corrigidas entradas de tradução de espaço reservado ausentes, em idiomas mistos e quebradas em todos os catálogos de 23 idiomas</translation></message><message><source>LNG_00653</source><translation>Interface do usuário</translation></message><message><source>LNG_00654</source><translation>Tamanho da fonte do selo de informações da janela de visualização</translation></message><message><source>LNG_00666</source><translation>Adicionada pesquisa rápida de câmera (Ctrl+F / Ctrl+S) na barra superior e no menu de contexto da janela de visualização, mostrando miniaturas, visualizações atribuídas e ações para destacar no layout, reproduzir em arquivo 1x1 ou atribuir à janela de visualização selecionada.</translation></message><message><source>LNG_00667</source><translation>Adicionado um seletor de cores em Layouts para personalizar a cor dos botões de layout na barra superior, em grupos de layouts e nos resultados de pesquisa de câmeras.</translation></message><message><source>LNG_00668</source><translation>Movemos as configurações do menu de contexto e da interface do usuário para uma subguia dedicada da interface do usuário em Configurações, adicionamos um tamanho de fonte configurável do emblema de informações da viewport (1-72 px) e tamanhos de fonte de rótulo de opção unificados.</translation></message><message><source>LNG_00669</source><translation>Atualizada a barra superior da janela de arquivo para respeitar a transparência do plano de fundo, modernizado o botão + lista de câmeras de arquivo e adicionados ícones a todos os itens do menu de contexto da janela de visualização.</translation></message><message><source>LNG_00670</source><translation>Essas visualizações têm funcionalidade limitada e destinam-se à adição de câmeras arbitrárias diretamente via ONVIF/RTSP ou canais ONVIF/RTSP individuais de outros tipos de gravadores.</translation></message><message><source>LNG_00671</source><translation>Esses layouts são as grades padrão dos gravadores Hikvision NVR.</translation></message><message><source>LNG_00672</source><translation>RECOMENDADO</translation></message><message><source>LNG_00673</source><translation>Estas são visualizações criadas pelo usuário, compostas por câmeras configuradas disponíveis de vários gravadores NVR.</translation></message><message><source>LNG_00675</source><translation>Habilite a opção ‘Renomear’</translation></message><message><source>LNG_00679</source><translation>Renomear câmeras da visualização ao vivo: Adicionada uma opção Renomear ao menu do botão direito da câmera (para câmeras Hikvision) com uma caixa de diálogo pop-up limpa e uma alternância nas configurações do menu de contexto.</translation></message><message><source>LNG_00680</source><translation>Opções de menu desativadas mais claras: menu de clique com o botão direito da janela de visualização aprimorado para que as opções indisponíveis permaneçam claramente legíveis em um tom cinza esmaecido e cores de destaque unificadas ao passar o mouse.</translation></message><message><source>LNG_00681</source><translation>Organização de layouts aprimorada: Grupos de layout movidos para uma subguia em Layouts e colocados Layouts de visualizações NVR (visualizações em grade) na parte superior da página Layouts.</translation></message><message><source>LNG_00682</source><translation>Etiqueta de contagem de câmeras traduzida: localizada a etiqueta de contagem de câmeras no submenu Adicionar câmera em todos os idiomas suportados.</translation></message><message><source>LNG_00683</source><translation>Rodapés de diálogo consistentes e botões adaptativos: Barras de rodapé unificadas e larguras de botões adaptáveis ​​nas caixas de diálogo Renomear câmera, Configurações de viewport, Status do NVR e Instantâneo salvo, adicionou o nome do gravador para Renomear câmera e fez Redefinir visualização antes de confirmar.</translation></message><message><source>LNG_00684</source><translation>Salvamento confiável de configurações: Corrigido um problema em que opções como Desativar completamente o tratamento de áudio e Desativar animação de zoom da janela de visualização podiam ser redefinidas após fechar janelas auxiliares ou atualizar. As configurações alteradas em qualquer janela agora permanecem salvas e sincronizadas.</translation></message><message><source>LNG_00685</source><translation>Estabilidade de geração de miniaturas: corrigida uma falha (especialmente no Windows) ao gerar miniaturas de câmeras enquanto a visualização ao vivo estava sendo executada em segundo plano.</translation></message><message><source>LNG_00686</source><translation>Inicialização limpa do aplicativo: impediu que a janela do painel abrisse vazia na inicialização antes que a janela principal terminasse de carregar após uma falha.</translation></message><message><source>LNG_00687</source><translation>Correção de falha na reprodução de arquivo: Anteriormente, quadros corrompidos ou de tamanho incomum do decodificador NVR podiam transbordar a memória e travar a reprodução de arquivo. Agora as dimensões e tamanhos dos buffers são rigorosamente verificados antes de copiar os quadros.</translation></message><message><source>LNG_00688</source><translation>Sessões de arquivo com várias câmeras: Anteriormente, abrir várias câmeras de arquivo de um gravador ao mesmo tempo poderia duplicar logins ou desconectar outras janelas por erro. Agora, os logins simultâneos compartilham uma sessão de forma limpa e os erros são isolados.</translation></message><message><source>LNG_00689</source><translation>Alterações imediatas de credenciais: Anteriormente, a alteração de um nome de usuário ou senha do gravador continuava reutilizando a sessão antiga armazenada em cache por IP/porta até a reinicialização. Agora as credenciais também são verificadas, portanto as alterações são aplicadas imediatamente.</translation></message><message><source>LNG_00690</source><translation>Verificações de erros de exportação de gravação: Anteriormente, arquivos parciais com mais de 4 KB após um erro de rede/SDK podiam ser marcados como downloads de MP4 bem-sucedidos. Agora os erros removem arquivos incompletos corretamente, aguardam a inicialização do SDK e validam as datas de pesquisa.</translation></message><message><source>LNG_00691</source><translation>Limite de janela no Windows e configurações personalizadas: Anteriormente, o limite de janela auxiliar não funcionava no Windows (/proc era apenas para Linux) e as configurações -c personalizadas eram ignoradas na inicialização. Agora, os bloqueios de plataforma cruzada impõem o limite em todos os lugares e -c é respeitado.</translation></message><message><source>LNG_00692</source><translation>Controles de arquivamento e banner de status mais suaves: Anteriormente, o início rápido do arquivamento multicâmera poderia piscar brevemente em um aviso vermelho sem gravação e o estado de FPS/reprodução apresentava corridas de thread. Agora as atualizações de estado são atômicas e a inicialização da reprodução não pisca mais em vermelho.</translation></message><message><source>LNG_00693</source><translation>Menor uso ocioso da CPU no Live View: Anteriormente, um reprodutor simulado legado oculto marcava 25 Hz em cada bloco da câmera. Agora ele carrega apenas quando ativado explicitamente e interrompe seu cronômetro quando oculto.</translation></message><message><source>LNG_00694</source><translation>Correções Flatpak e RPM Linux: Caminhos de pesquisa de biblioteca corrigidos (INSTALL_RPATH) para Hikvision SDK em pacotes Flatpak e RPM, e FFmpeg 9.1 incluído dentro do Flatpak para reprodução H.265 (HEVC) e autenticação SHA-256 RTSP Digest.</translation></message><message><source>LNG_00695</source><translation>Verifique automaticamente se há atualizações</translation></message><message><source>LNG_00696</source><translation>Verifique se há atualizações</translation></message><message><source>LNG_00697</source><translation>Verificando atualizações...</translation></message><message><source>LNG_00698</source><translation>Você está usando a versão mais recente.</translation></message><message><source>LNG_00699</source><translation>Não foi possível verificar se há atualizações.</translation></message><message><source>LNG_00700</source><translation>Indicador de brilho de atualização pulsante mudo</translation></message><message><source>LNG_00701</source><translation>Configuração de importação — Caminhos de armazenamento</translation></message><message><source>LNG_00702</source><translation>Escolha onde os instantâneos e vídeos exportados devem ser salvos neste computador:</translation></message><message><source>LNG_00703</source><translation>Pasta Instantâneos (imagens):</translation></message><message><source>LNG_00704</source><translation>Pasta de gravações (vídeos):</translation></message><message><source>LNG_00705</source><translation>Navegar...</translation></message><message><source>LNG_00706</source><translation>Mantenha-se atualizado</translation></message><message><source>LNG_00707</source><translation>Padrões do sistema</translation></message><message><source>LNG_00708</source><translation>No arquivo importado:%1 (ajustado para este sistema)</translation></message><message><source>LNG_00709</source><translation>No arquivo importado:%1</translation></message><message><source>LNG_00710</source><translation>Importar</translation></message><message><source>LNG_00711</source><translation>Cancelar</translation></message><message><source>LNG_00712</source><translation>Notificações de atualização aprimoradas: as verificações de atualização agora usam um arquivo de lançamento version.json estático (com substituto de API herdado) e são executadas a cada 12 horas na janela principal, com um brilho verde pulsante no botão Opções e na borda superior, além de configurações para verificar manualmente, alternar verificações automáticas ou silenciar o brilho.</translation></message><message><source>LNG_00713</source><translation>Melhorias visuais na barra superior: o botão Arquivar foi redesenhado com um estilo escuro moderno e um ícone de reprodução de histórico de vídeo, e substituiu o ponto de exclamação no indicador de erro do NVR por um triângulo de aviso SVG plano maior.</translation></message><message><source>LNG_00714</source><translation>Confirmação do caminho de armazenamento na importação de configuração: importar um arquivo de configuração agora abre uma caixa de diálogo modal para confirmar ou escolher pastas de instantâneos e vídeos, detectando automaticamente caminhos incompatíveis de outro sistema operacional, conta de usuário ou unidade ausente.</translation></message><message><source>LNG_00715</source><translation>Limpeza do painel de opções: renomeou o módulo SideBar interno para OptionsPanel, removeu os restos legados da barra lateral e atualizou a dica de ferramenta de opções, mantendo as configurações de usuário existentes totalmente compatíveis.</translation></message><message><source>LNG_00716</source><translation>Marca NixOS / Nix Flakes e KVision VMS: Adicionado suporte verificado de Nix Flakes para NixOS (x86_64-linux) e marca de aplicativo voltada para o usuário atualizada para KVision VMS.</translation></message><message><source>LNG_00717</source><translation>Modo de demonstração isolado (--demo): Inicie o KVision com exemplos de câmeras de internet, layouts pré-configurados, miniaturas e reprodução de arquivos em uma configuração temporária sem alterar suas configurações locais.</translation></message><message><source>LNG_00718</source><translation>Preparação para Flatpak e Flathub: Tempo de execução do KDE atualizado para 5.15-25.08, adicionados metadados AppStream e manifesto Flathub, mudado para fallback-x11 e honrado -DBUILD_TESTING=OFF no CMake.</translation></message><message><source>LNG_00719</source><translation>Consistência do caminho das miniaturas: as janelas auxiliares agora resolvem miniaturas de câmeras do diretório de configuração ativo (-c / --demo) de forma consistente.</translation></message><message><source>LNG_00720</source><translation>Correção de seleção de saída de tela cheia: seleção acidental evitada de múltiplas câmeras ao sair da visualização em tela inteira por meio de clique duplo, enquanto mantém Shift+Click, Shift+Seta e seleção de intervalo de grade funcionando normalmente.</translation></message><message><source>LNG_00721</source><translation>Arrastar e soltar visualização ao vivo: arraste qualquer bloco de câmera para outro slot para trocar de posição ou solte câmeras diretamente das janelas Gravador e Pesquisa de câmera.</translation></message><message><source>LNG_00722</source><translation>Arrastar e soltar arquivo: arraste câmeras da barra lateral de arquivo para qualquer slot de jogador ou arraste entre slots para trocar e reorganizar as visualizações.</translation></message><message><source>LNG_00723</source><translation>Reprodução multicâmera mais suave: adicionar uma nova câmera à grade de reprodução de arquivo não interrompe ou recarrega mais câmeras que já estão em reprodução.</translation></message><message><source>LNG_00724</source><translation>Correção de inicialização de reprodução: Resolvido um problema em que certas gravações de câmeras Hikvision podiam travar ao carregar na janela Archive Playback.</translation></message><message><source>LNG_00726</source><translation>Aviso de erro de login do Clear Archive: quando o login do SDK em um gravador falha ou os detalhes da gravação não podem ser carregados, o player do Archive agora mostra uma mensagem de aviso clara.</translation></message><message><source>LNG_00735</source><translation>Linguagem</translation></message><message><source>LNG_00740</source><translation>Marcadores de linha de tempo de detecção de movimento clássicos: Adicionada uma linha fina amarelo neon acima das barras de gravação em Reprodução de arquivo e Reprodução rápida para todos os modos de gravação Hikvision NVR, com pré-verificação rápida de canal e um botão de alternância de linha de tempo.</translation></message><message><source>LNG_00741</source><translation>Arquivar emblemas da barra lateral: os blocos da câmera agora mostram um emblema de movimento amarelo quando a detecção de movimento clássica está ativa, e os cabeçalhos recolhíveis do gravador exibem um emblema de retenção com a data de gravação mais antiga ao passar o mouse.</translation></message><message><source>LNG_00742</source><translation>Codificação de cores multicâmera e pontos de calendário: as viewports de arquivo carregado usam bordas coloridas de 1 px correspondentes às barras da linha do tempo, o calendário mostra pontos coloridos por câmera para os dias com gravações e o cabeçalho do calendário exibe a idade de retenção de cada câmera.</translation></message><message><source>LNG_00743</source><translation>Caixa de diálogo de download de gravação redesenhada: Janela de exportação reconstruída com seções arredondadas escuras unificadas, predefinições de duração rápida (+15m, +30m, +1h, +2h), um emblema de duração ao vivo, campos de caminho alinhados e botões consistentes.</translation></message><message><source>LNG_00744</source><translation>Carregamento mais rápido da linha do tempo e panorâmica da meia-noite: calendário mensal acelerado e carregamento de segmento (ISAPI dailyDistribution, SDK MRD, pesquisa rápida) e panorâmica fixa de várias câmeras à meia-noite (00:00) com atualizações suaves.</translation></message><message><source>LNG_00745</source><translation>Destaque de fechamento de reprodução rápida: Adicionado um destaque de pílula vermelha de alto contraste ao botão de fechamento de reprodução rápida para que permaneça claramente visível em cenas de vídeo escuras ou claras.</translation></message><message><source>LNG_00746</source><translation>Configurações de idioma proeminentes e substituto em inglês: o seletor de idioma foi movido para sua própria seção de nível superior nas configurações da interface do usuário, melhorou a detecção de idioma do sistema operacional e adicionou um substituto permanente em inglês por chave.</translation></message><message><source>LNG_00747</source><translation>Correção de filmagem recente de reprodução rápida: Ampliou a janela de pesquisa de gravação de reprodução rápida (-6h a +2h) para que os NVRs Hikvision sempre retornem pedaços ativos de gravação contínua de várias horas e alinhem automaticamente a reprodução mesmo quando o relógio do NVR está atrasado em relação ao PC.</translation></message><message><source>LNG_00748</source><translation>Correção de pesquisa de fuso horário local ISAPI: Registros de data e hora de consulta de pesquisa de movimento e gravação ISAPI Hikvision alterados de UTC para a hora do relógio local para corresponder à semântica do NVR em todos os fusos horários.</translation></message><message><source>LNG_00749</source><translation>Compensação automática de desvio do relógio do NVR: detecta automaticamente o deslocamento do relógio de cada gravador (SDK/ISAPI) para que as barras da linha de tempo de gravação e movimento na reprodução rápida e no arquivo se alinhem com a hora atual do PC, enquanto as buscas e downloads de reprodução traduzem os carimbos de data e hora de volta para o relógio do NVR.</translation></message><message><source>LNG_00750</source><translation>Configuração de deslocamento de início de reprodução rápida: A reprodução rápida agora respeita a opção configurada 'Iniciar reprodução em segundos' (fixada na janela da barra de 30 minutos) em vez de usar um deslocamento de 60 segundos codificado.</translation></message><message><source>LNG_00752</source><translation>Pausar a visualização ao vivo de grades grandes enquanto a reprodução de arquivo estiver aberta</translation></message><message><source>LNG_00753</source><translation>Número mínimo de câmeras ativas na grade</translation></message><message><source>LNG_00755</source><translation>Arrastar o playhead da linha do tempo do arquivo e salto de tempo HH:mm: Arraste o playhead vermelho diretamente na linha do tempo do arquivo (com cursor de redimensionamento horizontal e cruzamento à meia-noite) ou insira um tempo HH:mm na barra de ferramentas para pular imediatamente.</translation></message><message><source>LNG_00756</source><translation>Pausar visualização ao vivo para grades grandes durante a reprodução de arquivo: Adicionada uma opção de configurações gerais (com limite de câmera ativa configurável de 1 a 64, padrão 24) que pausa transmissões de câmera ao vivo e mostra uma sobreposição de pausa enquanto a reprodução de arquivo está aberta.</translation></message><message><source>LNG_00757</source><translation>Decodificação de arquivo mais rápida e menor uso de CPU ociosa: conversão de arquivo YV12 para BGRA comutado para libswscale acelerado por SIMD, PlayM4 pré-aquecido durante a inicialização do SDK e pesquisa reduzida de estatísticas do sistema ocioso de 1 s para 10 s.</translation></message><message><source>LNG_00758</source><translation>Proteção de tempo limite de busca inicial do arquivo: Adicionado um temporizador de fallback de 6 segundos para que o alinhamento inicial da reprodução do arquivo não pare quando uma resposta de deslocamento do relógio do NVR for atrasada ou perdida.</translation></message><message><source>LNG_00759</source><translation>Instalador do Windows em chinês simplificado: Adicionado suporte ao idioma chinês simplificado (ChineseSimplified.isl) ao instalador do Windows Inno Setup.</translation></message><message><source>LNG_00768</source><translation>Desativar canais NVR/DVR inativos (nº 18): Adicionados controles de ativação/desativação por canal e em massa na janela Câmeras do gravador. Os canais desativados permanecem ocultos na reprodução de arquivo (ignorando retenção e varreduras de movimento), pesquisa de câmera, geração de miniaturas e grades predefinidas de NVR.</translation></message><message><source>LNG_00769</source><translation>Conversão mais rápida do espaço de cores do arquivo: reconfigure apenas os detalhes do espaço de cores libswscale quando o SwsContext ou as dimensões do vídeo mudarem, em vez de repeti-los em cada quadro.</translation></message><message><source>LNG_00770</source><translation>Desligamento limpo do thread de segundo plano do Hikvision SDK: substituído o thread de inicialização do SDK desanexado por um thread juntável unido em ~HikvisionManager() e hikvisionManager pai para QApplication.</translation></message><message><source>LNG_00777</source><translation>Controle PTZ Pan / Tilt / Zoom (# 19): Adicionado controle Hikvision PTZ completo (8 direções, velocidade 1-7, zoom óptico) com um D-pad responsivo e arrastável na tela (clique duas vezes para redefinir) e parada de movimento à prova de falhas.</translation></message><message><source>LNG_00778</source><translation>Correções de foco e PTZ do teclado: controle o PTZ com as teclas de seta em tela inteira, visualização 1x1 ou sempre que o teclado PTZ estiver aberto (Esc o fecha), use zoom óptico +/- unificado (com reserva para câmeras somente com zoom) e aproveite melhor retenção de foco do teclado.</translation></message><message><source>LNG_00779</source><translation>Detecção automática de PTZ e alternâncias por gravador/por câmera: verifica automaticamente a capacidade de PTZ por porta HTTP e oculta controles em canais não PTZ, com alternâncias rápidas de desativação de PTZ nas configurações do gravador e nas câmeras do gravador, além de blocos de câmera ampliados e proporções de aspecto de ícones fixas.</translation></message><message><source>LNG_00780</source><translation>Modo de demonstração PTZ virtual (--demo): Adicionada simulação virtual interativa de panorâmica, inclinação, diagonal, velocidade e zoom com uma leitura de telemetria ao vivo em 6 canais de demonstração externos.</translation></message><message><source>LNG_00781</source><translation>Botão Fechar PTZ Pad: Adicionado um botão Fechar (x) no canto superior direito do PTZ pad na tela, espelhando a alça de arrastar. Ele interrompe qualquer movimento, oculta o pad e retorna o foco do teclado para a janela de visualização.</translation></message><message><source>LNG_00785</source><translation>Ajuste de vídeo</translation></message><message><source>LNG_00786</source><translation>Preencher (cortar)</translation></message><message><source>LNG_00787</source><translation>Ajuste (barras)</translation></message><message><source>LNG_00788</source><translation>Esticar</translation></message><message><source>LNG_00789</source><translation>Controla como os blocos da câmera ao vivo são dimensionados quando a proporção da câmera difere do bloco. Preencha as bordas das culturas sem distorção; O Fit mostra a imagem inteira com barras pretas; Stretch preenche o ladrilho esticando a imagem.</translation></message><message><source>LNG_00790</source><translation>Estação de câmera</translation></message><message><source>LNG_00791</source><translation>Impedir a suspensão do computador enquanto o KVision estiver aberto</translation></message><message><source>LNG_00792</source><translation>Evitar o apagamento da tela e o protetor de tela enquanto o KVision estiver aberto</translation></message><message><source>LNG_00793</source><translation>Iniciar o KVision em tela cheia quando eu efetuar login</translation></message><message><source>LNG_00794</source><translation>Inicia automaticamente o KVision em modo de tela cheia no login do usuário.</translation></message><message><source>LNG_00808</source><translation>Pasta de download temporário</translation></message><message><source>LNG_00809</source><translation>Padrão (pasta de destino)</translation></message><message><source>LNG_00810</source><translation>Personalizado</translation></message><message><source>LNG_00811</source><translation>Selecione a pasta de download temporária</translation></message><message><source>LNG_00812</source><translation>Armazena arquivos .pspart intermediários durante o download (incluindo descriptografia instantânea). Escolha um SSD/NVMe local rápido ao exportar para unidades USB, compartilhamentos de rede ou pastas sincronizadas na nuvem.</translation></message><message><source>LNG_00814</source><translation>Permitir alterar a proporção da janela de visualização</translation></message><message><source>LNG_00827</source><translation>Redefinir janelas de visualização</translation></message><message><source>LNG_00828</source><translation>Redefinir as configurações de proporção substituídas manualmente em todas as viewports em todos os layouts (%1)? As configurações por câmera nas opções do gravador permanecerão inalteradas.</translation></message><message><source>LNG_00829</source><translation>Atualmente, nenhuma janela de visualização possui uma substituição manual da proporção de aspecto.</translation></message><message><source>LNG_00831</source><translation>Controles de ajuste/proporção de vídeo (Manter proporção de aspecto, Preencher/Cortar, Esticar) globalmente, por câmera (com seleção em massa) e por janela de visualização através do menu do botão direito e Ferramentas de Layout e Grade, além de uma ação Redefinir janelas de visualização protegida por confirmação</translation></message><message><source>LNG_00832</source><translation>Opções Manter o sistema ativo e Evitar tela em branco nas Configurações gerais (ativadas por padrão, Windows e Linux/Flatpak), além de inicialização automática no login e inicialização no modo de tela cheia</translation></message><message><source>LNG_00833</source><translation>Suporte a fluxo Hikvision criptografado (BETA) por meio da chave de criptografia de fluxo (streamKey) nas configurações do gravador para visualização ao vivo, reprodução de arquivo, miniaturas de câmeras e downloads de gravação MP4 descriptografados em tempo real (os gravadores não criptografados permanecem inalterados)</translation></message><message><source>LNG_00834</source><translation>Opção de pasta temporária personalizada (padrão/personalizada) para downloads de gravação com fallback automático, além de uma ação de restauração de visualização do NVR com um clique nas configurações do gravador</translation></message><message><source>LNG_00835</source><translation>Janela redesenhada de ferramentas de layout e grade com dimensionamento/rolagem adequados, emblema de layout ativo, divisão de célula selecionada e suporte para janela auxiliar; Esc para fechar em Configurações, Câmeras do Gravador e Ferramentas de Layout e Grade; ícones de ação coloridos e oscilação fixa do bloco da câmera</translation></message><message><source>LNG_00836</source><translation>Bibliotecas Hikvision SDK OpenSSL 1.1 isoladas em um diretório privado hik-openssl/ no Linux para evitar conflitos de TLS, decodificação de miniaturas RTSP aprimorada com substituto automático de substream e visibilidade fixa do layout NVR no filtro Sem grupo e indexação SDK de &gt;256 canais</translation></message></context>
+        <message>
+            <source>LNG_00540</source>
+            <translation>URIs internos simplificados: Limpeza dos URIs internos hikvision:// removendo parâmetros desnecessários de porta e credenciais.</translation>
+        </message>
+        <message>
+            <source>LNG_00541</source>
+            <translation>Gestão de portas personalizadas: Corrigida a pesquisa de gravações HTTP ISAPI em portas personalizadas.</translation>
+        </message>
+        <message>
+            <source>LNG_00542</source>
+            <translation>Migração de URI: Adicionada migração automática na inicialização para limpar URIs hikvision:// antigos, removendo credenciais e portas da interface.</translation>
+        </message>
+        <message>
+            <source>LNG_00543</source>
+            <translation>Registos de diagnóstico: Adicionada opção nas configurações para gravar registos de diagnóstico detalhados do FFmpeg e QML em kvision_diagnostic.log.</translation>
+        </message>
+        <message>
+            <source>LNG_00544</source>
+            <translation>Correção de transmissão em direto em portas personalizadas: Corrigida a transmissão de vídeo em direto ao usar portas HTTP/RTSP personalizadas, adicionadas atualizações reativas de visualização e codificação de credenciais em URL.</translation>
+        </message>
+        <message>
+            <source>LNG_00545</source>
+            <translation>Arquitetura de descoberta ISAPI: Reformulação da descoberta de câmaras para verificar independentemente canais de IP Proxy, analógicos e de transmissão com negociação automática Digest/Basic.</translation>
+        </message>
+        <message>
+            <source>LNG_00546</source>
+            <translation>Relatório de memória na consola: Regista a quantidade exata de RAM devolvida ao kernel do sistema após cada libertação periódica de memória.</translation>
+        </message>
+        <message>
+            <source>LNG_00547</source>
+            <translation>Reformulação da tradução chinesa (zh_CN): Todas as mensagens da interface em chinês foram reescritas com terminologia profissional de videovigilância (PR #6 por @kunxiang1).</translation>
+        </message>
+        <message>
+            <source>LNG_00548</source>
+            <translation>Instalador Ubuntu/Debian e resolução de problemas: Adicionado script de instalação automática (tools/install_ubuntu.sh) e guia RTSP/QtMultimedia nos 22 manuais.</translation>
+        </message>
+        <message>
+            <source>LNG_00549</source>
+            <translation>Gerar registos de diagnóstico completos (requer reinício)</translation>
+        </message>
+        <message>
+            <source>LNG_00550</source>
+            <translation>Correções de estabilidade e transmissão: Alternância automática para descodificação por software quando a aceleração por hardware falha, correção da mudança de fluxo Auto/Sub para canais hikvision:// sem URL secundário, localização da opção de registos de diagnóstico, preservação de erros críticos QML no stderr e tipagem explícita do deleter AVDictionary em C++17.</translation>
+        </message>
+        <message>
+            <source>LNG_00551</source>
+            <translation>Importar/Exportar</translation>
+        </message>
+        <message>
+            <source>LNG_00552</source>
+            <translation>Faça backup e transfira seus gravadores, layouts de câmera e configurações de aplicativos perfeitamente entre Linux e Windows.</translation>
+        </message>
+        <message>
+            <source>LNG_00553</source>
+            <translation>Exportar configuração</translation>
+        </message>
+        <message>
+            <source>LNG_00554</source>
+            <translation>Salve as configurações atuais (gravadores, layouts de câmera, preferências) em um arquivo de configuração compatível com Linux e Windows.</translation>
+        </message>
+        <message>
+            <source>LNG_00555</source>
+            <translation>Exportar configurações para arquivo...</translation>
+        </message>
+        <message>
+            <source>LNG_00556</source>
+            <translation>Configuração de importação</translation>
+        </message>
+        <message>
+            <source>LNG_00557</source>
+            <translation>Carregue as configurações de um arquivo de configuração (.conf/.ini). Os caminhos de gravação de instantâneos e vídeos são automaticamente adaptados ao sistema operacional atual.</translation>
+        </message>
+        <message>
+            <source>LNG_00558</source>
+            <translation>Importar configurações do arquivo...</translation>
+        </message>
+        <message>
+            <source>LNG_00559</source>
+            <translation>Arquivo de configuração ativa</translation>
+        </message>
+        <message>
+            <source>LNG_00560</source>
+            <translation>Abra a pasta de configuração</translation>
+        </message>
+        <message>
+            <source>LNG_00561</source>
+            <translation>Configurações exportadas com sucesso para: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00562</source>
+            <translation>Configurações importadas com sucesso de: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00563</source>
+            <translation>Ocorreu um erro ao ler ou gravar o arquivo de configuração.</translation>
+        </message>
+        <message>
+            <source>LNG_00564</source>
+            <translation>Adicionado suporte para construção do aplicativo para Windows de 64 bits (PR #7, @kunxiang1). A nova guia de importação e exportação de configuração transfere arquivos de configuração entre Linux e Windows e ajusta os caminhos automaticamente (.conf / .ini). No Windows, a configuração é armazenada no formato INI (%APPDATA%\KVision\KVision.ini). Corrigida a barra inicial nos caminhos para as pastas de instantâneos e vídeos no Windows.</translation>
+        </message>
+        <message>
+            <source>LNG_00565</source>
+            <translation>Correção de transferência e conversão de arquivo: Resolvidas as falhas de conversão de .pspart para .mp4 no Windows incluindo o ffmpeg.exe no pacote, pipeline de conversão em 3 níveis (ffmpeg CLI com AAC, nova tentativa sem áudio -an e remuxer interno libavformat), leitura direta do tamanho NTFS e conclusão limpa antes do tempo limite do SDK.</translation>
+        </message>
+        <message>
+            <source>LNG_00566</source>
+            <translation>Correção da abertura de pastas de capturas: Corrigido o botão 'Procurar' no diálogo de captura rápida (SnapshotSavedDialog) e nas janelas de transferência/definições no Windows através de Context.openLocalFolder() com suporte nativo ao explorer.exe.</translation>
+        </message>
+        <message>
+            <source>LNG_00567</source>
+            <translation>Ícone do executável Windows e melhorias visuais: Incorporado o ícone multirresolução (kvision.ico) e metadados de versão (kvision.rc) no kvision.exe, e aperfeiçoado o estilo escuro Compact das caixas de seleção CheckBox.</translation>
+        </message>
+        <message>
+            <source>LNG_00568</source>
+            <translation>Correção do painel de estatísticas do sistema no Windows: adicionada monitorização nativa de CPU e RAM (Win32), deteção de janelas auxiliares e processos filhos via Toolhelp32, monitorização de GPU e VRAM via nvml.dll e contadores universais Windows PDH (NVIDIA, AMD, Intel) e estabilização da amostragem de rede (Mbps).</translation>
+        </message>
+        <message>
+            <source>LNG_00582</source>
+            <translation>Modo «Gravador remoto (WAN / NAT)» e verificador de portas: Adicionado teste integrado de portas TCP (SDK, RTSP, HTTP) e perfil de otimização WAN/NAT por gravador (buffers e tempos limite FFmpeg alargados, transporte TCP automático, fluxo Sub em grelha com mudança para Main ao ampliar, arranque escalonado e reconexão exponencial), além de diagnóstico OSD quando a porta RTSP está inacessível.</translation>
+        </message>
+        <message>
+            <source>LNG_00583</source>
+            <translation>Correções na deteção de câmaras e transmissão remota (Issue #9): Corrigida a deteção de canais analógicos (BNC/coaxial) e IP em DVRs híbridos e NVRs com porta HTTP fechada (mapeamento RTSP exato, nomes OSD via SDK e pesquisa de arquivo de recurso via SDK NET_DVR_FindFile_V40), substituição do curl externo por rede nativa Qt, compatibilidade timeout/stimeout entre FFmpeg 4.x e 5.0+, suporte MakeKeyFrameSub e correção da transição automática de Sub para Main.</translation>
+        </message>
+        <message>
+            <source>LNG_00584</source>
+            <translation>Os parâmetros do FFmpeg são geridos automaticamente pelo modo «Gravador remoto (WAN / NAT)».</translation>
+        </message>
+        <message>
+            <source>LNG_00587</source>
+            <translation>Altura da zona de ativação da barra superior (px)</translation>
+        </message>
+        <message>
+            <source>LNG_00585</source>
+            <translation>Quebra dinâmica de vistas em várias linhas na barra superior: A barra superior foi reconstruída para distribuir dinamicamente os botões de vistas e gravadores em várias linhas (layout Flow) consoante a largura da janela, com margem vertical, cantos arredondados uniformes sob a secção de vistas e rastreamento do ponteiro ao nível da janela.</translation>
+        </message>
+        <message>
+            <source>LNG_00586</source>
+            <translation>Barras de deslocamento verticais de alto contraste: Adicionada uma barra de deslocamento vertical bem visível à lista de gravadores no diálogo de estado do NVR e corrigido o posicionamento e visibilidade em todos os separadores de definições da barra lateral com contornos nítidos e destaque ciano.</translation>
+        </message>
+        <message>
+            <source>LNG_00590</source>
+            <translation>Tempo de persistência da barra superior (ms)</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Habilitar mesclagem e divisão de viewports</translation>
+        </message>
+        <message>
+            <source>LNG_00595</source>
+            <translation>Expansor de grade da barra superior e ajuste de ocultação automática: Substituído o interruptor de bloqueio de grade por um expansor chevron compacto com dicas de ferramentas de bloqueio/desbloqueio dinâmico, botões de tamanho de grade organizados em uma matriz 3x3 dentro de uma saliência de 4 linhas com o botão de opções na linha 1, botões de visualização predefinidos alinhados à direita e adição de altura da zona de acionamento da barra superior configurável (px) e atraso de persistência (ms, padrão 500 ms) sincronizados ao vivo entre janelas.</translation>
+        </message>
+        <message>
+            <source>LNG_00596</source>
+            <translation>Viewports mescladas persistentes e mesclagem/divisão de menu de contexto: intervalos de viewport mesclados preservados (savedColumnSpan/savedRowSpan) ao alternar entre grades maiores e menores (por exemplo, 4x4 -&gt; 2x2 -&gt; 4x4), corrigido um segfault de alocação de redimensionamento em ViewportsLayoutModel, adicionado suporte ergonômico de menu de contexto de clique com o botão direito para mesclagem (2x2 + submenu com visualização de célula ciano ao vivo e borda inteligente ancoragem) e divisão com um clique, além de um botão de alternância de configurações para ativá-lo/desativá-lo.</translation>
+        </message>
+        <message>
+            <source>LNG_00597</source>
+            <translation>Contextos de localização e automação de liberação de tags: Translate_ts.py atualizado para colocar automaticamente as chaves de tradução em seus contextos QML exatos, chaves recentes realocadas (LNG_00585 – LNG_00594) em todos os 23 idiomas e fluxos de trabalho de liberação de tags unificados para que versões v* aguardem as compilações do Debian/Ubuntu, AppImage e Windows e publiquem todos os ativos atomicamente.</translation>
+        </message>
+        <message>
+            <source>LNG_00598</source>
+            <translation>Correção imediata de persistência de configurações: Resolvida uma condição de corrida entre as configurações de QML (temporizador de 500 ms) e recarregamentos do inspetor de arquivo de configuração que poderia reverter "Desativar animação de zoom da janela de visualização" e outras opções de caixa de seleção de volta ao estado anterior do disco; persistiu todas as caixas de seleção da barra lateral e lockGridSize imediatamente por meio de Context.writeSetting(), restaurou as ligações reativas de CheckBox e liberou as configurações ao encerrar o aplicativo.</translation>
+        </message>
+        <message>
+            <source>LNG_00599</source>
+            <translation>Localização russa (PR #10): Adicionado catálogo de tradução de UI em russo (Русский (ИИ)) contribuído no PR #10 por @demon-5656, registrou-o em Context, SideBar e translate_ts.py, e traduziu todas as 30 strings pós-PR mais recentes (LNG_00569 – LNG_00598).</translation>
+        </message>
+        <message>
+            <source>LNG_00600</source>
+            <translation>Grupos de layouts</translation>
+        </message>
+        <message>
+            <source>LNG_00621</source>
+            <translation>Transparência do fundo da barra superior</translation>
+        </message>
+        <message>
+            <source>LNG_00622</source>
+            <translation>0% = fundo opaco, 100% = totalmente transparente</translation>
+        </message>
+        <message>
+            <source>LNG_00635</source>
+            <translation>Grupos de visualização e caixas da barra superior recolhíveis: Adicionada uma guia Grupos de layout para agrupar visualizações personalizadas, visualizações NVR e grades NVR em caixas de encaixe emolduradas com um ícone de rede, grupos vazios persistentes até serem excluídos, legendas de visualização ativa em botões de grupo recolhidos, alternadores de pinos da barra de título sincronizados com 'Recolhido por padrão', recolhimento automático ao clicar fora ou sair/recolher a barra superior e separadores de quebra de linha embutidos.</translation>
+        </message>
+        <message>
+            <source>LNG_00636</source>
+            <translation>Reordenação de arrastar e soltar sem interrupção de transmissão: Adicionada reordenação de arrastar e soltar ao vivo em predefinições e grupos de layout (sequência mestre da barra superior, ordem de grupo e membros do grupo), além de alternâncias 'Mostrar também como desagrupados', mantendo os fluxos de câmera ao vivo ativos funcionando de forma limpa e sincronizando em janelas auxiliares.</translation>
+        </message>
+        <message>
+            <source>LNG_00637</source>
+            <translation>Transparência e configurações da barra superior / UI da lista de câmeras NVR polonês: Adicionado um controle deslizante de transparência de fundo da barra superior ao vivo (0% -100%) sincronizado entre janelas, uma ação direta 'Salvar alterações' na edição NVR sem redescoberta obrigatória, raios de canto unificados em todas as guias Configurações e na janela da lista de câmeras NVR (incluindo botões de bloco e gerador de miniaturas), um ícone de cabeçalho de gravador NVR vetorial e documentação detalhada de grupos de visualização.</translation>
+        </message>
+        <message>
+            <source>LNG_00638</source>
+            <translation>Verificação de recursos e estabilidade: expansão/recolhimento de grupo dinâmico auditado, reordenação de visualização e caminhos de edição NVR para garantir pool de jogadores adequado e crescimento zero de memória.</translation>
+        </message>
+        <message>
+            <source>LNG_00641</source>
+            <translation>Restauração da visualização de inicialização e correção de visualizações ocultas: sempre restaura a última visualização ativa na inicialização sem substituir a seleção salva, evita estritamente a ativação ou proposta de visualizações ocultas (voltando para a primeira visualização visível ou nenhuma se todas estiverem ocultas) e muda para o controle de versão de patch (v2.7.10).</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Ative 'Adicionar câmera' no menu de contexto</translation>
+        </message>
+        <message>
+            <source>LNG_00649</source>
+            <translation>Reordenação de arrastar e soltar do gravador NVR, adicionar menu de contexto de câmera e seleção de layout em lote: Adicionada reordenação animada de arrastar e soltar para gravadores NVR em Configurações com espaçamento de separação ao vivo, sincronizado com o submenu 'Adicionar câmera' do botão direito do mouse na janela de visualização. Adicionada seleção múltipla de grade de câmera e adição em lote a layouts ativos com prioridade de slot vazio, geração automática de miniaturas com emblemas de progresso ao vivo, limpeza de exclusão de gravador em cascata e corridas de persistência de configurações de NVR resolvidas e criação de layout duplicado.</translation>
+        </message>
+        <message>
+            <source>LNG_00650</source>
+            <translation>Correção de travamento e portabilidade de inicialização de instalação limpa: corrigido um travamento de recursão de sincronização de configuração infinita (SIGSEGV) em novas instalações sem um arquivo de configuração existente, adiando notificações configFileChanged e sinalizadores de migração de formato AV persistentes antes de escrever opções, e removeu a dependência libavdevice não utilizada para que o KVision seja executado de forma limpa em distribuições Linux mínimas e ambientes AppImage sem libjack.</translation>
+        </message>
+        <message>
+            <source>LNG_00651</source>
+            <translation>AppImage: Corrigida a autenticação RTSP SHA-256 Digest com Hikvision NVRs (401 não autorizado)</translation>
+        </message>
+        <message>
+            <source>LNG_00652</source>
+            <translation>Corrigidas entradas de tradução de espaço reservado ausentes, em idiomas mistos e quebradas em todos os catálogos de 23 idiomas</translation>
+        </message>
+        <message>
+            <source>LNG_00653</source>
+            <translation>Interface do usuário</translation>
+        </message>
+        <message>
+            <source>LNG_00654</source>
+            <translation>Tamanho da fonte do selo de informações da janela de visualização</translation>
+        </message>
+        <message>
+            <source>LNG_00666</source>
+            <translation>Adicionada pesquisa rápida de câmera (Ctrl+F / Ctrl+S) na barra superior e no menu de contexto da janela de visualização, mostrando miniaturas, visualizações atribuídas e ações para destacar no layout, reproduzir em arquivo 1x1 ou atribuir à janela de visualização selecionada.</translation>
+        </message>
+        <message>
+            <source>LNG_00667</source>
+            <translation>Adicionado um seletor de cores em Layouts para personalizar a cor dos botões de layout na barra superior, em grupos de layouts e nos resultados de pesquisa de câmeras.</translation>
+        </message>
+        <message>
+            <source>LNG_00668</source>
+            <translation>Movemos as configurações do menu de contexto e da interface do usuário para uma subguia dedicada da interface do usuário em Configurações, adicionamos um tamanho de fonte configurável do emblema de informações da viewport (1-72 px) e tamanhos de fonte de rótulo de opção unificados.</translation>
+        </message>
+        <message>
+            <source>LNG_00669</source>
+            <translation>Atualizada a barra superior da janela de arquivo para respeitar a transparência do plano de fundo, modernizado o botão + lista de câmeras de arquivo e adicionados ícones a todos os itens do menu de contexto da janela de visualização.</translation>
+        </message>
+        <message>
+            <source>LNG_00670</source>
+            <translation>Essas visualizações têm funcionalidade limitada e destinam-se à adição de câmeras arbitrárias diretamente via ONVIF/RTSP ou canais ONVIF/RTSP individuais de outros tipos de gravadores.</translation>
+        </message>
+        <message>
+            <source>LNG_00671</source>
+            <translation>Esses layouts são as grades padrão dos gravadores Hikvision NVR.</translation>
+        </message>
+        <message>
+            <source>LNG_00672</source>
+            <translation>RECOMENDADO</translation>
+        </message>
+        <message>
+            <source>LNG_00673</source>
+            <translation>Estas são visualizações criadas pelo usuário, compostas por câmeras configuradas disponíveis de vários gravadores NVR.</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Habilite a opção ‘Renomear’</translation>
+        </message>
+        <message>
+            <source>LNG_00679</source>
+            <translation>Renomear câmeras da visualização ao vivo: Adicionada uma opção Renomear ao menu do botão direito da câmera (para câmeras Hikvision) com uma caixa de diálogo pop-up limpa e uma alternância nas configurações do menu de contexto.</translation>
+        </message>
+        <message>
+            <source>LNG_00680</source>
+            <translation>Opções de menu desativadas mais claras: menu de clique com o botão direito da janela de visualização aprimorado para que as opções indisponíveis permaneçam claramente legíveis em um tom cinza esmaecido e cores de destaque unificadas ao passar o mouse.</translation>
+        </message>
+        <message>
+            <source>LNG_00681</source>
+            <translation>Organização de layouts aprimorada: Grupos de layout movidos para uma subguia em Layouts e colocados Layouts de visualizações NVR (visualizações em grade) na parte superior da página Layouts.</translation>
+        </message>
+        <message>
+            <source>LNG_00682</source>
+            <translation>Etiqueta de contagem de câmeras traduzida: localizada a etiqueta de contagem de câmeras no submenu Adicionar câmera em todos os idiomas suportados.</translation>
+        </message>
+        <message>
+            <source>LNG_00683</source>
+            <translation>Rodapés de diálogo consistentes e botões adaptativos: Barras de rodapé unificadas e larguras de botões adaptáveis ​​nas caixas de diálogo Renomear câmera, Configurações de viewport, Status do NVR e Instantâneo salvo, adicionou o nome do gravador para Renomear câmera e fez Redefinir visualização antes de confirmar.</translation>
+        </message>
+        <message>
+            <source>LNG_00684</source>
+            <translation>Salvamento confiável de configurações: Corrigido um problema em que opções como Desativar completamente o tratamento de áudio e Desativar animação de zoom da janela de visualização podiam ser redefinidas após fechar janelas auxiliares ou atualizar. As configurações alteradas em qualquer janela agora permanecem salvas e sincronizadas.</translation>
+        </message>
+        <message>
+            <source>LNG_00685</source>
+            <translation>Estabilidade de geração de miniaturas: corrigida uma falha (especialmente no Windows) ao gerar miniaturas de câmeras enquanto a visualização ao vivo estava sendo executada em segundo plano.</translation>
+        </message>
+        <message>
+            <source>LNG_00686</source>
+            <translation>Inicialização limpa do aplicativo: impediu que a janela do painel abrisse vazia na inicialização antes que a janela principal terminasse de carregar após uma falha.</translation>
+        </message>
+        <message>
+            <source>LNG_00687</source>
+            <translation>Correção de falha na reprodução de arquivo: Anteriormente, quadros corrompidos ou de tamanho incomum do decodificador NVR podiam transbordar a memória e travar a reprodução de arquivo. Agora as dimensões e tamanhos dos buffers são rigorosamente verificados antes de copiar os quadros.</translation>
+        </message>
+        <message>
+            <source>LNG_00688</source>
+            <translation>Sessões de arquivo com várias câmeras: Anteriormente, abrir várias câmeras de arquivo de um gravador ao mesmo tempo poderia duplicar logins ou desconectar outras janelas por erro. Agora, os logins simultâneos compartilham uma sessão de forma limpa e os erros são isolados.</translation>
+        </message>
+        <message>
+            <source>LNG_00689</source>
+            <translation>Alterações imediatas de credenciais: Anteriormente, a alteração de um nome de usuário ou senha do gravador continuava reutilizando a sessão antiga armazenada em cache por IP/porta até a reinicialização. Agora as credenciais também são verificadas, portanto as alterações são aplicadas imediatamente.</translation>
+        </message>
+        <message>
+            <source>LNG_00690</source>
+            <translation>Verificações de erros de exportação de gravação: Anteriormente, arquivos parciais com mais de 4 KB após um erro de rede/SDK podiam ser marcados como downloads de MP4 bem-sucedidos. Agora os erros removem arquivos incompletos corretamente, aguardam a inicialização do SDK e validam as datas de pesquisa.</translation>
+        </message>
+        <message>
+            <source>LNG_00691</source>
+            <translation>Limite de janela no Windows e configurações personalizadas: Anteriormente, o limite de janela auxiliar não funcionava no Windows (/proc era apenas para Linux) e as configurações -c personalizadas eram ignoradas na inicialização. Agora, os bloqueios de plataforma cruzada impõem o limite em todos os lugares e -c é respeitado.</translation>
+        </message>
+        <message>
+            <source>LNG_00692</source>
+            <translation>Controles de arquivamento e banner de status mais suaves: Anteriormente, o início rápido do arquivamento multicâmera poderia piscar brevemente em um aviso vermelho sem gravação e o estado de FPS/reprodução apresentava corridas de thread. Agora as atualizações de estado são atômicas e a inicialização da reprodução não pisca mais em vermelho.</translation>
+        </message>
+        <message>
+            <source>LNG_00693</source>
+            <translation>Menor uso ocioso da CPU no Live View: Anteriormente, um reprodutor simulado legado oculto marcava 25 Hz em cada bloco da câmera. Agora ele carrega apenas quando ativado explicitamente e interrompe seu cronômetro quando oculto.</translation>
+        </message>
+        <message>
+            <source>LNG_00694</source>
+            <translation>Correções Flatpak e RPM Linux: Caminhos de pesquisa de biblioteca corrigidos (INSTALL_RPATH) para Hikvision SDK em pacotes Flatpak e RPM, e FFmpeg 9.1 incluído dentro do Flatpak para reprodução H.265 (HEVC) e autenticação SHA-256 RTSP Digest.</translation>
+        </message>
+        <message>
+            <source>LNG_00695</source>
+            <translation>Verifique automaticamente se há atualizações</translation>
+        </message>
+        <message>
+            <source>LNG_00696</source>
+            <translation>Verifique se há atualizações</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>Verificando atualizações...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>Você está usando a versão mais recente.</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>Não foi possível verificar se há atualizações.</translation>
+        </message>
+        <message>
+            <source>LNG_00700</source>
+            <translation>Indicador de brilho de atualização pulsante mudo</translation>
+        </message>
+        <message>
+            <source>LNG_00701</source>
+            <translation>Configuração de importação — Caminhos de armazenamento</translation>
+        </message>
+        <message>
+            <source>LNG_00702</source>
+            <translation>Escolha onde os instantâneos e vídeos exportados devem ser salvos neste computador:</translation>
+        </message>
+        <message>
+            <source>LNG_00703</source>
+            <translation>Pasta Instantâneos (imagens):</translation>
+        </message>
+        <message>
+            <source>LNG_00704</source>
+            <translation>Pasta de gravações (vídeos):</translation>
+        </message>
+        <message>
+            <source>LNG_00705</source>
+            <translation>Navegar...</translation>
+        </message>
+        <message>
+            <source>LNG_00706</source>
+            <translation>Mantenha-se atualizado</translation>
+        </message>
+        <message>
+            <source>LNG_00707</source>
+            <translation>Padrões do sistema</translation>
+        </message>
+        <message>
+            <source>LNG_00708</source>
+            <translation>No arquivo importado:%1 (ajustado para este sistema)</translation>
+        </message>
+        <message>
+            <source>LNG_00709</source>
+            <translation>No arquivo importado:%1</translation>
+        </message>
+        <message>
+            <source>LNG_00710</source>
+            <translation>Importar</translation>
+        </message>
+        <message>
+            <source>LNG_00711</source>
+            <translation>Cancelar</translation>
+        </message>
+        <message>
+            <source>LNG_00712</source>
+            <translation>Notificações de atualização aprimoradas: as verificações de atualização agora usam um arquivo de lançamento version.json estático (com substituto de API herdado) e são executadas a cada 12 horas na janela principal, com um brilho verde pulsante no botão Opções e na borda superior, além de configurações para verificar manualmente, alternar verificações automáticas ou silenciar o brilho.</translation>
+        </message>
+        <message>
+            <source>LNG_00713</source>
+            <translation>Melhorias visuais na barra superior: o botão Arquivar foi redesenhado com um estilo escuro moderno e um ícone de reprodução de histórico de vídeo, e substituiu o ponto de exclamação no indicador de erro do NVR por um triângulo de aviso SVG plano maior.</translation>
+        </message>
+        <message>
+            <source>LNG_00714</source>
+            <translation>Confirmação do caminho de armazenamento na importação de configuração: importar um arquivo de configuração agora abre uma caixa de diálogo modal para confirmar ou escolher pastas de instantâneos e vídeos, detectando automaticamente caminhos incompatíveis de outro sistema operacional, conta de usuário ou unidade ausente.</translation>
+        </message>
+        <message>
+            <source>LNG_00715</source>
+            <translation>Limpeza do painel de opções: renomeou o módulo SideBar interno para OptionsPanel, removeu os restos legados da barra lateral e atualizou a dica de ferramenta de opções, mantendo as configurações de usuário existentes totalmente compatíveis.</translation>
+        </message>
+        <message>
+            <source>LNG_00716</source>
+            <translation>Marca NixOS / Nix Flakes e KVision VMS: Adicionado suporte verificado de Nix Flakes para NixOS (x86_64-linux) e marca de aplicativo voltada para o usuário atualizada para KVision VMS.</translation>
+        </message>
+        <message>
+            <source>LNG_00717</source>
+            <translation>Modo de demonstração isolado (--demo): Inicie o KVision com exemplos de câmeras de internet, layouts pré-configurados, miniaturas e reprodução de arquivos em uma configuração temporária sem alterar suas configurações locais.</translation>
+        </message>
+        <message>
+            <source>LNG_00718</source>
+            <translation>Preparação para Flatpak e Flathub: Tempo de execução do KDE atualizado para 5.15-25.08, adicionados metadados AppStream e manifesto Flathub, mudado para fallback-x11 e honrado -DBUILD_TESTING=OFF no CMake.</translation>
+        </message>
+        <message>
+            <source>LNG_00719</source>
+            <translation>Consistência do caminho das miniaturas: as janelas auxiliares agora resolvem miniaturas de câmeras do diretório de configuração ativo (-c / --demo) de forma consistente.</translation>
+        </message>
+        <message>
+            <source>LNG_00720</source>
+            <translation>Correção de seleção de saída de tela cheia: seleção acidental evitada de múltiplas câmeras ao sair da visualização em tela inteira por meio de clique duplo, enquanto mantém Shift+Click, Shift+Seta e seleção de intervalo de grade funcionando normalmente.</translation>
+        </message>
+        <message>
+            <source>LNG_00721</source>
+            <translation>Arrastar e soltar visualização ao vivo: arraste qualquer bloco de câmera para outro slot para trocar de posição ou solte câmeras diretamente das janelas Gravador e Pesquisa de câmera.</translation>
+        </message>
+        <message>
+            <source>LNG_00722</source>
+            <translation>Arrastar e soltar arquivo: arraste câmeras da barra lateral de arquivo para qualquer slot de jogador ou arraste entre slots para trocar e reorganizar as visualizações.</translation>
+        </message>
+        <message>
+            <source>LNG_00723</source>
+            <translation>Reprodução multicâmera mais suave: adicionar uma nova câmera à grade de reprodução de arquivo não interrompe ou recarrega mais câmeras que já estão em reprodução.</translation>
+        </message>
+        <message>
+            <source>LNG_00724</source>
+            <translation>Correção de inicialização de reprodução: Resolvido um problema em que certas gravações de câmeras Hikvision podiam travar ao carregar na janela Archive Playback.</translation>
+        </message>
+        <message>
+            <source>LNG_00726</source>
+            <translation>Aviso de erro de login do Clear Archive: quando o login do SDK em um gravador falha ou os detalhes da gravação não podem ser carregados, o player do Archive agora mostra uma mensagem de aviso clara.</translation>
+        </message>
+        <message>
+            <source>LNG_00735</source>
+            <translation>Linguagem</translation>
+        </message>
+        <message>
+            <source>LNG_00740</source>
+            <translation>Marcadores de linha de tempo de detecção de movimento clássicos: Adicionada uma linha fina amarelo neon acima das barras de gravação em Reprodução de arquivo e Reprodução rápida para todos os modos de gravação Hikvision NVR, com pré-verificação rápida de canal e um botão de alternância de linha de tempo.</translation>
+        </message>
+        <message>
+            <source>LNG_00741</source>
+            <translation>Arquivar emblemas da barra lateral: os blocos da câmera agora mostram um emblema de movimento amarelo quando a detecção de movimento clássica está ativa, e os cabeçalhos recolhíveis do gravador exibem um emblema de retenção com a data de gravação mais antiga ao passar o mouse.</translation>
+        </message>
+        <message>
+            <source>LNG_00742</source>
+            <translation>Codificação de cores multicâmera e pontos de calendário: as viewports de arquivo carregado usam bordas coloridas de 1 px correspondentes às barras da linha do tempo, o calendário mostra pontos coloridos por câmera para os dias com gravações e o cabeçalho do calendário exibe a idade de retenção de cada câmera.</translation>
+        </message>
+        <message>
+            <source>LNG_00743</source>
+            <translation>Caixa de diálogo de download de gravação redesenhada: Janela de exportação reconstruída com seções arredondadas escuras unificadas, predefinições de duração rápida (+15m, +30m, +1h, +2h), um emblema de duração ao vivo, campos de caminho alinhados e botões consistentes.</translation>
+        </message>
+        <message>
+            <source>LNG_00744</source>
+            <translation>Carregamento mais rápido da linha do tempo e panorâmica da meia-noite: calendário mensal acelerado e carregamento de segmento (ISAPI dailyDistribution, SDK MRD, pesquisa rápida) e panorâmica fixa de várias câmeras à meia-noite (00:00) com atualizações suaves.</translation>
+        </message>
+        <message>
+            <source>LNG_00745</source>
+            <translation>Destaque de fechamento de reprodução rápida: Adicionado um destaque de pílula vermelha de alto contraste ao botão de fechamento de reprodução rápida para que permaneça claramente visível em cenas de vídeo escuras ou claras.</translation>
+        </message>
+        <message>
+            <source>LNG_00746</source>
+            <translation>Configurações de idioma proeminentes e substituto em inglês: o seletor de idioma foi movido para sua própria seção de nível superior nas configurações da interface do usuário, melhorou a detecção de idioma do sistema operacional e adicionou um substituto permanente em inglês por chave.</translation>
+        </message>
+        <message>
+            <source>LNG_00747</source>
+            <translation>Correção de filmagem recente de reprodução rápida: Ampliou a janela de pesquisa de gravação de reprodução rápida (-6h a +2h) para que os NVRs Hikvision sempre retornem pedaços ativos de gravação contínua de várias horas e alinhem automaticamente a reprodução mesmo quando o relógio do NVR está atrasado em relação ao PC.</translation>
+        </message>
+        <message>
+            <source>LNG_00748</source>
+            <translation>Correção de pesquisa de fuso horário local ISAPI: Registros de data e hora de consulta de pesquisa de movimento e gravação ISAPI Hikvision alterados de UTC para a hora do relógio local para corresponder à semântica do NVR em todos os fusos horários.</translation>
+        </message>
+        <message>
+            <source>LNG_00749</source>
+            <translation>Compensação automática de desvio do relógio do NVR: detecta automaticamente o deslocamento do relógio de cada gravador (SDK/ISAPI) para que as barras da linha de tempo de gravação e movimento na reprodução rápida e no arquivo se alinhem com a hora atual do PC, enquanto as buscas e downloads de reprodução traduzem os carimbos de data e hora de volta para o relógio do NVR.</translation>
+        </message>
+        <message>
+            <source>LNG_00750</source>
+            <translation>Configuração de deslocamento de início de reprodução rápida: A reprodução rápida agora respeita a opção configurada 'Iniciar reprodução em segundos' (fixada na janela da barra de 30 minutos) em vez de usar um deslocamento de 60 segundos codificado.</translation>
+        </message>
+        <message>
+            <source>LNG_00752</source>
+            <translation>Pausar a visualização ao vivo de grades grandes enquanto a reprodução de arquivo estiver aberta</translation>
+        </message>
+        <message>
+            <source>LNG_00753</source>
+            <translation>Número mínimo de câmeras ativas na grade</translation>
+        </message>
+        <message>
+            <source>LNG_00755</source>
+            <translation>Arrastar o playhead da linha do tempo do arquivo e salto de tempo HH:mm: Arraste o playhead vermelho diretamente na linha do tempo do arquivo (com cursor de redimensionamento horizontal e cruzamento à meia-noite) ou insira um tempo HH:mm na barra de ferramentas para pular imediatamente.</translation>
+        </message>
+        <message>
+            <source>LNG_00756</source>
+            <translation>Pausar visualização ao vivo para grades grandes durante a reprodução de arquivo: Adicionada uma opção de configurações gerais (com limite de câmera ativa configurável de 1 a 64, padrão 24) que pausa transmissões de câmera ao vivo e mostra uma sobreposição de pausa enquanto a reprodução de arquivo está aberta.</translation>
+        </message>
+        <message>
+            <source>LNG_00757</source>
+            <translation>Decodificação de arquivo mais rápida e menor uso de CPU ociosa: conversão de arquivo YV12 para BGRA comutado para libswscale acelerado por SIMD, PlayM4 pré-aquecido durante a inicialização do SDK e pesquisa reduzida de estatísticas do sistema ocioso de 1 s para 10 s.</translation>
+        </message>
+        <message>
+            <source>LNG_00758</source>
+            <translation>Proteção de tempo limite de busca inicial do arquivo: Adicionado um temporizador de fallback de 6 segundos para que o alinhamento inicial da reprodução do arquivo não pare quando uma resposta de deslocamento do relógio do NVR for atrasada ou perdida.</translation>
+        </message>
+        <message>
+            <source>LNG_00759</source>
+            <translation>Instalador do Windows em chinês simplificado: Adicionado suporte ao idioma chinês simplificado (ChineseSimplified.isl) ao instalador do Windows Inno Setup.</translation>
+        </message>
+        <message>
+            <source>LNG_00768</source>
+            <translation>Desativar canais NVR/DVR inativos (nº 18): Adicionados controles de ativação/desativação por canal e em massa na janela Câmeras do gravador. Os canais desativados permanecem ocultos na reprodução de arquivo (ignorando retenção e varreduras de movimento), pesquisa de câmera, geração de miniaturas e grades predefinidas de NVR.</translation>
+        </message>
+        <message>
+            <source>LNG_00769</source>
+            <translation>Conversão mais rápida do espaço de cores do arquivo: reconfigure apenas os detalhes do espaço de cores libswscale quando o SwsContext ou as dimensões do vídeo mudarem, em vez de repeti-los em cada quadro.</translation>
+        </message>
+        <message>
+            <source>LNG_00770</source>
+            <translation>Desligamento limpo do thread de segundo plano do Hikvision SDK: substituído o thread de inicialização do SDK desanexado por um thread juntável unido em ~HikvisionManager() e hikvisionManager pai para QApplication.</translation>
+        </message>
+        <message>
+            <source>LNG_00777</source>
+            <translation>Controle PTZ Pan / Tilt / Zoom (# 19): Adicionado controle Hikvision PTZ completo (8 direções, velocidade 1-7, zoom óptico) com um D-pad responsivo e arrastável na tela (clique duas vezes para redefinir) e parada de movimento à prova de falhas.</translation>
+        </message>
+        <message>
+            <source>LNG_00778</source>
+            <translation>Correções de foco e PTZ do teclado: controle o PTZ com as teclas de seta em tela inteira, visualização 1x1 ou sempre que o teclado PTZ estiver aberto (Esc o fecha), use zoom óptico +/- unificado (com reserva para câmeras somente com zoom) e aproveite melhor retenção de foco do teclado.</translation>
+        </message>
+        <message>
+            <source>LNG_00779</source>
+            <translation>Detecção automática de PTZ e alternâncias por gravador/por câmera: verifica automaticamente a capacidade de PTZ por porta HTTP e oculta controles em canais não PTZ, com alternâncias rápidas de desativação de PTZ nas configurações do gravador e nas câmeras do gravador, além de blocos de câmera ampliados e proporções de aspecto de ícones fixas.</translation>
+        </message>
+        <message>
+            <source>LNG_00780</source>
+            <translation>Modo de demonstração PTZ virtual (--demo): Adicionada simulação virtual interativa de panorâmica, inclinação, diagonal, velocidade e zoom com uma leitura de telemetria ao vivo em 6 canais de demonstração externos.</translation>
+        </message>
+        <message>
+            <source>LNG_00781</source>
+            <translation>Botão Fechar PTZ Pad: Adicionado um botão Fechar (x) no canto superior direito do PTZ pad na tela, espelhando a alça de arrastar. Ele interrompe qualquer movimento, oculta o pad e retorna o foco do teclado para a janela de visualização.</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Ajuste de vídeo</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Preencher (cortar)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Ajuste (barras)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Esticar</translation>
+        </message>
+        <message>
+            <source>LNG_00789</source>
+            <translation>Controla como os blocos da câmera ao vivo são dimensionados quando a proporção da câmera difere do bloco. Preencha as bordas das culturas sem distorção; O Fit mostra a imagem inteira com barras pretas; Stretch preenche o ladrilho esticando a imagem.</translation>
+        </message>
+        <message>
+            <source>LNG_00790</source>
+            <translation>Estação de câmera</translation>
+        </message>
+        <message>
+            <source>LNG_00791</source>
+            <translation>Impedir a suspensão do computador enquanto o KVision estiver aberto</translation>
+        </message>
+        <message>
+            <source>LNG_00792</source>
+            <translation>Evitar o apagamento da tela e o protetor de tela enquanto o KVision estiver aberto</translation>
+        </message>
+        <message>
+            <source>LNG_00793</source>
+            <translation>Iniciar o KVision em tela cheia quando eu efetuar login</translation>
+        </message>
+        <message>
+            <source>LNG_00794</source>
+            <translation>Inicia automaticamente o KVision em modo de tela cheia no login do usuário.</translation>
+        </message>
+        <message>
+            <source>LNG_00808</source>
+            <translation>Pasta de download temporário</translation>
+        </message>
+        <message>
+            <source>LNG_00809</source>
+            <translation>Padrão (pasta de destino)</translation>
+        </message>
+        <message>
+            <source>LNG_00810</source>
+            <translation>Personalizado</translation>
+        </message>
+        <message>
+            <source>LNG_00811</source>
+            <translation>Selecione a pasta de download temporária</translation>
+        </message>
+        <message>
+            <source>LNG_00812</source>
+            <translation>Armazena arquivos .pspart intermediários durante o download (incluindo descriptografia instantânea). Escolha um SSD/NVMe local rápido ao exportar para unidades USB, compartilhamentos de rede ou pastas sincronizadas na nuvem.</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Permitir alterar a proporção da janela de visualização</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>Redefinir janelas de visualização</translation>
+        </message>
+        <message>
+            <source>LNG_00828</source>
+            <translation>Redefinir as configurações de proporção substituídas manualmente em todas as viewports em todos os layouts (%1)? As configurações por câmera nas opções do gravador permanecerão inalteradas.</translation>
+        </message>
+        <message>
+            <source>LNG_00829</source>
+            <translation>Atualmente, nenhuma janela de visualização possui uma substituição manual da proporção de aspecto.</translation>
+        </message>
+        <message>
+            <source>LNG_00831</source>
+            <translation>Controles de ajuste/proporção de vídeo (Manter proporção de aspecto, Preencher/Cortar, Esticar) globalmente, por câmera (com seleção em massa) e por janela de visualização através do menu do botão direito e Ferramentas de Layout e Grade, além de uma ação Redefinir janelas de visualização protegida por confirmação</translation>
+        </message>
+        <message>
+            <source>LNG_00832</source>
+            <translation>Opções Manter o sistema ativo e Evitar tela em branco nas Configurações gerais (ativadas por padrão, Windows e Linux/Flatpak), além de inicialização automática no login e inicialização no modo de tela cheia</translation>
+        </message>
+        <message>
+            <source>LNG_00833</source>
+            <translation>Suporte a fluxo Hikvision criptografado (BETA) por meio da chave de criptografia de fluxo (streamKey) nas configurações do gravador para visualização ao vivo, reprodução de arquivo, miniaturas de câmeras e downloads de gravação MP4 descriptografados em tempo real (os gravadores não criptografados permanecem inalterados)</translation>
+        </message>
+        <message>
+            <source>LNG_00834</source>
+            <translation>Opção de pasta temporária personalizada (padrão/personalizada) para downloads de gravação com fallback automático, além de uma ação de restauração de visualização do NVR com um clique nas configurações do gravador</translation>
+        </message>
+        <message>
+            <source>LNG_00835</source>
+            <translation>Janela redesenhada de ferramentas de layout e grade com dimensionamento/rolagem adequados, emblema de layout ativo, divisão de célula selecionada e suporte para janela auxiliar; Esc para fechar em Configurações, Câmeras do Gravador e Ferramentas de Layout e Grade; ícones de ação coloridos e oscilação fixa do bloco da câmera</translation>
+        </message>
+        <message>
+            <source>LNG_00836</source>
+            <translation>Bibliotecas Hikvision SDK OpenSSL 1.1 isoladas em um diretório privado hik-openssl/ no Linux para evitar conflitos de TLS, decodificação de miniaturas RTSP aprimorada com substituto automático de substream e visibilidade fixa do layout NVR no filtro Sem grupo e indexação SDK de &gt;256 canais</translation>
+        </message>
+        <message>
+            <source>LNG_00837</source>
+            <translation>Decodificação de vídeo (GPU/CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00838</source>
+            <translation>Somente CPU (padrão)</translation>
+        </message>
+        <message>
+            <source>LNG_00839</source>
+            <translation>Automático (GPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00840</source>
+            <translation>Câmeras máximas para decodificação de GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Permitir decodificação de GPU em janelas auxiliares</translation>
+        </message>
+        <message>
+            <source>LNG_00842</source>
+            <translation>Placas gráficas: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00843</source>
+            <translation>Não detectado</translation>
+        </message>
+        <message>
+            <source>LNG_00844</source>
+            <translation>Verificando o decodificador de hardware...</translation>
+        </message>
+        <message>
+            <source>LNG_00845</source>
+            <translation>Decodificador de hardware: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00846</source>
+            <translation>Nenhum decodificador de hardware disponível (usando CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00847</source>
+            <translation>Slots de GPU ativos: %1 / %2</translation>
+        </message>
+        <message>
+            <source>LNG_00848</source>
+            <translation>Decodificação ao vivo: GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00849</source>
+            <translation>Decodificação ao vivo: CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00850</source>
+            <translation>Decodificação ao vivo: mista (GPU + CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00851</source>
+            <translation>Decodificação ao vivo: inativo</translation>
+        </message>
+        <message>
+            <source>LNG_00852</source>
+            <translation>A sonda de GPU travou ou expirou — decodificação de GPU desativada por segurança nesta sessão.</translation>
+        </message>
+        <message>
+            <source>LNG_00853</source>
+            <translation>Aviso: a decodificação de hardware aumenta o uso de VRAM em grandes grades de câmeras e múltiplas janelas. Se você notar ladrilhos pretos, artefatos ou instabilidade, reduza o limite da câmera GPU ou volte para CPU.</translation>
+        </message>
+        <message>
+            <source>LNG_00854</source>
+            <translation>Sobre a decodificação de vídeo GPU/CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00855</source>
+            <translation>Como funciona:
+Por padrão, o KVision decodifica fluxos H.264/H.265 na CPU enquanto a GPU desenha os blocos de vídeo na tela. Ativar Auto (GPU) descarrega a decodificação de vídeo para o mecanismo de vídeo dedicado da sua GPU (VA-API/CUDA no Linux, D3D11VA/DXVA2 no Windows), usando um contexto de hardware compartilhado entre streams.
+
+Consequências:
+• Uso de CPU significativamente menor em fluxos grandes/4K/H.265.
+• Maior uso de VRAM (cada fluxo de GPU reserva um pool de quadros de decodificação de aproximadamente 10 a 18 quadros).
+• Os quadros decodificados ainda são copiados de volta para a RAM antes que o Qt Quick os renderize.
+• Streams Hikvision criptografados (streamKey) sempre usam PlayM4 na CPU.
+• GPUs de consumo (por exemplo, NVIDIA NVDEC) podem impor limites de sessões simultâneas.
+
+Proteções de segurança integradas (3 camadas):
+1. Limite e substituições: a GPU é estritamente opcional (a CPU permanece padrão após as atualizações), aplica-se apenas até o limite de câmera configurado (mais tela cheia), permanece desativada em janelas auxiliares, a menos que esteja ativada, e pode ser substituída por layout (Padrão/GPU/CPU).
+2. Limite de slot rígido e fallback automático: fluxos em excesso ou codecs de GPU com falha voltam automaticamente para a CPU sem travar ou deixar blocos pretos; um contexto de GPU quebrado é invalidado e redefinido.
+3. Teste isolado (seguro para AppImage / Flatpak): A detecção de hardware é executada em um subprocesso --probe-gpu separado com um tempo limite de 5 s para que drivers com bugs nunca possam travar o KVision.</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Mostrar detalhes de decodificação no emblema da janela de visualização</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>Fluxo global de câmeras</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>Automático (por tamanho de grade)</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>Convencional</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>Transmissão secundária</translation>
+        </message>
+        <message>
+            <source>LNG_00865</source>
+            <translation>Aplica-se a todas as câmeras configuradas no modo Transmissão automática. As substituições por câmera permanecem respeitadas.</translation>
+        </message>
+        <message>
+            <source>LNG_00866</source>
+            <translation>Controle Remoto (Painel Web LAN)</translation>
+        </message>
+        <message>
+            <source>LNG_00867</source>
+            <translation>Controle o KVision a partir de um navegador na sua rede local. Desativado por padrão. Usa autenticação HTTP Digest (a senha é armazenada apenas como hash) e rejeita conexões não LAN.</translation>
+        </message>
+        <message>
+            <source>LNG_00868</source>
+            <translation>Nome de usuário</translation>
+        </message>
+        <message>
+            <source>LNG_00869</source>
+            <translation>Senha</translation>
+        </message>
+        <message>
+            <source>LNG_00870</source>
+            <translation>Manter a senha existente</translation>
+        </message>
+        <message>
+            <source>LNG_00871</source>
+            <translation>Min. %1 caracteres</translation>
+        </message>
+        <message>
+            <source>LNG_00872</source>
+            <translation>Porta</translation>
+        </message>
+        <message>
+            <source>LNG_00873</source>
+            <translation>Habilitar controle remoto</translation>
+        </message>
+        <message>
+            <source>LNG_00874</source>
+            <translation>Desativar controle remoto</translation>
+        </message>
+        <message>
+            <source>LNG_00875</source>
+            <translation>Não foi possível iniciar o servidor de controle remoto: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00876</source>
+            <translation>Abrir no navegador (somente LAN): %1</translation>
+        </message>
+        <message>
+            <source>LNG_00877</source>
+            <translation>Nota: Pode ser necessário permitir esta porta TCP no firewall do seu sistema operacional para que os dispositivos LAN se conectem.</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>Fechar</translation>
+        </message>
+        <message>
+            <source>LNG_00889</source>
+            <translation>Decodificação e qualidade</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>Controle remoto</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Máximo de slots de GPU simultâneos</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>Limite rígido de decodificadores de hardware simultâneos em todas as janelas de visualização (mesmo em layouts Force GPU). Aumente este valor (por exemplo, 25) se sua GPU tiver VRAM suficiente.</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>Desbloquear canal de atualização personalizado</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>Padrão: Arkanista/KVision. Aceita proprietário/repo ou um URL https:// completo para version.json.</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>Salvar</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>Padrão</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>Atualizar canal salvo.</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>Formato inválido (use proprietário/repo ou https://...).</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>Protocolo e segurança TLS</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS (SSL/TLS – recomendado)</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP (não criptografado, somente LAN)</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>Autenticação e Rede</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>Certificado SHA-256: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>Gerar novamente certificado autoassinado</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>Certificado personalizado (.crt/.pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>Chave privada personalizada (.key/.pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>Deixe em branco para usar o certificado autoassinado gerado automaticamente. Seu navegador pedirá para confiar nele uma vez na primeira visita.</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>TLS/OpenSSL não está disponível neste sistema. Mude para HTTP ou instale OpenSSL.</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>Copiar URL</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>Copiado!</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>O Controle Remoto só está disponível na janela principal do KVision (não nas janelas auxiliares).</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>ATIVO</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>DESABILITADO</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>Certificado regenerado com sucesso.</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>Mostrar/ocultar senha</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>Deixe em branco por padrão (Arkanista/KVision)</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>Caminhos de certificado TLS personalizados opcionais</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Decodificação de vídeo de hardware (GPU) opcional com controles globais, por layout (Padrão/GPU/CPU) e de janela auxiliar, limites de slot de GPU simultâneos compartilhados, fallback automático de CPU, emblemas de decodificação detalhados e gráficos de uso de CPU, GPU e VRAM de linha dupla (sistema total vs. KVision) com suporte de GPU integrado (Intel i915/xe, AMD APU, memória de GPU compartilhada do Windows).</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Chave global de qualidade de transmissão ao vivo (Auto/Principal/Sub) para todas as câmeras configuradas no modo Automático.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Controle remoto HTTPS LAN Web integrado (desativado por padrão) com seções separadas para a janela principal e cada janela auxiliar, tela cheia por janela e visualização de grade ao vivo com captura de quadros sob demanda, controles de decodificação por layout, gráficos de estatísticas do sistema, caixas de seleção de sobreposição/menu de contexto e exportação/importação de configuração.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Guias dedicadas de decodificação e qualidade e controle remoto em configurações, além de uma opção de canal de atualização personalizado protegido.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Corrigidos congelamentos/travamentos da interface de usuário da área de trabalho na mudança de idioma, conflito de instância única de reinicialização remota, leitura integrada de estatísticas de GPU /proc/&lt;pid&gt;/fdinfo, nomenclatura de layout NVR padrão no painel da web e ferramentas de layout e grade, ajuste de versão da barra lateral de configurações e persistência de tamanho de janela em transições de tela cheia/maximização.</translation>
+        </message>
+    <message><source>LNG_00950</source><translation>Proteção automática de segurança VRAM/RAM antes de alocar slots de GPU (NVML, Linux sysfs, Windows DXGI e iGPU RAM) — deixa as câmeras restantes com segurança na CPU quando a memória fica fraca, sem diminuir a velocidade do carregamento da grade.</translation></message><message><source>LNG_00951</source><translation>Troca de layout de CPU/GPU ao vivo sem congelamento e rebalanceamento automático de slots: blocos sem slot livre ou espaço de VRAM permanecem na CPU sem reconectar, enquanto a alteração do limite de slot de GPU atualiza imediatamente as câmeras de CPU em espera ou libera fluxos de GPU em excesso.</translation></message><message><source>LNG_00952</source><translation>Menor uso de VRAM por fluxo de GPU (fila de quadros de hardware mais restrita), disjuntor automático de falha de alocação de 30 segundos e um indicador de limite de VRAM em Configurações e no painel de controle remoto da Web.</translation></message><message><source>LNG_00953</source><translation>Adquirir automaticamente os inibidores D-Bus Keep Awake / Prevent Screen Blanking do Linux se o protetor de tela do desktop ou o serviço de gerenciamento de energia iniciar tarde no login ou for reiniciado.</translation></message><message><source>LNG_00955</source><translation>Transparência do plano de fundo da barra de ação da viewport</translation></message><message><source>LNG_00956</source><translation>Controla a opacidade da ação unificada e da barra de volume na visualização ao vivo e nas viewports de arquivo (0% = sólido, 100% = transparente).</translation></message><message><source>LNG_00957</source><translation>Perfil de desempenho (hardware fraco)</translation></message><message><source>LNG_00958</source><translation>Normal (completo)</translation></message><message><source>LNG_00959</source><translation>Eco (Suave)</translation></message><message><source>LNG_00960</source><translation>Ultra-Eco (quadros-chave)</translation></message><message><source>LNG_00961</source><translation>Funciona independentemente da decodificação CPU/GPU e se aplica apenas a blocos de grade. Abrir uma câmera em tela cheia, 1:1 ou reprodução rápida restaura automaticamente a qualidade total e a taxa de quadros. Eco usa um limite FPS configurável, desativa a suavização, reduz fluxos maiores que 960px e pula quadros B (economiza principalmente carga de GPU/compositor; subfluxos CCTV sem quadros B ainda decodificam cada quadro P). O Ultra-Eco decodifica quadros-chave apenas em grades com mais de 4 câmeras (até 80-90% menos CPU e menos VRAM).</translation></message><message><source>LNG_00962</source><translation>Pausar a decodificação e renderização de vídeo quando a janela estiver minimizada</translation></message><message><source>LNG_00963</source><translation>Aplica-se independentemente por janela (principal ou cada janela auxiliar). Mantém os fluxos RTSP conectados enquanto pausa a decodificação e renderização de vídeo até que a janela seja restaurada.</translation></message><message><source>LNG_00964</source><translation>Nome da estação de trabalho</translation></message><message><source>LNG_00965</source><translation>Mostrado no cabeçalho do controle remoto da web. Deixe em branco para usar o nome de host deste computador (%1).</translation></message><message><source>LNG_00966</source><translation>Controle de acesso IP (lista de permissões/lista de bloqueios)</translation></message><message><source>LNG_00967</source><translation>As conexões que não correspondem a nenhuma regra de permissão são negadas por padrão antes do handshake TLS. A lista de bloqueio sempre tem prioridade sobre as regras de permissão. Editável apenas no aplicativo de desktop.</translation></message><message><source>LNG_00968</source><translation>Permitir redes privadas/locais (LAN, RFC 1918, link-local, ULA)</translation></message><message><source>LNG_00969</source><translation>Sempre permitir localhost (127.0.0.1 / ::1)</translation></message><message><source>LNG_00970</source><translation>IPs/CIDR/intervalos permitidos (um por linha, # comentário)</translation></message><message><source>LNG_00971</source><translation>IPs/CIDR/intervalos bloqueados (prioridade mais alta)</translation></message><message><source>LNG_00972</source><translation>Aplicar regras de IP</translation></message><message><source>LNG_00973</source><translation>Regras de acesso IP aplicadas.</translation></message><message><source>LNG_00974</source><translation>Entradas IP/CIDR inválidas: %1</translation></message><message><source>LNG_00975</source><translation>Aviso: a lista de permissões contém intervalos públicos ou curinga (por exemplo, 0.0.0.0/0). Certifique-se de que HTTPS e uma senha forte estejam ativados.</translation></message><message><source>LNG_00976</source><translation>Testar endereço IP</translation></message><message><source>LNG_00977</source><translation>Permitido (%1)</translation></message><message><source>LNG_00978</source><translation>Bloqueado (%1)</translation></message><message><source>LNG_00979</source><translation>Conexões bloqueadas recentemente</translation></message><message><source>LNG_00980</source><translation>+ Permitir</translation></message><message><source>LNG_00981</source><translation>Claro</translation></message><message><source>LNG_00989</source><translation>Limite de FPS da grade (Eco)</translation></message><message><source>LNG_00990</source><translation>Log de auditoria de acesso remoto</translation></message><message><source>LNG_00991</source><translation>Histórico persistente de logins remotos, conexões bloqueadas e ações de menu remoto (retenção: %1 dias). Visualização somente leitura.</translation></message><message><source>LNG_00996</source><translation>Pesquise IP, usuário, ação...</translation></message><message><source>LNG_00997</source><translation>Atualizar</translation></message><message><source>LNG_00998</source><translation>Nenhuma entrada do log de auditoria corresponde ao filtro atual.</translation></message><message><source>LNG_00999</source><translation>A mostrar %1 de %2 entradas</translation></message><message><source>LNG_00992</source><translation>Todos</translation></message><message><source>LNG_00993</source><translation>Logins</translation></message><message><source>LNG_00994</source><translation>Ações</translation></message><message><source>LNG_00995</source><translation>Bloqueado</translation></message><message><source>LNG_01000</source><translation>Decodificação de vídeo de hardware (GPU) opcional (desativada por padrão) com configurações globais, por layout e de janela auxiliar, proteção de segurança VRAM/RAM automática, comutação suave de CPU/GPU ao vivo, rebalanceamento de slot dinâmico e emblemas de decodificação detalhados (melhor em CPUs mais fracas com uma GPU dedicada).</translation></message><message><source>LNG_01001</source><translation>Painel de controle remoto HTTPS LAN Web integrado (desativado por padrão) com seções por janela para monitores principais e auxiliares, visualização de grade ao vivo com captura de quadros sob demanda, gráficos de estatísticas ao vivo, alternância de menu de exibição e clique com o botão direito, exportação/importação de configuração, nome da estação de trabalho, configurações de formulário lembradas e um canal de atualização personalizado protegido.</translation></message><message><source>LNG_01002</source><translation>Segurança de acesso remoto: lista de permissões e lista de bloqueio de IP/CIDR padrão somente para desktop (LAN e localhost permitidos por padrão) com testador de IP ativo e lista de bloqueados recentemente, além de um registro de auditoria persistente de 30 dias de logins remotos, tentativas bloqueadas e ações visíveis somente leitura em Configurações (retenção editável apenas no KVision.conf).</translation></message><message><source>LNG_01003</source><translation>Perfis de desempenho para hardware mais fraco (Normal, Eco com limite de grade configurável de 5/8/10/12/15 FPS, downscaling inteligente acima de 960px e suavização desabilitada e quadros-chave Ultra-Eco somente para grades com mais de 4 câmeras) além de pausa real por janela de decodificação e renderização de vídeo quando minimizado (Windows, X11 e Wayland).</translation></message><message><source>LNG_01004</source><translation>Barras de ação segmentadas unificadas em janelas de visualização ao vivo, reprodução de arquivo e lista de gravadores com transparência configurável, editor de grupos de layout redesenhado com visualização da barra superior ao vivo e arrastar e soltar, guias dedicadas de decodificação e qualidade e controle remoto, alternância global de fluxo automático/principal/sub e gráficos CPU/GPU/VRAM de linha dupla, incluindo GPUs integradas.</translation></message><message><source>LNG_01005</source><translation>Recuperação automática dos serviços Linux Keep Awake / Prevent Screen Blanking na inicialização ou reinicialização tardia, além de correções para congelamentos/travamentos de alternância de idioma, persistência de regra de acesso IP, retomada de reprodução após desminimização, conflitos de reinicialização remota, nomenclatura de layout NVR padrão, ajuste de versão e persistência de tamanho de janela.</translation></message></context>
     <context>
         <name>SingleInstanceWarning</name>
         <message>
@@ -4603,7 +6287,83 @@
             <source>LNG_00292</source>
             <translation>Mesclar células destacadas</translation>
         </message>
-    <message><source>LNG_00817</source><translation>Nenhum layout ativo</translation></message><message><source>LNG_00818</source><translation>Padrão global</translation></message><message><source>LNG_00819</source><translation>Janela de visualização selecionada (#%1)</translation></message><message><source>LNG_00820</source><translation>Clique em uma viewport na grade para substituir sua proporção</translation></message><message><source>LNG_00821</source><translation>Padrão</translation></message><message><source>LNG_00822</source><translation>Redefinir substituições de layout (%1)</translation></message><message><source>LNG_00823</source><translation>Desbloquear alterações no tamanho da grade</translation></message><message><source>LNG_00824</source><translation>Dividir célula selecionada</translation></message><message><source>LNG_00825</source><translation>Selecione várias células adjacentes (Shift + clique) para mesclá-las ou clique em uma célula mesclada para dividi-la novamente.</translation></message><message><source>LNG_00786</source><translation>Preencher (cortar)</translation></message><message><source>LNG_00787</source><translation>Ajuste (barras)</translation></message><message><source>LNG_00788</source><translation>Esticar</translation></message><message><source>LNG_00785</source><translation>Ajuste de vídeo</translation></message><message><source>LNG_00830</source><translation>Redefinir as configurações de proporção substituídas manualmente nas viewports no layout atual (%1)? As configurações por câmera nas opções do gravador permanecerão inalteradas.</translation></message><message><source>LNG_00827</source><translation>Redefinir janelas de visualização</translation></message></context>
+        <message>
+            <source>LNG_00817</source>
+            <translation>Nenhum layout ativo</translation>
+        </message>
+        <message>
+            <source>LNG_00818</source>
+            <translation>Padrão global</translation>
+        </message>
+        <message>
+            <source>LNG_00819</source>
+            <translation>Janela de visualização selecionada (#%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00820</source>
+            <translation>Clique em uma viewport na grade para substituir sua proporção</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>Padrão</translation>
+        </message>
+        <message>
+            <source>LNG_00822</source>
+            <translation>Redefinir substituições de layout (%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00823</source>
+            <translation>Desbloquear alterações no tamanho da grade</translation>
+        </message>
+        <message>
+            <source>LNG_00824</source>
+            <translation>Dividir célula selecionada</translation>
+        </message>
+        <message>
+            <source>LNG_00825</source>
+            <translation>Selecione várias células adjacentes (Shift + clique) para mesclá-las ou clique em uma célula mesclada para dividi-la novamente.</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Preencher (cortar)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Ajuste (barras)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Esticar</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Ajuste de vídeo</translation>
+        </message>
+        <message>
+            <source>LNG_00830</source>
+            <translation>Redefinir as configurações de proporção substituídas manualmente nas viewports no layout atual (%1)? As configurações por câmera nas opções do gravador permanecerão inalteradas.</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>Redefinir janelas de visualização</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Padrão (global)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Forçar GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Forçar CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00887</source>
+            <translation>Decodificação de vídeo para este layout</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportSettingsDialog</name>
         <message>
@@ -4678,7 +6438,31 @@
             <source>LNG_00058</source>
             <translation>Salvar</translation>
         </message>
-    <message><source>LNG_00584</source><translation>Os parâmetros do FFmpeg são geridos automaticamente pelo modo «Gravador remoto (WAN / NAT)».</translation></message><message><source>LNG_00821</source><translation>Padrão</translation></message><message><source>LNG_00786</source><translation>Preencher (cortar)</translation></message><message><source>LNG_00787</source><translation>Ajuste (barras)</translation></message><message><source>LNG_00788</source><translation>Esticar</translation></message><message><source>LNG_00785</source><translation>Ajuste de vídeo</translation></message></context>
+        <message>
+            <source>LNG_00584</source>
+            <translation>Os parâmetros do FFmpeg são geridos automaticamente pelo modo «Gravador remoto (WAN / NAT)».</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>Padrão</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Preencher (cortar)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Ajuste (barras)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Esticar</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Ajuste de vídeo</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportsLayout</name>
         <message>
@@ -4782,5 +6566,373 @@
             <source>LNG_00464</source>
             <translation>Tem certeza de que deseja remover a câmera desta janela de visualização?</translation>
         </message>
-    <message><source>LNG_00592</source><translation>Mesclar janelas de visualização</translation></message><message><source>LNG_00593</source><translation>Mesclar selecionado (%1×%1)</translation></message><message><source>LNG_00594</source><translation>Janelas de visualização divididas (%1×%1)</translation></message><message><source>LNG_00642</source><translation>Adicionar câmera</translation></message><message><source>LNG_00655</source><translation>Procurar...</translation></message><message><source>LNG_00674</source><translation>Renomear</translation></message><message><source>LNG_00678</source><translation>câmeras</translation></message><message><source>LNG_00813</source><translation>Proporção</translation></message><message><source>LNG_00786</source><translation>Preencher (cortar)</translation></message><message><source>LNG_00787</source><translation>Ajuste (barras)</translation></message><message><source>LNG_00788</source><translation>Esticar</translation></message></context>
-<context><name>ReorderableViewRow</name><message><source>LNG_00278</source><translation>Visível</translation></message><message><source>LNG_00631</source><translation>Arraste para reordenar</translation></message><message><source>LNG_00660</source><translation>Cor</translation></message><message><source>LNG_00661</source><translation>Padrão</translation></message><message><source>LNG_00662</source><translation>Personalizado...</translation></message></context><context><name>RecorderGroupsPanel</name></context><context><name>ViewGroupsPanel</name><message><source>LNG_00601</source><translation>Agrupe quaisquer layouts (layouts personalizados, visualizações NVR, grades NVR) para enquadrá-los e rotulá-los na barra superior e escolha a ordem arrastando e soltando.</translation></message><message><source>LNG_00607</source><translation>Todos os layouts</translation></message><message><source>LNG_00608</source><translation>Nenhum layout configurado ainda.</translation></message><message><source>LNG_00609</source><translation>Nenhum layout atribuído a este grupo ainda.</translation></message><message><source>LNG_00610</source><translation>Mover grupo para cima</translation></message><message><source>LNG_00611</source><translation>Mover grupo para baixo</translation></message><message><source>LNG_00612</source><translation>Disposição</translation></message><message><source>LNG_00613</source><translation>Grade NVR</translation></message><message><source>LNG_00614</source><translation>Atribuído a grupos:</translation></message><message><source>LNG_00615</source><translation>Atribuir a grupos:</translation></message><message><source>LNG_00616</source><translation>Ordem de exibição da barra superior (arraste para reordenar grupos e layouts desagrupados)</translation></message><message><source>LNG_00617</source><translation>Mostrar também como desagrupado</translation></message><message><source>LNG_00618</source><translation>Nenhum layout é exibido como desagrupado.</translation></message><message><source>LNG_00278</source><translation>Visível</translation></message><message><source>LNG_00602</source><translation>Novo nome do grupo...</translation></message><message><source>LNG_00603</source><translation>Criar grupo</translation></message><message><source>LNG_00604</source><translation>Desagrupado</translation></message><message><source>LNG_00605</source><translation>Desagrupar tudo</translation></message><message><source>LNG_00606</source><translation>Remover do grupo</translation></message><message><source>LNG_00619</source><translation>Visualização NVR</translation></message><message><source>LNG_00620</source><translation>Clique para expandir/recolher layouts de grupo para reordenação arrastando e soltando</translation></message><message><source>LNG_00623</source><translation>Recolhido por padrão</translation></message><message><source>LNG_00626</source><translation>Tem certeza de que deseja excluir o grupo "%1"? Os layouts permanecerão intactos.</translation></message><message><source>LNG_00627</source><translation>Sequência principal da barra superior (visualizações e grupos desagrupados – arraste para reordenar)</translation></message><message><source>LNG_00628</source><translation>Grupos (arraste verticalmente para reordenar, expanda para reordenar os layouts internos)</translation></message><message><source>LNG_00629</source><translation>Adicionar separador</translation></message><message><source>LNG_00630</source><translation>Quebra de linha</translation></message><message><source>LNG_00631</source><translation>Arraste para reordenar</translation></message><message><source>LNG_00639</source><translation>Layouts ocultos</translation></message><message><source>LNG_00640</source><translation>Sem layouts ocultos.</translation></message></context><context><name>TopBarViewDelegate</name><message><source>LNG_00624</source><translation>Clique para recolher o grupo</translation></message><message><source>LNG_00633</source><translation>Fixar grupo aberto</translation></message><message><source>LNG_00634</source><translation>Liberar grupo (recolher por padrão)</translation></message><message><source>LNG_00625</source><translation>Clique para expandir o grupo</translation></message></context><context><name>TopBarViewsArea</name></context><context><name>CameraSearchWindow</name><message><source>LNG_00656</source><translation>Pesquisar câmera</translation></message><message><source>LNG_00657</source><translation>Pesquise por nome de câmera ou gravador...</translation></message><message><source>LNG_00658</source><translation>Nenhuma câmera correspondente encontrada</translation></message><message><source>LNG_00659</source><translation>Não atribuído a nenhuma visualização</translation></message><message><source>LNG_00069</source><translation>Câmera atribuída %1 canal. %2 para a janela de visualização %3</translation></message><message><source>LNG_00068</source><translation>Atribuir à viewport ativa</translation></message><message><source>LNG_00663</source><translation>Atribuído às visualizações:</translation></message><message><source>LNG_00469</source><translation>Reprodução</translation></message><message><source>LNG_00664</source><translation>Atribuir à viewport selecionada</translation></message><message><source>LNG_00665</source><translation>Destaque no layout</translation></message></context><context><name>CameraRenameWindow</name><message><source>LNG_00004</source><translation>NÃO</translation></message><message><source>LNG_00065</source><translation>Alterar nome da câmera</translation></message><message><source>LNG_00064</source><translation>Canal: %1</translation></message><message><source>LNG_00063</source><translation>Nome original:%1</translation></message><message><source>LNG_00062</source><translation>Nenhum</translation></message><message><source>LNG_00061</source><translation>Digite o novo nome da câmera...</translation></message><message><source>LNG_00060</source><translation>Redefinir</translation></message><message><source>LNG_00059</source><translation>Cancelar</translation></message><message><source>LNG_00676</source><translation>Confirmar</translation></message><message><source>LNG_00677</source><translation>Cancelar</translation></message></context><context><name>NvrStatusManager</name><message><source>LNG_00516</source><translation>NVR simulado</translation></message><message><source>LNG_00515</source><translation>Disco 1</translation></message><message><source>LNG_00514</source><translation>Erro/falha crítica do disco (Simulação)</translation></message><message><source>LNG_00513</source><translation>Sem conexão ou erro de login (Simulação)</translation></message><message><source>LNG_00512</source><translation>Nenhuma conexão ou erro de login</translation></message><message><source>LNG_00511</source><translation>Erro ao ler o status do NVR (SDK)</translation></message><message><source>LNG_00510</source><translation>Alta carga de CPU (&gt;85%)</translation></message><message><source>LNG_00509</source><translation>Erro de hardware do dispositivo</translation></message><message><source>LNG_00508</source><translation>Disco %1</translation></message><message><source>LNG_00507</source><translation>Erro/falha crítica do disco</translation></message><message><source>LNG_00506</source><translation>Disco não formatado</translation></message><message><source>LNG_00505</source><translation>Disco cheio (substituição desativada)</translation></message></context></TS>
+        <message>
+            <source>LNG_00592</source>
+            <translation>Mesclar janelas de visualização</translation>
+        </message>
+        <message>
+            <source>LNG_00593</source>
+            <translation>Mesclar selecionado (%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00594</source>
+            <translation>Janelas de visualização divididas (%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00642</source>
+            <translation>Adicionar câmera</translation>
+        </message>
+        <message>
+            <source>LNG_00655</source>
+            <translation>Procurar...</translation>
+        </message>
+        <message>
+            <source>LNG_00674</source>
+            <translation>Renomear</translation>
+        </message>
+        <message>
+            <source>LNG_00678</source>
+            <translation>câmeras</translation>
+        </message>
+        <message>
+            <source>LNG_00813</source>
+            <translation>Proporção</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Preencher (cortar)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Ajuste (barras)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Esticar</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReorderableViewRow</name>
+        <message>
+            <source>LNG_00278</source>
+            <translation>Visível</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>Arraste para reordenar</translation>
+        </message>
+        <message>
+            <source>LNG_00660</source>
+            <translation>Cor</translation>
+        </message>
+        <message>
+            <source>LNG_00661</source>
+            <translation>Padrão</translation>
+        </message>
+        <message>
+            <source>LNG_00662</source>
+            <translation>Personalizado...</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Padrão (global)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Forçar GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Forçar CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00859</source>
+            <translation>Substituição de decodificação de vídeo por layout (clique para alternar: Padrão / GPU / CPU)</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecorderGroupsPanel</name>
+    </context>
+    <context>
+        <name>ViewGroupsPanel</name>
+        <message>
+            <source>LNG_00601</source>
+            <translation>Agrupe quaisquer layouts (layouts personalizados, visualizações NVR, grades NVR) para enquadrá-los e rotulá-los na barra superior e escolha a ordem arrastando e soltando.</translation>
+        </message>
+        <message>
+            <source>LNG_00607</source>
+            <translation>Todos os layouts</translation>
+        </message>
+        <message>
+            <source>LNG_00608</source>
+            <translation>Nenhum layout configurado ainda.</translation>
+        </message>
+        <message>
+            <source>LNG_00609</source>
+            <translation>Nenhum layout atribuído a este grupo ainda.</translation>
+        </message>
+        <message>
+            <source>LNG_00610</source>
+            <translation>Mover grupo para cima</translation>
+        </message>
+        <message>
+            <source>LNG_00611</source>
+            <translation>Mover grupo para baixo</translation>
+        </message>
+        <message>
+            <source>LNG_00612</source>
+            <translation>Disposição</translation>
+        </message>
+        <message>
+            <source>LNG_00613</source>
+            <translation>Grade NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00614</source>
+            <translation>Atribuído a grupos:</translation>
+        </message>
+        <message>
+            <source>LNG_00615</source>
+            <translation>Atribuir a grupos:</translation>
+        </message>
+        <message>
+            <source>LNG_00616</source>
+            <translation>Ordem de exibição da barra superior (arraste para reordenar grupos e layouts desagrupados)</translation>
+        </message>
+        <message>
+            <source>LNG_00617</source>
+            <translation>Mostrar também como desagrupado</translation>
+        </message>
+        <message>
+            <source>LNG_00618</source>
+            <translation>Nenhum layout é exibido como desagrupado.</translation>
+        </message>
+        <message>
+            <source>LNG_00278</source>
+            <translation>Visível</translation>
+        </message>
+        <message>
+            <source>LNG_00602</source>
+            <translation>Novo nome do grupo...</translation>
+        </message>
+        <message>
+            <source>LNG_00603</source>
+            <translation>Criar grupo</translation>
+        </message>
+        <message>
+            <source>LNG_00604</source>
+            <translation>Desagrupado</translation>
+        </message>
+        <message>
+            <source>LNG_00605</source>
+            <translation>Desagrupar tudo</translation>
+        </message>
+        <message>
+            <source>LNG_00606</source>
+            <translation>Remover do grupo</translation>
+        </message>
+        <message>
+            <source>LNG_00619</source>
+            <translation>Visualização NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00620</source>
+            <translation>Clique para expandir/recolher layouts de grupo para reordenação arrastando e soltando</translation>
+        </message>
+        <message>
+            <source>LNG_00623</source>
+            <translation>Recolhido por padrão</translation>
+        </message>
+        <message>
+            <source>LNG_00626</source>
+            <translation>Tem certeza de que deseja excluir o grupo "%1"? Os layouts permanecerão intactos.</translation>
+        </message>
+        <message>
+            <source>LNG_00627</source>
+            <translation>Sequência principal da barra superior (visualizações e grupos desagrupados – arraste para reordenar)</translation>
+        </message>
+        <message>
+            <source>LNG_00628</source>
+            <translation>Grupos (arraste verticalmente para reordenar, expanda para reordenar os layouts internos)</translation>
+        </message>
+        <message>
+            <source>LNG_00629</source>
+            <translation>Adicionar separador</translation>
+        </message>
+        <message>
+            <source>LNG_00630</source>
+            <translation>Quebra de linha</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>Arraste para reordenar</translation>
+        </message>
+        <message>
+            <source>LNG_00639</source>
+            <translation>Layouts ocultos</translation>
+        </message>
+        <message>
+            <source>LNG_00640</source>
+            <translation>Sem layouts ocultos.</translation>
+        </message>
+    <message><source>LNG_00982</source><translation>Visualização e pedido da barra superior</translation></message><message><source>LNG_00983</source><translation>Todos os layouts</translation></message><message><source>LNG_00984</source><translation>Escondido</translation></message><message><source>LNG_00985</source><translation>Somente grupo</translation></message><message><source>LNG_00986</source><translation>Na barra</translation></message><message><source>LNG_00987</source><translation>Layouts neste grupo</translation></message><message><source>LNG_00988</source><translation>Alternar associação ao grupo</translation></message></context>
+    <context>
+        <name>TopBarViewDelegate</name>
+        <message>
+            <source>LNG_00624</source>
+            <translation>Clique para recolher o grupo</translation>
+        </message>
+        <message>
+            <source>LNG_00633</source>
+            <translation>Fixar grupo aberto</translation>
+        </message>
+        <message>
+            <source>LNG_00634</source>
+            <translation>Liberar grupo (recolher por padrão)</translation>
+        </message>
+        <message>
+            <source>LNG_00625</source>
+            <translation>Clique para expandir o grupo</translation>
+        </message>
+    </context>
+    <context>
+        <name>TopBarViewsArea</name>
+    </context>
+    <context>
+        <name>CameraSearchWindow</name>
+        <message>
+            <source>LNG_00656</source>
+            <translation>Pesquisar câmera</translation>
+        </message>
+        <message>
+            <source>LNG_00657</source>
+            <translation>Pesquise por nome de câmera ou gravador...</translation>
+        </message>
+        <message>
+            <source>LNG_00658</source>
+            <translation>Nenhuma câmera correspondente encontrada</translation>
+        </message>
+        <message>
+            <source>LNG_00659</source>
+            <translation>Não atribuído a nenhuma visualização</translation>
+        </message>
+        <message>
+            <source>LNG_00069</source>
+            <translation>Câmera atribuída %1 canal. %2 para a janela de visualização %3</translation>
+        </message>
+        <message>
+            <source>LNG_00068</source>
+            <translation>Atribuir à viewport ativa</translation>
+        </message>
+        <message>
+            <source>LNG_00663</source>
+            <translation>Atribuído às visualizações:</translation>
+        </message>
+        <message>
+            <source>LNG_00469</source>
+            <translation>Reprodução</translation>
+        </message>
+        <message>
+            <source>LNG_00664</source>
+            <translation>Atribuir à viewport selecionada</translation>
+        </message>
+        <message>
+            <source>LNG_00665</source>
+            <translation>Destaque no layout</translation>
+        </message>
+    </context>
+    <context>
+        <name>CameraRenameWindow</name>
+        <message>
+            <source>LNG_00004</source>
+            <translation>NÃO</translation>
+        </message>
+        <message>
+            <source>LNG_00065</source>
+            <translation>Alterar nome da câmera</translation>
+        </message>
+        <message>
+            <source>LNG_00064</source>
+            <translation>Canal: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00063</source>
+            <translation>Nome original:%1</translation>
+        </message>
+        <message>
+            <source>LNG_00062</source>
+            <translation>Nenhum</translation>
+        </message>
+        <message>
+            <source>LNG_00061</source>
+            <translation>Digite o novo nome da câmera...</translation>
+        </message>
+        <message>
+            <source>LNG_00060</source>
+            <translation>Redefinir</translation>
+        </message>
+        <message>
+            <source>LNG_00059</source>
+            <translation>Cancelar</translation>
+        </message>
+        <message>
+            <source>LNG_00676</source>
+            <translation>Confirmar</translation>
+        </message>
+        <message>
+            <source>LNG_00677</source>
+            <translation>Cancelar</translation>
+        </message>
+    </context>
+    <context>
+        <name>NvrStatusManager</name>
+        <message>
+            <source>LNG_00516</source>
+            <translation>NVR simulado</translation>
+        </message>
+        <message>
+            <source>LNG_00515</source>
+            <translation>Disco 1</translation>
+        </message>
+        <message>
+            <source>LNG_00514</source>
+            <translation>Erro/falha crítica do disco (Simulação)</translation>
+        </message>
+        <message>
+            <source>LNG_00513</source>
+            <translation>Sem conexão ou erro de login (Simulação)</translation>
+        </message>
+        <message>
+            <source>LNG_00512</source>
+            <translation>Nenhuma conexão ou erro de login</translation>
+        </message>
+        <message>
+            <source>LNG_00511</source>
+            <translation>Erro ao ler o status do NVR (SDK)</translation>
+        </message>
+        <message>
+            <source>LNG_00510</source>
+            <translation>Alta carga de CPU (&gt;85%)</translation>
+        </message>
+        <message>
+            <source>LNG_00509</source>
+            <translation>Erro de hardware do dispositivo</translation>
+        </message>
+        <message>
+            <source>LNG_00508</source>
+            <translation>Disco %1</translation>
+        </message>
+        <message>
+            <source>LNG_00507</source>
+            <translation>Erro/falha crítica do disco</translation>
+        </message>
+        <message>
+            <source>LNG_00506</source>
+            <translation>Disco não formatado</translation>
+        </message>
+        <message>
+            <source>LNG_00505</source>
+            <translation>Disco cheio (substituição desativada)</translation>
+        </message>
+    </context>
+</TS>

@@ -112,5 +112,6 @@
         <file>src/SingleInstanceWarning.qml</file>
         <file>src/AuxiliaryLimitWarning.qml</file>
         <file>src/SnapshotSavedDialog.qml</file>
+        <file>src/remote.html</file>
     </qresource>
 </RCC>

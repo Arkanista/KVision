@@ -90,6 +90,49 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="3.3.0" date="2026-12-25">
+      <description>
+        <p>Major release combining all 3.3.0 beta updates with remote access security, performance profiles, and interface improvements. GPU decoding and the web remote control panel remain disabled by default.</p>
+        <ul>
+          <li>Added opt-in hardware (GPU) video decoding globally, per layout, and for auxiliary windows with automatic VRAM/RAM safety guards, freeze-free live switching, dynamic slot rebalancing, and detailed decoding badges</li>
+          <li>Added a disabled-by-default HTTPS LAN Web Remote Control panel with per-window sections, live grid preview and on-demand frame capture, system charts, display and context-menu toggles, config export/import, workstation name, and a custom update channel</li>
+          <li>Added desktop-only Default-Deny IP/CIDR Access Control and a persistent 30-day remote access audit log viewable read-only in Settings (retention configured via KVision.conf)</li>
+          <li>Added Normal, Eco (configurable 5/8/10/12/15 FPS cap and smart high-res grid downscaling), and Ultra-Eco performance profiles plus per-window pause of decoding and rendering when minimized (Windows, X11, and Wayland)</li>
+          <li>Redesigned Layout Groups editor, unified segmented action bars with adjustable transparency, dedicated Decoding &amp; Quality and Remote Control tabs, and dual-line CPU, GPU, and VRAM charts including integrated GPUs</li>
+          <li>Improved Linux Keep Awake D-Bus recovery and fixed language-switch freezes, IP ACL persistence, un-minimize playback resume, remote restart conflicts, NVR layout naming, and window size persistence</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.3.0-beta.3" date="2026-12-24" type="development">
+      <description>
+        <p>Reliability update building on v3.3.0-beta.2 for unattended Linux camera stations.</p>
+        <ul>
+          <li>Automatically re-acquire Linux D-Bus Keep Awake / Prevent Screen Blanking inhibitors (org.freedesktop.ScreenSaver, org.gnome.SessionManager, and org.freedesktop.PowerManagement.Inhibit) when a desktop service starts late at login or restarts</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.3.0-beta.2" date="2026-12-22" type="development">
+      <description>
+        <p>Stability-focused Beta 2 update building on v3.3.0-beta.1 to prevent UI freezes and VRAM exhaustion when switching active layouts to GPU decoding.</p>
+        <ul>
+          <li>Added an automatic VRAM/RAM safety guard (NVML, Linux DRM sysfs, Windows DXGI, and iGPU RAM headroom) with a short in-flight reservation buffer so remaining cameras stay on CPU when memory runs low, without slowing down grid startup</li>
+          <li>Added freeze-free live CPU/GPU layout switching with slot/VRAM pre-check (skipping unnecessary reloads), gentle per-tile stagger, fullscreen GPU pre-check, and debounced dynamic viewport rebalancing when changing the GPU slot limit</li>
+          <li>Reduced per-stream GPU VRAM usage with tighter hardware decoder frame queues, added an automatic 30-second allocation-failure circuit breaker, and added a VRAM limit indicator in Settings and the web remote panel</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.3.0-beta.1" date="2026-12-22" type="development">
+      <description>
+        <p>Beta preview introducing optional hardware (GPU) video decoding, a global live stream quality switch, and a built-in HTTPS LAN Web Remote Control panel.</p>
+        <ul>
+          <li>Added opt-in GPU video decoding globally, per layout (Default, GPU, CPU), and for auxiliary windows with shared concurrent GPU slot limits, automatic CPU fallback, detailed decoding badges, and dual-line CPU, GPU, and VRAM charts (total system vs. KVision) with integrated GPU support</li>
+          <li>Added a global live stream quality switch (Auto, Main, Sub) for cameras set to Auto mode</li>
+          <li>Added a disabled-by-default HTTPS LAN Web Remote Control panel with separate sections per window, per-window fullscreen and live grid preview with on-demand frame capture, per-layout decoding controls, live system statistics charts, overlay and context-menu checkboxes, and config export/import</li>
+          <li>Added dedicated Decoding &amp; Quality and Remote Control tabs in Settings plus a protected custom update channel option</li>
+          <li>Fixed desktop UI freezes on language change, remote restart conflicts, auxiliary GPU startup timing, integrated GPU fdinfo stats reading, default NVR layout naming, Settings sidebar version wrapping, and window size persistence</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.2.0" date="2026-12-21">
       <description>
         <ul>

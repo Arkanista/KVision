@@ -2,6 +2,7 @@ import QtQuick 2.12
 import QtQuick.Layouts 1.12
 import QtQuick.Controls 2.12
 import QtQuick.Dialogs 1.3 as QuickDialogs
+import CCTV_Viewer.Core 1.0
 import CCTV_Viewer.Themes 1.0
 
 Item {
@@ -399,6 +400,84 @@ Item {
                     }
                 }
             }
+        }
+
+        // Per-layout GPU / CPU decoding override (cycles: "" default -> "gpu" -> "cpu")
+        Button {
+            id: hwDecodeBtn
+            implicitWidth: 64
+            implicitHeight: 28
+            readonly property string mode: (root.layout && root.layout.videoDecodingMode) ? String(root.layout.videoDecodingMode) : ""
+            readonly property string accentHex: mode === "gpu" ? "#22c55e" : (mode === "cpu" ? "#94a3b8" : "#38bdf8")
+            readonly property string strokeEnc: mode === "gpu" ? "%2322c55e" : (mode === "cpu" ? "%2394a3b8" : "%2338bdf8")
+            contentItem: RowLayout {
+                anchors.centerIn: parent
+                spacing: 4
+
+                Image {
+                    Layout.preferredWidth: 14
+                    Layout.preferredHeight: 14
+                    sourceSize.width: 14
+                    sourceSize.height: 14
+                    fillMode: Image.PreserveAspectFit
+                    source: {
+                        var c = hwDecodeBtn.strokeEnc;
+                        if (hwDecodeBtn.mode === "gpu") {
+                            // Checkmark icon (GPU explicitly enabled)
+                            return "data:image/svg+xml;utf8," +
+                                   "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'>" +
+                                   "<polyline points='20 6 9 17 4 12'/></svg>";
+                        }
+                        if (hwDecodeBtn.mode === "cpu") {
+                            // CPU microchip icon (die + pins on all sides)
+                            return "data:image/svg+xml;utf8," +
+                                   "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
+                                   "<rect x='6' y='6' width='12' height='12' rx='2'/>" +
+                                   "<rect x='9.5' y='9.5' width='5' height='5' rx='0.5'/>" +
+                                   "<path d='M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4'/></svg>";
+                        }
+                        // Default/global inherit icon (circle arrows / auto)
+                        return "data:image/svg+xml;utf8," +
+                               "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
+                               "<path d='M21 12a9 9 0 1 1-2.64-6.36'/>" +
+                               "<polyline points='21 3 21 9 15 9'/>" +
+                               "<circle cx='12' cy='12' r='2.2'/></svg>";
+                    }
+                }
+
+                Text {
+                    text: hwDecodeBtn.mode === "cpu" ? "CPU" : "GPU"
+                    color: hwDecodeBtn.accentHex
+                    font.pixelSize: 10
+                    font.bold: true
+                }
+            }
+            background: Rectangle {
+                color: hwDecodeBtn.mode === "gpu"
+                    ? (hwDecodeBtn.hovered ? "#173d25" : "#102819")
+                    : (hwDecodeBtn.mode === "cpu"
+                        ? (hwDecodeBtn.hovered ? "#242d37" : "#1a2027")
+                        : (hwDecodeBtn.hovered ? "#173245" : "#0f2230"))
+                radius: 6
+                border.color: hwDecodeBtn.mode === "gpu"
+                    ? "#22c55e"
+                    : (hwDecodeBtn.mode === "cpu"
+                        ? (hwDecodeBtn.hovered ? "#64748b" : "#475569")
+                        : (hwDecodeBtn.hovered ? "#38bdf8" : "#2b6b8f"))
+                border.width: hwDecodeBtn.mode === "" ? 1 : 1.2
+            }
+            onClicked: {
+                if (!root.layout) return;
+                var next = mode === "" ? "gpu" : (mode === "gpu" ? "cpu" : "");
+                root.layout.videoDecodingMode = next;
+                if (next === "gpu" && typeof VideoDecoding !== "undefined" && !VideoDecoding.checked && !VideoDecoding.checking) {
+                    VideoDecoding.check();
+                }
+            }
+            ToolTip.delay: Compact.toolTipDelay
+            ToolTip.timeout: Compact.toolTipTimeout
+            ToolTip.visible: hwDecodeBtn.hovered
+            ToolTip.text: qsTr("LNG_00859") + " (" + (mode === "gpu" ? qsTr("LNG_00857") : (mode === "cpu" ? qsTr("LNG_00858") : qsTr("LNG_00856"))) + ")"
         }
 
         // Visible Checkbox

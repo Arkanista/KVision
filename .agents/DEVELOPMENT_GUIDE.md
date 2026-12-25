@@ -1,6 +1,6 @@
 # KVision Development Guide & SDK Gotchas
 
-Domain rules, SDK gotchas, troubleshooting runbook, and build/release commands as of **v3.2.0** (`master`).
+Domain rules, SDK gotchas, troubleshooting runbook, and build/release commands as of **v3.3.0-beta.1** (`feat/gpu-decoding-and-remote`).
 
 ---
 
@@ -43,6 +43,14 @@ const int ipChanNum = static_cast<int>(devInfo.struDeviceV30.byIPChanNum)
 * **Auxiliary Window Won't Open**: Check `auxiliaryLimit` (0–3) and stale `QLockFile` locks (`*-aux-slot-*.lock`) in OS temp dir.
 * **Testing Without Real Config**: Use `--demo` (isolated temp INI + sample feeds + virtual PTZ).
 
+### Key `v3.3.0-beta.1` Gotchas
+1. **X11 header macro pollution (`Bool`, `Unsorted`)**: `qmlavhwoutput.h` includes `<GL/glx.h>` → `<X11/Xlib.h>`. Always include Qt headers **before** `#include "qmlavhwoutput.h"` (and `#undef Bool` if needed).
+2. **Linux `procfs` `st_size == 0` with `QTextStream::atEnd()`**: Files like `/proc/<pid>/fdinfo/*` report size `0`, so `QTextStream(&f).atEnd()` immediately returns `true` before reading a line. Always use `QFile::readAll()` + `.split('\n')`.
+3. **Qt 5 `QQmlEngine::retranslate()` safety**: Store translatable static lists and `Repeater` models with `QT_TR_NOOP(...)`, resolve `qsTr(...)` inside delegates, and delay `retranslate()` slightly (e.g. `60ms`) so open Settings/changelog views do not freeze or crash on language switch.
+4. **Auxiliary QML LIFO `Component.onCompleted` order**: Explicitly call `loadGeneralSettings()` and `maybeStartGpuProbe()` rather than relying on sibling `Settings` initialization order.
+5. **Window size persistence**: Debounce normal-window geometry saves gated to `Window.Windowed` instead of using deprecated QML `Binding` blocks without `restoreMode`.
+6. **Layout naming consistency**: Always resolve display names with `rootWindow.formatLayoutViewLabel(index, model)` so default NVR layouts show the recorder name instead of generic fallback labels.
+
 ---
 
 ## 3. Build, Test, Translate & Package Commands
@@ -62,6 +70,7 @@ cmake --build build -j$(nproc)
 ./build/kvision --auxiliary --auxiliary-id 1     # Auxiliary multi-monitor window
 ./build/kvision --mock-new-version               # Offline update UI test
 ./build/kvision --mock-current-version 3.0.0     # Test online update check
+./build/kvision --probe-gpu                      # Isolated HW decoding probe (internal)
 
 # 3. Diagnostic Tools
 ./build/diagnose_live

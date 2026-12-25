@@ -27,7 +27,122 @@
             <source>LNG_00001</source>
             <translation>يغلق</translation>
         </message>
-    </context>
+        <message>
+            <source>LNG_00889</source>
+            <translation>فك التشفير والجودة</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>التحكم عن بعد</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>الحد الأقصى لفتحات GPU المتزامنة</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>الحد الأقصى لأجهزة فك ترميز الأجهزة المتزامنة عبر جميع منافذ العرض (حتى في تخطيطات Force GPU). قم بزيادة هذه القيمة (على سبيل المثال 25) إذا كانت وحدة معالجة الرسومات الخاصة بك تحتوي على ذاكرة فيديو كافية.</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>البروتوكول وأمن TLS</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS (SSL/TLS — مستحسن)</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP (غير مشفر، شبكة LAN فقط)</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>المصادقة والشبكة</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>الشهادة SHA-256: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>إعادة إنشاء الشهادة الموقعة ذاتيًا</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>شهادة مخصصة (.crt / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>مفتاح خاص مخصص (.key / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>اتركه فارغًا لاستخدام الشهادة الموقعة ذاتيًا التي تم إنشاؤها تلقائيًا. سيطلب متصفحك الوثوق به مرة واحدة عند الزيارة الأولى.</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>TLS / OpenSSL غير متاح على هذا النظام. قم بالتبديل إلى HTTP أو قم بتثبيت OpenSSL.</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>انسخ عنوان URL</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>منسوخ!</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>يتوفر جهاز التحكم عن بعد فقط في نافذة KVision الرئيسية (وليس النوافذ المساعدة).</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>نشيط</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>عاجز</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>تم إعادة إنشاء الشهادة بنجاح.</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>إظهار/إخفاء كلمة المرور</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>اتركه فارغًا للافتراضي (Arkanista/KVision)</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>مسارات شهادة TLS المخصصة الاختيارية</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>المجموع</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>فك تشفير فيديو الأجهزة الاختيارية (GPU) مع عناصر تحكم نافذة عامة لكل تخطيط (افتراضي/GPU/CPU) ومساعدة، وحدود فتحات GPU المتزامنة المشتركة، والتراجع التلقائي لوحدة المعالجة المركزية، وشارات فك التشفير التفصيلية، ومخططات استخدام وحدة المعالجة المركزية (CPU) ووحدة معالجة الرسومات (GPU) وVRAM ثنائية الخط (النظام الإجمالي مقابل KVision) مع دعم وحدة معالجة الرسومات (Intel i915/xe وAMD APU وذاكرة GPU المشتركة لنظام Windows).</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>مفتاح جودة البث المباشر العالمي (تلقائي / رئيسي / فرعي) لجميع الكاميرات المضبوطة على الوضع التلقائي.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>جهاز تحكم عن بعد للويب HTTPS LAN مدمج (معطل افتراضيًا) مع أقسام منفصلة للنافذة الرئيسية وكل نافذة مساعدة، ومعاينة ملء الشاشة لكل نافذة ومعاينة الشبكة المباشرة مع التقاط الإطار عند الطلب، وأدوات التحكم في فك التشفير لكل تخطيط، ومخططات إحصائيات النظام، ومربعات اختيار التراكب/قائمة السياق، وتصدير/استيراد التكوين.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>علامات التبويب المخصصة لفك التشفير والجودة والتحكم عن بعد في الإعدادات، بالإضافة إلى خيار قناة التحديث المخصصة المحمية.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>تتجمد/تتعطل واجهة مستخدم سطح المكتب الثابتة عند تغيير اللغة، وتعارض مثيل واحد لإعادة التشغيل عن بُعد، وقراءة إحصائيات GPU /proc/&lt;pid&gt;/fdinfo المدمجة، وتسمية تخطيط NVR الافتراضية في لوحة الويب وأدوات التخطيط والشبكة، والتفاف إصدار الشريط الجانبي للإعدادات، واستمرار حجم النافذة عبر ملء الشاشة/تعظيم التحولات.</translation>
+        </message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>
@@ -150,7 +265,15 @@
             <source>LNG_00004</source>
             <translation>لا</translation>
         </message>
-    <message><source>LNG_00588</source><translation>قفل خيارات الشبكة</translation></message><message><source>LNG_00589</source><translation>فتح خيارات الشبكة</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>قفل خيارات الشبكة</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>فتح خيارات الشبكة</translation>
+        </message>
+    </context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -575,7 +698,39 @@
             <source>LNG_00021</source>
             <translation>تحميل</translation>
         </message>
-    <message><source>LNG_00727</source><translation>تصدير القنوات المحددة إلى ملفات MP4</translation></message><message><source>LNG_00728</source><translation>النطاق الزمني للتصدير</translation></message><message><source>LNG_00729</source><translation>مدة:</translation></message><message><source>LNG_00730</source><translation>الكاميرات وملفات الإخراج</translation></message><message><source>LNG_00731</source><translation>حدد الكل</translation></message><message><source>LNG_00732</source><translation>قم بإلغاء التحديد</translation></message><message><source>LNG_00733</source><translation>المحدد: %1 / %2</translation></message><message><source>LNG_00734</source><translation>حدد كاميرا واحدة على الأقل لبدء التنزيل</translation></message></context>
+        <message>
+            <source>LNG_00727</source>
+            <translation>تصدير القنوات المحددة إلى ملفات MP4</translation>
+        </message>
+        <message>
+            <source>LNG_00728</source>
+            <translation>النطاق الزمني للتصدير</translation>
+        </message>
+        <message>
+            <source>LNG_00729</source>
+            <translation>مدة:</translation>
+        </message>
+        <message>
+            <source>LNG_00730</source>
+            <translation>الكاميرات وملفات الإخراج</translation>
+        </message>
+        <message>
+            <source>LNG_00731</source>
+            <translation>حدد الكل</translation>
+        </message>
+        <message>
+            <source>LNG_00732</source>
+            <translation>قم بإلغاء التحديد</translation>
+        </message>
+        <message>
+            <source>LNG_00733</source>
+            <translation>المحدد: %1 / %2</translation>
+        </message>
+        <message>
+            <source>LNG_00734</source>
+            <translation>حدد كاميرا واحدة على الأقل لبدء التنزيل</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionDownloader</name>
         <message>
@@ -720,7 +875,15 @@
             <source>LNG_00489</source>
             <translation>فشل تحويل الجزء %1 إلى MP4: %2</translation>
         </message>
-    <message><source>LNG_00815</source><translation>جارٍ تنزيل وفك تشفير المقطع %1/%2...</translation></message><message><source>LNG_00816</source><translation>تعذر فك تشفير الدفق المشفر (تحقق من مفتاح الدفق)</translation></message></context>
+        <message>
+            <source>LNG_00815</source>
+            <translation>جارٍ تنزيل وفك تشفير المقطع %1/%2...</translation>
+        </message>
+        <message>
+            <source>LNG_00816</source>
+            <translation>تعذر فك تشفير الدفق المشفر (تحقق من مفتاح الدفق)</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionManager</name>
         <message>
@@ -897,7 +1060,103 @@
             <source>LNG_00058</source>
             <translation>يحفظ</translation>
         </message>
-    <message><source>LNG_00644</source><translation>إضافة كافة القنوات إلى التخطيط النشط</translation></message><message><source>LNG_00645</source><translation>إضافة القنوات المحددة إلى التخطيط النشط</translation></message><message><source>LNG_00647</source><translation>حدد الكاميرا</translation></message><message><source>LNG_00648</source><translation>تمت إضافة %1 كاميرات إلى التخطيط النشط</translation></message><message><source>LNG_00760</source><translation>تعطيل القناة (إخفاء من الأرشيف والبحث)</translation></message><message><source>LNG_00761</source><translation>تمكين القناة (تظهر في الأرشيف والبحث)</translation></message><message><source>LNG_00762</source><translation>عاجز</translation></message><message><source>LNG_00763</source><translation>تعطيل القنوات المحددة</translation></message><message><source>LNG_00764</source><translation>تمكين القنوات المحددة</translation></message><message><source>LNG_00765</source><translation>إظهار القنوات المعطلة</translation></message><message><source>LNG_00766</source><translation>IP: %1 | المنفذ: %2 | %3/%4 قنوات نشطة</translation></message><message><source>LNG_00767</source><translation>حدد / قم بإلغاء تحديد جميع القنوات المرئية</translation></message><message><source>LNG_00774</source><translation>تم تعطيل PTZ لهذا المسجل (انقر للتمكين)</translation></message><message><source>LNG_00775</source><translation>تم تمكين PTZ لهذه الكاميرا (انقر للتعطيل)</translation></message><message><source>LNG_00776</source><translation>تم تعطيل PTZ لهذه الكاميرا (انقر للتمكين)</translation></message><message><source>LNG_00786</source><translation>ملء (اقتصاص)</translation></message><message><source>LNG_00787</source><translation>صالح (الحانات)</translation></message><message><source>LNG_00788</source><translation>تمتد</translation></message><message><source>LNG_00801</source><translation>ملاءمة الفيديو: عالمي (انقر للتدوير)</translation></message><message><source>LNG_00802</source><translation>ملاءمة الفيديو: تعبئة (انقر للدورة)</translation></message><message><source>LNG_00803</source><translation>ملاءمة الفيديو: ملائمة (انقر للتدوير)</translation></message><message><source>LNG_00804</source><translation>ملاءمة الفيديو: تمديد (انقر للدورة)</translation></message><message><source>LNG_00805</source><translation>ضبط الفيديو المناسب للكاميرات المحددة</translation></message><message><source>LNG_00806</source><translation>عالمي (افتراضي)</translation></message></context>
+        <message>
+            <source>LNG_00644</source>
+            <translation>إضافة كافة القنوات إلى التخطيط النشط</translation>
+        </message>
+        <message>
+            <source>LNG_00645</source>
+            <translation>إضافة القنوات المحددة إلى التخطيط النشط</translation>
+        </message>
+        <message>
+            <source>LNG_00647</source>
+            <translation>حدد الكاميرا</translation>
+        </message>
+        <message>
+            <source>LNG_00648</source>
+            <translation>تمت إضافة %1 كاميرات إلى التخطيط النشط</translation>
+        </message>
+        <message>
+            <source>LNG_00760</source>
+            <translation>تعطيل القناة (إخفاء من الأرشيف والبحث)</translation>
+        </message>
+        <message>
+            <source>LNG_00761</source>
+            <translation>تمكين القناة (تظهر في الأرشيف والبحث)</translation>
+        </message>
+        <message>
+            <source>LNG_00762</source>
+            <translation>عاجز</translation>
+        </message>
+        <message>
+            <source>LNG_00763</source>
+            <translation>تعطيل القنوات المحددة</translation>
+        </message>
+        <message>
+            <source>LNG_00764</source>
+            <translation>تمكين القنوات المحددة</translation>
+        </message>
+        <message>
+            <source>LNG_00765</source>
+            <translation>إظهار القنوات المعطلة</translation>
+        </message>
+        <message>
+            <source>LNG_00766</source>
+            <translation>IP: %1 | المنفذ: %2 | %3/%4 قنوات نشطة</translation>
+        </message>
+        <message>
+            <source>LNG_00767</source>
+            <translation>حدد / قم بإلغاء تحديد جميع القنوات المرئية</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>تم تعطيل PTZ لهذا المسجل (انقر للتمكين)</translation>
+        </message>
+        <message>
+            <source>LNG_00775</source>
+            <translation>تم تمكين PTZ لهذه الكاميرا (انقر للتعطيل)</translation>
+        </message>
+        <message>
+            <source>LNG_00776</source>
+            <translation>تم تعطيل PTZ لهذه الكاميرا (انقر للتمكين)</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>ملء (اقتصاص)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>صالح (الحانات)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>تمتد</translation>
+        </message>
+        <message>
+            <source>LNG_00801</source>
+            <translation>ملاءمة الفيديو: عالمي (انقر للتدوير)</translation>
+        </message>
+        <message>
+            <source>LNG_00802</source>
+            <translation>ملاءمة الفيديو: تعبئة (انقر للدورة)</translation>
+        </message>
+        <message>
+            <source>LNG_00803</source>
+            <translation>ملاءمة الفيديو: ملائمة (انقر للتدوير)</translation>
+        </message>
+        <message>
+            <source>LNG_00804</source>
+            <translation>ملاءمة الفيديو: تمديد (انقر للدورة)</translation>
+        </message>
+        <message>
+            <source>LNG_00805</source>
+            <translation>ضبط الفيديو المناسب للكاميرات المحددة</translation>
+        </message>
+        <message>
+            <source>LNG_00806</source>
+            <translation>عالمي (افتراضي)</translation>
+        </message>
+    </context>
     <context>
         <name>NvrSettingsPanel</name>
         <message>
@@ -1124,7 +1383,107 @@
             <source>LNG_00534</source>
             <translation>منفذ RTSP (554)</translation>
         </message>
-    <message><source>LNG_00569</source><translation>جهاز تسجيل بعيد (WAN / NAT)</translation></message><message><source>LNG_00570</source><translation>يحسّن البث عبر الإنترنت/NAT: يوسّع مخازن فحص FFmpeg ومهل الانتظار، ويفرض نقل TCP، ويستخدم البث الفرعي (Sub) في الشبكة مع التبديل التلقائي إلى البث الرئيسي (Main) عند التكبير (ما لم يُفرض Sub يدوياً)، ويشغّل الكاميرات تدريجياً، ويتجاوز منافذ HTTP غير المتاحة.</translation></message><message><source>LNG_00571</source><translation>فحص المنافذ</translation></message><message><source>LNG_00572</source><translation>جارٍ فحص المنافذ...</translation></message><message><source>LNG_00573</source><translation>أدخل عنوان IP لجهاز التسجيل لفحص المنافذ.</translation></message><message><source>LNG_00574</source><translation>مفتوح (%1 مللي ثانية) — الدخول والحالة والأرشيف</translation></message><message><source>LNG_00575</source><translation>غير متاح — مطلوب لتسجيل الدخول عبر SDK والأرشيف</translation></message><message><source>LNG_00576</source><translation>مفتوح (%1 مللي ثانية) — البث المباشر (Live View)</translation></message><message><source>LNG_00577</source><translation>غير متاح — مطلوب للبث المباشر (يرجى توجيه هذا المنفذ في الراوتر!)</translation></message><message><source>LNG_00578</source><translation>مفتوح (%1 مللي ثانية) — اكتشاف ISAPI السريع</translation></message><message><source>LNG_00579</source><translation>غير متاح — اختياري عندما يكون منفذ SDK مفتوحاً</translation></message><message><source>LNG_00580</source><translation>تم اكتشاف الكاميرات عبر SDK، لكن منفذ RTSP (%1) غير متاح — يتطلب البث المباشر توجيه منفذ RTSP!</translation></message><message><source>LNG_00632</source><translation>حفظ التغييرات</translation></message><message><source>LNG_00646</source><translation>الصور المصغرة: %1/%2 (%3%)</translation></message><message><source>LNG_00773</source><translation>تم تمكين PTZ (انقر لتعطيل PTZ لهذا المسجل)</translation></message><message><source>LNG_00774</source><translation>تم تعطيل PTZ لهذا المسجل (انقر للتمكين)</translation></message><message><source>LNG_00782</source><translation>تخطيط NVR موجود بالفعل</translation></message><message><source>LNG_00783</source><translation>استعادة تخطيط NVR</translation></message><message><source>LNG_00784</source><translation>لا توجد كاميرات نشطة لإنشاء تخطيط NVR</translation></message><message><source>LNG_00795</source><translation>مفتاح الدفق (اختياري)</translation></message><message><source>LNG_00796</source><translation>رمز التحقق (إذا تم تمكين تشفير الدفق)</translation></message><message><source>LNG_00797</source><translation>رمز التحقق Hik-Connect حساس لحالة الأحرف للمسجلات مع تمكين Stream Encryption. اتركه فارغًا للمسجلات غير المشفرة (يستخدم RTSP المسرع بواسطة GPU).</translation></message><message><source>LNG_00800</source><translation>إظهار/إخفاء مفتاح البث</translation></message><message><source>LNG_00807</source><translation>عند تعيين مفتاح البث، يستخدم العرض المباشر والتشغيل والصور المصغرة والتنزيلات Hikvision SDK (PlayM4) بدلاً من RTSP/FFmpeg. يتم فك تشفير الفيديو وفك تشفيره على وحدة المعالجة المركزية دون تسريع أجهزة وحدة معالجة الرسومات (استخدام أعلى لوحدة المعالجة المركزية على الشبكات الكبيرة)، ويتم إعادة تشفير التنزيلات المشفرة إلى MP4 بسرعة. اتركه فارغًا ما لم يتم تمكين Stream Encryption على المُسجل.</translation></message><message><source>LNG_00826</source><translation>ميزة BETA — قد لا تعمل كما هو متوقع أو قد لا تعمل على الإطلاق.</translation></message></context>
+        <message>
+            <source>LNG_00569</source>
+            <translation>جهاز تسجيل بعيد (WAN / NAT)</translation>
+        </message>
+        <message>
+            <source>LNG_00570</source>
+            <translation>يحسّن البث عبر الإنترنت/NAT: يوسّع مخازن فحص FFmpeg ومهل الانتظار، ويفرض نقل TCP، ويستخدم البث الفرعي (Sub) في الشبكة مع التبديل التلقائي إلى البث الرئيسي (Main) عند التكبير (ما لم يُفرض Sub يدوياً)، ويشغّل الكاميرات تدريجياً، ويتجاوز منافذ HTTP غير المتاحة.</translation>
+        </message>
+        <message>
+            <source>LNG_00571</source>
+            <translation>فحص المنافذ</translation>
+        </message>
+        <message>
+            <source>LNG_00572</source>
+            <translation>جارٍ فحص المنافذ...</translation>
+        </message>
+        <message>
+            <source>LNG_00573</source>
+            <translation>أدخل عنوان IP لجهاز التسجيل لفحص المنافذ.</translation>
+        </message>
+        <message>
+            <source>LNG_00574</source>
+            <translation>مفتوح (%1 مللي ثانية) — الدخول والحالة والأرشيف</translation>
+        </message>
+        <message>
+            <source>LNG_00575</source>
+            <translation>غير متاح — مطلوب لتسجيل الدخول عبر SDK والأرشيف</translation>
+        </message>
+        <message>
+            <source>LNG_00576</source>
+            <translation>مفتوح (%1 مللي ثانية) — البث المباشر (Live View)</translation>
+        </message>
+        <message>
+            <source>LNG_00577</source>
+            <translation>غير متاح — مطلوب للبث المباشر (يرجى توجيه هذا المنفذ في الراوتر!)</translation>
+        </message>
+        <message>
+            <source>LNG_00578</source>
+            <translation>مفتوح (%1 مللي ثانية) — اكتشاف ISAPI السريع</translation>
+        </message>
+        <message>
+            <source>LNG_00579</source>
+            <translation>غير متاح — اختياري عندما يكون منفذ SDK مفتوحاً</translation>
+        </message>
+        <message>
+            <source>LNG_00580</source>
+            <translation>تم اكتشاف الكاميرات عبر SDK، لكن منفذ RTSP (%1) غير متاح — يتطلب البث المباشر توجيه منفذ RTSP!</translation>
+        </message>
+        <message>
+            <source>LNG_00632</source>
+            <translation>حفظ التغييرات</translation>
+        </message>
+        <message>
+            <source>LNG_00646</source>
+            <translation>الصور المصغرة: %1/%2 (%3%)</translation>
+        </message>
+        <message>
+            <source>LNG_00773</source>
+            <translation>تم تمكين PTZ (انقر لتعطيل PTZ لهذا المسجل)</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>تم تعطيل PTZ لهذا المسجل (انقر للتمكين)</translation>
+        </message>
+        <message>
+            <source>LNG_00782</source>
+            <translation>تخطيط NVR موجود بالفعل</translation>
+        </message>
+        <message>
+            <source>LNG_00783</source>
+            <translation>استعادة تخطيط NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00784</source>
+            <translation>لا توجد كاميرات نشطة لإنشاء تخطيط NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00795</source>
+            <translation>مفتاح الدفق (اختياري)</translation>
+        </message>
+        <message>
+            <source>LNG_00796</source>
+            <translation>رمز التحقق (إذا تم تمكين تشفير الدفق)</translation>
+        </message>
+        <message>
+            <source>LNG_00797</source>
+            <translation>رمز التحقق Hik-Connect حساس لحالة الأحرف للمسجلات مع تمكين Stream Encryption. اتركه فارغًا للمسجلات غير المشفرة (يستخدم RTSP المسرع بواسطة GPU).</translation>
+        </message>
+        <message>
+            <source>LNG_00800</source>
+            <translation>إظهار/إخفاء مفتاح البث</translation>
+        </message>
+        <message>
+            <source>LNG_00807</source>
+            <translation>عند تعيين مفتاح البث، يستخدم العرض المباشر والتشغيل والصور المصغرة والتنزيلات Hikvision SDK (PlayM4) بدلاً من RTSP/FFmpeg. يتم فك تشفير الفيديو وفك تشفيره على وحدة المعالجة المركزية دون تسريع أجهزة وحدة معالجة الرسومات (استخدام أعلى لوحدة المعالجة المركزية على الشبكات الكبيرة)، ويتم إعادة تشفير التنزيلات المشفرة إلى MP4 بسرعة. اتركه فارغًا ما لم يتم تمكين Stream Encryption على المُسجل.</translation>
+        </message>
+        <message>
+            <source>LNG_00826</source>
+            <translation>ميزة BETA — قد لا تعمل كما هو متوقع أو قد لا تعمل على الإطلاق.</translation>
+        </message>
+    </context>
     <context>
         <name>NvrStatusDialog</name>
         <message>
@@ -1957,7 +2316,35 @@
             <source>LNG_00111</source>
             <translation>افتح مجلد اللقطات</translation>
         </message>
-    <message><source>LNG_00068</source><translation>تعيين إلى إطار العرض النشط</translation></message><message><source>LNG_00725</source><translation>يلزم تسجيل الدخول إلى المسجل بواسطة SDK — غير قادر على تحميل معلومات التسجيل.</translation></message><message><source>LNG_00736</source><translation>إخفاء كشف الحركة على الجدول الزمني</translation></message><message><source>LNG_00737</source><translation>إظهار كشف الحركة على الجدول الزمني</translation></message><message><source>LNG_00738</source><translation>كشف الحركة نشط</translation></message><message><source>LNG_00739</source><translation>الاحتفاظ بالمسجل: %1</translation></message><message><source>LNG_00751</source><translation>انتقل إلى الوقت (س س: مم)، اضغط على إنتر</translation></message></context>
+        <message>
+            <source>LNG_00068</source>
+            <translation>تعيين إلى إطار العرض النشط</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>يلزم تسجيل الدخول إلى المسجل بواسطة SDK — غير قادر على تحميل معلومات التسجيل.</translation>
+        </message>
+        <message>
+            <source>LNG_00736</source>
+            <translation>إخفاء كشف الحركة على الجدول الزمني</translation>
+        </message>
+        <message>
+            <source>LNG_00737</source>
+            <translation>إظهار كشف الحركة على الجدول الزمني</translation>
+        </message>
+        <message>
+            <source>LNG_00738</source>
+            <translation>كشف الحركة نشط</translation>
+        </message>
+        <message>
+            <source>LNG_00739</source>
+            <translation>الاحتفاظ بالمسجل: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00751</source>
+            <translation>انتقل إلى الوقت (س س: مم)، اضغط على إنتر</translation>
+        </message>
+    </context>
     <context>
         <name>Player</name>
         <message>
@@ -2144,7 +2531,43 @@
             <source>LNG_00187</source>
             <translation>إغلاق عرض الترجيع</translation>
         </message>
-    <message><source>LNG_00581</source><translation>منفذ RTSP (%1) غير متاح</translation></message><message><source>LNG_00754</source><translation>تم إيقاف العرض المباشر مؤقتًا (الأرشيف مفتوح)</translation></message><message><source>LNG_00771</source><translation>التحكم في PTZ (مفاتيح الأسهم تحرك الكاميرا في وضع ملء الشاشة)</translation></message><message><source>LNG_00772</source><translation>سرعة PTZ (انقر: أسرع، انقر بزر الماوس الأيمن: أبطأ)</translation></message><message><source>LNG_00100</source><translation>يغلق</translation></message><message><source>LNG_00798</source><translation>لم يتم استلام أي فيديو تم فك تشفيره - تحقق من مفتاح البث</translation></message><message><source>LNG_00799</source><translation>جارٍ الاتصال بالبث المباشر...</translation></message><message><source>LNG_00725</source><translation>يلزم تسجيل الدخول إلى المسجل بواسطة SDK — غير قادر على تحميل معلومات التسجيل.</translation></message></context>
+        <message>
+            <source>LNG_00581</source>
+            <translation>منفذ RTSP (%1) غير متاح</translation>
+        </message>
+        <message>
+            <source>LNG_00754</source>
+            <translation>تم إيقاف العرض المباشر مؤقتًا (الأرشيف مفتوح)</translation>
+        </message>
+        <message>
+            <source>LNG_00771</source>
+            <translation>التحكم في PTZ (مفاتيح الأسهم تحرك الكاميرا في وضع ملء الشاشة)</translation>
+        </message>
+        <message>
+            <source>LNG_00772</source>
+            <translation>سرعة PTZ (انقر: أسرع، انقر بزر الماوس الأيمن: أبطأ)</translation>
+        </message>
+        <message>
+            <source>LNG_00100</source>
+            <translation>يغلق</translation>
+        </message>
+        <message>
+            <source>LNG_00798</source>
+            <translation>لم يتم استلام أي فيديو تم فك تشفيره - تحقق من مفتاح البث</translation>
+        </message>
+        <message>
+            <source>LNG_00799</source>
+            <translation>جارٍ الاتصال بالبث المباشر...</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>يلزم تسجيل الدخول إلى المسجل بواسطة SDK — غير قادر على تحميل معلومات التسجيل.</translation>
+        </message>
+        <message>
+            <source>LNG_00888</source>
+            <translation>(إست تكس)</translation>
+        </message>
+    </context>
     <context>
         <name>RootWindow</name>
         <message>
@@ -2427,7 +2850,307 @@
             <source>LNG_00201</source>
             <translation>جارٍ تحميل نافذة جديدة...</translation>
         </message>
-    <message><source>LNG_00588</source><translation>قفل خيارات الشبكة</translation></message><message><source>LNG_00589</source><translation>فتح خيارات الشبكة</translation></message><message><source>LNG_00656</source><translation>كاميرا البحث</translation></message><message><source>LNG_00309</source><translation>الإصدار المتوفر: %1</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>قفل خيارات الشبكة</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>فتح خيارات الشبكة</translation>
+        </message>
+        <message>
+            <source>LNG_00656</source>
+            <translation>كاميرا البحث</translation>
+        </message>
+        <message>
+            <source>LNG_00309</source>
+            <translation>الإصدار المتوفر: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>تيار الكاميرا العالمية</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>تلقائي (لكل حجم الشبكة)</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>التيار الرئيسي</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>تيار فرعي</translation>
+        </message>
+        <message>
+            <source>LNG_00878</source>
+            <translation>التخطيطات</translation>
+        </message>
+        <message>
+            <source>LNG_00879</source>
+            <translation>برنامج</translation>
+        </message>
+        <message>
+            <source>LNG_00880</source>
+            <translation>ملء الشاشة</translation>
+        </message>
+        <message>
+            <source>LNG_00881</source>
+            <translation>التحقق من التحديثات</translation>
+        </message>
+        <message>
+            <source>LNG_00882</source>
+            <translation>إعادة تشغيل</translation>
+        </message>
+        <message>
+            <source>LNG_00883</source>
+            <translation>إعادة تشغيل KVision؟</translation>
+        </message>
+        <message>
+            <source>LNG_00884</source>
+            <translation>تم فقدان الاتصال</translation>
+        </message>
+        <message>
+            <source>LNG_00885</source>
+            <translation>التحديث متوفر: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>فتح قناة التحديث المخصصة</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>الافتراضي: أركانيستا/KVision. يقبل المالك/الريبو أو https:// URL الكامل إلى الإصدار.json.</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>يحفظ</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>تقصير</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>تم حفظ تحديث القناة.</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>التنسيق غير صالح (استخدم المالك/الريبو أو https://...).</translation>
+        </message>
+        <message>
+            <source>LNG_00912</source>
+            <translation>معاينة الشبكة الحية</translation>
+        </message>
+        <message>
+            <source>LNG_00913</source>
+            <translation>تتدفق</translation>
+        </message>
+        <message>
+            <source>LNG_00914</source>
+            <translation>تيار نشط ومتدفق</translation>
+        </message>
+        <message>
+            <source>LNG_00915</source>
+            <translation>جارٍ الاتصال…</translation>
+        </message>
+        <message>
+            <source>LNG_00916</source>
+            <translation>غير متصل / خطأ</translation>
+        </message>
+        <message>
+            <source>LNG_00917</source>
+            <translation>متوقف مؤقتًا</translation>
+        </message>
+        <message>
+            <source>LNG_00918</source>
+            <translation>فتحة فارغة</translation>
+        </message>
+        <message>
+            <source>LNG_00926</source>
+            <translation>يتم حذف الفيديو المباشر عمدًا لحفظ موارد وحدة المعالجة المركزية (CPU) ووحدة معالجة الرسومات (GPU) والشبكة.</translation>
+        </message>
+        <message>
+            <source>LNG_00927</source>
+            <translation>التقاط الإطارات لعرضها</translation>
+        </message>
+        <message>
+            <source>LNG_00928</source>
+            <translation>جارٍ الالتقاط...</translation>
+        </message>
+        <message>
+            <source>LNG_00929</source>
+            <translation>إطارات واضحة</translation>
+        </message>
+        <message>
+            <source>LNG_00299</source>
+            <translation>أدوات التخطيط والشبكة</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>جارٍ التحقق من وجود تحديثات...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>أنت تستخدم أحدث إصدار.</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>لا يمكن التحقق من وجود تحديثات.</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>يغلق</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>المجموع</translation>
+        </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>تراكبات العرض وإطار العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>التكوين (استيراد / تصدير)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>تكوين التصدير</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>تكوين الاستيراد</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>أعد تشغيل KVision تلقائيًا بعد الاستيراد</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>هل تريد استيراد التكوين والكتابة فوق الإعدادات الحالية؟</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>تم استيراد التكوين.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>فشل استيراد التكوين.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>إظهار الشريط العلوي بشكل افتراضي عند فتح النافذة</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>إظهار حقول المعلومات فقط عند التمرير</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>إظهار أيقونات التحكم في الركن الأيمن السفلي من إطار العرض فقط عند التمرير</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>اعرض معلومات الكاميرا في الركن الأيسر السفلي من إطار العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>إظهار حالة القناة في الزاوية العلوية اليسرى من إطار العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>الافتراضي (العالمي)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>قوة GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>قوة وحدة المعالجة المركزية</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>إظهار تفاصيل فك التشفير في شارة منفذ العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>الحد الأقصى لفتحات GPU المتزامنة</translation>
+        </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>اختر ملف...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>لم يتم تحديد أي ملف</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>تمكين خيار "تحديد الدفق".</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>السماح بتغيير إعدادات إطار العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>تمكين خيار "إزالة الكاميرا".</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>السماح بتبديل أماكن إطار العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>تمكين قائمة سياق النقر بزر الماوس الأيمن</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>إعدادات قائمة السياق</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>تمكين دمج وتقسيم إطارات العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>تمكين "إضافة كاميرا" في قائمة السياق</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>تمكين خيار "إعادة التسمية".</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>السماح بتغيير نسبة العرض إلى الارتفاع لإطار العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>النافذة المساعدة #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>لم يتم تحديد أي تخطيط</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>السماح بفك تشفير GPU في النوافذ المساعدة</translation>
+        </message>
+        <message>
+            <source>LNG_00942</source>
+            <translation>النافذة الرئيسية</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>واضح</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>فك تشفير الفيديو لكل تخطيط</translation>
+        </message>
+    <message><source>LNG_00954</source><translation>تنطبق على كافة التخطيطات</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -4434,7 +5157,7 @@
             <source>LNG_00537</source>
             <translation>اللغة والتعريب: دعم كامل متعدد اللغات لخيارات المنافذ الجديدة.</translation>
         </message>
-            <message>
+        <message>
             <source>LNG_00538</source>
             <translation>نقل RTSP لكل مسجل: خيار لتحديد بروتوكول نقل RTSP (تلقائي/TCP/UDP) لكل مسجل لتوافق أفضل مع WAN/NAT.</translation>
         </message>
@@ -4442,7 +5165,968 @@
             <source>LNG_00539</source>
             <translation>مزامنة واجهة المستخدم: حوار إعدادات شاشة العرض يعكس الآن التجاوزات المحددة لمسجل RTSP.</translation>
         </message>
-<message><source>LNG_00540</source><translation>عناوين URI الداخلية المبسطة: تم تنظيف عناوين hikvision:// الداخلية عن طريق إزالة معلمات المنفذ وبيانات الاعتماد غير الضرورية.</translation></message><message><source>LNG_00541</source><translation>التعامل مع المنافذ المخصصة: تم إصلاح البحث عن تسجيلات ISAPI HTTP على المنافذ المخصصة.</translation></message><message><source>LNG_00542</source><translation>ترحيل URI: تمت إضافة ترحيل تلقائي عند بدء التشغيل لتنظيف عناوين hikvision:// القديمة وإزالة بيانات الاعتماد والمنافذ من الواجهة.</translation></message><message><source>LNG_00543</source><translation>سجلات التشخيص: تمت إضافة خيار في الإعدادات لكتابة سجلات تشخيصية شاملة لـ FFmpeg و QML إلى kvision_diagnostic.log.</translation></message><message><source>LNG_00544</source><translation>إصلاح البث المباشر للمنافذ المخصصة: تم إصلاح بث الفيديو المباشر عند استخدام منافذ HTTP/RTSP مخصصة، وإضافة تحديثات تفاعلية لشاشات العرض، وترميز بيانات الاعتماد بشكل صحيح.</translation></message><message><source>LNG_00545</source><translation>بنية اكتشاف ISAPI: تم إصلاح اكتشاف الكاميرا لمسح وكيل IP والقنوات التناظرية وقنوات البث بشكل مستقل مع تفاوض Digest/Basic التلقائي.</translation></message><message><source>LNG_00546</source><translation>تقرير ذاكرة وحدة التحكم: يسجل المقدار الدقيق لذاكرة الوصول العشوائي التي تم إرجاعها إلى نواة النظام بعد كل استرداد دوري للذاكرة.</translation></message><message><source>LNG_00547</source><translation>إعادة صياغة الترجمة الصينية (zh_CN): تمت إعادة كتابة جميع نصوص الواجهة باللغة الصينية باستخدام مصطلحات المراقبة بالفيديو الاحترافية (PR #6 بواسطة @kunxiang1).</translation></message><message><source>LNG_00548</source><translation>مثبت Ubuntu/Debian واستكشاف الأخطاء وإصلاحها: تمت إضافة نص التثبيت التلقائي (tools/install_ubuntu.sh) ودليل إصلاح مشاكل RTSP/QtMultimedia في جميع الأدلة الـ 22.</translation></message><message><source>LNG_00549</source><translation>إنشاء سجلات تشخيصية كاملة (يتطلب إعادة التشغيل)</translation></message><message><source>LNG_00550</source><translation>إصلاحات الاستقرار والبث: التراجع التلقائي إلى فك التشفير البرمجي عند فشل تسريع الأجهزة، وإصلاح التبديل التلقائي/الفرعي لقنوات hikvision:// بدون عنوان URL ثانوي، وترجمة خيار سجل التشخيص، والاحتفاظ بأخطاء بدء تشغيل QML الحرجة على stderr، وتحديد نوع حاذف AVDictionary الصريح في C++17.</translation></message><message><source>LNG_00551</source><translation>استيراد / تصدير</translation></message><message><source>LNG_00552</source><translation>قم بعمل نسخة احتياطية من المسجلات وتخطيطات الكاميرا وإعدادات التطبيقات ونقلها بسلاسة بين Linux وWindows.</translation></message><message><source>LNG_00553</source><translation>تكوين التصدير</translation></message><message><source>LNG_00554</source><translation>احفظ الإعدادات الحالية (المسجلات، وتخطيطات الكاميرا، والتفضيلات) في ملف تكوين متوافق مع كل من Linux وWindows.</translation></message><message><source>LNG_00555</source><translation>تصدير الإعدادات إلى ملف...</translation></message><message><source>LNG_00556</source><translation>تكوين الاستيراد</translation></message><message><source>LNG_00557</source><translation>قم بتحميل الإعدادات من ملف التكوين (.conf / .ini). يتم تكييف مسارات تسجيل اللقطات والفيديو تلقائيًا مع نظام التشغيل الحالي.</translation></message><message><source>LNG_00558</source><translation>استيراد الإعدادات من الملف...</translation></message><message><source>LNG_00559</source><translation>ملف التكوين النشط</translation></message><message><source>LNG_00560</source><translation>افتح مجلد التكوين</translation></message><message><source>LNG_00561</source><translation>تم تصدير الإعدادات بنجاح إلى: %1</translation></message><message><source>LNG_00562</source><translation>تم استيراد الإعدادات بنجاح من: %1</translation></message><message><source>LNG_00563</source><translation>حدث خطأ أثناء قراءة أو كتابة ملف التكوين.</translation></message><message><source>LNG_00564</source><translation>تمت إضافة دعم لبناء التطبيق لنظام التشغيل Windows 64 بت (PR #7, @kunxiang1). تعمل علامة التبويب الجديدة لاستيراد وتصدير التكوين على نقل ملفات التكوين بين Linux وWindows وضبط المسارات تلقائيًا (.conf / .ini). في نظام التشغيل Windows، يتم تخزين التكوين بتنسيق INI (%APPDATA%\KVision\KVision.ini). تم إصلاح الشرطة المائلة الأمامية في المسارات المؤدية إلى مجلدات اللقطة والفيديو على نظام التشغيل Windows.</translation></message><message><source>LNG_00565</source><translation>إصلاح تنزيل وتحويل تسجيلات الأرشيف: تم حل مشاكل تحويل ملفات .pspart إلى .mp4 على نظام Windows من خلال تضمين ffmpeg.exe في الحزمة، وإضافة نظام تحويل من 3 مستويات (ffmpeg CLI مع صوت AAC، وإعادة المحاولة بدون صوت -an، ودمج داخلي عبر libavformat)، وقراءة حجم ملف NTFS الفعلي، وإنهاء التنزيل بأمان قبل انتهاء مهلة SDK.</translation></message><message><source>LNG_00566</source><translation>إصلاح استعراض مجلد اللقطات والتسجيلات: تم إصلاح زر «استعراض» في نافذة اللقطة السريعة (SnapshotSavedDialog) ونوافذ التنزيل والإعدادات على نظام Windows عبر Context.openLocalFolder() مع دعم explorer.exe.</translation></message><message><source>LNG_00567</source><translation>أيقونة ملف التشغيل لنظام Windows (.exe) وتحسينات بصرية: تم تضمين أيقونة البرنامج متعددة الدقة (kvision.ico) وبيانات الإصدار (kvision.rc) مباشرة في kvision.exe، وتحسين مظهر مربعات الاختيار CheckBox في السمة الداكنة Compact.</translation></message><message><source>LNG_00568</source><translation>إصلاح لوحة إحصائيات النظام في Windows: إضافة مراقبة أصلية لاستهلاك المعالج CPU والذاكرة RAM عبر Win32، واكتشاف العمليات الفرعية عبر Toolhelp32، ومراقبة GPU وVRAM عبر nvml.dll وعدادات Windows PDH الشاملة (NVIDIA وAMD وIntel)، وتثبيت قياس سرعة الشبكة (Mbps).</translation></message><message><source>LNG_00582</source><translation>وضع «جهاز تسجيل بعيد (WAN / NAT)» وفاحص المنافذ: تمت إضافة أداة مدمجة لفحص منافذ TCP (SDK وRTSP وHTTP) وملف تحسين WAN/NAT لكل جهاز تسجيل (مخازن فحص ومهل FFmpeg موسّعة، نقل TCP تلقائي، البث الفرعي في الشبكة مع التبديل إلى Main عند التكبير، تشغيل تدريجي للكاميرات وإعادة اتصال تصاعدية)، مع تنبيه مباشر على الشاشة عند تعذر الوصول إلى منفذ RTSP.</translation></message><message><source>LNG_00583</source><translation>إصلاحات اكتشاف الكاميرات والبث البعيد (Issue #9): إصلاح اكتشاف القنوات التناظرية (BNC/coax) وقنوات IP على أجهزة DVR الهجينة وNVR عند إغلاق منفذ HTTP (تعيين دقيق لقنوات RTSP، قراءة أسماء OSD عبر SDK والبحث الاحتياطي في جدول الأرشيف عبر NET_DVR_FindFile_V40)، واستبدال curl الخارجي بشبكة Qt الأصلية، وحل تعارض timeout/stimeout بين FFmpeg 4.x و5.0+، وإضافة MakeKeyFrameSub وإصلاح التحويل التلقائي من Sub إلى Main.</translation></message><message><source>LNG_00584</source><translation>تُدار معاملات FFmpeg تلقائياً بواسطة وضع «جهاز تسجيل بعيد (WAN / NAT)».</translation></message><message><source>LNG_00587</source><translation>ارتفاع منطقة تنشيط الشريط العلوي (px)</translation></message><message><source>LNG_00585</source><translation>التفاف أزرار العروض متعدد الأسطر في الشريط العلوي: إعادة بناء شريط الأدوات العلوي ليلتف ديناميكياً في عدة صفوف (تخطيط Flow) حسب عرض النافذة وطول الأسماء، مع حافة عمودية وزوايا دائرية متناسقة أسفل قسم العروض فقط وتتبع المؤشر على مستوى النافذة لمنع الإخفاء التلقائي أثناء التمرير فوق الأزرار.</translation></message><message><source>LNG_00586</source><translation>أشرطة تمرير عمودية عالية التباين: إضافة شريط تمرير عمودي واضح لقائمة المسجلات في نافذة حالة NVR وإصلاح تموضع ووضوح أشرطة التمرير في جميع تبويبات الإعدادات بالشريط الجانبي مع حدود واضحة للمسار وإبراز سماوي عند التمرير.</translation></message><message><source>LNG_00590</source><translation>وقت ثبات الشريط العلوي (مللي ثانية)</translation></message><message><source>LNG_00591</source><translation>تمكين دمج وتقسيم إطارات العرض</translation></message><message><source>LNG_00595</source><translation>موسع شبكة الشريط العلوي وضبط الإخفاء التلقائي: تم استبدال مفتاح قفل الشبكة بموسع شيفرون مدمج يتميز بتلميحات أدوات القفل/الفتح الديناميكية، وأزرار حجم الشبكة المرتبة في مصفوفة 3x3 داخل نتوء مكون من 4 صفوف مع زر الخيارات في الصف 1، وأزرار عرض مضبوطة إلى اليمين، وإضافة ارتفاع منطقة تشغيل الشريط العلوي القابل للتكوين (px) وتأخير الاستمرار (ms، الافتراضي 500 مللي ثانية) متزامنًا مباشرة عبر النوافذ.</translation></message><message><source>LNG_00596</source><translation>إطارات العرض المدمجة المستمرة ودمج/تقسيم قائمة السياق: يتم الحفاظ على امتدادات إطار العرض المدمجة (savedColumnSpan/savedRowSpan) عند التبديل بين الشبكات الأكبر والأصغر (على سبيل المثال 4x4 -&gt; 2x2 -&gt; 4x4)، وإصلاح خطأ تخصيص تغيير الحجم في ViewportsLayoutModel، وإضافة دعم مريح لقائمة سياق النقر بزر الماوس الأيمن للدمج (2x2+ قائمة فرعية مع معاينة خلية سماوية مباشرة وإرساء الحافة الذكية) والتقسيم بنقرة واحدة، بالإضافة إلى تبديل الإعدادات لتمكينه/تعطيله.</translation></message><message><source>LNG_00597</source><translation>سياقات الترجمة وأتمتة إصدار العلامات: تمت ترقية Translation_ts.py لوضع مفاتيح الترجمة تلقائيًا في سياقات QML المحددة الخاصة بها، وإعادة تحديد موقع المفاتيح الحديثة (LNG_00585–LNG_00594) عبر جميع اللغات الـ 23، وسير عمل إصدار العلامات الموحد بحيث تنتظر إصدارات v* حتى يقوم Debian/Ubuntu وAppImage وWindows بإنشاء جميع الأصول ونشرها تلقائيًا.</translation></message><message><source>LNG_00598</source><translation>إصلاح ثبات الإعدادات الفورية: تم حل حالة السباق بين إعدادات QML (مؤقت 500 مللي ثانية) وعمليات إعادة تحميل مراقب ملف التكوين التي قد تؤدي إلى إرجاع "تعطيل الرسوم المتحركة لتكبير/تصغير منفذ العرض" وخيارات مربع الاختيار الأخرى إلى حالة القرص السابقة؛ استمرار جميع مربعات اختيار الشريط الجانبي وlockGridSize فورًا عبر context.writeSetting()، واستعادة روابط CheckBox التفاعلية، ومسح الإعدادات عند إنهاء التطبيق.</translation></message><message><source>LNG_00599</source><translation>الترجمة الروسية (PR #10): تمت إضافة كتالوج ترجمة واجهة المستخدم الروسية (Русский (ИИ)) بالمساهمة في PR #10 بواسطة @demon-5656، وتسجيله في context، والشريط الجانبي، وtranslator_ts.py، وترجمة جميع السلاسل الثلاثين الأحدث لما بعد العلاقات العامة (LNG_00569–LNG_00598).</translation></message><message><source>LNG_00600</source><translation>مجموعات التخطيط</translation></message><message><source>LNG_00621</source><translation>شفافية خلفية الشريط العلوي</translation></message><message><source>LNG_00622</source><translation>0% = خلفية غير شفافة، 100% = شفافة بالكامل</translation></message><message><source>LNG_00635</source><translation>عرض المجموعات ومربعات الشريط العلوي القابلة للطي: تمت إضافة علامة تبويب "مجموعات التخطيط" لتجميع طرق العرض المخصصة، وطرق عرض NVR، وشبكات NVR في صناديق إرساء مؤطرة مع رمز شبكة، ومجموعات فارغة مستمرة حتى يتم حذفها، وترجمات العرض النشط على أزرار المجموعة المطوية، وتبديل دبوس شريط العنوان مع "مطوي افتراضيًا"، والطي التلقائي عند النقر بالخارج أو ترك/طي الشريط العلوي، وفواصل سطرية مضمنة.</translation></message><message><source>LNG_00636</source><translation>إعادة ترتيب السحب والإفلات دون انقطاع التدفق: تمت إضافة إعادة ترتيب السحب والإفلات المباشر عبر الإعدادات المسبقة ومجموعات التخطيط (التسلسل الرئيسي في الشريط العلوي، وترتيب المجموعة، وأعضاء المجموعة) بالإضافة إلى تبديل "إظهار أيضًا كغير مجمعين" مع الحفاظ على تشغيل تدفقات الكاميرا الحية النشطة بشكل نظيف ومزامنتها عبر النوافذ المساعدة.</translation></message><message><source>LNG_00637</source><translation>شفافية الشريط العلوي والإعدادات / واجهة مستخدم قائمة كاميرات NVR: تمت إضافة شريط تمرير مباشر لشفافية خلفية الشريط العلوي (0%-100%) عبر النوافذ، وإجراء "حفظ التغييرات" المباشر في تحرير NVR دون إعادة اكتشاف إلزامية، ونصف قطر زاوية موحد عبر جميع علامات تبويب الإعدادات ونافذة قائمة كاميرا NVR (بما في ذلك أزرار التجانب ومولد الصور المصغرة)، وأيقونة رأس مسجل NVR المتجه، ووثائق عرض المجموعات التفصيلية.</translation></message><message><source>LNG_00638</source><translation>التحقق من الموارد والاستقرار: توسيع/طي المجموعة الديناميكية المدققة، وإعادة ترتيب العرض، ومسارات تحرير NVR لضمان التجميع المناسب للاعبين وعدم نمو الذاكرة.</translation></message><message><source>LNG_00641</source><translation>استعادة عرض بدء التشغيل وإصلاح طرق العرض المخفية: يستعيد دائمًا آخر عرض نشط عند بدء التشغيل دون الكتابة فوق التحديد المحفوظ، ويمنع بشكل صارم تنشيط أو اقتراح طرق عرض مخفية (الرجوع إلى العرض المرئي الأول أو لا شيء إذا كانت جميعها مخفية)، والتبديل إلى إصدار التصحيح (الإصدار 2.7.10).</translation></message><message><source>LNG_00643</source><translation>تمكين "إضافة كاميرا" في قائمة السياق</translation></message><message><source>LNG_00649</source><translation>إعادة ترتيب السحب والإفلات لمسجل NVR، وإضافة قائمة سياق الكاميرا واختيار تخطيط الدفعة: تمت إضافة إعادة ترتيب السحب والإفلات المتحركة لمسجلات NVR في الإعدادات مع تباعد مباشر للدفع بعيدًا، ومزامنتها مع منفذ العرض، وانقر بزر الماوس الأيمن فوق القائمة الفرعية "إضافة كاميرا". تمت إضافة التحديد المتعدد لشبكة الكاميرا وإضافة الدُفعات إلى التخطيطات النشطة ذات أولوية الفتحة الفارغة، وإنشاء الصور المصغرة تلقائيًا مع شارات التقدم المباشر، وتنظيف حذف المسجل المتتالي، وحل سباقات استمرار إعدادات NVR وإنشاء تخطيط مكرر.</translation></message><message><source>LNG_00650</source><translation>إصلاح تعطل بدء التشغيل وقابلية النقل: تم إصلاح عطل تكرار مزامنة التكوين غير المحدود (SIGSEGV) في عمليات التثبيت الحديثة بدون ملف تكوين موجود عن طريق تأجيل إشعارات configFileChanged واستمرار علامات ترحيل تنسيق AV قبل خيارات الكتابة، وإزالة تبعية libavdevice غير المستخدمة حتى يعمل KVision بشكل نظيف على الحد الأدنى من توزيعات Linux وبيئات AppImage بدون libjack.</translation></message><message><source>LNG_00651</source><translation>صورة التطبيق: تم إصلاح مصادقة ملخص RTSP SHA-256 مع مسجلات فيديو الشبكة (NVR) من Hikvision (401 غير مصرح به)</translation></message><message><source>LNG_00652</source><translation>تم إصلاح إدخالات ترجمة العناصر النائبة المفقودة والمختلطة اللغات والمعطلة عبر جميع كتالوجات اللغات الـ 23</translation></message><message><source>LNG_00653</source><translation>واجهة المستخدم</translation></message><message><source>LNG_00654</source><translation>حجم خط شارة معلومات منفذ العرض</translation></message><message><source>LNG_00666</source><translation>تمت إضافة بحث سريع في الكاميرا (Ctrl+F / Ctrl+S) من الشريط العلوي وقائمة سياق إطار العرض، مما يعرض الصور المصغرة وطرق العرض المخصصة والإجراءات لتسليط الضوء على التخطيط أو التشغيل في أرشيف 1×1 أو تعيين إطار العرض المحدد.</translation></message><message><source>LNG_00667</source><translation>تمت إضافة منتقي الألوان في التخطيطات لتخصيص لون أزرار التخطيط في الشريط العلوي، وفي مجموعات التخطيط، وفي نتائج بحث الكاميرا.</translation></message><message><source>LNG_00668</source><translation>تم نقل قائمة السياق وإعدادات واجهة المستخدم إلى علامة تبويب فرعية مخصصة لواجهة المستخدم ضمن الإعدادات، وإضافة حجم خط شارة معلومات Viewport قابل للتكوين (1-72 بكسل)، وأحجام خطوط تسمية الخيارات الموحدة.</translation></message><message><source>LNG_00669</source><translation>تم تحديث الشريط العلوي لنافذة الأرشيف لاحترام شفافية الخلفية، وتحديث زر + قائمة كاميرا الأرشيف، وإضافة أيقونات إلى جميع عناصر قائمة سياق إطار العرض.</translation></message><message><source>LNG_00670</source><translation>تتمتع طرق العرض هذه بوظائف محدودة وهي مخصصة لإضافة كاميرات عشوائية مباشرة عبر قنوات ONVIF/RTSP أو قنوات ONVIF/RTSP الفردية من أنواع أخرى من المسجلات.</translation></message><message><source>LNG_00671</source><translation>هذه التخطيطات هي الشبكات الافتراضية من مسجلات Hikvision NVR.</translation></message><message><source>LNG_00672</source><translation>مُستَحسَن</translation></message><message><source>LNG_00673</source><translation>هذه هي طرق العرض التي أنشأها المستخدم وتتكون من الكاميرات التي تم تكوينها المتوفرة من مسجلات NVR المختلفة.</translation></message><message><source>LNG_00675</source><translation>تمكين خيار "إعادة التسمية".</translation></message><message><source>LNG_00679</source><translation>إعادة تسمية الكاميرات من العرض المباشر: تمت إضافة خيار إعادة التسمية إلى قائمة النقر بزر الماوس الأيمن في الكاميرا (لكاميرات Hikvision) مع مربع حوار منبثق نظيف وتبديل في إعدادات قائمة السياق.</translation></message><message><source>LNG_00680</source><translation>مسح خيارات القائمة المعطلة: تم تحسين قائمة النقر بزر الماوس الأيمن في إطار العرض بحيث تظل الخيارات غير المتاحة قابلة للقراءة بوضوح في ظل رمادي خافت وألوان تمييز موحدة.</translation></message><message><source>LNG_00681</source><translation>تحسين تنظيم التخطيطات: تم نقل مجموعات التخطيط إلى علامة تبويب فرعية ضمن التخطيطات ووضع تخطيطات عروض NVR (عروض الشبكة) في أعلى صفحة التخطيطات.</translation></message><message><source>LNG_00682</source><translation>تسمية عدد الكاميرا المترجمة: قم بترجمة تسمية عدد الكاميرا في القائمة الفرعية إضافة كاميرا عبر جميع اللغات المدعومة.</translation></message><message><source>LNG_00683</source><translation>تذييلات الحوار المتسقة والأزرار التكيفية: أشرطة التذييل الموحدة وعرض الأزرار التكيفية عبر مربعات حوار إعادة تسمية الكاميرا، وإعدادات منفذ العرض، وحالة NVR، واللقطة المحفوظة، وإضافة اسم المسجل إلى إعادة تسمية الكاميرا، وإجراء إعادة تعيين المعاينة قبل التأكيد.</translation></message><message><source>LNG_00684</source><translation>حفظ الإعدادات الموثوقة: تم إصلاح مشكلة حيث يمكن إعادة تعيين خيارات مثل تعطيل معالجة الصوت تمامًا وتعطيل الرسوم المتحركة للتكبير/التصغير في إطار العرض بعد إغلاق النوافذ المساعدة أو التحديث. الإعدادات التي تم تغييرها في أي نافذة تظل الآن محفوظة ومتزامنة.</translation></message><message><source>LNG_00685</source><translation>استقرار إنشاء الصور المصغرة: تم إصلاح العطل (خاصة على نظام التشغيل Windows) عند إنشاء صور مصغرة للكاميرا أثناء تشغيل العرض المباشر في الخلفية.</translation></message><message><source>LNG_00686</source><translation>بدء تشغيل التطبيق النظيف: منع نافذة اللوحة من الفتح فارغة عند بدء التشغيل قبل انتهاء تحميل النافذة الرئيسية بعد حدوث عطل.</translation></message><message><source>LNG_00687</source><translation>إصلاح تعطل تشغيل الأرشيف: في السابق، كانت الإطارات التالفة أو ذات الحجم غير المعتاد من وحدة فك ترميز NVR قد تتجاوز الذاكرة وتؤدي إلى تعطل تشغيل الأرشيف. الآن يتم التحقق بدقة من الأبعاد وأحجام المخزن المؤقت قبل نسخ الإطارات.</translation></message><message><source>LNG_00688</source><translation>جلسات أرشيف متعددة الكاميرات: في السابق، كان فتح العديد من كاميرات الأرشيف من مسجل واحد مرة واحدة قد يؤدي إلى تكرار عمليات تسجيل الدخول أو فصل النوافذ الأخرى عند حدوث خطأ. الآن تشارك عمليات تسجيل الدخول المتزامنة جلسة واحدة بشكل نظيف ويتم عزل الأخطاء.</translation></message><message><source>LNG_00689</source><translation>تغييرات بيانات الاعتماد الفورية: في السابق، كان تغيير اسم المستخدم أو كلمة المرور للمسجل يستمر في إعادة استخدام الجلسة القديمة المخزنة مؤقتًا بواسطة IP/المنفذ حتى إعادة التشغيل. يتم الآن فحص بيانات الاعتماد أيضًا، لذا يتم تطبيق التغييرات على الفور.</translation></message><message><source>LNG_00690</source><translation>تسجيل عمليات التحقق من أخطاء التصدير: في السابق، كان من الممكن وضع علامة على الملفات الجزئية التي يزيد حجمها عن 4 كيلوبايت بعد حدوث خطأ في الشبكة/SDK على أنها تنزيلات MP4 ناجحة. تعمل الأخطاء الآن على إزالة الملفات غير المكتملة بشكل صحيح، وانتظار بدء تشغيل SDK، والتحقق من صحة تواريخ البحث.</translation></message><message><source>LNG_00691</source><translation>حد النافذة على Windows والتكوينات المخصصة: في السابق، لم يكن حد النافذة المساعدة يعمل على Windows (/proc كان Linux فقط) وتم تجاهل تكوينات -c المخصصة عند بدء التشغيل. الآن تفرض الأقفال عبر الأنظمة الأساسية الحد في كل مكان ويتم احترام -c.</translation></message><message><source>LNG_00692</source><translation>عناصر تحكم أكثر سلاسة في الأرشيف وشعار الحالة: في السابق، كان من الممكن أن تومض بداية الأرشفة السريعة للكاميرات المتعددة باللون الأحمر لفترة وجيزة، ولا يوجد تحذير تسجيل وحالة FPS/التشغيل بها سباقات خيطية. أصبحت تحديثات الحالة الآن ذرية ولم يعد يومض اللون الأحمر عند بدء التشغيل.</translation></message><message><source>LNG_00693</source><translation>انخفاض استخدام وحدة المعالجة المركزية في وضع الخمول في العرض المباشر: في السابق، كان المشغل الوهمي القديم المخفي محددًا عند 25 هرتز في كل لوحة كاميرا. يتم الآن تحميله فقط عند تمكينه بشكل صريح ويوقف مؤقته عندما يكون مخفيًا.</translation></message><message><source>LNG_00694</source><translation>إصلاحات Flatpak وRPM Linux: مسارات بحث المكتبة الثابتة (INSTALL_RPATH) لـ Hikvision SDK في حزم Flatpak وRPM، وFFmpeg 9.1 المجمعة داخل Flatpak لتشغيل H.265 (HEVC) ومصادقة SHA-256 RTSP Digest.</translation></message><message><source>LNG_00695</source><translation>التحقق تلقائيا من وجود تحديثات</translation></message><message><source>LNG_00696</source><translation>التحقق من وجود تحديثات</translation></message><message><source>LNG_00697</source><translation>جارٍ التحقق من وجود تحديثات...</translation></message><message><source>LNG_00698</source><translation>أنت تستخدم أحدث إصدار.</translation></message><message><source>LNG_00699</source><translation>لا يمكن التحقق من وجود تحديثات.</translation></message><message><source>LNG_00700</source><translation>كتم صوت نبض تحديث توهج المؤشر</translation></message><message><source>LNG_00701</source><translation>تكوين الاستيراد - مسارات التخزين</translation></message><message><source>LNG_00702</source><translation>اختر المكان الذي يجب حفظ اللقطات ومقاطع الفيديو المصدرة على هذا الكمبيوتر:</translation></message><message><source>LNG_00703</source><translation>مجلد اللقطات (الصور):</translation></message><message><source>LNG_00704</source><translation>مجلد التسجيلات (مقاطع الفيديو):</translation></message><message><source>LNG_00705</source><translation>تصفح...</translation></message><message><source>LNG_00706</source><translation>حافظ على التيار</translation></message><message><source>LNG_00707</source><translation>افتراضيات النظام</translation></message><message><source>LNG_00708</source><translation>في الملف المستورد: %1 (معدل لهذا النظام)</translation></message><message><source>LNG_00709</source><translation>في الملف المستورد: %1</translation></message><message><source>LNG_00710</source><translation>يستورد</translation></message><message><source>LNG_00711</source><translation>يلغي</translation></message><message><source>LNG_00712</source><translation>إشعارات التحديث المحسنة: تستخدم عمليات التحقق من التحديث الآن ملف إصدار version.json ثابت (مع واجهة برمجة التطبيقات الاحتياطية القديمة) ويتم تشغيلها كل 12 ساعة في النافذة الرئيسية، مع توهج نابض أخضر على زر الخيارات والحافة العلوية، بالإضافة إلى إعدادات للتحقق يدويًا، أو تبديل عمليات التحقق التلقائي، أو كتم التوهج.</translation></message><message><source>LNG_00713</source><translation>تحسينات مرئية في الشريط العلوي: إعادة تصميم زر الأرشيف بأسلوب داكن حديث وأيقونة تشغيل سجل الفيديو، واستبدال علامة التعجب الموجودة على مؤشر خطأ NVR بمثلث تحذير SVG مسطح أكبر.</translation></message><message><source>LNG_00714</source><translation>تأكيد مسار التخزين عند استيراد التكوين: يؤدي استيراد ملف التكوين الآن إلى فتح مربع حوار مشروط لتأكيد أو اختيار مجلدات اللقطات والفيديو، ويكتشف تلقائيًا المسارات غير المتوافقة من نظام تشغيل آخر، أو حساب مستخدم، أو محرك أقراص مفقود.</translation></message><message><source>LNG_00715</source><translation>تنظيف لوحة الخيارات: تمت إعادة تسمية وحدة SideBar الداخلية إلى OptionsPanel، وإزالة بقايا الشريط الجانبي القديم، وتحديث تلميح أدوات الخيارات مع الحفاظ على توافق إعدادات المستخدم الحالية تمامًا.</translation></message><message><source>LNG_00716</source><translation>العلامة التجارية NixOS / Nix Flakes &amp; KVision VMS: تمت إضافة دعم Nix Flakes الذي تم التحقق منه لنظام NixOS (x86_64-linux) والعلامة التجارية المحدثة للتطبيقات التي تواجه المستخدم إلى KVision VMS.</translation></message><message><source>LNG_00717</source><translation>الوضع التجريبي المعزول (--demo): قم بتشغيل KVision مع نماذج من كاميرات الإنترنت والتخطيطات المكونة مسبقًا والصور المصغرة وتشغيل الأرشيف في تكوين مؤقت دون لمس إعداداتك المحلية.</translation></message><message><source>LNG_00718</source><translation>جاهزية Flatpak وFlathub: تم تحديث وقت تشغيل KDE إلى 5.15-25.08، وإضافة البيانات التعريفية لـ AppStream وبيان Flathub، والتبديل إلى الإجراء الاحتياطي-x11، وتكريم -DBUILD_TESTING=OFF في CMake.</translation></message><message><source>LNG_00719</source><translation>تناسق مسار الصورة المصغرة: تعمل النوافذ المساعدة الآن على حل الصور المصغرة للكاميرا من دليل التكوين النشط (-c / --demo) بشكل متسق.</translation></message><message><source>LNG_00720</source><translation>إصلاح تحديد الخروج بملء الشاشة: تم منع الاختيار غير المقصود لكاميرات متعددة عند الخروج من عرض ملء الشاشة عبر النقر المزدوج، مع الحفاظ على عمل Shift+Click وShift+Arrow واختيار نطاق الشبكة بشكل طبيعي.</translation></message><message><source>LNG_00721</source><translation>السحب والإفلات في العرض المباشر: اسحب أي لوحة كاميرا إلى فتحة أخرى لتبديل المواضع، أو قم بإسقاط الكاميرات مباشرة من نوافذ المسجل وبحث الكاميرا.</translation></message><message><source>LNG_00722</source><translation>سحب وإفلات الأرشيف: اسحب الكاميرات من الشريط الجانبي للأرشيف إلى أي فتحة مشغل، أو اسحب بين الفتحات لتبديل طرق العرض وإعادة ترتيبها.</translation></message><message><source>LNG_00723</source><translation>تشغيل أكثر سلاسة للكاميرات المتعددة: لم تعد إضافة كاميرا جديدة إلى شبكة تشغيل الأرشيف تؤدي إلى مقاطعة أو إعادة تحميل الكاميرات التي يتم تشغيلها بالفعل.</translation></message><message><source>LNG_00724</source><translation>إصلاح بدء التشغيل: تم حل مشكلة احتمال توقف بعض تسجيلات كاميرا Hikvision عند التحميل في نافذة تشغيل الأرشيف.</translation></message><message><source>LNG_00726</source><translation>إشعار خطأ تسجيل الدخول إلى الأرشيف: عندما يفشل تسجيل الدخول إلى مسجل SDK أو لا يمكن تحميل تفاصيل التسجيل، يعرض مشغل الأرشيف الآن رسالة تحذير واضحة.</translation></message><message><source>LNG_00735</source><translation>لغة</translation></message><message><source>LNG_00740</source><translation>علامات الجدول الزمني لاكتشاف الحركة الكلاسيكية: تمت إضافة خط رفيع باللون الأصفر النيون فوق أشرطة التسجيل في تشغيل الأرشيف والتشغيل السريع لجميع أوضاع تسجيل Hikvision NVR، مع الفحص المسبق السريع للقناة وزر تبديل الجدول الزمني.</translation></message><message><source>LNG_00741</source><translation>شارات الشريط الجانبي للأرشيف: تعرض مربعات الكاميرا الآن شارة حركة صفراء عندما يكون اكتشاف الحركة الكلاسيكية نشطًا، وتعرض رؤوس المسجل القابلة للطي شارة الاحتفاظ مع أقرب تاريخ تسجيل عند التمرير.</translation></message><message><source>LNG_00742</source><translation>ترميز ألوان الكاميرات المتعددة ونقاط التقويم: تستخدم منافذ عرض الأرشيف المحملة حدود ألوان بدقة 1 بيكسل تتوافق مع أشرطة المخطط الزمني الخاصة بها، ويعرض التقويم نقاطًا ملونة لكل كاميرا للأيام التي تحتوي على تسجيلات، ويعرض رأس التقويم عمر الاحتفاظ بكل كاميرا.</translation></message><message><source>LNG_00743</source><translation>مربع حوار تنزيل التسجيل المعاد تصميمه: إعادة بناء نافذة التصدير بأقسام مستديرة داكنة موحدة، وإعدادات مسبقة سريعة للمدة (+15 دقيقة، +30 دقيقة، +1 ساعة، +2 ساعة)، وشارة مدة مباشرة، وحقول مسار محاذاة، وأزرار متسقة.</translation></message><message><source>LNG_00744</source><translation>تحميل أسرع للمخطط الزمني والتحريك في منتصف الليل: تسريع التقويم الشهري وتحميل المقاطع (ISAPI dailyDistribution وSDK MRD والبحث السريع) والتحريك الثابت للكاميرات المتعددة عبر منتصف الليل (00:00) مع تحديثات مرتدة سلسة.</translation></message><message><source>LNG_00745</source><translation>تمييز إغلاق التشغيل السريع: تمت إضافة تمييز قرصي أحمر عالي التباين إلى زر إغلاق التشغيل السريع بحيث يظل مرئيًا بوضوح في مشاهد الفيديو المظلمة أو الساطعة.</translation></message><message><source>LNG_00746</source><translation>إعدادات اللغة البارزة والاحتياطي باللغة الإنجليزية: تم نقل محدد اللغة إلى قسم المستوى الأعلى الخاص به في إعدادات واجهة المستخدم، وتحسين اكتشاف لغة نظام التشغيل، وإضافة احتياطي دائم للغة الإنجليزية لكل مفتاح.</translation></message><message><source>LNG_00747</source><translation>إصلاح اللقطات الأخيرة للتشغيل السريع: تم توسيع نافذة البحث عن تسجيل التشغيل السريع (-6 ساعات إلى +2 ساعة) حتى تقوم مسجلات فيديو الشبكة من Hikvision دائمًا بإرجاع مقاطع تسجيل متواصلة نشطة لعدة ساعات وتشغيل محاذاة تلقائية حتى عندما تتأخر ساعة NVR عن الكمبيوتر.</translation></message><message><source>LNG_00748</source><translation>إصلاح البحث في المنطقة الزمنية المحلية لـ ISAPI: تم تبديل الطوابع الزمنية لاستعلام البحث عن الحركة وتسجيل Hikvision ISAPI من التوقيت العالمي المنسق (UTC) إلى توقيت ساعة الحائط المحلية لمطابقة دلالات NVR عبر جميع المناطق الزمنية.</translation></message><message><source>LNG_00749</source><translation>التعويض التلقائي لساعة NVR: يكتشف تلقائيًا إزاحة ساعة كل مسجل (SDK/ISAPI) بحيث تتماشى أشرطة الجدول الزمني للتسجيل والحركة في كل من التشغيل السريع والأرشفة مع وقت الكمبيوتر الحالي، بينما تقوم عمليات البحث عن التشغيل والتنزيلات بترجمة الطوابع الزمنية مرة أخرى إلى ساعة NVR.</translation></message><message><source>LNG_00750</source><translation>إعداد إزاحة بدء التشغيل السريع: يحترم التشغيل السريع الآن خيار "بدء التشغيل بالثواني" الذي تم تكوينه (المثبت بنافذة شريط مدتها 30 دقيقة) بدلاً من استخدام إزاحة ثابتة مدتها 60 ثانية.</translation></message><message><source>LNG_00752</source><translation>قم بإيقاف العرض المباشر للشبكات الكبيرة مؤقتًا أثناء فتح تشغيل الأرشيف</translation></message><message><source>LNG_00753</source><translation>الحد الأدنى لعدد الكاميرات النشطة في الشبكة</translation></message><message><source>LNG_00755</source><translation>سحب رأس التشغيل للمخطط الزمني للأرشيف والقفز الزمني بـ HH:mm: اسحب رأس التشغيل الأحمر مباشرةً على المخطط الزمني للأرشيف (باستخدام مؤشر تغيير الحجم الأفقي وعبور منتصف الليل) أو أدخل وقتًا بـ HH:mm في شريط الأدوات للانتقال فورًا.</translation></message><message><source>LNG_00756</source><translation>إيقاف العرض المباشر مؤقتًا للشبكات الكبيرة أثناء تشغيل الأرشيف: تمت إضافة خيار الإعدادات العامة (مع عتبة الكاميرا النشطة القابلة للتكوين 1-64، الافتراضي 24) الذي يوقف تدفقات الكاميرا المباشرة مؤقتًا ويظهر تراكب الإيقاف المؤقت أثناء فتح تشغيل الأرشيف.</translation></message><message><source>LNG_00757</source><translation>فك تشفير أرشيف أسرع واستخدام أقل لوحدة المعالجة المركزية الخاملة: تحويل الأرشفة YV12 إلى BGRA إلى libswscale المسرع بواسطة SIMD، وPlayM4 المسخن مسبقًا أثناء تهيئة SDK، وتقليل استقصاء إحصائيات النظام الخامل من ثانية واحدة إلى 10 ثوانٍ.</translation></message><message><source>LNG_00758</source><translation>حماية مهلة البحث الأولي للأرشيف: تمت إضافة مؤقت احتياطي مدته 6 ثوانٍ حتى لا تتوقف محاذاة تشغيل الأرشيف الأولي عند تأخير رد إزاحة ساعة NVR أو فقده.</translation></message><message><source>LNG_00759</source><translation>مثبت Windows الصيني المبسط: تمت إضافة دعم اللغة الصينية المبسطة (ChineseSimplified.isl) إلى مثبت إعداد Windows Inno.</translation></message><message><source>LNG_00768</source><translation>تعطيل قنوات NVR/DVR غير النشطة (#18): تمت إضافة عناصر التحكم لتمكين/تعطيل كل قناة ومجمعة في نافذة كاميرات التسجيل. تظل القنوات المعطلة مخفية عن تشغيل الأرشيف (تخطي عمليات الاحتفاظ بالحركة وفحصها)، وبحث الكاميرا، وإنشاء الصور المصغرة، وشبكات NVR المعدة مسبقًا.</translation></message><message><source>LNG_00769</source><translation>تحويل أسرع لمساحة ألوان الأرشيف: قم بإعادة تكوين تفاصيل مساحة ألوان libswscale فقط عندما تتغير أبعاد SwsContext أو أبعاد الفيديو بدلاً من تكرارها في كل إطار.</translation></message><message><source>LNG_00770</source><translation>تنظيف إيقاف تشغيل مؤشر ترابط خلفية Hikvision SDK: تم استبدال مؤشر ترابط SDK المنفصل بمؤشر ترابط قابل للانضمام في ~HikvisionManager() وربط HikvisionManager الأصلي بـ QApplication.</translation></message><message><source>LNG_00777</source><translation>التحكم في تحريك PTZ / الإمالة / التكبير (#19): تمت إضافة التحكم الكامل في Hikvision PTZ (8 اتجاهات، السرعة 1-7، التكبير البصري) مع لوحة D سريعة الاستجابة وقابلة للسحب على الشاشة (انقر نقرًا مزدوجًا لإعادة التعيين) وتوقف حركة آمن من الفشل.</translation></message><message><source>LNG_00778</source><translation>إصلاحات التركيز وPTZ للوحة المفاتيح: التحكم في PTZ باستخدام مفاتيح الأسهم في وضع ملء الشاشة، أو عرض 1×1، أو عندما تكون لوحة PTZ مفتوحة (يغلقها Esc)، استخدم التكبير/التصغير البصري الموحد +/- (مع الرجوع للكاميرات المخصصة للتكبير/التصغير فقط)، واستمتع بتحسين الاحتفاظ بتركيز لوحة المفاتيح.</translation></message><message><source>LNG_00779</source><translation>الكشف التلقائي عن PTZ والتبديل لكل مسجل / لكل كاميرا: يستكشف تلقائيًا قدرة PTZ لكل منفذ HTTP ويخفي عناصر التحكم في القنوات غير PTZ، مع تبديل تعطيل PTZ السريع في إعدادات المسجل وكاميرات المسجل بالإضافة إلى مربعات الكاميرا الموسعة ونسب العرض إلى الارتفاع للأيقونات الثابتة.</translation></message><message><source>LNG_00780</source><translation>الوضع التجريبي Virtual PTZ (--demo): تمت إضافة محاكاة افتراضية تفاعلية للإمالة والقطر والسرعة والتكبير/التصغير مع قراءة القياس عن بعد المباشرة عبر 6 قنوات تجريبية خارجية.</translation></message><message><source>LNG_00781</source><translation>زر إغلاق لوحة PTZ: تمت إضافة زر إغلاق (x) في الزاوية العلوية اليمنى من لوحة PTZ التي تظهر على الشاشة، مما يعكس مقبض السحب. فهو يوقف أي حركة ويخفي اللوحة ويعيد تركيز لوحة المفاتيح إلى منفذ العرض.</translation></message><message><source>LNG_00785</source><translation>الفيديو مناسب</translation></message><message><source>LNG_00786</source><translation>ملء (اقتصاص)</translation></message><message><source>LNG_00787</source><translation>صالح (الحانات)</translation></message><message><source>LNG_00788</source><translation>تمتد</translation></message><message><source>LNG_00789</source><translation>يتحكم في كيفية تغيير حجم مربعات الكاميرا المباشرة عندما تختلف نسبة أبعاد الكاميرا عن المربعات. ملء حواف المحاصيل دون تشويه؛ يُظهر الملاءمة الصورة بأكملها بأشرطة سوداء؛ يملأ التمدد البلاط عن طريق تمديد الصورة.</translation></message><message><source>LNG_00790</source><translation>محطة الكاميرا</translation></message><message><source>LNG_00791</source><translation>منع سكون الكمبيوتر أثناء فتح KVision</translation></message><message><source>LNG_00792</source><translation>منع إفراغ الشاشة وشاشة التوقف أثناء فتح KVision</translation></message><message><source>LNG_00793</source><translation>بدء تشغيل KVision بملء الشاشة عند تسجيل الدخول</translation></message><message><source>LNG_00794</source><translation>يتم تشغيل KVision تلقائيًا في وضع ملء الشاشة عند تسجيل دخول المستخدم.</translation></message><message><source>LNG_00808</source><translation>مجلد التحميل المؤقت</translation></message><message><source>LNG_00809</source><translation>الافتراضي (المجلد الوجهة)</translation></message><message><source>LNG_00810</source><translation>مخصص</translation></message><message><source>LNG_00811</source><translation>حدد مجلد التنزيل المؤقت</translation></message><message><source>LNG_00812</source><translation>يقوم بتخزين ملفات .pspart المتوسطة أثناء التنزيل (بما في ذلك فك التشفير الفوري). اختر SSD/NVMe محليًا سريعًا عند التصدير إلى محركات أقراص USB أو مشاركات الشبكة أو المجلدات المتزامنة مع السحابة.</translation></message><message><source>LNG_00814</source><translation>السماح بتغيير نسبة العرض إلى الارتفاع لإطار العرض</translation></message><message><source>LNG_00827</source><translation>إعادة تعيين إطارات العرض</translation></message><message><source>LNG_00828</source><translation>هل تريد إعادة تعيين إعدادات نسبة العرض إلى الارتفاع التي تم تجاوزها يدويًا على كافة إطارات العرض عبر كافة التخطيطات (%1)؟ ستبقى إعدادات كل كاميرا في خيارات المسجل دون تغيير.</translation></message><message><source>LNG_00829</source><translation>لا توجد حاليًا منافذ عرض تحتوي على تجاوز يدوي لنسبة العرض إلى الارتفاع.</translation></message><message><source>LNG_00831</source><translation>عناصر التحكم في ملاءمة الفيديو / نسبة العرض إلى الارتفاع (الاحتفاظ بنسبة العرض إلى الارتفاع، والتعبئة / القص، والتمدد) عالميًا، لكل كاميرا (مع تحديد مجمع)، ولكل إطار عرض عبر قائمة النقر بزر الماوس الأيمن وأدوات التخطيط والشبكة، بالإضافة إلى إجراء إعادة تعيين إطارات العرض المحمي للتأكيد</translation></message><message><source>LNG_00832</source><translation>احتفظ بخيارات System Awake وPrevent Screen Blanking في الإعدادات العامة (يتم تمكينها افتراضيًا، Windows وLinux/Flatpak)، بالإضافة إلى التشغيل التلقائي عند تسجيل الدخول والبدء في وضع ملء الشاشة</translation></message><message><source>LNG_00833</source><translation>دعم بث Hikvision المشفر (BETA) عبر مفتاح تشفير الدفق (streamKey) في إعدادات المسجل للعرض المباشر، وتشغيل الأرشيف، والصور المصغرة للكاميرا، وتنزيلات تسجيل MP4 التي تم فك تشفيرها أثناء التنقل (تظل المسجلات غير المشفرة دون تغيير)</translation></message><message><source>LNG_00834</source><translation>خيار المجلد المؤقت المخصص (افتراضي / مخصص) لتسجيل التنزيلات باستخدام خيار احتياطي تلقائي، بالإضافة إلى إجراء عرض استعادة NVR بنقرة واحدة في إعدادات المسجل</translation></message><message><source>LNG_00835</source><translation>نافذة أدوات التخطيط والشبكة المعاد تصميمها مع الحجم/التمرير المناسب، وشارة التخطيط النشط، وتقسيم الخلية المحددة، ودعم النافذة الإضافية؛ Esc للإغلاق في الإعدادات، وكاميرات التسجيل، وأدوات التخطيط والشبكة؛ تومض أيقونات الحركة الملونة وتومض لوحة الكاميرا الثابتة</translation></message><message><source>LNG_00836</source><translation>مكتبات Hikvision SDK OpenSSL 1.1 المعزولة في دليل hik-openssl/ خاص على Linux لمنع تعارضات TLS، وتحسين فك تشفير الصور المصغرة لـ RTSP مع الرجوع التلقائي للتيار الفرعي، ورؤية تخطيط NVR ثابتة في مرشح No Group وفهرسة SDK&gt;256 قناة</translation></message></context>
+        <message>
+            <source>LNG_00540</source>
+            <translation>عناوين URI الداخلية المبسطة: تم تنظيف عناوين hikvision:// الداخلية عن طريق إزالة معلمات المنفذ وبيانات الاعتماد غير الضرورية.</translation>
+        </message>
+        <message>
+            <source>LNG_00541</source>
+            <translation>التعامل مع المنافذ المخصصة: تم إصلاح البحث عن تسجيلات ISAPI HTTP على المنافذ المخصصة.</translation>
+        </message>
+        <message>
+            <source>LNG_00542</source>
+            <translation>ترحيل URI: تمت إضافة ترحيل تلقائي عند بدء التشغيل لتنظيف عناوين hikvision:// القديمة وإزالة بيانات الاعتماد والمنافذ من الواجهة.</translation>
+        </message>
+        <message>
+            <source>LNG_00543</source>
+            <translation>سجلات التشخيص: تمت إضافة خيار في الإعدادات لكتابة سجلات تشخيصية شاملة لـ FFmpeg و QML إلى kvision_diagnostic.log.</translation>
+        </message>
+        <message>
+            <source>LNG_00544</source>
+            <translation>إصلاح البث المباشر للمنافذ المخصصة: تم إصلاح بث الفيديو المباشر عند استخدام منافذ HTTP/RTSP مخصصة، وإضافة تحديثات تفاعلية لشاشات العرض، وترميز بيانات الاعتماد بشكل صحيح.</translation>
+        </message>
+        <message>
+            <source>LNG_00545</source>
+            <translation>بنية اكتشاف ISAPI: تم إصلاح اكتشاف الكاميرا لمسح وكيل IP والقنوات التناظرية وقنوات البث بشكل مستقل مع تفاوض Digest/Basic التلقائي.</translation>
+        </message>
+        <message>
+            <source>LNG_00546</source>
+            <translation>تقرير ذاكرة وحدة التحكم: يسجل المقدار الدقيق لذاكرة الوصول العشوائي التي تم إرجاعها إلى نواة النظام بعد كل استرداد دوري للذاكرة.</translation>
+        </message>
+        <message>
+            <source>LNG_00547</source>
+            <translation>إعادة صياغة الترجمة الصينية (zh_CN): تمت إعادة كتابة جميع نصوص الواجهة باللغة الصينية باستخدام مصطلحات المراقبة بالفيديو الاحترافية (PR #6 بواسطة @kunxiang1).</translation>
+        </message>
+        <message>
+            <source>LNG_00548</source>
+            <translation>مثبت Ubuntu/Debian واستكشاف الأخطاء وإصلاحها: تمت إضافة نص التثبيت التلقائي (tools/install_ubuntu.sh) ودليل إصلاح مشاكل RTSP/QtMultimedia في جميع الأدلة الـ 22.</translation>
+        </message>
+        <message>
+            <source>LNG_00549</source>
+            <translation>إنشاء سجلات تشخيصية كاملة (يتطلب إعادة التشغيل)</translation>
+        </message>
+        <message>
+            <source>LNG_00550</source>
+            <translation>إصلاحات الاستقرار والبث: التراجع التلقائي إلى فك التشفير البرمجي عند فشل تسريع الأجهزة، وإصلاح التبديل التلقائي/الفرعي لقنوات hikvision:// بدون عنوان URL ثانوي، وترجمة خيار سجل التشخيص، والاحتفاظ بأخطاء بدء تشغيل QML الحرجة على stderr، وتحديد نوع حاذف AVDictionary الصريح في C++17.</translation>
+        </message>
+        <message>
+            <source>LNG_00551</source>
+            <translation>استيراد / تصدير</translation>
+        </message>
+        <message>
+            <source>LNG_00552</source>
+            <translation>قم بعمل نسخة احتياطية من المسجلات وتخطيطات الكاميرا وإعدادات التطبيقات ونقلها بسلاسة بين Linux وWindows.</translation>
+        </message>
+        <message>
+            <source>LNG_00553</source>
+            <translation>تكوين التصدير</translation>
+        </message>
+        <message>
+            <source>LNG_00554</source>
+            <translation>احفظ الإعدادات الحالية (المسجلات، وتخطيطات الكاميرا، والتفضيلات) في ملف تكوين متوافق مع كل من Linux وWindows.</translation>
+        </message>
+        <message>
+            <source>LNG_00555</source>
+            <translation>تصدير الإعدادات إلى ملف...</translation>
+        </message>
+        <message>
+            <source>LNG_00556</source>
+            <translation>تكوين الاستيراد</translation>
+        </message>
+        <message>
+            <source>LNG_00557</source>
+            <translation>قم بتحميل الإعدادات من ملف التكوين (.conf / .ini). يتم تكييف مسارات تسجيل اللقطات والفيديو تلقائيًا مع نظام التشغيل الحالي.</translation>
+        </message>
+        <message>
+            <source>LNG_00558</source>
+            <translation>استيراد الإعدادات من الملف...</translation>
+        </message>
+        <message>
+            <source>LNG_00559</source>
+            <translation>ملف التكوين النشط</translation>
+        </message>
+        <message>
+            <source>LNG_00560</source>
+            <translation>افتح مجلد التكوين</translation>
+        </message>
+        <message>
+            <source>LNG_00561</source>
+            <translation>تم تصدير الإعدادات بنجاح إلى: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00562</source>
+            <translation>تم استيراد الإعدادات بنجاح من: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00563</source>
+            <translation>حدث خطأ أثناء قراءة أو كتابة ملف التكوين.</translation>
+        </message>
+        <message>
+            <source>LNG_00564</source>
+            <translation>تمت إضافة دعم لبناء التطبيق لنظام التشغيل Windows 64 بت (PR #7, @kunxiang1). تعمل علامة التبويب الجديدة لاستيراد وتصدير التكوين على نقل ملفات التكوين بين Linux وWindows وضبط المسارات تلقائيًا (.conf / .ini). في نظام التشغيل Windows، يتم تخزين التكوين بتنسيق INI (%APPDATA%\KVision\KVision.ini). تم إصلاح الشرطة المائلة الأمامية في المسارات المؤدية إلى مجلدات اللقطة والفيديو على نظام التشغيل Windows.</translation>
+        </message>
+        <message>
+            <source>LNG_00565</source>
+            <translation>إصلاح تنزيل وتحويل تسجيلات الأرشيف: تم حل مشاكل تحويل ملفات .pspart إلى .mp4 على نظام Windows من خلال تضمين ffmpeg.exe في الحزمة، وإضافة نظام تحويل من 3 مستويات (ffmpeg CLI مع صوت AAC، وإعادة المحاولة بدون صوت -an، ودمج داخلي عبر libavformat)، وقراءة حجم ملف NTFS الفعلي، وإنهاء التنزيل بأمان قبل انتهاء مهلة SDK.</translation>
+        </message>
+        <message>
+            <source>LNG_00566</source>
+            <translation>إصلاح استعراض مجلد اللقطات والتسجيلات: تم إصلاح زر «استعراض» في نافذة اللقطة السريعة (SnapshotSavedDialog) ونوافذ التنزيل والإعدادات على نظام Windows عبر Context.openLocalFolder() مع دعم explorer.exe.</translation>
+        </message>
+        <message>
+            <source>LNG_00567</source>
+            <translation>أيقونة ملف التشغيل لنظام Windows (.exe) وتحسينات بصرية: تم تضمين أيقونة البرنامج متعددة الدقة (kvision.ico) وبيانات الإصدار (kvision.rc) مباشرة في kvision.exe، وتحسين مظهر مربعات الاختيار CheckBox في السمة الداكنة Compact.</translation>
+        </message>
+        <message>
+            <source>LNG_00568</source>
+            <translation>إصلاح لوحة إحصائيات النظام في Windows: إضافة مراقبة أصلية لاستهلاك المعالج CPU والذاكرة RAM عبر Win32، واكتشاف العمليات الفرعية عبر Toolhelp32، ومراقبة GPU وVRAM عبر nvml.dll وعدادات Windows PDH الشاملة (NVIDIA وAMD وIntel)، وتثبيت قياس سرعة الشبكة (Mbps).</translation>
+        </message>
+        <message>
+            <source>LNG_00582</source>
+            <translation>وضع «جهاز تسجيل بعيد (WAN / NAT)» وفاحص المنافذ: تمت إضافة أداة مدمجة لفحص منافذ TCP (SDK وRTSP وHTTP) وملف تحسين WAN/NAT لكل جهاز تسجيل (مخازن فحص ومهل FFmpeg موسّعة، نقل TCP تلقائي، البث الفرعي في الشبكة مع التبديل إلى Main عند التكبير، تشغيل تدريجي للكاميرات وإعادة اتصال تصاعدية)، مع تنبيه مباشر على الشاشة عند تعذر الوصول إلى منفذ RTSP.</translation>
+        </message>
+        <message>
+            <source>LNG_00583</source>
+            <translation>إصلاحات اكتشاف الكاميرات والبث البعيد (Issue #9): إصلاح اكتشاف القنوات التناظرية (BNC/coax) وقنوات IP على أجهزة DVR الهجينة وNVR عند إغلاق منفذ HTTP (تعيين دقيق لقنوات RTSP، قراءة أسماء OSD عبر SDK والبحث الاحتياطي في جدول الأرشيف عبر NET_DVR_FindFile_V40)، واستبدال curl الخارجي بشبكة Qt الأصلية، وحل تعارض timeout/stimeout بين FFmpeg 4.x و5.0+، وإضافة MakeKeyFrameSub وإصلاح التحويل التلقائي من Sub إلى Main.</translation>
+        </message>
+        <message>
+            <source>LNG_00584</source>
+            <translation>تُدار معاملات FFmpeg تلقائياً بواسطة وضع «جهاز تسجيل بعيد (WAN / NAT)».</translation>
+        </message>
+        <message>
+            <source>LNG_00587</source>
+            <translation>ارتفاع منطقة تنشيط الشريط العلوي (px)</translation>
+        </message>
+        <message>
+            <source>LNG_00585</source>
+            <translation>التفاف أزرار العروض متعدد الأسطر في الشريط العلوي: إعادة بناء شريط الأدوات العلوي ليلتف ديناميكياً في عدة صفوف (تخطيط Flow) حسب عرض النافذة وطول الأسماء، مع حافة عمودية وزوايا دائرية متناسقة أسفل قسم العروض فقط وتتبع المؤشر على مستوى النافذة لمنع الإخفاء التلقائي أثناء التمرير فوق الأزرار.</translation>
+        </message>
+        <message>
+            <source>LNG_00586</source>
+            <translation>أشرطة تمرير عمودية عالية التباين: إضافة شريط تمرير عمودي واضح لقائمة المسجلات في نافذة حالة NVR وإصلاح تموضع ووضوح أشرطة التمرير في جميع تبويبات الإعدادات بالشريط الجانبي مع حدود واضحة للمسار وإبراز سماوي عند التمرير.</translation>
+        </message>
+        <message>
+            <source>LNG_00590</source>
+            <translation>وقت ثبات الشريط العلوي (مللي ثانية)</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>تمكين دمج وتقسيم إطارات العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00595</source>
+            <translation>موسع شبكة الشريط العلوي وضبط الإخفاء التلقائي: تم استبدال مفتاح قفل الشبكة بموسع شيفرون مدمج يتميز بتلميحات أدوات القفل/الفتح الديناميكية، وأزرار حجم الشبكة المرتبة في مصفوفة 3x3 داخل نتوء مكون من 4 صفوف مع زر الخيارات في الصف 1، وأزرار عرض مضبوطة إلى اليمين، وإضافة ارتفاع منطقة تشغيل الشريط العلوي القابل للتكوين (px) وتأخير الاستمرار (ms، الافتراضي 500 مللي ثانية) متزامنًا مباشرة عبر النوافذ.</translation>
+        </message>
+        <message>
+            <source>LNG_00596</source>
+            <translation>إطارات العرض المدمجة المستمرة ودمج/تقسيم قائمة السياق: يتم الحفاظ على امتدادات إطار العرض المدمجة (savedColumnSpan/savedRowSpan) عند التبديل بين الشبكات الأكبر والأصغر (على سبيل المثال 4x4 -&gt; 2x2 -&gt; 4x4)، وإصلاح خطأ تخصيص تغيير الحجم في ViewportsLayoutModel، وإضافة دعم مريح لقائمة سياق النقر بزر الماوس الأيمن للدمج (2x2+ قائمة فرعية مع معاينة خلية سماوية مباشرة وإرساء الحافة الذكية) والتقسيم بنقرة واحدة، بالإضافة إلى تبديل الإعدادات لتمكينه/تعطيله.</translation>
+        </message>
+        <message>
+            <source>LNG_00597</source>
+            <translation>سياقات الترجمة وأتمتة إصدار العلامات: تمت ترقية Translation_ts.py لوضع مفاتيح الترجمة تلقائيًا في سياقات QML المحددة الخاصة بها، وإعادة تحديد موقع المفاتيح الحديثة (LNG_00585–LNG_00594) عبر جميع اللغات الـ 23، وسير عمل إصدار العلامات الموحد بحيث تنتظر إصدارات v* حتى يقوم Debian/Ubuntu وAppImage وWindows بإنشاء جميع الأصول ونشرها تلقائيًا.</translation>
+        </message>
+        <message>
+            <source>LNG_00598</source>
+            <translation>إصلاح ثبات الإعدادات الفورية: تم حل حالة السباق بين إعدادات QML (مؤقت 500 مللي ثانية) وعمليات إعادة تحميل مراقب ملف التكوين التي قد تؤدي إلى إرجاع "تعطيل الرسوم المتحركة لتكبير/تصغير منفذ العرض" وخيارات مربع الاختيار الأخرى إلى حالة القرص السابقة؛ استمرار جميع مربعات اختيار الشريط الجانبي وlockGridSize فورًا عبر context.writeSetting()، واستعادة روابط CheckBox التفاعلية، ومسح الإعدادات عند إنهاء التطبيق.</translation>
+        </message>
+        <message>
+            <source>LNG_00599</source>
+            <translation>الترجمة الروسية (PR #10): تمت إضافة كتالوج ترجمة واجهة المستخدم الروسية (Русский (ИИ)) بالمساهمة في PR #10 بواسطة @demon-5656، وتسجيله في context، والشريط الجانبي، وtranslator_ts.py، وترجمة جميع السلاسل الثلاثين الأحدث لما بعد العلاقات العامة (LNG_00569–LNG_00598).</translation>
+        </message>
+        <message>
+            <source>LNG_00600</source>
+            <translation>مجموعات التخطيط</translation>
+        </message>
+        <message>
+            <source>LNG_00621</source>
+            <translation>شفافية خلفية الشريط العلوي</translation>
+        </message>
+        <message>
+            <source>LNG_00622</source>
+            <translation>0% = خلفية غير شفافة، 100% = شفافة بالكامل</translation>
+        </message>
+        <message>
+            <source>LNG_00635</source>
+            <translation>عرض المجموعات ومربعات الشريط العلوي القابلة للطي: تمت إضافة علامة تبويب "مجموعات التخطيط" لتجميع طرق العرض المخصصة، وطرق عرض NVR، وشبكات NVR في صناديق إرساء مؤطرة مع رمز شبكة، ومجموعات فارغة مستمرة حتى يتم حذفها، وترجمات العرض النشط على أزرار المجموعة المطوية، وتبديل دبوس شريط العنوان مع "مطوي افتراضيًا"، والطي التلقائي عند النقر بالخارج أو ترك/طي الشريط العلوي، وفواصل سطرية مضمنة.</translation>
+        </message>
+        <message>
+            <source>LNG_00636</source>
+            <translation>إعادة ترتيب السحب والإفلات دون انقطاع التدفق: تمت إضافة إعادة ترتيب السحب والإفلات المباشر عبر الإعدادات المسبقة ومجموعات التخطيط (التسلسل الرئيسي في الشريط العلوي، وترتيب المجموعة، وأعضاء المجموعة) بالإضافة إلى تبديل "إظهار أيضًا كغير مجمعين" مع الحفاظ على تشغيل تدفقات الكاميرا الحية النشطة بشكل نظيف ومزامنتها عبر النوافذ المساعدة.</translation>
+        </message>
+        <message>
+            <source>LNG_00637</source>
+            <translation>شفافية الشريط العلوي والإعدادات / واجهة مستخدم قائمة كاميرات NVR: تمت إضافة شريط تمرير مباشر لشفافية خلفية الشريط العلوي (0%-100%) عبر النوافذ، وإجراء "حفظ التغييرات" المباشر في تحرير NVR دون إعادة اكتشاف إلزامية، ونصف قطر زاوية موحد عبر جميع علامات تبويب الإعدادات ونافذة قائمة كاميرا NVR (بما في ذلك أزرار التجانب ومولد الصور المصغرة)، وأيقونة رأس مسجل NVR المتجه، ووثائق عرض المجموعات التفصيلية.</translation>
+        </message>
+        <message>
+            <source>LNG_00638</source>
+            <translation>التحقق من الموارد والاستقرار: توسيع/طي المجموعة الديناميكية المدققة، وإعادة ترتيب العرض، ومسارات تحرير NVR لضمان التجميع المناسب للاعبين وعدم نمو الذاكرة.</translation>
+        </message>
+        <message>
+            <source>LNG_00641</source>
+            <translation>استعادة عرض بدء التشغيل وإصلاح طرق العرض المخفية: يستعيد دائمًا آخر عرض نشط عند بدء التشغيل دون الكتابة فوق التحديد المحفوظ، ويمنع بشكل صارم تنشيط أو اقتراح طرق عرض مخفية (الرجوع إلى العرض المرئي الأول أو لا شيء إذا كانت جميعها مخفية)، والتبديل إلى إصدار التصحيح (الإصدار 2.7.10).</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>تمكين "إضافة كاميرا" في قائمة السياق</translation>
+        </message>
+        <message>
+            <source>LNG_00649</source>
+            <translation>إعادة ترتيب السحب والإفلات لمسجل NVR، وإضافة قائمة سياق الكاميرا واختيار تخطيط الدفعة: تمت إضافة إعادة ترتيب السحب والإفلات المتحركة لمسجلات NVR في الإعدادات مع تباعد مباشر للدفع بعيدًا، ومزامنتها مع منفذ العرض، وانقر بزر الماوس الأيمن فوق القائمة الفرعية "إضافة كاميرا". تمت إضافة التحديد المتعدد لشبكة الكاميرا وإضافة الدُفعات إلى التخطيطات النشطة ذات أولوية الفتحة الفارغة، وإنشاء الصور المصغرة تلقائيًا مع شارات التقدم المباشر، وتنظيف حذف المسجل المتتالي، وحل سباقات استمرار إعدادات NVR وإنشاء تخطيط مكرر.</translation>
+        </message>
+        <message>
+            <source>LNG_00650</source>
+            <translation>إصلاح تعطل بدء التشغيل وقابلية النقل: تم إصلاح عطل تكرار مزامنة التكوين غير المحدود (SIGSEGV) في عمليات التثبيت الحديثة بدون ملف تكوين موجود عن طريق تأجيل إشعارات configFileChanged واستمرار علامات ترحيل تنسيق AV قبل خيارات الكتابة، وإزالة تبعية libavdevice غير المستخدمة حتى يعمل KVision بشكل نظيف على الحد الأدنى من توزيعات Linux وبيئات AppImage بدون libjack.</translation>
+        </message>
+        <message>
+            <source>LNG_00651</source>
+            <translation>صورة التطبيق: تم إصلاح مصادقة ملخص RTSP SHA-256 مع مسجلات فيديو الشبكة (NVR) من Hikvision (401 غير مصرح به)</translation>
+        </message>
+        <message>
+            <source>LNG_00652</source>
+            <translation>تم إصلاح إدخالات ترجمة العناصر النائبة المفقودة والمختلطة اللغات والمعطلة عبر جميع كتالوجات اللغات الـ 23</translation>
+        </message>
+        <message>
+            <source>LNG_00653</source>
+            <translation>واجهة المستخدم</translation>
+        </message>
+        <message>
+            <source>LNG_00654</source>
+            <translation>حجم خط شارة معلومات منفذ العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00666</source>
+            <translation>تمت إضافة بحث سريع في الكاميرا (Ctrl+F / Ctrl+S) من الشريط العلوي وقائمة سياق إطار العرض، مما يعرض الصور المصغرة وطرق العرض المخصصة والإجراءات لتسليط الضوء على التخطيط أو التشغيل في أرشيف 1×1 أو تعيين إطار العرض المحدد.</translation>
+        </message>
+        <message>
+            <source>LNG_00667</source>
+            <translation>تمت إضافة منتقي الألوان في التخطيطات لتخصيص لون أزرار التخطيط في الشريط العلوي، وفي مجموعات التخطيط، وفي نتائج بحث الكاميرا.</translation>
+        </message>
+        <message>
+            <source>LNG_00668</source>
+            <translation>تم نقل قائمة السياق وإعدادات واجهة المستخدم إلى علامة تبويب فرعية مخصصة لواجهة المستخدم ضمن الإعدادات، وإضافة حجم خط شارة معلومات Viewport قابل للتكوين (1-72 بكسل)، وأحجام خطوط تسمية الخيارات الموحدة.</translation>
+        </message>
+        <message>
+            <source>LNG_00669</source>
+            <translation>تم تحديث الشريط العلوي لنافذة الأرشيف لاحترام شفافية الخلفية، وتحديث زر + قائمة كاميرا الأرشيف، وإضافة أيقونات إلى جميع عناصر قائمة سياق إطار العرض.</translation>
+        </message>
+        <message>
+            <source>LNG_00670</source>
+            <translation>تتمتع طرق العرض هذه بوظائف محدودة وهي مخصصة لإضافة كاميرات عشوائية مباشرة عبر قنوات ONVIF/RTSP أو قنوات ONVIF/RTSP الفردية من أنواع أخرى من المسجلات.</translation>
+        </message>
+        <message>
+            <source>LNG_00671</source>
+            <translation>هذه التخطيطات هي الشبكات الافتراضية من مسجلات Hikvision NVR.</translation>
+        </message>
+        <message>
+            <source>LNG_00672</source>
+            <translation>مُستَحسَن</translation>
+        </message>
+        <message>
+            <source>LNG_00673</source>
+            <translation>هذه هي طرق العرض التي أنشأها المستخدم وتتكون من الكاميرات التي تم تكوينها المتوفرة من مسجلات NVR المختلفة.</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>تمكين خيار "إعادة التسمية".</translation>
+        </message>
+        <message>
+            <source>LNG_00679</source>
+            <translation>إعادة تسمية الكاميرات من العرض المباشر: تمت إضافة خيار إعادة التسمية إلى قائمة النقر بزر الماوس الأيمن في الكاميرا (لكاميرات Hikvision) مع مربع حوار منبثق نظيف وتبديل في إعدادات قائمة السياق.</translation>
+        </message>
+        <message>
+            <source>LNG_00680</source>
+            <translation>مسح خيارات القائمة المعطلة: تم تحسين قائمة النقر بزر الماوس الأيمن في إطار العرض بحيث تظل الخيارات غير المتاحة قابلة للقراءة بوضوح في ظل رمادي خافت وألوان تمييز موحدة.</translation>
+        </message>
+        <message>
+            <source>LNG_00681</source>
+            <translation>تحسين تنظيم التخطيطات: تم نقل مجموعات التخطيط إلى علامة تبويب فرعية ضمن التخطيطات ووضع تخطيطات عروض NVR (عروض الشبكة) في أعلى صفحة التخطيطات.</translation>
+        </message>
+        <message>
+            <source>LNG_00682</source>
+            <translation>تسمية عدد الكاميرا المترجمة: قم بترجمة تسمية عدد الكاميرا في القائمة الفرعية إضافة كاميرا عبر جميع اللغات المدعومة.</translation>
+        </message>
+        <message>
+            <source>LNG_00683</source>
+            <translation>تذييلات الحوار المتسقة والأزرار التكيفية: أشرطة التذييل الموحدة وعرض الأزرار التكيفية عبر مربعات حوار إعادة تسمية الكاميرا، وإعدادات منفذ العرض، وحالة NVR، واللقطة المحفوظة، وإضافة اسم المسجل إلى إعادة تسمية الكاميرا، وإجراء إعادة تعيين المعاينة قبل التأكيد.</translation>
+        </message>
+        <message>
+            <source>LNG_00684</source>
+            <translation>حفظ الإعدادات الموثوقة: تم إصلاح مشكلة حيث يمكن إعادة تعيين خيارات مثل تعطيل معالجة الصوت تمامًا وتعطيل الرسوم المتحركة للتكبير/التصغير في إطار العرض بعد إغلاق النوافذ المساعدة أو التحديث. الإعدادات التي تم تغييرها في أي نافذة تظل الآن محفوظة ومتزامنة.</translation>
+        </message>
+        <message>
+            <source>LNG_00685</source>
+            <translation>استقرار إنشاء الصور المصغرة: تم إصلاح العطل (خاصة على نظام التشغيل Windows) عند إنشاء صور مصغرة للكاميرا أثناء تشغيل العرض المباشر في الخلفية.</translation>
+        </message>
+        <message>
+            <source>LNG_00686</source>
+            <translation>بدء تشغيل التطبيق النظيف: منع نافذة اللوحة من الفتح فارغة عند بدء التشغيل قبل انتهاء تحميل النافذة الرئيسية بعد حدوث عطل.</translation>
+        </message>
+        <message>
+            <source>LNG_00687</source>
+            <translation>إصلاح تعطل تشغيل الأرشيف: في السابق، كانت الإطارات التالفة أو ذات الحجم غير المعتاد من وحدة فك ترميز NVR قد تتجاوز الذاكرة وتؤدي إلى تعطل تشغيل الأرشيف. الآن يتم التحقق بدقة من الأبعاد وأحجام المخزن المؤقت قبل نسخ الإطارات.</translation>
+        </message>
+        <message>
+            <source>LNG_00688</source>
+            <translation>جلسات أرشيف متعددة الكاميرات: في السابق، كان فتح العديد من كاميرات الأرشيف من مسجل واحد مرة واحدة قد يؤدي إلى تكرار عمليات تسجيل الدخول أو فصل النوافذ الأخرى عند حدوث خطأ. الآن تشارك عمليات تسجيل الدخول المتزامنة جلسة واحدة بشكل نظيف ويتم عزل الأخطاء.</translation>
+        </message>
+        <message>
+            <source>LNG_00689</source>
+            <translation>تغييرات بيانات الاعتماد الفورية: في السابق، كان تغيير اسم المستخدم أو كلمة المرور للمسجل يستمر في إعادة استخدام الجلسة القديمة المخزنة مؤقتًا بواسطة IP/المنفذ حتى إعادة التشغيل. يتم الآن فحص بيانات الاعتماد أيضًا، لذا يتم تطبيق التغييرات على الفور.</translation>
+        </message>
+        <message>
+            <source>LNG_00690</source>
+            <translation>تسجيل عمليات التحقق من أخطاء التصدير: في السابق، كان من الممكن وضع علامة على الملفات الجزئية التي يزيد حجمها عن 4 كيلوبايت بعد حدوث خطأ في الشبكة/SDK على أنها تنزيلات MP4 ناجحة. تعمل الأخطاء الآن على إزالة الملفات غير المكتملة بشكل صحيح، وانتظار بدء تشغيل SDK، والتحقق من صحة تواريخ البحث.</translation>
+        </message>
+        <message>
+            <source>LNG_00691</source>
+            <translation>حد النافذة على Windows والتكوينات المخصصة: في السابق، لم يكن حد النافذة المساعدة يعمل على Windows (/proc كان Linux فقط) وتم تجاهل تكوينات -c المخصصة عند بدء التشغيل. الآن تفرض الأقفال عبر الأنظمة الأساسية الحد في كل مكان ويتم احترام -c.</translation>
+        </message>
+        <message>
+            <source>LNG_00692</source>
+            <translation>عناصر تحكم أكثر سلاسة في الأرشيف وشعار الحالة: في السابق، كان من الممكن أن تومض بداية الأرشفة السريعة للكاميرات المتعددة باللون الأحمر لفترة وجيزة، ولا يوجد تحذير تسجيل وحالة FPS/التشغيل بها سباقات خيطية. أصبحت تحديثات الحالة الآن ذرية ولم يعد يومض اللون الأحمر عند بدء التشغيل.</translation>
+        </message>
+        <message>
+            <source>LNG_00693</source>
+            <translation>انخفاض استخدام وحدة المعالجة المركزية في وضع الخمول في العرض المباشر: في السابق، كان المشغل الوهمي القديم المخفي محددًا عند 25 هرتز في كل لوحة كاميرا. يتم الآن تحميله فقط عند تمكينه بشكل صريح ويوقف مؤقته عندما يكون مخفيًا.</translation>
+        </message>
+        <message>
+            <source>LNG_00694</source>
+            <translation>إصلاحات Flatpak وRPM Linux: مسارات بحث المكتبة الثابتة (INSTALL_RPATH) لـ Hikvision SDK في حزم Flatpak وRPM، وFFmpeg 9.1 المجمعة داخل Flatpak لتشغيل H.265 (HEVC) ومصادقة SHA-256 RTSP Digest.</translation>
+        </message>
+        <message>
+            <source>LNG_00695</source>
+            <translation>التحقق تلقائيا من وجود تحديثات</translation>
+        </message>
+        <message>
+            <source>LNG_00696</source>
+            <translation>التحقق من وجود تحديثات</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>جارٍ التحقق من وجود تحديثات...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>أنت تستخدم أحدث إصدار.</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>لا يمكن التحقق من وجود تحديثات.</translation>
+        </message>
+        <message>
+            <source>LNG_00700</source>
+            <translation>كتم صوت نبض تحديث توهج المؤشر</translation>
+        </message>
+        <message>
+            <source>LNG_00701</source>
+            <translation>تكوين الاستيراد - مسارات التخزين</translation>
+        </message>
+        <message>
+            <source>LNG_00702</source>
+            <translation>اختر المكان الذي يجب حفظ اللقطات ومقاطع الفيديو المصدرة على هذا الكمبيوتر:</translation>
+        </message>
+        <message>
+            <source>LNG_00703</source>
+            <translation>مجلد اللقطات (الصور):</translation>
+        </message>
+        <message>
+            <source>LNG_00704</source>
+            <translation>مجلد التسجيلات (مقاطع الفيديو):</translation>
+        </message>
+        <message>
+            <source>LNG_00705</source>
+            <translation>تصفح...</translation>
+        </message>
+        <message>
+            <source>LNG_00706</source>
+            <translation>حافظ على التيار</translation>
+        </message>
+        <message>
+            <source>LNG_00707</source>
+            <translation>افتراضيات النظام</translation>
+        </message>
+        <message>
+            <source>LNG_00708</source>
+            <translation>في الملف المستورد: %1 (معدل لهذا النظام)</translation>
+        </message>
+        <message>
+            <source>LNG_00709</source>
+            <translation>في الملف المستورد: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00710</source>
+            <translation>يستورد</translation>
+        </message>
+        <message>
+            <source>LNG_00711</source>
+            <translation>يلغي</translation>
+        </message>
+        <message>
+            <source>LNG_00712</source>
+            <translation>إشعارات التحديث المحسنة: تستخدم عمليات التحقق من التحديث الآن ملف إصدار version.json ثابت (مع واجهة برمجة التطبيقات الاحتياطية القديمة) ويتم تشغيلها كل 12 ساعة في النافذة الرئيسية، مع توهج نابض أخضر على زر الخيارات والحافة العلوية، بالإضافة إلى إعدادات للتحقق يدويًا، أو تبديل عمليات التحقق التلقائي، أو كتم التوهج.</translation>
+        </message>
+        <message>
+            <source>LNG_00713</source>
+            <translation>تحسينات مرئية في الشريط العلوي: إعادة تصميم زر الأرشيف بأسلوب داكن حديث وأيقونة تشغيل سجل الفيديو، واستبدال علامة التعجب الموجودة على مؤشر خطأ NVR بمثلث تحذير SVG مسطح أكبر.</translation>
+        </message>
+        <message>
+            <source>LNG_00714</source>
+            <translation>تأكيد مسار التخزين عند استيراد التكوين: يؤدي استيراد ملف التكوين الآن إلى فتح مربع حوار مشروط لتأكيد أو اختيار مجلدات اللقطات والفيديو، ويكتشف تلقائيًا المسارات غير المتوافقة من نظام تشغيل آخر، أو حساب مستخدم، أو محرك أقراص مفقود.</translation>
+        </message>
+        <message>
+            <source>LNG_00715</source>
+            <translation>تنظيف لوحة الخيارات: تمت إعادة تسمية وحدة SideBar الداخلية إلى OptionsPanel، وإزالة بقايا الشريط الجانبي القديم، وتحديث تلميح أدوات الخيارات مع الحفاظ على توافق إعدادات المستخدم الحالية تمامًا.</translation>
+        </message>
+        <message>
+            <source>LNG_00716</source>
+            <translation>العلامة التجارية NixOS / Nix Flakes &amp; KVision VMS: تمت إضافة دعم Nix Flakes الذي تم التحقق منه لنظام NixOS (x86_64-linux) والعلامة التجارية المحدثة للتطبيقات التي تواجه المستخدم إلى KVision VMS.</translation>
+        </message>
+        <message>
+            <source>LNG_00717</source>
+            <translation>الوضع التجريبي المعزول (--demo): قم بتشغيل KVision مع نماذج من كاميرات الإنترنت والتخطيطات المكونة مسبقًا والصور المصغرة وتشغيل الأرشيف في تكوين مؤقت دون لمس إعداداتك المحلية.</translation>
+        </message>
+        <message>
+            <source>LNG_00718</source>
+            <translation>جاهزية Flatpak وFlathub: تم تحديث وقت تشغيل KDE إلى 5.15-25.08، وإضافة البيانات التعريفية لـ AppStream وبيان Flathub، والتبديل إلى الإجراء الاحتياطي-x11، وتكريم -DBUILD_TESTING=OFF في CMake.</translation>
+        </message>
+        <message>
+            <source>LNG_00719</source>
+            <translation>تناسق مسار الصورة المصغرة: تعمل النوافذ المساعدة الآن على حل الصور المصغرة للكاميرا من دليل التكوين النشط (-c / --demo) بشكل متسق.</translation>
+        </message>
+        <message>
+            <source>LNG_00720</source>
+            <translation>إصلاح تحديد الخروج بملء الشاشة: تم منع الاختيار غير المقصود لكاميرات متعددة عند الخروج من عرض ملء الشاشة عبر النقر المزدوج، مع الحفاظ على عمل Shift+Click وShift+Arrow واختيار نطاق الشبكة بشكل طبيعي.</translation>
+        </message>
+        <message>
+            <source>LNG_00721</source>
+            <translation>السحب والإفلات في العرض المباشر: اسحب أي لوحة كاميرا إلى فتحة أخرى لتبديل المواضع، أو قم بإسقاط الكاميرات مباشرة من نوافذ المسجل وبحث الكاميرا.</translation>
+        </message>
+        <message>
+            <source>LNG_00722</source>
+            <translation>سحب وإفلات الأرشيف: اسحب الكاميرات من الشريط الجانبي للأرشيف إلى أي فتحة مشغل، أو اسحب بين الفتحات لتبديل طرق العرض وإعادة ترتيبها.</translation>
+        </message>
+        <message>
+            <source>LNG_00723</source>
+            <translation>تشغيل أكثر سلاسة للكاميرات المتعددة: لم تعد إضافة كاميرا جديدة إلى شبكة تشغيل الأرشيف تؤدي إلى مقاطعة أو إعادة تحميل الكاميرات التي يتم تشغيلها بالفعل.</translation>
+        </message>
+        <message>
+            <source>LNG_00724</source>
+            <translation>إصلاح بدء التشغيل: تم حل مشكلة احتمال توقف بعض تسجيلات كاميرا Hikvision عند التحميل في نافذة تشغيل الأرشيف.</translation>
+        </message>
+        <message>
+            <source>LNG_00726</source>
+            <translation>إشعار خطأ تسجيل الدخول إلى الأرشيف: عندما يفشل تسجيل الدخول إلى مسجل SDK أو لا يمكن تحميل تفاصيل التسجيل، يعرض مشغل الأرشيف الآن رسالة تحذير واضحة.</translation>
+        </message>
+        <message>
+            <source>LNG_00735</source>
+            <translation>لغة</translation>
+        </message>
+        <message>
+            <source>LNG_00740</source>
+            <translation>علامات الجدول الزمني لاكتشاف الحركة الكلاسيكية: تمت إضافة خط رفيع باللون الأصفر النيون فوق أشرطة التسجيل في تشغيل الأرشيف والتشغيل السريع لجميع أوضاع تسجيل Hikvision NVR، مع الفحص المسبق السريع للقناة وزر تبديل الجدول الزمني.</translation>
+        </message>
+        <message>
+            <source>LNG_00741</source>
+            <translation>شارات الشريط الجانبي للأرشيف: تعرض مربعات الكاميرا الآن شارة حركة صفراء عندما يكون اكتشاف الحركة الكلاسيكية نشطًا، وتعرض رؤوس المسجل القابلة للطي شارة الاحتفاظ مع أقرب تاريخ تسجيل عند التمرير.</translation>
+        </message>
+        <message>
+            <source>LNG_00742</source>
+            <translation>ترميز ألوان الكاميرات المتعددة ونقاط التقويم: تستخدم منافذ عرض الأرشيف المحملة حدود ألوان بدقة 1 بيكسل تتوافق مع أشرطة المخطط الزمني الخاصة بها، ويعرض التقويم نقاطًا ملونة لكل كاميرا للأيام التي تحتوي على تسجيلات، ويعرض رأس التقويم عمر الاحتفاظ بكل كاميرا.</translation>
+        </message>
+        <message>
+            <source>LNG_00743</source>
+            <translation>مربع حوار تنزيل التسجيل المعاد تصميمه: إعادة بناء نافذة التصدير بأقسام مستديرة داكنة موحدة، وإعدادات مسبقة سريعة للمدة (+15 دقيقة، +30 دقيقة، +1 ساعة، +2 ساعة)، وشارة مدة مباشرة، وحقول مسار محاذاة، وأزرار متسقة.</translation>
+        </message>
+        <message>
+            <source>LNG_00744</source>
+            <translation>تحميل أسرع للمخطط الزمني والتحريك في منتصف الليل: تسريع التقويم الشهري وتحميل المقاطع (ISAPI dailyDistribution وSDK MRD والبحث السريع) والتحريك الثابت للكاميرات المتعددة عبر منتصف الليل (00:00) مع تحديثات مرتدة سلسة.</translation>
+        </message>
+        <message>
+            <source>LNG_00745</source>
+            <translation>تمييز إغلاق التشغيل السريع: تمت إضافة تمييز قرصي أحمر عالي التباين إلى زر إغلاق التشغيل السريع بحيث يظل مرئيًا بوضوح في مشاهد الفيديو المظلمة أو الساطعة.</translation>
+        </message>
+        <message>
+            <source>LNG_00746</source>
+            <translation>إعدادات اللغة البارزة والاحتياطي باللغة الإنجليزية: تم نقل محدد اللغة إلى قسم المستوى الأعلى الخاص به في إعدادات واجهة المستخدم، وتحسين اكتشاف لغة نظام التشغيل، وإضافة احتياطي دائم للغة الإنجليزية لكل مفتاح.</translation>
+        </message>
+        <message>
+            <source>LNG_00747</source>
+            <translation>إصلاح اللقطات الأخيرة للتشغيل السريع: تم توسيع نافذة البحث عن تسجيل التشغيل السريع (-6 ساعات إلى +2 ساعة) حتى تقوم مسجلات فيديو الشبكة من Hikvision دائمًا بإرجاع مقاطع تسجيل متواصلة نشطة لعدة ساعات وتشغيل محاذاة تلقائية حتى عندما تتأخر ساعة NVR عن الكمبيوتر.</translation>
+        </message>
+        <message>
+            <source>LNG_00748</source>
+            <translation>إصلاح البحث في المنطقة الزمنية المحلية لـ ISAPI: تم تبديل الطوابع الزمنية لاستعلام البحث عن الحركة وتسجيل Hikvision ISAPI من التوقيت العالمي المنسق (UTC) إلى توقيت ساعة الحائط المحلية لمطابقة دلالات NVR عبر جميع المناطق الزمنية.</translation>
+        </message>
+        <message>
+            <source>LNG_00749</source>
+            <translation>التعويض التلقائي لساعة NVR: يكتشف تلقائيًا إزاحة ساعة كل مسجل (SDK/ISAPI) بحيث تتماشى أشرطة الجدول الزمني للتسجيل والحركة في كل من التشغيل السريع والأرشفة مع وقت الكمبيوتر الحالي، بينما تقوم عمليات البحث عن التشغيل والتنزيلات بترجمة الطوابع الزمنية مرة أخرى إلى ساعة NVR.</translation>
+        </message>
+        <message>
+            <source>LNG_00750</source>
+            <translation>إعداد إزاحة بدء التشغيل السريع: يحترم التشغيل السريع الآن خيار "بدء التشغيل بالثواني" الذي تم تكوينه (المثبت بنافذة شريط مدتها 30 دقيقة) بدلاً من استخدام إزاحة ثابتة مدتها 60 ثانية.</translation>
+        </message>
+        <message>
+            <source>LNG_00752</source>
+            <translation>قم بإيقاف العرض المباشر للشبكات الكبيرة مؤقتًا أثناء فتح تشغيل الأرشيف</translation>
+        </message>
+        <message>
+            <source>LNG_00753</source>
+            <translation>الحد الأدنى لعدد الكاميرات النشطة في الشبكة</translation>
+        </message>
+        <message>
+            <source>LNG_00755</source>
+            <translation>سحب رأس التشغيل للمخطط الزمني للأرشيف والقفز الزمني بـ HH:mm: اسحب رأس التشغيل الأحمر مباشرةً على المخطط الزمني للأرشيف (باستخدام مؤشر تغيير الحجم الأفقي وعبور منتصف الليل) أو أدخل وقتًا بـ HH:mm في شريط الأدوات للانتقال فورًا.</translation>
+        </message>
+        <message>
+            <source>LNG_00756</source>
+            <translation>إيقاف العرض المباشر مؤقتًا للشبكات الكبيرة أثناء تشغيل الأرشيف: تمت إضافة خيار الإعدادات العامة (مع عتبة الكاميرا النشطة القابلة للتكوين 1-64، الافتراضي 24) الذي يوقف تدفقات الكاميرا المباشرة مؤقتًا ويظهر تراكب الإيقاف المؤقت أثناء فتح تشغيل الأرشيف.</translation>
+        </message>
+        <message>
+            <source>LNG_00757</source>
+            <translation>فك تشفير أرشيف أسرع واستخدام أقل لوحدة المعالجة المركزية الخاملة: تحويل الأرشفة YV12 إلى BGRA إلى libswscale المسرع بواسطة SIMD، وPlayM4 المسخن مسبقًا أثناء تهيئة SDK، وتقليل استقصاء إحصائيات النظام الخامل من ثانية واحدة إلى 10 ثوانٍ.</translation>
+        </message>
+        <message>
+            <source>LNG_00758</source>
+            <translation>حماية مهلة البحث الأولي للأرشيف: تمت إضافة مؤقت احتياطي مدته 6 ثوانٍ حتى لا تتوقف محاذاة تشغيل الأرشيف الأولي عند تأخير رد إزاحة ساعة NVR أو فقده.</translation>
+        </message>
+        <message>
+            <source>LNG_00759</source>
+            <translation>مثبت Windows الصيني المبسط: تمت إضافة دعم اللغة الصينية المبسطة (ChineseSimplified.isl) إلى مثبت إعداد Windows Inno.</translation>
+        </message>
+        <message>
+            <source>LNG_00768</source>
+            <translation>تعطيل قنوات NVR/DVR غير النشطة (#18): تمت إضافة عناصر التحكم لتمكين/تعطيل كل قناة ومجمعة في نافذة كاميرات التسجيل. تظل القنوات المعطلة مخفية عن تشغيل الأرشيف (تخطي عمليات الاحتفاظ بالحركة وفحصها)، وبحث الكاميرا، وإنشاء الصور المصغرة، وشبكات NVR المعدة مسبقًا.</translation>
+        </message>
+        <message>
+            <source>LNG_00769</source>
+            <translation>تحويل أسرع لمساحة ألوان الأرشيف: قم بإعادة تكوين تفاصيل مساحة ألوان libswscale فقط عندما تتغير أبعاد SwsContext أو أبعاد الفيديو بدلاً من تكرارها في كل إطار.</translation>
+        </message>
+        <message>
+            <source>LNG_00770</source>
+            <translation>تنظيف إيقاف تشغيل مؤشر ترابط خلفية Hikvision SDK: تم استبدال مؤشر ترابط SDK المنفصل بمؤشر ترابط قابل للانضمام في ~HikvisionManager() وربط HikvisionManager الأصلي بـ QApplication.</translation>
+        </message>
+        <message>
+            <source>LNG_00777</source>
+            <translation>التحكم في تحريك PTZ / الإمالة / التكبير (#19): تمت إضافة التحكم الكامل في Hikvision PTZ (8 اتجاهات، السرعة 1-7، التكبير البصري) مع لوحة D سريعة الاستجابة وقابلة للسحب على الشاشة (انقر نقرًا مزدوجًا لإعادة التعيين) وتوقف حركة آمن من الفشل.</translation>
+        </message>
+        <message>
+            <source>LNG_00778</source>
+            <translation>إصلاحات التركيز وPTZ للوحة المفاتيح: التحكم في PTZ باستخدام مفاتيح الأسهم في وضع ملء الشاشة، أو عرض 1×1، أو عندما تكون لوحة PTZ مفتوحة (يغلقها Esc)، استخدم التكبير/التصغير البصري الموحد +/- (مع الرجوع للكاميرات المخصصة للتكبير/التصغير فقط)، واستمتع بتحسين الاحتفاظ بتركيز لوحة المفاتيح.</translation>
+        </message>
+        <message>
+            <source>LNG_00779</source>
+            <translation>الكشف التلقائي عن PTZ والتبديل لكل مسجل / لكل كاميرا: يستكشف تلقائيًا قدرة PTZ لكل منفذ HTTP ويخفي عناصر التحكم في القنوات غير PTZ، مع تبديل تعطيل PTZ السريع في إعدادات المسجل وكاميرات المسجل بالإضافة إلى مربعات الكاميرا الموسعة ونسب العرض إلى الارتفاع للأيقونات الثابتة.</translation>
+        </message>
+        <message>
+            <source>LNG_00780</source>
+            <translation>الوضع التجريبي Virtual PTZ (--demo): تمت إضافة محاكاة افتراضية تفاعلية للإمالة والقطر والسرعة والتكبير/التصغير مع قراءة القياس عن بعد المباشرة عبر 6 قنوات تجريبية خارجية.</translation>
+        </message>
+        <message>
+            <source>LNG_00781</source>
+            <translation>زر إغلاق لوحة PTZ: تمت إضافة زر إغلاق (x) في الزاوية العلوية اليمنى من لوحة PTZ التي تظهر على الشاشة، مما يعكس مقبض السحب. فهو يوقف أي حركة ويخفي اللوحة ويعيد تركيز لوحة المفاتيح إلى منفذ العرض.</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>الفيديو مناسب</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>ملء (اقتصاص)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>صالح (الحانات)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>تمتد</translation>
+        </message>
+        <message>
+            <source>LNG_00789</source>
+            <translation>يتحكم في كيفية تغيير حجم مربعات الكاميرا المباشرة عندما تختلف نسبة أبعاد الكاميرا عن المربعات. ملء حواف المحاصيل دون تشويه؛ يُظهر الملاءمة الصورة بأكملها بأشرطة سوداء؛ يملأ التمدد البلاط عن طريق تمديد الصورة.</translation>
+        </message>
+        <message>
+            <source>LNG_00790</source>
+            <translation>محطة الكاميرا</translation>
+        </message>
+        <message>
+            <source>LNG_00791</source>
+            <translation>منع سكون الكمبيوتر أثناء فتح KVision</translation>
+        </message>
+        <message>
+            <source>LNG_00792</source>
+            <translation>منع إفراغ الشاشة وشاشة التوقف أثناء فتح KVision</translation>
+        </message>
+        <message>
+            <source>LNG_00793</source>
+            <translation>بدء تشغيل KVision بملء الشاشة عند تسجيل الدخول</translation>
+        </message>
+        <message>
+            <source>LNG_00794</source>
+            <translation>يتم تشغيل KVision تلقائيًا في وضع ملء الشاشة عند تسجيل دخول المستخدم.</translation>
+        </message>
+        <message>
+            <source>LNG_00808</source>
+            <translation>مجلد التحميل المؤقت</translation>
+        </message>
+        <message>
+            <source>LNG_00809</source>
+            <translation>الافتراضي (المجلد الوجهة)</translation>
+        </message>
+        <message>
+            <source>LNG_00810</source>
+            <translation>مخصص</translation>
+        </message>
+        <message>
+            <source>LNG_00811</source>
+            <translation>حدد مجلد التنزيل المؤقت</translation>
+        </message>
+        <message>
+            <source>LNG_00812</source>
+            <translation>يقوم بتخزين ملفات .pspart المتوسطة أثناء التنزيل (بما في ذلك فك التشفير الفوري). اختر SSD/NVMe محليًا سريعًا عند التصدير إلى محركات أقراص USB أو مشاركات الشبكة أو المجلدات المتزامنة مع السحابة.</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>السماح بتغيير نسبة العرض إلى الارتفاع لإطار العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>إعادة تعيين إطارات العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00828</source>
+            <translation>هل تريد إعادة تعيين إعدادات نسبة العرض إلى الارتفاع التي تم تجاوزها يدويًا على كافة إطارات العرض عبر كافة التخطيطات (%1)؟ ستبقى إعدادات كل كاميرا في خيارات المسجل دون تغيير.</translation>
+        </message>
+        <message>
+            <source>LNG_00829</source>
+            <translation>لا توجد حاليًا منافذ عرض تحتوي على تجاوز يدوي لنسبة العرض إلى الارتفاع.</translation>
+        </message>
+        <message>
+            <source>LNG_00831</source>
+            <translation>عناصر التحكم في ملاءمة الفيديو / نسبة العرض إلى الارتفاع (الاحتفاظ بنسبة العرض إلى الارتفاع، والتعبئة / القص، والتمدد) عالميًا، لكل كاميرا (مع تحديد مجمع)، ولكل إطار عرض عبر قائمة النقر بزر الماوس الأيمن وأدوات التخطيط والشبكة، بالإضافة إلى إجراء إعادة تعيين إطارات العرض المحمي للتأكيد</translation>
+        </message>
+        <message>
+            <source>LNG_00832</source>
+            <translation>احتفظ بخيارات System Awake وPrevent Screen Blanking في الإعدادات العامة (يتم تمكينها افتراضيًا، Windows وLinux/Flatpak)، بالإضافة إلى التشغيل التلقائي عند تسجيل الدخول والبدء في وضع ملء الشاشة</translation>
+        </message>
+        <message>
+            <source>LNG_00833</source>
+            <translation>دعم بث Hikvision المشفر (BETA) عبر مفتاح تشفير الدفق (streamKey) في إعدادات المسجل للعرض المباشر، وتشغيل الأرشيف، والصور المصغرة للكاميرا، وتنزيلات تسجيل MP4 التي تم فك تشفيرها أثناء التنقل (تظل المسجلات غير المشفرة دون تغيير)</translation>
+        </message>
+        <message>
+            <source>LNG_00834</source>
+            <translation>خيار المجلد المؤقت المخصص (افتراضي / مخصص) لتسجيل التنزيلات باستخدام خيار احتياطي تلقائي، بالإضافة إلى إجراء عرض استعادة NVR بنقرة واحدة في إعدادات المسجل</translation>
+        </message>
+        <message>
+            <source>LNG_00835</source>
+            <translation>نافذة أدوات التخطيط والشبكة المعاد تصميمها مع الحجم/التمرير المناسب، وشارة التخطيط النشط، وتقسيم الخلية المحددة، ودعم النافذة الإضافية؛ Esc للإغلاق في الإعدادات، وكاميرات التسجيل، وأدوات التخطيط والشبكة؛ تومض أيقونات الحركة الملونة وتومض لوحة الكاميرا الثابتة</translation>
+        </message>
+        <message>
+            <source>LNG_00836</source>
+            <translation>مكتبات Hikvision SDK OpenSSL 1.1 المعزولة في دليل hik-openssl/ خاص على Linux لمنع تعارضات TLS، وتحسين فك تشفير الصور المصغرة لـ RTSP مع الرجوع التلقائي للتيار الفرعي، ورؤية تخطيط NVR ثابتة في مرشح No Group وفهرسة SDK&gt;256 قناة</translation>
+        </message>
+        <message>
+            <source>LNG_00837</source>
+            <translation>فك تشفير الفيديو (GPU / وحدة المعالجة المركزية)</translation>
+        </message>
+        <message>
+            <source>LNG_00838</source>
+            <translation>وحدة المعالجة المركزية فقط (افتراضي)</translation>
+        </message>
+        <message>
+            <source>LNG_00839</source>
+            <translation>تلقائي (وحدة معالجة الرسومات)</translation>
+        </message>
+        <message>
+            <source>LNG_00840</source>
+            <translation>كاميرات ماكس لفك تشفير GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>السماح بفك تشفير GPU في النوافذ المساعدة</translation>
+        </message>
+        <message>
+            <source>LNG_00842</source>
+            <translation>بطاقات الرسومات: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00843</source>
+            <translation>لم يتم الكشف عنها</translation>
+        </message>
+        <message>
+            <source>LNG_00844</source>
+            <translation>جارٍ التحقق من وحدة فك ترميز الأجهزة...</translation>
+        </message>
+        <message>
+            <source>LNG_00845</source>
+            <translation>وحدة فك ترميز الأجهزة: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00846</source>
+            <translation>لا تتوفر وحدة فك ترميز الأجهزة (باستخدام وحدة المعالجة المركزية)</translation>
+        </message>
+        <message>
+            <source>LNG_00847</source>
+            <translation>فتحات GPU النشطة: %1 / %2</translation>
+        </message>
+        <message>
+            <source>LNG_00848</source>
+            <translation>فك التشفير المباشر: GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00849</source>
+            <translation>فك التشفير المباشر: وحدة المعالجة المركزية</translation>
+        </message>
+        <message>
+            <source>LNG_00850</source>
+            <translation>فك التشفير المباشر: مختلط (وحدة معالجة الرسومات + وحدة المعالجة المركزية)</translation>
+        </message>
+        <message>
+            <source>LNG_00851</source>
+            <translation>فك التشفير المباشر: خامل</translation>
+        </message>
+        <message>
+            <source>LNG_00852</source>
+            <translation>تعطل مسبار GPU أو انتهت مهلته — تم تعطيل فك تشفير GPU لأسباب تتعلق بالأمان في هذه الجلسة.</translation>
+        </message>
+        <message>
+            <source>LNG_00853</source>
+            <translation>تحذير: يؤدي فك تشفير الأجهزة إلى زيادة استخدام VRAM على شبكات الكاميرا الكبيرة والنوافذ المتعددة. إذا لاحظت مربعات سوداء أو آثارًا أو عدم استقرار، فقم بتخفيض حد كاميرا وحدة معالجة الرسومات أو قم بالتبديل مرة أخرى إلى وحدة المعالجة المركزية.</translation>
+        </message>
+        <message>
+            <source>LNG_00854</source>
+            <translation>حول فك تشفير الفيديو GPU / CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00855</source>
+            <translation>كيف يعمل:
+افتراضيًا، يقوم KVision بفك تشفير تدفقات H.264/H.265 على وحدة المعالجة المركزية بينما تقوم وحدة معالجة الرسومات برسم مربعات الفيديو على الشاشة. يؤدي تمكين الوضع التلقائي (GPU) إلى إلغاء تشفير الفيديو إلى محرك الفيديو المخصص لوحدة معالجة الرسومات لديك (VA-API / CUDA على Linux، وD3D11VA / DXVA2 على Windows)، باستخدام سياق جهاز مشترك واحد عبر التدفقات.
+
+العواقب:
+• انخفاض كبير في استخدام وحدة المعالجة المركزية على التدفقات الكبيرة/4K/H.265.
+• استخدام أعلى لذاكرة الفيديو (VRAM) (يحتفظ كل تدفق لوحدة معالجة الرسومات بمجموعة إطارات فك تشفير تتراوح من 10 إلى 18 إطارًا تقريبًا).
+• لا يزال يتم نسخ الإطارات التي تم فك تشفيرها مرة أخرى إلى ذاكرة الوصول العشوائي (RAM) قبل أن يعرضها Qt Quick.
+• تستخدم تدفقات Hikvision المشفرة (streamKey) دائمًا PlayM4 على وحدة المعالجة المركزية.
+• قد تفرض وحدات معالجة الرسومات الخاصة بالمستهلك (مثل NVIDIA NVDEC) حدودًا للجلسات المتزامنة.
+
+وسائل حماية السلامة المضمنة (3 طبقات):
+1. العتبة والتجاوزات: يتم تمكين وحدة معالجة الرسومات بشكل صارم (تظل وحدة المعالجة المركزية هي الافتراضية بعد التحديثات)، ولا تنطبق إلا على حد الكاميرا الذي تم تكوينه (بالإضافة إلى ملء الشاشة)، وتظل متوقفة في النوافذ المساعدة ما لم يتم تمكينها، ويمكن تجاوزها لكل تخطيط (افتراضي / وحدة معالجة الرسومات / وحدة المعالجة المركزية).
+2. غطاء الفتحة الصلبة والرجوع التلقائي: تعود التدفقات الزائدة أو برامج ترميز GPU الفاشلة تلقائيًا إلى وحدة المعالجة المركزية دون تعطل أو ترك مربعات سوداء؛ يتم إبطال سياق GPU المعطل وإعادة تعيينه.
+3. مسبار معزول (AppImage / Flatpak آمن): يتم تشغيل اكتشاف الأجهزة في عملية فرعية منفصلة --probe-gpu مع مهلة 5 ثوانٍ حتى لا تتمكن برامج تشغيل عربات التي تجرها الدواب من تعطل KVision أبدًا.</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>إظهار تفاصيل فك التشفير في شارة منفذ العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>تيار الكاميرا العالمية</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>تلقائي (لكل حجم الشبكة)</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>التيار الرئيسي</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>تيار فرعي</translation>
+        </message>
+        <message>
+            <source>LNG_00865</source>
+            <translation>ينطبق على جميع الكاميرات التي تم ضبطها على وضع البث التلقائي. تظل التجاوزات لكل كاميرا محترمة.</translation>
+        </message>
+        <message>
+            <source>LNG_00866</source>
+            <translation>جهاز التحكم عن بعد (لوحة ويب LAN)</translation>
+        </message>
+        <message>
+            <source>LNG_00867</source>
+            <translation>التحكم في KVision من متصفح على شبكتك المحلية. معطل افتراضيا. يستخدم مصادقة HTTP Digest (يتم تخزين كلمة المرور كتجزئة فقط) ويرفض الاتصالات غير المتصلة بالشبكة المحلية (LAN).</translation>
+        </message>
+        <message>
+            <source>LNG_00868</source>
+            <translation>اسم المستخدم</translation>
+        </message>
+        <message>
+            <source>LNG_00869</source>
+            <translation>كلمة المرور</translation>
+        </message>
+        <message>
+            <source>LNG_00870</source>
+            <translation>احتفظ بكلمة المرور الحالية</translation>
+        </message>
+        <message>
+            <source>LNG_00871</source>
+            <translation>دقيقة. %1 حرفًا</translation>
+        </message>
+        <message>
+            <source>LNG_00872</source>
+            <translation>ميناء</translation>
+        </message>
+        <message>
+            <source>LNG_00873</source>
+            <translation>تمكين التحكم عن بعد</translation>
+        </message>
+        <message>
+            <source>LNG_00874</source>
+            <translation>تعطيل التحكم عن بعد</translation>
+        </message>
+        <message>
+            <source>LNG_00875</source>
+            <translation>تعذر بدء تشغيل خادم التحكم عن بعد: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00876</source>
+            <translation>فتح في المتصفح (LAN فقط): %1</translation>
+        </message>
+        <message>
+            <source>LNG_00877</source>
+            <translation>ملاحظة: قد تحتاج إلى السماح بمنفذ TCP هذا في جدار الحماية لنظام التشغيل لديك حتى تتمكن أجهزة LAN من الاتصال.</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>يغلق</translation>
+        </message>
+        <message>
+            <source>LNG_00889</source>
+            <translation>فك التشفير والجودة</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>التحكم عن بعد</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>الحد الأقصى لفتحات GPU المتزامنة</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>الحد الأقصى لأجهزة فك ترميز الأجهزة المتزامنة عبر جميع منافذ العرض (حتى في تخطيطات Force GPU). قم بزيادة هذه القيمة (على سبيل المثال 25) إذا كانت وحدة معالجة الرسومات الخاصة بك تحتوي على ذاكرة فيديو كافية.</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>فتح قناة التحديث المخصصة</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>الافتراضي: أركانيستا/KVision. يقبل المالك/الريبو أو https:// URL الكامل إلى الإصدار.json.</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>يحفظ</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>تقصير</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>تم حفظ تحديث القناة.</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>التنسيق غير صالح (استخدم المالك/الريبو أو https://...).</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>البروتوكول وأمن TLS</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS (SSL/TLS — مستحسن)</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP (غير مشفر، شبكة LAN فقط)</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>المصادقة والشبكة</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>الشهادة SHA-256: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>إعادة إنشاء الشهادة الموقعة ذاتيًا</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>شهادة مخصصة (.crt / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>مفتاح خاص مخصص (.key / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>اتركه فارغًا لاستخدام الشهادة الموقعة ذاتيًا التي تم إنشاؤها تلقائيًا. سيطلب متصفحك الوثوق به مرة واحدة عند الزيارة الأولى.</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>TLS / OpenSSL غير متاح على هذا النظام. قم بالتبديل إلى HTTP أو قم بتثبيت OpenSSL.</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>انسخ عنوان URL</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>منسوخ!</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>يتوفر جهاز التحكم عن بعد فقط في نافذة KVision الرئيسية (وليس النوافذ المساعدة).</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>نشيط</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>عاجز</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>تم إعادة إنشاء الشهادة بنجاح.</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>إظهار/إخفاء كلمة المرور</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>اتركه فارغًا للافتراضي (Arkanista/KVision)</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>مسارات شهادة TLS المخصصة الاختيارية</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>فك تشفير فيديو الأجهزة الاختيارية (GPU) مع عناصر تحكم نافذة عامة لكل تخطيط (افتراضي/GPU/CPU) ومساعدة، وحدود فتحات GPU المتزامنة المشتركة، والتراجع التلقائي لوحدة المعالجة المركزية، وشارات فك التشفير التفصيلية، ومخططات استخدام وحدة المعالجة المركزية (CPU) ووحدة معالجة الرسومات (GPU) وVRAM ثنائية الخط (النظام الإجمالي مقابل KVision) مع دعم وحدة معالجة الرسومات (Intel i915/xe وAMD APU وذاكرة GPU المشتركة لنظام Windows).</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>مفتاح جودة البث المباشر العالمي (تلقائي / رئيسي / فرعي) لجميع الكاميرات المضبوطة على الوضع التلقائي.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>جهاز تحكم عن بعد للويب HTTPS LAN مدمج (معطل افتراضيًا) مع أقسام منفصلة للنافذة الرئيسية وكل نافذة مساعدة، ومعاينة ملء الشاشة لكل نافذة ومعاينة الشبكة المباشرة مع التقاط الإطار عند الطلب، وأدوات التحكم في فك التشفير لكل تخطيط، ومخططات إحصائيات النظام، ومربعات اختيار التراكب/قائمة السياق، وتصدير/استيراد التكوين.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>علامات التبويب المخصصة لفك التشفير والجودة والتحكم عن بعد في الإعدادات، بالإضافة إلى خيار قناة التحديث المخصصة المحمية.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>تتجمد/تتعطل واجهة مستخدم سطح المكتب الثابتة عند تغيير اللغة، وتعارض مثيل واحد لإعادة التشغيل عن بُعد، وقراءة إحصائيات GPU /proc/&lt;pid&gt;/fdinfo المدمجة، وتسمية تخطيط NVR الافتراضية في لوحة الويب وأدوات التخطيط والشبكة، والتفاف إصدار الشريط الجانبي للإعدادات، واستمرار حجم النافذة عبر ملء الشاشة/تعظيم التحولات.</translation>
+        </message>
+    <message><source>LNG_00950</source><translation>حماية أمان VRAM/RAM التلقائية قبل تخصيص فتحات وحدة معالجة الرسومات (NVML وLinux sysfs وWindows DXGI وiGPU RAM) - تترك الكاميرات المتبقية بأمان على وحدة المعالجة المركزية عندما تنخفض الذاكرة دون إبطاء تحميل الشبكة.</translation></message><message><source>LNG_00951</source><translation>التبديل المباشر لتخطيط وحدة المعالجة المركزية/وحدة معالجة الرسومات دون تجميد وإعادة موازنة الفتحة تلقائيًا: تظل المربعات التي لا تحتوي على فتحة مجانية أو مساحة رأس VRAM على وحدة المعالجة المركزية دون إعادة الاتصال، بينما يؤدي تغيير حد فتحة وحدة معالجة الرسومات على الفور إلى ترقية كاميرات وحدة المعالجة المركزية المنتظرة أو إطلاق تدفقات وحدة معالجة الرسومات الزائدة.</translation></message><message><source>LNG_00952</source><translation>استخدام أقل لذاكرة VRAM لكل تدفق GPU (قائمة انتظار إطارات الأجهزة أكثر صرامة)، وقاطع دائرة فشل التخصيص التلقائي لمدة 30 ثانية، ومؤشر حد VRAM في الإعدادات ولوحة التحكم عن بعد على الويب.</translation></message><message><source>LNG_00953</source><translation>إعادة الحصول على Linux Keep Awake / منع Screen Blanking مثبطات D-Bus تلقائيًا في حالة بدء تشغيل شاشة توقف سطح المكتب أو خدمة إدارة الطاقة في وقت متأخر عند تسجيل الدخول أو إعادة التشغيل.</translation></message><message><source>LNG_00955</source><translation>عرض شفافية خلفية شريط الإجراءات</translation></message><message><source>LNG_00956</source><translation>يتحكم في عتامة الإجراء الموحد وشريط الحجم في العرض المباشر ومنافذ عرض الأرشيف (0% = صلب، 100% = شفاف).</translation></message><message><source>LNG_00957</source><translation>ملف تعريف الأداء (الأجهزة الضعيفة)</translation></message><message><source>LNG_00958</source><translation>عادي (كامل)</translation></message><message><source>LNG_00959</source><translation>اقتصادي (ناعم)</translation></message><message><source>LNG_00960</source><translation>صديقة للبيئة للغاية (الإطارات الرئيسية)</translation></message><message><source>LNG_00961</source><translation>يعمل بشكل مستقل عن فك تشفير وحدة المعالجة المركزية/وحدة معالجة الرسومات وينطبق فقط على مربعات الشبكة. يؤدي فتح الكاميرا في وضع ملء الشاشة أو 1:1 أو التشغيل السريع إلى استعادة الجودة الكاملة ومعدل الإطارات تلقائيًا. يستخدم Eco غطاء FPS قابل للتكوين، ويعطل التجانس، ويخفض نطاق التدفقات الأوسع من 960 بكسل، ويتخطى الإطارات B (يحفظ في الغالب حمل GPU/المركب؛ ولا تزال تدفقات CCTV الفرعية بدون الإطارات B تفك تشفير كل إطار P). يقوم Ultra-Eco بفك تشفير الإطارات الرئيسية فقط على الشبكات التي تحتوي على أكثر من 4 كاميرات (وحدة معالجة مركزية أقل بنسبة تصل إلى 80-90% وذاكرة فيديو أقل).</translation></message><message><source>LNG_00962</source><translation>إيقاف فك تشفير الفيديو وعرضه مؤقتًا عند تصغير النافذة</translation></message><message><source>LNG_00963</source><translation>ينطبق بشكل مستقل لكل نافذة (نافذة رئيسية أو نافذة مساعدة). يحافظ على اتصال تدفقات RTSP أثناء إيقاف فك تشفير الفيديو وعرضه مؤقتًا حتى تتم استعادة النافذة.</translation></message><message><source>LNG_00964</source><translation>اسم محطة العمل</translation></message><message><source>LNG_00965</source><translation>يظهر في رأس جهاز التحكم عن بعد على شبكة الإنترنت. اتركه فارغًا لاستخدام اسم مضيف هذا الكمبيوتر (%1).</translation></message><message><source>LNG_00966</source><translation>التحكم في الوصول إلى IP (القائمة المسموح بها / القائمة المحظورة)</translation></message><message><source>LNG_00967</source><translation>يتم رفض الاتصالات التي لا تطابق أي قاعدة السماح بشكل افتراضي قبل مصافحة TLS. تحظى القائمة المحظورة دائمًا بالأولوية على قواعد السماح. قابل للتحرير فقط من تطبيق سطح المكتب.</translation></message><message><source>LNG_00968</source><translation>السماح بالشبكات الخاصة/المحلية (LAN، RFC 1918، link-local، ULA)</translation></message><message><source>LNG_00969</source><translation>السماح دائمًا بالمضيف المحلي (127.0.0.1 / ::1)</translation></message><message><source>LNG_00970</source><translation>نطاقات عناوين IP / CIDR / المسموح بها (واحد لكل سطر، # تعليق)</translation></message><message><source>LNG_00971</source><translation>عناوين IP / CIDR / النطاقات المحظورة (الأولوية القصوى)</translation></message><message><source>LNG_00972</source><translation>تطبيق قواعد الملكية الفكرية</translation></message><message><source>LNG_00973</source><translation>تم تطبيق قواعد الوصول إلى IP.</translation></message><message><source>LNG_00974</source><translation>إدخالات IP/CIDR غير صالحة: %1</translation></message><message><source>LNG_00975</source><translation>تحذير: تحتوي القائمة المسموح بها على نطاقات عامة أو نطاقات بدل (مثل 0.0.0.0/0). تأكد من تمكين HTTPS وكلمة المرور القوية.</translation></message><message><source>LNG_00976</source><translation>اختبار عنوان IP</translation></message><message><source>LNG_00977</source><translation>مسموح به (%1)</translation></message><message><source>LNG_00978</source><translation>محظور (%1)</translation></message><message><source>LNG_00979</source><translation>الاتصالات المحظورة مؤخرًا</translation></message><message><source>LNG_00980</source><translation>+ السماح</translation></message><message><source>LNG_00981</source><translation>واضح</translation></message><message><source>LNG_00989</source><translation>حد FPS للشبكة (اقتصادي)</translation></message><message><source>LNG_00990</source><translation>سجل تدقيق الوصول البعيد</translation></message><message><source>LNG_00991</source><translation>السجل الدائم لتسجيلات الدخول عن بعد، والاتصالات المحظورة، وإجراءات القائمة عن بعد (الاحتفاظ: %1 يوم). عرض للقراءة فقط.</translation></message><message><source>LNG_00996</source><translation>بحث IP، المستخدم، الإجراء...</translation></message><message><source>LNG_00997</source><translation>ينعش</translation></message><message><source>LNG_00998</source><translation>لا توجد إدخالات في سجل التدقيق تتطابق مع عامل التصفية الحالي.</translation></message><message><source>LNG_00999</source><translation>إظهار %1 من %2 إدخالات</translation></message><message><source>LNG_00992</source><translation>الجميع</translation></message><message><source>LNG_00993</source><translation>تسجيلات الدخول</translation></message><message><source>LNG_00994</source><translation>الإجراءات</translation></message><message><source>LNG_00995</source><translation>محظور</translation></message><message><source>LNG_01000</source><translation>فك تشفير فيديو الأجهزة الاختيارية (GPU) (يتم إيقاف تشغيله افتراضيًا) مع إعدادات النافذة العامة لكل تخطيط وإعدادات النافذة المساعدة، وحارس أمان VRAM/RAM التلقائي، والتبديل المباشر السلس لوحدة المعالجة المركزية/وحدة معالجة الرسومات، وإعادة توازن الفتحة الديناميكية، وشارات فك التشفير التفصيلية (الأفضل على وحدات المعالجة المركزية الأضعف مع وحدة معالجة الرسومات المخصصة).</translation></message><message><source>LNG_01001</source><translation>لوحة التحكم عن بعد للويب HTTPS LAN المضمنة (متوقفة افتراضيًا) مع أقسام لكل نافذة للشاشات الرئيسية والمساعدة، ومعاينة الشبكة المباشرة مع التقاط الإطار عند الطلب، ومخططات الإحصائيات المباشرة، وتبديل قائمة العرض والنقر بزر الماوس الأيمن، وتصدير/استيراد التكوين، واسم محطة العمل، وإعدادات النماذج التي يتم تذكرها، وقناة تحديث مخصصة محمية.</translation></message><message><source>LNG_01002</source><translation>أمان الوصول عن بعد: القائمة المسموح بها وقائمة الحظر الافتراضية لـ IP/CIDR لسطح المكتب فقط (يُسمح بشبكة LAN والمضيف المحلي افتراضيًا) مع اختبار IP المباشر والقائمة المحظورة مؤخرًا، بالإضافة إلى سجل تدقيق مستمر لمدة 30 يومًا لتسجيلات الدخول عن بُعد والمحاولات المحظورة والإجراءات التي يمكن عرضها للقراءة فقط في الإعدادات (الاحتفاظ قابل للتحرير فقط في KVision.conf).</translation></message><message><source>LNG_01003</source><translation>ملفات تعريف الأداء للأجهزة الأضعف (عادي، صديق للبيئة مع غطاء شبكة FPS قابل للتكوين 5/8/10/12/15، وتقليص الحجم الذكي فوق 960 بكسل والتجانس المعطل، والإطارات الرئيسية Ultra-Eco فقط للشبكات التي تزيد عن 4 كاميرات) بالإضافة إلى الإيقاف المؤقت الحقيقي لكل نافذة لفك تشفير الفيديو وعرضه عند تصغيره (Windows وX11 وWayland).</translation></message><message><source>LNG_01004</source><translation>أشرطة إجراءات مقسمة موحدة في منافذ العرض المباشرة، وتشغيل الأرشيف، وقائمة المسجلات بشفافية قابلة للتكوين، ومحرر Layout Groups المعاد تصميمه مع معاينة الشريط العلوي المباشر والسحب والإفلات، وعلامات التبويب المخصصة لفك التشفير والجودة والتحكم عن بعد، ومفتاح الدفق التلقائي/الرئيسي/الفرعي العالمي، ومخططات CPU/GPU/VRAM ثنائية الخط بما في ذلك وحدات معالجة الرسومات المدمجة.</translation></message><message><source>LNG_01005</source><translation>الاسترداد التلقائي لخدمات Linux Keep Awake / Prevent Screen Blanking عند البدء المتأخر أو إعادة التشغيل، بالإضافة إلى إصلاحات لحالات تجميد/تعطل تبديل اللغة، واستمرار قاعدة الوصول إلى IP، واستئناف التشغيل بعد إلغاء التصغير، وتعارضات إعادة التشغيل عن بُعد، وتسمية تخطيط NVR الافتراضية، والتفاف الإصدار، واستمرار حجم النافذة.</translation></message></context>
     <context>
         <name>SingleInstanceWarning</name>
         <message>
@@ -4603,7 +6287,83 @@
             <source>LNG_00292</source>
             <translation>دمج الخلايا المميزة</translation>
         </message>
-    <message><source>LNG_00817</source><translation>لا يوجد تخطيط نشط</translation></message><message><source>LNG_00818</source><translation>الافتراضي العالمي</translation></message><message><source>LNG_00819</source><translation>إطار العرض المحدد (#%1)</translation></message><message><source>LNG_00820</source><translation>انقر فوق إطار عرض على الشبكة لتجاوز نسبة العرض إلى الارتفاع الخاصة به</translation></message><message><source>LNG_00821</source><translation>تقصير</translation></message><message><source>LNG_00822</source><translation>إعادة تعيين تجاوزات التخطيط (%1)</translation></message><message><source>LNG_00823</source><translation>فتح تغييرات حجم الشبكة</translation></message><message><source>LNG_00824</source><translation>تقسيم الخلية المحددة</translation></message><message><source>LNG_00825</source><translation>حدد عدة خلايا متجاورة (Shift + النقر) لدمجها، أو انقر فوق خلية مدمجة لتقسيمها مرة أخرى.</translation></message><message><source>LNG_00786</source><translation>ملء (اقتصاص)</translation></message><message><source>LNG_00787</source><translation>صالح (الحانات)</translation></message><message><source>LNG_00788</source><translation>تمتد</translation></message><message><source>LNG_00785</source><translation>الفيديو مناسب</translation></message><message><source>LNG_00830</source><translation>هل تريد إعادة تعيين إعدادات نسبة العرض إلى الارتفاع التي تم تجاوزها يدويًا على إطارات العرض في التخطيط الحالي (%1)؟ ستبقى إعدادات كل كاميرا في خيارات المسجل دون تغيير.</translation></message><message><source>LNG_00827</source><translation>إعادة تعيين إطارات العرض</translation></message></context>
+        <message>
+            <source>LNG_00817</source>
+            <translation>لا يوجد تخطيط نشط</translation>
+        </message>
+        <message>
+            <source>LNG_00818</source>
+            <translation>الافتراضي العالمي</translation>
+        </message>
+        <message>
+            <source>LNG_00819</source>
+            <translation>إطار العرض المحدد (#%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00820</source>
+            <translation>انقر فوق إطار عرض على الشبكة لتجاوز نسبة العرض إلى الارتفاع الخاصة به</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>تقصير</translation>
+        </message>
+        <message>
+            <source>LNG_00822</source>
+            <translation>إعادة تعيين تجاوزات التخطيط (%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00823</source>
+            <translation>فتح تغييرات حجم الشبكة</translation>
+        </message>
+        <message>
+            <source>LNG_00824</source>
+            <translation>تقسيم الخلية المحددة</translation>
+        </message>
+        <message>
+            <source>LNG_00825</source>
+            <translation>حدد عدة خلايا متجاورة (Shift + النقر) لدمجها، أو انقر فوق خلية مدمجة لتقسيمها مرة أخرى.</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>ملء (اقتصاص)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>صالح (الحانات)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>تمتد</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>الفيديو مناسب</translation>
+        </message>
+        <message>
+            <source>LNG_00830</source>
+            <translation>هل تريد إعادة تعيين إعدادات نسبة العرض إلى الارتفاع التي تم تجاوزها يدويًا على إطارات العرض في التخطيط الحالي (%1)؟ ستبقى إعدادات كل كاميرا في خيارات المسجل دون تغيير.</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>إعادة تعيين إطارات العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>الافتراضي (العالمي)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>قوة GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>قوة وحدة المعالجة المركزية</translation>
+        </message>
+        <message>
+            <source>LNG_00887</source>
+            <translation>فك تشفير الفيديو لهذا التخطيط</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportSettingsDialog</name>
         <message>
@@ -4678,7 +6438,31 @@
             <source>LNG_00058</source>
             <translation>يحفظ</translation>
         </message>
-    <message><source>LNG_00584</source><translation>تُدار معاملات FFmpeg تلقائياً بواسطة وضع «جهاز تسجيل بعيد (WAN / NAT)».</translation></message><message><source>LNG_00821</source><translation>تقصير</translation></message><message><source>LNG_00786</source><translation>ملء (اقتصاص)</translation></message><message><source>LNG_00787</source><translation>صالح (الحانات)</translation></message><message><source>LNG_00788</source><translation>تمتد</translation></message><message><source>LNG_00785</source><translation>الفيديو مناسب</translation></message></context>
+        <message>
+            <source>LNG_00584</source>
+            <translation>تُدار معاملات FFmpeg تلقائياً بواسطة وضع «جهاز تسجيل بعيد (WAN / NAT)».</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>تقصير</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>ملء (اقتصاص)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>صالح (الحانات)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>تمتد</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>الفيديو مناسب</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportsLayout</name>
         <message>
@@ -4782,5 +6566,373 @@
             <source>LNG_00464</source>
             <translation>هل أنت متأكد أنك تريد إزالة الكاميرا من منفذ العرض هذا؟</translation>
         </message>
-    <message><source>LNG_00592</source><translation>دمج إطارات العرض</translation></message><message><source>LNG_00593</source><translation>الدمج المحدد (%1×%1)</translation></message><message><source>LNG_00594</source><translation>إطارات العرض المقسمة (%1×%1)</translation></message><message><source>LNG_00642</source><translation>أضف الكاميرا</translation></message><message><source>LNG_00655</source><translation>يبحث...</translation></message><message><source>LNG_00674</source><translation>إعادة تسمية</translation></message><message><source>LNG_00678</source><translation>الكاميرات</translation></message><message><source>LNG_00813</source><translation>نسبة الارتفاع</translation></message><message><source>LNG_00786</source><translation>ملء (اقتصاص)</translation></message><message><source>LNG_00787</source><translation>صالح (الحانات)</translation></message><message><source>LNG_00788</source><translation>تمتد</translation></message></context>
-<context><name>ReorderableViewRow</name><message><source>LNG_00278</source><translation>مرئي</translation></message><message><source>LNG_00631</source><translation>اسحب لإعادة الترتيب</translation></message><message><source>LNG_00660</source><translation>لون</translation></message><message><source>LNG_00661</source><translation>تقصير</translation></message><message><source>LNG_00662</source><translation>مخصص...</translation></message></context><context><name>RecorderGroupsPanel</name></context><context><name>ViewGroupsPanel</name><message><source>LNG_00601</source><translation>قم بتجميع أي تخطيطات (تخطيطات مخصصة، طرق عرض NVR، شبكات NVR) لتأطيرها وتسميتها معًا في الشريط العلوي، واختيار الترتيب عبر السحب والإفلات.</translation></message><message><source>LNG_00607</source><translation>جميع التخطيطات</translation></message><message><source>LNG_00608</source><translation>لم يتم تكوين أي تخطيطات حتى الآن.</translation></message><message><source>LNG_00609</source><translation>لم يتم تعيين أي تخطيطات لهذه المجموعة حتى الآن.</translation></message><message><source>LNG_00610</source><translation>نقل المجموعة لأعلى</translation></message><message><source>LNG_00611</source><translation>نقل المجموعة إلى الأسفل</translation></message><message><source>LNG_00612</source><translation>تَخطِيط</translation></message><message><source>LNG_00613</source><translation>شبكة NVR</translation></message><message><source>LNG_00614</source><translation>المخصصة للمجموعات:</translation></message><message><source>LNG_00615</source><translation>تخصيص للمجموعات:</translation></message><message><source>LNG_00616</source><translation>ترتيب عرض الشريط العلوي (اسحب لإعادة ترتيب المجموعات والتخطيطات غير المجمعة)</translation></message><message><source>LNG_00617</source><translation>إظهار أيضًا كغير مجمعة</translation></message><message><source>LNG_00618</source><translation>لم يتم عرض أي تخطيطات على أنها غير مجمعة.</translation></message><message><source>LNG_00278</source><translation>مرئي</translation></message><message><source>LNG_00602</source><translation>اسم المجموعة الجديد...</translation></message><message><source>LNG_00603</source><translation>إنشاء مجموعة</translation></message><message><source>LNG_00604</source><translation>غير مجمعة</translation></message><message><source>LNG_00605</source><translation>فك تجميع الكل</translation></message><message><source>LNG_00606</source><translation>إزالة من المجموعة</translation></message><message><source>LNG_00619</source><translation>عرض NVR</translation></message><message><source>LNG_00620</source><translation>انقر لتوسيع/طي تخطيطات المجموعة لإعادة ترتيب السحب والإفلات</translation></message><message><source>LNG_00623</source><translation>تم طيها بشكل افتراضي</translation></message><message><source>LNG_00626</source><translation>هل أنت متأكد أنك تريد حذف المجموعة "%1"؟ ستبقى التخطيطات سليمة.</translation></message><message><source>LNG_00627</source><translation>تسلسل الشريط العلوي الرئيسي (طرق العرض والمجموعات غير المجمعة - اسحب لإعادة الترتيب)</translation></message><message><source>LNG_00628</source><translation>المجموعات (اسحب عموديًا لإعادة الترتيب، وقم بالتوسيع لإعادة ترتيب التخطيطات بالداخل)</translation></message><message><source>LNG_00629</source><translation>إضافة فاصل</translation></message><message><source>LNG_00630</source><translation>فاصل سطر</translation></message><message><source>LNG_00631</source><translation>اسحب لإعادة الترتيب</translation></message><message><source>LNG_00639</source><translation>تخطيطات مخفية</translation></message><message><source>LNG_00640</source><translation>لا توجد تخطيطات مخفية.</translation></message></context><context><name>TopBarViewDelegate</name><message><source>LNG_00624</source><translation>انقر لطي المجموعة</translation></message><message><source>LNG_00633</source><translation>مجموعة الدبوس مفتوحة</translation></message><message><source>LNG_00634</source><translation>إزالة تثبيت المجموعة (طي افتراضيًا)</translation></message><message><source>LNG_00625</source><translation>انقر لتوسيع المجموعة</translation></message></context><context><name>TopBarViewsArea</name></context><context><name>CameraSearchWindow</name><message><source>LNG_00656</source><translation>كاميرا البحث</translation></message><message><source>LNG_00657</source><translation>البحث حسب اسم الكاميرا أو المسجل...</translation></message><message><source>LNG_00658</source><translation>لم يتم العثور على كاميرات مطابقة</translation></message><message><source>LNG_00659</source><translation>لم يتم تعيينه لأي طريقة عرض</translation></message><message><source>LNG_00069</source><translation>الكاميرا المخصصة %1 Ch. %2 إلى منفذ العرض %3</translation></message><message><source>LNG_00068</source><translation>تعيين إلى إطار العرض النشط</translation></message><message><source>LNG_00663</source><translation>المخصصة لطرق العرض:</translation></message><message><source>LNG_00469</source><translation>التشغيل</translation></message><message><source>LNG_00664</source><translation>تعيين إلى إطار العرض المحدد</translation></message><message><source>LNG_00665</source><translation>تسليط الضوء على التخطيط</translation></message></context><context><name>CameraRenameWindow</name><message><source>LNG_00004</source><translation>لا</translation></message><message><source>LNG_00065</source><translation>تغيير اسم الكاميرا</translation></message><message><source>LNG_00064</source><translation>القناة: %1</translation></message><message><source>LNG_00063</source><translation>الاسم الأصلي: %1</translation></message><message><source>LNG_00062</source><translation>لا أحد</translation></message><message><source>LNG_00061</source><translation>أدخل اسم الكاميرا الجديد...</translation></message><message><source>LNG_00060</source><translation>إعادة ضبط</translation></message><message><source>LNG_00059</source><translation>يلغي</translation></message><message><source>LNG_00676</source><translation>يتأكد</translation></message><message><source>LNG_00677</source><translation>يلغي</translation></message></context><context><name>NvrStatusManager</name><message><source>LNG_00516</source><translation>مقلد NVR</translation></message><message><source>LNG_00515</source><translation>القرص 1</translation></message><message><source>LNG_00514</source><translation>خطأ/فشل فادح في القرص (المحاكاة)</translation></message><message><source>LNG_00513</source><translation>لا يوجد خطأ في الاتصال أو تسجيل الدخول (المحاكاة)</translation></message><message><source>LNG_00512</source><translation>لا يوجد اتصال أو خطأ في تسجيل الدخول</translation></message><message><source>LNG_00511</source><translation>خطأ في قراءة حالة NVR (SDK)</translation></message><message><source>LNG_00510</source><translation>حمل عالي لوحدة المعالجة المركزية (&gt; 85%)</translation></message><message><source>LNG_00509</source><translation>خطأ في أجهزة الجهاز</translation></message><message><source>LNG_00508</source><translation>القرص %1</translation></message><message><source>LNG_00507</source><translation>خطأ/فشل فادح في القرص</translation></message><message><source>LNG_00506</source><translation>القرص غير منسق</translation></message><message><source>LNG_00505</source><translation>القرص ممتلئ (تم تعطيل الكتابة الفوقية)</translation></message></context></TS>
+        <message>
+            <source>LNG_00592</source>
+            <translation>دمج إطارات العرض</translation>
+        </message>
+        <message>
+            <source>LNG_00593</source>
+            <translation>الدمج المحدد (%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00594</source>
+            <translation>إطارات العرض المقسمة (%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00642</source>
+            <translation>أضف الكاميرا</translation>
+        </message>
+        <message>
+            <source>LNG_00655</source>
+            <translation>يبحث...</translation>
+        </message>
+        <message>
+            <source>LNG_00674</source>
+            <translation>إعادة تسمية</translation>
+        </message>
+        <message>
+            <source>LNG_00678</source>
+            <translation>الكاميرات</translation>
+        </message>
+        <message>
+            <source>LNG_00813</source>
+            <translation>نسبة الارتفاع</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>ملء (اقتصاص)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>صالح (الحانات)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>تمتد</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReorderableViewRow</name>
+        <message>
+            <source>LNG_00278</source>
+            <translation>مرئي</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>اسحب لإعادة الترتيب</translation>
+        </message>
+        <message>
+            <source>LNG_00660</source>
+            <translation>لون</translation>
+        </message>
+        <message>
+            <source>LNG_00661</source>
+            <translation>تقصير</translation>
+        </message>
+        <message>
+            <source>LNG_00662</source>
+            <translation>مخصص...</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>الافتراضي (العالمي)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>قوة GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>قوة وحدة المعالجة المركزية</translation>
+        </message>
+        <message>
+            <source>LNG_00859</source>
+            <translation>تجاوز فك تشفير الفيديو لكل تخطيط (انقر للتنقل: الافتراضي / GPU / وحدة المعالجة المركزية)</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecorderGroupsPanel</name>
+    </context>
+    <context>
+        <name>ViewGroupsPanel</name>
+        <message>
+            <source>LNG_00601</source>
+            <translation>قم بتجميع أي تخطيطات (تخطيطات مخصصة، طرق عرض NVR، شبكات NVR) لتأطيرها وتسميتها معًا في الشريط العلوي، واختيار الترتيب عبر السحب والإفلات.</translation>
+        </message>
+        <message>
+            <source>LNG_00607</source>
+            <translation>جميع التخطيطات</translation>
+        </message>
+        <message>
+            <source>LNG_00608</source>
+            <translation>لم يتم تكوين أي تخطيطات حتى الآن.</translation>
+        </message>
+        <message>
+            <source>LNG_00609</source>
+            <translation>لم يتم تعيين أي تخطيطات لهذه المجموعة حتى الآن.</translation>
+        </message>
+        <message>
+            <source>LNG_00610</source>
+            <translation>نقل المجموعة لأعلى</translation>
+        </message>
+        <message>
+            <source>LNG_00611</source>
+            <translation>نقل المجموعة إلى الأسفل</translation>
+        </message>
+        <message>
+            <source>LNG_00612</source>
+            <translation>تَخطِيط</translation>
+        </message>
+        <message>
+            <source>LNG_00613</source>
+            <translation>شبكة NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00614</source>
+            <translation>المخصصة للمجموعات:</translation>
+        </message>
+        <message>
+            <source>LNG_00615</source>
+            <translation>تخصيص للمجموعات:</translation>
+        </message>
+        <message>
+            <source>LNG_00616</source>
+            <translation>ترتيب عرض الشريط العلوي (اسحب لإعادة ترتيب المجموعات والتخطيطات غير المجمعة)</translation>
+        </message>
+        <message>
+            <source>LNG_00617</source>
+            <translation>إظهار أيضًا كغير مجمعة</translation>
+        </message>
+        <message>
+            <source>LNG_00618</source>
+            <translation>لم يتم عرض أي تخطيطات على أنها غير مجمعة.</translation>
+        </message>
+        <message>
+            <source>LNG_00278</source>
+            <translation>مرئي</translation>
+        </message>
+        <message>
+            <source>LNG_00602</source>
+            <translation>اسم المجموعة الجديد...</translation>
+        </message>
+        <message>
+            <source>LNG_00603</source>
+            <translation>إنشاء مجموعة</translation>
+        </message>
+        <message>
+            <source>LNG_00604</source>
+            <translation>غير مجمعة</translation>
+        </message>
+        <message>
+            <source>LNG_00605</source>
+            <translation>فك تجميع الكل</translation>
+        </message>
+        <message>
+            <source>LNG_00606</source>
+            <translation>إزالة من المجموعة</translation>
+        </message>
+        <message>
+            <source>LNG_00619</source>
+            <translation>عرض NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00620</source>
+            <translation>انقر لتوسيع/طي تخطيطات المجموعة لإعادة ترتيب السحب والإفلات</translation>
+        </message>
+        <message>
+            <source>LNG_00623</source>
+            <translation>تم طيها بشكل افتراضي</translation>
+        </message>
+        <message>
+            <source>LNG_00626</source>
+            <translation>هل أنت متأكد أنك تريد حذف المجموعة "%1"؟ ستبقى التخطيطات سليمة.</translation>
+        </message>
+        <message>
+            <source>LNG_00627</source>
+            <translation>تسلسل الشريط العلوي الرئيسي (طرق العرض والمجموعات غير المجمعة - اسحب لإعادة الترتيب)</translation>
+        </message>
+        <message>
+            <source>LNG_00628</source>
+            <translation>المجموعات (اسحب عموديًا لإعادة الترتيب، وقم بالتوسيع لإعادة ترتيب التخطيطات بالداخل)</translation>
+        </message>
+        <message>
+            <source>LNG_00629</source>
+            <translation>إضافة فاصل</translation>
+        </message>
+        <message>
+            <source>LNG_00630</source>
+            <translation>فاصل سطر</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>اسحب لإعادة الترتيب</translation>
+        </message>
+        <message>
+            <source>LNG_00639</source>
+            <translation>تخطيطات مخفية</translation>
+        </message>
+        <message>
+            <source>LNG_00640</source>
+            <translation>لا توجد تخطيطات مخفية.</translation>
+        </message>
+    <message><source>LNG_00982</source><translation>معاينة الشريط العلوي والنظام</translation></message><message><source>LNG_00983</source><translation>جميع التخطيطات</translation></message><message><source>LNG_00984</source><translation>مختفي</translation></message><message><source>LNG_00985</source><translation>المجموعة فقط</translation></message><message><source>LNG_00986</source><translation>على البار</translation></message><message><source>LNG_00987</source><translation>التخطيطات في هذه المجموعة</translation></message><message><source>LNG_00988</source><translation>تبديل عضوية المجموعة</translation></message></context>
+    <context>
+        <name>TopBarViewDelegate</name>
+        <message>
+            <source>LNG_00624</source>
+            <translation>انقر لطي المجموعة</translation>
+        </message>
+        <message>
+            <source>LNG_00633</source>
+            <translation>مجموعة الدبوس مفتوحة</translation>
+        </message>
+        <message>
+            <source>LNG_00634</source>
+            <translation>إزالة تثبيت المجموعة (طي افتراضيًا)</translation>
+        </message>
+        <message>
+            <source>LNG_00625</source>
+            <translation>انقر لتوسيع المجموعة</translation>
+        </message>
+    </context>
+    <context>
+        <name>TopBarViewsArea</name>
+    </context>
+    <context>
+        <name>CameraSearchWindow</name>
+        <message>
+            <source>LNG_00656</source>
+            <translation>كاميرا البحث</translation>
+        </message>
+        <message>
+            <source>LNG_00657</source>
+            <translation>البحث حسب اسم الكاميرا أو المسجل...</translation>
+        </message>
+        <message>
+            <source>LNG_00658</source>
+            <translation>لم يتم العثور على كاميرات مطابقة</translation>
+        </message>
+        <message>
+            <source>LNG_00659</source>
+            <translation>لم يتم تعيينه لأي طريقة عرض</translation>
+        </message>
+        <message>
+            <source>LNG_00069</source>
+            <translation>الكاميرا المخصصة %1 Ch. %2 إلى منفذ العرض %3</translation>
+        </message>
+        <message>
+            <source>LNG_00068</source>
+            <translation>تعيين إلى إطار العرض النشط</translation>
+        </message>
+        <message>
+            <source>LNG_00663</source>
+            <translation>المخصصة لطرق العرض:</translation>
+        </message>
+        <message>
+            <source>LNG_00469</source>
+            <translation>التشغيل</translation>
+        </message>
+        <message>
+            <source>LNG_00664</source>
+            <translation>تعيين إلى إطار العرض المحدد</translation>
+        </message>
+        <message>
+            <source>LNG_00665</source>
+            <translation>تسليط الضوء على التخطيط</translation>
+        </message>
+    </context>
+    <context>
+        <name>CameraRenameWindow</name>
+        <message>
+            <source>LNG_00004</source>
+            <translation>لا</translation>
+        </message>
+        <message>
+            <source>LNG_00065</source>
+            <translation>تغيير اسم الكاميرا</translation>
+        </message>
+        <message>
+            <source>LNG_00064</source>
+            <translation>القناة: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00063</source>
+            <translation>الاسم الأصلي: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00062</source>
+            <translation>لا أحد</translation>
+        </message>
+        <message>
+            <source>LNG_00061</source>
+            <translation>أدخل اسم الكاميرا الجديد...</translation>
+        </message>
+        <message>
+            <source>LNG_00060</source>
+            <translation>إعادة ضبط</translation>
+        </message>
+        <message>
+            <source>LNG_00059</source>
+            <translation>يلغي</translation>
+        </message>
+        <message>
+            <source>LNG_00676</source>
+            <translation>يتأكد</translation>
+        </message>
+        <message>
+            <source>LNG_00677</source>
+            <translation>يلغي</translation>
+        </message>
+    </context>
+    <context>
+        <name>NvrStatusManager</name>
+        <message>
+            <source>LNG_00516</source>
+            <translation>مقلد NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00515</source>
+            <translation>القرص 1</translation>
+        </message>
+        <message>
+            <source>LNG_00514</source>
+            <translation>خطأ/فشل فادح في القرص (المحاكاة)</translation>
+        </message>
+        <message>
+            <source>LNG_00513</source>
+            <translation>لا يوجد خطأ في الاتصال أو تسجيل الدخول (المحاكاة)</translation>
+        </message>
+        <message>
+            <source>LNG_00512</source>
+            <translation>لا يوجد اتصال أو خطأ في تسجيل الدخول</translation>
+        </message>
+        <message>
+            <source>LNG_00511</source>
+            <translation>خطأ في قراءة حالة NVR (SDK)</translation>
+        </message>
+        <message>
+            <source>LNG_00510</source>
+            <translation>حمل عالي لوحدة المعالجة المركزية (&gt; 85%)</translation>
+        </message>
+        <message>
+            <source>LNG_00509</source>
+            <translation>خطأ في أجهزة الجهاز</translation>
+        </message>
+        <message>
+            <source>LNG_00508</source>
+            <translation>القرص %1</translation>
+        </message>
+        <message>
+            <source>LNG_00507</source>
+            <translation>خطأ/فشل فادح في القرص</translation>
+        </message>
+        <message>
+            <source>LNG_00506</source>
+            <translation>القرص غير منسق</translation>
+        </message>
+        <message>
+            <source>LNG_00505</source>
+            <translation>القرص ممتلئ (تم تعطيل الكتابة الفوقية)</translation>
+        </message>
+    </context>
+</TS>

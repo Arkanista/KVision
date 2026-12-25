@@ -2,9 +2,39 @@
 #define QMLAVHWOUTPUT_H
 
 #include <QAbstractVideoBuffer>
+#include <QVariantList>
 
 #include "qmlavutils.h"
 #include "qmlavformat.h"
+
+extern "C" {
+#include <libavutil/hwcontext.h>
+}
+
+// Hardware decoding devices, opened once and shared by all streams, with slot cap and reset support.
+class QmlAVHWDevice
+{
+public:
+    static AVHWDeviceType autoType();
+    static void setProbedType(AVHWDeviceType type);
+    static bool hasProbedType();
+    static AVBufferRef *acquire(AVHWDeviceType type);
+    static void invalidate(AVHWDeviceType type);
+    static void setMaxActiveDecoders(int maxDecoders);
+    static int maxActiveDecoders();
+    static int activeDecoders();
+    static bool canAcquireSlot(bool priority = false);
+    static bool tryAcquireSlot(bool priority = false);
+    static void releaseSlot();
+    static void reportAllocationFailure();
+    static bool isVramGuardActive();
+    static void setSharedScope(const QString &scopeKey, int auxiliaryId);
+    static void cleanupSharedProcess();
+    static void updateWindowLayout(int layoutIndex, const QString &layoutName, bool fullScreen = false);
+    static QVariantList activeWindows();
+    static int refreshSharedStats();
+    static QString displayName(AVHWDeviceType type);
+};
 
 class QmlAVHWOutput
 {

@@ -121,7 +121,9 @@ Dialog {
 
                     ColumnLayout {
                         id: recorderColumn
-                        anchors.fill: parent
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.top: parent.top
                         anchors.margins: 10
                         spacing: 8
 

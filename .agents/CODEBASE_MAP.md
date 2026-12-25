@@ -1,6 +1,6 @@
 # KVision Codebase Map & Comprehensive API Reference
 
-This document indexes C++ classes, QML singletons/components, properties, methods, signals, and relationships as of **v3.2.0** (`master`).
+This document indexes C++ classes, QML singletons/components, properties, methods, signals, and relationships as of **v3.3.0-beta.3** (`feat/gpu-decoding-and-remote`).
 
 ---
 
@@ -11,8 +11,11 @@ This document indexes C++ classes, QML singletons/components, properties, method
 | `Context` | `CCTV_Viewer.Core 1.0` | [`Context`](../src/context.h) | Singleton | [`src/context.h`](../src/context.h) / [`src/context.cpp`](../src/context.cpp) |
 | `SystemStats` | `CCTV_Viewer.Core 1.0` | [`SystemStats`](../src/systemstats.h) | Singleton | [`src/systemstats.h`](../src/systemstats.h) / [`src/systemstats.cpp`](../src/systemstats.cpp) |
 | `SystemIntegration` | `CCTV_Viewer.Core 1.0` | [`SystemIntegration`](../src/systemintegration.h) | Singleton Instance | [`src/systemintegration.h`](../src/systemintegration.h) / [`src/systemintegration.cpp`](../src/systemintegration.cpp) |
+| `VideoDecoding` | `CCTV_Viewer.Core 1.0` | [`VideoDecoding`](../src/videodecoding.h) | Singleton Instance | [`src/videodecoding.h`](../src/videodecoding.h) / [`src/videodecoding.cpp`](../src/videodecoding.cpp) |
+| `RemoteControl` | `CCTV_Viewer.Core 1.0` | [`RemoteControl`](../src/remotecontrol.h) | Singleton Instance | [`src/remotecontrol.h`](../src/remotecontrol.h) / [`src/remotecontrol.cpp`](../src/remotecontrol.cpp) + [`src/remote.html`](../src/remote.html) |
 | `Clipboard` | `CCTV_Viewer.Utils 1.0` | [`Clipboard`](../src/clipboard.h) | Singleton | [`src/clipboard.h`](../src/clipboard.h) |
 | `EventFilter` | `CCTV_Viewer.Utils 1.0` | [`EventFilter`](../src/eventfilter.h) | Instantiable | [`src/eventfilter.h`](../src/eventfilter.h) / [`src/eventfilter.cpp`](../src/eventfilter.cpp) |
+| `WindowVisibilityWatcher` | `CCTV_Viewer.Utils 1.0` | [`WindowVisibilityWatcher`](../src/windowvisibilitywatcher.h) | Instantiable | [`src/windowvisibilitywatcher.h`](../src/windowvisibilitywatcher.h) / [`src/windowvisibilitywatcher.cpp`](../src/windowvisibilitywatcher.cpp) |
 | `ThumbnailProvider` | `CCTV_Viewer.Utils 1.0` | [`ThumbnailProvider`](../src/thumbnailprovider.h) | Singleton Instance | [`src/thumbnailprovider.h`](../src/thumbnailprovider.h) / [`src/thumbnailprovider.cpp`](../src/thumbnailprovider.cpp) |
 | `HikvisionManager` | `CCTV_Viewer.Hikvision 1.0` | [`HikvisionManager`](../src/hikvisionmanager.h) | Singleton Instance | [`src/hikvisionmanager.h`](../src/hikvisionmanager.h) / [`src/hikvisionmanager.cpp`](../src/hikvisionmanager.cpp) |
 | `NvrStatusManager` | `CCTV_Viewer.Hikvision 1.0` | [`NvrStatusManager`](../src/nvrstatusmanager.h) | Singleton Instance | [`src/nvrstatusmanager.h`](../src/nvrstatusmanager.h) / [`src/nvrstatusmanager.cpp`](../src/nvrstatusmanager.cpp) |
@@ -28,10 +31,13 @@ This document indexes C++ classes, QML singletons/components, properties, method
 | `image://thumbnail/...` | Image Provider | `ThumbnailImageProvider` | ImageProvider | [`src/thumbnailprovider.h`](../src/thumbnailprovider.h) / [`src/thumbnailprovider.cpp`](../src/thumbnailprovider.cpp) |
 
 ### Internal C++ Helpers (not directly registered in QML)
+* [`IpAccessControl`](../src/ipaccesscontrol.h) / [`src/ipaccesscontrol.cpp`](../src/ipaccesscontrol.cpp) – Pure QtCore/QtNetwork IP/CIDR/IPv4-range access control engine (IPv4-mapped IPv6 normalization, loopback safeguard, blocklist-over-allowlist precedence, RFC 1918 private network matching, Default-Deny, rule validation, public/wildcard warning detection).
+* [`RemoteAuditLog`](../src/remoteauditlog.h) / [`src/remoteauditlog.cpp`](../src/remoteauditlog.cpp) – Pure QtCore persistent JSONL audit log (`remote_audit.jsonl`, owner-only permissions) for remote logins, blocked peers, server lifecycle, and menu actions with configurable retention (default 30 days, max 10,000 entries), atomic pruning, `--verbose` `[RemoteAudit]` logging, and read-only filtering/search queries.
 * [`DemoMode`](../src/demomode.h) / [`src/demomode.cpp`](../src/demomode.cpp) – Isolated `--demo` mode controller: temporary INI config, CC0 sample media downloads, virtual PTZ cameras.
 * [`hikvisionsdkopenssl.h`](../src/hikvisionsdkopenssl.h) – Configures private `hik-openssl/` OpenSSL 1.1 library paths via `NET_DVR_SetSDKInitCfg` before `NET_DVR_Init()` on Linux.
 * [`hikvisionsdkutils.h`](../src/hikvisionsdkutils.h) – Shared cross-platform SDK helpers: `hikvisionEnsureSdkInitialized()`, `hikvisionComputeSdkChannel()` (supports >256 channels via `byHighDChanNum`), `hikvisionApplyStreamKey()` (AES-128 `PlayM4_SetSecretKey` with zeroing), and `hikvisionDetectPcmSampleRate()`.
 * [`hcnetsdk_compat.h`](../src/hcnetsdk_compat.h) – Cross-platform header shim for Hikvision HCNetSDK / PlayM4.
+* [`QmlAVHWDevice`](../src/qmlav/src/qmlavhwoutput.h) – Shared HW device pool, cross-process GPU slot tracker, VRAM/RAM headroom safety guard (200 ms cached + 64 MB in-flight reservation), and 30 s allocation circuit breaker (`canAcquireSlot()`, `reportAllocationFailure()`, persistent `isVramGuardActive()` while `0 < active < max` and capped by VRAM/circuit breaker) — lives in [`src/qmlav/src/qmlavhwoutput.h`](../src/qmlav/src/qmlavhwoutput.h) / [`src/qmlav/src/qmlavhwoutput.cpp`](../src/qmlav/src/qmlavhwoutput.cpp) (there is **no** `qmlavhwdevice.cpp`).
 * [`src/qmlav/`](../src/qmlav/) – FFmpeg-based live/media playback engine (`QmlAVDemuxer`, `QmlAVDecoder`, `QmlAVPlayer`, `QmlAVFrame`, `QmlAVVideoBuffer`, `QmlAVHWOutput`, `QmlAVResampler`, `QmlAVAudioIODevice`, `QmlAVOptions`, `QmlAVThread`).
 * Diagnostic binaries: [`src/diagnose_live.cpp`](../src/diagnose_live.cpp), [`src/diagnose_archive.cpp`](../src/diagnose_archive.cpp), [`src/diagnose_compression.cpp`](../src/diagnose_compression.cpp).
 
@@ -44,20 +50,31 @@ This document indexes C++ classes, QML singletons/components, properties, method
 * **Q_PROPERTY**: `config`, `isAuxiliary`, `auxiliaryId`, `isFirstRun`, `isFlatpak`, `isDemoMode`, `demoMediaRevision`, `mockNewVersion`, `mockCurrentVersion`.
 * **Key `Q_INVOKABLE` methods**:
   * Localization: `setLanguage(lang)`, `getLanguage()`.
-  * Process & Memory: `startAuxiliaryProcess()`, `trimMemory()`.
+  * Process & Memory: `startAuxiliaryProcess()`, `reportActiveLayout(idx, name, fullScreen)`, `activeWindows()`, `restartApplication()`, `restartRequested()`, `trimMemory()`.
   * Paths & Files: `mkpath()`, `dirExists()`, `homePath()`, `pathToUrl()`, `urlToLocalFile()`, `openLocalFolder()`, `isValidPlatformPath()`, `isUsableDirectoryPath()`, `sanitizePlatformPath()`, `defaultPicturesPath()`, `defaultMoviesPath()`, `configDirPath()`, `readLocalFile()`.
   * Dialogs & Settings: `selectFolder()`, `selectExportConfigFile()`, `selectImportConfigFile()`, `peekImportConfigPaths()`, `exportSettings()`, `importSettings(source, overrideSnapshot, overrideVideo)`, `readSetting()`, `writeSetting()`.
   * Demo & Drag: `demoMediaUrl(ip, ch)`, `demoMediaPath(ip, ch)`, `startCameraDrag(source, url, name)`, `setDragCursorActive(active)`.
 * **Signals**: `languageChanged()`, `configFileChanged()`, `demoMediaRevisionChanged()`.
 
 ### [`SystemIntegration`](../src/systemintegration.h) (`CCTV_Viewer.Core`)
-* **Responsibilities**: Unattended camera-station integration on Linux (XDG/D-Bus/logind) and Windows (Win32 execution state & `HKCU` Run registry key).
+* **Responsibilities**: Unattended camera-station integration on Linux (XDG/D-Bus/logind, with `QDBusServiceWatcher` re-acquiring inhibitors if `ScreenSaver`, `SessionManager`, or `PowerManagement.Inhibit` starts late or restarts) and Windows (Win32 execution state & `HKCU` Run registry key).
 * **Q_PROPERTY**: `preventSleep`, `preventScreenBlanking`, `keepAwakeActive` (read-only), `startAtLogin`, `startAtLoginSupported` (constant).
 * **Signals**: `preventSleepChanged()`, `preventScreenBlankingChanged()`, `keepAwakeActiveChanged()`, `startAtLoginChanged()`.
 
 ### [`SystemStats`](../src/systemstats.h) (`CCTV_Viewer.Core`)
-* **Responsibilities**: Background `StatsWorker` thread polling CPU, GPU, RAM, VRAM, and network bitrate across main and auxiliary PIDs (`/dev/shm` IPC on Linux).
-* **Q_PROPERTY**: `active`, `cpuUsage`, `gpuUsage`, `ramUsage`, `vramUsage`, `netUsage`.
+* **Responsibilities**: Background `StatsWorker` thread polling system-wide and KVision-only CPU, GPU, RAM, VRAM, and network bitrate across main and auxiliary PIDs (`/dev/shm` IPC on Linux, NVML, Windows PDH Dedicated/Local/Shared + engine buckets, Linux `/proc/stat`, `/sys/class/drm`, and Linux DRM `fdinfo` for `i915`/`xe`/`amdgpu`).
+* **Q_PROPERTY**: `active`, `cpuUsage`, `totalCpuUsage`, `gpuUsage`, `totalGpuUsage`, `ramUsage`, `vramUsage`, `totalVramUsage`, `vramCapacity`, `netUsage`.
+
+### [`VideoDecoding`](../src/videodecoding.h) (`CCTV_Viewer.Core`)
+* **Responsibilities**: Manages crash-isolated `--probe-gpu` subprocess probing, detected GPU list, active HW decoder name, and cross-process concurrent GPU slot counts via `QmlAVHWDevice`.
+* **Q_PROPERTY**: `graphicsCards`, `checked`, `checking`, `probeCrashed`, `isSandboxed`, `hardwareDecoder`, `activeHwDecoders`, `maxHwDecoders`, `vramGuardActive`.
+* **Key `Q_INVOKABLE` methods**: `check()`, `activity()` (`"gpu"` | `"cpu"` | `"mixed"` | `""`), `refreshStats()`, `canAllocateGpuSlot(priority)`.
+
+### [`RemoteControl`](../src/remotecontrol.h) (`CCTV_Viewer.Core`)
+* **Responsibilities**: Disabled-by-default LAN-only HTTPS/HTTP web server serving [`src/remote.html`](../src/remote.html) with TLS 1.2+ (auto-generated self-signed or custom cert/key), HTTP Digest auth, pre-TLS `IpAccessControl` filtering (Default-Deny, rate-limited logging, recent blocked IP tracker), persistent `RemoteAuditLog` (`auditLogRetentionDays`, `auditLogCount`, `auditLogPath`, `setAuditLogRetentionDays()`, `queryAuditLogs()`, `reloadAuditLogs()`), workstation name (`QSysInfo::machineHostName()` fallback), IP lockout (5 failures -> 60s), and `QLocalServer`/`QLocalSocket` auxiliary IPC bridge (`kvision-aux-<hash>-<id>`).
+* **Q_PROPERTY**: `running`, `useHttps`, `sslSupported`, `addresses`, `lastError`, `certPath`, `certFingerprint`, `defaultStationName`, `recentBlockedIps`.
+* **Key `Q_INVOKABLE` methods**: `hashPassword(user, pass)`, `start(port, user, passHash, useHttps, customCert, customKey)`, `stop()`, `startAuxiliaryBridge(auxId)`, `regenerateSelfSignedCert()`, `setAccessPolicy(allowPrivate, allowLoopback, allowRules, blockRules)`, `validateIpRules(rulesText)`, `testIpAddress(ipStr, allowPrivate, allowLoopback, allowRules, blockRules)`, `clearRecentBlockedIps()`, `setStatus(map)`, `setGridStatus(map)`, `setStatsStatus(map)`, `setConfigImportResult(ok)`, `addGridSnapshot(reqId, cellIdx, img)`, `finishGridSnapshots(reqId)`.
+* **Signals**: `runningChanged`, `lastErrorChanged`, `certInfoChanged`, `recentBlockedIpsChanged`, `statusRequested`, `gridRequested`, `statsRequested`, `configExportRequested`, `configImportRequested`, `gridSnapshotsRequested`, `commandReceived`.
 
 ### [`HikvisionManager`](../src/hikvisionmanager.h) (`CCTV_Viewer.Hikvision`)
 * **Responsibilities**: Shared HCNetSDK session pooling (`loginShared` / `logoutShared` / `forceLogoutShared`), async camera discovery, async TCP port probing, background PTZ/I-frame worker queue.
@@ -99,13 +116,13 @@ This document indexes C++ classes, QML singletons/components, properties, method
 * **Key `Q_INVOKABLE` methods**: `requestThumbnail(...)`, `cancelAll()`, `generateThumbnails(recorderInfo)`, `generateSingleThumbnail(recorderInfo, channelId)`, `deleteRecorderThumbnails(ip)`, `isGenerating(ip)`, `thumbnailsDir()`.
 
 ### [`QmlAVPlayer`](../src/qmlav/src/qmlavplayer.h) (`CCTV_Viewer.Multimedia`)
-* **Responsibilities**: Low-latency RTSP and local media playback via FFmpeg.
-* **Q_PROPERTY**: `videoSurface`, `avOptions`, `autoLoad`, `autoPlay`, `loops`, `source`, `playbackState`, `status`, `bufferProgress`, `muted`, `volume`, `hasVideo`, `hasAudio`, `framePresented`, `fps`.
+* **Responsibilities**: Low-latency RTSP and local media playback via FFmpeg, with live zero-reconnect performance tuning (frame cap, grid downscaling, minimized video decode+render pause via `QmlAVDemuxer::setVideoPaused` / `QmlAVDecoder::requestResumeSync`, keyframe-only packet filter, fast CPU decode, non-ref skipping).
+* **Q_PROPERTY**: `videoSurface`, `avOptions`, `autoLoad`, `autoPlay`, `loops`, `source`, `playbackState`, `status`, `bufferProgress`, `muted`, `volume`, `hasVideo`, `hasAudio`, `framePresented`, `fps`, `hwDecoding`, `hwDecoderName`, `videoCodecName`, `estimatedVramMB`, `hwAccelPriority`, `maxPresentationFps`, `maxPresentationWidth`, `pauseVideoPresentation`, `keyFramesOnly`, `fastDecode`, `skipNonRef`.
 * **Invokables / Slots**: `play()`, `stop()`, `bytesRead()`.
 
 ### [`ViewportsLayoutItem`](../src/viewportslayoutmodel.h) & [`ViewportsLayoutModel`](../src/viewportslayoutmodel.h) (`CCTV_Viewer.Models`)
 * **`ViewportsLayoutItem` properties**: `url`, `secondaryUrl`, `rowSpan`, `columnSpan`, `savedRowSpan`, `savedColumnSpan`, `visible`, `volume`, `avFormatOptions`, `streamMode`, `videoFillMode`, `noUnmute`, `ignoreGlobalAVFormatOptions`.
-* **`ViewportsLayoutModel` properties**: `size`, `count`, `aspectRatio`, `uid`, `isNvr`, `nvrIp`, `isNvrPreset`, `name`, `groups`, `showUngrouped`, `visible`, `badgeColor`.
+* **`ViewportsLayoutModel` properties**: `size`, `count`, `aspectRatio`, `uid`, `isNvr`, `nvrIp`, `isNvrPreset`, `name`, `groups`, `showUngrouped`, `visible`, `badgeColor`, `videoDecodingMode` (`""` | `"gpu"` | `"cpu"`).
 
 ---
 
@@ -115,9 +132,13 @@ This document indexes C++ classes, QML singletons/components, properties, method
 RootWindow.qml (Primary Window) / AuxiliaryWindow.qml (Multi-Monitor Auxiliary Window)
 ├── ToolBar / TopBarViewsArea.qml (Top dock with TopBarViewDelegate.qml, TopBarViewButton.qml, ViewGroupsPanel.qml, EventFilter auto-hide)
 ├── OptionsPanel.qml (Settings window with StyledScrollBar.qml & ReorderableViewRow.qml)
-│   ├── General, UI/Video Fit, Keep-Awake/Autostart, Downloads/Temp Folder, Diagnostic Logs, Update settings
-│   ├── Views & Layout Groups manager (including Restore NVR view action)
+│   ├── General, UI/Video Fit, Keep-Awake/Autostart, Downloads/Temp Folder, Diagnostic Logs, Update settings (incl. custom updateChannel)
+│   ├── Decoding & Quality tab (Global CPU/Auto GPU, maxGpuSlots, allowGpuInAuxiliary, showDecodingDetails, Global Auto/Main/Sub stream switch)
+│   ├── Remote Control tab (HTTPS/HTTP toggle, port, credentials, custom cert/key, clickable LAN URLs, restart)
+│   ├── Views & Layout Groups manager (per-layout Default/GPU/CPU toggle & Restore NVR view action)
 │   └── Recorders list (NvrSettingsPanel.qml, NvrCamerasWindow.qml with live thumbnails, per-camera enable/disable, PTZ toggle, video fit toggle)
+├── RootWindow.qml Stats Overlay (dual-line CPU %, GPU %, VRAM, and NET rolling charts)
+├── remote.html (LAN Web Remote Control UI: main + per-aux-window cards, fullscreen, live grid preview & snapshots, per-layout decoding, dual-line stats modal, overlay/context-menu checkboxes, config export/import)
 ├── ToolsWindow.qml (Layout & Grid Tools: Video Fit sync/reset, Resize grid, Merge/Split Selected Cell, Esc-to-close)
 ├── ViewportsLayout.qml (Central matrix container with drag-and-drop swap/assign & cell merge/span support)
 │   └── Player.qml (N tiles)

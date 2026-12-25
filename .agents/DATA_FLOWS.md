@@ -1,6 +1,6 @@
 # KVision Data Flows & Execution Lifecycles
 
-This document details step-by-step execution flows across KVision as of **v3.2.0** (`master`).
+This document details step-by-step execution flows across KVision as of **v3.3.0-beta.1** (`feat/gpu-decoding-and-remote`).
 
 ---
 
@@ -103,3 +103,63 @@ Resolved per viewport in `Player.qml`:
 
 * **Health Loop**: `NvrStatusManager` triggers `NvrStatusWorker` every 60s (or `checkNow()`), logs in via `HikvisionManager::getSession()`, checks `NET_DVR_GetDVRWorkState_V30` (`dwDeviceStatic`, `struHardDiskStatic`), filters `mutedRecorders`, and updates UI warning badges.
 * **Config Sync**: `Context::writeSetting()` flushes `QSettings::IniFormat` to disk; every running process (main + auxiliary) watches the file with `QFileSystemWatcher` and emits debounced `Context::configFileChanged()` to hot-reload layouts and settings.
+
+---
+
+## 6. Hardware (GPU) Decoding Probe, Slot Acquisition & Fallback Flow
+
+```text
+[ global videoDecodingMode == "auto" OR any layout videoDecodingMode == "gpu" ]
+                          |
+                          v
+[ VideoDecoding::check() ] ---> Spawns: kvision --probe-gpu (5s timeout)
+                          |
+        +-----------------+-----------------+
+        | Crash / Timeout | Success ("vaapi" / "cuda" / "d3d11va" / "dxva2")
+        v                 v
+[ Stay on CPU ]   [ QmlAVHWDevice::setProbedType() ]
+                          |
+                          v
+[ RootWindow::resolveEffectiveHwAccel(layoutModel, isFullScreen) ]
+  - Checks: !probeCrashed, layout != "cpu", (!isAuxiliary || allowGpuInAuxiliary)
+  - Respects layout override ("gpu" / "cpu" / "" = global) & maxGpuStreams threshold
+  - Live maxGpuSlots change -> debounced 300ms ViewportsLayout::rebalanceGpuSlots()
+    (upgrades waiting CPU tiles up to budget or downgrades excess non-fullscreen GPU tiles)
+                          |
+                          v
+[ Player.qml hwSwitchTimer (45ms up / 30ms down stagger) ]
+  - Pre-checks VideoDecoding.canAllocateGpuSlot(isFullScreen) BEFORE reload()
+  - Excess tiles stay seamlessly on CPU with zero reconnect/flicker
+                          |
+                          v
+[ QmlAVVideoDecoder::initVideoDecoder() ]
+  - Calls QmlAVHWDevice::tryAcquireSlot(priority) against kvision-hwstate-<hash>.json
+  - Checks VRAM/RAM headroom (NVML / DRM sysfs / DXGI / iGPU RAM, 200ms cache)
+    + 64 MB/slot virtual in-flight reservation (2s window)
+  - Checks 30s allocation-failure circuit breaker (soft cap = current active)
+  - Fullscreen priority gets limit + 1; exhausted/guarded slots fall back to CPU
+  - Shares single AVHWDeviceContext across streams; tightens queue to
+    kHwVideoFramesLimit = 3 (extra_hw_frames = 5)
+  - On avcodec_open2 failure or 12 consecutive decode errors ->
+    QmlAVHWDevice::reportAllocationFailure() + reopenSoftwareCodec() (VIDEO_FRAMES_LIMIT = 8)
+  - Decoded frames read back via av_hwframe_transfer_data() in qmlavvideobuffer.cpp
+```
+
+---
+
+## 7. LAN Web Remote Control & Auxiliary Window IPC Flow
+
+```text
+[ Browser on LAN ] --HTTPS/Digest--> [ RemoteControl (Main Process) ]
+                                            |
+        +-----------------------------------+-----------------------------------+
+        | Main window / global              | Auxiliary window (window=N)       |
+        v                                   v
+[ Emits statusRequested / gridRequested /   [ Forwards JSON line over QLocalSocket ]
+  statsRequested / commandReceived ]        [ to kvision-aux-<hash>-<auxId> ]
+        |                                   |
+        v                                   v
+[ RootWindow.qml updates RemoteControl ]    [ AuxiliaryWindow responds with live grid,
+  (formats NVR names via                      snapshots, layout switch, or fullscreen ]
+   formatLayoutViewLabel)
+```

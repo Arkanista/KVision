@@ -147,6 +147,13 @@ void QmlAVDemuxer::start()
         }
 
         if (avPacket->stream_index == m_context->videoDecoder->streamIndex()) {
+            if (m_context->clock.realTime && m_videoPaused.load(std::memory_order_relaxed)) {
+                m_wasVideoPaused.store(true, std::memory_order_relaxed);
+                return QmlAVLoopController::Continue;
+            }
+            if (m_wasVideoPaused.exchange(false, std::memory_order_relaxed)) {
+                m_context->videoDecoder->requestResumeSync();
+            }
             m_context->videoDecoder->decodeAVPacket(avPacket) || stop();
         } else if (avPacket->stream_index == m_context->audioDecoder->streamIndex()) {
             m_context->audioDecoder->decodeAVPacket(avPacket) || stop();
@@ -209,6 +216,20 @@ void QmlAVDemuxer::initDecoders(const QmlAVOptions &avOptions)
             logDebug() << QString("Codec \"%1\" for stream #%2 opened.").arg(m_context->audioDecoder->name()).arg(bestAudioStream);
         }
     }
+}
+
+void QmlAVDemuxer::setVideoDecodeTuning(bool keyFramesOnly, bool fastDecode, bool skipNonRef)
+{
+    if (m_context && m_context->videoDecoder) {
+        m_context->videoDecoder->setKeyFramesOnly(keyFramesOnly);
+        m_context->videoDecoder->setFastDecode(fastDecode);
+        m_context->videoDecoder->setSkipNonRef(skipNonRef);
+    }
+}
+
+void QmlAVDemuxer::setVideoPaused(bool paused)
+{
+    m_videoPaused.store(paused, std::memory_order_relaxed);
 }
 
 void QmlAVDemuxer::frameHandler(const std::shared_ptr<QmlAVFrame> frame)

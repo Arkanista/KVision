@@ -61,6 +61,7 @@ class ViewportsLayoutModel : public QAbstractListModel
     QMLAV_PROPERTY(bool, showUngrouped, setShowUngrouped, showUngroupedChanged) = true;
     QMLAV_PROPERTY(bool, visible, setVisible, visibleChanged) = true;
     QMLAV_PROPERTY(QString, badgeColor, setBadgeColor, badgeColorChanged) = "";
+    QMLAV_PROPERTY(QString, videoDecodingMode, setVideoDecodingMode, videoDecodingModeChanged) = "";
 
 public:
     explicit ViewportsLayoutModel(QObject *parent = nullptr);

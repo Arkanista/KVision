@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KVision VMS</title>
+<link rel="icon" type="image/png" sizes="128x128" href="/icon.png">
+<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/icon.png">
+<style>
+  :root {
+    --bg: #0f151b;
+    --card: #141a21;
+    --ctrl: #1c242c;
+    --ctrl-hover: #2a3540;
+    --border: #2a3540;
+    --text: #eeeeee;
+    --muted: #8898a6;
+    --accent: #00f5d4;
+    --accent-bg: #122b2e;
+    --warn: #ff7a00;
+    --warn-bg: #261b12;
+    --ok: #22c55e;
+    --ok-bg: #102819;
+    --err: #ef4444;
+    --err-bg: #2a1414;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.45 "DejaVu Sans Condensed", "Segoe UI", system-ui, sans-serif;
+  }
+  main { max-width: 780px; margin: 0 auto; padding: 20px 16px 48px; }
+  .header-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .app-icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 8px;
+    object-fit: contain;
+    background: #0d1218;
+    border: 1px solid var(--border);
+    padding: 3px;
+  }
+  h1 { font-size: 18px; margin: 0; color: var(--accent); letter-spacing: 0.02em; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; color: var(--muted); font-size: 12px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 700;
+    background: var(--ctrl); border: 1px solid var(--border); color: var(--text);
+  }
+  .pill.https { color: var(--ok); border-color: var(--ok); background: var(--ok-bg); }
+  .pill.http { color: var(--warn); border-color: var(--warn); background: var(--warn-bg); }
+  .pill.update { color: var(--ok); border-color: var(--ok); background: var(--ok-bg); }
+  .pill.offline { color: var(--err); border-color: var(--err); background: var(--err-bg); }
+
+  fieldset {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px 16px;
+    margin: 0 0 14px;
+  }
+  legend {
+    padding: 0 6px;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .row.stack-mobile > * { flex: 1 1 150px; }
+  button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 36px; padding: 6px 14px;
+    font: inherit; font-size: 12px; font-weight: 700;
+    color: #cfd8dc; background: var(--ctrl);
+    border: 1px solid var(--border); border-radius: 6px;
+    cursor: pointer; transition: background 0.12s, border-color 0.12s, color 0.12s;
+  }
+  button:hover:not(:disabled) { background: var(--ctrl-hover); border-color: #4f6272; color: #ffffff; }
+  button:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
+  button[aria-pressed="true"] {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  button.primary {
+    background: var(--accent-bg); border-color: var(--accent); color: var(--accent);
+  }
+  button.primary:hover:not(:disabled) { background: #183a3e; }
+  button.warn { border-color: #6b471e; color: #f5b971; background: var(--warn-bg); }
+  button.warn:hover:not(:disabled) { border-color: var(--warn); color: #ffffff; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; background: var(--accent); }
+
+  .divider { height: 1px; background: #22303c; margin: 12px 0; }
+  .unlock-row {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: #e2e8f0; cursor: pointer; margin-bottom: 8px;
+  }
+  .unlock-row input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; }
+  input[type="text"] {
+    flex: 1 1 240px; min-height: 34px; padding: 6px 10px;
+    font: inherit; font-size: 12px; color: var(--text);
+    background: var(--bg); border: 1px solid var(--border); border-radius: 4px;
+  }
+  input[type="text"]:focus { outline: none; border-color: var(--warn); }
+  input[type="text"]:disabled { color: #788896; background: #11161d; }
+  .hint { margin: 6px 0 0; font-size: 11px; color: var(--muted); }
+  .status-line { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .status-line.ok { color: var(--ok); }
+  .status-line.err { color: var(--err); }
+
+  /* Modal: Live Grid Simulation */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(5, 8, 12, 0.86);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: min(1400px, 98vw);
+    height: min(860px, 94vh);
+    background: var(--bg);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+  }
+  .modal-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 700; color: var(--accent); }
+  .live-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--ok);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .grid-stage {
+    flex: 1 1 auto;
+    padding: 10px;
+    overflow: auto;
+    display: grid;
+    gap: 6px;
+    background: #0a0e12;
+  }
+  .tile {
+    position: relative;
+    min-height: 92px;
+    background: linear-gradient(145deg, #131a22 0%, #0d1218 100%);
+    border: 1px solid #26323d;
+    border-radius: 5px;
+    padding: 6px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden;
+  }
+  .tile.flowing { border-color: #1f4d36; }
+  .tile.connecting { border-color: #6b471e; }
+  .tile.error { border-color: #7f1d1d; }
+  .tile.empty { border-style: dashed; background: #0b0f14; opacity: 0.6; }
+  .badges-top { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; z-index: 1; }
+  .badge {
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px;
+    padding: 2px 5px; border-radius: 4px;
+    font-size: 9px; font-weight: 700; line-height: 1.25;
+    background: rgba(18, 18, 20, 0.78);
+    border: 1px solid var(--accent);
+    color: var(--text);
+  }
+  .badge.sub { border-color: var(--warn); }
+  .badge.gpu { border-color: var(--ok); color: #bbf7d0; }
+  .badge.cpu { border-color: #64748b; color: #cbd5e1; }
+  .badge .q-main { color: var(--accent); }
+  .badge .q-sub { color: var(--warn); }
+  .badge .t-gpu { color: var(--ok); }
+  .badge .t-cpu { color: #94a3b8; }
+  .badge .sep { color: #475569; }
+  .flow-center {
+    text-align: center;
+    padding: 4px 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .flow-center .state-label { display: inline-flex; align-items: center; gap: 5px; }
+  .flow-bar {
+    position: relative; height: 2px; margin: 5px auto 0; max-width: 75%;
+    border-radius: 2px; background: #1e293b; overflow: hidden;
+  }
+  .tile.flowing .flow-bar::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent 0%, #22c55e 50%, transparent 100%);
+    animation: slide 1.8s linear infinite;
+  }
+  @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+  .tile.flowing .state-label { color: #86efac; }
+  .tile.connecting .state-label { color: #fcd34d; }
+  .tile.error .state-label { color: #fca5a5; }
+  .tile.paused .state-label, .tile.empty .state-label { color: #64748b; }
+  .cam-badge {
+    position: relative; z-index: 1;
+    align-self: flex-start;
+    max-width: 100%;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 9px; font-weight: 700;
+    background: rgba(18, 18, 20, 0.8);
+    border: 1px solid var(--warn);
+    color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .tile-frame {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.88; z-index: 0; pointer-events: none;
+  }
+  .tile.has-frame .flow-center { opacity: 0; pointer-events: none; }
+  .layout-item {
+    display: flex; align-items: stretch; gap: 4px; flex: 1 1 220px;
+  }
+  .layout-item > .layout-main {
+    flex: 1 1 auto; justify-content: flex-start; min-width: 0;
+  }
+  .layout-item > .layout-main span:last-child {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .mode-pill {
+    flex: 0 0 60px; padding: 4px 6px; font-size: 10px; font-weight: 700; gap: 4px;
+    border-radius: 6px;
+  }
+  .mode-pill.gpu {
+    color: #22c55e; border-color: #22c55e; background: #102819;
+  }
+  .mode-pill.gpu:hover:not(:disabled) { background: #173d25; color: #4ade80; border-color: #4ade80; }
+  .mode-pill.def {
+    color: #38bdf8; border-color: #2b6b8f; background: #0f2230;
+  }
+  .mode-pill.def:hover:not(:disabled) { background: #173245; color: #7dd3fc; border-color: #38bdf8; }
+  .mode-pill.cpu {
+    color: #94a3b8; border-color: #475569; background: #1a2027;
+  }
+  .mode-pill.cpu:hover:not(:disabled) { background: #242d37; color: #cbd5e1; border-color: #64748b; }
+  .mode-pill svg { width: 13px; height: 13px; flex: 0 0 auto; }
+  .stepper-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .stepper-label { font-size: 12px; color: #e2e8f0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .stepper { display: inline-flex; align-items: center; gap: 4px; }
+  .stepper button { min-height: 30px; width: 30px; padding: 0; font-size: 14px; }
+  .stepper input[type="number"] {
+    width: 56px; min-height: 30px; padding: 4px 6px; text-align: center;
+    font: inherit; font-size: 12px; color: var(--text);
+    background: var(--bg); border: 1px solid var(--border); border-radius: 4px;
+    -moz-appearance: textfield;
+  }
+  .stepper input[type="number"]:focus { outline: none; border-color: var(--warn); }
+  .stepper input[type="number"]::-webkit-outer-spin-button,
+  .stepper input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .file-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .file-input-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .file-picker {
+    flex: 1 1 260px;
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    min-width: 0;
+  }
+  .file-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: #cfd8dc;
+    background: var(--ctrl);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    flex: 0 0 auto;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
+  }
+  .file-btn:hover {
+    background: var(--ctrl-hover);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .file-btn svg {
+    width: 15px;
+    height: 15px;
+    color: var(--accent);
+    flex: 0 0 auto;
+  }
+  .file-input-hidden:focus-visible + .file-btn {
+    outline: 2px solid var(--warn);
+    outline-offset: 2px;
+  }
+  .file-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    padding: 6px 10px;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .file-name.selected {
+    color: var(--accent);
+    border-color: #214f52;
+  }
+  .status-line a { color: var(--accent); text-decoration: underline; }
+  .status-line.checking { color: var(--accent); }
+  .header-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  }
+  .stats-modal {
+    width: min(820px, 96vw);
+    height: auto;
+    max-height: 92vh;
+  }
+  .stats-body {
+    padding: 14px 16px;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #0a0e12;
+  }
+  .stat-card {
+    background: #10161d;
+    border: 1px solid #1f332c;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .stat-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #00ff66;
+  }
+  .stat-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .stat-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .stat-canvas {
+    width: 100%;
+    height: 76px;
+    display: block;
+    border-radius: 4px;
+    background: #0c1216;
+  }
+  .modal-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 8px 16px;
+    background: #10161d;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-notice {
+    margin: 0; font-size: 11px; color: var(--muted); flex: 1 1 240px;
+  }
+  .modal-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  }
+  .aux-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #22303c;
+  }
+  .aux-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    background: #10161d;
+    border: 1px solid #2a3540;
+    color: var(--text);
+  }
+  .aux-chip-id {
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .aux-chip-name.empty {
+    color: var(--muted);
+    font-style: italic;
+  }
+  .aux-gpu-pill {
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ok);
+    background: var(--ok-bg);
+    border: 1px solid var(--ok);
+  }
+  .aux-layout-tag {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #0b0f13;
+    background: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .aux-fieldset {
+    border-color: #214f52;
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #22303c;
+  }
+  .section-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    min-width: 0;
+  }
+  .section-status .active-name {
+    font-weight: 700;
+    color: var(--text);
+  }
+  .section-status .active-name.empty {
+    color: var(--muted);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .section-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .section-actions button {
+    min-height: 30px;
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+  .aux-layouts .aux-layout-btn {
+    flex: 1 1 160px;
+    justify-content: flex-start;
+    min-width: 0;
+  }
+  .aux-layouts .aux-layout-btn span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dec-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .dec-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 8px 10px;
+    background: #10161d;
+    border: 1px solid #22303c;
+    border-radius: 6px;
+  }
+  .dec-item-all {
+    background: #12202a;
+    border-color: #214f52;
+    margin-bottom: 10px;
+  }
+  .dec-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 180px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .dec-label .dec-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dec-seg {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: 0 0 auto;
+  }
+  .dec-seg button {
+    min-height: 28px;
+    padding: 3px 10px;
+    font-size: 11px;
+    border-radius: 5px;
+  }
+  .dec-seg button.active-def {
+    background: #0f2230;
+    border-color: #38bdf8;
+    color: #38bdf8;
+  }
+  .dec-seg button.active-gpu {
+    background: #102819;
+    border-color: #22c55e;
+    color: #22c55e;
+  }
+  .dec-seg button.active-cpu {
+    background: #1a2027;
+    border-color: #94a3b8;
+    color: #e2e8f0;
+  }
+  .layout-main .layout-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .chk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 6px 14px;
+  }
+  .chk-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #e2e8f0;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.12s;
+  }
+  .chk-row:hover:not(.disabled) {
+    background: var(--ctrl);
+  }
+  .chk-row.master {
+    font-weight: 700;
+    color: var(--text);
+  }
+  .chk-row.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .chk-row input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    margin: 0;
+    cursor: pointer;
+  }
+  .chk-row.disabled input[type="checkbox"] {
+    cursor: not-allowed;
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="header-card">
+    <div class="brand">
+      <img class="app-icon" src="/icon.png" alt="KVision" width="38" height="38">
+      <div>
+        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h1 id="title" style="margin:0;">KVision VMS</h1>
+          <span class="pill" id="stationPill" style="display:none; color:#00f5d4; border-color:#214f52; background:#10232b; font-size:11px;"></span>
+        </div>
+        <div class="meta">
+          <span id="versionText">&hellip;</span>
+          <span class="pill" id="protoPill">HTTPS</span>
+          <span class="pill update" id="updatePill" style="display:none;"></span>
+          <span class="pill offline" id="offlinePill" style="display:none;"></span>
+        </div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="primary" id="openStatsBtn">System statistics</button>
+    </div>
+  </div>
+
+  <fieldset>
+    <legend><span data-l="layouts">Layouts</span> &bull; <span data-l="mainWindowLabel">Main window</span></legend>
+    <div class="section-head">
+      <div class="section-status">
+        <span class="dot" id="mainDot"></span>
+        <span class="active-name" id="mainActiveName">&hellip;</span>
+        <span class="aux-gpu-pill" id="mainGpuPill" style="display:none;"></span>
+      </div>
+      <div class="section-actions">
+        <button type="button" id="mainFsBtn" aria-pressed="false" data-l="fullScreen">Fullscreen</button>
+        <button type="button" class="primary" id="mainGridBtn" data-l="gridPreview">Live grid preview</button>
+      </div>
+    </div>
+    <div class="row aux-layouts" id="layouts"></div>
+  </fieldset>
+
+  <div id="auxSections"></div>
+
+  <fieldset>
+    <legend data-l="streams">Global stream</legend>
+    <div class="row stack-mobile" id="streams"></div>
+    <div class="divider"></div>
+    <div class="stepper-row" style="margin-bottom:8px;">
+      <div class="stepper-label">
+        <span data-l="globalDecodingLabel">Video Decoding (GPU / CPU)</span>
+      </div>
+      <div class="dec-seg" id="globalDecodingSeg"></div>
+    </div>
+    <div class="stepper-row" style="margin-bottom:8px;">
+      <div class="stepper-label">
+        <span data-l="perfProfileLabel">Performance profile (weak hardware)</span>
+      </div>
+      <div class="dec-seg" id="perfProfileSeg"></div>
+    </div>
+    <div class="stepper-row" id="ecoFpsRow" style="margin-bottom:8px; display:none;">
+      <div class="stepper-label">
+        <span data-l="ecoMaxFpsLabel">Grid FPS limit (Eco)</span>
+      </div>
+      <div class="dec-seg" id="ecoFpsSeg"></div>
+    </div>
+    <div class="stepper-row">
+      <div class="stepper-label">
+        <span data-l="maxGpuSlots">Max concurrent GPU slots</span>
+        <span class="pill" id="gpuSlotsLivePill">0/8</span>
+      </div>
+      <div class="stepper">
+        <button type="button" id="slotsMinusBtn">&minus;</button>
+        <input type="number" id="slotsInput" min="1" max="64" value="8">
+        <button type="button" id="slotsPlusBtn">+</button>
+      </div>
+    </div>
+    <label class="chk-row" style="margin-top:8px;">
+      <input type="checkbox" id="allowGpuAuxChk">
+      <span data-l="allowGpuInAux">Allow GPU decoding in auxiliary windows</span>
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend data-l="layoutDecodingSection">Video decoding per layout</legend>
+    <div class="dec-item dec-item-all" id="allLayoutsDecodingRow"></div>
+    <div class="dec-list" id="layoutDecodingList"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend data-l="displaySection">Display &amp; Viewport Overlays</legend>
+    <div class="chk-grid" id="displayToggles"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend data-l="contextMenuSection">Right-click context menu</legend>
+    <div id="cmMasterRow"></div>
+    <div class="divider"></div>
+    <div class="chk-grid" id="cmItems"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend data-l="configSection">Configuration (Import / Export)</legend>
+    <div class="row stack-mobile">
+      <button type="button" class="primary" id="exportConfigBtn" data-l="exportConfig">Export configuration</button>
+    </div>
+    <div class="divider"></div>
+    <div class="file-row">
+      <div class="file-picker">
+        <input type="file" id="importFileInput" class="file-input-hidden" accept=".conf,.ini">
+        <label for="importFileInput" class="file-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span data-l="chooseFile">Choose file...</span>
+        </label>
+        <div class="file-name" id="importFileName" data-l="noFileSelected">No file selected</div>
+      </div>
+      <button type="button" class="warn" id="importConfigBtn" disabled data-l="importConfig">Import configuration</button>
+    </div>
+    <label class="unlock-row" style="margin-top:8px; margin-bottom:0;">
+      <input type="checkbox" id="restartAfterImport" checked>
+      <span data-l="restartAfterImport">Restart KVision automatically after import</span>
+    </label>
+    <div class="status-line" id="configMsg"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend data-l="program">Program &amp; Updates</legend>
+    <div class="row stack-mobile" id="program"></div>
+    <div class="status-line" id="updateStatusLine"></div>
+
+    <div class="divider"></div>
+    <label class="unlock-row">
+      <input type="checkbox" id="unlockChannel">
+      <span data-l="unlockChannel">Unlock custom update channel</span>
+    </label>
+    <div class="row">
+      <input type="text" id="channelInput" disabled placeholder="Arkanista/KVision" spellcheck="false" autocomplete="off">
+      <button type="button" class="primary" id="saveChannelBtn" disabled data-l="save">Save</button>
+      <button type="button" id="resetChannelBtn" disabled data-l="resetDefault">Default</button>
+    </div>
+    <p class="hint" data-l="channelHint">Default: Arkanista/KVision. Accepts owner/repo or a full https:// URL to version.json.</p>
+    <div class="status-line" id="channelMsg"></div>
+  </fieldset>
+</main>
+
+<div class="modal-backdrop" id="gridModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span class="live-dot"></span>
+        <span id="gridTitle">Live grid preview</span>
+        <span class="pill" id="gridWindowPill"></span>
+        <span class="pill" id="gridDimPill"></span>
+        <span class="pill" id="gridFlowPill"></span>
+        <span class="pill" id="gridGpuPill"></span>
+        <span class="pill" id="gridVramPill"></span>
+      </div>
+      <button type="button" id="closeGridBtn" data-l="close">Close</button>
+    </div>
+    <div class="modal-toolbar">
+      <p class="modal-notice" data-l="gridNoVideoNotice">Live video is intentionally omitted to save CPU, GPU, and network resources.</p>
+      <div class="modal-actions">
+        <span class="pill" id="captureTimePill" style="display:none;"></span>
+        <button type="button" class="primary" id="captureFramesBtn" data-l="captureFrames">Capture frames to view</button>
+        <button type="button" id="clearFramesBtn" style="display:none;" data-l="clearFrames">Clear frames</button>
+      </div>
+    </div>
+    <div class="grid-stage" id="gridStage"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="statsModal" role="dialog" aria-modal="true">
+  <div class="modal stats-modal">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span class="live-dot"></span>
+        <span id="statsTitle">System statistics</span>
+        <span class="pill" id="statsRamPill">RAM: --</span>
+        <span class="pill" id="statsVramPill">VRAM: --</span>
+        <span class="pill" id="statsSlotsPill">GPU: --</span>
+        <span class="pill" id="statsGpuNamePill" style="display:none;"></span>
+      </div>
+      <button type="button" id="closeStatsBtn" data-l="close">Close</button>
+    </div>
+    <div class="stats-body">
+      <div class="stat-card">
+        <div class="stat-head">
+          <span id="statCpuLabel">CPU:</span>
+          <div class="stat-legend">
+            <span class="stat-legend-item" style="color:#ff9f1c;">
+              <span class="swatch" style="background:#ff9f1c;"></span>
+              <span id="statCpuTotalVal">Total: 0.0%</span>
+            </span>
+            <span class="stat-legend-item" style="color:#00ff66;">
+              <span class="swatch" style="background:#00ff66;"></span>
+              <span id="statCpuAppVal">KVision: 0.0%</span>
+            </span>
+          </div>
+        </div>
+        <canvas class="stat-canvas" id="cpuChart"></canvas>
+      </div>
+      <div class="stat-card">
+        <div class="stat-head">
+          <span id="statGpuLabel">GPU:</span>
+          <div class="stat-legend">
+            <span class="stat-legend-item" style="color:#ff9f1c;">
+              <span class="swatch" style="background:#ff9f1c;"></span>
+              <span id="statGpuTotalVal">Total: 0.0%</span>
+            </span>
+            <span class="stat-legend-item" style="color:#00ff66;">
+              <span class="swatch" style="background:#00ff66;"></span>
+              <span id="statGpuAppVal">KVision: 0.0%</span>
+            </span>
+          </div>
+        </div>
+        <canvas class="stat-canvas" id="gpuChart"></canvas>
+      </div>
+      <div class="stat-card">
+        <div class="stat-head">
+          <span id="statVramLabel">VRAM:</span>
+          <div class="stat-legend">
+            <span class="stat-legend-item" style="color:#ff9f1c;">
+              <span class="swatch" style="background:#ff9f1c;"></span>
+              <span id="statVramTotalVal">Total: 0 MB</span>
+            </span>
+            <span class="stat-legend-item" style="color:#00ff66;">
+              <span class="swatch" style="background:#00ff66;"></span>
+              <span id="statVramAppVal">KVision: 0 MB</span>
+            </span>
+          </div>
+        </div>
+        <canvas class="stat-canvas" id="vramChart"></canvas>
+      </div>
+      <div class="stat-card">
+        <div class="stat-head">
+          <span id="statNetLabel">NET: 0 kbps</span>
+        </div>
+        <canvas class="stat-canvas" id="netChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+let labels = {};
+let shown = "";
+let gridTimer = null;
+let statsTimer = null;
+let statsFollowupTimer = null;
+let updatePollTimer = null;
+let updatePollCount = 0;
+let lastGridData = null;
+let capturedFrames = {};
+let capturedLayoutName = "";
+let activeGridWindowId = 0;
+let capturedWindowId = -1;
+let currentMaxSlots = 8;
+const STATS_POINTS = 180;
+let statsHist = { cpuTotal: [], cpuApp: [], gpuTotal: [], gpuApp: [], vramTotal: [], vramApp: [], net: [] };
+function stripIconPrefix(s, fallback) {
+  const cleaned = String(s || "").replace(/^[^\p{L}\p{N}]+/u, "").trim();
+  return cleaned || fallback;
+}
+function fmtVram(mb) {
+  const v = Number(mb || 0);
+  if (v >= 1024) return (v / 1024).toFixed(2) + " GB";
+  return v.toFixed(0) + " MB";
+}
+function fmtNet(mbps) {
+  const v = Number(mbps || 0);
+  if (v >= 1.0) return v.toFixed(1) + " Mbps";
+  return (v * 1000.0).toFixed(0) + " kbps";
+}
+const el = id => document.getElementById(id);
+
+async function send(name, value) {
+  try {
+    const r = await fetch(location.origin + "/api/command", {
+      method: "POST",
+      headers: { "X-KVision": "1", "Content-Type": "application/json" },
+      body: JSON.stringify({ name, value: String(value ?? "") })
+    });
+    if (!r.ok) throw new Error(r.status);
+    setTimeout(refresh, 400);
+    return true;
+  } catch (e) {
+    setOffline(true);
+    return false;
+  }
+}
+
+function setOffline(isOff) {
+  const pill = el("offlinePill");
+  pill.style.display = isOff ? "inline-flex" : "none";
+  pill.textContent = labels.offline || "Offline";
+}
+
+function mkBtn(text, pressed, onclick, extraClass, dotColor) {
+  const b = document.createElement("button");
+  b.type = "button";
+  if (extraClass) b.className = extraClass;
+  if (dotColor) {
+    const d = document.createElement("span");
+    d.className = "dot";
+    d.style.background = dotColor;
+    b.appendChild(d);
+  }
+  const s = document.createElement("span");
+  s.textContent = text;
+  b.appendChild(s);
+  b.onclick = onclick;
+  if (pressed !== null) b.setAttribute("aria-pressed", pressed);
+  return b;
+}
+
+function updateChannelControls() {
+  const unlocked = el("unlockChannel").checked;
+  el("channelInput").disabled = !unlocked;
+  el("saveChannelBtn").disabled = !unlocked;
+  el("resetChannelBtn").disabled = !unlocked;
+}
+
+el("unlockChannel").addEventListener("change", updateChannelControls);
+el("saveChannelBtn").addEventListener("click", async () => {
+  const val = el("channelInput").value.trim();
+  if (val !== "" && !/^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/.test(val) && !val.startsWith("https://")) {
+    el("channelMsg").textContent = labels.channelInvalid || "Invalid format (use owner/repo or https://...).";
+    el("channelMsg").className = "status-line err";
+    return;
+  }
+  const ok = await send("set-update-channel", val);
+  if (ok) {
+    el("channelMsg").textContent = labels.channelSaved || "Saved";
+    el("channelMsg").className = "status-line ok";
+    el("unlockChannel").checked = false;
+    updateChannelControls();
+  }
+});
+el("resetChannelBtn").addEventListener("click", async () => {
+  const ok = await send("set-update-channel", "");
+  if (ok) {
+    el("channelInput").value = "";
+    el("channelMsg").textContent = labels.channelSaved || "Saved";
+    el("channelMsg").className = "status-line ok";
+    el("unlockChannel").checked = false;
+    updateChannelControls();
+  }
+});
+
+function startUpdatePolling() {
+  if (updatePollTimer) clearInterval(updatePollTimer);
+  updatePollCount = 0;
+  const updLine = el("updateStatusLine");
+  updLine.textContent = labels.updChecking || "Checking...";
+  updLine.className = "status-line checking";
+  updatePollTimer = setInterval(async () => {
+    updatePollCount++;
+    await refresh();
+    if (updatePollCount >= 20) {
+      clearInterval(updatePollTimer);
+      updatePollTimer = null;
+    }
+  }, 500);
+}
+
+function modeIconSvg(mode) {
+  if (mode === "gpu") {
+    return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg>";
+  }
+  if (mode === "cpu") {
+    return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='6' y='6' width='12' height='12' rx='2'/><rect x='9.5' y='9.5' width='5' height='5' rx='0.5'/><path d='M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4'/></svg>";
+  }
+  return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 12a9 9 0 1 1-2.64-6.36'/><polyline points='21 3 21 9 15 9'/><circle cx='12' cy='12' r='2.2'/></svg>";
+}
+
+function setGpuSlots(val) {
+  const n = Math.max(1, Math.min(64, parseInt(val, 10) || currentMaxSlots));
+  currentMaxSlots = n;
+  el("slotsInput").value = n;
+  send("max-gpu-slots", n);
+}
+el("slotsMinusBtn").addEventListener("click", () => setGpuSlots(currentMaxSlots - 1));
+el("slotsPlusBtn").addEventListener("click", () => setGpuSlots(currentMaxSlots + 1));
+el("slotsInput").addEventListener("change", () => setGpuSlots(el("slotsInput").value));
+el("allowGpuAuxChk").addEventListener("change", () => {
+  send("allow-gpu-aux", el("allowGpuAuxChk").checked ? "on" : "off");
+});
+
+function mkChk(text, checked, onchange, extraClass, disabled) {
+  const lbl = document.createElement("label");
+  lbl.className = "chk-row" + (extraClass ? " " + extraClass : "") + (disabled ? " disabled" : "");
+  const cb = document.createElement("input");
+  cb.type = "checkbox";
+  cb.checked = !!checked;
+  cb.disabled = !!disabled;
+  cb.addEventListener("change", () => onchange(cb.checked));
+  const sp = document.createElement("span");
+  sp.textContent = text;
+  lbl.appendChild(cb);
+  lbl.appendChild(sp);
+  return lbl;
+}
+
+el("exportConfigBtn").addEventListener("click", async () => {
+  const msg = el("configMsg");
+  try {
+    const r = await fetch(location.origin + "/api/config/export", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const blob = await r.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "KVision.conf";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    msg.textContent = "KVision.conf";
+    msg.className = "status-line ok";
+  } catch (e) {
+    msg.textContent = labels.importError || "Error";
+    msg.className = "status-line err";
+  }
+});
+
+function updateImportFileDisplay() {
+  const input = el("importFileInput");
+  const nameBox = el("importFileName");
+  const files = input.files;
+  const hasFile = !!(files && files.length > 0);
+  el("importConfigBtn").disabled = !hasFile;
+  if (hasFile) {
+    nameBox.textContent = files[0].name;
+    nameBox.title = files[0].name;
+    nameBox.classList.add("selected");
+  } else {
+    nameBox.textContent = labels.noFileSelected || "No file selected";
+    nameBox.title = "";
+    nameBox.classList.remove("selected");
+  }
+}
+
+el("importFileInput").addEventListener("change", updateImportFileDisplay);
+
+el("importConfigBtn").addEventListener("click", async () => {
+  const files = el("importFileInput").files;
+  if (!files || !files.length) return;
+  if (!confirm(labels.importConfirm || "Import configuration and overwrite current settings?")) return;
+  const msg = el("configMsg");
+  const btn = el("importConfigBtn");
+  btn.disabled = true;
+  try {
+    const text = await files[0].text();
+    const restart = el("restartAfterImport").checked;
+    const r = await fetch(location.origin + "/api/config/import", {
+      method: "POST",
+      headers: {
+        "X-KVision": "1",
+        "X-KVision-Restart": restart ? "1" : "0",
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      body: text
+    });
+    if (!r.ok) throw new Error(r.status);
+    msg.textContent = labels.importSuccess || "Configuration imported.";
+    msg.className = "status-line ok";
+    el("importFileInput").value = "";
+    updateImportFileDisplay();
+    setTimeout(refresh, restart ? 3000 : 500);
+  } catch (e) {
+    msg.textContent = labels.importError || "Configuration import failed.";
+    msg.className = "status-line err";
+    btn.disabled = false;
+  }
+});
+
+function render(s) {
+  setOffline(false);
+  labels = s.labels || {};
+  const stationName = String(s.stationName || "").trim();
+  document.title = stationName ? ((s.name || "KVision VMS") + " \u2014 " + stationName) : (s.name || "KVision VMS");
+  el("title").textContent = s.name || "KVision VMS";
+  const stPill = el("stationPill");
+  if (stationName) {
+    stPill.textContent = stationName;
+    stPill.style.display = "inline-flex";
+  } else {
+    stPill.style.display = "none";
+  }
+  el("versionText").textContent = s.version || "";
+
+  const proto = (s.protocol || "HTTPS").toUpperCase();
+  const protoPill = el("protoPill");
+  protoPill.textContent = proto;
+  protoPill.className = "pill " + (proto === "HTTPS" ? "https" : "http");
+
+  const updPill = el("updatePill");
+  if (s.updateText) {
+    updPill.style.display = "inline-flex";
+    updPill.textContent = s.updateText;
+  } else {
+    updPill.style.display = "none";
+  }
+
+  const updLine = el("updateStatusLine");
+  const ust = s.updateStatus || "";
+  const timeStr = s.lastUpdateCheckMs ? (" (" + new Date(s.lastUpdateCheckMs).toLocaleTimeString() + ")") : "";
+  if (ust === "checking") {
+    updLine.textContent = labels.updChecking || "Checking...";
+    updLine.className = "status-line checking";
+  } else {
+    if (updatePollTimer) {
+      clearInterval(updatePollTimer);
+      updatePollTimer = null;
+    }
+    if (ust === "up_to_date") {
+      updLine.textContent = (labels.updLatest || "Up to date") + timeStr;
+      updLine.className = "status-line ok";
+    } else if (ust === "error") {
+      updLine.textContent = (labels.updError || "Update check failed") + timeStr;
+      updLine.className = "status-line err";
+    } else if (ust === "available") {
+      updLine.replaceChildren();
+      const txt = document.createTextNode((s.updateText || "Update available") + timeStr + " ");
+      updLine.appendChild(txt);
+      if (s.updateUrl) {
+        const a = document.createElement("a");
+        a.href = s.updateUrl;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = s.updateUrl;
+        updLine.appendChild(a);
+      }
+      updLine.className = "status-line ok";
+    } else {
+      updLine.textContent = "";
+      updLine.className = "status-line";
+    }
+  }
+
+  currentMaxSlots = Number(s.maxGpuSlots || 8);
+  if (document.activeElement !== el("slotsInput")) {
+    el("slotsInput").value = currentMaxSlots;
+  }
+  el("slotsMinusBtn").disabled = currentMaxSlots <= 1;
+  el("slotsPlusBtn").disabled = currentMaxSlots >= 64;
+  const slotsPill = el("gpuSlotsLivePill");
+  slotsPill.textContent = (s.gpuSlotsUsed || 0) + "/" + currentMaxSlots
+    + (s.hwDecoder ? " \u2022 " + s.hwDecoder : "")
+    + (s.vramGuardActive ? " \u2022 VRAM limit" : "");
+  slotsPill.style.color = s.vramGuardActive ? "#ff9f1c" : "";
+  slotsPill.style.borderColor = s.vramGuardActive ? "rgba(255,159,28,0.55)" : "";
+  el("allowGpuAuxChk").checked = !!s.allowGpuInAuxiliary;
+
+  if (!el("unlockChannel").checked && document.activeElement !== el("channelInput")) {
+    el("channelInput").value = s.isCustomUpdateChannel ? (s.updateChannel || "") : "";
+  }
+
+  const key = JSON.stringify({
+    stationName: s.stationName,
+    layouts: s.layouts, aux: s.auxiliaryWindows, mainGpu: s.mainGpuActive,
+    cur: s.currentLayout, stream: s.streamMode, videoDecodingMode: s.videoDecodingMode,
+    performanceProfile: s.performanceProfile,
+    ecoMaxFps: s.ecoMaxFps,
+    allowGpuAux: s.allowGpuInAuxiliary, fs: s.fullScreen, view: s.view, cm: s.contextMenu, labels: s.labels
+  });
+  if (key === shown) return;
+  shown = key;
+
+  document.querySelectorAll("[data-l]").forEach(n => {
+    if (n.id === "importFileName" && el("importFileInput").files && el("importFileInput").files.length > 0) return;
+    if (labels[n.dataset.l]) n.textContent = labels[n.dataset.l];
+  });
+  const statsClean = stripIconPrefix(labels.systemStats, "System statistics");
+  el("openStatsBtn").textContent = statsClean;
+  el("statsTitle").textContent = statsClean;
+
+  const layoutMap = {};
+  (s.layouts || []).forEach(l => { layoutMap[l.index] = l; });
+
+  const curLayoutObj = layoutMap[s.currentLayout];
+  const curName = curLayoutObj ? curLayoutObj.name : (s.currentLayoutName || "");
+  const curColor = (curLayoutObj && curLayoutObj.badgeColor) ? curLayoutObj.badgeColor : (s.currentLayoutBadgeColor || "#475569");
+  el("mainDot").style.background = curName ? curColor : "#475569";
+  if (curName) {
+    el("mainActiveName").textContent = curName;
+    el("mainActiveName").className = "active-name";
+  } else {
+    el("mainActiveName").textContent = labels.auxNoLayout || "No layout selected";
+    el("mainActiveName").className = "active-name empty";
+  }
+  const mainGpuPill = el("mainGpuPill");
+  if ((s.mainGpuActive || 0) > 0) {
+    mainGpuPill.textContent = "GPU: " + s.mainGpuActive;
+    mainGpuPill.style.display = "inline-flex";
+  } else {
+    mainGpuPill.style.display = "none";
+  }
+  const mainFsBtn = el("mainFsBtn");
+  mainFsBtn.textContent = labels.fullScreen || "Fullscreen";
+  mainFsBtn.setAttribute("aria-pressed", !!s.fullScreen);
+  mainFsBtn.onclick = () => send("fullscreen", s.fullScreen ? "off" : "on");
+
+  el("layouts").replaceChildren(...(s.layouts || []).map(l =>
+    mkBtn(l.name, l.index === s.currentLayout, () => send("layout", l.index), "aux-layout-btn", l.badgeColor || "#00f5d4")
+  ));
+
+  const gDecSeg = el("globalDecodingSeg");
+  const curGlobalMode = s.videoDecodingMode || "cpu";
+  gDecSeg.replaceChildren(...[
+    ["cpu", labels.globalDecodingCpu || "CPU only (Default)", "active-cpu"],
+    ["auto", labels.globalDecodingAuto || "Auto (GPU)", "active-gpu"]
+  ].map(([m, text, cls]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = text;
+    const isActive = (curGlobalMode === m);
+    if (isActive) b.className = cls;
+    b.setAttribute("aria-pressed", isActive);
+    b.onclick = () => send("video-decoding-mode", m);
+    return b;
+  }));
+
+  const pProfSeg = el("perfProfileSeg");
+  const curPerf = s.performanceProfile || "normal";
+  const curEcoFps = s.ecoMaxFps || 12;
+  pProfSeg.replaceChildren(...[
+    ["normal", labels.perfNormal || "Normal", "active-def"],
+    ["eco", (labels.perfEco || "Eco") + " (" + curEcoFps + " FPS)", "active-gpu"],
+    ["ultra_eco", labels.perfUltraEco || "Ultra-Eco", "active-cpu"]
+  ].map(([m, text, cls]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = text;
+    const isActive = (curPerf === m);
+    if (isActive) b.className = cls;
+    b.setAttribute("aria-pressed", isActive);
+    b.onclick = () => send("performance-profile", m);
+    return b;
+  }));
+
+  const ecoFpsRow = el("ecoFpsRow");
+  const ecoFpsSeg = el("ecoFpsSeg");
+  ecoFpsRow.style.display = (curPerf === "eco") ? "" : "none";
+  ecoFpsSeg.replaceChildren(...[5, 8, 10, 12, 15].map(f => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = String(f);
+    const isActive = (curEcoFps === f);
+    if (isActive) b.className = "active-gpu";
+    b.setAttribute("aria-pressed", isActive);
+    b.onclick = () => send("eco-max-fps", f);
+    return b;
+  }));
+
+  const allDecRow = el("allLayoutsDecodingRow");
+  const allDecLbl = document.createElement("div");
+  allDecLbl.className = "dec-label";
+  const allDecSpan = document.createElement("span");
+  allDecSpan.className = "dec-name";
+  allDecSpan.textContent = labels.applyAllLayoutsDecoding || "Apply to all layouts";
+  allDecLbl.appendChild(allDecSpan);
+  const allDecSeg = document.createElement("div");
+  allDecSeg.className = "dec-seg";
+  const allLayouts = s.layouts || [];
+  const allOpts = [
+    ["", labels.modeDefault || "Default", "active-def"],
+    ["gpu", labels.modeGpu || "GPU", "active-gpu"],
+    ["cpu", labels.modeCpu || "CPU", "active-cpu"]
+  ];
+  for (const [m, text, cls] of allOpts) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = text;
+    const isActive = allLayouts.length > 0 && allLayouts.every(l => (l.videoDecodingMode || "") === m);
+    if (isActive) b.className = cls;
+    b.setAttribute("aria-pressed", isActive);
+    b.onclick = () => send("all-layouts-decoding", m);
+    allDecSeg.appendChild(b);
+  }
+  allDecRow.replaceChildren(allDecLbl, allDecSeg);
+
+  el("layoutDecodingList").replaceChildren(...allLayouts.map(l => {
+    const item = document.createElement("div");
+    item.className = "dec-item";
+
+    const lbl = document.createElement("div");
+    lbl.className = "dec-label";
+    const dot = document.createElement("span");
+    dot.className = "dot";
+    dot.style.background = l.badgeColor || "#00f5d4";
+    lbl.appendChild(dot);
+    const nameSpan = document.createElement("span");
+    nameSpan.className = "dec-name";
+    nameSpan.textContent = l.name;
+    lbl.appendChild(nameSpan);
+    item.appendChild(lbl);
+
+    const seg = document.createElement("div");
+    seg.className = "dec-seg";
+    const curMode = l.videoDecodingMode || "";
+    const opts = [
+      ["", labels.modeDefault || "Default", "active-def"],
+      ["gpu", labels.modeGpu || "GPU", "active-gpu"],
+      ["cpu", labels.modeCpu || "CPU", "active-cpu"]
+    ];
+    for (const [m, text, cls] of opts) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = text;
+      const isActive = (curMode === m);
+      if (isActive) b.className = cls;
+      b.setAttribute("aria-pressed", isActive);
+      b.onclick = () => send("layout-decoding", l.index + ":" + m);
+      seg.appendChild(b);
+    }
+    item.appendChild(seg);
+    return item;
+  }));
+
+  const auxList = Array.isArray(s.auxiliaryWindows) ? s.auxiliaryWindows : [];
+  el("auxSections").replaceChildren(...auxList.map(w => {
+    const fs = document.createElement("fieldset");
+    fs.className = "aux-fieldset";
+
+    const leg = document.createElement("legend");
+    leg.textContent = (labels.auxWindowLabel || "Auxiliary window #%1").replace("%1", String(w.auxId));
+    fs.appendChild(leg);
+
+    const head = document.createElement("div");
+    head.className = "section-head";
+
+    const status = document.createElement("div");
+    status.className = "section-status";
+    const dot = document.createElement("span");
+    dot.className = "dot";
+    const matched = layoutMap[w.layoutIndex];
+    dot.style.background = (w.layoutIndex >= 0 && matched && matched.badgeColor) ? matched.badgeColor : "#475569";
+    status.appendChild(dot);
+
+    const nameEl = document.createElement("span");
+    if (w.layoutIndex >= 0 && w.layoutName) {
+      nameEl.className = "active-name";
+      nameEl.textContent = w.layoutName;
+    } else {
+      nameEl.className = "active-name empty";
+      nameEl.textContent = labels.auxNoLayout || "No layout selected";
+    }
+    status.appendChild(nameEl);
+
+    if ((w.gpuActive || 0) > 0) {
+      const gp = document.createElement("span");
+      gp.className = "aux-gpu-pill";
+      gp.textContent = "GPU: " + w.gpuActive;
+      status.appendChild(gp);
+    }
+    head.appendChild(status);
+
+    const actions = document.createElement("div");
+    actions.className = "section-actions";
+    if (w.layoutIndex >= 0) {
+      actions.appendChild(mkBtn(labels.clearLayout || "Clear", null, () => send("aux-layout", w.auxId + ":-1")));
+    }
+    actions.appendChild(mkBtn(labels.fullScreen || "Fullscreen", !!w.fullScreen,
+      () => send("aux-fullscreen", w.auxId + ":" + (w.fullScreen ? "off" : "on"))));
+    const gridBtn = mkBtn(labels.gridPreview || "Live grid preview", null, () => openGridModal(w.auxId), "primary");
+    gridBtn.disabled = w.layoutIndex < 0;
+    actions.appendChild(gridBtn);
+    head.appendChild(actions);
+
+    fs.appendChild(head);
+
+    const row = document.createElement("div");
+    row.className = "row aux-layouts";
+    row.replaceChildren(...(s.layouts || []).map(l =>
+      mkBtn(l.name, l.index === w.layoutIndex, () => send("aux-layout", w.auxId + ":" + l.index), "aux-layout-btn", l.badgeColor || "#00f5d4")
+    ));
+    fs.appendChild(row);
+    return fs;
+  }));
+
+  el("streams").replaceChildren(...["auto", "main", "sub"].map(m =>
+    mkBtn(labels[m] || m, m === s.streamMode, () => send("stream", m))));
+
+  const v = s.view || {};
+  const viewItems = [
+    ["showTopBarByDefault", labels.showTopBar || "Top bar"],
+    ["showChannelStatus", labels.showChannelStatus || "Stream badge"],
+    ["showCameraInfo", labels.showCameraInfo || "Camera info"],
+    ["showDecodingDetails", labels.showDecodingDetails || "Decoding details"],
+    ["hoverControlIcons", labels.hoverControlIcons || "Hover control icons"],
+    ["showInfoOnHoverOnly", labels.showInfoOnHoverOnly || "Info on hover only"]
+  ];
+  el("displayToggles").replaceChildren(...viewItems.map(([k, lbl]) =>
+    mkChk(lbl, !!v[k], on => send("view-toggle", k + ":" + (on ? "on" : "off")))));
+
+  const cm = s.contextMenu || {};
+  const cmMasterOn = cm.enableContextMenu !== false;
+  el("cmMasterRow").replaceChildren(
+    mkChk(labels.cmEnable || "Enable right-click context menu", cmMasterOn,
+          on => send("context-menu-toggle", "enableContextMenu:" + (on ? "on" : "off")), "master", false)
+  );
+  const cmSubItems = [
+    ["allowSwappingViewports", labels.cmSwap || "Swap viewports"],
+    ["enableRemoveCamera", labels.cmRemove || "Remove camera"],
+    ["enableRenameCamera", labels.cmRename || "Rename camera"],
+    ["enableChangeViewportSettings", labels.cmViewportSettings || "Viewport settings"],
+    ["enableStreamSelection", labels.cmStreamSelect || "Stream selection"],
+    ["enableVideoFillMenu", labels.cmVideoFill || "Video scaling"],
+    ["enableMergeViewports", labels.cmMerge || "Merge / split viewports"],
+    ["enableAddCamera", labels.cmAddCamera || "Add camera"]
+  ];
+  el("cmItems").replaceChildren(...cmSubItems.map(([k, lbl]) =>
+    mkChk(lbl, !!cm[k], on => send("context-menu-toggle", k + ":" + (on ? "on" : "off")), "", !cmMasterOn)));
+
+  el("program").replaceChildren(
+    mkBtn(labels.checkUpdates || "Check updates", null, () => {
+      send("check-updates");
+      startUpdatePolling();
+    }),
+    mkBtn(labels.restart || "Restart", null, () => {
+      if (confirm(labels.restartConfirm || "Restart KVision?")) send("restart");
+    }, "warn")
+  );
+}
+
+async function refresh() {
+  try {
+    const r = await fetch(location.origin + "/api/status", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    render(await r.json());
+  } catch (e) {
+    setOffline(true);
+  }
+}
+
+/* Live Grid Simulation Modal */
+function openGridModal(windowId) {
+  const nextWin = Number(windowId || 0);
+  if (capturedWindowId !== nextWin) {
+    capturedFrames = {};
+    capturedLayoutName = "";
+    capturedWindowId = -1;
+    el("captureTimePill").style.display = "none";
+    el("captureTimePill").textContent = "";
+    el("clearFramesBtn").style.display = "none";
+  }
+  activeGridWindowId = nextWin;
+  el("gridWindowPill").textContent = nextWin === 0
+    ? (labels.mainWindowLabel || "Main window")
+    : (labels.auxWindowLabel || "Auxiliary window #%1").replace("%1", String(nextWin));
+  el("gridModal").classList.add("open");
+  refreshGrid();
+  if (!gridTimer) gridTimer = setInterval(refreshGrid, 2000);
+}
+function clearCapturedFrames() {
+  capturedFrames = {};
+  capturedLayoutName = "";
+  capturedWindowId = -1;
+  el("captureTimePill").style.display = "none";
+  el("captureTimePill").textContent = "";
+  el("clearFramesBtn").style.display = "none";
+  if (lastGridData) renderGrid(lastGridData);
+}
+function closeGridModal() {
+  el("gridModal").classList.remove("open");
+  if (gridTimer) {
+    clearInterval(gridTimer);
+    gridTimer = null;
+  }
+  clearCapturedFrames();
+}
+async function captureGridFrames() {
+  const reqWin = activeGridWindowId;
+  const btn = el("captureFramesBtn");
+  btn.disabled = true;
+  btn.textContent = labels.capturingFrames || "Capturing...";
+  try {
+    const r = await fetch(location.origin + "/api/grid-snapshots?window=" + reqWin, {
+      method: "POST",
+      headers: { "X-KVision": "1" },
+      cache: "no-store"
+    });
+    if (!r.ok) throw new Error(r.status);
+    if (reqWin !== activeGridWindowId) return;
+    const data = await r.json();
+    capturedFrames = data.frames || {};
+    capturedLayoutName = lastGridData ? (lastGridData.layoutName || "") : "";
+    capturedWindowId = reqWin;
+    const count = Object.keys(capturedFrames).length;
+    if (count > 0) {
+      const dt = data.capturedAt ? new Date(data.capturedAt) : new Date();
+      el("captureTimePill").textContent = dt.toLocaleTimeString();
+      el("captureTimePill").style.display = "inline-flex";
+      el("clearFramesBtn").style.display = "inline-flex";
+    }
+    if (lastGridData) renderGrid(lastGridData);
+  } catch (e) {
+    setOffline(true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = labels.captureFrames || "Capture frames to view";
+  }
+}
+el("mainGridBtn").addEventListener("click", () => openGridModal(0));
+el("closeGridBtn").addEventListener("click", closeGridModal);
+el("captureFramesBtn").addEventListener("click", captureGridFrames);
+el("clearFramesBtn").addEventListener("click", clearCapturedFrames);
+el("gridModal").addEventListener("click", e => { if (e.target === el("gridModal")) closeGridModal(); });
+
+/* System Statistics Modal */
+function resetStatsHistory() {
+  statsHist = {
+    cpuTotal: new Array(STATS_POINTS).fill(0),
+    cpuApp: new Array(STATS_POINTS).fill(0),
+    gpuTotal: new Array(STATS_POINTS).fill(0),
+    gpuApp: new Array(STATS_POINTS).fill(0),
+    vramTotal: new Array(STATS_POINTS).fill(0),
+    vramApp: new Array(STATS_POINTS).fill(0),
+    net: new Array(STATS_POINTS).fill(0)
+  };
+}
+function drawChartGrid(ctx, w, h) {
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = "rgba(0, 255, 102, 0.55)";
+  ctx.lineWidth = 0.8;
+  ctx.strokeRect(0.5, 0.5, w - 1, h - 1);
+  ctx.beginPath();
+  ctx.strokeStyle = "rgba(0, 255, 102, 0.14)";
+  ctx.lineWidth = 0.8;
+  for (let r = 1; r < 4; r++) {
+    const y = (h / 4) * r;
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y);
+  }
+  for (let c = 1; c < 6; c++) {
+    const x = (w / 6) * c;
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, h);
+  }
+  ctx.stroke();
+}
+function prepCanvas(canvas) {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  const w = Math.max(100, Math.round(rect.width));
+  const h = Math.max(40, Math.round(rect.height));
+  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+  }
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+function drawSeries(ctx, w, h, data, maxVal, stroke, fillTop, fillBottom) {
+  if (!data || data.length <= 1) return;
+  const step = w / (STATS_POINTS - 1);
+  const startX = w - (data.length - 1) * step;
+  const toY = v => Math.max(1, Math.min(h - 1, h - (v / maxVal) * h));
+
+  ctx.beginPath();
+  ctx.moveTo(startX, h);
+  for (let i = 0; i < data.length; i++) ctx.lineTo(startX + i * step, toY(data[i]));
+  ctx.lineTo(w, h);
+  ctx.closePath();
+  const grad = ctx.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, fillTop);
+  grad.addColorStop(1, fillBottom);
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.strokeStyle = stroke;
+  ctx.lineWidth = 1.8;
+  ctx.moveTo(startX, toY(data[0]));
+  for (let i = 1; i < data.length; i++) ctx.lineTo(startX + i * step, toY(data[i]));
+  ctx.stroke();
+}
+function renderStatsCharts(vramCap) {
+  {
+    const { ctx, w, h } = prepCanvas(el("cpuChart"));
+    drawChartGrid(ctx, w, h);
+    drawSeries(ctx, w, h, statsHist.cpuTotal, 100, "#ff9f1c", "rgba(255,159,28,0.22)", "rgba(255,159,28,0.02)");
+    drawSeries(ctx, w, h, statsHist.cpuApp, 100, "#00ff66", "rgba(0,255,102,0.34)", "rgba(0,255,102,0.03)");
+  }
+  {
+    const { ctx, w, h } = prepCanvas(el("gpuChart"));
+    drawChartGrid(ctx, w, h);
+    drawSeries(ctx, w, h, statsHist.gpuTotal, 100, "#ff9f1c", "rgba(255,159,28,0.22)", "rgba(255,159,28,0.02)");
+    drawSeries(ctx, w, h, statsHist.gpuApp, 100, "#00ff66", "rgba(0,255,102,0.34)", "rgba(0,255,102,0.03)");
+  }
+  {
+    const { ctx, w, h } = prepCanvas(el("vramChart"));
+    drawChartGrid(ctx, w, h);
+    let peak = 0;
+    for (const v of statsHist.vramTotal) if (v > peak) peak = v;
+    for (const v of statsHist.vramApp) if (v > peak) peak = v;
+    let maxVal = Math.max(256, peak * 1.15);
+    if (vramCap > 0 && maxVal > vramCap) maxVal = vramCap;
+    drawSeries(ctx, w, h, statsHist.vramTotal, maxVal, "#ff9f1c", "rgba(255,159,28,0.22)", "rgba(255,159,28,0.02)");
+    drawSeries(ctx, w, h, statsHist.vramApp, maxVal, "#00ff66", "rgba(0,255,102,0.30)", "rgba(0,255,102,0.03)");
+    ctx.fillStyle = "rgba(255,255,255,0.6)";
+    ctx.font = "9px sans-serif";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "top";
+    ctx.fillText(fmtVram(maxVal), w - 4, 2);
+  }
+  {
+    const { ctx, w, h } = prepCanvas(el("netChart"));
+    drawChartGrid(ctx, w, h);
+    let maxNet = 4.0;
+    for (const v of statsHist.net) if (v > maxNet) maxNet = v;
+    drawSeries(ctx, w, h, statsHist.net, maxNet, "#00ff66", "rgba(0,255,102,0.34)", "rgba(0,255,102,0.03)");
+    ctx.fillStyle = "rgba(255,255,255,0.6)";
+    ctx.font = "9px sans-serif";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "top";
+    ctx.fillText(fmtNet(maxNet), w - 4, 2);
+  }
+}
+function pushStat(arr, v) {
+  arr.push(Number(v || 0));
+  if (arr.length > STATS_POINTS) arr.shift();
+}
+async function refreshStats() {
+  try {
+    const r = await fetch(location.origin + "/api/stats", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const s = await r.json();
+    pushStat(statsHist.cpuTotal, s.totalCpu);
+    pushStat(statsHist.cpuApp, s.cpu);
+    pushStat(statsHist.gpuTotal, s.totalGpu);
+    pushStat(statsHist.gpuApp, s.gpu);
+    pushStat(statsHist.vramTotal, s.totalVram);
+    pushStat(statsHist.vramApp, s.vram);
+    pushStat(statsHist.net, s.net);
+
+    el("statsRamPill").textContent = (labels.statsRam || "RAM: ") + Number(s.ram || 0).toFixed(1) + " MB";
+    el("statsVramPill").textContent = (labels.statsVram || "VRAM: ") + fmtVram(s.vram);
+    const statsSlots = el("statsSlotsPill");
+    statsSlots.textContent = "GPU: " + (s.gpuSlotsUsed || 0) + "/" + (s.gpuSlotsMax || 0)
+      + (s.hwDecoder ? " (" + s.hwDecoder + ")" : "")
+      + (s.vramGuardActive ? " \u2022 VRAM limit" : "");
+    statsSlots.style.color = s.vramGuardActive ? "#ff9f1c" : "";
+    statsSlots.style.borderColor = s.vramGuardActive ? "rgba(255,159,28,0.55)" : "";
+    const gpuNamePill = el("statsGpuNamePill");
+    if (s.gpus && s.gpus.length > 0) {
+      gpuNamePill.textContent = s.gpus[0];
+      gpuNamePill.style.display = "inline-flex";
+    } else {
+      gpuNamePill.style.display = "none";
+    }
+
+    el("statCpuLabel").textContent = labels.statsCpu || "CPU:";
+    el("statCpuTotalVal").textContent = (labels.statsTotal || "Total") + ": " + Number(s.totalCpu || 0).toFixed(1) + "%";
+    el("statCpuAppVal").textContent = "KVision: " + Number(s.cpu || 0).toFixed(1) + "%";
+    el("statGpuLabel").textContent = labels.statsGpu || "GPU:";
+    el("statGpuTotalVal").textContent = (labels.statsTotal || "Total") + ": " + Number(s.totalGpu || 0).toFixed(1) + "%";
+    el("statGpuAppVal").textContent = "KVision: " + Number(s.gpu || 0).toFixed(1) + "%";
+    el("statVramLabel").textContent = labels.statsVram || "VRAM: ";
+    const cap = Number(s.vramCapacity || 0);
+    el("statVramTotalVal").textContent = (labels.statsTotal || "Total") + ": " + fmtVram(s.totalVram) + (cap > 0 ? " / " + fmtVram(cap) : "");
+    el("statVramAppVal").textContent = "KVision: " + fmtVram(s.vram);
+    el("statNetLabel").textContent = (labels.statsNet || "NET: ") + fmtNet(s.net);
+
+    renderStatsCharts(cap);
+  } catch (e) {
+    setOffline(true);
+  }
+}
+function openStatsModal() {
+  resetStatsHistory();
+  el("statsModal").classList.add("open");
+  refreshStats();
+  if (statsFollowupTimer) clearTimeout(statsFollowupTimer);
+  statsFollowupTimer = setTimeout(refreshStats, 350);
+  if (!statsTimer) statsTimer = setInterval(refreshStats, 1000);
+}
+function closeStatsModal() {
+  el("statsModal").classList.remove("open");
+  if (statsFollowupTimer) {
+    clearTimeout(statsFollowupTimer);
+    statsFollowupTimer = null;
+  }
+  if (statsTimer) {
+    clearInterval(statsTimer);
+    statsTimer = null;
+  }
+}
+el("openStatsBtn").addEventListener("click", openStatsModal);
+el("closeStatsBtn").addEventListener("click", closeStatsModal);
+el("statsModal").addEventListener("click", e => { if (e.target === el("statsModal")) closeStatsModal(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    if (el("gridModal").classList.contains("open")) closeGridModal();
+    if (el("statsModal").classList.contains("open")) closeStatsModal();
+  }
+});
+
+function renderGrid(g) {
+  lastGridData = g;
+  const cols = Math.max(1, g.columns || 1);
+  const rows = Math.max(1, g.rows || 1);
+  const sum = g.summary || {};
+
+  if (capturedWindowId !== activeGridWindowId || (capturedLayoutName && (g.layoutName || "") !== capturedLayoutName)) {
+    capturedFrames = {};
+    capturedLayoutName = "";
+    capturedWindowId = -1;
+    el("captureTimePill").style.display = "none";
+    el("clearFramesBtn").style.display = "none";
+  }
+
+  el("gridTitle").textContent = (g.layoutName || (labels.gridPreview || "Live grid preview"));
+  el("gridDimPill").textContent = cols + "\u00d7" + rows;
+  el("gridFlowPill").textContent = (labels.gridFlowing || "Flowing") + ": " + (sum.flowing || 0) + "/" + (sum.active || 0);
+  el("gridGpuPill").textContent = "GPU: " + (sum.gpu || 0) + "  CPU: " + (sum.cpu || 0);
+  el("gridVramPill").textContent = "~" + Number(sum.vramMB || 0).toFixed(1) + " MB VRAM";
+
+  const stage = el("gridStage");
+  stage.style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
+  stage.style.gridTemplateRows = "repeat(" + rows + ", minmax(96px, 1fr))";
+
+  const frag = document.createDocumentFragment();
+  for (const c of (g.cells || [])) {
+    const frameSrc = (!c.empty && capturedFrames) ? capturedFrames[String(c.index)] : "";
+    const tile = document.createElement("div");
+    tile.className = "tile " + (c.state || "empty") + (frameSrc ? " has-frame" : "");
+    if (c.colSpan > 1) tile.style.gridColumn = "span " + c.colSpan;
+    if (c.rowSpan > 1) tile.style.gridRow = "span " + c.rowSpan;
+
+    if (frameSrc) {
+      const img = document.createElement("img");
+      img.className = "tile-frame";
+      img.src = frameSrc;
+      img.alt = c.cameraName || "";
+      tile.appendChild(img);
+    }
+
+    if (!c.empty) {
+      const top = document.createElement("div");
+      top.className = "badges-top";
+
+      const b1 = document.createElement("div");
+      b1.className = "badge" + (c.quality === "SUB" ? " sub" : "");
+      const qSpan = document.createElement("span");
+      qSpan.className = c.quality === "SUB" ? "q-sub" : "q-main";
+      qSpan.textContent = (c.quality || "SUB") + " | " + (c.protocol || "RTSP");
+      b1.appendChild(qSpan);
+
+      const sep1 = document.createElement("span"); sep1.className = "sep"; sep1.textContent = "|"; b1.appendChild(sep1);
+      const fpsSpan = document.createElement("span"); fpsSpan.textContent = (c.fps || 0) + " FPS"; b1.appendChild(fpsSpan);
+
+      if (c.bitrate) {
+        const sep2 = document.createElement("span"); sep2.className = "sep"; sep2.textContent = "|"; b1.appendChild(sep2);
+        const brSpan = document.createElement("span"); brSpan.textContent = c.bitrate; b1.appendChild(brSpan);
+      }
+
+      const sep3 = document.createElement("span"); sep3.className = "sep"; sep3.textContent = "|"; b1.appendChild(sep3);
+      const hwSpan = document.createElement("span");
+      hwSpan.className = c.hwDecoding ? "t-gpu" : "t-cpu";
+      hwSpan.textContent = c.hwDecoding ? "GPU" : "CPU";
+      b1.appendChild(hwSpan);
+      top.appendChild(b1);
+
+      const b2 = document.createElement("div");
+      b2.className = "badge " + (c.hwDecoding ? "gpu" : "cpu");
+      const parts = [c.hwDecoding ? "GPU" : "CPU", c.decoder || "Software"];
+      if (c.codec) parts.push(c.codec);
+      if (c.vramMB > 0) parts.push("~" + Number(c.vramMB).toFixed(1) + " MB VRAM");
+      b2.textContent = parts.join(" | ");
+      top.appendChild(b2);
+      tile.appendChild(top);
+    }
+
+    const mid = document.createElement("div");
+    mid.className = "flow-center";
+    const lbl = document.createElement("span");
+    lbl.className = "state-label";
+    if (c.state === "flowing") {
+      const d = document.createElement("span"); d.className = "live-dot"; lbl.appendChild(d);
+      const t = document.createElement("span"); t.textContent = labels.stateFlowing || "Stream active & flowing"; lbl.appendChild(t);
+    } else if (c.state === "connecting") {
+      lbl.textContent = labels.stateConnecting || "Connecting\u2026";
+    } else if (c.state === "error") {
+      lbl.textContent = labels.stateError || "Offline / error";
+    } else if (c.state === "paused") {
+      lbl.textContent = labels.statePaused || "Paused";
+    } else {
+      lbl.textContent = labels.stateEmpty || "Empty slot";
+    }
+    mid.appendChild(lbl);
+    if (!c.empty) {
+      const bar = document.createElement("div");
+      bar.className = "flow-bar";
+      mid.appendChild(bar);
+    }
+    tile.appendChild(mid);
+
+    if (!c.empty && c.cameraName) {
+      const cam = document.createElement("div");
+      cam.className = "cam-badge";
+      cam.textContent = c.cameraName;
+      tile.appendChild(cam);
+    }
+    frag.appendChild(tile);
+  }
+  stage.replaceChildren(frag);
+}
+
+async function refreshGrid() {
+  const reqWin = activeGridWindowId;
+  try {
+    const r = await fetch(location.origin + "/api/grid?window=" + reqWin, { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const data = await r.json();
+    if (reqWin !== activeGridWindowId) return;
+    renderGrid(data);
+  } catch (e) {
+    setOffline(true);
+  }
+}
+
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>

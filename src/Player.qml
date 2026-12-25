@@ -61,9 +61,164 @@ FocusScope {
 
     property var avOptions: ({})
     property bool ignoreGlobalAVFormatOptions: false
+    property string effectiveHwAccel: "none"
+    property string _lastAppliedHwAccel: "none"
+    Timer {
+        id: hwSwitchTimer
+        repeat: false
+        property bool forceDowngrade: false
+        onTriggered: {
+            var doDowngrade = hwSwitchTimer.forceDowngrade;
+            hwSwitchTimer.forceDowngrade = false;
+            root.updateSource();
+            var activePlayer = root.activePlayerIndex === 1 ? qmlAvPlayer1 : qmlAvPlayer2;
+            var inactivePlayer = root.activePlayerIndex === 1 ? qmlAvPlayer2 : qmlAvPlayer1;
+            if (root.activeStreamUrl === "" || staggerStartTimer.running || String(inactivePlayer.source) !== "") {
+                return;
+            }
+            if (doDowngrade) {
+                if (!activePlayer.hwDecoding || root.useSdkLive || root.isDemoViewport || root.isQuickPlayback || root.pausedForArchive
+                    || VideoDecoding.activeHwDecoders <= VideoDecoding.maxHwDecoders) {
+                    return;
+                }
+                root.reload();
+                return;
+            }
+            var wantHw = (root.effectiveHwAccel === "auto");
+            if (wantHw === activePlayer.hwDecoding || root.useSdkLive || root.isDemoViewport || root.isQuickPlayback || root.pausedForArchive) {
+                return;
+            }
+            if (wantHw && !VideoDecoding.canAllocateGpuSlot(root.isFullScreen)) {
+                return;
+            }
+            root.reload();
+        }
+    }
+    onEffectiveHwAccelChanged: {
+        if (_lastAppliedHwAccel !== effectiveHwAccel) {
+            _lastAppliedHwAccel = effectiveHwAccel;
+            hwSwitchTimer.forceDowngrade = false;
+            if (!root.useSdkLive && !root.isDemoViewport && !root.isQuickPlayback && !root.pausedForArchive
+                && root.activeStreamUrl !== "" && (!root.isHikvision || hikPlayerSettings.useRealStreams)) {
+                var wantHw = (root.effectiveHwAccel === "auto");
+                var activePlayer = root.activePlayerIndex === 1 ? qmlAvPlayer1 : qmlAvPlayer2;
+                if (wantHw === activePlayer.hwDecoding) {
+                    hwSwitchTimer.stop();
+                    return;
+                }
+                if (wantHw) {
+                    hwSwitchTimer.interval = root.isFullScreen ? 0 : Math.min(root.index * 45, 900);
+                } else {
+                    hwSwitchTimer.interval = root.isFullScreen ? 0 : Math.min(root.index * 30, 600);
+                }
+                hwSwitchTimer.restart();
+            } else {
+                hwSwitchTimer.stop();
+            }
+        }
+    }
+    function scheduleGpuUpgrade(delayMs) {
+        if (root.effectiveHwAccel !== "auto" || root.activeHwDecoding
+            || root.useSdkLive || root.isDemoViewport || root.isQuickPlayback || root.pausedForArchive
+            || root.activeStreamUrl === "" || (root.isHikvision && !hikPlayerSettings.useRealStreams)) {
+            return;
+        }
+        hwSwitchTimer.forceDowngrade = false;
+        hwSwitchTimer.interval = Math.max(0, delayMs);
+        hwSwitchTimer.restart();
+    }
+    function scheduleGpuDowngrade(delayMs) {
+        if (!root.activeHwDecoding
+            || root.useSdkLive || root.isDemoViewport || root.isQuickPlayback || root.pausedForArchive
+            || root.activeStreamUrl === "" || (root.isHikvision && !hikPlayerSettings.useRealStreams)) {
+            return;
+        }
+        hwSwitchTimer.forceDowngrade = true;
+        hwSwitchTimer.interval = Math.max(0, delayMs);
+        hwSwitchTimer.restart();
+    }
+    readonly property bool activeHwDecoding: {
+        if (root.useSdkLive || root.isDemoViewport || root.isQuickPlayback) return false;
+        if (root.isHikvision && typeof hikPlayerSettings !== "undefined" && !hikPlayerSettings.useRealStreams) return false;
+        return root.activePlayerIndex === 1 ? qmlAvPlayer1.hwDecoding : qmlAvPlayer2.hwDecoding;
+    }
+    readonly property string activeDecoderName: {
+        if (root.useSdkLive) return "PlayM4";
+        if (root.isDemoViewport) return "Demo";
+        if (root.isQuickPlayback) return "PlayM4";
+        if (root.isHikvision && typeof hikPlayerSettings !== "undefined" && !hikPlayerSettings.useRealStreams) return "HikSDK";
+        return root.activePlayerIndex === 1 ? qmlAvPlayer1.hwDecoderName : qmlAvPlayer2.hwDecoderName;
+    }
+    readonly property string activeVideoCodec: {
+        if (root.useSdkLive || root.isDemoViewport || root.isQuickPlayback) return "";
+        if (root.isHikvision && typeof hikPlayerSettings !== "undefined" && !hikPlayerSettings.useRealStreams) return "";
+        return root.activePlayerIndex === 1 ? qmlAvPlayer1.videoCodecName : qmlAvPlayer2.videoCodecName;
+    }
+    readonly property real activeEstimatedVramMB: {
+        if (root.useSdkLive || root.isDemoViewport || root.isQuickPlayback) return 0;
+        if (root.isHikvision && typeof hikPlayerSettings !== "undefined" && !hikPlayerSettings.useRealStreams) return 0;
+        return root.activePlayerIndex === 1 ? qmlAvPlayer1.estimatedVramMB : qmlAvPlayer2.estimatedVramMB;
+    }
+    readonly property int liveFps: {
+        if (root.isQuickPlayback && quickPlaybackPlayerLoader.item) return quickPlaybackPlayerLoader.item.fps;
+        if (root.useSdkLive && sdkLivePlayerLoader.item) return sdkLivePlayerLoader.item.fps;
+        if (root.isDemoViewport) return 25;
+        if (root.isHikvision) {
+            if (typeof hikPlayerSettings !== "undefined" && hikPlayerSettings.useRealStreams) {
+                return root.activePlayerIndex === 1 ? qmlAvPlayer1.fps : qmlAvPlayer2.fps;
+            }
+            return hikPlayer.fps;
+        }
+        return root.activePlayerIndex === 1 ? qmlAvPlayer1.fps : qmlAvPlayer2.fps;
+    }
+    readonly property string liveBitrateText: root.isDemoViewport ? (root.activeIsSubStream ? "420 kbps" : "1.85 Mbps") : bitrateTimer.bitrateText
+    readonly property string liveQuality: root.isQuickPlayback ? "MAIN" : (root.activeIsSubStream ? "SUB" : "MAIN")
+    readonly property string liveProtocol: {
+        if (root.isDemoViewport) return "Demo";
+        if (root.isHikvision && typeof hikPlayerSettings !== "undefined" && !hikPlayerSettings.useRealStreams) return "HikSDK";
+        if (!root.isHikvision && root.source.toString().indexOf("http") === 0) return "HTTP";
+        return "RTSP";
+    }
+    readonly property string liveStreamState: {
+        if (String(root.source || "").trim() === "") return "empty";
+        if (root.pausedForArchive) return "paused";
+        if (root.isDemoViewport) return "flowing";
+        if (root.useSdkLive) {
+            if (sdkLivePlayerLoader.item && sdkLivePlayerLoader.item.videoWidth > 0 && root.liveFps > 0) return "flowing";
+            if (sdkLivePlayerLoader.item && sdkLivePlayerLoader.item.timedOutNoFrame) return "error";
+            return "connecting";
+        }
+        var p = root.activePlayerIndex === 1 ? qmlAvPlayer1 : qmlAvPlayer2;
+        if (p.framePresented && (p.status === MediaPlayer.Buffered || root.liveFps > 0)) return "flowing";
+        if (p.status === MediaPlayer.InvalidMedia || p.status === MediaPlayer.EndOfMedia || p.status === MediaPlayer.NoMedia) return "error";
+        return "connecting";
+    }
     property int index: -1
     property bool isFullScreen: false
     property var layoutModel: null
+    readonly property string activePerfProfile: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.generalSettings && rootWindow.generalSettings.performanceProfile)
+        ? rootWindow.generalSettings.performanceProfile
+        : ((typeof generalSettings !== "undefined" && generalSettings && generalSettings.performanceProfile) ? generalSettings.performanceProfile : "normal")
+    readonly property int activeEcoMaxFps: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.generalSettings && rootWindow.generalSettings.ecoMaxFps > 0)
+        ? rootWindow.generalSettings.ecoMaxFps
+        : ((typeof generalSettings !== "undefined" && generalSettings && generalSettings.ecoMaxFps > 0) ? generalSettings.ecoMaxFps : 12)
+    readonly property int layoutActiveCameraCount: {
+        var _c = root.layoutModel ? root.layoutModel.count : 0;
+        void(_c);
+        return (typeof rootWindow !== "undefined" && rootWindow && root.layoutModel && rootWindow.computeLayoutActiveCameraCount)
+            ? rootWindow.computeLayoutActiveCameraCount(root.layoutModel)
+            : 1;
+    }
+    readonly property bool gridEcoActive: !root.isFullScreen && !root.isOneToOne && !root.isQuickPlayback
+    readonly property bool pausePresentationActive: {
+        var pauseOpt = (typeof rootWindow !== "undefined" && rootWindow && rootWindow.generalSettings)
+            ? !!rootWindow.generalSettings.pauseRenderWhenMinimized
+            : ((typeof generalSettings !== "undefined" && generalSettings) ? !!generalSettings.pauseRenderWhenMinimized : false);
+        var isMin = (typeof rootWindow !== "undefined" && rootWindow)
+            ? !!rootWindow.isEffectivelyMinimized
+            : false;
+        return pauseOpt && isMin;
+    }
 
     property int loops: 1
     onLoopsChanged: {
@@ -203,7 +358,27 @@ FocusScope {
         }
     }
 
-    onIsFullScreenChanged: ptzStop()
+    onIsFullScreenChanged: {
+        ptzStop();
+        if (root.isFullScreen) {
+            Qt.callLater(function() {
+                if (!root.isFullScreen || root.effectiveHwAccel !== "auto" || root.activeHwDecoding
+                    || !VideoDecoding.canAllocateGpuSlot(true)
+                    || root.useSdkLive || root.isDemoViewport || root.isQuickPlayback || root.pausedForArchive
+                    || root.activeStreamUrl === "" || (root.isHikvision && !hikPlayerSettings.useRealStreams)) {
+                    return;
+                }
+                var inactivePlayer = root.activePlayerIndex === 1 ? qmlAvPlayer2 : qmlAvPlayer1;
+                if (String(inactivePlayer.source) === "") {
+                    inactivePlayer.muted = true;
+                    inactivePlayer.hwAccelPriority = true;
+                    inactivePlayer.isSubStreamOfPlayer = root.isSubStream;
+                    inactivePlayer.source = root.activeStreamUrl;
+                    inactivePlayer.play();
+                }
+            });
+        }
+    }
     onPtzAvailableChanged: if (!ptzAvailable) { ptzStop(); ptzMode = false; }
 
     function refreshPtzCapability() {
@@ -321,6 +496,7 @@ FocusScope {
                 updateMessageText();
                 return;
             }
+            qmlAvPlayer1.hwAccelPriority = root.isFullScreen;
             qmlAvPlayer1.isSubStreamOfPlayer = pendingIsSub;
             qmlAvPlayer1.source = pendingUrl;
             qmlAvPlayer1.play();
@@ -778,6 +954,7 @@ FocusScope {
             }
             console.log("[Player] Seamless switch quality of camera " + newCameraId + " to URL: " + newUrl);
             inactivePlayer.muted = true; // Keep inactive player muted during loading
+            inactivePlayer.hwAccelPriority = root.isFullScreen || activePlayer.hwDecoding;
             inactivePlayer.isSubStreamOfPlayer = root.isSubStream;
             inactivePlayer.source = newUrl;
             inactivePlayer.play();
@@ -809,6 +986,7 @@ FocusScope {
                 updateMessageText();
             } else {
                 staggerStartTimer.pendingUrl = "";
+                qmlAvPlayer1.hwAccelPriority = root.isFullScreen;
                 qmlAvPlayer1.isSubStreamOfPlayer = root.isSubStream;
                 qmlAvPlayer1.source = newUrl;
                 qmlAvPlayer1.play();
@@ -988,6 +1166,7 @@ FocusScope {
             }
         } else {
             timer.stop();
+            hwSwitchTimer.stop();
             staggerStartTimer.stop();
             staggerStartTimer.pendingUrl = "";
             autoReconnectTimer.stop();
@@ -1014,6 +1193,21 @@ FocusScope {
     function showSnapshotDialog(path) {
         localSnapshotSavedDialog.filePath = path;
         localSnapshotSavedDialog.open();
+    }
+
+    function captureRemoteFrame(callback) {
+        if (!root.visible || videoContainer.width <= 4 || videoContainer.height <= 4
+                || String(root.source || "").trim() === "" || root.pausedForArchive) {
+            if (callback) callback(null);
+            return false;
+        }
+        var ok = videoContainer.grabToImage(function(result) {
+            if (callback) callback(result ? result.image : null);
+        }, Qt.size(320, 180));
+        if (!ok && callback) {
+            callback(null);
+        }
+        return ok;
     }
 
     function takeSnapshot(forceHD) {
@@ -1114,6 +1308,7 @@ FocusScope {
             console.log("[MEM-TRACK] Destroyed Player.qml component (index: " + index + ")");
         }
         timer.stop();
+        hwSwitchTimer.stop();
         staggerStartTimer.stop();
         staggerStartTimer.pendingUrl = "";
         autoReconnectTimer.stop();
@@ -1157,6 +1352,7 @@ FocusScope {
             VideoOutput {
                 id: videoOutput1
                 source: qmlAvPlayer1
+                smooth: !(root.gridEcoActive && (root.activePerfProfile === "eco" || root.activePerfProfile === "ultra_eco"))
                 x: root.isOneToOne ? root.oneToOneX : -root.zoomX * width
                 y: root.isOneToOne ? root.oneToOneY : -root.zoomY * height
                 width: root.isOneToOne ? (sourceRect.width > 0 ? sourceRect.width : parent.width) : (parent.width / Math.max(0.001, root.zoomWidth))
@@ -1180,6 +1376,7 @@ FocusScope {
             VideoOutput {
                 id: videoOutput2
                 source: qmlAvPlayer2
+                smooth: !(root.gridEcoActive && (root.activePerfProfile === "eco" || root.activePerfProfile === "ultra_eco"))
                 x: root.isOneToOne ? root.oneToOneX : -root.zoomX * width
                 y: root.isOneToOne ? root.oneToOneY : -root.zoomY * height
                 width: root.isOneToOne ? (sourceRect.width > 0 ? sourceRect.width : parent.width) : (parent.width / Math.max(0.001, root.zoomWidth))
@@ -1486,6 +1683,14 @@ FocusScope {
 
             autoLoad: false
             property bool isSubStreamOfPlayer: false
+            maxPresentationFps: (root.gridEcoActive && root.activePerfProfile === "eco")
+                ? root.activeEcoMaxFps
+                : ((root.gridEcoActive && root.activePerfProfile === "ultra_eco" && root.layoutActiveCameraCount > 4) ? 2 : 0)
+            maxPresentationWidth: (root.gridEcoActive && (root.activePerfProfile === "eco" || root.activePerfProfile === "ultra_eco")) ? 640 : 0
+            keyFramesOnly: (root.gridEcoActive && root.activePerfProfile === "ultra_eco" && root.layoutActiveCameraCount > 4)
+            fastDecode: (root.gridEcoActive && (root.activePerfProfile === "eco" || root.activePerfProfile === "ultra_eco"))
+            skipNonRef: (root.gridEcoActive && root.activePerfProfile === "eco")
+            pauseVideoPresentation: root.pausePresentationActive
 
             avOptions: {
                 var avOpts = {};
@@ -1512,6 +1717,9 @@ FocusScope {
                 }
                 if (root.rtspTransport === "tcp" || root.rtspTransport === "udp") {
                     avOpts["rtsp_transport"] = root.rtspTransport;
+                }
+                if (avOpts["hwaccel"] === undefined || avOpts["hwaccel"] === "") {
+                    avOpts["hwaccel"] = root.effectiveHwAccel;
                 }
                 return avOpts;
             }
@@ -1545,6 +1753,14 @@ FocusScope {
 
             autoLoad: false
             property bool isSubStreamOfPlayer: false
+            maxPresentationFps: (root.gridEcoActive && root.activePerfProfile === "eco")
+                ? root.activeEcoMaxFps
+                : ((root.gridEcoActive && root.activePerfProfile === "ultra_eco" && root.layoutActiveCameraCount > 4) ? 2 : 0)
+            maxPresentationWidth: (root.gridEcoActive && (root.activePerfProfile === "eco" || root.activePerfProfile === "ultra_eco")) ? 640 : 0
+            keyFramesOnly: (root.gridEcoActive && root.activePerfProfile === "ultra_eco" && root.layoutActiveCameraCount > 4)
+            fastDecode: (root.gridEcoActive && (root.activePerfProfile === "eco" || root.activePerfProfile === "ultra_eco"))
+            skipNonRef: (root.gridEcoActive && root.activePerfProfile === "eco")
+            pauseVideoPresentation: root.pausePresentationActive
 
             avOptions: {
                 var avOpts2 = {};
@@ -1571,6 +1787,9 @@ FocusScope {
                 }
                 if (root.rtspTransport === "tcp" || root.rtspTransport === "udp") {
                     avOpts2["rtsp_transport"] = root.rtspTransport;
+                }
+                if (avOpts2["hwaccel"] === undefined || avOpts2["hwaccel"] === "") {
+                    avOpts2["hwaccel"] = root.effectiveHwAccel;
                 }
                 return avOpts2;
             }
@@ -1746,6 +1965,75 @@ FocusScope {
                         pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                     }
                     visible: root.isQuickPlayback ? false : (!root.isHikvision || hikPlayerSettings.useRealStreams)
+                }
+
+                Rectangle {
+                    width: 1
+                    height: Math.max(7, (typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8) - 1)
+                    color: root.activeHwDecoding ? "#5522c55e" : "#4494a3b8"
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: !root.isQuickPlayback && !root.isDemoViewport
+                }
+
+                Text {
+                    text: root.activeHwDecoding ? "GPU" : "CPU"
+                    color: root.activeHwDecoding ? "#22c55e" : "#94a3b8"
+                    font {
+                        pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
+                        bold: true
+                    }
+                    visible: !root.isQuickPlayback && !root.isDemoViewport
+                }
+            }
+        }
+
+        // Optional detailed decoding badge in the top-left corner (driver, codec, estimated VRAM)
+        Rectangle {
+            id: decodingInfoBadge
+
+            anchors {
+                left: parent.left
+                top: streamInfoBadge.visible ? streamInfoBadge.bottom : parent.top
+                leftMargin: 6
+                topMargin: streamInfoBadge.visible ? 4 : 6
+            }
+
+            visible: (!viewSettings.showInfoOnHoverOnly || playerHoverArea.containsMouse)
+                     && viewSettings.showDecodingDetails
+                     && (root.isQuickPlayback ? true : ((root.source !== "") && (root.isHikvision ? (root.recorderIp !== "") : (playbackState === MediaPlayer.PlayingState || status === MediaPlayer.Buffered || status === MediaPlayer.Buffering || status === MediaPlayer.Loading))))
+
+            color: "#66121214"
+            border {
+                color: root.activeHwDecoding ? "#22c55e" : "#64748b"
+                width: 1
+            }
+            radius: 4
+
+            implicitWidth: decodingInfoText.implicitWidth + 8
+            implicitHeight: decodingInfoText.implicitHeight + 4
+
+            Text {
+                id: decodingInfoText
+                anchors.centerIn: parent
+                text: {
+                    var modeStr = root.activeHwDecoding ? "GPU" : "CPU";
+                    var parts = [modeStr, root.activeDecoderName || "Software"];
+                    if (root.activeVideoCodec !== "") {
+                        parts.push(root.activeVideoCodec);
+                    }
+                    if (root.activeEstimatedVramMB > 0) {
+                        var vramLabel = "~" + root.activeEstimatedVramMB.toFixed(1) + " MB VRAM";
+                        if (!root.activeHwDecoding) {
+                            vramLabel += " " + qsTr("LNG_00888");
+                        }
+                        parts.push(vramLabel);
+                    }
+                    return parts.join(" | ");
+                }
+                color: root.activeHwDecoding ? "#bbf7d0" : "#cbd5e1"
+                font {
+                    pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
+                    bold: true
                 }
             }
         }
@@ -1954,6 +2242,7 @@ FocusScope {
                 isHovered = containsMouse ||
                             snapshotMouseAreaBtn.containsMouse ||
                             (playbackBadge.visible && playbackMouseAreaBtn.containsMouse) ||
+                            (quickPlaybackToggleBadge.visible && quickPlaybackToggleMouseArea.containsMouse) ||
                             oneToOneMouseAreaBtn.containsMouse ||
                             zoomMouseAreaBtn.containsMouse ||
                             (ptzBadge.visible && ptzMouseAreaBtn.containsMouse) ||
@@ -1963,7 +2252,7 @@ FocusScope {
             onContainsMouseChanged: updateHoverState()
             Component.onCompleted: updateHoverState()
 
-            // Symmetrically placed magnifying glass button overlay on the bottom right
+            // Symmetrically placed unified action bar overlay on the bottom right
             Row {
                 anchors {
                     right: parent.right
@@ -1974,473 +2263,613 @@ FocusScope {
                 spacing: 6
                 visible: (root.source !== "") && (!viewSettings.hoverControlIcons || playerHoverArea.isHovered)
 
-                Row {
+                Rectangle {
                     id: volumeControl
-                    spacing: 4
+                    height: 28
+                    width: volumeRow.implicitWidth + 8
+                    radius: 6
+                    color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBgColor) ? rootWindow.actionBarBgColor() : "#cc121214"
+                    border.color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBorderColor) ? rootWindow.actionBarBorderColor() : "#992a3540"
+                    border.width: 1
                     visible: root.isFullScreen && root.hasAudio
 
-                    Control {
-                        id: muteButton
-                        implicitWidth: 24
-                        implicitHeight: 24
-                        padding: 5
-                        focusPolicy: Qt.NoFocus
+                    Row {
+                        id: volumeRow
+                        anchors.centerIn: parent
+                        spacing: 4
+                        height: 26
 
-                        background: Rectangle {
-                            radius: 12
-                            color: muteMouseArea.pressed ? "#4a5560" : (muteMouseArea.containsMouse ? "#3a4550" : "#cc121214")
-                            border.color: (muteMouseArea.containsMouse || muteMouseArea.pressed) ? "#cc8898a6" : "#802a3540"
-                            border.width: 1
-                        }
+                        Control {
+                            id: muteButton
+                            implicitWidth: 26
+                            implicitHeight: 26
+                            padding: 5
+                            focusPolicy: Qt.NoFocus
 
-                        contentItem: Image {
-                            sourceSize: Qt.size(32, 32)
-                            fillMode: Image.PreserveAspectFit
-                            source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff3333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><line x1='23' y1='9' x2='17' y2='15'></line><line x1='17' y1='9' x2='23' y2='15'></line></svg>"
-                        }
-
-                        MouseArea {
-                            id: muteMouseArea
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            onContainsMouseChanged: playerHoverArea.updateHoverState()
-                            onClicked: {
-                                if (root.layoutModel && root.index !== -1) {
-                                    var vItem = root.layoutModel.get(root.index);
-                                    if (vItem) vItem.volume = 0.0;
-                                } else {
-                                    root.volume = 0.0;
-                                }
-                            }
-                        }
-
-                        ToolTip.delay: Compact.toolTipDelay
-                        ToolTip.timeout: Compact.toolTipTimeout
-                        ToolTip.visible: muteMouseArea.containsMouse
-                        ToolTip.text: qsTr("LNG_00106")
-                    }
-
-                    Slider {
-                        id: volumeSlider
-                        width: 110
-                        height: 24
-                        padding: 0
-                        from: 0.0
-                        to: 1.0
-                        value: root.volume
-                        focusPolicy: Qt.NoFocus
-                        onMoved: {
-                            if (root.layoutModel && root.index !== -1) {
-                                var vItem = root.layoutModel.get(root.index);
-                                if (vItem) vItem.volume = value;
-                            } else {
-                                root.volume = value;
-                            }
-                        }
-
-                        background: Rectangle {
-                            x: volumeSlider.leftPadding
-                            y: volumeSlider.topPadding + volumeSlider.availableHeight / 2 - height / 2
-                            implicitWidth: 110
-                            implicitHeight: 4
-                            width: volumeSlider.availableWidth
-                            height: implicitHeight
-                            radius: 2
-                            color: "#1c242c"
-
-                            Rectangle {
-                                width: volumeSlider.visualPosition * parent.width
-                                height: parent.height
-                                color: "#00f5d4"
-                                radius: 2
-                                layer.enabled: true
-                                layer.effect: Glow {
+                            background: Item {
+                                Rectangle {
+                                    anchors.fill: parent
+                                    anchors.margins: 1
                                     radius: 4
-                                    samples: 8
-                                    color: "#00f5d4"
-                                    transparentBorder: true
+                                    color: muteMouseArea.pressed ? "#55ef4444" : (muteMouseArea.containsMouse ? "#38ef4444" : "transparent")
+                                    Behavior on color { ColorAnimation { duration: 110 } }
                                 }
                             }
+
+                            contentItem: Image {
+                                sourceSize: Qt.size(32, 32)
+                                fillMode: Image.PreserveAspectFit
+                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4d4d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><line x1='23' y1='9' x2='17' y2='15'></line><line x1='17' y1='9' x2='23' y2='15'></line></svg>"
+                            }
+
+                            MouseArea {
+                                id: muteMouseArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onContainsMouseChanged: playerHoverArea.updateHoverState()
+                                onClicked: {
+                                    if (root.layoutModel && root.index !== -1) {
+                                        var vItem = root.layoutModel.get(root.index);
+                                        if (vItem) vItem.volume = 0.0;
+                                    } else {
+                                        root.volume = 0.0;
+                                    }
+                                }
+                            }
+
+                            ToolTip.delay: Compact.toolTipDelay
+                            ToolTip.timeout: Compact.toolTipTimeout
+                            ToolTip.visible: muteMouseArea.containsMouse
+                            ToolTip.text: qsTr("LNG_00106")
                         }
 
-                        handle: Rectangle {
-                            x: volumeSlider.leftPadding + volumeSlider.visualPosition * (volumeSlider.availableWidth - width)
-                            y: volumeSlider.topPadding + volumeSlider.availableHeight / 2 - height / 2
-                            implicitWidth: 12
-                            implicitHeight: 12
-                            radius: 6
-                            color: volumeSlider.pressed ? "#ff9a00" : (sliderMouseArea.containsMouse ? "#ffaa00" : "#ff7a00")
-                            border.color: "#ffffff"
-                            border.width: volumeSlider.pressed ? 2 : 1
-                        }
-
-                        MouseArea {
-                            id: sliderMouseArea
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            acceptedButtons: Qt.NoButton
-                            onContainsMouseChanged: playerHoverArea.updateHoverState()
-                        }
-
-                        Connections {
-                            target: volumeSlider
-                            function onPressedChanged() { playerHoverArea.updateHoverState() }
-                        }
-                    }
-
-                    Control {
-                        id: maxVolButton
-                        implicitWidth: 24
-                        implicitHeight: 24
-                        padding: 5
-                        focusPolicy: Qt.NoFocus
-
-                        background: Rectangle {
-                            radius: 12
-                            color: maxVolMouseArea.pressed ? "#4a5560" : (maxVolMouseArea.containsMouse ? "#3a4550" : "#cc121214")
-                            border.color: (maxVolMouseArea.containsMouse || maxVolMouseArea.pressed) ? "#cc8898a6" : "#802a3540"
-                            border.width: 1
-                        }
-
-                        contentItem: Image {
-                            sourceSize: Qt.size(32, 32)
-                            fillMode: Image.PreserveAspectFit
-                            source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><path d='M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07'></path></svg>"
-                        }
-
-                        MouseArea {
-                            id: maxVolMouseArea
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            onContainsMouseChanged: playerHoverArea.updateHoverState()
-                            onClicked: {
+                        Slider {
+                            id: volumeSlider
+                            width: 106
+                            height: 26
+                            padding: 0
+                            from: 0.0
+                            to: 1.0
+                            value: root.volume
+                            focusPolicy: Qt.NoFocus
+                            onMoved: {
                                 if (root.layoutModel && root.index !== -1) {
                                     var vItem = root.layoutModel.get(root.index);
-                                    if (vItem) vItem.volume = 1.0;
+                                    if (vItem) vItem.volume = value;
                                 } else {
-                                    root.volume = 1.0;
+                                    root.volume = value;
                                 }
                             }
-                        }
 
-                        ToolTip.delay: Compact.toolTipDelay
-                        ToolTip.timeout: Compact.toolTipTimeout
-                        ToolTip.visible: maxVolMouseArea.containsMouse
-                        ToolTip.text: qsTr("LNG_00157")
-                    }
-                }
+                            background: Rectangle {
+                                x: volumeSlider.leftPadding
+                                y: volumeSlider.topPadding + volumeSlider.availableHeight / 2 - height / 2
+                                implicitWidth: 106
+                                implicitHeight: 4
+                                width: volumeSlider.availableWidth
+                                height: implicitHeight
+                                radius: 2
+                                color: "#1c242c"
 
-                Control {
-                    id: snapshotBadge
-                    focusPolicy: Qt.NoFocus
+                                Rectangle {
+                                    width: volumeSlider.visualPosition * parent.width
+                                    height: parent.height
+                                    color: "#00f5d4"
+                                    radius: 2
+                                    layer.enabled: true
+                                    layer.effect: Glow {
+                                        radius: 4
+                                        samples: 8
+                                        color: "#00f5d4"
+                                        transparentBorder: true
+                                    }
+                                }
+                            }
 
-                    property bool isSavingSnapshot: false
+                            handle: Rectangle {
+                                x: volumeSlider.leftPadding + volumeSlider.visualPosition * (volumeSlider.availableWidth - width)
+                                y: volumeSlider.topPadding + volumeSlider.availableHeight / 2 - height / 2
+                                implicitWidth: 12
+                                implicitHeight: 12
+                                radius: 6
+                                color: volumeSlider.pressed ? "#ff9a00" : (sliderMouseArea.containsMouse ? "#ffaa00" : "#ff7a00")
+                                border.color: "#ffffff"
+                                border.width: volumeSlider.pressed ? 2 : 1
+                            }
 
-                    Timer {
-                        id: snapshotBadgeTimer
-                        interval: 1000
-                        onTriggered: snapshotBadge.isSavingSnapshot = false
-                    }
+                            MouseArea {
+                                id: sliderMouseArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                acceptedButtons: Qt.NoButton
+                                onContainsMouseChanged: playerHoverArea.updateHoverState()
+                            }
 
-                    implicitWidth: 24
-                    implicitHeight: 24
-                    padding: 5
-                    visible: root.source !== ""
-
-                    background: Rectangle {
-                        radius: 12
-                        color: snapshotBadge.isSavingSnapshot ?
-                            (snapshotMouseAreaBtn.pressed ? "#44ff7a00" : (snapshotMouseAreaBtn.containsMouse ? "#33ff7a00" : "#22ff7a00")) :
-                            (snapshotMouseAreaBtn.pressed ? "#4a5560" : (snapshotMouseAreaBtn.containsMouse ? "#3a4550" : "#cc121214"))
-                        border.color: snapshotBadge.isSavingSnapshot ?
-                            "#ccff7a00" :
-                            ((snapshotMouseAreaBtn.containsMouse || snapshotMouseAreaBtn.pressed) ? "#cc8898a6" : "#802a3540")
-                        border.width: 1
-                    }
-
-                    contentItem: Image {
-                        sourceSize: Qt.size(32, 32)
-                        fillMode: Image.PreserveAspectFit
-                        source: snapshotBadge.isSavingSnapshot ?
-                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff7a00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'></path><circle cx='12' cy='13' r='4'></circle></svg>" :
-                            (snapshotMouseAreaBtn.containsMouse ?
-                                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'></path><circle cx='12' cy='13' r='4'></circle></svg>" :
-                                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'></path><circle cx='12' cy='13' r='4'></circle></svg>")
-                    }
-
-                    MouseArea {
-                        id: snapshotMouseAreaBtn
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onContainsMouseChanged: playerHoverArea.updateHoverState()
-                        onClicked: {
-                            root.takeSnapshot(false);
-                        }
-                    }
-
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: snapshotMouseAreaBtn.containsMouse
-                    ToolTip.text: qsTr("LNG_00156")
-                }
-
-                Control {
-                    id: playbackBadge
-                    focusPolicy: Qt.NoFocus
-
-                    implicitWidth: 24
-                    implicitHeight: 24
-                    padding: 5
-                    visible: root.source !== "" && root.isHikvision
-                    onVisibleChanged: playerHoverArea.updateHoverState()
-
-                    background: Rectangle {
-                        radius: 12
-                        color: playbackMouseAreaBtn.pressed ? "#4a5560" : (playbackMouseAreaBtn.containsMouse ? "#3a4550" : "#cc121214")
-                        border.color: (playbackMouseAreaBtn.containsMouse || playbackMouseAreaBtn.pressed) ? "#cc8898a6" : "#802a3540"
-                        border.width: 1
-                    }
-
-                    contentItem: Image {
-                        sourceSize: Qt.size(32, 32)
-                        fillMode: Image.PreserveAspectFit
-                        source: playbackMouseAreaBtn.containsMouse ?
-                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='5 3 19 12 5 21 5 3'></polygon></svg>" :
-                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='5 3 19 12 5 21 5 3'></polygon></svg>"
-                    }
-
-                    MouseArea {
-                        id: playbackMouseAreaBtn
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onContainsMouseChanged: playerHoverArea.updateHoverState()
-                        onClicked: {
-                            var recInfo = {
-                                "ip": root.recorderIp,
-                                "port": root.sdkPort || root.recorderPort || 8000,
-                                "sdkPort": root.sdkPort || root.recorderPort || 8000,
-                                "httpPort": root.httpPort || 80,
-                                "rtspPort": root.rtspPort || 554,
-                                "username": root.username,
-                                "password": root.password
-                            };
-                            var camName = root.cameraNameInfo || ("Camera " + root.channelId);
-
-                            rootWindow.openPlaybackWindow(recInfo, root.channelId, camName);
-                        }
-                    }
-
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: playbackMouseAreaBtn.containsMouse
-                    ToolTip.text: qsTr("LNG_00193")
-                }
-
-                Control {
-                    id: quickPlaybackToggleBadge
-                    focusPolicy: Qt.NoFocus
-
-                    implicitWidth: 24
-                    implicitHeight: 24
-                    padding: 5
-                    visible: root.source !== "" && root.isHikvision
-                    onVisibleChanged: playerHoverArea.updateHoverState()
-
-                    background: Rectangle {
-                        radius: 12
-                        color: root.isQuickPlayback ?
-                            (quickPlaybackToggleMouseArea.pressed ? "#4400f5d4" : (quickPlaybackToggleMouseArea.containsMouse ? "#3300f5d4" : "#2200f5d4")) :
-                            (quickPlaybackToggleMouseArea.pressed ? "#4a5560" : (quickPlaybackToggleMouseArea.containsMouse ? "#3a4550" : "#cc121214"))
-                        border.color: root.isQuickPlayback ?
-                            "#cc00f5d4" :
-                            ((quickPlaybackToggleMouseArea.containsMouse || quickPlaybackToggleMouseArea.pressed) ? "#cc8898a6" : "#802a3540")
-                        border.width: 1
-                    }
-
-                    contentItem: Image {
-                        sourceSize: Qt.size(32, 32)
-                        fillMode: Image.PreserveAspectFit
-                        source: (root.isQuickPlayback || quickPlaybackToggleMouseArea.containsMouse) ?
-                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 2v6h6'></path><path d='M3 13a9 9 0 1 0 3-7.7L3 8'></path></svg>" :
-                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 2v6h6'></path><path d='M3 13a9 9 0 1 0 3-7.7L3 8'></path></svg>"
-                    }
-
-                    MouseArea {
-                        id: quickPlaybackToggleMouseArea
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onContainsMouseChanged: playerHoverArea.updateHoverState()
-                        onClicked: {
-                            root.isQuickPlayback = !root.isQuickPlayback;
-                        }
-                    }
-
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: quickPlaybackToggleMouseArea.containsMouse
-                    ToolTip.text: root.isQuickPlayback ? qsTr("LNG_00192") : qsTr("LNG_00191")
-                }
-
-                Control {
-                    id: oneToOneBadge
-                    focusPolicy: Qt.NoFocus
-
-                    implicitWidth: 24
-                    implicitHeight: 24
-                    padding: 5
-                    visible: root.source !== ""
-
-                    background: Rectangle {
-                        radius: 12
-                        color: root.isOneToOne ?
-                            (oneToOneMouseAreaBtn.pressed ? "#4400f5d4" : (oneToOneMouseAreaBtn.containsMouse ? "#3300f5d4" : "#2200f5d4")) :
-                            (oneToOneMouseAreaBtn.pressed ? "#4a5560" : (oneToOneMouseAreaBtn.containsMouse ? "#3a4550" : "#cc121214"))
-                        border.color: root.isOneToOne ?
-                            "#cc00f5d4" :
-                            ((oneToOneMouseAreaBtn.containsMouse || oneToOneMouseAreaBtn.pressed) ? "#cc8898a6" : "#802a3540")
-                        border.width: 1
-                    }
-
-                    contentItem: Image {
-                        sourceSize: Qt.size(32, 32)
-                        fillMode: Image.PreserveAspectFit
-                        source: (root.isOneToOne || oneToOneMouseAreaBtn.containsMouse) ?
-                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='%2300f5d4' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='%2300f5d4' stroke='none'></circle></svg>" :
-                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='%23ffffff' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='%23ffffff' stroke='none'></circle></svg>"
-                    }
-
-                    MouseArea {
-                        id: oneToOneMouseAreaBtn
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onContainsMouseChanged: playerHoverArea.updateHoverState()
-                        onClicked: {
-                            root.isOneToOne = !root.isOneToOne;
-                        }
-                    }
-
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: oneToOneMouseAreaBtn.containsMouse
-                    ToolTip.text: root.isOneToOne ? qsTr("LNG_00155") : qsTr("LNG_00154")
-                }
-
-                Control {
-                    id: ptzBadge
-                    focusPolicy: Qt.NoFocus
-
-                    implicitWidth: 24
-                    implicitHeight: 24
-                    padding: 4
-                    visible: root.ptzAvailable
-
-                    background: Rectangle {
-                        radius: 12
-                        color: root.ptzMode ?
-                            (ptzMouseAreaBtn.pressed ? "#4400f5d4" : (ptzMouseAreaBtn.containsMouse ? "#3300f5d4" : "#2200f5d4")) :
-                            (ptzMouseAreaBtn.pressed ? "#4a5560" : (ptzMouseAreaBtn.containsMouse ? "#3a4550" : "#cc121214"))
-                        border.color: root.ptzMode ? "#cc00f5d4" :
-                            ((ptzMouseAreaBtn.containsMouse || ptzMouseAreaBtn.pressed) ? "#cc8898a6" : "#802a3540")
-                        border.width: 1
-                    }
-
-                    // Four-way arrows icon
-                    contentItem: Image {
-                        sourceSize: Qt.size(32, 32)
-                        fillMode: Image.PreserveAspectFit
-                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
-                                ((root.ptzMode || ptzMouseAreaBtn.containsMouse) ? "%2300f5d4" : "%23ffffff") +
-                                "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='5 9 2 12 5 15'></polyline><polyline points='9 5 12 2 15 5'></polyline><polyline points='15 19 12 22 9 19'></polyline><polyline points='19 9 22 12 19 15'></polyline><line x1='2' y1='12' x2='22' y2='12'></line><line x1='12' y1='2' x2='12' y2='22'></line></svg>"
-                    }
-
-                    MouseArea {
-                        id: ptzMouseAreaBtn
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onContainsMouseChanged: playerHoverArea.updateHoverState()
-                        onClicked: {
-                            root.requestViewportFocus();
-                            root.ptzStop();
-                            root.ptzMode = !root.ptzMode;
-                        }
-                    }
-
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: ptzMouseAreaBtn.containsMouse
-                    ToolTip.text: qsTr("LNG_00771")
-                }
-
-                Control {
-                    id: zoomBadge
-                    focusPolicy: Qt.NoFocus
-
-                    implicitWidth: 24
-                    implicitHeight: 24
-                    padding: 5
-                    visible: root.source !== ""
-
-                    background: Rectangle {
-                        radius: 12
-                        color: root.isZoomed ?
-                            (zoomMouseAreaBtn.pressed ? "#44ff3333" : (zoomMouseAreaBtn.containsMouse ? "#33ff3333" : "#22121214")) :
-                            (root.isZoomSelectionMode ?
-                                (zoomMouseAreaBtn.pressed ? "#4400f5d4" : (zoomMouseAreaBtn.containsMouse ? "#3300f5d4" : "#2200f5d4")) :
-                                (zoomMouseAreaBtn.pressed ? "#4a5560" : (zoomMouseAreaBtn.containsMouse ? "#3a4550" : "#cc121214"))
-                            )
-                        border.color: root.isZoomed ?
-                            (zoomMouseAreaBtn.containsMouse ? "#ccff3333" : "#80ff3333") :
-                            (root.isZoomSelectionMode ?
-                                "#cc00f5d4" :
-                                ((zoomMouseAreaBtn.containsMouse || zoomMouseAreaBtn.pressed) ? "#cc8898a6" : "#802a3540")
-                            )
-                        border.width: 1
-                    }
-
-                    contentItem: Image {
-                        sourceSize: Qt.size(32, 32)
-                        fillMode: Image.PreserveAspectFit
-                        source: root.isZoomed ?
-                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff3333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
-                            ((root.isZoomSelectionMode || zoomMouseAreaBtn.containsMouse) ?
-                                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
-                                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>"
-                            )
-                    }
-
-                    MouseArea {
-                        id: zoomMouseAreaBtn
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onContainsMouseChanged: playerHoverArea.updateHoverState()
-                        onClicked: {
-                            if (root.isZoomed) {
-                                // Reset zoom
-                                root.zoomX = 0;
-                                root.zoomY = 0;
-                                root.zoomWidth = 1;
-                                root.zoomHeight = 1;
-                                root.isZoomed = false;
-                                root.isZoomSelectionMode = false;
-                            } else {
-                                // Toggle selection mode
-                                root.isZoomSelectionMode = !root.isZoomSelectionMode;
+                            Connections {
+                                target: volumeSlider
+                                function onPressedChanged() { playerHoverArea.updateHoverState() }
                             }
                         }
-                    }
 
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: zoomMouseAreaBtn.containsMouse
-                    ToolTip.text: root.isZoomed ? qsTr("LNG_00153") : (root.isZoomSelectionMode ? qsTr("LNG_00190") : qsTr("LNG_00189"))
+                        Control {
+                            id: maxVolButton
+                            implicitWidth: 26
+                            implicitHeight: 26
+                            padding: 5
+                            focusPolicy: Qt.NoFocus
+
+                            background: Item {
+                                Rectangle {
+                                    anchors.fill: parent
+                                    anchors.margins: 1
+                                    radius: 4
+                                    color: maxVolMouseArea.pressed ? "#5500f5d4" : (maxVolMouseArea.containsMouse ? "#3800f5d4" : "transparent")
+                                    Behavior on color { ColorAnimation { duration: 110 } }
+                                }
+                            }
+
+                            contentItem: Image {
+                                sourceSize: Qt.size(32, 32)
+                                fillMode: Image.PreserveAspectFit
+                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><path d='M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07'></path></svg>"
+                            }
+
+                            MouseArea {
+                                id: maxVolMouseArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onContainsMouseChanged: playerHoverArea.updateHoverState()
+                                onClicked: {
+                                    if (root.layoutModel && root.index !== -1) {
+                                        var vItem = root.layoutModel.get(root.index);
+                                        if (vItem) vItem.volume = 1.0;
+                                    } else {
+                                        root.volume = 1.0;
+                                    }
+                                }
+                            }
+
+                            ToolTip.delay: Compact.toolTipDelay
+                            ToolTip.timeout: Compact.toolTipTimeout
+                            ToolTip.visible: maxVolMouseArea.containsMouse
+                            ToolTip.text: qsTr("LNG_00157")
+                        }
+                    }
+                }
+
+                Rectangle {
+                    id: actionBarContainer
+                    height: 28
+                    width: actionBarRow.implicitWidth + 2
+                    radius: 6
+                    color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBgColor) ? rootWindow.actionBarBgColor() : "#cc121214"
+                    border.color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBorderColor) ? rootWindow.actionBarBorderColor() : "#992a3540"
+                    border.width: 1
+                    visible: root.source !== ""
+
+                    Row {
+                        id: actionBarRow
+                        anchors.centerIn: parent
+                        spacing: 0
+                        height: 26
+
+                        Control {
+                            id: snapshotBadge
+                            focusPolicy: Qt.NoFocus
+
+                            property bool isSavingSnapshot: false
+
+                            Timer {
+                                id: snapshotBadgeTimer
+                                interval: 1000
+                                onTriggered: snapshotBadge.isSavingSnapshot = false
+                            }
+
+                            implicitWidth: 30
+                            implicitHeight: 26
+                            padding: 5
+                            visible: root.source !== ""
+
+                            background: Item {
+                                Rectangle {
+                                    anchors.fill: parent
+                                    anchors.margins: 1
+                                    radius: 4
+                                    color: (snapshotBadge.isSavingSnapshot || snapshotMouseAreaBtn.pressed) ? "#55ff7a00" :
+                                        (snapshotMouseAreaBtn.containsMouse ? "#38ff7a00" : "transparent")
+                                    Behavior on color { ColorAnimation { duration: 110 } }
+                                }
+                                Rectangle {
+                                    visible: snapshotBadge.isSavingSnapshot
+                                    anchors.left: parent.left
+                                    anchors.right: parent.right
+                                    anchors.bottom: parent.bottom
+                                    anchors.leftMargin: 5
+                                    anchors.rightMargin: 5
+                                    anchors.bottomMargin: 1
+                                    height: 2
+                                    radius: 1
+                                    color: "#ff7a00"
+                                }
+                            }
+
+                            contentItem: Image {
+                                sourceSize: Qt.size(32, 32)
+                                fillMode: Image.PreserveAspectFit
+                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
+                                    ((snapshotBadge.isSavingSnapshot || snapshotMouseAreaBtn.pressed) ? "%23ff7a00" :
+                                     (snapshotMouseAreaBtn.containsMouse ? "%23ff9f1c" : "%23e2e8f0")) +
+                                    "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'></path><circle cx='12' cy='13' r='4'></circle></svg>"
+                            }
+
+                            MouseArea {
+                                id: snapshotMouseAreaBtn
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onContainsMouseChanged: playerHoverArea.updateHoverState()
+                                onClicked: {
+                                    root.takeSnapshot(false);
+                                }
+                            }
+
+                            ToolTip.delay: Compact.toolTipDelay
+                            ToolTip.timeout: Compact.toolTipTimeout
+                            ToolTip.visible: snapshotMouseAreaBtn.containsMouse
+                            ToolTip.text: qsTr("LNG_00156")
+                        }
+
+                        Rectangle {
+                            width: 1
+                            height: 16
+                            anchors.verticalCenter: parent.verticalCenter
+                            color: "#408898a6"
+                            visible: playbackBadge.visible
+                        }
+
+                        Control {
+                            id: playbackBadge
+                            focusPolicy: Qt.NoFocus
+
+                            implicitWidth: 30
+                            implicitHeight: 26
+                            padding: 5
+                            visible: root.source !== "" && root.isHikvision
+                            onVisibleChanged: playerHoverArea.updateHoverState()
+
+                            background: Item {
+                                Rectangle {
+                                    anchors.fill: parent
+                                    anchors.margins: 1
+                                    radius: 4
+                                    color: playbackMouseAreaBtn.pressed ? "#5538bdf8" : (playbackMouseAreaBtn.containsMouse ? "#3838bdf8" : "transparent")
+                                    Behavior on color { ColorAnimation { duration: 110 } }
+                                }
+                            }
+
+                            contentItem: Image {
+                                sourceSize: Qt.size(32, 32)
+                                fillMode: Image.PreserveAspectFit
+                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
+                                    (playbackMouseAreaBtn.pressed ? "%237dd3fc" : (playbackMouseAreaBtn.containsMouse ? "%2338bdf8" : "%23e2e8f0")) +
+                                    "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='5 3 19 12 5 21 5 3'></polygon></svg>"
+                            }
+
+                            MouseArea {
+                                id: playbackMouseAreaBtn
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onContainsMouseChanged: playerHoverArea.updateHoverState()
+                                onClicked: {
+                                    var recInfo = {
+                                        "ip": root.recorderIp,
+                                        "port": root.sdkPort || root.recorderPort || 8000,
+                                        "sdkPort": root.sdkPort || root.recorderPort || 8000,
+                                        "httpPort": root.httpPort || 80,
+                                        "rtspPort": root.rtspPort || 554,
+                                        "username": root.username,
+                                        "password": root.password
+                                    };
+                                    var camName = root.cameraNameInfo || ("Camera " + root.channelId);
+
+                                    rootWindow.openPlaybackWindow(recInfo, root.channelId, camName);
+                                }
+                            }
+
+                            ToolTip.delay: Compact.toolTipDelay
+                            ToolTip.timeout: Compact.toolTipTimeout
+                            ToolTip.visible: playbackMouseAreaBtn.containsMouse
+                            ToolTip.text: qsTr("LNG_00193")
+                        }
+
+                        Rectangle {
+                            width: 1
+                            height: 16
+                            anchors.verticalCenter: parent.verticalCenter
+                            color: "#408898a6"
+                            visible: quickPlaybackToggleBadge.visible
+                        }
+
+                        Control {
+                            id: quickPlaybackToggleBadge
+                            focusPolicy: Qt.NoFocus
+
+                            implicitWidth: 30
+                            implicitHeight: 26
+                            padding: 5
+                            visible: root.source !== "" && root.isHikvision
+                            onVisibleChanged: playerHoverArea.updateHoverState()
+
+                            background: Item {
+                                Rectangle {
+                                    anchors.fill: parent
+                                    anchors.margins: 1
+                                    radius: 4
+                                    color: root.isQuickPlayback ?
+                                        ((quickPlaybackToggleMouseArea.pressed || quickPlaybackToggleMouseArea.containsMouse) ? "#5522c55e" : "#4022c55e") :
+                                        (quickPlaybackToggleMouseArea.pressed ? "#5522c55e" : (quickPlaybackToggleMouseArea.containsMouse ? "#3822c55e" : "transparent"))
+                                    Behavior on color { ColorAnimation { duration: 110 } }
+                                }
+                                Rectangle {
+                                    visible: root.isQuickPlayback
+                                    anchors.left: parent.left
+                                    anchors.right: parent.right
+                                    anchors.bottom: parent.bottom
+                                    anchors.leftMargin: 5
+                                    anchors.rightMargin: 5
+                                    anchors.bottomMargin: 1
+                                    height: 2
+                                    radius: 1
+                                    color: "#22c55e"
+                                }
+                            }
+
+                            contentItem: Image {
+                                sourceSize: Qt.size(32, 32)
+                                fillMode: Image.PreserveAspectFit
+                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
+                                    ((root.isQuickPlayback || quickPlaybackToggleMouseArea.containsMouse || quickPlaybackToggleMouseArea.pressed) ? "%234ade80" : "%23e2e8f0") +
+                                    "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 2v6h6'></path><path d='M3 13a9 9 0 1 0 3-7.7L3 8'></path></svg>"
+                            }
+
+                            MouseArea {
+                                id: quickPlaybackToggleMouseArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onContainsMouseChanged: playerHoverArea.updateHoverState()
+                                onClicked: {
+                                    root.isQuickPlayback = !root.isQuickPlayback;
+                                }
+                            }
+
+                            ToolTip.delay: Compact.toolTipDelay
+                            ToolTip.timeout: Compact.toolTipTimeout
+                            ToolTip.visible: quickPlaybackToggleMouseArea.containsMouse
+                            ToolTip.text: root.isQuickPlayback ? qsTr("LNG_00192") : qsTr("LNG_00191")
+                        }
+
+                        Rectangle {
+                            width: 1
+                            height: 16
+                            anchors.verticalCenter: parent.verticalCenter
+                            color: "#408898a6"
+                            visible: oneToOneBadge.visible
+                        }
+
+                        Control {
+                            id: oneToOneBadge
+                            focusPolicy: Qt.NoFocus
+
+                            implicitWidth: 30
+                            implicitHeight: 26
+                            padding: 5
+                            visible: root.source !== ""
+
+                            background: Item {
+                                Rectangle {
+                                    anchors.fill: parent
+                                    anchors.margins: 1
+                                    radius: 4
+                                    color: root.isOneToOne ?
+                                        ((oneToOneMouseAreaBtn.pressed || oneToOneMouseAreaBtn.containsMouse) ? "#55a855f7" : "#40a855f7") :
+                                        (oneToOneMouseAreaBtn.pressed ? "#55a855f7" : (oneToOneMouseAreaBtn.containsMouse ? "#38a855f7" : "transparent"))
+                                    Behavior on color { ColorAnimation { duration: 110 } }
+                                }
+                                Rectangle {
+                                    visible: root.isOneToOne
+                                    anchors.left: parent.left
+                                    anchors.right: parent.right
+                                    anchors.bottom: parent.bottom
+                                    anchors.leftMargin: 5
+                                    anchors.rightMargin: 5
+                                    anchors.bottomMargin: 1
+                                    height: 2
+                                    radius: 1
+                                    color: "#a855f7"
+                                }
+                            }
+
+                            contentItem: Image {
+                                sourceSize: Qt.size(32, 32)
+                                fillMode: Image.PreserveAspectFit
+                                source: (root.isOneToOne || oneToOneMouseAreaBtn.containsMouse || oneToOneMouseAreaBtn.pressed) ?
+                                    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c084fc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='%23c084fc' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='%23c084fc' stroke='none'></circle></svg>" :
+                                    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2e8f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='%23e2e8f0' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='%23e2e8f0' stroke='none'></circle></svg>"
+                            }
+
+                            MouseArea {
+                                id: oneToOneMouseAreaBtn
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onContainsMouseChanged: playerHoverArea.updateHoverState()
+                                onClicked: {
+                                    root.isOneToOne = !root.isOneToOne;
+                                }
+                            }
+
+                            ToolTip.delay: Compact.toolTipDelay
+                            ToolTip.timeout: Compact.toolTipTimeout
+                            ToolTip.visible: oneToOneMouseAreaBtn.containsMouse
+                            ToolTip.text: root.isOneToOne ? qsTr("LNG_00155") : qsTr("LNG_00154")
+                        }
+
+                        Rectangle {
+                            width: 1
+                            height: 16
+                            anchors.verticalCenter: parent.verticalCenter
+                            color: "#408898a6"
+                            visible: ptzBadge.visible
+                        }
+
+                        Control {
+                            id: ptzBadge
+                            focusPolicy: Qt.NoFocus
+
+                            implicitWidth: 30
+                            implicitHeight: 26
+                            padding: 4
+                            visible: root.ptzAvailable
+
+                            background: Item {
+                                Rectangle {
+                                    anchors.fill: parent
+                                    anchors.margins: 1
+                                    radius: 4
+                                    color: root.ptzMode ?
+                                        ((ptzMouseAreaBtn.pressed || ptzMouseAreaBtn.containsMouse) ? "#5500f5d4" : "#4000f5d4") :
+                                        (ptzMouseAreaBtn.pressed ? "#5500f5d4" : (ptzMouseAreaBtn.containsMouse ? "#3800f5d4" : "transparent"))
+                                    Behavior on color { ColorAnimation { duration: 110 } }
+                                }
+                                Rectangle {
+                                    visible: root.ptzMode
+                                    anchors.left: parent.left
+                                    anchors.right: parent.right
+                                    anchors.bottom: parent.bottom
+                                    anchors.leftMargin: 5
+                                    anchors.rightMargin: 5
+                                    anchors.bottomMargin: 1
+                                    height: 2
+                                    radius: 1
+                                    color: "#00f5d4"
+                                }
+                            }
+
+                            // Four-way arrows icon
+                            contentItem: Image {
+                                sourceSize: Qt.size(32, 32)
+                                fillMode: Image.PreserveAspectFit
+                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
+                                        ((root.ptzMode || ptzMouseAreaBtn.containsMouse || ptzMouseAreaBtn.pressed) ? "%2300f5d4" : "%23e2e8f0") +
+                                        "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='5 9 2 12 5 15'></polyline><polyline points='9 5 12 2 15 5'></polyline><polyline points='15 19 12 22 9 19'></polyline><polyline points='19 9 22 12 19 15'></polyline><line x1='2' y1='12' x2='22' y2='12'></line><line x1='12' y1='2' x2='12' y2='22'></line></svg>"
+                            }
+
+                            MouseArea {
+                                id: ptzMouseAreaBtn
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onContainsMouseChanged: playerHoverArea.updateHoverState()
+                                onClicked: {
+                                    root.requestViewportFocus();
+                                    root.ptzStop();
+                                    root.ptzMode = !root.ptzMode;
+                                }
+                            }
+
+                            ToolTip.delay: Compact.toolTipDelay
+                            ToolTip.timeout: Compact.toolTipTimeout
+                            ToolTip.visible: ptzMouseAreaBtn.containsMouse
+                            ToolTip.text: qsTr("LNG_00771")
+                        }
+
+                        Rectangle {
+                            width: 1
+                            height: 16
+                            anchors.verticalCenter: parent.verticalCenter
+                            color: "#408898a6"
+                            visible: zoomBadge.visible
+                        }
+
+                        Control {
+                            id: zoomBadge
+                            focusPolicy: Qt.NoFocus
+
+                            implicitWidth: 30
+                            implicitHeight: 26
+                            padding: 5
+                            visible: root.source !== ""
+
+                            background: Item {
+                                Rectangle {
+                                    anchors.fill: parent
+                                    anchors.margins: 1
+                                    radius: 4
+                                    color: root.isZoomed ?
+                                        (zoomMouseAreaBtn.pressed ? "#70ef4444" : (zoomMouseAreaBtn.containsMouse ? "#55ef4444" : "#38ef4444")) :
+                                        (root.isZoomSelectionMode ?
+                                            ((zoomMouseAreaBtn.pressed || zoomMouseAreaBtn.containsMouse) ? "#5500f5d4" : "#4000f5d4") :
+                                            (zoomMouseAreaBtn.pressed ? "#5500f5d4" : (zoomMouseAreaBtn.containsMouse ? "#3800f5d4" : "transparent"))
+                                        )
+                                    Behavior on color { ColorAnimation { duration: 110 } }
+                                }
+                                Rectangle {
+                                    visible: root.isZoomed || root.isZoomSelectionMode
+                                    anchors.left: parent.left
+                                    anchors.right: parent.right
+                                    anchors.bottom: parent.bottom
+                                    anchors.leftMargin: 5
+                                    anchors.rightMargin: 5
+                                    anchors.bottomMargin: 1
+                                    height: 2
+                                    radius: 1
+                                    color: root.isZoomed ? "#ef4444" : "#00f5d4"
+                                }
+                            }
+
+                            contentItem: Image {
+                                sourceSize: Qt.size(32, 32)
+                                fillMode: Image.PreserveAspectFit
+                                source: root.isZoomed ?
+                                    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4d4d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
+                                    ((root.isZoomSelectionMode || zoomMouseAreaBtn.containsMouse || zoomMouseAreaBtn.pressed) ?
+                                        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
+                                        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2e8f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>"
+                                    )
+                            }
+
+                            MouseArea {
+                                id: zoomMouseAreaBtn
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onContainsMouseChanged: playerHoverArea.updateHoverState()
+                                onClicked: {
+                                    if (root.isZoomed) {
+                                        // Reset zoom
+                                        root.zoomX = 0;
+                                        root.zoomY = 0;
+                                        root.zoomWidth = 1;
+                                        root.zoomHeight = 1;
+                                        root.isZoomed = false;
+                                        root.isZoomSelectionMode = false;
+                                    } else {
+                                        // Toggle selection mode
+                                        root.isZoomSelectionMode = !root.isZoomSelectionMode;
+                                    }
+                                }
+                            }
+
+                            ToolTip.delay: Compact.toolTipDelay
+                            ToolTip.timeout: Compact.toolTipTimeout
+                            ToolTip.visible: zoomMouseAreaBtn.containsMouse
+                            ToolTip.text: root.isZoomed ? qsTr("LNG_00153") : (root.isZoomSelectionMode ? qsTr("LNG_00190") : qsTr("LNG_00189"))
+                        }
+                    }
                 }
             }
         }
@@ -3063,7 +3492,12 @@ FocusScope {
     function reload() {
         if (activeStreamUrl !== "" && !root.isQuickPlayback && !root.pausedForArchive) {
             console.log("[Player] Manual reload triggered for: " + activeCameraId);
+            seamlessSwitchTimer.stop();
+            var inactivePlayer = activePlayerIndex === 1 ? qmlAvPlayer2 : qmlAvPlayer1;
+            inactivePlayer.source = "";
+            inactivePlayer.isSubStreamOfPlayer = false;
             var activePlayer = activePlayerIndex === 1 ? qmlAvPlayer1 : qmlAvPlayer2;
+            activePlayer.hwAccelPriority = root.isFullScreen;
             activePlayer.source = "";
             activePlayer.source = activeStreamUrl;
             activePlayer.play();
@@ -3072,6 +3506,7 @@ FocusScope {
 //    function pause() { mediaPlayer.pause(); }
 //    function seek(position) { mediaPlayer.seek(position); }
     function stop() {
+        hwSwitchTimer.stop();
         staggerStartTimer.stop();
         staggerStartTimer.pendingUrl = "";
         autoReconnectTimer.stop();

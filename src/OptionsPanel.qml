@@ -46,6 +46,9 @@ FocusScope {
         resetPathChangesCheckbox();
         if (visible) {
             refreshViewportFillOverridesCount();
+            if (typeof remotePageCol !== "undefined" && remotePageCol) {
+                remotePageCol.syncRemoteForm();
+            }
         }
     }
 
@@ -55,6 +58,21 @@ FocusScope {
         }
         if (typeof activateMediaChangesCheckbox !== "undefined" && activateMediaChangesCheckbox) {
             activateMediaChangesCheckbox.checked = false;
+        }
+        if (typeof unlockUpdateChannelCheckbox !== "undefined" && unlockUpdateChannelCheckbox) {
+            unlockUpdateChannelCheckbox.checked = false;
+        }
+    }
+
+    function syncRemoteSettingsForm() {
+        if (typeof remotePageCol !== "undefined" && remotePageCol) {
+            remotePageCol.syncRemoteForm();
+        }
+    }
+
+    function commitPendingRemoteAcl() {
+        if (typeof remotePageCol !== "undefined" && remotePageCol) {
+            remotePageCol.commitAclIfValid(false);
         }
     }
 
@@ -109,691 +127,703 @@ FocusScope {
 
     property var changelogData: [
         {
+            version: "v3.3.0",
+            date: "25.12.2026",
+            changes: [
+                QT_TR_NOOP("LNG_01000"),
+                QT_TR_NOOP("LNG_01001"),
+                QT_TR_NOOP("LNG_01002"),
+                QT_TR_NOOP("LNG_01003"),
+                QT_TR_NOOP("LNG_01004"),
+                QT_TR_NOOP("LNG_01005")
+            ]
+        },
+        {
             version: "v3.2.0",
             date: "21.12.2026",
             changes: [
-                qsTr("LNG_00831"),
-                qsTr("LNG_00832"),
-                qsTr("LNG_00833"),
-                qsTr("LNG_00834"),
-                qsTr("LNG_00835"),
-                qsTr("LNG_00836")
+                QT_TR_NOOP("LNG_00831"),
+                QT_TR_NOOP("LNG_00832"),
+                QT_TR_NOOP("LNG_00833"),
+                QT_TR_NOOP("LNG_00834"),
+                QT_TR_NOOP("LNG_00835"),
+                QT_TR_NOOP("LNG_00836")
             ]
         },
         {
             version: "v3.1.1",
             date: "19.12.2026",
             changes: [
-                qsTr("LNG_00781")
+                QT_TR_NOOP("LNG_00781")
             ]
         },
         {
             version: "v3.1.0",
             date: "15.12.2026",
             changes: [
-                qsTr("LNG_00777"),
-                qsTr("LNG_00778"),
-                qsTr("LNG_00779"),
-                qsTr("LNG_00780")
+                QT_TR_NOOP("LNG_00777"),
+                QT_TR_NOOP("LNG_00778"),
+                QT_TR_NOOP("LNG_00779"),
+                QT_TR_NOOP("LNG_00780")
             ]
         },
         {
             version: "v3.0.4",
             date: "10.12.2026",
             changes: [
-                qsTr("LNG_00768"),
-                qsTr("LNG_00769"),
-                qsTr("LNG_00770")
+                QT_TR_NOOP("LNG_00768"),
+                QT_TR_NOOP("LNG_00769"),
+                QT_TR_NOOP("LNG_00770")
             ]
         },
         {
             version: "v3.0.3",
             date: "10.12.2026",
             changes: [
-                qsTr("LNG_00755"),
-                qsTr("LNG_00756"),
-                qsTr("LNG_00757"),
-                qsTr("LNG_00758"),
-                qsTr("LNG_00759")
+                QT_TR_NOOP("LNG_00755"),
+                QT_TR_NOOP("LNG_00756"),
+                QT_TR_NOOP("LNG_00757"),
+                QT_TR_NOOP("LNG_00758"),
+                QT_TR_NOOP("LNG_00759")
             ]
         },
         {
             version: "v3.0.2",
             date: "09.12.2026",
             changes: [
-                qsTr("LNG_00749"),
-                qsTr("LNG_00750"),
-                qsTr("LNG_00747"),
-                qsTr("LNG_00748")
+                QT_TR_NOOP("LNG_00749"),
+                QT_TR_NOOP("LNG_00750"),
+                QT_TR_NOOP("LNG_00747"),
+                QT_TR_NOOP("LNG_00748")
             ]
         },
         {
             version: "v3.0.0",
             date: "08.12.2026",
             changes: [
-                qsTr("LNG_00740"),
-                qsTr("LNG_00741"),
-                qsTr("LNG_00742"),
-                qsTr("LNG_00743"),
-                qsTr("LNG_00744"),
-                qsTr("LNG_00745"),
-                qsTr("LNG_00746")
+                QT_TR_NOOP("LNG_00740"),
+                QT_TR_NOOP("LNG_00741"),
+                QT_TR_NOOP("LNG_00742"),
+                QT_TR_NOOP("LNG_00743"),
+                QT_TR_NOOP("LNG_00744"),
+                QT_TR_NOOP("LNG_00745"),
+                QT_TR_NOOP("LNG_00746")
             ]
         },
         {
             version: "v2.9.0",
             date: "05.12.2026",
             changes: [
-                qsTr("LNG_00721"),
-                qsTr("LNG_00722"),
-                qsTr("LNG_00723"),
-                qsTr("LNG_00724"),
-                qsTr("LNG_00726")
+                QT_TR_NOOP("LNG_00721"),
+                QT_TR_NOOP("LNG_00722"),
+                QT_TR_NOOP("LNG_00723"),
+                QT_TR_NOOP("LNG_00724"),
+                QT_TR_NOOP("LNG_00726")
             ]
         },
         {
             version: "v2.8.7",
             date: "04.12.2026",
             changes: [
-                qsTr("LNG_00720")
+                QT_TR_NOOP("LNG_00720")
             ]
         },
         {
             version: "v2.8.6",
             date: "03.12.2026",
             changes: [
-                qsTr("LNG_00717"),
-                qsTr("LNG_00718"),
-                qsTr("LNG_00719")
+                QT_TR_NOOP("LNG_00717"),
+                QT_TR_NOOP("LNG_00718"),
+                QT_TR_NOOP("LNG_00719")
             ]
         },
         {
             version: "v2.8.5",
             date: "27.11.2026",
             changes: [
-                qsTr("LNG_00712"),
-                qsTr("LNG_00713"),
-                qsTr("LNG_00714"),
-                qsTr("LNG_00715"),
-                qsTr("LNG_00716")
+                QT_TR_NOOP("LNG_00712"),
+                QT_TR_NOOP("LNG_00713"),
+                QT_TR_NOOP("LNG_00714"),
+                QT_TR_NOOP("LNG_00715"),
+                QT_TR_NOOP("LNG_00716")
             ]
         },
         {
             version: "v2.8.4",
             date: "26.11.2026",
             changes: [
-                qsTr("LNG_00687"),
-                qsTr("LNG_00688"),
-                qsTr("LNG_00689"),
-                qsTr("LNG_00690"),
-                qsTr("LNG_00691"),
-                qsTr("LNG_00692"),
-                qsTr("LNG_00693"),
-                qsTr("LNG_00694")
+                QT_TR_NOOP("LNG_00687"),
+                QT_TR_NOOP("LNG_00688"),
+                QT_TR_NOOP("LNG_00689"),
+                QT_TR_NOOP("LNG_00690"),
+                QT_TR_NOOP("LNG_00691"),
+                QT_TR_NOOP("LNG_00692"),
+                QT_TR_NOOP("LNG_00693"),
+                QT_TR_NOOP("LNG_00694")
             ]
         },
         {
             version: "v2.8.3",
             date: "25.11.2026",
             changes: [
-                qsTr("LNG_00685"),
-                qsTr("LNG_00686")
+                QT_TR_NOOP("LNG_00685"),
+                QT_TR_NOOP("LNG_00686")
             ]
         },
         {
             version: "v2.8.2",
             date: "24.11.2026",
             changes: [
-                qsTr("LNG_00684")
+                QT_TR_NOOP("LNG_00684")
             ]
         },
         {
             version: "v2.8.1",
             date: "24.11.2026",
             changes: [
-                qsTr("LNG_00679"),
-                qsTr("LNG_00680"),
-                qsTr("LNG_00681"),
-                qsTr("LNG_00682"),
-                qsTr("LNG_00683")
+                QT_TR_NOOP("LNG_00679"),
+                QT_TR_NOOP("LNG_00680"),
+                QT_TR_NOOP("LNG_00681"),
+                QT_TR_NOOP("LNG_00682"),
+                QT_TR_NOOP("LNG_00683")
             ]
         },
         {
             version: "v2.8.0",
             date: "23.11.2026",
             changes: [
-                qsTr("LNG_00666"),
-                qsTr("LNG_00667"),
-                qsTr("LNG_00668"),
-                qsTr("LNG_00669")
+                QT_TR_NOOP("LNG_00666"),
+                QT_TR_NOOP("LNG_00667"),
+                QT_TR_NOOP("LNG_00668"),
+                QT_TR_NOOP("LNG_00669")
             ]
         },
         {
             version: "v2.7.14",
             date: "22.11.2026",
             changes: [
-                qsTr("LNG_00652")
+                QT_TR_NOOP("LNG_00652")
             ]
         },
         {
             version: "v2.7.13",
             date: "22.11.2026",
             changes: [
-                qsTr("LNG_00651")
+                QT_TR_NOOP("LNG_00651")
             ]
         },
         {
             version: "v2.7.12",
             date: "19.11.2026",
             changes: [
-                qsTr("LNG_00650")
+                QT_TR_NOOP("LNG_00650")
             ]
         },
         {
             version: "v2.7.11",
             date: "18.11.2026",
             changes: [
-                qsTr("LNG_00649")
+                QT_TR_NOOP("LNG_00649")
             ]
         },
         {
             version: "v2.7.10",
             date: "18.11.2026",
             changes: [
-                qsTr("LNG_00641")
+                QT_TR_NOOP("LNG_00641")
             ]
         },
         {
             version: "v2.7.9",
             date: "17.11.2026",
             changes: [
-                qsTr("LNG_00635"),
-                qsTr("LNG_00636"),
-                qsTr("LNG_00637"),
-                qsTr("LNG_00638")
+                QT_TR_NOOP("LNG_00635"),
+                QT_TR_NOOP("LNG_00636"),
+                QT_TR_NOOP("LNG_00637"),
+                QT_TR_NOOP("LNG_00638")
             ]
         },
         {
             version: "v2.7.8-3",
             date: "16.11.2026",
             changes: [
-                qsTr("LNG_00599")
+                QT_TR_NOOP("LNG_00599")
             ]
         },
         {
             version: "v2.7.8-2",
             date: "16.11.2026",
             changes: [
-                qsTr("LNG_00598")
+                QT_TR_NOOP("LNG_00598")
             ]
         },
         {
             version: "v2.7.8",
             date: "16.11.2026",
             changes: [
-                qsTr("LNG_00595"),
-                qsTr("LNG_00596"),
-                qsTr("LNG_00597")
+                QT_TR_NOOP("LNG_00595"),
+                QT_TR_NOOP("LNG_00596"),
+                QT_TR_NOOP("LNG_00597")
             ]
         },
         {
             version: "v2.7.7",
             date: "16.11.2026",
             changes: [
-                qsTr("LNG_00585"),
-                qsTr("LNG_00586")
+                QT_TR_NOOP("LNG_00585"),
+                QT_TR_NOOP("LNG_00586")
             ]
         },
         {
             version: "v2.7.6",
             date: "13.11.2026",
             changes: [
-                qsTr("LNG_00582"),
-                qsTr("LNG_00583")
+                QT_TR_NOOP("LNG_00582"),
+                QT_TR_NOOP("LNG_00583")
             ]
         },
         {
             version: "v2.7.5",
             date: "29.10.2026",
             changes: [
-                qsTr("LNG_00568")
+                QT_TR_NOOP("LNG_00568")
             ]
         },
         {
             version: "v2.7.4",
             date: "29.10.2026",
             changes: [
-                qsTr("LNG_00565"),
-                qsTr("LNG_00566"),
-                qsTr("LNG_00567")
+                QT_TR_NOOP("LNG_00565"),
+                QT_TR_NOOP("LNG_00566"),
+                QT_TR_NOOP("LNG_00567")
             ]
         },
         {
             version: "v2.7.3",
             date: "28.10.2026",
             changes: [
-                qsTr("LNG_00564")
+                QT_TR_NOOP("LNG_00564")
             ]
         },
         {
             version: "v2.7.2",
             date: "27.10.2026",
             changes: [
-                qsTr("LNG_00547"),
-                qsTr("LNG_00548"),
-                qsTr("LNG_00550")
+                QT_TR_NOOP("LNG_00547"),
+                QT_TR_NOOP("LNG_00548"),
+                QT_TR_NOOP("LNG_00550")
             ]
         },
         {
             version: "v2.7.1-rc5",
             date: "27.08.2026",
             changes: [
-                qsTr("LNG_00544"),
-                qsTr("LNG_00545")
+                QT_TR_NOOP("LNG_00544"),
+                QT_TR_NOOP("LNG_00545")
             ]
         },
         {
             version: "v2.7.1-rc4",
             date: "07.08.2026",
             changes: [
-                qsTr("LNG_00542")
+                QT_TR_NOOP("LNG_00542")
             ]
         },
         {
             version: "v2.7.1-rc3",
             date: "07.08.2026",
             changes: [
-                qsTr("LNG_00540"),
-                qsTr("LNG_00541")
+                QT_TR_NOOP("LNG_00540"),
+                QT_TR_NOOP("LNG_00541")
             ]
         },
         {
             version: "v2.7.1-rc2",
             date: "07.08.2026",
             changes: [
-                qsTr("LNG_00543")
+                QT_TR_NOOP("LNG_00543")
             ]
         },
         {
             version: "v2.7.1-rc1",
             date: "04.08.2026",
             changes: [
-                qsTr("LNG_00538"),
-                qsTr("LNG_00539")
+                QT_TR_NOOP("LNG_00538"),
+                QT_TR_NOOP("LNG_00539")
             ]
         },
         {
             version: "v2.7.0",
             date: "27.07.2026",
             changes: [
-                qsTr("LNG_00535"),
-                qsTr("LNG_00536"),
-                qsTr("LNG_00537")
+                QT_TR_NOOP("LNG_00535"),
+                QT_TR_NOOP("LNG_00536"),
+                QT_TR_NOOP("LNG_00537")
             ]
         },
         {
             version: "v2.6.3",
             date: "08.07.2026",
             changes: [
-                qsTr("LNG_00546")
+                QT_TR_NOOP("LNG_00546")
             ]
         },
         {
             version: "v2.6.2",
             date: "08.07.2026",
             changes: [
-                qsTr("LNG_00527"),
-                qsTr("LNG_00528"),
-                qsTr("LNG_00531")
+                QT_TR_NOOP("LNG_00527"),
+                QT_TR_NOOP("LNG_00528"),
+                QT_TR_NOOP("LNG_00531")
             ]
         },
         {
             version: "v2.6.1",
             date: "07.07.2026",
             changes: [
-                qsTr("LNG_00529"),
-                qsTr("LNG_00530")
+                QT_TR_NOOP("LNG_00529"),
+                QT_TR_NOOP("LNG_00530")
             ]
         },
         {
             version: "v2.6.0",
             date: "03.07.2026",
             changes: [
-                qsTr("LNG_00517"),
-                qsTr("LNG_00518")
+                QT_TR_NOOP("LNG_00517"),
+                QT_TR_NOOP("LNG_00518")
             ]
         },
         {
             version: "v2.5.0",
             date: "03.07.2026",
             changes: [
-                qsTr("LNG_00519"),
-                qsTr("LNG_00520"),
-                qsTr("LNG_00521"),
-                qsTr("LNG_00522"),
-                qsTr("LNG_00523"),
-                qsTr("LNG_00524"),
-                qsTr("LNG_00525"),
-                qsTr("LNG_00526")
+                QT_TR_NOOP("LNG_00519"),
+                QT_TR_NOOP("LNG_00520"),
+                QT_TR_NOOP("LNG_00521"),
+                QT_TR_NOOP("LNG_00522"),
+                QT_TR_NOOP("LNG_00523"),
+                QT_TR_NOOP("LNG_00524"),
+                QT_TR_NOOP("LNG_00525"),
+                QT_TR_NOOP("LNG_00526")
             ]
         },
         {
             version: "v2.4.6",
             date: "02.07.2026",
             changes: [
-                qsTr("LNG_00452"),
-                qsTr("LNG_00451")
+                QT_TR_NOOP("LNG_00452"),
+                QT_TR_NOOP("LNG_00451")
             ]
         },
         {
             version: "v2.4.5",
             date: "02.07.2026",
             changes: [
-                qsTr("LNG_00450"),
-                qsTr("LNG_00449"),
-                qsTr("LNG_00448"),
-                qsTr("LNG_00447"),
-                qsTr("LNG_00446")
+                QT_TR_NOOP("LNG_00450"),
+                QT_TR_NOOP("LNG_00449"),
+                QT_TR_NOOP("LNG_00448"),
+                QT_TR_NOOP("LNG_00447"),
+                QT_TR_NOOP("LNG_00446")
             ]
         },
         {
             version: "v2.4.4",
             date: "02.07.2026",
             changes: [
-                qsTr("LNG_00445")
+                QT_TR_NOOP("LNG_00445")
             ]
         },
         {
             version: "v2.4.3",
             date: "01.07.2026",
             changes: [
-                qsTr("LNG_00444"),
-                qsTr("LNG_00443")
+                QT_TR_NOOP("LNG_00444"),
+                QT_TR_NOOP("LNG_00443")
             ]
         },
         {
             version: "v2.4.2",
             date: "01.07.2026",
             changes: [
-                qsTr("LNG_00442"),
-                qsTr("LNG_00441")
+                QT_TR_NOOP("LNG_00442"),
+                QT_TR_NOOP("LNG_00441")
             ]
         },
         {
             version: "v2.4.1",
             date: "01.07.2026",
             changes: [
-                qsTr("LNG_00440"),
-                qsTr("LNG_00439"),
-                qsTr("LNG_00438"),
-                qsTr("LNG_00437")
+                QT_TR_NOOP("LNG_00440"),
+                QT_TR_NOOP("LNG_00439"),
+                QT_TR_NOOP("LNG_00438"),
+                QT_TR_NOOP("LNG_00437")
             ]
         },
         {
             version: "v2.4.0",
             date: "30.06.2026",
             changes: [
-                qsTr("LNG_00436")
+                QT_TR_NOOP("LNG_00436")
             ]
         },
         {
             version: "v2.3.0",
             date: "30.06.2026",
             changes: [
-                qsTr("LNG_00435"),
-                qsTr("LNG_00434"),
-                qsTr("LNG_00433"),
-                qsTr("LNG_00432"),
-                qsTr("LNG_00431"),
-                qsTr("LNG_00430"),
-                qsTr("LNG_00429")
+                QT_TR_NOOP("LNG_00435"),
+                QT_TR_NOOP("LNG_00434"),
+                QT_TR_NOOP("LNG_00433"),
+                QT_TR_NOOP("LNG_00432"),
+                QT_TR_NOOP("LNG_00431"),
+                QT_TR_NOOP("LNG_00430"),
+                QT_TR_NOOP("LNG_00429")
             ]
         },
         {
             version: "v2.2.8-2",
             date: "29.06.2026",
             changes: [
-                qsTr("LNG_00428"),
-                qsTr("LNG_00427")
+                QT_TR_NOOP("LNG_00428"),
+                QT_TR_NOOP("LNG_00427")
             ]
         },
         {
             version: "v2.2.8-1",
             date: "29.06.2026",
             changes: [
-                qsTr("LNG_00426"),
-                qsTr("LNG_00425"),
-                qsTr("LNG_00424"),
-                qsTr("LNG_00423"),
-                qsTr("LNG_00422"),
-                qsTr("LNG_00421"),
-                qsTr("LNG_00420"),
-                qsTr("LNG_00419")
+                QT_TR_NOOP("LNG_00426"),
+                QT_TR_NOOP("LNG_00425"),
+                QT_TR_NOOP("LNG_00424"),
+                QT_TR_NOOP("LNG_00423"),
+                QT_TR_NOOP("LNG_00422"),
+                QT_TR_NOOP("LNG_00421"),
+                QT_TR_NOOP("LNG_00420"),
+                QT_TR_NOOP("LNG_00419")
             ]
         },
         {
             version: "v2.2.7-5",
             date: "29.06.2026",
             changes: [
-                qsTr("LNG_00418")
+                QT_TR_NOOP("LNG_00418")
             ]
         },
         {
             version: "v2.2.7-4",
             date: "29.06.2026",
             changes: [
-                qsTr("LNG_00417")
+                QT_TR_NOOP("LNG_00417")
             ]
         },
         {
             version: "v2.2.7-3",
             date: "29.06.2026",
             changes: [
-                qsTr("LNG_00416"),
-                qsTr("LNG_00415"),
-                qsTr("LNG_00414"),
-                qsTr("LNG_00413"),
-                qsTr("LNG_00412"),
-                qsTr("LNG_00411"),
-                qsTr("LNG_00410"),
-                qsTr("LNG_00409"),
-                qsTr("LNG_00408"),
-                qsTr("LNG_00407")
+                QT_TR_NOOP("LNG_00416"),
+                QT_TR_NOOP("LNG_00415"),
+                QT_TR_NOOP("LNG_00414"),
+                QT_TR_NOOP("LNG_00413"),
+                QT_TR_NOOP("LNG_00412"),
+                QT_TR_NOOP("LNG_00411"),
+                QT_TR_NOOP("LNG_00410"),
+                QT_TR_NOOP("LNG_00409"),
+                QT_TR_NOOP("LNG_00408"),
+                QT_TR_NOOP("LNG_00407")
             ]
         },
         {
             version: "v2.2.6-3",
             date: "27.06.2026",
             changes: [
-                qsTr("LNG_00406"),
-                qsTr("LNG_00405"),
-                qsTr("LNG_00404"),
-                qsTr("LNG_00403"),
-                qsTr("LNG_00402"),
-                qsTr("LNG_00401"),
-                qsTr("LNG_00400"),
-                qsTr("LNG_00399"),
-                qsTr("LNG_00398"),
-                qsTr("LNG_00397"),
-                qsTr("LNG_00396"),
-                qsTr("LNG_00395")
+                QT_TR_NOOP("LNG_00406"),
+                QT_TR_NOOP("LNG_00405"),
+                QT_TR_NOOP("LNG_00404"),
+                QT_TR_NOOP("LNG_00403"),
+                QT_TR_NOOP("LNG_00402"),
+                QT_TR_NOOP("LNG_00401"),
+                QT_TR_NOOP("LNG_00400"),
+                QT_TR_NOOP("LNG_00399"),
+                QT_TR_NOOP("LNG_00398"),
+                QT_TR_NOOP("LNG_00397"),
+                QT_TR_NOOP("LNG_00396"),
+                QT_TR_NOOP("LNG_00395")
             ]
         },
         {
             version: "v2.2.5",
             date: "25.06.2026",
             changes: [
-                qsTr("LNG_00394"),
-                qsTr("LNG_00393"),
-                qsTr("LNG_00392"),
-                qsTr("LNG_00391"),
-                qsTr("LNG_00390"),
-                qsTr("LNG_00389"),
-                qsTr("LNG_00388"),
-                qsTr("LNG_00387"),
-                qsTr("LNG_00386")
+                QT_TR_NOOP("LNG_00394"),
+                QT_TR_NOOP("LNG_00393"),
+                QT_TR_NOOP("LNG_00392"),
+                QT_TR_NOOP("LNG_00391"),
+                QT_TR_NOOP("LNG_00390"),
+                QT_TR_NOOP("LNG_00389"),
+                QT_TR_NOOP("LNG_00388"),
+                QT_TR_NOOP("LNG_00387"),
+                QT_TR_NOOP("LNG_00386")
             ]
         },
         {
             version: "v2.2.0",
             date: "24.06.2026",
             changes: [
-                qsTr("LNG_00385"),
-                qsTr("LNG_00384"),
-                qsTr("LNG_00383"),
-                qsTr("LNG_00382"),
-                qsTr("LNG_00381")
+                QT_TR_NOOP("LNG_00385"),
+                QT_TR_NOOP("LNG_00384"),
+                QT_TR_NOOP("LNG_00383"),
+                QT_TR_NOOP("LNG_00382"),
+                QT_TR_NOOP("LNG_00381")
             ]
         },
         {
             version: "v2.1.9",
             date: "23.06.2026",
             changes: [
-                qsTr("LNG_00380"),
-                qsTr("LNG_00379"),
-                qsTr("LNG_00378"),
-                qsTr("LNG_00377"),
-                qsTr("LNG_00376"),
-                qsTr("LNG_00375"),
-                qsTr("LNG_00374"),
-                qsTr("LNG_00373"),
-                qsTr("LNG_00372")
+                QT_TR_NOOP("LNG_00380"),
+                QT_TR_NOOP("LNG_00379"),
+                QT_TR_NOOP("LNG_00378"),
+                QT_TR_NOOP("LNG_00377"),
+                QT_TR_NOOP("LNG_00376"),
+                QT_TR_NOOP("LNG_00375"),
+                QT_TR_NOOP("LNG_00374"),
+                QT_TR_NOOP("LNG_00373"),
+                QT_TR_NOOP("LNG_00372")
             ]
         },
         {
             version: "v2.1.8",
             date: "23.06.2026",
             changes: [
-                qsTr("LNG_00371"),
-                qsTr("LNG_00370"),
-                qsTr("LNG_00369")
+                QT_TR_NOOP("LNG_00371"),
+                QT_TR_NOOP("LNG_00370"),
+                QT_TR_NOOP("LNG_00369")
             ]
         },
         {
             version: "v2.1.7",
             date: "23.06.2026",
             changes: [
-                qsTr("LNG_00368")
+                QT_TR_NOOP("LNG_00368")
             ]
         },
         {
             version: "v2.1.6",
             date: "23.06.2026",
             changes: [
-                qsTr("LNG_00367")
+                QT_TR_NOOP("LNG_00367")
             ]
         },
         {
             version: "v2.1.5",
             date: "23.06.2026",
             changes: [
-                qsTr("LNG_00366"),
-                qsTr("LNG_00365"),
-                qsTr("LNG_00364")
+                QT_TR_NOOP("LNG_00366"),
+                QT_TR_NOOP("LNG_00365"),
+                QT_TR_NOOP("LNG_00364")
             ]
         },
         {
             version: "v2.1.4",
             date: "23.06.2026",
             changes: [
-                qsTr("LNG_00363"),
-                qsTr("LNG_00362"),
-                qsTr("LNG_00361"),
-                qsTr("LNG_00360")
+                QT_TR_NOOP("LNG_00363"),
+                QT_TR_NOOP("LNG_00362"),
+                QT_TR_NOOP("LNG_00361"),
+                QT_TR_NOOP("LNG_00360")
             ]
         },
         {
             version: "v2.1.3",
             date: "22.06.2026",
             changes: [
-                qsTr("LNG_00359"),
-                qsTr("LNG_00358"),
-                qsTr("LNG_00357")
+                QT_TR_NOOP("LNG_00359"),
+                QT_TR_NOOP("LNG_00358"),
+                QT_TR_NOOP("LNG_00357")
             ]
         },
         {
             version: "v2.1.2",
             date: "19.06.2026",
             changes: [
-                qsTr("LNG_00356")
+                QT_TR_NOOP("LNG_00356")
             ]
         },
         {
             version: "v2.1.1",
             date: "19.06.2026",
             changes: [
-                qsTr("LNG_00355"),
-                qsTr("LNG_00354"),
-                qsTr("LNG_00353")
+                QT_TR_NOOP("LNG_00355"),
+                QT_TR_NOOP("LNG_00354"),
+                QT_TR_NOOP("LNG_00353")
             ]
         },
         {
             version: "v2.1.0",
             date: "19.06.2026",
             changes: [
-                qsTr("LNG_00352"),
-                qsTr("LNG_00351"),
-                qsTr("LNG_00350"),
-                qsTr("LNG_00349"),
-                qsTr("LNG_00348"),
-                qsTr("LNG_00347"),
-                qsTr("LNG_00346"),
-                qsTr("LNG_00345"),
-                qsTr("LNG_00344"),
-                qsTr("LNG_00343")
+                QT_TR_NOOP("LNG_00352"),
+                QT_TR_NOOP("LNG_00351"),
+                QT_TR_NOOP("LNG_00350"),
+                QT_TR_NOOP("LNG_00349"),
+                QT_TR_NOOP("LNG_00348"),
+                QT_TR_NOOP("LNG_00347"),
+                QT_TR_NOOP("LNG_00346"),
+                QT_TR_NOOP("LNG_00345"),
+                QT_TR_NOOP("LNG_00344"),
+                QT_TR_NOOP("LNG_00343")
             ]
         },
         {
             version: "v2.0.9-2 (Patch)",
             date: "19.06.2026",
             changes: [
-                qsTr("LNG_00342"),
-                qsTr("LNG_00341")
+                QT_TR_NOOP("LNG_00342"),
+                QT_TR_NOOP("LNG_00341")
             ]
         },
         {
             version: "v2.0.9",
             date: "19.06.2026",
             changes: [
-                qsTr("LNG_00340"),
-                qsTr("LNG_00339"),
-                qsTr("LNG_00338"),
-                qsTr("LNG_00337")
+                QT_TR_NOOP("LNG_00340"),
+                QT_TR_NOOP("LNG_00339"),
+                QT_TR_NOOP("LNG_00338"),
+                QT_TR_NOOP("LNG_00337")
             ]
         },
         {
             version: "v2.0.7-8",
             date: "17.06.2026",
             changes: [
-                qsTr("LNG_00336"),
-                qsTr("LNG_00335")
+                QT_TR_NOOP("LNG_00336"),
+                QT_TR_NOOP("LNG_00335")
             ]
         },
         {
             version: "v2.0.6",
             date: "15.06.2026",
             changes: [
-                qsTr("LNG_00334"),
-                qsTr("LNG_00333"),
-                qsTr("LNG_00332"),
-                qsTr("LNG_00331"),
-                qsTr("LNG_00330"),
-                qsTr("LNG_00329"),
-                qsTr("LNG_00328"),
-                qsTr("LNG_00327"),
-                qsTr("LNG_00326")
+                QT_TR_NOOP("LNG_00334"),
+                QT_TR_NOOP("LNG_00333"),
+                QT_TR_NOOP("LNG_00332"),
+                QT_TR_NOOP("LNG_00331"),
+                QT_TR_NOOP("LNG_00330"),
+                QT_TR_NOOP("LNG_00329"),
+                QT_TR_NOOP("LNG_00328"),
+                QT_TR_NOOP("LNG_00327"),
+                QT_TR_NOOP("LNG_00326")
             ]
         },
         {
             version: "v2.0.0",
             date: "05.06.2026",
             changes: [
-                qsTr("LNG_00325"),
-                qsTr("LNG_00324"),
-                qsTr("LNG_00323"),
-                qsTr("LNG_00322"),
-                qsTr("LNG_00321"),
-                qsTr("LNG_00320")
+                QT_TR_NOOP("LNG_00325"),
+                QT_TR_NOOP("LNG_00324"),
+                QT_TR_NOOP("LNG_00323"),
+                QT_TR_NOOP("LNG_00322"),
+                QT_TR_NOOP("LNG_00321"),
+                QT_TR_NOOP("LNG_00320")
             ]
         }
     ]
@@ -886,6 +916,7 @@ FocusScope {
                             bold: true
                         }
                         horizontalAlignment: Text.AlignHCenter
+                        wrapMode: Text.Wrap
                         Layout.fillWidth: true
                     }
 
@@ -1350,6 +1381,130 @@ FocusScope {
                         }
 
                         onClicked: tabsColumn.selectTab(6)
+                    }
+
+                    // Decoding & Quality Sub-tab Button (under Settings)
+                    Button {
+                        id: btnDecodingSettings
+                        Layout.fillWidth: true
+                        Layout.leftMargin: 14
+                        height: 34
+                        hoverEnabled: true
+
+                        background: Rectangle {
+                            color: tabsColumn.activeIndex === 9 ? "#1c242c" : (btnDecodingSettings.hovered ? "#141a21" : "transparent")
+                            radius: 6
+
+                            Rectangle {
+                                anchors.left: parent.left
+                                width: 3
+                                height: parent.height
+                                color: "#00f5d4"
+                                visible: tabsColumn.activeIndex === 9
+                            }
+                        }
+
+                        contentItem: RowLayout {
+                            anchors.fill: parent
+                            anchors.leftMargin: 10
+                            spacing: 10
+
+                            Image {
+                                Layout.preferredWidth: 13
+                                Layout.preferredHeight: 13
+                                sourceSize.width: 13
+                                sourceSize.height: 13
+                                fillMode: Image.PreserveAspectFit
+                                source: {
+                                    var c = tabsColumn.activeIndex === 9 ? "%2300f5d4" : (btnDecodingSettings.hovered ? "%23ffffff" : "%238898a6");
+                                    return "data:image/svg+xml;utf8," +
+                                           "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
+                                           "<rect x='3' y='6' width='18' height='11' rx='2'/>" +
+                                           "<circle cx='9.5' cy='11.5' r='2.5'/>" +
+                                           "<circle cx='16.5' cy='11.5' r='1.5'/>" +
+                                           "<path d='M7 17v2h4v-2'/></svg>";
+                                }
+                            }
+
+                            Text {
+                                text: qsTr("LNG_00889")
+                                color: tabsColumn.activeIndex === 9 ? "#00f5d4" : (btnDecodingSettings.hovered ? "white" : "#8898a6")
+                                font {
+                                    pixelSize: 11
+                                    bold: tabsColumn.activeIndex === 9
+                                }
+                                Layout.fillWidth: true
+                                elide: Text.ElideRight
+                            }
+                        }
+
+                        onClicked: tabsColumn.selectTab(9)
+                    }
+
+                    // Remote Control Sub-tab Button (under Settings)
+                    Button {
+                        id: btnRemoteControl
+                        Layout.fillWidth: true
+                        Layout.leftMargin: 14
+                        height: 34
+                        hoverEnabled: true
+
+                        background: Rectangle {
+                            color: tabsColumn.activeIndex === 10 ? "#1c242c" : (btnRemoteControl.hovered ? "#141a21" : "transparent")
+                            radius: 6
+
+                            Rectangle {
+                                anchors.left: parent.left
+                                width: 3
+                                height: parent.height
+                                color: "#00f5d4"
+                                visible: tabsColumn.activeIndex === 10
+                            }
+                        }
+
+                        contentItem: RowLayout {
+                            anchors.fill: parent
+                            anchors.leftMargin: 10
+                            anchors.rightMargin: 8
+                            spacing: 10
+
+                            Image {
+                                Layout.preferredWidth: 13
+                                Layout.preferredHeight: 13
+                                sourceSize.width: 13
+                                sourceSize.height: 13
+                                fillMode: Image.PreserveAspectFit
+                                source: {
+                                    var c = tabsColumn.activeIndex === 10 ? "%2300f5d4" : (btnRemoteControl.hovered ? "%23ffffff" : "%238898a6");
+                                    return "data:image/svg+xml;utf8," +
+                                           "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
+                                           "<circle cx='12' cy='12' r='9'/>" +
+                                           "<line x1='3' y1='12' x2='21' y2='12'/>" +
+                                           "<path d='M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'/></svg>";
+                                }
+                            }
+
+                            Text {
+                                text: qsTr("LNG_00890")
+                                color: tabsColumn.activeIndex === 10 ? "#00f5d4" : (btnRemoteControl.hovered ? "white" : "#8898a6")
+                                font {
+                                    pixelSize: 11
+                                    bold: tabsColumn.activeIndex === 10
+                                }
+                                Layout.fillWidth: true
+                                elide: Text.ElideRight
+                            }
+
+                            Rectangle {
+                                width: 7
+                                height: 7
+                                radius: 3.5
+                                color: "#22c55e"
+                                visible: RemoteControl.running
+                            }
+                        }
+
+                        onClicked: tabsColumn.selectTab(10)
                     }
 
                     // Import / Export Settings Page Button
@@ -2750,6 +2905,138 @@ FocusScope {
                                     Layout.fillWidth: true
                                 }
                             }
+
+                            Rectangle {
+                                Layout.fillWidth: true
+                                height: 1
+                                color: "#22303c"
+                                Layout.topMargin: 2
+                                Layout.bottomMargin: 2
+                            }
+
+                            // Protected Custom Update Channel (defaults to Arkanista/KVision)
+                            ColumnLayout {
+                                id: updateChannelSection
+                                Layout.fillWidth: true
+                                spacing: 6
+                                property string feedbackText: ""
+                                property bool feedbackOk: true
+
+                                CheckBox {
+                                    id: unlockUpdateChannelCheckbox
+                                    text: qsTr("LNG_00893")
+                                    checked: false
+                                    palette.highlight: "#00f5d4"
+                                    Layout.fillWidth: true
+                                    onCheckedChanged: {
+                                        if (!checked) {
+                                            updateChannelField.text = generalSettings.updateChannel;
+                                            updateChannelSection.feedbackText = "";
+                                        }
+                                    }
+                                }
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 8
+
+                                    TextField {
+                                        id: updateChannelField
+                                        Layout.fillWidth: true
+                                        enabled: unlockUpdateChannelCheckbox.checked
+                                        text: generalSettings.updateChannel
+                                        placeholderText: qsTr("LNG_00923")
+                                        selectByMouse: true
+                                        color: enabled ? "white" : "#788896"
+                                        font.pixelSize: 12
+                                        background: Rectangle {
+                                            color: updateChannelField.enabled ? "#0f151b" : "#11161d"
+                                            radius: 4
+                                            border.color: updateChannelField.activeFocus ? "#ff7a00" : "#2a3540"
+                                        }
+                                    }
+
+                                    Button {
+                                        id: saveUpdateChannelBtn
+                                        text: qsTr("LNG_00895")
+                                        enabled: unlockUpdateChannelCheckbox.checked
+                                        Layout.preferredHeight: 30
+                                        leftPadding: 12
+                                        rightPadding: 12
+                                        contentItem: Text {
+                                            text: saveUpdateChannelBtn.text
+                                            color: saveUpdateChannelBtn.enabled ? "#00f5d4" : "#55606d"
+                                            font.pixelSize: 12
+                                            font.bold: true
+                                            horizontalAlignment: Text.AlignHCenter
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
+                                        background: Rectangle {
+                                            color: !saveUpdateChannelBtn.enabled ? "#141a21" : (saveUpdateChannelBtn.hovered ? "#183a3e" : "#122b2e")
+                                            radius: 6
+                                            border.color: saveUpdateChannelBtn.enabled ? "#00f5d4" : "#202a33"
+                                            border.width: 1
+                                        }
+                                        onClicked: {
+                                            if (rootWindow.setUpdateChannel(updateChannelField.text)) {
+                                                updateChannelSection.feedbackOk = true;
+                                                updateChannelSection.feedbackText = qsTr("LNG_00897");
+                                                unlockUpdateChannelCheckbox.checked = false;
+                                            } else {
+                                                updateChannelSection.feedbackOk = false;
+                                                updateChannelSection.feedbackText = qsTr("LNG_00898");
+                                            }
+                                        }
+                                    }
+
+                                    Button {
+                                        id: resetUpdateChannelBtn
+                                        text: qsTr("LNG_00896")
+                                        enabled: unlockUpdateChannelCheckbox.checked
+                                        Layout.preferredHeight: 30
+                                        leftPadding: 12
+                                        rightPadding: 12
+                                        contentItem: Text {
+                                            text: resetUpdateChannelBtn.text
+                                            color: resetUpdateChannelBtn.enabled ? "#eeeeee" : "#55606d"
+                                            font.pixelSize: 12
+                                            font.bold: true
+                                            horizontalAlignment: Text.AlignHCenter
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
+                                        background: Rectangle {
+                                            color: !resetUpdateChannelBtn.enabled ? "#141a21" : (resetUpdateChannelBtn.hovered ? "#2a3540" : "#1c242c")
+                                            radius: 6
+                                            border.color: resetUpdateChannelBtn.enabled ? "#2a3540" : "#202a33"
+                                            border.width: 1
+                                        }
+                                        onClicked: {
+                                            rootWindow.setUpdateChannel("");
+                                            updateChannelField.text = "";
+                                            updateChannelSection.feedbackOk = true;
+                                            updateChannelSection.feedbackText = qsTr("LNG_00897");
+                                            unlockUpdateChannelCheckbox.checked = false;
+                                        }
+                                    }
+                                }
+
+                                Text {
+                                    text: qsTr("LNG_00894")
+                                    color: "#8a96a3"
+                                    font.pixelSize: 11
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+
+                                Text {
+                                    visible: updateChannelSection.feedbackText !== ""
+                                    text: updateChannelSection.feedbackText
+                                    color: updateChannelSection.feedbackOk ? "#22c55e" : "#ef4444"
+                                    font.pixelSize: 11
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+                            }
                         }
                     }
 
@@ -3303,12 +3590,12 @@ FocusScope {
 
                                         Repeater {
                                             model: [
-                                                { mode: "default", label: qsTr("LNG_00809") },
-                                                { mode: "custom", label: qsTr("LNG_00810") }
+                                                { mode: "default", label: QT_TR_NOOP("LNG_00809") },
+                                                { mode: "custom", label: QT_TR_NOOP("LNG_00810") }
                                             ]
                                             delegate: Button {
                                                 id: tempModeBtn
-                                                text: modelData.label
+                                                text: qsTr(modelData.label)
                                                 highlighted: generalSettings.downloadTempMode === modelData.mode
                                                 Layout.fillWidth: true
                                                 Layout.preferredWidth: 1
@@ -3579,7 +3866,7 @@ FocusScope {
                                 id: optionsLanguageCombo
                                 Layout.fillWidth: true
                                 model: [
-                                    { text: qsTr("LNG_00251"), value: "system" },
+                                    { text: "", value: "system" },
                                     { text: "English", value: "en" },
                                     { text: "Polski", value: "pl" },
                                     { text: "العربية (AI)", value: "ar" },
@@ -3615,7 +3902,10 @@ FocusScope {
                                 }
 
                                 contentItem: Text {
-                                    text: optionsLanguageCombo.displayText
+                                    text: (optionsLanguageCombo.currentIndex >= 0
+                                           && optionsLanguageCombo.model[optionsLanguageCombo.currentIndex].value === "system")
+                                        ? qsTr("LNG_00251")
+                                        : optionsLanguageCombo.displayText
                                     color: "#eeeeee"
                                     font {
                                         pixelSize: 11
@@ -3643,7 +3933,7 @@ FocusScope {
                                     width: optionsLanguageCombo.width
                                     height: 32
                                     contentItem: Text {
-                                        text: modelData.text
+                                        text: modelData.value === "system" ? qsTr("LNG_00251") : modelData.text
                                         color: hovered ? "#00f5d4" : "#eeeeee"
                                         font {
                                             pixelSize: 11
@@ -3695,7 +3985,8 @@ FocusScope {
                                 
                                 onActivated: {
                                     var selectedLang = model[currentIndex].value;
-                                    Context.setLanguage(selectedLang);
+                                    optionsLanguageCombo.popup.close();
+                                    Qt.callLater(function() { Context.setLanguage(selectedLang); });
                                 }
 
                                 Connections {
@@ -3873,13 +4164,13 @@ FocusScope {
 
                                     Repeater {
                                         model: [
-                                            { mode: "fill", label: qsTr("LNG_00786") },
-                                            { mode: "fit", label: qsTr("LNG_00787") },
-                                            { mode: "stretch", label: qsTr("LNG_00788") }
+                                            { mode: "fill", label: QT_TR_NOOP("LNG_00786") },
+                                            { mode: "fit", label: QT_TR_NOOP("LNG_00787") },
+                                            { mode: "stretch", label: QT_TR_NOOP("LNG_00788") }
                                         ]
                                         delegate: Button {
                                             id: fillModeBtn
-                                            text: modelData.label
+                                            text: qsTr(modelData.label)
                                             highlighted: generalSettings.videoFillMode === modelData.mode
                                             Layout.fillWidth: true
                                             Layout.preferredWidth: 1
@@ -4008,6 +4299,17 @@ FocusScope {
                                 onToggled: {
                                     setPersistedSetting(viewSettings, "View", "showCameraInfo", checked);
                                     checked = Qt.binding(function() { return viewSettings.showCameraInfo; });
+                                }
+                                Layout.fillWidth: true
+                            }
+
+                            CheckBox {
+                                text: qsTr("LNG_00860")
+                                checked: viewSettings.showDecodingDetails
+                                palette.highlight: "#00f5d4"
+                                onToggled: {
+                                    setPersistedSetting(viewSettings, "View", "showDecodingDetails", checked);
+                                    checked = Qt.binding(function() { return viewSettings.showDecodingDetails; });
                                 }
                                 Layout.fillWidth: true
                             }
@@ -4156,6 +4458,125 @@ FocusScope {
                                     Item {
                                         Layout.fillWidth: true
                                     }
+                                }
+                            }
+
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 4
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 8
+
+                                    Label {
+                                        text: qsTr("LNG_00955")
+                                        color: "white"
+                                        wrapMode: Text.WordWrap
+                                        Layout.fillWidth: true
+                                    }
+
+                                    Text {
+                                        text: Math.round(actionBarTransparencySlider.value) + "%"
+                                        color: "#00f5d4"
+                                        font.pixelSize: 11
+                                        font.bold: true
+                                    }
+                                }
+
+                                Slider {
+                                    id: actionBarTransparencySlider
+                                    Layout.fillWidth: true
+                                    Layout.preferredHeight: 24
+                                    from: 0
+                                    to: 100
+                                    stepSize: 1
+                                    value: (typeof rootWindow !== "undefined" && rootWindow) ? rootWindow.liveActionBarBgTransparency : viewSettings.actionBarBgTransparency
+
+                                    Timer {
+                                        id: saveActionBarTransparencyTimer
+                                        interval: 220
+                                        repeat: false
+                                        onTriggered: {
+                                            var val = Math.round(actionBarTransparencySlider.value);
+                                            if (viewSettings.actionBarBgTransparency !== val) {
+                                                viewSettings.actionBarBgTransparency = val;
+                                            }
+                                            Context.writeSetting("View", "actionBarBgTransparency", val);
+                                        }
+                                    }
+
+                                    background: Rectangle {
+                                        x: actionBarTransparencySlider.leftPadding
+                                        y: actionBarTransparencySlider.topPadding + actionBarTransparencySlider.availableHeight / 2 - height / 2
+                                        width: actionBarTransparencySlider.availableWidth
+                                        height: 6
+                                        radius: 3
+                                        color: "#0f151b"
+                                        border.color: "#2a3540"
+                                        border.width: 1
+
+                                        Rectangle {
+                                            width: actionBarTransparencySlider.visualPosition * parent.width
+                                            height: parent.height
+                                            radius: 3
+                                            color: "#00f5d4"
+                                        }
+                                    }
+
+                                    handle: Rectangle {
+                                        x: actionBarTransparencySlider.leftPadding + actionBarTransparencySlider.visualPosition * (actionBarTransparencySlider.availableWidth - width)
+                                        y: actionBarTransparencySlider.topPadding + actionBarTransparencySlider.availableHeight / 2 - height / 2
+                                        width: 16
+                                        height: 16
+                                        radius: 8
+                                        color: actionBarTransparencySlider.pressed ? "#ff9a00" : (actionBarTransparencySlider.hovered ? "#ffaa00" : "#ff7a00")
+                                        border.color: "#ffffff"
+                                        border.width: actionBarTransparencySlider.pressed ? 2 : 1
+                                    }
+
+                                    onMoved: {
+                                        var val = Math.round(value);
+                                        if (typeof rootWindow !== "undefined" && rootWindow) {
+                                            rootWindow.liveActionBarBgTransparency = val;
+                                        }
+                                        if (pressed) {
+                                            saveActionBarTransparencyTimer.stop();
+                                        } else {
+                                            saveActionBarTransparencyTimer.restart();
+                                        }
+                                    }
+
+                                    onPressedChanged: {
+                                        if (!pressed) {
+                                            saveActionBarTransparencyTimer.stop();
+                                            var val = Math.round(value);
+                                            if (typeof rootWindow !== "undefined" && rootWindow) {
+                                                rootWindow.liveActionBarBgTransparency = val;
+                                            }
+                                            if (viewSettings.actionBarBgTransparency !== val) {
+                                                viewSettings.actionBarBgTransparency = val;
+                                            }
+                                            Context.writeSetting("View", "actionBarBgTransparency", val);
+                                        }
+                                    }
+
+                                    Connections {
+                                        target: viewSettings
+                                        function onActionBarBgTransparencyChanged() {
+                                            if (!actionBarTransparencySlider.pressed && Math.round(actionBarTransparencySlider.value) !== viewSettings.actionBarBgTransparency) {
+                                                actionBarTransparencySlider.value = viewSettings.actionBarBgTransparency;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                Text {
+                                    text: qsTr("LNG_00956")
+                                    color: "#8898a6"
+                                    font.pixelSize: 10
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
                                 }
                             }
 
@@ -4789,7 +5210,7 @@ FocusScope {
                                             Layout.alignment: Qt.AlignTop
                                         }
                                         Text {
-                                            text: modelData
+                                            text: qsTr(modelData)
                                             color: "#eeeeee"
                                             font.pixelSize: 12
                                             wrapMode: Text.WordWrap
@@ -4802,10 +5223,1993 @@ FocusScope {
                     }
                 }
             }
+
+            // PAGE 9: Decoding & Quality
+            ScrollView {
+                id: pageDecodingScrollView
+                clip: true
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+
+                ScrollBar.vertical: StyledScrollBar {
+                    id: pageDecodingScrollBar
+                    scrollView: pageDecodingScrollView
+                }
+
+                ColumnLayout {
+                    id: decodingPageLayout
+                    x: 24
+                    width: pageDecodingScrollView.width - 48
+                    spacing: 20
+
+                    Text {
+                        text: qsTr("LNG_00889")
+                        color: "#00f5d4"
+                        font.pixelSize: 16
+                        font.bold: true
+                    }
+
+                    GroupBox {
+                        id: gpuDecodingGroup
+                        title: qsTr("LNG_00837")
+                        Layout.fillWidth: true
+
+                        property string liveActivity: ""
+                        onVisibleChanged: {
+                            if (visible && generalSettings.videoDecodingMode === "auto" && !VideoDecoding.checked && !VideoDecoding.checking) {
+                                VideoDecoding.check();
+                            }
+                        }
+
+                        Timer {
+                            interval: 1000
+                            repeat: true
+                            triggeredOnStart: true
+                            running: pagesStack.currentIndex === 9 && rootOptionsPanel.visible
+                            onTriggered: {
+                                gpuDecodingGroup.liveActivity = VideoDecoding.activity();
+                                VideoDecoding.refreshStats();
+                            }
+                        }
+
+                        background: Rectangle {
+                            color: "#141a21"
+                            border.color: "#2a3540"
+                            border.width: 1
+                            radius: 8
+                        }
+                        label: RowLayout {
+                            spacing: 6
+                            Text {
+                                text: gpuDecodingGroup.title
+                                color: "#00f5d4"
+                                font.bold: true
+                                font.pixelSize: 12
+                            }
+                            Button {
+                                id: gpuInfoBtn
+                                implicitWidth: 18
+                                implicitHeight: 18
+                                contentItem: Text {
+                                    text: "i"
+                                    color: gpuInfoBtn.hovered ? "#0f151b" : "#00f5d4"
+                                    font.pixelSize: 11
+                                    font.bold: true
+                                    horizontalAlignment: Text.AlignHCenter
+                                    verticalAlignment: Text.AlignVCenter
+                                }
+                                background: Rectangle {
+                                    radius: 9
+                                    color: gpuInfoBtn.hovered ? "#00f5d4" : "#1c242c"
+                                    border.color: "#00f5d4"
+                                    border.width: 1
+                                }
+                                onClicked: gpuInfoPopup.open()
+                                ToolTip.delay: Compact.toolTipDelay
+                                ToolTip.timeout: Compact.toolTipTimeout
+                                ToolTip.visible: gpuInfoBtn.hovered
+                                ToolTip.text: qsTr("LNG_00854")
+                            }
+                        }
+
+                        ColumnLayout {
+                            anchors.fill: parent
+                            spacing: 10
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 8
+
+                                Repeater {
+                                    model: ["cpu", "auto"]
+                                    delegate: Button {
+                                        id: gpuModeBtn
+                                        text: modelData === "cpu" ? qsTr("LNG_00838") : qsTr("LNG_00839")
+                                        highlighted: generalSettings.videoDecodingMode === modelData
+                                        Layout.fillWidth: true
+                                        Layout.preferredWidth: 1
+                                        implicitHeight: 34
+                                        contentItem: Text {
+                                            text: gpuModeBtn.text
+                                            color: gpuModeBtn.highlighted ? (modelData === "auto" ? "#22c55e" : "#00f5d4") : "#cfd8dc"
+                                            font.bold: gpuModeBtn.highlighted
+                                            font.pixelSize: 12
+                                            elide: Text.ElideRight
+                                            horizontalAlignment: Text.AlignHCenter
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
+                                        background: Rectangle {
+                                            radius: 6
+                                            color: gpuModeBtn.down ? "#cc121214" : (gpuModeBtn.highlighted ? (modelData === "auto" ? "#102819" : "#122b2e") : (gpuModeBtn.hovered ? "#2a3540" : "#1c242c"))
+                                            border.color: gpuModeBtn.highlighted ? (modelData === "auto" ? "#22c55e" : "#00f5d4") : "#2a3540"
+                                            border.width: gpuModeBtn.highlighted ? 1.5 : 1
+                                        }
+                                        onClicked: {
+                                            setPersistedSetting(generalSettings, "", "videoDecodingMode", modelData);
+                                            if (modelData === "auto" && !VideoDecoding.checked && !VideoDecoding.checking) {
+                                                VideoDecoding.check();
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            // ALWAYS visible and enabled even when global mode is CPU (applies to per-layout Force GPU views too!)
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 4
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 10
+
+                                    Label {
+                                        text: qsTr("LNG_00891")
+                                        color: "#eeeeee"
+                                        Layout.fillWidth: true
+                                        wrapMode: Text.WordWrap
+                                    }
+
+                                    RowLayout {
+                                        spacing: 4
+
+                                        Button {
+                                            id: maxGpuSlotsMinus
+                                            implicitWidth: 26
+                                            implicitHeight: 28
+                                            enabled: generalSettings.maxGpuSlots > 1
+                                            contentItem: Text {
+                                                text: "\u2212"
+                                                color: maxGpuSlotsMinus.enabled ? (maxGpuSlotsMinus.hovered ? "#00f5d4" : "#cfd8dc") : "#475569"
+                                                font.pixelSize: 13
+                                                font.bold: true
+                                                horizontalAlignment: Text.AlignHCenter
+                                                verticalAlignment: Text.AlignVCenter
+                                            }
+                                            background: Rectangle {
+                                                radius: 4
+                                                color: maxGpuSlotsMinus.down ? "#122b2e" : (maxGpuSlotsMinus.hovered && maxGpuSlotsMinus.enabled ? "#2a3540" : "#1c242c")
+                                                border.color: maxGpuSlotsMinus.hovered && maxGpuSlotsMinus.enabled ? "#00f5d4" : "#2a3540"
+                                                border.width: 1
+                                            }
+                                            onClicked: {
+                                                var next = Math.max(1, generalSettings.maxGpuSlots - 1);
+                                                setPersistedSetting(generalSettings, "", "maxGpuSlots", next);
+                                                VideoDecoding.maxHwDecoders = next;
+                                                maxGpuSlotsField.text = String(next);
+                                            }
+                                        }
+
+                                        TextField {
+                                            id: maxGpuSlotsField
+                                            implicitWidth: 56
+                                            implicitHeight: 28
+                                            horizontalAlignment: TextInput.AlignHCenter
+                                            selectByMouse: true
+                                            text: String(generalSettings.maxGpuSlots)
+                                            color: "white"
+                                            font.pixelSize: 12
+                                            maximumLength: 2
+                                            validator: IntValidator { bottom: 1; top: 64 }
+                                            background: Rectangle {
+                                                color: "#0f151b"
+                                                radius: 4
+                                                border.color: maxGpuSlotsField.activeFocus ? "#ff7a00" : "#2a3540"
+                                            }
+                                            onEditingFinished: {
+                                                var val = parseInt(text, 10);
+                                                if (isNaN(val)) val = generalSettings.maxGpuSlots;
+                                                val = Math.max(1, Math.min(64, val));
+                                                text = String(val);
+                                                setPersistedSetting(generalSettings, "", "maxGpuSlots", val);
+                                                VideoDecoding.maxHwDecoders = val;
+                                            }
+                                            Connections {
+                                                target: generalSettings
+                                                function onMaxGpuSlotsChanged() {
+                                                    if (!maxGpuSlotsField.activeFocus) {
+                                                        maxGpuSlotsField.text = String(generalSettings.maxGpuSlots);
+                                                    }
+                                                }
+                                            }
+                                        }
+
+                                        Button {
+                                            id: maxGpuSlotsPlus
+                                            implicitWidth: 26
+                                            implicitHeight: 28
+                                            enabled: generalSettings.maxGpuSlots < 64
+                                            contentItem: Text {
+                                                text: "+"
+                                                color: maxGpuSlotsPlus.enabled ? (maxGpuSlotsPlus.hovered ? "#00f5d4" : "#cfd8dc") : "#475569"
+                                                font.pixelSize: 13
+                                                font.bold: true
+                                                horizontalAlignment: Text.AlignHCenter
+                                                verticalAlignment: Text.AlignVCenter
+                                            }
+                                            background: Rectangle {
+                                                radius: 4
+                                                color: maxGpuSlotsPlus.down ? "#122b2e" : (maxGpuSlotsPlus.hovered && maxGpuSlotsPlus.enabled ? "#2a3540" : "#1c242c")
+                                                border.color: maxGpuSlotsPlus.hovered && maxGpuSlotsPlus.enabled ? "#00f5d4" : "#2a3540"
+                                                border.width: 1
+                                            }
+                                            onClicked: {
+                                                var next = Math.min(64, generalSettings.maxGpuSlots + 1);
+                                                setPersistedSetting(generalSettings, "", "maxGpuSlots", next);
+                                                VideoDecoding.maxHwDecoders = next;
+                                                maxGpuSlotsField.text = String(next);
+                                            }
+                                        }
+                                    }
+                                }
+
+                                Text {
+                                    text: qsTr("LNG_00892")
+                                    color: "#8a96a3"
+                                    font.pixelSize: 11
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+                            }
+
+                            Rectangle {
+                                Layout.fillWidth: true
+                                height: 1
+                                color: "#22303c"
+                            }
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 10
+                                visible: generalSettings.videoDecodingMode === "auto"
+
+                                Label {
+                                    text: qsTr("LNG_00840")
+                                    color: "#eeeeee"
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
+                                }
+
+                                RowLayout {
+                                    spacing: 4
+
+                                    Button {
+                                        id: maxGpuStreamsMinus
+                                        implicitWidth: 26
+                                        implicitHeight: 28
+                                        enabled: generalSettings.maxGpuStreams > 1
+                                        contentItem: Text {
+                                            text: "\u2212"
+                                            color: maxGpuStreamsMinus.enabled ? (maxGpuStreamsMinus.hovered ? "#00f5d4" : "#cfd8dc") : "#475569"
+                                            font.pixelSize: 13
+                                            font.bold: true
+                                            horizontalAlignment: Text.AlignHCenter
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
+                                        background: Rectangle {
+                                            radius: 4
+                                            color: maxGpuStreamsMinus.down ? "#122b2e" : (maxGpuStreamsMinus.hovered && maxGpuStreamsMinus.enabled ? "#2a3540" : "#1c242c")
+                                            border.color: maxGpuStreamsMinus.hovered && maxGpuStreamsMinus.enabled ? "#00f5d4" : "#2a3540"
+                                            border.width: 1
+                                        }
+                                        onClicked: {
+                                            var next = Math.max(1, generalSettings.maxGpuStreams - 1);
+                                            setPersistedSetting(generalSettings, "", "maxGpuStreams", next);
+                                            maxGpuStreamsField.text = String(next);
+                                        }
+                                    }
+
+                                    TextField {
+                                        id: maxGpuStreamsField
+                                        implicitWidth: 56
+                                        implicitHeight: 28
+                                        horizontalAlignment: TextInput.AlignHCenter
+                                        selectByMouse: true
+                                        text: String(generalSettings.maxGpuStreams)
+                                        color: "white"
+                                        font.pixelSize: 12
+                                        maximumLength: 2
+                                        validator: IntValidator { bottom: 1; top: 64 }
+                                        background: Rectangle {
+                                            color: "#0f151b"
+                                            radius: 4
+                                            border.color: maxGpuStreamsField.activeFocus ? "#ff7a00" : "#2a3540"
+                                        }
+                                        onEditingFinished: {
+                                            var val = parseInt(text, 10);
+                                            if (isNaN(val)) val = generalSettings.maxGpuStreams;
+                                            val = Math.max(1, Math.min(64, val));
+                                            text = String(val);
+                                            setPersistedSetting(generalSettings, "", "maxGpuStreams", val);
+                                        }
+                                        Connections {
+                                            target: generalSettings
+                                            function onMaxGpuStreamsChanged() {
+                                                if (!maxGpuStreamsField.activeFocus) {
+                                                    maxGpuStreamsField.text = String(generalSettings.maxGpuStreams);
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    Button {
+                                        id: maxGpuStreamsPlus
+                                        implicitWidth: 26
+                                        implicitHeight: 28
+                                        enabled: generalSettings.maxGpuStreams < 64
+                                        contentItem: Text {
+                                            text: "+"
+                                            color: maxGpuStreamsPlus.enabled ? (maxGpuStreamsPlus.hovered ? "#00f5d4" : "#cfd8dc") : "#475569"
+                                            font.pixelSize: 13
+                                            font.bold: true
+                                            horizontalAlignment: Text.AlignHCenter
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
+                                        background: Rectangle {
+                                            radius: 4
+                                            color: maxGpuStreamsPlus.down ? "#122b2e" : (maxGpuStreamsPlus.hovered && maxGpuStreamsPlus.enabled ? "#2a3540" : "#1c242c")
+                                            border.color: maxGpuStreamsPlus.hovered && maxGpuStreamsPlus.enabled ? "#00f5d4" : "#2a3540"
+                                            border.width: 1
+                                        }
+                                        onClicked: {
+                                            var next = Math.min(64, generalSettings.maxGpuStreams + 1);
+                                            setPersistedSetting(generalSettings, "", "maxGpuStreams", next);
+                                            maxGpuStreamsField.text = String(next);
+                                        }
+                                    }
+                                }
+                            }
+
+                            CheckBox {
+                                text: qsTr("LNG_00841")
+                                checked: generalSettings.allowGpuInAuxiliary
+                                palette.highlight: "#00f5d4"
+                                onToggled: {
+                                    setPersistedSetting(generalSettings, "", "allowGpuInAuxiliary", checked);
+                                    checked = Qt.binding(function() { return generalSettings.allowGpuInAuxiliary; });
+                                }
+                                Layout.fillWidth: true
+                            }
+
+                            CheckBox {
+                                text: qsTr("LNG_00860")
+                                checked: viewSettings.showDecodingDetails
+                                palette.highlight: "#00f5d4"
+                                onToggled: {
+                                    setPersistedSetting(viewSettings, "View", "showDecodingDetails", checked);
+                                    checked = Qt.binding(function() { return viewSettings.showDecodingDetails; });
+                                }
+                                Layout.fillWidth: true
+                            }
+
+                            Rectangle {
+                                Layout.fillWidth: true
+                                height: 1
+                                color: "#22303c"
+                            }
+
+                            Text {
+                                Layout.fillWidth: true
+                                color: "#cbd5e1"
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                text: qsTr("LNG_00842").arg(VideoDecoding.graphicsCards.length > 0 ? VideoDecoding.graphicsCards.join(", ") : qsTr("LNG_00843"))
+                            }
+
+                            Text {
+                                Layout.fillWidth: true
+                                color: VideoDecoding.probeCrashed ? "#ef4444" : (!VideoDecoding.checked ? "#8a96a3" : (VideoDecoding.hardwareDecoder !== "" ? "#22c55e" : "#f59e0b"))
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                text: {
+                                    if (VideoDecoding.probeCrashed) return qsTr("LNG_00852");
+                                    if (VideoDecoding.checking) return qsTr("LNG_00844");
+                                    if (!VideoDecoding.checked) return qsTr("LNG_00845").arg("—");
+                                    if (VideoDecoding.hardwareDecoder !== "") return qsTr("LNG_00845").arg(VideoDecoding.hardwareDecoder);
+                                    return qsTr("LNG_00846");
+                                }
+                            }
+
+                            Text {
+                                Layout.fillWidth: true
+                                color: VideoDecoding.vramGuardActive ? "#ff9f1c" : "#94a3b8"
+                                font.pixelSize: 11
+                                text: qsTr("LNG_00847").arg(VideoDecoding.activeHwDecoders).arg(VideoDecoding.maxHwDecoders)
+                                      + (VideoDecoding.vramGuardActive ? " (VRAM limit)" : "")
+                                      + "  •  "
+                                      + (gpuDecodingGroup.liveActivity === "gpu" ? qsTr("LNG_00848")
+                                         : (gpuDecodingGroup.liveActivity === "cpu" ? qsTr("LNG_00849")
+                                            : (gpuDecodingGroup.liveActivity === "mixed" ? qsTr("LNG_00850") : qsTr("LNG_00851"))))
+                            }
+
+                            Rectangle {
+                                Layout.fillWidth: true
+                                color: "#261b12"
+                                border.color: "#6b471e"
+                                border.width: 1
+                                radius: 6
+                                implicitHeight: gpuWarnText.implicitHeight + 12
+
+                                Text {
+                                    id: gpuWarnText
+                                    anchors.fill: parent
+                                    anchors.margins: 6
+                                    text: qsTr("LNG_00853")
+                                    color: "#f5b971"
+                                    font.pixelSize: 11
+                                    wrapMode: Text.WordWrap
+                                }
+                            }
+                        }
+                    }
+
+                    // Performance Profile for weaker machines (cleanly separated from CPU/GPU decoding!)
+                    GroupBox {
+                        title: qsTr("LNG_00957")
+                        Layout.fillWidth: true
+
+                        background: Rectangle {
+                            color: "#141a21"
+                            border.color: "#2a3540"
+                            border.width: 1
+                            radius: 8
+                        }
+                        label: Text {
+                            text: parent.title
+                            color: "#00f5d4"
+                            font.bold: true
+                            font.pixelSize: 12
+                        }
+
+                        ColumnLayout {
+                            anchors.fill: parent
+                            spacing: 10
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 8
+
+                                Repeater {
+                                    model: ["normal", "eco", "ultra_eco"]
+                                    delegate: Button {
+                                        id: perfBtn
+                                        text: modelData === "normal" ? qsTr("LNG_00958") : (modelData === "eco" ? (qsTr("LNG_00959") + " (" + generalSettings.ecoMaxFps + " FPS)") : qsTr("LNG_00960"))
+                                        highlighted: generalSettings.performanceProfile === modelData
+                                        Layout.fillWidth: true
+                                        Layout.preferredWidth: 1
+                                        implicitHeight: 34
+                                        contentItem: Text {
+                                            text: perfBtn.text
+                                            color: perfBtn.highlighted
+                                                ? (modelData === "eco" ? "#22c55e" : (modelData === "ultra_eco" ? "#ffbe80" : "#00f5d4"))
+                                                : "#cfd8dc"
+                                            font.bold: perfBtn.highlighted
+                                            font.pixelSize: 12
+                                            elide: Text.ElideRight
+                                            horizontalAlignment: Text.AlignHCenter
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
+                                        background: Rectangle {
+                                            radius: 6
+                                            color: perfBtn.down ? "#cc121214"
+                                                : (perfBtn.highlighted
+                                                    ? (modelData === "eco" ? "#102819" : (modelData === "ultra_eco" ? "#261b12" : "#122b2e"))
+                                                    : (perfBtn.hovered ? "#2a3540" : "#1c242c"))
+                                            border.color: perfBtn.highlighted
+                                                ? (modelData === "eco" ? "#22c55e" : (modelData === "ultra_eco" ? "#ff7a00" : "#00f5d4"))
+                                                : "#2a3540"
+                                            border.width: perfBtn.highlighted ? 1.5 : 1
+                                        }
+                                        onClicked: setPersistedSetting(generalSettings, "", "performanceProfile", modelData)
+                                    }
+                                }
+                            }
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 8
+                                visible: generalSettings.performanceProfile === "eco"
+
+                                Text {
+                                    text: qsTr("LNG_00989")
+                                    color: "#cfd8dc"
+                                    font.pixelSize: 12
+                                    Layout.fillWidth: true
+                                }
+
+                                RowLayout {
+                                    spacing: 4
+                                    Repeater {
+                                        model: [5, 8, 10, 12, 15]
+                                        delegate: Button {
+                                            id: ecoFpsBtn
+                                            text: String(modelData)
+                                            highlighted: generalSettings.ecoMaxFps === modelData
+                                            implicitWidth: 38
+                                            implicitHeight: 28
+                                            contentItem: Text {
+                                                text: ecoFpsBtn.text
+                                                color: ecoFpsBtn.highlighted ? "#22c55e" : "#cfd8dc"
+                                                font.bold: ecoFpsBtn.highlighted
+                                                font.pixelSize: 11
+                                                horizontalAlignment: Text.AlignHCenter
+                                                verticalAlignment: Text.AlignVCenter
+                                            }
+                                            background: Rectangle {
+                                                radius: 5
+                                                color: ecoFpsBtn.down ? "#cc121214"
+                                                    : (ecoFpsBtn.highlighted ? "#102819"
+                                                        : (ecoFpsBtn.hovered ? "#2a3540" : "#1c242c"))
+                                                border.color: ecoFpsBtn.highlighted ? "#22c55e" : "#2a3540"
+                                                border.width: ecoFpsBtn.highlighted ? 1.5 : 1
+                                            }
+                                            onClicked: setPersistedSetting(generalSettings, "", "ecoMaxFps", modelData)
+                                        }
+                                    }
+                                }
+                            }
+
+                            Text {
+                                text: qsTr("LNG_00961")
+                                color: "#8a96a3"
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
+                            Rectangle {
+                                Layout.fillWidth: true
+                                height: 1
+                                color: "#22303c"
+                            }
+
+                            CheckBox {
+                                text: qsTr("LNG_00962")
+                                checked: generalSettings.pauseRenderWhenMinimized
+                                onToggled: {
+                                    setPersistedSetting(generalSettings, "", "pauseRenderWhenMinimized", checked);
+                                    checked = Qt.binding(function() { return generalSettings.pauseRenderWhenMinimized; });
+                                }
+                                Layout.fillWidth: true
+                            }
+
+                            Text {
+                                text: qsTr("LNG_00963")
+                                color: "#8a96a3"
+                                font.pixelSize: 10
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+                        }
+                    }
+
+                    // Global Camera Stream switcher (Auto / Main / Sub)
+                    GroupBox {
+                        title: qsTr("LNG_00861")
+                        Layout.fillWidth: true
+
+                        background: Rectangle {
+                            color: "#141a21"
+                            border.color: "#2a3540"
+                            border.width: 1
+                            radius: 8
+                        }
+                        label: Text {
+                            text: parent.title
+                            color: "#00f5d4"
+                            font.bold: true
+                            font.pixelSize: 12
+                        }
+
+                        ColumnLayout {
+                            anchors.fill: parent
+                            spacing: 8
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 8
+
+                                Repeater {
+                                    model: ["auto", "main", "sub"]
+                                    delegate: Button {
+                                        id: gStreamBtn
+                                        text: modelData === "auto" ? qsTr("LNG_00862") : (modelData === "main" ? qsTr("LNG_00863") : qsTr("LNG_00864"))
+                                        highlighted: generalSettings.liveStreamMode === modelData
+                                        Layout.fillWidth: true
+                                        Layout.preferredWidth: 1
+                                        implicitHeight: 34
+                                        contentItem: Text {
+                                            text: gStreamBtn.text
+                                            color: gStreamBtn.highlighted ? "#00f5d4" : "#cfd8dc"
+                                            font.bold: gStreamBtn.highlighted
+                                            font.pixelSize: 12
+                                            elide: Text.ElideRight
+                                            horizontalAlignment: Text.AlignHCenter
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
+                                        background: Rectangle {
+                                            radius: 6
+                                            color: gStreamBtn.down ? "#cc121214" : (gStreamBtn.highlighted ? "#122b2e" : (gStreamBtn.hovered ? "#2a3540" : "#1c242c"))
+                                            border.color: gStreamBtn.highlighted ? "#00f5d4" : "#2a3540"
+                                            border.width: gStreamBtn.highlighted ? 1.5 : 1
+                                        }
+                                        onClicked: rootWindow.setLiveStreamModeForAll(modelData)
+                                    }
+                                }
+                            }
+
+                            Text {
+                                text: qsTr("LNG_00865")
+                                color: "#8a96a3"
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+                        }
+                    }
+                }
+            }
+
+            // PAGE 10: Remote Control (LAN HTTPS/HTTP Web Panel)
+            ScrollView {
+                id: pageRemoteScrollView
+                clip: true
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+
+                ScrollBar.vertical: StyledScrollBar {
+                    id: pageRemoteScrollBar
+                    scrollView: pageRemoteScrollView
+                }
+
+                ColumnLayout {
+                    id: remotePageCol
+                    x: 24
+                    width: pageRemoteScrollView.width - 48
+                    spacing: 20
+
+                    property bool isSyncingForm: false
+                    property bool selectedUseHttps: true
+                    property bool showPassword: false
+                    property bool startFailed: false
+                    property bool certRegenOk: false
+                    property bool copiedFeedback: false
+                    property bool aclSavedFeedback: false
+                    property var allowValidation: ({ valid: true, count: 0, invalidLines: [], hasPublicOrWildcard: false })
+                    property var blockValidation: ({ valid: true, count: 0, invalidLines: [], hasPublicOrWildcard: false })
+                    property var testIpResult: ({ valid: false, allowed: false, reason: "", matchedRule: "" })
+                    property string auditLogCategory: "all"
+                    property var auditLogRows: []
+                    readonly property int minimumPasswordLength: 8
+                    readonly property bool hasStoredPassword: rootWindow.remoteSettings.passwordHash !== ""
+                                                              && rcUserField.text.trim() === rootWindow.remoteSettings.username
+                                                              && rcPassField.text === ""
+
+                    function refreshAuditLogs() {
+                        if (Context.isAuxiliary) {
+                            auditLogRows = [];
+                            return;
+                        }
+                        var q = (typeof rcAuditSearchField !== "undefined" && rcAuditSearchField) ? rcAuditSearchField.text : "";
+                        auditLogRows = RemoteControl.queryAuditLogs(auditLogCategory, q, 300);
+                    }
+
+                    function auditBadgeLabel(entryType) {
+                        switch (String(entryType || "")) {
+                        case "login_ok": return "LOGIN OK";
+                        case "login_fail": return "LOGIN FAIL";
+                        case "login_locked": return "LOCKED";
+                        case "ip_blocked": return "BLOCKED";
+                        case "config_export": return "CONFIG EXP";
+                        case "config_import": return "CONFIG IMP";
+                        case "grid_snapshots": return "SNAPSHOTS";
+                        case "server_start": return "STARTED";
+                        case "server_stop": return "STOPPED";
+                        default: return "ACTION";
+                        }
+                    }
+
+                    function auditBadgeColor(entryType) {
+                        switch (String(entryType || "")) {
+                        case "login_ok": return "#22c55e";
+                        case "login_fail":
+                        case "login_locked":
+                        case "ip_blocked": return "#ef4444";
+                        case "server_start":
+                        case "server_stop": return "#f59e0b";
+                        default: return "#00f5d4";
+                        }
+                    }
+
+                    function auditBadgeBg(entryType) {
+                        switch (String(entryType || "")) {
+                        case "login_ok": return "#102819";
+                        case "login_fail":
+                        case "login_locked":
+                        case "ip_blocked": return "#2e1a1d";
+                        case "server_start":
+                        case "server_stop": return "#2b1d12";
+                        default: return "#10262a";
+                        }
+                    }
+
+                    Connections {
+                        target: RemoteControl
+                        function onAuditLogChanged() {
+                            if (rootOptionsPanel.visible) {
+                                remotePageCol.refreshAuditLogs();
+                            }
+                        }
+                    }
+
+                    function refreshAclValidation() {
+                        allowValidation = RemoteControl.validateIpRules(rcAllowIpsArea.text);
+                        blockValidation = RemoteControl.validateIpRules(rcBlockIpsArea.text);
+                        refreshIpTest();
+                    }
+
+                    function refreshIpTest() {
+                        var q = rcTestIpField.text.trim();
+                        if (q === "") {
+                            testIpResult = ({ valid: false, allowed: false, reason: "", matchedRule: "" });
+                        } else {
+                            testIpResult = RemoteControl.testIpAddress(
+                                q, rcAllowPrivateChk.checked, rcAllowLoopbackChk.checked,
+                                rcAllowIpsArea.text, rcBlockIpsArea.text
+                            );
+                        }
+                    }
+
+                    function syncRemoteForm() {
+                        if (typeof rootWindow === "undefined" || !rootWindow || !rootWindow.remoteSettings) {
+                            return;
+                        }
+                        isSyncingForm = true;
+                        try {
+                            selectedUseHttps = (rootWindow.remoteSettings.useHttps !== undefined)
+                                ? !!rootWindow.remoteSettings.useHttps
+                                : true;
+                            rcStationNameField.text = rootWindow.remoteSettings.stationName || "";
+                            rcUserField.text = rootWindow.remoteSettings.username || "";
+                            rcPassField.text = rootWindow.remoteSettings.password || "";
+                            var savedPort = rootWindow.remoteSettings.port;
+                            rcPortField.text = String((savedPort >= 1024 && savedPort <= 65535) ? savedPort : 8787);
+                            rcCertPathField.text = rootWindow.remoteSettings.certPath || "";
+                            rcKeyPathField.text = rootWindow.remoteSettings.keyPath || "";
+                            rcAllowPrivateChk.checked = (rootWindow.remoteSettings.allowPrivateNetworks !== false);
+                            rcAllowLoopbackChk.checked = (rootWindow.remoteSettings.allowLoopback !== false);
+                            rcAllowIpsArea.text = rootWindow.remoteSettings.allowedIps || "";
+                            rcBlockIpsArea.text = rootWindow.remoteSettings.blockedIps || "";
+                            showPassword = false;
+                            aclSavedFeedback = false;
+                            refreshAclValidation();
+                            refreshAuditLogs();
+                        } finally {
+                            isSyncingForm = false;
+                        }
+                    }
+
+                    function commitAclIfValid(showFeedback) {
+                        if (isSyncingForm || Context.isAuxiliary) {
+                            return;
+                        }
+                        if (typeof rootWindow === "undefined" || !rootWindow || !rootWindow.remoteSettings) {
+                            return;
+                        }
+                        refreshAclValidation();
+                        if (!allowValidation.valid || !blockValidation.valid) {
+                            return;
+                        }
+                        var curPriv = !!rcAllowPrivateChk.checked;
+                        var curLoop = !!rcAllowLoopbackChk.checked;
+                        var curAllow = String(rcAllowIpsArea.text || "");
+                        var curBlock = String(rcBlockIpsArea.text || "");
+                        var changed = (curPriv !== (rootWindow.remoteSettings.allowPrivateNetworks !== false))
+                            || (curLoop !== (rootWindow.remoteSettings.allowLoopback !== false))
+                            || (curAllow !== String(rootWindow.remoteSettings.allowedIps || ""))
+                            || (curBlock !== String(rootWindow.remoteSettings.blockedIps || ""));
+                        if (changed || showFeedback) {
+                            rootWindow.saveRemoteAccessPolicy(curPriv, curLoop, curAllow, curBlock);
+                        }
+                        if (showFeedback) {
+                            aclSavedFeedback = true;
+                            aclSavedResetTimer.restart();
+                        }
+                    }
+
+                    function persistDraft() {
+                        if (isSyncingForm || RemoteControl.running) {
+                            return;
+                        }
+                        rootWindow.saveRemoteFormDraft(
+                            rcUserField.text,
+                            rcPassField.text,
+                            rcPortField.text,
+                            selectedUseHttps,
+                            rcCertPathField.text,
+                            rcKeyPathField.text
+                        );
+                    }
+
+                    Component.onCompleted: syncRemoteForm()
+
+                    Timer {
+                        id: aclSavedResetTimer
+                        interval: 2500
+                        repeat: false
+                        onTriggered: remotePageCol.aclSavedFeedback = false
+                    }
+
+                    Timer {
+                        id: copiedResetTimer
+                        interval: 2000
+                        repeat: false
+                        onTriggered: remotePageCol.copiedFeedback = false
+                    }
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 12
+
+                        Text {
+                            text: qsTr("LNG_00890")
+                            color: "#00f5d4"
+                            font.pixelSize: 16
+                            font.bold: true
+                        }
+
+                        Rectangle {
+                            radius: 10
+                            color: RemoteControl.running ? "#102819" : "#1c242c"
+                            border.color: RemoteControl.running ? "#22c55e" : "#2a3540"
+                            border.width: 1
+                            implicitWidth: rcStateLabel.implicitWidth + 16
+                            implicitHeight: 22
+
+                            Text {
+                                id: rcStateLabel
+                                anchors.centerIn: parent
+                                text: RemoteControl.running
+                                    ? (qsTr("LNG_00919") + " • " + (RemoteControl.useHttps ? "HTTPS" : "HTTP"))
+                                    : qsTr("LNG_00920")
+                                color: RemoteControl.running ? "#22c55e" : "#8898a6"
+                                font.pixelSize: 10
+                                font.bold: true
+                            }
+                        }
+
+                        Item { Layout.fillWidth: true }
+                    }
+
+                    Rectangle {
+                        visible: Context.isAuxiliary
+                        Layout.fillWidth: true
+                        color: "#141a21"
+                        border.color: "#2a3540"
+                        border.width: 1
+                        radius: 8
+                        implicitHeight: auxNoticeText.implicitHeight + 24
+
+                        Text {
+                            id: auxNoticeText
+                            anchors.fill: parent
+                            anchors.margins: 12
+                            text: qsTr("LNG_00911")
+                            color: "#a0aec0"
+                            font.pixelSize: 12
+                            wrapMode: Text.WordWrap
+                        }
+                    }
+
+                    // Protocol & TLS Security card
+                    GroupBox {
+                        visible: !Context.isAuxiliary
+                        title: qsTr("LNG_00899")
+                        Layout.fillWidth: true
+
+                        background: Rectangle {
+                            color: "#141a21"
+                            border.color: "#2a3540"
+                            border.width: 1
+                            radius: 8
+                        }
+                        label: Text {
+                            text: parent.title
+                            color: "#00f5d4"
+                            font.bold: true
+                            font.pixelSize: 12
+                        }
+
+                        ColumnLayout {
+                            anchors.fill: parent
+                            spacing: 10
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 8
+
+                                Repeater {
+                                    model: [true, false]
+                                    delegate: Button {
+                                        id: protoBtn
+                                        text: modelData ? qsTr("LNG_00900") : qsTr("LNG_00901")
+                                        enabled: !RemoteControl.running
+                                        highlighted: remotePageCol.selectedUseHttps === modelData
+                                        Layout.fillWidth: true
+                                        Layout.preferredWidth: 1
+                                        implicitHeight: 34
+                                        contentItem: Text {
+                                            text: protoBtn.text
+                                            color: !protoBtn.enabled && !protoBtn.highlighted ? "#55606d"
+                                                   : (protoBtn.highlighted ? (modelData ? "#22c55e" : "#f59e0b") : "#cfd8dc")
+                                            font.bold: protoBtn.highlighted
+                                            font.pixelSize: 12
+                                            elide: Text.ElideRight
+                                            horizontalAlignment: Text.AlignHCenter
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
+                                        background: Rectangle {
+                                            radius: 6
+                                            color: protoBtn.highlighted ? (modelData ? "#102819" : "#261b12")
+                                                   : (protoBtn.hovered && protoBtn.enabled ? "#2a3540" : "#1c242c")
+                                            border.color: protoBtn.highlighted ? (modelData ? "#22c55e" : "#f59e0b") : "#2a3540"
+                                            border.width: protoBtn.highlighted ? 1.5 : 1
+                                        }
+                                        onClicked: {
+                                            remotePageCol.selectedUseHttps = modelData;
+                                            remotePageCol.persistDraft();
+                                        }
+                                    }
+                                }
+                            }
+
+                            Text {
+                                visible: remotePageCol.selectedUseHttps && !RemoteControl.sslSupported
+                                text: qsTr("LNG_00908")
+                                color: "#ef4444"
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
+                            ColumnLayout {
+                                visible: remotePageCol.selectedUseHttps
+                                Layout.fillWidth: true
+                                spacing: 8
+
+                                Text {
+                                    visible: RemoteControl.certFingerprint !== ""
+                                    text: qsTr("LNG_00903").arg(RemoteControl.certFingerprint)
+                                    color: "#94a3b8"
+                                    font.pixelSize: 10
+                                    font.family: "monospace"
+                                    wrapMode: Text.WrapAnywhere
+                                    Layout.fillWidth: true
+                                }
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 10
+
+                                    Button {
+                                        id: regenCertBtn
+                                        text: qsTr("LNG_00904")
+                                        enabled: !RemoteControl.running && RemoteControl.sslSupported
+                                        implicitHeight: 30
+                                        leftPadding: 14
+                                        rightPadding: 14
+                                        contentItem: Text {
+                                            text: regenCertBtn.text
+                                            color: regenCertBtn.enabled ? "#eeeeee" : "#55606d"
+                                            font.pixelSize: 12
+                                            font.bold: true
+                                            horizontalAlignment: Text.AlignHCenter
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
+                                        background: Rectangle {
+                                            radius: 6
+                                            color: !regenCertBtn.enabled ? "#141a21" : (regenCertBtn.hovered ? "#2a3540" : "#1c242c")
+                                            border.color: regenCertBtn.hovered && regenCertBtn.enabled ? "#00f5d4" : "#2a3540"
+                                            border.width: 1
+                                        }
+                                        onClicked: {
+                                            remotePageCol.certRegenOk = RemoteControl.regenerateSelfSignedCert();
+                                            remotePageCol.startFailed = !remotePageCol.certRegenOk;
+                                        }
+                                    }
+
+                                    Text {
+                                        visible: remotePageCol.certRegenOk
+                                        text: qsTr("LNG_00921")
+                                        color: "#22c55e"
+                                        font.pixelSize: 11
+                                        Layout.fillWidth: true
+                                    }
+                                }
+
+                                Text {
+                                    text: qsTr("LNG_00924")
+                                    color: "#a0aec0"
+                                    font.pixelSize: 11
+                                    font.bold: true
+                                }
+
+                                GridLayout {
+                                    Layout.fillWidth: true
+                                    columns: 2
+                                    columnSpacing: 10
+                                    rowSpacing: 6
+
+                                    Label { text: qsTr("LNG_00905"); color: "#eeeeee" }
+                                    TextField {
+                                        id: rcCertPathField
+                                        Layout.fillWidth: true
+                                        readOnly: RemoteControl.running
+                                        selectByMouse: true
+                                        color: RemoteControl.running ? "#b8c7d4" : "white"
+                                        font.pixelSize: 12
+                                        onTextEdited: remotePageCol.persistDraft()
+                                        background: Rectangle {
+                                            color: RemoteControl.running ? "#0b1015" : "#0f151b"
+                                            radius: 4
+                                            border.color: rcCertPathField.activeFocus ? "#ff7a00" : "#2a3540"
+                                        }
+                                    }
+
+                                    Label { text: qsTr("LNG_00906"); color: "#eeeeee" }
+                                    TextField {
+                                        id: rcKeyPathField
+                                        Layout.fillWidth: true
+                                        readOnly: RemoteControl.running
+                                        selectByMouse: true
+                                        color: RemoteControl.running ? "#b8c7d4" : "white"
+                                        font.pixelSize: 12
+                                        onTextEdited: remotePageCol.persistDraft()
+                                        background: Rectangle {
+                                            color: RemoteControl.running ? "#0b1015" : "#0f151b"
+                                            radius: 4
+                                            border.color: rcKeyPathField.activeFocus ? "#ff7a00" : "#2a3540"
+                                        }
+                                    }
+                                }
+
+                                Text {
+                                    text: qsTr("LNG_00907")
+                                    color: "#8a96a3"
+                                    font.pixelSize: 11
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+                            }
+                        }
+                    }
+
+                    // Authentication & Network card
+                    GroupBox {
+                        visible: !Context.isAuxiliary
+                        title: qsTr("LNG_00902")
+                        Layout.fillWidth: true
+
+                        background: Rectangle {
+                            color: "#141a21"
+                            border.color: "#2a3540"
+                            border.width: 1
+                            radius: 8
+                        }
+                        label: Text {
+                            text: parent.title
+                            color: "#00f5d4"
+                            font.bold: true
+                            font.pixelSize: 12
+                        }
+
+                        ColumnLayout {
+                            anchors.fill: parent
+                            spacing: 10
+
+                            Text {
+                                text: qsTr("LNG_00867")
+                                color: "#8a96a3"
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
+                            GridLayout {
+                                Layout.fillWidth: true
+                                columns: 2
+                                columnSpacing: 10
+                                rowSpacing: 8
+
+                                Label { text: qsTr("LNG_00964"); color: "#eeeeee" }
+                                TextField {
+                                    id: rcStationNameField
+                                    Layout.fillWidth: true
+                                    maximumLength: 80
+                                    selectByMouse: true
+                                    color: "white"
+                                    placeholderText: RemoteControl.defaultStationName
+                                    onTextEdited: {
+                                        if (!remotePageCol.isSyncingForm) {
+                                            rootWindow.saveRemoteStationName(text);
+                                        }
+                                    }
+                                    background: Rectangle {
+                                        color: "#0f151b"
+                                        radius: 4
+                                        border.color: rcStationNameField.activeFocus ? "#ff7a00" : "#2a3540"
+                                    }
+                                }
+
+                                Item { width: 1; height: 1 }
+                                Text {
+                                    text: qsTr("LNG_00965").arg(RemoteControl.defaultStationName)
+                                    color: "#8a96a3"
+                                    font.pixelSize: 10
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+
+                                Label { text: qsTr("LNG_00868"); color: "#eeeeee" }
+                                TextField {
+                                    id: rcUserField
+                                    Layout.fillWidth: true
+                                    readOnly: RemoteControl.running
+                                    maximumLength: 64
+                                    selectByMouse: true
+                                    color: RemoteControl.running ? "#b8c7d4" : "white"
+                                    validator: RegExpValidator { regExp: /[A-Za-z0-9._-]+/ }
+                                    onTextEdited: remotePageCol.persistDraft()
+                                    background: Rectangle {
+                                        color: RemoteControl.running ? "#0b1015" : "#0f151b"
+                                        radius: 4
+                                        border.color: rcUserField.activeFocus ? "#ff7a00" : "#2a3540"
+                                    }
+                                }
+
+                                Label { text: qsTr("LNG_00869"); color: "#eeeeee" }
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 6
+
+                                    TextField {
+                                        id: rcPassField
+                                        Layout.fillWidth: true
+                                        readOnly: RemoteControl.running
+                                        echoMode: remotePageCol.showPassword ? TextInput.Normal : TextInput.Password
+                                        maximumLength: 128
+                                        selectByMouse: true
+                                        color: RemoteControl.running ? "#b8c7d4" : "white"
+                                        placeholderText: remotePageCol.hasStoredPassword
+                                            ? qsTr("LNG_00870")
+                                            : qsTr("LNG_00871").arg(remotePageCol.minimumPasswordLength)
+                                        onTextEdited: remotePageCol.persistDraft()
+                                        background: Rectangle {
+                                            color: RemoteControl.running ? "#0b1015" : "#0f151b"
+                                            radius: 4
+                                            border.color: rcPassField.activeFocus ? "#ff7a00" : "#2a3540"
+                                        }
+                                    }
+
+                                    Button {
+                                        id: rcEyeBtn
+                                        implicitWidth: 32
+                                        implicitHeight: 30
+                                        enabled: rcPassField.text.length > 0
+                                        contentItem: Image {
+                                            anchors.centerIn: parent
+                                            width: 15
+                                            height: 15
+                                            sourceSize.width: 15
+                                            sourceSize.height: 15
+                                            opacity: rcEyeBtn.enabled ? 1.0 : 0.4
+                                            source: {
+                                                var c = rcEyeBtn.hovered && rcEyeBtn.enabled ? "%2300f5d4" : "%238898a6";
+                                                if (remotePageCol.showPassword) {
+                                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z'/><circle cx='12' cy='12' r='3'/></svg>";
+                                                }
+                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94'/><path d='M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19'/><line x1='1' y1='1' x2='23' y2='23'/></svg>";
+                                            }
+                                        }
+                                        background: Rectangle {
+                                            radius: 4
+                                            color: rcEyeBtn.hovered && rcEyeBtn.enabled ? "#2a3540" : "#1c242c"
+                                            border.color: "#2a3540"
+                                        }
+                                        onClicked: remotePageCol.showPassword = !remotePageCol.showPassword
+                                        ToolTip.delay: Compact.toolTipDelay
+                                        ToolTip.timeout: Compact.toolTipTimeout
+                                        ToolTip.visible: rcEyeBtn.hovered && rcEyeBtn.enabled
+                                        ToolTip.text: qsTr("LNG_00922")
+                                    }
+                                }
+
+                                Label { text: qsTr("LNG_00872"); color: "#eeeeee" }
+                                TextField {
+                                    id: rcPortField
+                                    Layout.fillWidth: true
+                                    readOnly: RemoteControl.running
+                                    text: "8787"
+                                    placeholderText: "8787"
+                                    selectByMouse: true
+                                    color: RemoteControl.running ? "#b8c7d4" : "white"
+                                    validator: IntValidator { bottom: 1024; top: 65535 }
+                                    onTextEdited: remotePageCol.persistDraft()
+                                    background: Rectangle {
+                                        color: RemoteControl.running ? "#0b1015" : "#0f151b"
+                                        radius: 4
+                                        border.color: rcPortField.activeFocus ? "#ff7a00" : "#2a3540"
+                                    }
+                                }
+                            }
+
+                            CctvButton {
+                                id: rcToggleBtn
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: 36
+                                text: RemoteControl.running ? qsTr("LNG_00874") : qsTr("LNG_00873")
+                                isCeladon: !RemoteControl.running
+                                cornerRadius: 6
+                                enabled: RemoteControl.running
+                                         || ((!remotePageCol.selectedUseHttps || RemoteControl.sslSupported)
+                                             && rcUserField.acceptableInput && rcPortField.acceptableInput
+                                             && (remotePageCol.hasStoredPassword || rcPassField.text.length >= remotePageCol.minimumPasswordLength))
+                                onClicked: {
+                                    remotePageCol.certRegenOk = false;
+                                    if (RemoteControl.running) {
+                                        rootWindow.disableRemoteControl();
+                                        remotePageCol.startFailed = false;
+                                    } else {
+                                        if (rcPortField.text.trim() === "") {
+                                            rcPortField.text = "8787";
+                                        }
+                                        remotePageCol.startFailed = !rootWindow.enableRemoteControl(
+                                            rcUserField.text, rcPassField.text, Number(rcPortField.text),
+                                            remotePageCol.selectedUseHttps, rcCertPathField.text, rcKeyPathField.text
+                                        );
+                                        if (!remotePageCol.startFailed) {
+                                            remotePageCol.showPassword = false;
+                                        }
+                                    }
+                                }
+                            }
+
+                            Text {
+                                Layout.fillWidth: true
+                                visible: remotePageCol.startFailed && !RemoteControl.running
+                                color: "#ef4444"
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                text: qsTr("LNG_00875").arg(RemoteControl.lastError)
+                            }
+
+                            Rectangle {
+                                visible: RemoteControl.running
+                                Layout.fillWidth: true
+                                radius: 6
+                                color: "#102819"
+                                border.color: "#22c55e"
+                                border.width: 1
+                                implicitHeight: activeUrlRow.implicitHeight + 16
+
+                                RowLayout {
+                                    id: activeUrlRow
+                                    anchors.fill: parent
+                                    anchors.margins: 8
+                                    spacing: 8
+
+                                    ColumnLayout {
+                                        Layout.fillWidth: true
+                                        spacing: 4
+
+                                        Text {
+                                            text: qsTr("LNG_00876").arg("").trim()
+                                            color: "#86efac"
+                                            font.pixelSize: 10
+                                            opacity: 0.85
+                                            visible: text !== ""
+                                        }
+
+                                        Repeater {
+                                            model: RemoteControl.addresses
+                                            delegate: Text {
+                                                text: modelData
+                                                color: linkMa.containsMouse ? "#ffffff" : "#86efac"
+                                                font.pixelSize: 12
+                                                font.bold: true
+                                                font.underline: true
+                                                wrapMode: Text.WrapAnywhere
+                                                Layout.fillWidth: true
+
+                                                MouseArea {
+                                                    id: linkMa
+                                                    anchors.fill: parent
+                                                    hoverEnabled: true
+                                                    cursorShape: Qt.PointingHandCursor
+                                                    onClicked: Qt.openUrlExternally(modelData)
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    Button {
+                                        id: copyUrlBtn
+                                        text: remotePageCol.copiedFeedback ? qsTr("LNG_00910") : qsTr("LNG_00909")
+                                        implicitHeight: 28
+                                        leftPadding: 12
+                                        rightPadding: 12
+                                        contentItem: Text {
+                                            text: copyUrlBtn.text
+                                            color: "#22c55e"
+                                            font.pixelSize: 11
+                                            font.bold: true
+                                            horizontalAlignment: Text.AlignHCenter
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
+                                        background: Rectangle {
+                                            radius: 5
+                                            color: copyUrlBtn.hovered ? "#173d25" : "#0f1f16"
+                                            border.color: "#22c55e"
+                                            border.width: 1
+                                        }
+                                        onClicked: {
+                                            if (RemoteControl.addresses.length > 0) {
+                                                Clipboard.setText(RemoteControl.addresses[0]);
+                                                remotePageCol.copiedFeedback = true;
+                                                copiedResetTimer.restart();
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            Text {
+                                text: qsTr("LNG_00877")
+                                color: "#8a96a3"
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+                        }
+                    }
+
+                    // Desktop-only IP / CIDR Access Control card (Default-Deny, enforced before TLS handshake)
+                    GroupBox {
+                        visible: !Context.isAuxiliary
+                        title: qsTr("LNG_00966")
+                        Layout.fillWidth: true
+
+                        background: Rectangle {
+                            color: "#141a21"
+                            border.color: "#2a3540"
+                            border.width: 1
+                            radius: 8
+                        }
+                        label: Text {
+                            text: parent.title
+                            color: "#00f5d4"
+                            font.bold: true
+                            font.pixelSize: 12
+                        }
+
+                        ColumnLayout {
+                            anchors.fill: parent
+                            spacing: 10
+
+                            Text {
+                                text: qsTr("LNG_00967")
+                                color: "#8a96a3"
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
+                            CheckBox {
+                                id: rcAllowPrivateChk
+                                text: qsTr("LNG_00968")
+                                palette.highlight: "#00f5d4"
+                                onToggled: remotePageCol.commitAclIfValid(false)
+                                Layout.fillWidth: true
+                            }
+
+                            CheckBox {
+                                id: rcAllowLoopbackChk
+                                text: qsTr("LNG_00969")
+                                palette.highlight: "#00f5d4"
+                                onToggled: remotePageCol.commitAclIfValid(false)
+                                Layout.fillWidth: true
+                            }
+
+                            Label { text: qsTr("LNG_00970"); color: "#eeeeee"; font.pixelSize: 11 }
+                            Rectangle {
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: 86
+                                color: "#0f151b"
+                                radius: 4
+                                border.color: !remotePageCol.allowValidation.valid ? "#ef4444" : (rcAllowIpsArea.activeFocus ? "#ff7a00" : "#2a3540")
+                                border.width: 1
+
+                                ScrollView {
+                                    anchors.fill: parent
+                                    anchors.margins: 4
+                                    clip: true
+
+                                    TextArea {
+                                        id: rcAllowIpsArea
+                                        color: "white"
+                                        font.family: "monospace"
+                                        font.pixelSize: 11
+                                        selectByMouse: true
+                                        placeholderText: "10.192.1.0/24\n192.168.1.50\n192.168.1.10-192.168.1.25"
+                                        background: Item {}
+                                        onTextChanged: {
+                                            if (!remotePageCol.isSyncingForm) {
+                                                remotePageCol.refreshAclValidation();
+                                            }
+                                        }
+                                        onActiveFocusChanged: {
+                                            if (!activeFocus && !remotePageCol.isSyncingForm) {
+                                                remotePageCol.commitAclIfValid(false);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            Text {
+                                visible: !remotePageCol.allowValidation.valid
+                                text: qsTr("LNG_00974").arg((remotePageCol.allowValidation.invalidLines || []).join(", "))
+                                color: "#ef4444"
+                                font.pixelSize: 10
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
+                            Rectangle {
+                                visible: remotePageCol.allowValidation.hasPublicOrWildcard
+                                Layout.fillWidth: true
+                                radius: 6
+                                color: "#2b1d12"
+                                border.color: "#f59e0b"
+                                border.width: 1
+                                implicitHeight: pubWarnTxt.implicitHeight + 12
+
+                                Text {
+                                    id: pubWarnTxt
+                                    anchors.fill: parent
+                                    anchors.margins: 6
+                                    text: qsTr("LNG_00975")
+                                    color: "#fcd34d"
+                                    font.pixelSize: 10
+                                    wrapMode: Text.WordWrap
+                                }
+                            }
+
+                            Label { text: qsTr("LNG_00971"); color: "#eeeeee"; font.pixelSize: 11 }
+                            Rectangle {
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: 74
+                                color: "#0f151b"
+                                radius: 4
+                                border.color: !remotePageCol.blockValidation.valid ? "#ef4444" : (rcBlockIpsArea.activeFocus ? "#ff7a00" : "#2a3540")
+                                border.width: 1
+
+                                ScrollView {
+                                    anchors.fill: parent
+                                    anchors.margins: 4
+                                    clip: true
+
+                                    TextArea {
+                                        id: rcBlockIpsArea
+                                        color: "white"
+                                        font.family: "monospace"
+                                        font.pixelSize: 11
+                                        selectByMouse: true
+                                        placeholderText: "192.168.1.99\n192.168.2.0/24"
+                                        background: Item {}
+                                        onTextChanged: {
+                                            if (!remotePageCol.isSyncingForm) {
+                                                remotePageCol.refreshAclValidation();
+                                            }
+                                        }
+                                        onActiveFocusChanged: {
+                                            if (!activeFocus && !remotePageCol.isSyncingForm) {
+                                                remotePageCol.commitAclIfValid(false);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            Text {
+                                visible: !remotePageCol.blockValidation.valid
+                                text: qsTr("LNG_00974").arg((remotePageCol.blockValidation.invalidLines || []).join(", "))
+                                color: "#ef4444"
+                                font.pixelSize: 10
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 10
+
+                                CctvButton {
+                                    id: applyAclBtn
+                                    text: qsTr("LNG_00972")
+                                    isCeladon: true
+                                    cornerRadius: 6
+                                    implicitHeight: 32
+                                    implicitWidth: 160
+                                    enabled: remotePageCol.allowValidation.valid && remotePageCol.blockValidation.valid
+                                    onClicked: {
+                                        remotePageCol.commitAclIfValid(true);
+                                    }
+                                }
+
+                                Text {
+                                    visible: remotePageCol.aclSavedFeedback
+                                    text: qsTr("LNG_00973")
+                                    color: "#22c55e"
+                                    font.pixelSize: 11
+                                    font.bold: true
+                                    Layout.fillWidth: true
+                                }
+                            }
+
+                            Rectangle { Layout.fillWidth: true; height: 1; color: "#22303c" }
+
+                            // Live IP rule tester
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 8
+
+                                Label { text: qsTr("LNG_00976"); color: "#cfd8dc"; font.pixelSize: 11 }
+                                TextField {
+                                    id: rcTestIpField
+                                    Layout.preferredWidth: 170
+                                    placeholderText: "10.192.1.5"
+                                    selectByMouse: true
+                                    color: "white"
+                                    font.family: "monospace"
+                                    font.pixelSize: 11
+                                    onTextChanged: remotePageCol.refreshIpTest()
+                                    background: Rectangle {
+                                        color: "#0f151b"
+                                        radius: 4
+                                        border.color: rcTestIpField.activeFocus ? "#00f5d4" : "#2a3540"
+                                    }
+                                }
+
+                                Rectangle {
+                                    visible: rcTestIpField.text.trim() !== ""
+                                    implicitWidth: testIpTxt.implicitWidth + 14
+                                    implicitHeight: 24
+                                    radius: 5
+                                    color: !remotePageCol.testIpResult.valid ? "#2e1a1d" : (remotePageCol.testIpResult.allowed ? "#102819" : "#2e1a1d")
+                                    border.color: !remotePageCol.testIpResult.valid ? "#ef4444" : (remotePageCol.testIpResult.allowed ? "#22c55e" : "#ef4444")
+                                    Text {
+                                        id: testIpTxt
+                                        anchors.centerIn: parent
+                                        font.pixelSize: 10
+                                        font.bold: true
+                                        color: !remotePageCol.testIpResult.valid ? "#ff8080" : (remotePageCol.testIpResult.allowed ? "#4ade80" : "#ff8080")
+                                        text: !remotePageCol.testIpResult.valid
+                                            ? "Invalid IP"
+                                            : (remotePageCol.testIpResult.allowed
+                                                ? qsTr("LNG_00977").arg(remotePageCol.testIpResult.matchedRule || remotePageCol.testIpResult.reason)
+                                                : qsTr("LNG_00978").arg(remotePageCol.testIpResult.matchedRule || remotePageCol.testIpResult.reason))
+                                    }
+                                }
+
+                                Item { Layout.fillWidth: true }
+                            }
+
+                            // Recently blocked connections log with quick "+ Allow" action
+                            ColumnLayout {
+                                visible: RemoteControl.recentBlockedIps.length > 0
+                                Layout.fillWidth: true
+                                spacing: 6
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    Text {
+                                        text: qsTr("LNG_00979")
+                                        color: "#ffbe80"
+                                        font.pixelSize: 11
+                                        font.bold: true
+                                        Layout.fillWidth: true
+                                    }
+                                    Button {
+                                        id: clearBlockedBtn
+                                        text: qsTr("LNG_00981")
+                                        implicitHeight: 22
+                                        leftPadding: 8
+                                        rightPadding: 8
+                                        onClicked: RemoteControl.clearRecentBlockedIps()
+                                        contentItem: Text {
+                                            text: clearBlockedBtn.text
+                                            color: clearBlockedBtn.hovered ? "#ffffff" : "#94a3b8"
+                                            font.pixelSize: 10
+                                        }
+                                        background: Rectangle {
+                                            radius: 4
+                                            color: clearBlockedBtn.hovered ? "#2a3540" : "#1c242c"
+                                            border.color: "#2a3540"
+                                        }
+                                    }
+                                }
+
+                                Repeater {
+                                    model: RemoteControl.recentBlockedIps
+                                    delegate: Rectangle {
+                                        Layout.fillWidth: true
+                                        implicitHeight: 28
+                                        radius: 5
+                                        color: "#1b1416"
+                                        border.color: "#4a252a"
+
+                                        RowLayout {
+                                            anchors.fill: parent
+                                            anchors.leftMargin: 8
+                                            anchors.rightMargin: 6
+                                            spacing: 8
+                                            Text {
+                                                text: modelData.ip
+                                                color: "#ff8080"
+                                                font.family: "monospace"
+                                                font.pixelSize: 11
+                                                font.bold: true
+                                            }
+                                            Text {
+                                                text: modelData.time + " • " + modelData.reason
+                                                color: "#94a3b8"
+                                                font.pixelSize: 10
+                                                Layout.fillWidth: true
+                                                elide: Text.ElideRight
+                                            }
+                                            Button {
+                                                id: quickAllowBtn
+                                                text: qsTr("LNG_00980")
+                                                implicitHeight: 20
+                                                leftPadding: 8
+                                                rightPadding: 8
+                                                contentItem: Text {
+                                                    text: quickAllowBtn.text
+                                                    color: quickAllowBtn.hovered ? "#0f151b" : "#4ade80"
+                                                    font.pixelSize: 10
+                                                    font.bold: true
+                                                }
+                                                background: Rectangle {
+                                                    radius: 4
+                                                    color: quickAllowBtn.hovered ? "#22c55e" : "#102819"
+                                                    border.color: "#22c55e"
+                                                }
+                                                onClicked: {
+                                                    var cur = rcAllowIpsArea.text.trim();
+                                                    rcAllowIpsArea.text = cur === "" ? modelData.ip : (cur + "\n" + modelData.ip);
+                                                    rootWindow.saveRemoteAccessPolicy(
+                                                        rcAllowPrivateChk.checked,
+                                                        rcAllowLoopbackChk.checked,
+                                                        rcAllowIpsArea.text,
+                                                        rcBlockIpsArea.text
+                                                    );
+                                                    remotePageCol.aclSavedFeedback = true;
+                                                    aclSavedResetTimer.restart();
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Read-only Remote Control Audit Log viewer (retention configured strictly in KVision.conf)
+                    GroupBox {
+                        visible: !Context.isAuxiliary
+                        title: qsTr("LNG_00990")
+                        Layout.fillWidth: true
+
+                        background: Rectangle {
+                            color: "#141a21"
+                            border.color: "#2a3540"
+                            border.width: 1
+                            radius: 8
+                        }
+                        label: Text {
+                            text: parent.title
+                            color: "#00f5d4"
+                            font.bold: true
+                            font.pixelSize: 12
+                        }
+
+                        ColumnLayout {
+                            anchors.fill: parent
+                            spacing: 10
+
+                            Text {
+                                text: qsTr("LNG_00991").arg(RemoteControl.auditLogRetentionDays)
+                                color: "#8a96a3"
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 6
+
+                                Repeater {
+                                    model: ["all", "auth", "action", "blocked"]
+                                    delegate: Button {
+                                        id: auditCatBtn
+                                        text: modelData === "all" ? qsTr("LNG_00992")
+                                              : (modelData === "auth" ? qsTr("LNG_00993")
+                                                 : (modelData === "action" ? qsTr("LNG_00994") : qsTr("LNG_00995")))
+                                        highlighted: remotePageCol.auditLogCategory === modelData
+                                        implicitHeight: 28
+                                        leftPadding: 10
+                                        rightPadding: 10
+                                        contentItem: Text {
+                                            text: auditCatBtn.text
+                                            color: auditCatBtn.highlighted ? "#00f5d4" : "#cfd8dc"
+                                            font.bold: auditCatBtn.highlighted
+                                            font.pixelSize: 11
+                                            horizontalAlignment: Text.AlignHCenter
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
+                                        background: Rectangle {
+                                            radius: 5
+                                            color: auditCatBtn.highlighted ? "#122b2e" : (auditCatBtn.hovered ? "#2a3540" : "#1c242c")
+                                            border.color: auditCatBtn.highlighted ? "#00f5d4" : "#2a3540"
+                                            border.width: auditCatBtn.highlighted ? 1.5 : 1
+                                        }
+                                        onClicked: {
+                                            remotePageCol.auditLogCategory = modelData;
+                                            remotePageCol.refreshAuditLogs();
+                                        }
+                                    }
+                                }
+
+                                TextField {
+                                    id: rcAuditSearchField
+                                    Layout.fillWidth: true
+                                    Layout.minimumWidth: 120
+                                    placeholderText: qsTr("LNG_00996")
+                                    selectByMouse: true
+                                    color: "white"
+                                    font.pixelSize: 11
+                                    onTextChanged: remotePageCol.refreshAuditLogs()
+                                    background: Rectangle {
+                                        color: "#0f151b"
+                                        radius: 4
+                                        border.color: rcAuditSearchField.activeFocus ? "#00f5d4" : "#2a3540"
+                                    }
+                                }
+
+                                Button {
+                                    id: rcAuditRefreshBtn
+                                    text: qsTr("LNG_00997")
+                                    implicitHeight: 28
+                                    leftPadding: 12
+                                    rightPadding: 12
+                                    contentItem: Text {
+                                        text: rcAuditRefreshBtn.text
+                                        color: rcAuditRefreshBtn.hovered ? "#00f5d4" : "#cfd8dc"
+                                        font.pixelSize: 11
+                                        font.bold: true
+                                        horizontalAlignment: Text.AlignHCenter
+                                        verticalAlignment: Text.AlignVCenter
+                                    }
+                                    background: Rectangle {
+                                        radius: 5
+                                        color: rcAuditRefreshBtn.hovered ? "#2a3540" : "#1c242c"
+                                        border.color: rcAuditRefreshBtn.hovered ? "#00f5d4" : "#2a3540"
+                                        border.width: 1
+                                    }
+                                    onClicked: {
+                                        RemoteControl.reloadAuditLogs();
+                                        remotePageCol.refreshAuditLogs();
+                                    }
+                                }
+                            }
+
+                            Rectangle {
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: 280
+                                color: "#0f151b"
+                                radius: 6
+                                border.color: "#2a3540"
+                                border.width: 1
+                                clip: true
+
+                                ListView {
+                                    id: auditLogListView
+                                    anchors.fill: parent
+                                    anchors.margins: 4
+                                    clip: true
+                                    spacing: 2
+                                    model: remotePageCol.auditLogRows
+                                    boundsBehavior: Flickable.StopAtBounds
+                                    ScrollBar.vertical: ScrollBar {
+                                        policy: ScrollBar.AsNeeded
+                                    }
+
+                                    delegate: Rectangle {
+                                        width: auditLogListView.width - 10
+                                        implicitHeight: auditRowLayout.implicitHeight + 8
+                                        radius: 4
+                                        color: index % 2 === 0 ? "#121920" : "#0f151b"
+
+                                        RowLayout {
+                                            id: auditRowLayout
+                                            anchors.left: parent.left
+                                            anchors.right: parent.right
+                                            anchors.verticalCenter: parent.verticalCenter
+                                            anchors.leftMargin: 8
+                                            anchors.rightMargin: 8
+                                            spacing: 8
+
+                                            Text {
+                                                text: modelData.iso || ""
+                                                color: "#8a96a3"
+                                                font.family: "monospace"
+                                                font.pixelSize: 10
+                                                Layout.preferredWidth: 126
+                                            }
+
+                                            Rectangle {
+                                                radius: 4
+                                                color: remotePageCol.auditBadgeBg(modelData.type)
+                                                border.color: remotePageCol.auditBadgeColor(modelData.type)
+                                                border.width: 1
+                                                implicitWidth: 78
+                                                implicitHeight: 18
+
+                                                Text {
+                                                    anchors.centerIn: parent
+                                                    text: remotePageCol.auditBadgeLabel(modelData.type)
+                                                    color: remotePageCol.auditBadgeColor(modelData.type)
+                                                    font.pixelSize: 9
+                                                    font.bold: true
+                                                }
+                                            }
+
+                                            Text {
+                                                text: modelData.ip || ""
+                                                color: "#cbd5e1"
+                                                font.family: "monospace"
+                                                font.pixelSize: 11
+                                                Layout.preferredWidth: 110
+                                                elide: Text.ElideRight
+                                            }
+
+                                            Text {
+                                                visible: (modelData.user || "") !== ""
+                                                text: modelData.user || ""
+                                                color: "#e2e8f0"
+                                                font.pixelSize: 11
+                                                font.bold: true
+                                                Layout.maximumWidth: 120
+                                                elide: Text.ElideRight
+                                            }
+
+                                            Text {
+                                                text: (modelData.action || "") + ((modelData.detail || "") !== "" ? (" → " + modelData.detail) : "")
+                                                color: "#94a3b8"
+                                                font.pixelSize: 11
+                                                wrapMode: Text.WrapAnywhere
+                                                Layout.fillWidth: true
+                                            }
+                                        }
+                                    }
+                                }
+
+                                Text {
+                                    anchors.centerIn: parent
+                                    visible: remotePageCol.auditLogRows.length === 0
+                                    text: qsTr("LNG_00998")
+                                    color: "#64748b"
+                                    font.pixelSize: 12
+                                }
+                            }
+
+                            Text {
+                                text: qsTr("LNG_00999").arg(remotePageCol.auditLogRows.length).arg(RemoteControl.auditLogCount)
+                                color: "#8a96a3"
+                                font.pixelSize: 10
+                                Layout.fillWidth: true
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 
     // Modal dialogs declared safely at root scope
+    Popup {
+        id: gpuInfoPopup
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        width: Math.min(540, parent ? parent.width - 40 : 500)
+        modal: true
+        focus: true
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+        padding: 18
+
+        background: Rectangle {
+            color: "#141a21"
+            border.color: "#00f5d4"
+            border.width: 1
+            radius: 10
+        }
+
+        contentItem: ColumnLayout {
+            spacing: 12
+
+            Text {
+                text: qsTr("LNG_00854")
+                color: "#00f5d4"
+                font.pixelSize: 14
+                font.bold: true
+                Layout.fillWidth: true
+            }
+
+            Text {
+                text: qsTr("LNG_00855")
+                color: "#e2e8f0"
+                font.pixelSize: 12
+                lineHeight: 1.35
+                wrapMode: Text.WordWrap
+                Layout.fillWidth: true
+            }
+
+            Button {
+                text: qsTr("LNG_00886")
+                Layout.alignment: Qt.AlignRight
+                implicitWidth: 96
+                implicitHeight: 30
+                contentItem: Text {
+                    text: parent.text
+                    color: "#eeeeee"
+                    font.pixelSize: 12
+                    font.bold: true
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                }
+                background: Rectangle {
+                    color: parent.hovered ? "#2a3540" : "#1c242c"
+                    border.color: "#00f5d4"
+                    border.width: 1
+                    radius: 6
+                }
+                onClicked: gpuInfoPopup.close()
+            }
+        }
+    }
+
     ConfirmDialog {
         id: resetViewportFillOverridesDialog
         title: qsTr("LNG_00827")

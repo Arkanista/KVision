@@ -1,3 +1,39 @@
+kvision (3.3.0-1) unstable; urgency=medium
+
+  * Add opt-in hardware (GPU) video decoding (global, per-layout, and auxiliary window controls) with shared slot limits, automatic VRAM/RAM safety guard, freeze-free live switching, dynamic slot rebalancing, tighter hardware frame queues, circuit breaker, and detailed decoding badges
+  * Add a global live stream quality switch (Auto / Main / Sub) for cameras set to Auto mode
+  * Add a disabled-by-default HTTPS LAN Web Remote Control panel with per-window sections, live grid preview with on-demand frame capture, live stats charts, display and context-menu toggles, config export/import with optional restart, remote restart, workstation name, remembered form settings, and a protected custom update channel
+  * Add desktop-only Default-Deny IP/CIDR Access Control (private LAN and localhost allowed by default) with live IP tester and recently blocked list, plus a persistent 30-day remote access audit log viewable read-only in Settings (retention editable only in KVision.conf)
+  * Add performance profiles for weaker hardware (Normal, Eco with configurable 5/8/10/12/15 FPS cap, smart >960px grid downscaling and smooth disabled, and Ultra-Eco keyframes-only for >4 camera grids) plus true per-window pause of video decoding and rendering when minimized across Windows, X11, and Linux Wayland
+  * Redesign Layout Groups editor with live top-bar preview and drag-and-drop, unify live/archive/recorder action bars with configurable transparency, add dedicated Decoding & Quality and Remote Control tabs, and add dual-line CPU/GPU/VRAM charts (total system vs. KVision) including integrated GPUs
+  * Automatically re-acquire Linux D-Bus Keep Awake / Prevent Screen Blanking inhibitors on late start or service restart; fix language-switch freezes/crashes, IP ACL persistence, un-minimize resume, remote restart conflicts, NVR layout naming, version wrapping, and window size persistence
+
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Fri, 25 Dec 2026 16:00:00 +0100
+
+kvision (3.3.0~beta3-1) unstable; urgency=medium
+
+  * Re-acquire Linux D-Bus Keep Awake / Prevent Screen Blanking inhibitors (org.freedesktop.ScreenSaver, org.gnome.SessionManager, org.freedesktop.PowerManagement.Inhibit) whenever a desktop service starts late at login or restarts
+
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Thu, 24 Dec 2026 14:03:00 +0100
+
+kvision (3.3.0~beta2-1) unstable; urgency=medium
+
+  * Add an automatic VRAM/RAM safety guard (NVML, Linux DRM sysfs, Windows DXGI, and iGPU RAM headroom) with a virtual in-flight reservation buffer so remaining cameras safely stay on CPU when graphics memory runs low, without slowing down grid startup
+  * Add freeze-free live CPU/GPU layout switching with slot/VRAM pre-check (skipping unnecessary reloads) and gentle per-tile stagger, fullscreen GPU pre-check, and debounced dynamic viewport rebalancing when raising or lowering the GPU slot limit
+  * Reduce per-stream GPU VRAM usage by tightening hardware decoder frame queues, add an automatic 30-second allocation-failure circuit breaker, and show a subtle VRAM limit indicator in Settings and the web remote panel
+
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Tue, 22 Dec 2026 23:00:00 +0100
+
+kvision (3.3.0~beta1-1) unstable; urgency=medium
+
+  * Add opt-in hardware (GPU) video decoding with global, per-layout (Default/GPU/CPU), and auxiliary window settings, shared cross-process GPU slot limits, automatic CPU fallback, detailed decoding badges, and dual-line CPU, GPU, and VRAM usage charts (total system vs. KVision) with integrated GPU support (Intel i915/xe, AMD APU, Windows shared GPU memory)
+  * Add a global live stream quality switch (Auto / Main / Sub) for cameras set to Auto mode
+  * Add a built-in, disabled-by-default HTTPS LAN Web Remote Control panel with separate sections for the main window and each auxiliary window, per-window fullscreen and live grid preview with on-demand frame capture, per-layout decoding controls, live system statistics charts, overlay/context-menu checkboxes, config export/import, update checks, and remote restart
+  * Add dedicated Decoding & Quality and Remote Control tabs in Settings, plus a protected custom update channel field
+  * Fix desktop UI freezes/crashes on language change, remote restart single-instance conflicts, auxiliary window GPU startup race, integrated GPU /proc/<pid>/fdinfo stats reading, default NVR layout naming in the web panel and Tools window, Settings sidebar version wrapping, and window size persistence across fullscreen/maximize transitions
+
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Tue, 22 Dec 2026 15:15:00 +0100
+
 kvision (3.2.0-1) unstable; urgency=medium
 
   * Add video fit / aspect ratio controls (Keep aspect ratio, Fill / Crop, Stretch) globally, per camera (with bulk toggle), and per viewport (right-click submenu and Layout & Grid Tools), plus a Reset viewports action

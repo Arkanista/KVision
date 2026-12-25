@@ -53,9 +53,11 @@ KVision uses a multi-process model so each monitor gets an independent QML engin
    * Spawned via `Context::startAuxiliaryProcess()`.
    * Acquires one of `auxiliaryLimit` (0–3) slot lock files via `QLockFile` in `main.cpp::acquireAuxiliarySlot()` (cross-platform on Linux and Windows; no `/proc` process counting).
    * If no slot is available, loads `AuxiliaryLimitWarning.qml`.
-3. **Cross-Process Configuration Sync**:
+3. **Cross-Process Configuration & State Sync**:
    * All instances share the INI config file (`~/.config/KVision/KVision.conf` on Linux, `%APPDATA%\KVision\KVision.ini` on Windows, or temp INI in `--demo` mode) using `QSettings::IniFormat`.
    * [`QFileSystemWatcher`](../src/context.cpp) detects edits and emits debounced `Context::configFileChanged()` so open windows hot-reload models and settings.
+   * Shared cross-process GPU & window registry (`QmlAVHWDevice` in [`qmlavhwoutput.cpp`](../src/qmlav/src/qmlavhwoutput.cpp)): `<temp>/kvision-hwstate-<sha256_16>.json` + `.lock` tracks active HW decoders, active layout index/name, fullscreen state, and dead-PID reaping across main + all auxiliary processes.
+   * Auxiliary IPC bridge (`RemoteControl`): each auxiliary window runs a `QLocalServer` on `kvision-aux-<sha256_16>-<auxId>` so the web panel can query per-window grids/snapshots and toggle layout/fullscreen on specific auxiliary monitors.
 
 ---
 
@@ -65,10 +67,25 @@ KVision uses a multi-process model so each monitor gets an independent QML engin
 * **Zero-Latency Realtime Pacing**: For live RTSP (`m_context->clock.realTime = true`), presentation delays are bypassed.
 * **Bounded Queues**:
   * Packet queue limit: `PACKETS_LIMIT = 64`.
-  * Video frame queue limit: `VIDEO_FRAMES_LIMIT = 8`.
+  * Video frame queue limit: `VIDEO_FRAMES_LIMIT = 8` for CPU decoding, tightened to `kHwVideoFramesLimit = 3` (`extra_hw_frames = 5`) for HW live streams to cut VRAM footprint.
   * Audio frame queue limit: `AUDIO_FRAMES_LIMIT = 32`.
   * Dropping overflowing frames (`m_counters.framesDiscarded++`) prevents unbounded RAM growth.
 * **Single Thread per Decoder**: `m_avCodecCtx->thread_count = 1` prevents thread explosion on 16–36 camera walls.
+* **Opt-In Hardware (GPU) Decoding Safety** (default: `"cpu"`):
+  1. **Crash-isolated subprocess probe**: `VideoDecoding::check()` spawns `kvision --probe-gpu` with a 5s timeout before GPU decoding is ever activated (protecting native, AppImage, and Flatpak builds). If it crashes or times out, GPU decoding stays disabled for the session.
+  2. **Shared `AVHWDeviceContext`, cross-process slot cap & live rebalancing**: `QmlAVHWDevice` opens one HW device per type (`VA-API`/`CUDA` on Linux, `D3D11VA`/`DXVA2` on Windows) and enforces `maxGpuSlots` globally across main + auxiliary processes via `kvision-hwstate-<hash>.json`. Fullscreen viewports get `hwAccelPriority` (`limit + 1`). Changing `maxGpuSlots` at runtime triggers a debounced (300 ms) `ViewportsLayout::rebalanceGpuSlots()` call that upgrades waiting CPU cameras or releases excess GPU streams (skipping fullscreen tiles).
+  3. **Automatic VRAM/RAM safety guard & circuit breaker**: Before granting a slot, `QmlAVHWDevice` checks real available VRAM (NVIDIA NVML, Linux DRM sysfs, Windows DXGI via dynamic `QLibrary("dxgi")`) — or system RAM on iGPUs (`/proc/meminfo` via `readAll()`, Windows `GlobalMemoryStatusEx`) — cached for 200 ms with a 64 MB/slot virtual in-flight reservation (2 s window) so parallel startup stays fast without oversubscribing VRAM. On `avcodec_open2` failure or 12 consecutive HW decode errors, `reportAllocationFailure()` trips a 30 s circuit breaker (`softMax = active`) and latches `vramGuardActive` (`VRAM limit` indicator in Settings and Web Remote Control), which persists while `0 < active < max` and the circuit breaker or VRAM headroom guard is limiting slots (clearing when `active == 0`, `active >= max`, or `maxGpuSlots` changes).
+  4. **Freeze-free live switching & readback**: `Player.qml` checks `VideoDecoding.canAllocateGpuSlot()` via `hwSwitchTimer` before calling `reload()`, leaving excess viewports seamlessly on CPU with zero reconnect/flicker while gently staggering switching tiles (`45 ms` upgrade / `30 ms` downgrade). Because Qt 5 uses no zero-copy EGL/DMABuf output here, `QmlAVVideoBuffer_GPU::map()` in [`qmlavvideobuffer.cpp`](../src/qmlav/src/qmlavvideobuffer.cpp) transfers decoded frames from VRAM back to RAM (`av_hwframe_transfer_data`) for Qt texture upload.
+
+### 3.1b. LAN Web Remote Control ([`RemoteControl`](../src/remotecontrol.h) + [`IpAccessControl`](../src/ipaccesscontrol.h) + [`remote.html`](../src/remote.html))
+* Disabled by default; enforces configurable `IpAccessControl` (IP/CIDR/IPv4-range allowlist & blocklist, Default-Deny, private networks allowed by default, blocklist overrides allowlist, localhost safeguard) directly in `TlsTcpServer::incomingConnection()` **before** the TLS handshake, with rate-limited blocked-IP logging and desktop-only rule editing.
+* Defaults to **HTTPS (TLS 1.2+)** using an auto-generated self-signed certificate (or user-provided `.crt`/`.key`), with HTTP Digest auth and 5-attempt / 60s IP lockout.
+* Displays a configurable workstation name (defaults to `QSysInfo::machineHostName()` across Windows and Linux) in the header and page title.
+* Exposes REST endpoints for status, layout switching (main & auxiliary), per-window fullscreen, live grid preview & on-demand snapshots, global stream/decoding/performance-profile controls, dual-line system stats, config export/import, update checks, and clean restart.
+
+### 3.1c. System Telemetry ([`SystemStats`](../src/systemstats.h))
+* Reports both **total system** and **KVision-only** metrics for CPU %, GPU %, and VRAM (`totalCpuUsage`/`cpuUsage`, `totalGpuUsage`/`gpuUsage`, `totalVramUsage`/`vramUsage`/`vramCapacity`).
+* Sources: NVIDIA NVML (`nvmlDeviceGetUtilizationRates` + per-process stats when supported), Windows PDH (`Dedicated`/`Local`/`Shared` memory + engine buckets), Linux `/proc/stat`, `/sys/class/drm`, and Linux DRM `/proc/<pid>/fdinfo` (`i915`, `xe`, `amdgpu`, including `drm-resident-system*` and `xe` `drm-cycles-*`/`drm-total-cycles-*`).
 
 ### 3.2. Hikvision HCNetSDK, OpenSSL 1.1 Isolation & ISAPI
 * **Private OpenSSL 1.1 Isolation ([`hikvisionsdkopenssl.h`](../src/hikvisionsdkopenssl.h))**:
@@ -87,7 +104,7 @@ KVision uses a multi-process model so each monitor gets an independent QML engin
 
 ### 3.3. Desktop Integration ([`SystemIntegration`](../src/systemintegration.h))
 * **Keep Awake & Prevent Screen Blanking**: Enabled by default (`preventSleep = true`, `preventScreenBlanking = true`).
-  * Linux: D-Bus inhibitors (`org.freedesktop.ScreenSaver`, `org.gnome.SessionManager`, `org.freedesktop.PowerManagement.Inhibit`) + `systemd-logind` inhibitor FD.
+  * Linux: D-Bus inhibitors (`org.freedesktop.ScreenSaver`, `org.gnome.SessionManager`, `org.freedesktop.PowerManagement.Inhibit`) + `systemd-logind` inhibitor FD. A `QDBusServiceWatcher` tracks registrations/owner changes for all three session-bus services and automatically re-acquires active inhibitors when a desktop service starts late (e.g. during autostart at login) or restarts.
   * Windows: `SetThreadExecutionState`.
 * **Start at Login**: XDG `.desktop` autostart entry on Linux (outside Flatpak) or `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` on Windows, launching fullscreen.
 

@@ -1732,335 +1732,428 @@ ColumnLayout {
                             }
                         }
 
-                        // Right-aligned action buttons cluster
-                        RowLayout {
+                        // Right-aligned unified segmented action bar
+                        Rectangle {
+                            id: nvrActionBar
                             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                            spacing: 6
+                            implicitWidth: nvrActionRow.implicitWidth + 2
+                            implicitHeight: 30
+                            height: 30
+                            radius: 6
+                            color: "#0f151b"
+                            border.color: "#2a3540"
+                            border.width: 1
                             enabled: recorderDragState.sourceIdx === -1
 
-                            Button {
-                                id: webBtn
-                                implicitWidth: 30
-                                implicitHeight: 30
-                                padding: 0
-                                horizontalPadding: 0
-                                verticalPadding: 0
-
-                                contentItem: Item {
-                                    Image {
-                                        anchors.centerIn: parent
-                                        width: 16
-                                        height: 16
-                                        fillMode: Image.PreserveAspectFit
-                                        sourceSize: Qt.size(32, 32)
-                                        source: {
-                                            var colorStr = webBtn.hovered ? "%237ccaff" : "%2356b4f5";
-                                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'></path><polyline points='15 3 21 3 21 9'></polyline><line x1='10' y1='14' x2='21' y2='3'></line></svg>";
-                                        }
-                                    }
-                                }
-
-                                background: Rectangle {
-                                    color: webBtn.pressed ? "#cc121214" : (webBtn.hovered ? "#1d3448" : "#142330")
-                                    radius: 6
-                                    border.color: webBtn.hovered ? "#56b4f5" : "#254663"
-                                    border.width: 1
-                                }
-
-                                onClicked: {
-                                    var hPort = modelData.httpPort || (modelData.port == 8000 ? 80 : modelData.port) || 80;
-                                    var url = "http://" + modelData.ip + (hPort == 80 ? "" : ":" + hPort);
-                                    Qt.openUrlExternally(url);
-                                }
-
-                                ToolTip.delay: Compact.toolTipDelay
-                                ToolTip.timeout: Compact.toolTipTimeout
-                                ToolTip.visible: webBtn.hovered
-                                ToolTip.text: qsTr("LNG_00082")
-                            }
-
-                            Item {
-                                id: layoutBtnWrap
-                                implicitWidth: 30
-                                implicitHeight: 30
-                                Layout.preferredWidth: 30
-                                Layout.preferredHeight: 30
+                            Row {
+                                id: nvrActionRow
+                                anchors.centerIn: parent
+                                spacing: 0
+                                height: 28
 
                                 Button {
-                                    id: layoutBtn
-                                    anchors.fill: parent
+                                    id: webBtn
+                                    implicitWidth: 30
+                                    implicitHeight: 28
                                     padding: 0
                                     horizontalPadding: 0
                                     verticalPadding: 0
-                                    focusPolicy: Qt.NoFocus
-
-                                    readonly property var layoutState: {
-                                        var _r = rootPanel.layoutRevision;
-                                        return rootPanel.getRecorderLayoutState(modelData.ip);
-                                    }
-                                    readonly property bool layoutExists: layoutState.exists
-                                    readonly property bool canRestore: !layoutExists && rootPanel.countActiveCameras(modelData.cameras) > 0
-                                    enabled: canRestore
-                                    opacity: canRestore ? 1.0 : 0.4
 
                                     contentItem: Item {
                                         Image {
                                             anchors.centerIn: parent
-                                            width: 16
-                                            height: 16
+                                            width: 15
+                                            height: 15
                                             fillMode: Image.PreserveAspectFit
                                             sourceSize: Qt.size(32, 32)
                                             source: {
-                                                if (layoutBtn.layoutExists) {
-                                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232dd4bf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='7' rx='1'></rect><rect x='14' y='3' width='7' height='7' rx='1'></rect><rect x='3' y='14' width='7' height='7' rx='1'></rect><rect x='14' y='14' width='7' height='7' rx='1'></rect></svg>";
-                                                }
-                                                var restoreColor = layoutBtn.canRestore
-                                                    ? (layoutBtn.hovered ? "%23ff9e2c" : "%23e0a84c")
-                                                    : "%238898a6";
-                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + restoreColor + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='7' rx='1'></rect><rect x='14' y='3' width='7' height='7' rx='1'></rect><rect x='3' y='14' width='7' height='7' rx='1'></rect><line x1='17.5' y1='14' x2='17.5' y2='21'></line><line x1='14' y1='17.5' x2='21' y2='17.5'></line></svg>";
+                                                var colorStr = webBtn.hovered ? "%237ccaff" : "%2356b4f5";
+                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'></path><polyline points='15 3 21 3 21 9'></polyline><line x1='10' y1='14' x2='21' y2='3'></line></svg>";
                                             }
                                         }
                                     }
 
-                                    background: Rectangle {
-                                        color: layoutBtn.layoutExists
-                                            ? "#132629"
-                                            : (layoutBtn.canRestore
-                                                ? (layoutBtn.pressed ? "#cc121214" : (layoutBtn.hovered ? "#3a2d1d" : "#221c15"))
-                                                : "#151d24")
-                                        radius: 6
-                                        border.color: layoutBtn.layoutExists
-                                            ? "#214e52"
-                                            : (layoutBtn.canRestore
-                                                ? (layoutBtn.hovered ? "#ff7a00" : "#5c4520")
-                                                : "#2a3540")
-                                        border.width: 1
+                                    background: Item {
+                                        Rectangle {
+                                            anchors.fill: parent
+                                            anchors.margins: 1
+                                            radius: 4
+                                            color: webBtn.pressed ? "#5538bdf8" : (webBtn.hovered ? "#3838bdf8" : "transparent")
+                                            Behavior on color { ColorAnimation { duration: 110 } }
+                                        }
                                     }
 
                                     onClicked: {
-                                        if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.restoreRecorderLayout) {
-                                            rootWindow.restoreRecorderLayout(modelData.ip);
-                                            rootPanel.layoutRevision++;
+                                        var hPort = modelData.httpPort || (modelData.port == 8000 ? 80 : modelData.port) || 80;
+                                        var url = "http://" + modelData.ip + (hPort == 80 ? "" : ":" + hPort);
+                                        Qt.openUrlExternally(url);
+                                    }
+
+                                    ToolTip.delay: Compact.toolTipDelay
+                                    ToolTip.timeout: Compact.toolTipTimeout
+                                    ToolTip.visible: webBtn.hovered
+                                    ToolTip.text: qsTr("LNG_00082")
+                                }
+
+                                Rectangle {
+                                    width: 1
+                                    height: 16
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    color: "#408898a6"
+                                }
+
+                                Item {
+                                    id: layoutBtnWrap
+                                    implicitWidth: 30
+                                    implicitHeight: 28
+                                    width: 30
+                                    height: 28
+
+                                    Button {
+                                        id: layoutBtn
+                                        anchors.fill: parent
+                                        padding: 0
+                                        horizontalPadding: 0
+                                        verticalPadding: 0
+                                        focusPolicy: Qt.NoFocus
+
+                                        readonly property var layoutState: {
+                                            var _r = rootPanel.layoutRevision;
+                                            return rootPanel.getRecorderLayoutState(modelData.ip);
+                                        }
+                                        readonly property bool layoutExists: layoutState.exists
+                                        readonly property bool canRestore: !layoutExists && rootPanel.countActiveCameras(modelData.cameras) > 0
+                                        enabled: canRestore
+                                        opacity: canRestore ? 1.0 : 0.55
+
+                                        contentItem: Item {
+                                            Image {
+                                                anchors.centerIn: parent
+                                                width: 15
+                                                height: 15
+                                                fillMode: Image.PreserveAspectFit
+                                                sourceSize: Qt.size(32, 32)
+                                                source: {
+                                                    if (layoutBtn.layoutExists) {
+                                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232dd4bf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='7' rx='1'></rect><rect x='14' y='3' width='7' height='7' rx='1'></rect><rect x='3' y='14' width='7' height='7' rx='1'></rect><rect x='14' y='14' width='7' height='7' rx='1'></rect></svg>";
+                                                    }
+                                                    var restoreColor = layoutBtn.canRestore
+                                                        ? (layoutBtn.hovered ? "%23ff9e2c" : "%23e0a84c")
+                                                        : "%238898a6";
+                                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + restoreColor + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='7' rx='1'></rect><rect x='14' y='3' width='7' height='7' rx='1'></rect><rect x='3' y='14' width='7' height='7' rx='1'></rect><line x1='17.5' y1='14' x2='17.5' y2='21'></line><line x1='14' y1='17.5' x2='21' y2='17.5'></line></svg>";
+                                                }
+                                            }
+                                        }
+
+                                        background: Item {
+                                            Rectangle {
+                                                anchors.fill: parent
+                                                anchors.margins: 1
+                                                radius: 4
+                                                color: layoutBtn.layoutExists
+                                                    ? "#282dd4bf"
+                                                    : (layoutBtn.canRestore
+                                                        ? (layoutBtn.pressed ? "#55ff7a00" : (layoutBtn.hovered ? "#38ff7a00" : "transparent"))
+                                                        : "transparent")
+                                                Behavior on color { ColorAnimation { duration: 110 } }
+                                            }
+                                            Rectangle {
+                                                visible: layoutBtn.layoutExists
+                                                anchors.left: parent.left
+                                                anchors.right: parent.right
+                                                anchors.bottom: parent.bottom
+                                                anchors.leftMargin: 5
+                                                anchors.rightMargin: 5
+                                                anchors.bottomMargin: 1
+                                                height: 2
+                                                radius: 1
+                                                color: "#2dd4bf"
+                                            }
+                                        }
+
+                                        onClicked: {
+                                            if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.restoreRecorderLayout) {
+                                                rootWindow.restoreRecorderLayout(modelData.ip);
+                                                rootPanel.layoutRevision++;
+                                            }
                                         }
                                     }
+
+                                    MouseArea {
+                                        id: layoutBtnHover
+                                        anchors.fill: parent
+                                        visible: !layoutBtn.enabled
+                                        hoverEnabled: true
+                                        acceptedButtons: Qt.NoButton
+                                    }
+
+                                    ToolTip.delay: Compact.toolTipDelay
+                                    ToolTip.timeout: Compact.toolTipTimeout
+                                    ToolTip.visible: layoutBtnHover.containsMouse || layoutBtn.hovered
+                                    ToolTip.text: layoutBtn.layoutExists
+                                        ? qsTr("LNG_00782")
+                                        : (layoutBtn.canRestore ? qsTr("LNG_00783") : qsTr("LNG_00784"))
                                 }
 
-                                MouseArea {
-                                    id: layoutBtnHover
-                                    anchors.fill: parent
-                                    visible: !layoutBtn.enabled
-                                    hoverEnabled: true
-                                    acceptedButtons: Qt.NoButton
+                                Rectangle {
+                                    width: 1
+                                    height: 16
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    color: "#408898a6"
                                 }
 
-                                ToolTip.delay: Compact.toolTipDelay
-                                ToolTip.timeout: Compact.toolTipTimeout
-                                ToolTip.visible: layoutBtnHover.containsMouse || layoutBtn.hovered
-                                ToolTip.text: layoutBtn.layoutExists
-                                    ? qsTr("LNG_00782")
-                                    : (layoutBtn.canRestore ? qsTr("LNG_00783") : qsTr("LNG_00784"))
-                            }
+                                Button {
+                                    id: listBtn
+                                    implicitWidth: 30
+                                    implicitHeight: 28
+                                    padding: 0
+                                    horizontalPadding: 0
+                                    verticalPadding: 0
 
-                            Button {
-                                id: listBtn
-                                implicitWidth: 30
-                                implicitHeight: 30
-                                padding: 0
-                                horizontalPadding: 0
-                                verticalPadding: 0
-
-                                contentItem: Item {
-                                    Image {
-                                        anchors.centerIn: parent
-                                        width: 16
-                                        height: 16
-                                        fillMode: Image.PreserveAspectFit
-                                        sourceSize: Qt.size(32, 32)
-                                        source: {
-                                            var colorStr = listBtn.hovered ? "%23c4b5fd" : "%23a78bfa";
-                                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2' ry='2'></rect><line x1='8' y1='21' x2='16' y2='21'></line><line x1='12' y1='17' x2='12' y2='21'></line></svg>";
+                                    contentItem: Item {
+                                        Image {
+                                            anchors.centerIn: parent
+                                            width: 15
+                                            height: 15
+                                            fillMode: Image.PreserveAspectFit
+                                            sourceSize: Qt.size(32, 32)
+                                            source: {
+                                                var colorStr = listBtn.hovered ? "%23c4b5fd" : "%23a78bfa";
+                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2' ry='2'></rect><line x1='8' y1='21' x2='16' y2='21'></line><line x1='12' y1='17' x2='12' y2='21'></line></svg>";
+                                            }
                                         }
                                     }
-                                }
 
-                                background: Rectangle {
-                                    color: listBtn.pressed ? "#cc121214" : (listBtn.hovered ? "#2c2545" : "#1e1a2e")
-                                    radius: 6
-                                    border.color: listBtn.hovered ? "#a78bfa" : "#3e3563"
-                                    border.width: 1
-                                }
-
-                                onClicked: {
-                                    rootPanel.openCamerasWindow(modelData);
-                                }
-
-                                ToolTip.delay: Compact.toolTipDelay
-                                ToolTip.timeout: Compact.toolTipTimeout
-                                ToolTip.visible: listBtn.hovered
-                                ToolTip.text: qsTr("LNG_00081")
-                            }
-
-                            Button {
-                                id: ptzToggleBtn
-                                implicitWidth: 30
-                                implicitHeight: 30
-                                padding: 0
-                                horizontalPadding: 0
-                                verticalPadding: 0
-                                focusPolicy: Qt.NoFocus
-                                readonly property bool ptzDisabled: !!modelData.disablePtz
-
-                                contentItem: Item {
-                                    Image {
-                                        anchors.centerIn: parent
-                                        width: 16
-                                        height: 16
-                                        fillMode: Image.PreserveAspectFit
-                                        sourceSize: Qt.size(32, 32)
-                                        source: {
-                                            var colorStr = ptzToggleBtn.ptzDisabled
-                                                ? "%23e08a8a"
-                                                : (ptzToggleBtn.hovered ? "%236ee7b7" : "%2334d399");
-                                            var slash = ptzToggleBtn.ptzDisabled
-                                                ? "<line x1='3' y1='3' x2='21' y2='21' stroke='%23ff4d4d' stroke-width='2.5'></line>"
-                                                : "";
-                                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
-                                                   "<polyline points='5 9 2 12 5 15'></polyline><polyline points='9 5 12 2 15 5'></polyline>" +
-                                                   "<polyline points='15 19 12 22 9 19'></polyline><polyline points='19 9 22 12 19 15'></polyline>" +
-                                                   "<line x1='2' y1='12' x2='22' y2='12'></line><line x1='12' y1='2' x2='12' y2='22'></line>" +
-                                                   slash + "</svg>";
+                                    background: Item {
+                                        Rectangle {
+                                            anchors.fill: parent
+                                            anchors.margins: 1
+                                            radius: 4
+                                            color: listBtn.pressed ? "#55a855f7" : (listBtn.hovered ? "#38a855f7" : "transparent")
+                                            Behavior on color { ColorAnimation { duration: 110 } }
                                         }
                                     }
+
+                                    onClicked: {
+                                        rootPanel.openCamerasWindow(modelData);
+                                    }
+
+                                    ToolTip.delay: Compact.toolTipDelay
+                                    ToolTip.timeout: Compact.toolTipTimeout
+                                    ToolTip.visible: listBtn.hovered
+                                    ToolTip.text: qsTr("LNG_00081")
                                 }
 
-                                background: Rectangle {
-                                    color: ptzToggleBtn.pressed
-                                        ? "#cc121214"
-                                        : (ptzToggleBtn.ptzDisabled
-                                            ? (ptzToggleBtn.hovered ? "#3d1e22" : "#2a1518")
-                                            : (ptzToggleBtn.hovered ? "#1b3b30" : "#132620"))
-                                    radius: 6
-                                    border.color: ptzToggleBtn.ptzDisabled
-                                        ? "#ff4d4d"
-                                        : (ptzToggleBtn.hovered ? "#34d399" : "#215241")
-                                    border.width: 1
+                                Rectangle {
+                                    width: 1
+                                    height: 16
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    color: "#408898a6"
                                 }
 
-                                onClicked: {
-                                    rootPanel.toggleRecorderPtz(index);
-                                }
+                                Button {
+                                    id: ptzToggleBtn
+                                    implicitWidth: 30
+                                    implicitHeight: 28
+                                    padding: 0
+                                    horizontalPadding: 0
+                                    verticalPadding: 0
+                                    focusPolicy: Qt.NoFocus
+                                    readonly property bool ptzDisabled: !!modelData.disablePtz
 
-                                ToolTip.delay: Compact.toolTipDelay
-                                ToolTip.timeout: Compact.toolTipTimeout
-                                ToolTip.visible: ptzToggleBtn.hovered
-                                ToolTip.text: ptzToggleBtn.ptzDisabled ? qsTr("LNG_00774") : qsTr("LNG_00773")
-                            }
-
-                            Button {
-                                id: editBtn
-                                implicitWidth: 30
-                                implicitHeight: 30
-                                padding: 0
-                                horizontalPadding: 0
-                                verticalPadding: 0
-                                readonly property bool isEditingThis: rootPanel.editingIndex === index
-
-                                contentItem: Item {
-                                    Image {
-                                        anchors.centerIn: parent
-                                        width: 16
-                                        height: 16
-                                        fillMode: Image.PreserveAspectFit
-                                        sourceSize: Qt.size(32, 32)
-                                        source: {
-                                            var colorStr = (editBtn.hovered || editBtn.isEditingThis) ? "%23ff9f2e" : "%23f59e42";
-                                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='16 3 21 8 8 21 3 21 3 16 16 3'></polygon></svg>";
+                                    contentItem: Item {
+                                        Image {
+                                            anchors.centerIn: parent
+                                            width: 15
+                                            height: 15
+                                            fillMode: Image.PreserveAspectFit
+                                            sourceSize: Qt.size(32, 32)
+                                            source: {
+                                                var colorStr = ptzToggleBtn.ptzDisabled
+                                                    ? "%23f87171"
+                                                    : (ptzToggleBtn.hovered ? "%236ee7b7" : "%2334d399");
+                                                var slash = ptzToggleBtn.ptzDisabled
+                                                    ? "<line x1='3' y1='3' x2='21' y2='21' stroke='%23ff4d4d' stroke-width='2.5'></line>"
+                                                    : "";
+                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
+                                                       "<polyline points='5 9 2 12 5 15'></polyline><polyline points='9 5 12 2 15 5'></polyline>" +
+                                                       "<polyline points='15 19 12 22 9 19'></polyline><polyline points='19 9 22 12 19 15'></polyline>" +
+                                                       "<line x1='2' y1='12' x2='22' y2='12'></line><line x1='12' y1='2' x2='12' y2='22'></line>" +
+                                                       slash + "</svg>";
+                                            }
                                         }
                                     }
-                                }
 
-                                background: Rectangle {
-                                    color: editBtn.pressed
-                                        ? "#cc121214"
-                                        : (editBtn.isEditingThis
-                                            ? (editBtn.hovered ? "#422f1b" : "#332414")
-                                            : (editBtn.hovered ? "#3b2a19" : "#261d14"))
-                                    radius: 6
-                                    border.color: (editBtn.hovered || editBtn.isEditingThis) ? "#ff7a00" : "#54391f"
-                                    border.width: 1
-                                }
-
-                                onClicked: {
-                                    // Populate input fields for editing
-                                    nameField.text = modelData.name || "";
-                                    ipField.text = modelData.ip;
-                                    portField.text = modelData.sdkPort || modelData.port || "8000";
-                                    httpPortField.text = modelData.httpPort || (modelData.port == 8000 ? "80" : modelData.port) || "80";
-                                    rtspPortField.text = modelData.rtspPort || "554";
-                                    userField.text = modelData.username;
-                                    passField.text = modelData.password;
-                                    streamKeyField.text = modelData.streamKey || "";
-                                    rootPanel.revealStreamKey = false;
-
-                                    if (modelData.rtspTransport === "tcp") {
-                                        rtspTransportField.currentIndex = 1;
-                                    } else if (modelData.rtspTransport === "udp") {
-                                        rtspTransportField.currentIndex = 2;
-                                    } else {
-                                        rtspTransportField.currentIndex = 0;
-                                    }
-                                    remoteRecorderCheckBox.checked = !!modelData.remoteRecorder;
-                                    rootPanel.hasPortTestResult = false;
-                                    rootPanel.statusMessage = "";
-
-                                    rootPanel.editingIndex = index;
-                                }
-
-                                ToolTip.delay: Compact.toolTipDelay
-                                ToolTip.timeout: Compact.toolTipTimeout
-                                ToolTip.visible: editBtn.hovered
-                                ToolTip.text: qsTr("LNG_00080")
-                            }
-
-                            Button {
-                                id: delBtn
-                                implicitWidth: 30
-                                implicitHeight: 30
-                                padding: 0
-                                horizontalPadding: 0
-                                verticalPadding: 0
-
-                                contentItem: Item {
-                                    Image {
-                                        anchors.centerIn: parent
-                                        width: 16
-                                        height: 16
-                                        fillMode: Image.PreserveAspectFit
-                                        sourceSize: Qt.size(32, 32)
-                                        source: {
-                                            var colorStr = delBtn.hovered ? "%23ff4d4d" : "%23e05c5c";
-                                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='3 6 5 6 21 6'></polyline><path d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'></path><line x1='10' y1='11' x2='10' y2='17'></line><line x1='14' y1='11' x2='14' y2='17'></line></svg>";
+                                    background: Item {
+                                        Rectangle {
+                                            anchors.fill: parent
+                                            anchors.margins: 1
+                                            radius: 4
+                                            color: ptzToggleBtn.ptzDisabled
+                                                ? ((ptzToggleBtn.pressed || ptzToggleBtn.hovered) ? "#55ef4444" : "#38ef4444")
+                                                : (ptzToggleBtn.pressed ? "#5522c55e" : (ptzToggleBtn.hovered ? "#3822c55e" : "transparent"))
+                                            Behavior on color { ColorAnimation { duration: 110 } }
+                                        }
+                                        Rectangle {
+                                            visible: ptzToggleBtn.ptzDisabled
+                                            anchors.left: parent.left
+                                            anchors.right: parent.right
+                                            anchors.bottom: parent.bottom
+                                            anchors.leftMargin: 5
+                                            anchors.rightMargin: 5
+                                            anchors.bottomMargin: 1
+                                            height: 2
+                                            radius: 1
+                                            color: "#ef4444"
                                         }
                                     }
+
+                                    onClicked: {
+                                        rootPanel.toggleRecorderPtz(index);
+                                    }
+
+                                    ToolTip.delay: Compact.toolTipDelay
+                                    ToolTip.timeout: Compact.toolTipTimeout
+                                    ToolTip.visible: ptzToggleBtn.hovered
+                                    ToolTip.text: ptzToggleBtn.ptzDisabled ? qsTr("LNG_00774") : qsTr("LNG_00773")
                                 }
 
-                                background: Rectangle {
-                                    color: delBtn.pressed ? "#cc121214" : (delBtn.hovered ? "#3d1e22" : "#261518")
-                                    radius: 6
-                                    border.color: delBtn.hovered ? "#ff4d4d" : "#542429"
-                                    border.width: 1
+                                Rectangle {
+                                    width: 1
+                                    height: 16
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    color: "#408898a6"
                                 }
 
-                                onClicked: {
-                                    deleteConfirmDialog1.targetIndex = index;
-                                    deleteConfirmDialog1.targetIp = modelData.ip;
-                                    deleteConfirmDialog1.open();
+                                Button {
+                                    id: editBtn
+                                    implicitWidth: 30
+                                    implicitHeight: 28
+                                    padding: 0
+                                    horizontalPadding: 0
+                                    verticalPadding: 0
+                                    readonly property bool isEditingThis: rootPanel.editingIndex === index
+
+                                    contentItem: Item {
+                                        Image {
+                                            anchors.centerIn: parent
+                                            width: 15
+                                            height: 15
+                                            fillMode: Image.PreserveAspectFit
+                                            sourceSize: Qt.size(32, 32)
+                                            source: {
+                                                var colorStr = (editBtn.hovered || editBtn.isEditingThis) ? "%23ff9f2e" : "%23f59e42";
+                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='16 3 21 8 8 21 3 21 3 16 16 3'></polygon></svg>";
+                                            }
+                                        }
+                                    }
+
+                                    background: Item {
+                                        Rectangle {
+                                            anchors.fill: parent
+                                            anchors.margins: 1
+                                            radius: 4
+                                            color: editBtn.isEditingThis
+                                                ? ((editBtn.pressed || editBtn.hovered) ? "#55ff7a00" : "#40ff7a00")
+                                                : (editBtn.pressed ? "#55ff7a00" : (editBtn.hovered ? "#38ff7a00" : "transparent"))
+                                            Behavior on color { ColorAnimation { duration: 110 } }
+                                        }
+                                        Rectangle {
+                                            visible: editBtn.isEditingThis
+                                            anchors.left: parent.left
+                                            anchors.right: parent.right
+                                            anchors.bottom: parent.bottom
+                                            anchors.leftMargin: 5
+                                            anchors.rightMargin: 5
+                                            anchors.bottomMargin: 1
+                                            height: 2
+                                            radius: 1
+                                            color: "#ff7a00"
+                                        }
+                                    }
+
+                                    onClicked: {
+                                        // Populate input fields for editing
+                                        nameField.text = modelData.name || "";
+                                        ipField.text = modelData.ip;
+                                        portField.text = modelData.sdkPort || modelData.port || "8000";
+                                        httpPortField.text = modelData.httpPort || (modelData.port == 8000 ? "80" : modelData.port) || "80";
+                                        rtspPortField.text = modelData.rtspPort || "554";
+                                        userField.text = modelData.username;
+                                        passField.text = modelData.password;
+                                        streamKeyField.text = modelData.streamKey || "";
+                                        rootPanel.revealStreamKey = false;
+
+                                        if (modelData.rtspTransport === "tcp") {
+                                            rtspTransportField.currentIndex = 1;
+                                        } else if (modelData.rtspTransport === "udp") {
+                                            rtspTransportField.currentIndex = 2;
+                                        } else {
+                                            rtspTransportField.currentIndex = 0;
+                                        }
+                                        remoteRecorderCheckBox.checked = !!modelData.remoteRecorder;
+                                        rootPanel.hasPortTestResult = false;
+                                        rootPanel.statusMessage = "";
+
+                                        rootPanel.editingIndex = index;
+                                    }
+
+                                    ToolTip.delay: Compact.toolTipDelay
+                                    ToolTip.timeout: Compact.toolTipTimeout
+                                    ToolTip.visible: editBtn.hovered
+                                    ToolTip.text: qsTr("LNG_00080")
                                 }
 
-                                ToolTip.delay: Compact.toolTipDelay
-                                ToolTip.timeout: Compact.toolTipTimeout
-                                ToolTip.visible: delBtn.hovered
-                                ToolTip.text: qsTr("LNG_00079")
+                                Rectangle {
+                                    width: 1
+                                    height: 16
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    color: "#408898a6"
+                                }
+
+                                Button {
+                                    id: delBtn
+                                    implicitWidth: 30
+                                    implicitHeight: 28
+                                    padding: 0
+                                    horizontalPadding: 0
+                                    verticalPadding: 0
+
+                                    contentItem: Item {
+                                        Image {
+                                            anchors.centerIn: parent
+                                            width: 15
+                                            height: 15
+                                            fillMode: Image.PreserveAspectFit
+                                            sourceSize: Qt.size(32, 32)
+                                            source: {
+                                                var colorStr = delBtn.hovered ? "%23ff4d4d" : "%23e05c5c";
+                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='3 6 5 6 21 6'></polyline><path d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'></path><line x1='10' y1='11' x2='10' y2='17'></line><line x1='14' y1='11' x2='14' y2='17'></line></svg>";
+                                            }
+                                        }
+                                    }
+
+                                    background: Item {
+                                        Rectangle {
+                                            anchors.fill: parent
+                                            anchors.margins: 1
+                                            radius: 4
+                                            color: delBtn.pressed ? "#66ef4444" : (delBtn.hovered ? "#44ef4444" : "transparent")
+                                            Behavior on color { ColorAnimation { duration: 110 } }
+                                        }
+                                    }
+
+                                    onClicked: {
+                                        deleteConfirmDialog1.targetIndex = index;
+                                        deleteConfirmDialog1.targetIp = modelData.ip;
+                                        deleteConfirmDialog1.open();
+                                    }
+
+                                    ToolTip.delay: Compact.toolTipDelay
+                                    ToolTip.timeout: Compact.toolTipTimeout
+                                    ToolTip.visible: delBtn.hovered
+                                    ToolTip.text: qsTr("LNG_00079")
+                                }
                             }
                         }
                     }

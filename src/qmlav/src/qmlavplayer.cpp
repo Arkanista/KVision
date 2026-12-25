@@ -3,8 +3,15 @@
 #include <QDebug>
 #include <QImage>
 #include <atomic>
+#include <chrono>
 
 static std::atomic<int> s_qmlAvPlayerCount{0};
+
+static double steadyNowMsDouble()
+{
+    return std::chrono::duration<double, std::milli>(
+        std::chrono::steady_clock::now().time_since_epoch()).count();
+}
 
 QmlAVPlayer::QmlAVPlayer(QObject *parent)
     : QObject(parent)
@@ -117,6 +124,14 @@ void QmlAVPlayer::stopInternal(bool resetStatusToNoMedia)
         m_lastFpsTime = 0;
         emit fpsChanged();
     }
+    m_nextPresentMs = 0.0;
+    if (m_hwDecoding || m_hwDecoderName != QLatin1String("Software") || !m_videoCodecName.isEmpty() || m_estimatedVramMB != 0.0) {
+        m_hwDecoding = false;
+        m_hwDecoderName = QStringLiteral("Software");
+        m_videoCodecName.clear();
+        m_estimatedVramMB = 0.0;
+        emit decodingInfoChanged();
+    }
 
     setPlaybackState(QMediaPlayer::StoppedState);
     setHasVideo(false);
@@ -143,7 +158,35 @@ void QmlAVPlayer::frameHandler(const std::shared_ptr<QmlAVFrame> frame)
     if (m_playbackState == QMediaPlayer::PlayingState) {
         if (frame->type() == QmlAVFrame::TypeVideo) {
             auto vf = std::static_pointer_cast<QmlAVVideoFrame>(frame);
-            QVideoFrame qvf = *vf;
+            if (auto vdec = vf->decoder<QmlAVVideoDecoder>()) {
+                const bool hw = vdec->isHwActive();
+                const QString drv = hw ? vdec->hwDecoderName() : QStringLiteral("Software");
+                const QString codec = vdec->codecDisplayName();
+                const double vramRounded = qRound(vdec->estimatedVramMB() * 10.0) / 10.0;
+                if (m_hwDecoding != hw || m_hwDecoderName != drv || m_videoCodecName != codec || qAbs(m_estimatedVramMB - vramRounded) >= 0.05) {
+                    m_hwDecoding = hw;
+                    m_hwDecoderName = drv;
+                    m_videoCodecName = codec;
+                    m_estimatedVramMB = vramRounded;
+                    emit decodingInfoChanged();
+                }
+            }
+            if (m_pauseVideoPresentation) {
+                return;
+            }
+            if (m_maxPresentationFps > 0) {
+                const double nowMs = steadyNowMsDouble();
+                const double intervalMs = 1000.0 / static_cast<double>(m_maxPresentationFps);
+                if (m_nextPresentMs > 0.0 && nowMs < m_nextPresentMs) {
+                    return;
+                }
+                if (m_nextPresentMs <= 0.0 || (nowMs - m_nextPresentMs) > intervalMs * 2.0) {
+                    m_nextPresentMs = nowMs + intervalMs;
+                } else {
+                    m_nextPresentMs += intervalMs;
+                }
+            }
+            QVideoFrame qvf = vf->toVideoFrame(m_maxPresentationWidth);
 
             if (m_videoSurface) {
                 if (m_videoSurface->isActive() && m_videoSurface->surfaceFormat().frameSize() != qvf.size()) {
@@ -204,6 +247,9 @@ void QmlAVPlayer::frameHandler(const std::shared_ptr<QmlAVFrame> frame)
                 qint64 elapsedMs = nowMs - m_lastFpsTime;
                 if (elapsedMs >= 1000) {
                     int calculatedFps = qRound(m_fpsCounter * 1000.0 / elapsedMs);
+                    if (m_fpsCounter > 0 && calculatedFps == 0) {
+                        calculatedFps = 1;
+                    }
                     if (m_fps != calculatedFps) {
                         m_fps = calculatedFps;
                         emit fpsChanged();
@@ -349,16 +395,109 @@ void QmlAVPlayer::setVolume(QmlAVPropertyType<double> volume)
     emit volumeChanged(volume);
 }
 
+void QmlAVPlayer::setHwAccelPriority(bool priority)
+{
+    if (m_hwAccelPriority == priority) {
+        return;
+    }
+
+    m_hwAccelPriority = priority;
+    emit hwAccelPriorityChanged();
+}
+
+void QmlAVPlayer::setMaxPresentationFps(int fps)
+{
+    const int clamped = qMax(0, fps);
+    if (m_maxPresentationFps == clamped) {
+        return;
+    }
+    m_maxPresentationFps = clamped;
+    m_nextPresentMs = 0.0;
+    m_fpsCounter = 0;
+    m_lastFpsTime = 0;
+    emit maxPresentationFpsChanged();
+}
+
+void QmlAVPlayer::setMaxPresentationWidth(int width)
+{
+    const int clamped = qMax(0, width);
+    if (m_maxPresentationWidth == clamped) {
+        return;
+    }
+    m_maxPresentationWidth = clamped;
+    emit maxPresentationWidthChanged();
+}
+
+void QmlAVPlayer::setPauseVideoPresentation(bool pause)
+{
+    if (m_pauseVideoPresentation == pause) {
+        return;
+    }
+    m_pauseVideoPresentation = pause;
+    m_nextPresentMs = 0.0;
+    m_fpsCounter = 0;
+    m_lastFpsTime = 0;
+    if (m_demuxer) {
+        m_demuxer->setVideoPaused(m_pauseVideoPresentation);
+    }
+    emit pauseVideoPresentationChanged();
+}
+
+void QmlAVPlayer::setKeyFramesOnly(bool enabled)
+{
+    if (m_keyFramesOnly == enabled) {
+        return;
+    }
+    m_keyFramesOnly = enabled;
+    m_nextPresentMs = 0.0;
+    m_fpsCounter = 0;
+    m_lastFpsTime = 0;
+    if (m_demuxer) {
+        m_demuxer->setVideoDecodeTuning(m_keyFramesOnly, m_fastDecode, m_skipNonRef);
+    }
+    emit keyFramesOnlyChanged();
+}
+
+void QmlAVPlayer::setFastDecode(bool enabled)
+{
+    if (m_fastDecode == enabled) {
+        return;
+    }
+    m_fastDecode = enabled;
+    if (m_demuxer) {
+        m_demuxer->setVideoDecodeTuning(m_keyFramesOnly, m_fastDecode, m_skipNonRef);
+    }
+    emit fastDecodeChanged();
+}
+
+void QmlAVPlayer::setSkipNonRef(bool enabled)
+{
+    if (m_skipNonRef == enabled) {
+        return;
+    }
+    m_skipNonRef = enabled;
+    if (m_demuxer) {
+        m_demuxer->setVideoDecodeTuning(m_keyFramesOnly, m_fastDecode, m_skipNonRef);
+    }
+    emit skipNonRefChanged();
+}
+
 bool QmlAVPlayer::load()
 {
     if (!m_demuxer && m_source.isValid()) {
         m_demuxer = new QmlAVDemuxer();
+        m_demuxer->setVideoDecodeTuning(m_keyFramesOnly, m_fastDecode, m_skipNonRef);
+        m_demuxer->setVideoPaused(m_pauseVideoPresentation);
 
         connect(m_demuxer, &QmlAVDemuxer::frameFinished, this, &QmlAVPlayer::frameHandler, Qt::QueuedConnection);
         connect(m_demuxer, &QmlAVDemuxer::playbackStateChanged, this, &QmlAVPlayer::setPlaybackState, Qt::QueuedConnection);
         connect(m_demuxer, &QmlAVDemuxer::mediaStatusChanged, this, &QmlAVPlayer::setStatus, Qt::QueuedConnection);
 
-        m_demuxer->load(m_source, m_avOptions);
+        QVariantMap effectiveOpts = m_avOptions;
+        if (m_hwAccelPriority) {
+            effectiveOpts.insert(QStringLiteral("hwaccel_priority"), true);
+        }
+        m_demuxer->load(m_source, effectiveOpts);
 
         return true;
     }

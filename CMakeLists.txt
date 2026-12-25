@@ -1,12 +1,11 @@
 cmake_minimum_required(VERSION 3.14)
 
 set(VER_MAJ 3)
-set(VER_MIN 2)
+set(VER_MIN 3)
 set(VER_PAT 0)
 if(NOT DEFINED VER_REL)
     set(VER_REL 0)
 endif()
-# set(REL_STATUS "rc5")
 
 set(APP_NAME "KVision")
 set(ORG_NAME "KVision")
@@ -201,6 +200,7 @@ set(PROJ_FILES
     src/context.cpp src/context.h
     src/demomode.cpp src/demomode.h
     src/eventfilter.h src/eventfilter.cpp
+    src/windowvisibilitywatcher.h src/windowvisibilitywatcher.cpp
     src/viewportslayoutmodel.cpp src/viewportslayoutmodel.h
     src/viewportslayoutscollectionmodel.cpp src/viewportslayoutscollectionmodel.h
     src/hikvisionmanager.cpp src/hikvisionmanager.h
@@ -212,6 +212,10 @@ set(PROJ_FILES
     src/systemstats.cpp src/systemstats.h
     src/nvrstatusmanager.cpp src/nvrstatusmanager.h
     src/systemintegration.cpp src/systemintegration.h
+    src/videodecoding.cpp src/videodecoding.h
+    src/remotecontrol.cpp src/remotecontrol.h
+    src/ipaccesscontrol.cpp src/ipaccesscontrol.h
+    src/remoteauditlog.cpp src/remoteauditlog.h
     src/hikvisionsdkopenssl.h
     src/hikvisionsdkutils.h
     src/DownloadDialog.qml

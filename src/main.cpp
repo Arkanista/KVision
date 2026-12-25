@@ -26,8 +26,12 @@
 #include <QTextStream>
 #include <QMutex>
 #include <QMutexLocker>
+#include <QProcess>
 #include <QLockFile>
 #include <memory>
+#include <cstdlib>
+#include <cstring>
+#include <cstdio>
 
 extern "C" {
 #include <libavutil/log.h>
@@ -38,6 +42,7 @@ extern "C" {
 #include "context.h"
 #include "demomode.h"
 #include "eventfilter.h"
+#include "windowvisibilitywatcher.h"
 #include "clipboard.h"
 #include "singleapplication.h"
 #include "viewportslayoutscollectionmodel.h"
@@ -49,6 +54,10 @@ extern "C" {
 #include "hikvisiondownloader.h"
 #include "systemstats.h"
 #include "systemintegration.h"
+#include "videodecoding.h"
+#include "remotecontrol.h"
+// Include after Qt headers: pulls in GLX/X11 headers whose macros conflict with Qt enums
+#include "qmlavhwoutput.h"
 
 QFile *g_logFile = nullptr;
 QMutex g_logMutex;
@@ -217,6 +226,7 @@ void registerQmlTypes()
     qmlRegisterType<ViewportsLayoutsCollectionModel>("CCTV_Viewer.Models", 1, 0, "ViewportsLayoutsCollectionModel");
 
     qmlRegisterType<EventFilter>("CCTV_Viewer.Utils", 1, 0, "EventFilter");
+    qmlRegisterType<WindowVisibilityWatcher>("CCTV_Viewer.Utils", 1, 0, "WindowVisibilityWatcher");
 
     qmlRegisterSingletonType<SystemStats>("CCTV_Viewer.Core", 1, 0, "SystemStats",
                                           []([[maybe_unused]] QQmlEngine *engine,
@@ -278,6 +288,15 @@ std::unique_ptr<QLockFile> acquireAuxiliarySlot(int limit)
 
 int main(int argc, char *argv[])
 {
+    // Isolated subprocess probe for hardware video decoding: prevents bad GPU/sandbox drivers from crashing the main app.
+    if (argc >= 2 && std::strcmp(argv[1], "--probe-gpu") == 0) {
+        const AVHWDeviceType probed = QmlAVHWDevice::autoType();
+        const char *name = (probed == AV_HWDEVICE_TYPE_NONE) ? "NONE" : av_hwdevice_get_type_name(probed);
+        std::printf("GPU_PROBE_RESULT=%s\n", name ? name : "NONE");
+        std::fflush(stdout);
+        std::_Exit(0);
+    }
+
     qInstallMessageHandler(customMessageHandler);
     av_log_set_callback(custom_ffmpeg_log_callback);
 #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
@@ -326,96 +345,120 @@ int main(int argc, char *argv[])
     appIcon.addFile(QStringLiteral(":/images/512.png"), QSize(512, 512));
     app.setWindowIcon(appIcon);
 
-    SingleApplication singleApp(resolveConfigPathFromArgs(app.arguments()));
-    if (singleApp.isRunning()) {
+    int exitCode = 0;
+    {
+        SingleApplication singleApp(resolveConfigPathFromArgs(app.arguments()));
+        if (singleApp.isRunning()) {
+            Context::init();
+            initFileLogging();
+            g_qmlav_enable_logs = Context::enableLogs();
+            qInfo() << "KVision version:" << APP_VERSION;
+            Context::initLanguage();
+            QQmlApplicationEngine engine;
+            Context::setEngine(&engine);
+            auto *hikvisionManager = new HikvisionManager(&app);
+            qmlRegisterSingletonInstance("CCTV_Viewer.Hikvision", 1, 0, "HikvisionManager", hikvisionManager);
+            engine.addImportPath(":/src/imports");
+            const QUrl url(QStringLiteral("qrc:/src/SingleInstanceWarning.qml"));
+            QObject::connect(&engine, &QQmlApplicationEngine::objectCreated, &app, [url](QObject *obj, const QUrl &objUrl) {
+                if (!obj && url == objUrl)
+                    QCoreApplication::exit(-1);
+            }, Qt::QueuedConnection);
+            engine.load(url);
+            return app.exec();
+        }
+
         Context::init();
         initFileLogging();
         g_qmlav_enable_logs = Context::enableLogs();
         qInfo() << "KVision version:" << APP_VERSION;
         Context::initLanguage();
+
+        std::unique_ptr<QLockFile> auxSlotLock;
+        if (Context::isAuxiliary()) {
+            QString configPath = Context::config() ? Context::config()->fileName() : QSettings().fileName();
+            QSettings settings(configPath, QSettings::IniFormat);
+            int limit = settings.value("auxiliaryLimit", 1).toInt();
+            if (limit < 0) limit = 0;
+            if (limit > 3) limit = 3;
+
+            auxSlotLock = acquireAuxiliarySlot(limit);
+            fprintf(stderr, "[Limit Check] Auxiliary process starting (PID: %lld). Slot acquired: %s, Limit: %d\n",
+                    (long long)getpid(), auxSlotLock ? "yes" : "no", limit);
+            fflush(stderr);
+
+            if (!auxSlotLock) {
+                fprintf(stderr, "[Limit Check] Limit reached! Loading warning popup...\n");
+                fflush(stderr);
+                QQmlApplicationEngine engine;
+                Context::setEngine(&engine);
+                engine.addImportPath(":/src/imports");
+                const QUrl url(QStringLiteral("qrc:/src/AuxiliaryLimitWarning.qml"));
+                QObject::connect(&engine, &QQmlApplicationEngine::objectCreated, &app, [url](QObject *obj, const QUrl &objUrl) {
+                    if (!obj && url == objUrl) {
+                        fprintf(stderr, "[Limit Check] Failed to load AuxiliaryLimitWarning.qml from resources!\n");
+                        fflush(stderr);
+                        QCoreApplication::exit(-1);
+                    }
+                }, Qt::QueuedConnection);
+                engine.load(url);
+                return app.exec();
+            }
+        }
+
         QQmlApplicationEngine engine;
         Context::setEngine(&engine);
+        engine.rootContext()->setContextProperty("SingleApplication", &singleApp);
+
         auto *hikvisionManager = new HikvisionManager(&app);
         qmlRegisterSingletonInstance("CCTV_Viewer.Hikvision", 1, 0, "HikvisionManager", hikvisionManager);
+
+        auto *nvrStatusManager = new NvrStatusManager();
+        qmlRegisterSingletonInstance("CCTV_Viewer.Hikvision", 1, 0, "NvrStatusManager", nvrStatusManager);
+
+        // Keep-awake and start-at-login for camera stations; owned by app so inhibitors are released on exit.
+        auto *systemIntegration = new SystemIntegration(&app);
+        qmlRegisterSingletonInstance("CCTV_Viewer.Core", 1, 0, "SystemIntegration", systemIntegration);
+
+        auto *videoDecoding = new VideoDecoding(&app);
+        qmlRegisterSingletonInstance("CCTV_Viewer.Core", 1, 0, "VideoDecoding", videoDecoding);
+
+        auto *remoteControl = new RemoteControl(&app);
+        qmlRegisterSingletonInstance("CCTV_Viewer.Core", 1, 0, "RemoteControl", remoteControl);
+
+        // Thumbnail provider for camera previews
+        auto *thumbnailProvider = new ThumbnailProvider();
+        qmlRegisterSingletonInstance("CCTV_Viewer.Utils", 1, 0, "ThumbnailProvider", thumbnailProvider);
+        engine.addImageProvider(QStringLiteral("thumbnail"), new ThumbnailImageProvider(thumbnailProvider));
+
         engine.addImportPath(":/src/imports");
-        const QUrl url(QStringLiteral("qrc:/src/SingleInstanceWarning.qml"));
+        const QUrl url(QStringLiteral("qrc:/src/RootWindow.qml"));
         QObject::connect(&engine, &QQmlApplicationEngine::objectCreated, &app, [url](QObject *obj, const QUrl &objUrl) {
             if (!obj && url == objUrl)
                 QCoreApplication::exit(-1);
         }, Qt::QueuedConnection);
         engine.load(url);
-        return app.exec();
+
+        exitCode = app.exec();
+        remoteControl->stop();
+        QmlAVHWDevice::cleanupSharedProcess();
     }
 
-    Context::init();
-    initFileLogging();
-    g_qmlav_enable_logs = Context::enableLogs();
-    qInfo() << "KVision version:" << APP_VERSION;
-    Context::initLanguage();
-
-    std::unique_ptr<QLockFile> auxSlotLock;
-    if (Context::isAuxiliary()) {
-        QString configPath = Context::config() ? Context::config()->fileName() : QSettings().fileName();
-        QSettings settings(configPath, QSettings::IniFormat);
-        int limit = settings.value("auxiliaryLimit", 1).toInt();
-        if (limit < 0) limit = 0;
-        if (limit > 3) limit = 3;
-
-        auxSlotLock = acquireAuxiliarySlot(limit);
-        fprintf(stderr, "[Limit Check] Auxiliary process starting (PID: %lld). Slot acquired: %s, Limit: %d\n",
-                (long long)getpid(), auxSlotLock ? "yes" : "no", limit);
-        fflush(stderr);
-
-        if (!auxSlotLock) {
-            fprintf(stderr, "[Limit Check] Limit reached! Loading warning popup...\n");
-            fflush(stderr);
-            QQmlApplicationEngine engine;
-            Context::setEngine(&engine);
-            engine.addImportPath(":/src/imports");
-            const QUrl url(QStringLiteral("qrc:/src/AuxiliaryLimitWarning.qml"));
-            QObject::connect(&engine, &QQmlApplicationEngine::objectCreated, &app, [url](QObject *obj, const QUrl &objUrl) {
-                if (!obj && url == objUrl) {
-                    fprintf(stderr, "[Limit Check] Failed to load AuxiliaryLimitWarning.qml from resources!\n");
-                    fflush(stderr);
-                    QCoreApplication::exit(-1);
-                }
-            }, Qt::QueuedConnection);
-            engine.load(url);
-            return app.exec();
+    if (Context::restartRequested()) {
+        QStringList args = QCoreApplication::arguments();
+        if (!args.isEmpty()) {
+            args.removeFirst();
         }
+        args.removeAll(QStringLiteral("--probe-gpu"));
+        QString exePath = QCoreApplication::applicationFilePath();
+#ifndef _WIN32
+        const QString appImagePath = qEnvironmentVariable("APPIMAGE");
+        if (!appImagePath.isEmpty() && QFileInfo::exists(appImagePath)) {
+            exePath = appImagePath;
+        }
+#endif
+        QProcess::startDetached(exePath, args);
     }
 
-    QQmlApplicationEngine engine;
-    Context::setEngine(&engine);
-    engine.rootContext()->setContextProperty("SingleApplication", &singleApp);
-
-    auto *hikvisionManager = new HikvisionManager(&app);
-    qmlRegisterSingletonInstance("CCTV_Viewer.Hikvision", 1, 0, "HikvisionManager", hikvisionManager);
-
-    auto *nvrStatusManager = new NvrStatusManager();
-    qmlRegisterSingletonInstance("CCTV_Viewer.Hikvision", 1, 0, "NvrStatusManager", nvrStatusManager);
-
-    // Keep-awake and start-at-login for camera stations; owned by app so inhibitors are released on exit.
-    auto *systemIntegration = new SystemIntegration(&app);
-    qmlRegisterSingletonInstance("CCTV_Viewer.Core", 1, 0, "SystemIntegration", systemIntegration);
-
-    // Thumbnail provider for camera previews
-    auto *thumbnailProvider = new ThumbnailProvider();
-    qmlRegisterSingletonInstance("CCTV_Viewer.Utils", 1, 0, "ThumbnailProvider", thumbnailProvider);
-    engine.addImageProvider(QStringLiteral("thumbnail"), new ThumbnailImageProvider(thumbnailProvider));
-
-    engine.addImportPath(":/src/imports");
-    const QUrl url(QStringLiteral("qrc:/src/RootWindow.qml"));
-    QObject::connect(&engine, &QQmlApplicationEngine::objectCreated, &app, [url](QObject *obj, const QUrl &objUrl) {
-        if (!obj && url == objUrl)
-            QCoreApplication::exit(-1);
-    }, Qt::QueuedConnection);
-    engine.load(url);
-
-    // NOTE: Debug
-    // Testing Right-to-left User Interfaces...
-    // (This code must be removed!!!)
-//    QGuiApplication::setLayoutDirection(Qt::RightToLeft);
-
-    return app.exec();
+    return exitCode;
 }

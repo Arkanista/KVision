@@ -27,7 +27,122 @@
             <source>LNG_00001</source>
             <translation>ΚΟΝΤΑ</translation>
         </message>
-    </context>
+        <message>
+            <source>LNG_00889</source>
+            <translation>Αποκωδικοποίηση &amp; Ποιότητα</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>Τηλεχειριστήριο</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Μέγιστες ταυτόχρονες υποδοχές GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>Σκληρό όριο ταυτόχρονων αποκωδικοποιητών υλικού σε όλες τις θύρες προβολής (ακόμη και σε διατάξεις Force GPU). Αυξήστε αυτήν την τιμή (π.χ. 25) εάν η GPU σας έχει αρκετή VRAM.</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>Πρωτόκολλο &amp; ασφάλεια TLS</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS (SSL/TLS — Συνιστάται)</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP (Μη κρυπτογραφημένο, μόνο LAN)</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>Έλεγχος ταυτότητας &amp; Δίκτυο</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>Πιστοποιητικό SHA-256: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>Δημιουργία αυτουπογεγραμμένου πιστοποιητικού</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>Προσαρμοσμένο πιστοποιητικό (.crt / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>Προσαρμοσμένο ιδιωτικό κλειδί (.key / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>Αφήστε το κενό για να χρησιμοποιήσετε το αυτο-δημιουργημένο πιστοποιητικό που έχει υπογραφεί αυτόματα. Το πρόγραμμα περιήγησής σας θα ζητήσει να το εμπιστευτεί μία φορά κατά την πρώτη επίσκεψη.</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>Το TLS / OpenSSL δεν είναι διαθέσιμο σε αυτό το σύστημα. Μεταβείτε σε HTTP ή εγκαταστήστε το OpenSSL.</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>Αντιγραφή διεύθυνσης URL</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>Αντιγράφηκε!</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>Το τηλεχειριστήριο είναι διαθέσιμο μόνο στο κύριο παράθυρο του KVision (όχι στα βοηθητικά παράθυρα).</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>ΕΝΕΡΓΟΣ</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>ΑΝΑΠΗΡΟΣ</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>Το πιστοποιητικό αναδημιουργήθηκε με επιτυχία.</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>Εμφάνιση / απόκρυψη κωδικού πρόσβασης</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>Αφήστε κενό για προεπιλογή (Arkanista/KVision)</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>Προαιρετικές προσαρμοσμένες διαδρομές πιστοποιητικού TLS</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>Σύνολο</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Προαιρετική αποκωδικοποίηση βίντεο υλικού (GPU) με καθολικά, ανά διάταξη (Προεπιλογή/GPU/CPU) και βοηθητικά στοιχεία ελέγχου παραθύρων, κοινόχρηστα όρια θυρίδων GPU, αυτόματη εναλλακτική λύση CPU, λεπτομερή σήματα αποκωδικοποίησης και γραφήματα χρήσης CPU, GPU και VRAM διπλής γραμμής (συνολική υποστήριξη με integrated Axetel9Vision) APU, κοινόχρηστη μνήμη GPU των Windows).</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Διακόπτης ποιότητας παγκόσμιας ζωντανής ροής (Αυτόματο / Κύριο / Δευτερεύον) για όλες τις κάμερες που έχει ρυθμιστεί σε Αυτόματη λειτουργία.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Ενσωματωμένο τηλεχειριστήριο Web HTTPS LAN (απενεργοποιημένο από προεπιλογή) με ξεχωριστές ενότητες για το κύριο παράθυρο και κάθε βοηθητικό παράθυρο, πλήρης οθόνη ανά παράθυρο και προεπισκόπηση ζωντανού πλέγματος με λήψη καρέ κατ' απαίτηση, στοιχεία ελέγχου αποκωδικοποίησης ανά διάταξη, γραφήματα στατιστικών στοιχείων συστήματος, πλαίσια ελέγχου επικάλυψης/μενού περιβάλλοντος και εξαγωγή/εισαγωγή παραμέτρων.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Αποκλειστικές καρτέλες Αποκωδικοποίηση &amp; Ποιότητα και Τηλεχειριστήριο στις Ρυθμίσεις, καθώς και μια προστατευμένη προσαρμοσμένη επιλογή καναλιού ενημέρωσης.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Διορθώθηκε το πάγωμα/κόψιμο της διεπαφής χρήστη της επιφάνειας εργασίας κατά την αλλαγή γλώσσας, η απομακρυσμένη επανεκκίνηση διένεξης μιας παρουσίας, η ενσωματωμένη ανάγνωση στατιστικών GPU /proc/&lt;pid&gt;/fdinfo, η προεπιλεγμένη ονομασία διάταξης NVR στον πίνακα ιστού και τα Εργαλεία διάταξης και πλέγματος, η αναδίπλωση της πλευρικής γραμμής ρυθμίσεων και η διατήρηση μεγέθους παραθύρου σε πλήρη οθόνη/max.</translation>
+        </message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>
@@ -150,7 +265,15 @@
             <source>LNG_00004</source>
             <translation>ΟΧΙ</translation>
         </message>
-    <message><source>LNG_00588</source><translation>Επιλογές πλέγματος κλειδώματος</translation></message><message><source>LNG_00589</source><translation>Ξεκλείδωμα επιλογών πλέγματος</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>Επιλογές πλέγματος κλειδώματος</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>Ξεκλείδωμα επιλογών πλέγματος</translation>
+        </message>
+    </context>
     <context>
         <name>ConfirmDialog</name>
         <message>
@@ -575,7 +698,39 @@
             <source>LNG_00021</source>
             <translation>Λήψη</translation>
         </message>
-    <message><source>LNG_00727</source><translation>Εξαγωγή επιλεγμένων καναλιών σε αρχεία MP4</translation></message><message><source>LNG_00728</source><translation>Εύρος χρόνου εξαγωγής</translation></message><message><source>LNG_00729</source><translation>Διάρκεια:</translation></message><message><source>LNG_00730</source><translation>Κάμερες και αρχεία εξόδου</translation></message><message><source>LNG_00731</source><translation>Επιλέξτε όλα</translation></message><message><source>LNG_00732</source><translation>Αποεπιλογή</translation></message><message><source>LNG_00733</source><translation>Επιλεγμένο: %1 / %2</translation></message><message><source>LNG_00734</source><translation>Επιλέξτε τουλάχιστον μία κάμερα για να ξεκινήσετε τη λήψη</translation></message></context>
+        <message>
+            <source>LNG_00727</source>
+            <translation>Εξαγωγή επιλεγμένων καναλιών σε αρχεία MP4</translation>
+        </message>
+        <message>
+            <source>LNG_00728</source>
+            <translation>Εύρος χρόνου εξαγωγής</translation>
+        </message>
+        <message>
+            <source>LNG_00729</source>
+            <translation>Διάρκεια:</translation>
+        </message>
+        <message>
+            <source>LNG_00730</source>
+            <translation>Κάμερες και αρχεία εξόδου</translation>
+        </message>
+        <message>
+            <source>LNG_00731</source>
+            <translation>Επιλέξτε όλα</translation>
+        </message>
+        <message>
+            <source>LNG_00732</source>
+            <translation>Αποεπιλογή</translation>
+        </message>
+        <message>
+            <source>LNG_00733</source>
+            <translation>Επιλεγμένο: %1 / %2</translation>
+        </message>
+        <message>
+            <source>LNG_00734</source>
+            <translation>Επιλέξτε τουλάχιστον μία κάμερα για να ξεκινήσετε τη λήψη</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionDownloader</name>
         <message>
@@ -720,7 +875,15 @@
             <source>LNG_00489</source>
             <translation>Η μετατροπή του μέρους %1 σε MP4 απέτυχε: %2</translation>
         </message>
-    <message><source>LNG_00815</source><translation>Λήψη και αποκρυπτογράφηση τμήματος %1/%2...</translation></message><message><source>LNG_00816</source><translation>Δεν ήταν δυνατή η αποκωδικοποίηση της κρυπτογραφημένης ροής (επαληθεύστε το κλειδί ροής)</translation></message></context>
+        <message>
+            <source>LNG_00815</source>
+            <translation>Λήψη και αποκρυπτογράφηση τμήματος %1/%2...</translation>
+        </message>
+        <message>
+            <source>LNG_00816</source>
+            <translation>Δεν ήταν δυνατή η αποκωδικοποίηση της κρυπτογραφημένης ροής (επαληθεύστε το κλειδί ροής)</translation>
+        </message>
+    </context>
     <context>
         <name>HikvisionManager</name>
         <message>
@@ -897,7 +1060,103 @@
             <source>LNG_00058</source>
             <translation>Εκτός</translation>
         </message>
-    <message><source>LNG_00644</source><translation>Προσθήκη όλων των καναλιών στην ενεργή διάταξη</translation></message><message><source>LNG_00645</source><translation>Προσθήκη επιλεγμένων καναλιών στην ενεργή διάταξη</translation></message><message><source>LNG_00647</source><translation>Επιλέξτε κάμερα</translation></message><message><source>LNG_00648</source><translation>Προστέθηκαν %1 κάμερες στην ενεργή διάταξη</translation></message><message><source>LNG_00760</source><translation>Απενεργοποίηση καναλιού (απόκρυψη από Αρχείο &amp; Αναζήτηση)</translation></message><message><source>LNG_00761</source><translation>Ενεργοποίηση καναλιού (εμφάνιση στο Αρχείο &amp; Αναζήτηση)</translation></message><message><source>LNG_00762</source><translation>ΑΝΑΠΗΡΟΣ</translation></message><message><source>LNG_00763</source><translation>Απενεργοποιήστε τα επιλεγμένα κανάλια</translation></message><message><source>LNG_00764</source><translation>Ενεργοποίηση επιλεγμένων καναλιών</translation></message><message><source>LNG_00765</source><translation>Εμφάνιση απενεργοποιημένων καναλιών</translation></message><message><source>LNG_00766</source><translation>IP: %1 | Θύρα: %2 | %3/%4 ενεργά κανάλια</translation></message><message><source>LNG_00767</source><translation>Επιλέξτε / αποεπιλέξτε όλα τα ορατά κανάλια</translation></message><message><source>LNG_00774</source><translation>Το PTZ απενεργοποιήθηκε για αυτήν τη συσκευή εγγραφής (κάντε κλικ για ενεργοποίηση)</translation></message><message><source>LNG_00775</source><translation>Το PTZ είναι ενεργοποιημένο για αυτήν την κάμερα (κάντε κλικ για απενεργοποίηση)</translation></message><message><source>LNG_00776</source><translation>Το PTZ είναι απενεργοποιημένο για αυτήν την κάμερα (κάντε κλικ για ενεργοποίηση)</translation></message><message><source>LNG_00786</source><translation>Γέμισμα (περικοπή)</translation></message><message><source>LNG_00787</source><translation>Fit (μπάρες)</translation></message><message><source>LNG_00788</source><translation>Τέντωμα</translation></message><message><source>LNG_00801</source><translation>Προσαρμογή βίντεο: Παγκόσμια (κάντε κλικ για κύκλο)</translation></message><message><source>LNG_00802</source><translation>Τακτοποίηση βίντεο: Συμπληρώστε (κάντε κλικ για κύκλο)</translation></message><message><source>LNG_00803</source><translation>Τακτοποίηση βίντεο: Fit (κάντε κλικ για κύκλο)</translation></message><message><source>LNG_00804</source><translation>Εφαρμογή βίντεο: Stretch (κάντε κλικ για κύκλο)</translation></message><message><source>LNG_00805</source><translation>Ρύθμιση προσαρμογής βίντεο για επιλεγμένες κάμερες</translation></message><message><source>LNG_00806</source><translation>Καθολική (προεπιλογή)</translation></message></context>
+        <message>
+            <source>LNG_00644</source>
+            <translation>Προσθήκη όλων των καναλιών στην ενεργή διάταξη</translation>
+        </message>
+        <message>
+            <source>LNG_00645</source>
+            <translation>Προσθήκη επιλεγμένων καναλιών στην ενεργή διάταξη</translation>
+        </message>
+        <message>
+            <source>LNG_00647</source>
+            <translation>Επιλέξτε κάμερα</translation>
+        </message>
+        <message>
+            <source>LNG_00648</source>
+            <translation>Προστέθηκαν %1 κάμερες στην ενεργή διάταξη</translation>
+        </message>
+        <message>
+            <source>LNG_00760</source>
+            <translation>Απενεργοποίηση καναλιού (απόκρυψη από Αρχείο &amp; Αναζήτηση)</translation>
+        </message>
+        <message>
+            <source>LNG_00761</source>
+            <translation>Ενεργοποίηση καναλιού (εμφάνιση στο Αρχείο &amp; Αναζήτηση)</translation>
+        </message>
+        <message>
+            <source>LNG_00762</source>
+            <translation>ΑΝΑΠΗΡΟΣ</translation>
+        </message>
+        <message>
+            <source>LNG_00763</source>
+            <translation>Απενεργοποιήστε τα επιλεγμένα κανάλια</translation>
+        </message>
+        <message>
+            <source>LNG_00764</source>
+            <translation>Ενεργοποίηση επιλεγμένων καναλιών</translation>
+        </message>
+        <message>
+            <source>LNG_00765</source>
+            <translation>Εμφάνιση απενεργοποιημένων καναλιών</translation>
+        </message>
+        <message>
+            <source>LNG_00766</source>
+            <translation>IP: %1 | Θύρα: %2 | %3/%4 ενεργά κανάλια</translation>
+        </message>
+        <message>
+            <source>LNG_00767</source>
+            <translation>Επιλέξτε / αποεπιλέξτε όλα τα ορατά κανάλια</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>Το PTZ απενεργοποιήθηκε για αυτήν τη συσκευή εγγραφής (κάντε κλικ για ενεργοποίηση)</translation>
+        </message>
+        <message>
+            <source>LNG_00775</source>
+            <translation>Το PTZ είναι ενεργοποιημένο για αυτήν την κάμερα (κάντε κλικ για απενεργοποίηση)</translation>
+        </message>
+        <message>
+            <source>LNG_00776</source>
+            <translation>Το PTZ είναι απενεργοποιημένο για αυτήν την κάμερα (κάντε κλικ για ενεργοποίηση)</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Γέμισμα (περικοπή)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (μπάρες)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Τέντωμα</translation>
+        </message>
+        <message>
+            <source>LNG_00801</source>
+            <translation>Προσαρμογή βίντεο: Παγκόσμια (κάντε κλικ για κύκλο)</translation>
+        </message>
+        <message>
+            <source>LNG_00802</source>
+            <translation>Τακτοποίηση βίντεο: Συμπληρώστε (κάντε κλικ για κύκλο)</translation>
+        </message>
+        <message>
+            <source>LNG_00803</source>
+            <translation>Τακτοποίηση βίντεο: Fit (κάντε κλικ για κύκλο)</translation>
+        </message>
+        <message>
+            <source>LNG_00804</source>
+            <translation>Εφαρμογή βίντεο: Stretch (κάντε κλικ για κύκλο)</translation>
+        </message>
+        <message>
+            <source>LNG_00805</source>
+            <translation>Ρύθμιση προσαρμογής βίντεο για επιλεγμένες κάμερες</translation>
+        </message>
+        <message>
+            <source>LNG_00806</source>
+            <translation>Καθολική (προεπιλογή)</translation>
+        </message>
+    </context>
     <context>
         <name>NvrSettingsPanel</name>
         <message>
@@ -1124,7 +1383,107 @@
             <source>LNG_00534</source>
             <translation>Θύρα RTSP (554)</translation>
         </message>
-    <message><source>LNG_00569</source><translation>Απομακρυσμένο καταγραφικό (WAN / NAT)</translation></message><message><source>LNG_00570</source><translation>Βελτιστοποιεί τη ροή μέσω Internet/NAT: επεκτείνει τα buffer ανάλυσης και τα χρονικά όρια FFmpeg, επιβάλλει μεταφορά TCP, χρησιμοποιεί τη δευτερεύουσα ροή (Sub) στο πλέγμα και μεταβαίνει στην κύρια (Main) κατά τη μεγέθυνση (εκτός αν έχει επιβληθεί η Sub), εκκινεί κλιμακωτά τις κάμερες και παρακάμπτει μη προσβάσιμες θύρες HTTP.</translation></message><message><source>LNG_00571</source><translation>Έλεγχος θυρών</translation></message><message><source>LNG_00572</source><translation>Έλεγχος θυρών...</translation></message><message><source>LNG_00573</source><translation>Εισαγάγετε τη διεύθυνση IP του καταγραφικού για έλεγχο θυρών.</translation></message><message><source>LNG_00574</source><translation>Ανοιχτή (%1 ms) — σύνδεση, κατάσταση &amp; αρχείο</translation></message><message><source>LNG_00575</source><translation>Μη προσβάσιμη — απαιτείται για σύνδεση SDK &amp; αρχείο</translation></message><message><source>LNG_00576</source><translation>Ανοιχτή (%1 ms) — ζωντανή προβολή (Live View)</translation></message><message><source>LNG_00577</source><translation>Μη προσβάσιμη — ΑΠΑΙΤΕΙΤΑΙ για ζωντανή προβολή (προωθήστε τη θύρα στο router!)</translation></message><message><source>LNG_00578</source><translation>Ανοιχτή (%1 ms) — γρήγορη ανίχνευση ISAPI</translation></message><message><source>LNG_00579</source><translation>Μη προσβάσιμη — προαιρετική όταν η θύρα SDK είναι ανοιχτή</translation></message><message><source>LNG_00580</source><translation>Εντοπίστηκαν κάμερες μέσω SDK, αλλά η θύρα RTSP (%1) δεν είναι προσβάσιμη — η ζωντανή προβολή απαιτεί προώθηση της θύρας RTSP!</translation></message><message><source>LNG_00632</source><translation>Αποθήκευση αλλαγών</translation></message><message><source>LNG_00646</source><translation>Μικρογραφίες: %1/%2 (%3%)</translation></message><message><source>LNG_00773</source><translation>PTZ ενεργοποιημένο (κάντε κλικ για να απενεργοποιήσετε το PTZ για αυτήν τη συσκευή εγγραφής)</translation></message><message><source>LNG_00774</source><translation>Το PTZ απενεργοποιήθηκε για αυτήν τη συσκευή εγγραφής (κάντε κλικ για ενεργοποίηση)</translation></message><message><source>LNG_00782</source><translation>Η διάταξη NVR υπάρχει ήδη</translation></message><message><source>LNG_00783</source><translation>Επαναφορά διάταξης NVR</translation></message><message><source>LNG_00784</source><translation>Δεν υπάρχουν ενεργές κάμερες για τη δημιουργία διάταξης NVR</translation></message><message><source>LNG_00795</source><translation>Κλειδί ροής (προαιρετικό)</translation></message><message><source>LNG_00796</source><translation>Κωδικός επαλήθευσης (εάν είναι ενεργοποιημένη η κρυπτογράφηση ροής)</translation></message><message><source>LNG_00797</source><translation>Κωδικός επαλήθευσης Hik-Connect με διάκριση πεζών-κεφαλαίων για συσκευές εγγραφής με ενεργοποιημένη την κρυπτογράφηση ροής. Αφήστε κενό για μη κρυπτογραφημένες συσκευές εγγραφής (χρησιμοποιεί RTSP με επιτάχυνση GPU).</translation></message><message><source>LNG_00800</source><translation>Εμφάνιση / απόκρυψη κλειδιού ροής</translation></message><message><source>LNG_00807</source><translation>Όταν έχει οριστεί ένα κλειδί ροής, η ζωντανή προβολή, η αναπαραγωγή, οι μικρογραφίες και οι λήψεις χρησιμοποιούν το Hikvision SDK (PlayM4) αντί για το RTSP/FFmpeg. Το βίντεο αποκρυπτογραφείται και αποκωδικοποιείται στην CPU χωρίς επιτάχυνση υλικού GPU (μεγαλύτερη χρήση CPU σε μεγάλα πλέγματα) και οι κρυπτογραφημένες λήψεις επανακωδικοποιούνται σε MP4 εν κινήσει. Αφήστε κενό, εκτός εάν είναι ενεργοποιημένη η κρυπτογράφηση ροής στη συσκευή εγγραφής.</translation></message><message><source>LNG_00826</source><translation>Λειτουργία BETA — μπορεί να μην λειτουργεί όπως αναμένεται ή καθόλου.</translation></message></context>
+        <message>
+            <source>LNG_00569</source>
+            <translation>Απομακρυσμένο καταγραφικό (WAN / NAT)</translation>
+        </message>
+        <message>
+            <source>LNG_00570</source>
+            <translation>Βελτιστοποιεί τη ροή μέσω Internet/NAT: επεκτείνει τα buffer ανάλυσης και τα χρονικά όρια FFmpeg, επιβάλλει μεταφορά TCP, χρησιμοποιεί τη δευτερεύουσα ροή (Sub) στο πλέγμα και μεταβαίνει στην κύρια (Main) κατά τη μεγέθυνση (εκτός αν έχει επιβληθεί η Sub), εκκινεί κλιμακωτά τις κάμερες και παρακάμπτει μη προσβάσιμες θύρες HTTP.</translation>
+        </message>
+        <message>
+            <source>LNG_00571</source>
+            <translation>Έλεγχος θυρών</translation>
+        </message>
+        <message>
+            <source>LNG_00572</source>
+            <translation>Έλεγχος θυρών...</translation>
+        </message>
+        <message>
+            <source>LNG_00573</source>
+            <translation>Εισαγάγετε τη διεύθυνση IP του καταγραφικού για έλεγχο θυρών.</translation>
+        </message>
+        <message>
+            <source>LNG_00574</source>
+            <translation>Ανοιχτή (%1 ms) — σύνδεση, κατάσταση &amp; αρχείο</translation>
+        </message>
+        <message>
+            <source>LNG_00575</source>
+            <translation>Μη προσβάσιμη — απαιτείται για σύνδεση SDK &amp; αρχείο</translation>
+        </message>
+        <message>
+            <source>LNG_00576</source>
+            <translation>Ανοιχτή (%1 ms) — ζωντανή προβολή (Live View)</translation>
+        </message>
+        <message>
+            <source>LNG_00577</source>
+            <translation>Μη προσβάσιμη — ΑΠΑΙΤΕΙΤΑΙ για ζωντανή προβολή (προωθήστε τη θύρα στο router!)</translation>
+        </message>
+        <message>
+            <source>LNG_00578</source>
+            <translation>Ανοιχτή (%1 ms) — γρήγορη ανίχνευση ISAPI</translation>
+        </message>
+        <message>
+            <source>LNG_00579</source>
+            <translation>Μη προσβάσιμη — προαιρετική όταν η θύρα SDK είναι ανοιχτή</translation>
+        </message>
+        <message>
+            <source>LNG_00580</source>
+            <translation>Εντοπίστηκαν κάμερες μέσω SDK, αλλά η θύρα RTSP (%1) δεν είναι προσβάσιμη — η ζωντανή προβολή απαιτεί προώθηση της θύρας RTSP!</translation>
+        </message>
+        <message>
+            <source>LNG_00632</source>
+            <translation>Αποθήκευση αλλαγών</translation>
+        </message>
+        <message>
+            <source>LNG_00646</source>
+            <translation>Μικρογραφίες: %1/%2 (%3%)</translation>
+        </message>
+        <message>
+            <source>LNG_00773</source>
+            <translation>PTZ ενεργοποιημένο (κάντε κλικ για να απενεργοποιήσετε το PTZ για αυτήν τη συσκευή εγγραφής)</translation>
+        </message>
+        <message>
+            <source>LNG_00774</source>
+            <translation>Το PTZ απενεργοποιήθηκε για αυτήν τη συσκευή εγγραφής (κάντε κλικ για ενεργοποίηση)</translation>
+        </message>
+        <message>
+            <source>LNG_00782</source>
+            <translation>Η διάταξη NVR υπάρχει ήδη</translation>
+        </message>
+        <message>
+            <source>LNG_00783</source>
+            <translation>Επαναφορά διάταξης NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00784</source>
+            <translation>Δεν υπάρχουν ενεργές κάμερες για τη δημιουργία διάταξης NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00795</source>
+            <translation>Κλειδί ροής (προαιρετικό)</translation>
+        </message>
+        <message>
+            <source>LNG_00796</source>
+            <translation>Κωδικός επαλήθευσης (εάν είναι ενεργοποιημένη η κρυπτογράφηση ροής)</translation>
+        </message>
+        <message>
+            <source>LNG_00797</source>
+            <translation>Κωδικός επαλήθευσης Hik-Connect με διάκριση πεζών-κεφαλαίων για συσκευές εγγραφής με ενεργοποιημένη την κρυπτογράφηση ροής. Αφήστε κενό για μη κρυπτογραφημένες συσκευές εγγραφής (χρησιμοποιεί RTSP με επιτάχυνση GPU).</translation>
+        </message>
+        <message>
+            <source>LNG_00800</source>
+            <translation>Εμφάνιση / απόκρυψη κλειδιού ροής</translation>
+        </message>
+        <message>
+            <source>LNG_00807</source>
+            <translation>Όταν έχει οριστεί ένα κλειδί ροής, η ζωντανή προβολή, η αναπαραγωγή, οι μικρογραφίες και οι λήψεις χρησιμοποιούν το Hikvision SDK (PlayM4) αντί για το RTSP/FFmpeg. Το βίντεο αποκρυπτογραφείται και αποκωδικοποιείται στην CPU χωρίς επιτάχυνση υλικού GPU (μεγαλύτερη χρήση CPU σε μεγάλα πλέγματα) και οι κρυπτογραφημένες λήψεις επανακωδικοποιούνται σε MP4 εν κινήσει. Αφήστε κενό, εκτός εάν είναι ενεργοποιημένη η κρυπτογράφηση ροής στη συσκευή εγγραφής.</translation>
+        </message>
+        <message>
+            <source>LNG_00826</source>
+            <translation>Λειτουργία BETA — μπορεί να μην λειτουργεί όπως αναμένεται ή καθόλου.</translation>
+        </message>
+    </context>
     <context>
         <name>NvrStatusDialog</name>
         <message>
@@ -1957,7 +2316,35 @@
             <source>LNG_00111</source>
             <translation>Ανοίξτε το φάκελο στιγμιότυπων</translation>
         </message>
-    <message><source>LNG_00068</source><translation>Εκχώρηση σε ενεργή θύρα προβολής</translation></message><message><source>LNG_00725</source><translation>Απαιτείται σύνδεση στο SDK στη συσκευή εγγραφής — δεν είναι δυνατή η φόρτωση πληροφοριών εγγραφής.</translation></message><message><source>LNG_00736</source><translation>Απόκρυψη ανίχνευσης κίνησης στη γραμμή χρόνου</translation></message><message><source>LNG_00737</source><translation>Εμφάνιση ανίχνευσης κίνησης στη γραμμή χρόνου</translation></message><message><source>LNG_00738</source><translation>Ενεργή ανίχνευση κίνησης</translation></message><message><source>LNG_00739</source><translation>Διατήρηση καταγραφέα: %1</translation></message><message><source>LNG_00751</source><translation>Μεταβείτε στην ώρα (ΩΩ:mm), πατήστε Enter</translation></message></context>
+        <message>
+            <source>LNG_00068</source>
+            <translation>Εκχώρηση σε ενεργή θύρα προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>Απαιτείται σύνδεση στο SDK στη συσκευή εγγραφής — δεν είναι δυνατή η φόρτωση πληροφοριών εγγραφής.</translation>
+        </message>
+        <message>
+            <source>LNG_00736</source>
+            <translation>Απόκρυψη ανίχνευσης κίνησης στη γραμμή χρόνου</translation>
+        </message>
+        <message>
+            <source>LNG_00737</source>
+            <translation>Εμφάνιση ανίχνευσης κίνησης στη γραμμή χρόνου</translation>
+        </message>
+        <message>
+            <source>LNG_00738</source>
+            <translation>Ενεργή ανίχνευση κίνησης</translation>
+        </message>
+        <message>
+            <source>LNG_00739</source>
+            <translation>Διατήρηση καταγραφέα: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00751</source>
+            <translation>Μεταβείτε στην ώρα (ΩΩ:mm), πατήστε Enter</translation>
+        </message>
+    </context>
     <context>
         <name>Player</name>
         <message>
@@ -2144,7 +2531,43 @@
             <source>LNG_00187</source>
             <translation>Κλείσιμο προβολής προς τα πίσω</translation>
         </message>
-    <message><source>LNG_00581</source><translation>Η θύρα RTSP (%1) δεν είναι προσβάσιμη</translation></message><message><source>LNG_00754</source><translation>Η ζωντανή προβολή τέθηκε σε παύση (Αρχείο ανοιχτό)</translation></message><message><source>LNG_00771</source><translation>Έλεγχος PTZ (τα πλήκτρα βέλους μετακινούν την κάμερα σε πλήρη οθόνη)</translation></message><message><source>LNG_00772</source><translation>Ταχύτητα PTZ (κλικ: πιο γρήγορα, δεξί κλικ: πιο αργά)</translation></message><message><source>LNG_00100</source><translation>Κοντά</translation></message><message><source>LNG_00798</source><translation>Δεν ελήφθη αποκρυπτογραφημένο βίντεο — ελέγξτε το κλειδί ροής</translation></message><message><source>LNG_00799</source><translation>Σύνδεση σε ζωντανή ροή...</translation></message><message><source>LNG_00725</source><translation>Απαιτείται σύνδεση στο SDK στη συσκευή εγγραφής — δεν είναι δυνατή η φόρτωση πληροφοριών εγγραφής.</translation></message></context>
+        <message>
+            <source>LNG_00581</source>
+            <translation>Η θύρα RTSP (%1) δεν είναι προσβάσιμη</translation>
+        </message>
+        <message>
+            <source>LNG_00754</source>
+            <translation>Η ζωντανή προβολή τέθηκε σε παύση (Αρχείο ανοιχτό)</translation>
+        </message>
+        <message>
+            <source>LNG_00771</source>
+            <translation>Έλεγχος PTZ (τα πλήκτρα βέλους μετακινούν την κάμερα σε πλήρη οθόνη)</translation>
+        </message>
+        <message>
+            <source>LNG_00772</source>
+            <translation>Ταχύτητα PTZ (κλικ: πιο γρήγορα, δεξί κλικ: πιο αργά)</translation>
+        </message>
+        <message>
+            <source>LNG_00100</source>
+            <translation>Κοντά</translation>
+        </message>
+        <message>
+            <source>LNG_00798</source>
+            <translation>Δεν ελήφθη αποκρυπτογραφημένο βίντεο — ελέγξτε το κλειδί ροής</translation>
+        </message>
+        <message>
+            <source>LNG_00799</source>
+            <translation>Σύνδεση σε ζωντανή ροή...</translation>
+        </message>
+        <message>
+            <source>LNG_00725</source>
+            <translation>Απαιτείται σύνδεση στο SDK στη συσκευή εγγραφής — δεν είναι δυνατή η φόρτωση πληροφοριών εγγραφής.</translation>
+        </message>
+        <message>
+            <source>LNG_00888</source>
+            <translation>(Εκ. Τέξ.)</translation>
+        </message>
+    </context>
     <context>
         <name>RootWindow</name>
         <message>
@@ -2427,7 +2850,307 @@
             <source>LNG_00201</source>
             <translation>Φόρτωση νέου παραθύρου...</translation>
         </message>
-    <message><source>LNG_00588</source><translation>Επιλογές πλέγματος κλειδώματος</translation></message><message><source>LNG_00589</source><translation>Ξεκλείδωμα επιλογών πλέγματος</translation></message><message><source>LNG_00656</source><translation>Αναζήτηση κάμερας</translation></message><message><source>LNG_00309</source><translation>Διαθέσιμη έκδοση: %1</translation></message></context>
+        <message>
+            <source>LNG_00588</source>
+            <translation>Επιλογές πλέγματος κλειδώματος</translation>
+        </message>
+        <message>
+            <source>LNG_00589</source>
+            <translation>Ξεκλείδωμα επιλογών πλέγματος</translation>
+        </message>
+        <message>
+            <source>LNG_00656</source>
+            <translation>Αναζήτηση κάμερας</translation>
+        </message>
+        <message>
+            <source>LNG_00309</source>
+            <translation>Διαθέσιμη έκδοση: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>Παγκόσμια ροή κάμερας</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>Αυτόματο (ανά μέγεθος πλέγματος)</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>Κύριο ρεύμα</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>Υπο-ροή</translation>
+        </message>
+        <message>
+            <source>LNG_00878</source>
+            <translation>Διατάξεις</translation>
+        </message>
+        <message>
+            <source>LNG_00879</source>
+            <translation>Πρόγραμμα</translation>
+        </message>
+        <message>
+            <source>LNG_00880</source>
+            <translation>Πλήρης οθόνη</translation>
+        </message>
+        <message>
+            <source>LNG_00881</source>
+            <translation>Ελέγξτε τις ενημερώσεις</translation>
+        </message>
+        <message>
+            <source>LNG_00882</source>
+            <translation>Επανεκκίνηση</translation>
+        </message>
+        <message>
+            <source>LNG_00883</source>
+            <translation>Επανεκκίνηση του KVision;</translation>
+        </message>
+        <message>
+            <source>LNG_00884</source>
+            <translation>Η σύνδεση χάθηκε</translation>
+        </message>
+        <message>
+            <source>LNG_00885</source>
+            <translation>Διαθέσιμη ενημέρωση: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>Ξεκλειδώστε το κανάλι προσαρμοσμένης ενημέρωσης</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>Προεπιλογή: Arkanista/KVision. Αποδέχεται κάτοχο/ρεπό ή πλήρη https:// URL στο version.json.</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>Εκτός</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>Αθέτηση</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>Η ενημέρωση καναλιού αποθηκεύτηκε.</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>Μη έγκυρη μορφή (χρησιμοποιήστε ιδιοκτήτη/repo ή https://...).</translation>
+        </message>
+        <message>
+            <source>LNG_00912</source>
+            <translation>Ζωντανή προεπισκόπηση πλέγματος</translation>
+        </message>
+        <message>
+            <source>LNG_00913</source>
+            <translation>Ρεύση</translation>
+        </message>
+        <message>
+            <source>LNG_00914</source>
+            <translation>Ροή ενεργή και ροή</translation>
+        </message>
+        <message>
+            <source>LNG_00915</source>
+            <translation>Συνδετικός…</translation>
+        </message>
+        <message>
+            <source>LNG_00916</source>
+            <translation>Εκτός σύνδεσης / σφάλμα</translation>
+        </message>
+        <message>
+            <source>LNG_00917</source>
+            <translation>Σε παύση</translation>
+        </message>
+        <message>
+            <source>LNG_00918</source>
+            <translation>Κενή υποδοχή</translation>
+        </message>
+        <message>
+            <source>LNG_00926</source>
+            <translation>Το ζωντανό βίντεο παραλείπεται σκόπιμα για εξοικονόμηση πόρων CPU, GPU και δικτύου.</translation>
+        </message>
+        <message>
+            <source>LNG_00927</source>
+            <translation>Λήψη καρέ για προβολή</translation>
+        </message>
+        <message>
+            <source>LNG_00928</source>
+            <translation>Λήψη...</translation>
+        </message>
+        <message>
+            <source>LNG_00929</source>
+            <translation>Καθαρά πλαίσια</translation>
+        </message>
+        <message>
+            <source>LNG_00299</source>
+            <translation>Εργαλεία για διατάξεις και πλέγματα</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>Έλεγχος για ενημερώσεις...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>Χρησιμοποιείτε την πιο πρόσφατη έκδοση.</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις.</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>Κοντά</translation>
+        </message>
+        <message>
+            <source>LNG_00925</source>
+            <translation>Σύνολο</translation>
+        </message>
+        <message>
+            <source>LNG_00930</source>
+            <translation>Επικαλύψεις οθόνης και θυρών προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00931</source>
+            <translation>Διαμόρφωση (Εισαγωγή / Εξαγωγή)</translation>
+        </message>
+        <message>
+            <source>LNG_00932</source>
+            <translation>Εξαγωγή διαμόρφωσης</translation>
+        </message>
+        <message>
+            <source>LNG_00933</source>
+            <translation>Εισαγωγή διαμόρφωσης</translation>
+        </message>
+        <message>
+            <source>LNG_00934</source>
+            <translation>Επανεκκινήστε το KVision αυτόματα μετά την εισαγωγή</translation>
+        </message>
+        <message>
+            <source>LNG_00935</source>
+            <translation>Εισαγωγή διαμόρφωσης και αντικατάσταση των τρεχουσών ρυθμίσεων;</translation>
+        </message>
+        <message>
+            <source>LNG_00936</source>
+            <translation>Η διαμόρφωση εισήχθη.</translation>
+        </message>
+        <message>
+            <source>LNG_00937</source>
+            <translation>Η εισαγωγή διαμόρφωσης απέτυχε.</translation>
+        </message>
+        <message>
+            <source>LNG_00255</source>
+            <translation>Εμφάνιση της επάνω γραμμής από προεπιλογή κατά το άνοιγμα του παραθύρου</translation>
+        </message>
+        <message>
+            <source>LNG_00256</source>
+            <translation>Εμφάνιση πεδίων πληροφοριών μόνο όταν τοποθετείτε το δείκτη του ποντικιού</translation>
+        </message>
+        <message>
+            <source>LNG_00257</source>
+            <translation>Εμφάνιση εικονιδίων ελέγχου στην κάτω δεξιά γωνία της θύρας προβολής μόνο όταν τοποθετείτε το δείκτη του ποντικιού</translation>
+        </message>
+        <message>
+            <source>LNG_00258</source>
+            <translation>Εμφάνιση πληροφοριών κάμερας στην κάτω αριστερή γωνία της θύρας προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00259</source>
+            <translation>Εμφάνιση της κατάστασης του καναλιού στην επάνω αριστερή γωνία της θύρας προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Προεπιλογή (καθολική)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Αναγκαστική GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Αναγκαστική CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Εμφάνιση λεπτομερειών αποκωδικοποίησης στο σήμα της θύρας προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Μέγιστες ταυτόχρονες υποδοχές GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00938</source>
+            <translation>Επιλέξτε αρχείο...</translation>
+        </message>
+        <message>
+            <source>LNG_00939</source>
+            <translation>Δεν έχει επιλεγεί αρχείο</translation>
+        </message>
+        <message>
+            <source>LNG_00261</source>
+            <translation>Ενεργοποιήστε την επιλογή «Επιλογή ροής».</translation>
+        </message>
+        <message>
+            <source>LNG_00262</source>
+            <translation>Να επιτρέπεται η αλλαγή των ρυθμίσεων της θύρας προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00263</source>
+            <translation>Ενεργοποιήστε την επιλογή "Κατάργηση κάμερας".</translation>
+        </message>
+        <message>
+            <source>LNG_00264</source>
+            <translation>Να επιτρέπεται η εναλλαγή θέσεων θυρών προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00265</source>
+            <translation>Ενεργοποίηση μενού περιβάλλοντος με δεξί κλικ</translation>
+        </message>
+        <message>
+            <source>LNG_00266</source>
+            <translation>Ρυθμίσεις μενού περιβάλλοντος</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Ενεργοποίηση συγχώνευσης και διαχωρισμού θυρών προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Ενεργοποιήστε την "Προσθήκη κάμερας" στο μενού περιβάλλοντος</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Ενεργοποιήστε την επιλογή «Μετονομασία».</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Να επιτρέπεται η αλλαγή του λόγου διαστάσεων της θύρας προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00940</source>
+            <translation>Βοηθητικό παράθυρο #%1</translation>
+        </message>
+        <message>
+            <source>LNG_00941</source>
+            <translation>Δεν έχει επιλεγεί διάταξη</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Να επιτρέπεται η αποκωδικοποίηση GPU σε βοηθητικά παράθυρα</translation>
+        </message>
+        <message>
+            <source>LNG_00942</source>
+            <translation>Κύριο παράθυρο</translation>
+        </message>
+        <message>
+            <source>LNG_00943</source>
+            <translation>Σαφής</translation>
+        </message>
+        <message>
+            <source>LNG_00944</source>
+            <translation>Αποκωδικοποίηση βίντεο ανά διάταξη</translation>
+        </message>
+    <message><source>LNG_00954</source><translation>Εφαρμογή σε όλες τις διατάξεις</translation></message></context>
     <context>
         <name>OptionsPanel</name>
         <message>
@@ -4434,7 +5157,7 @@
             <source>LNG_00537</source>
             <translation>Γλώσσα &amp; Localization: Πλήρης υποστήριξη πολλών γλωσσών για νέες επιλογές θύρας.</translation>
         </message>
-            <message>
+        <message>
             <source>LNG_00538</source>
             <translation>Μεταφορά RTSP ανά NVR: Επιλογή πρωτοκόλλου μεταφοράς RTSP (Auto/TCP/UDP) ανά καταγραφικό για καλύτερη συμβατότητα με WAN/NAT.</translation>
         </message>
@@ -4442,7 +5165,968 @@
             <source>LNG_00539</source>
             <translation>Συγχρονισμός UI: Ο διάλογος ρυθμίσεων παραθύρου προβολής αντικατοπτρίζει τώρα τις παρακάμψεις μεταφοράς RTSP του καταγραφικού.</translation>
         </message>
-<message><source>LNG_00540</source><translation>Απλοποιημένα εσωτερικά URI: Εκκαθάριση εσωτερικών διευθύνσεων hikvision:// αφαιρώντας περιττές παραμέτρους θυρών και διαπιστευτηρίων.</translation></message><message><source>LNG_00541</source><translation>Διαχείριση προσαρμοσμένων θυρών: Διορθώθηκε η αναζήτηση εγγραφών HTTP ISAPI σε προσαρμοσμένες θύρες.</translation></message><message><source>LNG_00542</source><translation>Μετανάστευση URI: Προστέθηκε αυτόματη μετανάστευση κατά την εκκίνηση για εκκαθάριση παλαιών αποθηκευμένων URI hikvision://, αφαιρώντας διαπιστευτήρια και θύρες από το UI.</translation></message><message><source>LNG_00543</source><translation>Αρχεία καταγραφής διάγνωσης: Προστέθηκε επιλογή στις ρυθμίσεις για εγγραφή λεπτομερών αρχείων διάγνωσης FFmpeg και QML στο kvision_diagnostic.log.</translation></message><message><source>LNG_00544</source><translation>Διόρθωση ζωντανής ροής σε προσαρμοσμένες θύρες: Διορθώθηκε η ζωντανή προβολή βίντεο κατά τη χρήση προσαρμοσμένων θυρών HTTP/RTSP, προστέθηκαν δυναμικές ενημερώσεις προβολών και σωστή κωδικοποίηση URL.</translation></message><message><source>LNG_00545</source><translation>Αρχιτεκτονική εντοπισμού ISAPI: Αναθεωρήθηκε ο εντοπισμός καμερών για ανεξάρτητη σάρωση καναλιών IP Proxy, αναλογικών και ροών με αυτόματη διαπραγμάτευση Digest/Basic.</translation></message><message><source>LNG_00546</source><translation>Αναφορά μνήμης κονσόλας: Καταγράφει την ακριβή ποσότητα μνήμης RAM που επιστρέφεται στον πυρήνα του συστήματος μετά από κάθε περιοδική απελευθέρωση μνήμης.</translation></message><message><source>LNG_00547</source><translation>Αναθεώρηση κινεζικής (zh_CN) μετάφρασης: Όλα τα κείμενα διεπαφής στα κινεζικά ξαναγράφηκαν με ακριβή ορολογία βιντεοεπιτήρησης (PR #6 από @kunxiang1).</translation></message><message><source>LNG_00548</source><translation>ρόγραμμα εγκατάστασης Ubuntu/Debian &amp; αντιμετώπιση προβλημάτων: Προστέθηκε σκριπτ αυτόματης εγκατάστασης (tools/install_ubuntu.sh) και οδηγός RTSP/QtMultimedia και στα 22 εγχειρίδια.</translation></message><message><source>LNG_00549</source><translation>Δημιουργία πλήρων αρχείων καταγραφής διάγνωσης (απαιτείται επανεκκίνηση)</translation></message><message><source>LNG_00550</source><translation>Διορθώσεις σταθερότητας και ροών: Αυτόματη εναλλαγή σε αποκωδικοποίηση λογισμικού σε αποτυχία επιτάχυνσης υλικού, διόρθωση εναλλαγής ροής Auto/Sub για κανάλια hikvision:// χωρίς δευτερεύον URL, μετάφραση επιλογής αρχείων καταγραφής διάγνωσης, διατήρηση κρίσιμων σφαλμάτων QML στο stderr και ρητή δήλωση τύπου deleter AVDictionary σε C++17.</translation></message><message><source>LNG_00551</source><translation>Εισαγωγή / Εξαγωγή</translation></message><message><source>LNG_00552</source><translation>Δημιουργήστε αντίγραφα ασφαλείας και μεταφέρετε τις συσκευές εγγραφής, τις διατάξεις κάμερας και τις ρυθμίσεις εφαρμογών σας απρόσκοπτα μεταξύ Linux και Windows.</translation></message><message><source>LNG_00553</source><translation>Εξαγωγή διαμόρφωσης</translation></message><message><source>LNG_00554</source><translation>Αποθηκεύστε τις τρέχουσες ρυθμίσεις (καταγραφείς, διατάξεις κάμερας, προτιμήσεις) σε ένα αρχείο διαμόρφωσης συμβατό τόσο με Linux όσο και με Windows.</translation></message><message><source>LNG_00555</source><translation>Εξαγωγή ρυθμίσεων σε αρχείο...</translation></message><message><source>LNG_00556</source><translation>Εισαγωγή διαμόρφωσης</translation></message><message><source>LNG_00557</source><translation>Φόρτωση ρυθμίσεων από ένα αρχείο διαμόρφωσης (.conf / .ini). Οι διαδρομές στιγμιότυπων και εγγραφής βίντεο προσαρμόζονται αυτόματα στο τρέχον λειτουργικό σύστημα.</translation></message><message><source>LNG_00558</source><translation>Εισαγωγή ρυθμίσεων από αρχείο...</translation></message><message><source>LNG_00559</source><translation>Ενεργό αρχείο διαμόρφωσης</translation></message><message><source>LNG_00560</source><translation>Ανοίξτε το φάκελο διαμόρφωσης</translation></message><message><source>LNG_00561</source><translation>Οι ρυθμίσεις εξήχθησαν με επιτυχία στο: %1</translation></message><message><source>LNG_00562</source><translation>Οι ρυθμίσεις εισήχθησαν με επιτυχία από: %1</translation></message><message><source>LNG_00563</source><translation>Παρουσιάστηκε σφάλμα κατά την ανάγνωση ή την εγγραφή του αρχείου διαμόρφωσης.</translation></message><message><source>LNG_00564</source><translation>Προστέθηκε υποστήριξη για τη δημιουργία της εφαρμογής για Windows 64-bit (PR #7, @kunxiang1). Η νέα καρτέλα εισαγωγής και εξαγωγής ρυθμίσεων μεταφέρει αρχεία διαμόρφωσης μεταξύ Linux και Windows και προσαρμόζει τις διαδρομές αυτόματα (.conf / .ini). Στα Windows, οι ρυθμίσεις παραμέτρων αποθηκεύονται σε μορφή INI (%APPDATA%\KVision\KVision.ini). Διορθώθηκε η πρώτη κάθετο στις διαδρομές προς τους φακέλους στιγμιότυπου και βίντεο στα Windows.</translation></message><message><source>LNG_00565</source><translation>Διόρθωση λήψης και μετατροπής αρχείου: Επιλύθηκαν οι αποτυχίες μετατροπής .pspart σε .mp4 στα Windows με την ενσωμάτωση του ffmpeg.exe, τη διοχέτευση μετατροπής 3 επιπέδων (ffmpeg CLI με ήχο AAC, επανάληψη χωρίς ήχο -an και ενσωματωμένο remuxer libavformat), την άμεση ανάγνωση μεγέθους NTFS και την ομαλή ολοκλήρωση πριν το timeout του SDK.</translation></message><message><source>LNG_00566</source><translation>Διόρθωση αναζήτησης φακέλου στιγμιότυπων: Επιδιορθώθηκε το κουμπί «Αναζήτηση» στο παράθυρο γρήγορου στιγμιότυπου (SnapshotSavedDialog) και στις προβολές λήψης/ρυθμίσεων στα Windows μέσω του Context.openLocalFolder() με εφεδρικό explorer.exe.</translation></message><message><source>LNG_00567</source><translation>Εικονίδιο εκτελέσιμου Windows (.exe) και οπτικές βελτιώσεις: Ενσωματώθηκε το εικονίδιο πολλαπλής ανάλυσης (kvision.ico) και τα μεταδεδομένα έκδοσης (kvision.rc) στο kvision.exe και βελτιώθηκε το σκοτεινό θέμα Compact για τα πεδία CheckBox.</translation></message><message><source>LNG_00568</source><translation>Διόρθωση πίνακα στατιστικών συστήματος στα Windows: προστέθηκε εγγενής παρακολούθηση CPU και RAM (Win32), ανίχνευση θυγατρικών διεργασιών μέσω Toolhelp32, παρακολούθηση GPU και VRAM μέσω nvml.dll και μετρητών Windows PDH (NVIDIA, AMD, Intel) και σταθεροποίηση δειγματοληψίας δικτύου (Mbps).</translation></message><message><source>LNG_00582</source><translation>Λειτουργία «Απομακρυσμένο καταγραφικό (WAN / NAT)» &amp; έλεγχος θυρών: Προστέθηκε ενσωματωμένος έλεγχος θυρών TCP (SDK, RTSP, HTTP) και προφίλ βελτιστοποίησης WAN/NAT (εκτεταμένα buffer και χρονικά όρια FFmpeg, αυτόματο TCP, ροή Sub στο πλέγμα με εναλλαγή σε Main κατά τη μεγέθυνση, κλιμακωτή εκκίνηση καμερών και εκθετική επανασύνδεση), καθώς και μήνυμα OSD όταν η θύρα RTSP είναι κλειστή.</translation></message><message><source>LNG_00583</source><translation>Διορθώσεις ανίχνευσης καμερών &amp; απομακρυσμένης ροής (Issue #9): Διορθώθηκε η ανίχνευση αναλογικών (BNC/ομοαξονικών) και IP καναλιών σε υβριδικά DVR και NVR με κλειστή θύρα HTTP (ακριβής αντιστοίχιση RTSP, ονόματα OSD μέσω SDK και εφεδρική αναζήτηση χρονογραμμής αρχείου μέσω SDK NET_DVR_FindFile_V40), αντικαταστάθηκε το εξωτερικό curl με εγγενές δίκτυο Qt, επιλύθηκαν οι συγκρούσεις timeout/stimeout μεταξύ FFmpeg 4.x και 5.0+, προστέθηκε MakeKeyFrameSub και διορθώθηκε η εναλλαγή Sub -&gt; Main.</translation></message><message><source>LNG_00584</source><translation>Οι παράμετροι FFmpeg διαχειρίζονται αυτόματα από τη λειτουργία «Απομακρυσμένο καταγραφικό (WAN / NAT)».</translation></message><message><source>LNG_00587</source><translation>Ύψος ζώνης ενεργοποίησης επάνω γραμμής (px)</translation></message><message><source>LNG_00585</source><translation>Δυναμική αναδίπλωση προβολών στην επάνω μπάρα: Ανασχεδιάστηκε η επάνω γραμμή εργαλείων ώστε τα κουμπιά προβολών και καταγραφικών να αναδιπλώνονται δυναμικά σε πολλές γραμμές (διάταξη Flow) ανάλογα με το πλάτος του παραθύρου, με κατακόρυφη ακμή, ομοιόμορφα στρογγυλεμένες γωνίες και παρακολούθηση δείκτη σε επίπεδο παραθύρου.</translation></message><message><source>LNG_00586</source><translation>Κάθετες μπάρες κύλισης υψηλής αντίθεσης: Προστέθηκε ευδιάκριτη κάθετη μπάρα κύλισης στη λίστα καταγραφικών του διαλόγου κατάστασης NVR και διορθώθηκε η θέση και η ορατότητα των μπαρών κύλισης σε όλες τις καρτέλες ρυθμίσεων του πλαϊνού πίνακα με καθαρό περίγραμμα και κυανό φωτισμό.</translation></message><message><source>LNG_00590</source><translation>Χρόνος επιμονής στην επάνω γραμμή (ms)</translation></message><message><source>LNG_00591</source><translation>Ενεργοποίηση συγχώνευσης και διαχωρισμού θυρών προβολής</translation></message><message><source>LNG_00595</source><translation>Επέκταση πλέγματος επάνω ράβδου &amp; συντονισμός αυτόματης απόκρυψης: Αντικατάσταση του διακόπτη κλειδώματος πλέγματος με ένα συμπαγές διαστολέα chevron που διαθέτει συμβουλές εργαλείων δυναμικού κλειδώματος/ξεκλειδώματος, διατεταγμένα κουμπιά μεγέθους πλέγματος σε μήτρα 3x3 μέσα σε προεξοχή 4 σειρών με το κουμπί επιλογών στη σειρά 1, κουμπιά προκαθορισμένης προβολής ύψους δεξιά στοίχιση και κουμπιά προκαθορισμένης προβολής πάνω-κάτω γραμμής x. καθυστέρηση (ms, προεπιλογή 500 ms) συγχρονίστηκε ζωντανά στα παράθυρα.</translation></message><message><source>LNG_00596</source><translation>Μόνιμες συγχωνευμένες θύρες προβολής και συγχώνευση/διαίρεση μενού περιβάλλοντος: Διατηρημένα εκτάσεις συγχωνευμένων θυρών προβολής (savedColumnSpan/savedRowSpan) κατά την εναλλαγή μεταξύ μεγαλύτερων και μικρότερων δικτύων (π.χ. 4x4 -&gt; 2x2 -&gt; 4x4), διόρθωσε μια εκχώρηση μεγέθους αλλαγής μεγέθους segfault στο Viewnomdelgoic support, rightportsLac. συγχώνευση (υπομενού 2x2+ με ζωντανή προεπισκόπηση κυανού κελιού και έξυπνη αγκύρωση άκρων) και διαχωρισμός με ένα κλικ, καθώς και μια εναλλαγή Ρυθμίσεων για ενεργοποίηση/απενεργοποίηση.</translation></message><message><source>LNG_00597</source><translation>Περιβάλλοντα τοπικής προσαρμογής και αυτοματισμός κυκλοφορίας ετικετών: Αναβαθμίστηκε το translate_ts.py για αυτόματη τοποθέτηση των κλειδιών μετάφρασης στα ακριβή περιβάλλοντα QML τους, μετατοπισμένα πρόσφατα κλειδιά (LNG_00585–LNG_00594) σε όλες τις 23 γλώσσες και ενοποιημένες ροές εργασιών έκδοσης ετικετών, ώστε οι εκδόσεις v* να περιμένουν για το Debian/Ubuntu, και όλα τα Windows, για να δημοσιεύσουν όλα τα Assets.</translation></message><message><source>LNG_00598</source><translation>Διόρθωση επιμονής άμεσων ρυθμίσεων: Επιλύθηκε μια συνθήκη αγώνα μεταξύ των ρυθμίσεων QML (χρονοδιακόπτης 500 ms) και των επαναφορτώσεων παρακολούθησης αρχείων διαμόρφωσης που θα μπορούσαν να επαναφέρουν την "Απενεργοποίηση κινούμενης εικόνας εστίασης θυρών προβολής" και άλλες επιλογές του πλαισίου ελέγχου στην προηγούμενη κατάσταση του δίσκου. διατήρησε όλα τα πλαίσια ελέγχου πλαϊνής γραμμής και το lockGridSize αμέσως μέσω του Context.writeSetting(), αποκατέστησε τις αντιδραστικές συνδέσεις CheckBox και ξεπλύθηκαν οι ρυθμίσεις κατά την έξοδο από την εφαρμογή.</translation></message><message><source>LNG_00599</source><translation>Ρωσική τοπική προσαρμογή (PR #10): Προστέθηκε ο κατάλογος μετάφρασης Ρωσικής διεπαφής χρήστη (Русский (ИИ)) που συνεισέφερε στο PR #10 από τον @demon-5656, τον καταχωρούσε στο Context, στο SideBar και στο translate_ts.py και μετέφρασε και τις 30 νεότερες συμβολοσειρές μετά το PR (LNG_00569–LNG_00).</translation></message><message><source>LNG_00600</source><translation>Ομάδες διάταξης</translation></message><message><source>LNG_00621</source><translation>Διαφάνεια φόντου επάνω γραμμής</translation></message><message><source>LNG_00622</source><translation>0% = αδιαφανές φόντο, 100% = πλήρως διαφανές</translation></message><message><source>LNG_00635</source><translation>Προβολή Ομάδων και πτυσσόμενων πλαισίων επάνω γραμμής: Προστέθηκε μια καρτέλα Ομάδες διάταξης για να ομαδοποιήσετε προσαρμοσμένες προβολές, προβολές NVR και πλέγματα NVR σε πλαισιωμένα πλαίσια σύνδεσης με εικονίδιο δικτύου, επίμονες κενές ομάδες μέχρι τη διαγραφή, υπότιτλοι ενεργής προβολής σε κουμπιά συμπτυγμένης ομάδας, εναλλαγές καρφίτσωσης στη γραμμή τίτλου που συγχρονίζονται με το «Αυτόματο κλικ/Σύντυξη» με το «Κάλυψη/κλικ εκτός» από προεπιλογή. την επάνω γραμμή και τα ενσωματωμένα διαχωριστικά διακοπής γραμμής.</translation></message><message><source>LNG_00636</source><translation>Αναδιάταξη μεταφοράς και απόθεσης χωρίς διακοπή ροής: Προστέθηκε ζωντανή αναδιάταξη μεταφοράς και απόθεσης σε Προεπιλογές και Ομάδες διάταξης (κύριος ακολουθία επάνω γραμμής, σειρά ομάδας και μέλη ομάδας) καθώς και εναλλαγές "Εμφάνιση και ως μη ομαδοποιημένων", ενώ διατηρείται καθαρή η ενεργή ροή της κάμερας και συγχρονισμός σε βοηθητικά παράθυρα.</translation></message><message><source>LNG_00637</source><translation>Top Bar Transparency &amp; Settings / NVR Camera List UI Polish: Προστέθηκε ένα ρυθμιστικό ζωντανής διαφάνειας φόντου στην επάνω γραμμή (0%-100%) συγχρονισμένο στα παράθυρα, μια άμεση ενέργεια "Αποθήκευση αλλαγών" στην επεξεργασία NVR χωρίς υποχρεωτική εκ νέου ανακάλυψη, ενοποιημένες ακτίνες γωνίας σε όλες τις καρτέλες "Ρυθμίσεις" και το παράθυρο της λίστας κάμερας NVR (συμπεριλαμβανομένου ενός κουμπιού λίστας κάμερας NVR και thumb). εικονίδιο κεφαλίδας συσκευής εγγραφής και λεπτομερής τεκμηρίωση Προβολή Ομάδων.</translation></message><message><source>LNG_00638</source><translation>Επαλήθευση πόρων και σταθερότητας: Ελεγμένη δυναμική ομάδα επέκταση/σύμπτυξη, προβολή αναδιάταξης και διαδρομές επεξεργασίας NVR για να διασφαλιστεί η σωστή συγκέντρωση των παικτών και η μηδενική ανάπτυξη μνήμης.</translation></message><message><source>LNG_00641</source><translation>Επιδιόρθωση Startup View Restoration &amp; Hidden Views: Επαναφέρει πάντα την τελευταία ενεργή προβολή κατά την εκκίνηση χωρίς αντικατάσταση της αποθηκευμένης επιλογής, αποτρέπει αυστηρά την ενεργοποίηση ή την πρόταση κρυφών προβολών (επιστροφή στην πρώτη ορατή προβολή ή καμία εάν όλες είναι κρυφές) και αλλάζει σε έκδοση ενημέρωσης κώδικα (v2.7.10).</translation></message><message><source>LNG_00643</source><translation>Ενεργοποιήστε την "Προσθήκη κάμερας" στο μενού περιβάλλοντος</translation></message><message><source>LNG_00649</source><translation>Recorder NVR Recorder Drag-and-Drop, Προσθήκη Μενού Περιεχόμενου Κάμερας &amp; Επιλογή Μαζικής Διάταξης: Προστέθηκε κινούμενη αναδιάταξη μεταφοράς και απόθεσης για συσκευές εγγραφής NVR στις Ρυθμίσεις με ζωντανό διάκενο push-apart, συγχρονισμένο με το υπομενού "Προσθήκη κάμερας" με δεξί κλικ στο παράθυρο προβολής. Προστέθηκε πολλαπλή επιλογή πλέγματος κάμερας και προσθήκη δέσμης σε ενεργές διατάξεις με προτεραιότητα κενή υποδοχή, αυτόματη δημιουργία μικρογραφιών με σήματα ζωντανής προόδου, εκκαθάριση διαγραφής διαδοχικών καταγραφέων και επιλυμένες ρυθμίσεις NVR και δημιουργία διπλότυπης διάταξης.</translation></message><message><source>LNG_00650</source><translation>Καθαρή εγκατάσταση κατάρριψης εκκίνησης και επιδιόρθωση φορητότητας: Διορθώθηκε ένα άπειρο σφάλμα συγχρονισμού ρύθμισης παραμέτρων (SIGSEGV) σε νέες εγκαταστάσεις χωρίς υπάρχον αρχείο διαμόρφωσης, αναβάλλοντας τις ειδοποιήσεις configFileChanged και τις επίμονες σημαίες μετεγκατάστασης μορφής AV πριν από την εγγραφή επιλογών και αφαίρεσε το αχρησιμοποίητο περιβάλλον διανομής του minimally libavmagsions από το Linux. χωρίς λίμπτζακ.</translation></message><message><source>LNG_00651</source><translation>AppImage: Διορθώθηκε ο έλεγχος ταυτότητας RTSP SHA-256 Digest με Hikvision NVR (401 Μη εξουσιοδοτημένα)</translation></message><message><source>LNG_00652</source><translation>Διορθώθηκαν οι καταχωρήσεις μετάφρασης που λείπουν, μεικτή γλώσσα και είναι κατεστραμμένες καταχωρίσεις κράτησης θέσης και στους 23 καταλόγους γλωσσών</translation></message><message><source>LNG_00653</source><translation>Διεπαφή χρήστη</translation></message><message><source>LNG_00654</source><translation>Μέγεθος γραμματοσειράς σήματος πληροφοριών θύρας προβολής</translation></message><message><source>LNG_00666</source><translation>Προστέθηκε Γρήγορη αναζήτηση κάμερας (Ctrl+F / Ctrl+S) από την επάνω γραμμή και το μενού περιβάλλοντος της θύρας προβολής, εμφανίζοντας μικρογραφίες, εκχωρημένες προβολές και ενέργειες για επισήμανση στη διάταξη, αναπαραγωγή σε αρχείο 1x1 ή αντιστοίχιση στην επιλεγμένη θύρα προβολής.</translation></message><message><source>LNG_00667</source><translation>Προστέθηκε ένα εργαλείο επιλογής χρώματος στο Layouts για να προσαρμόσετε το χρώμα των κουμπιών διάταξης στην επάνω γραμμή, στις Ομάδες διάταξης και στα αποτελέσματα αναζήτησης κάμερας.</translation></message><message><source>LNG_00668</source><translation>Μετακινήθηκαν οι ρυθμίσεις του μενού περιβάλλοντος και της διεπαφής χρήστη σε μια αποκλειστική υποκαρτέλα Διεπαφή χρήστη στις Ρυθμίσεις, προστέθηκε ένα διαμορφώσιμο μέγεθος γραμματοσειράς σήματος πληροφοριών Viewport (1-72 px) και ενοποιημένα μεγέθη γραμματοσειράς ετικετών επιλογής.</translation></message><message><source>LNG_00669</source><translation>Ενημερώθηκε η επάνω γραμμή του παραθύρου αρχειοθέτησης για να σέβεται τη διαφάνεια του φόντου, εκσυγχρονίστηκε η λίστα κάμερας αρχειοθέτησης + το κουμπί και προστέθηκαν εικονίδια σε όλα τα στοιχεία του μενού περιβάλλοντος της θύρας προβολής.</translation></message><message><source>LNG_00670</source><translation>Αυτές οι προβολές έχουν περιορισμένη λειτουργικότητα και προορίζονται για την προσθήκη αυθαίρετων καμερών απευθείας μέσω ONVIF/RTSP ή μεμονωμένων καναλιών ONVIF/RTSP από άλλους τύπους συσκευών εγγραφής.</translation></message><message><source>LNG_00671</source><translation>Αυτές οι διατάξεις είναι τα προεπιλεγμένα πλέγματα από τις συσκευές εγγραφής NVR της Hikvision.</translation></message><message><source>LNG_00672</source><translation>ΣΥΝΙΣΤΕΙΤΑΙ</translation></message><message><source>LNG_00673</source><translation>Αυτές είναι προβολές κατασκευασμένες από τον χρήστη που αποτελούνται από διαθέσιμες διαμορφωμένες κάμερες από διάφορες συσκευές εγγραφής NVR.</translation></message><message><source>LNG_00675</source><translation>Ενεργοποιήστε την επιλογή «Μετονομασία».</translation></message><message><source>LNG_00679</source><translation>Μετονομασία φωτογραφικών μηχανών από Ζωντανή προβολή: Προστέθηκε μια επιλογή Μετονομασία στο μενού με δεξί κλικ της κάμερας (για κάμερες Hikvision) με ένα καθαρό αναδυόμενο παράθυρο διαλόγου και μια εναλλαγή στις Ρυθμίσεις μενού περιβάλλοντος.</translation></message><message><source>LNG_00680</source><translation>Clearer Disabled Menu Options: Βελτιώθηκε το μενού με το δεξί κλικ της θύρας προβολής, έτσι ώστε οι μη διαθέσιμες επιλογές να παραμένουν ευανάγνωστες σε μια σκοτεινή γκρι απόχρωση και ενοποιημένα χρώματα επισήμανσης αιώρησης.</translation></message><message><source>LNG_00681</source><translation>Βελτιωμένη οργάνωση διατάξεων: Μετακινήθηκαν οι ομάδες διάταξης σε μια υποκαρτέλα στην περιοχή Διατάξεις και τοποθετήθηκαν οι διατάξεις προβολών NVR (προβολές πλέγματος) στην κορυφή της σελίδας Διατάξεις.</translation></message><message><source>LNG_00682</source><translation>Translated Camera Count Label: Εντοπίστηκε η ετικέτα μέτρησης κάμερας στο υπομενού Προσθήκη κάμερας σε όλες τις υποστηριζόμενες γλώσσες.</translation></message><message><source>LNG_00683</source><translation>Συνεπή υποσέλιδα διαλόγου και προσαρμοστικά κουμπιά: Ενοποιημένες γραμμές υποσέλιδου και προσαρμοστικά πλάτη κουμπιών στα παράθυρα διαλόγου Μετονομασία κάμερας, Ρυθμίσεις θύρας προβολής, Κατάσταση NVR και Αποθηκευμένο στιγμιότυπο, πρόσθεσαν το όνομα της συσκευής εγγραφής στη Μετονομασία κάμερας και πραγματοποίησαν την προεπισκόπηση Επαναφορά πριν από την επιβεβαίωση.</translation></message><message><source>LNG_00684</source><translation>Αποθήκευση αξιόπιστων ρυθμίσεων: Διορθώθηκε ένα πρόβλημα όπου επιλογές όπως η πλήρης απενεργοποίηση του χειρισμού ήχου και η απενεργοποίηση της κινούμενης εικόνας μεγέθυνσης θυρών προβολής μπορούσαν να επαναφερθούν μετά το κλείσιμο των βοηθητικών παραθύρων ή την ενημέρωση. Οι ρυθμίσεις που άλλαξαν σε οποιοδήποτε παράθυρο παραμένουν πλέον αποθηκευμένες και συγχρονισμένες.</translation></message><message><source>LNG_00685</source><translation>Σταθερότητα δημιουργίας μικρογραφιών: Διορθώθηκε ένα σφάλμα (ειδικά στα Windows) κατά τη δημιουργία μικρογραφιών κάμερας ενώ η ζωντανή προβολή εκτελείται στο παρασκήνιο.</translation></message><message><source>LNG_00686</source><translation>Καθαρισμός εκκίνησης εφαρμογής: Εμπόδισε το άνοιγμα του παραθύρου του πίνακα άδειο κατά την εκκίνηση πριν ολοκληρωθεί η φόρτωση του κύριου παραθύρου μετά από ένα σφάλμα.</translation></message><message><source>LNG_00687</source><translation>Διόρθωση σφάλματος αναπαραγωγής αρχείου: Παλαιότερα, κατεστραμμένα ή ασυνήθιστου μεγέθους καρέ από τον αποκωδικοποιητή NVR θα μπορούσαν να υπερχειλίσουν τη μνήμη και να διακόψουν την αναπαραγωγή του αρχείου. Τώρα οι διαστάσεις και τα μεγέθη buffer επαληθεύονται αυστηρά πριν από την αντιγραφή πλαισίων.</translation></message><message><source>LNG_00688</source><translation>Συνεδρίες αρχείου πολλαπλών καμερών: Παλαιότερα, το άνοιγμα πολλών καμερών αρχειοθέτησης από μια συσκευή εγγραφής ταυτόχρονα θα μπορούσε να αντιγράψει τις συνδέσεις ή να αποσυνδέσει άλλα παράθυρα κατά λάθος. Τώρα οι ταυτόχρονες συνδέσεις μοιράζονται μια συνεδρία καθαρά και τα σφάλματα απομονώνονται.</translation></message><message><source>LNG_00689</source><translation>Άμεσες αλλαγές διαπιστευτηρίων: Προηγουμένως, η αλλαγή ονόματος χρήστη ή κωδικού πρόσβασης συσκευής εγγραφής συνέχιζε να χρησιμοποιεί ξανά την παλιά περίοδο λειτουργίας που είχε αποθηκευτεί προσωρινά από την IP/θύρα μέχρι την επανεκκίνηση. Τώρα ελέγχονται και τα διαπιστευτήρια, επομένως οι αλλαγές εφαρμόζονται αμέσως.</translation></message><message><source>LNG_00690</source><translation>Έλεγχοι σφαλμάτων εξαγωγής εγγραφής: Παλαιότερα, μερικά αρχεία άνω των 4 KB μετά από σφάλμα δικτύου/SDK μπορούσαν να επισημανθούν ως επιτυχημένες λήψεις MP4. Τώρα τα σφάλματα αφαιρούν σωστά τα ημιτελή αρχεία, αναμένουν την εκκίνηση του SDK και επικυρώνουν τις ημερομηνίες αναζήτησης.</translation></message><message><source>LNG_00691</source><translation>Όριο παραθύρου σε Windows και προσαρμοσμένες ρυθμίσεις παραμέτρων: Προηγουμένως, το όριο του βοηθητικού παραθύρου δεν λειτουργούσε στα Windows (το/proc ήταν μόνο για Linux) και οι προσαρμοσμένες διαμορφώσεις -c αγνοούνταν κατά την εκκίνηση. Τώρα οι κλειδαριές cross-platform επιβάλλουν το όριο παντού και το -c τηρείται.</translation></message><message><source>LNG_00692</source><translation>Ομαλότερα στοιχεία ελέγχου αρχειοθέτησης &amp; Banner κατάστασης: Παλαιότερα, η γρήγορη εκκίνηση της αρχειοθέτησης με πολλές κάμερες μπορούσε να αναβοσβήνει για λίγο μια κόκκινη προειδοποίηση Χωρίς εγγραφή και η κατάσταση FPS/αναπαραγωγής είχε κούρσες νημάτων. Τώρα οι ενημερώσεις κατάστασης είναι ατομικές και η εκκίνηση της αναπαραγωγής δεν αναβοσβήνει πλέον με κόκκινο χρώμα.</translation></message><message><source>LNG_00693</source><translation>Χαμηλότερη χρήση CPU αδράνειας σε ζωντανή προβολή: Παλαιότερα, ένα κρυφό εικονικό πρόγραμμα αναπαραγωγής παλαιού τύπου έγραφε στα 25 Hz σε κάθε πλακίδιο κάμερας. Τώρα φορτώνει μόνο όταν είναι ρητά ενεργοποιημένο και σταματά το χρονόμετρο του όταν είναι κρυφό.</translation></message><message><source>LNG_00694</source><translation>Επιδιορθώσεις Flatpak &amp; RPM Linux: Διορθώθηκαν οι διαδρομές αναζήτησης βιβλιοθήκης (INSTALL_RPATH) για το Hikvision SDK σε πακέτα Flatpak και RPM και ομαδοποιημένο FFmpeg 9.1 εντός Flatpak για αναπαραγωγή H.265 (HEVC) και έλεγχος ταυτότητας SHA-256 RTSP Digest.</translation></message><message><source>LNG_00695</source><translation>Αυτόματος έλεγχος για ενημερώσεις</translation></message><message><source>LNG_00696</source><translation>Ελέγξτε για ενημερώσεις</translation></message><message><source>LNG_00697</source><translation>Έλεγχος για ενημερώσεις...</translation></message><message><source>LNG_00698</source><translation>Χρησιμοποιείτε την πιο πρόσφατη έκδοση.</translation></message><message><source>LNG_00699</source><translation>Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις.</translation></message><message><source>LNG_00700</source><translation>Σίγαση παλμικής ενημέρωσης ένδειξη λάμψης</translation></message><message><source>LNG_00701</source><translation>Διαμόρφωση εισαγωγής — Διαδρομές αποθήκευσης</translation></message><message><source>LNG_00702</source><translation>Επιλέξτε πού θα αποθηκεύονται τα στιγμιότυπα και τα εξαγόμενα βίντεο σε αυτόν τον υπολογιστή:</translation></message><message><source>LNG_00703</source><translation>Φάκελος στιγμιότυπων (εικόνες):</translation></message><message><source>LNG_00704</source><translation>Φάκελος ηχογραφήσεων (βίντεο):</translation></message><message><source>LNG_00705</source><translation>Ξεφυλλίζω...</translation></message><message><source>LNG_00706</source><translation>Διατηρήστε την επικαιρότητα</translation></message><message><source>LNG_00707</source><translation>Προεπιλογές συστήματος</translation></message><message><source>LNG_00708</source><translation>Σε εισαγόμενο αρχείο: %1 (προσαρμοσμένο για αυτό το σύστημα)</translation></message><message><source>LNG_00709</source><translation>Σε εισαγόμενο αρχείο: %1</translation></message><message><source>LNG_00710</source><translation>Εισαγωγή</translation></message><message><source>LNG_00711</source><translation>Ματαίωση</translation></message><message><source>LNG_00712</source><translation>Βελτιωμένες ειδοποιήσεις ενημέρωσης: Οι έλεγχοι ενημέρωσης χρησιμοποιούν τώρα ένα στατικό αρχείο έκδοσης version.json (με εναλλακτικό API παλαιού τύπου) και εκτελούνται κάθε 12 ώρες στο κύριο παράθυρο, με μια πράσινη λάμψη στο κουμπί Επιλογές και στην επάνω άκρη, καθώς και ρυθμίσεις για χειροκίνητο έλεγχο, εναλλαγή αυτόματων ελέγχων ή σίγαση της λάμψης.</translation></message><message><source>LNG_00713</source><translation>Οπτικές βελτιώσεις στην επάνω γραμμή: Επανασχεδιάστηκε το κουμπί Αρχειοθέτηση με μοντέρνο σκοτεινό στυλ και εικονίδιο αναπαραγωγής ιστορικού βίντεο και αντικατέστησε το θαυμαστικό στην ένδειξη σφάλματος NVR με ένα μεγαλύτερο επίπεδο προειδοποιητικό τρίγωνο SVG.</translation></message><message><source>LNG_00714</source><translation>Επιβεβαίωση διαδρομής αποθήκευσης κατά την εισαγωγή διαμόρφωσης: Η εισαγωγή ενός αρχείου διαμόρφωσης ανοίγει τώρα ένα παράθυρο διαλόγου για επιβεβαίωση ή επιλογή φακέλων στιγμιότυπων και βίντεο, εντοπίζοντας αυτόματα μη συμβατές διαδρομές από άλλο λειτουργικό σύστημα, λογαριασμό χρήστη ή μονάδα δίσκου που λείπει.</translation></message><message><source>LNG_00715</source><translation>Εκκαθάριση πίνακα επιλογών: Μετονόμασε την εσωτερική μονάδα SideBar σε OptionsPanel, καταργήθηκαν τα υπολείμματα πλευρικής γραμμής παλαιού τύπου και ενημερώθηκε η επεξήγηση εργαλείου Επιλογές, διατηρώντας παράλληλα πλήρως τις υπάρχουσες ρυθμίσεις χρήστη πλήρως συμβατές.</translation></message><message><source>LNG_00716</source><translation>NixOS / Nix Flakes &amp; KVision VMS Branding: Προστέθηκε επαληθευμένη υποστήριξη Nix Flakes για NixOS (x86_64-linux) και ανανεωμένη επωνυμία εφαρμογών που απευθύνονται στον χρήστη στο KVision VMS.</translation></message><message><source>LNG_00717</source><translation>Απομονωμένη λειτουργία επίδειξης (--demo): Εκκινήστε το KVision με δείγματα διαδικτυακών καμερών, προρυθμισμένες διατάξεις, μικρογραφίες και αναπαραγωγή αρχειοθέτησης σε μια προσωρινή διαμόρφωση χωρίς να αγγίξετε τις τοπικές ρυθμίσεις σας.</translation></message><message><source>LNG_00718</source><translation>Flatpak &amp; Flathub Readiness: Ενημερώθηκε ο χρόνος εκτέλεσης του KDE σε 5.15-25.08, προστέθηκαν μεταδεδομένα AppStream και μανιφέστο Flathub, άλλαξε το backback-x11 και τιμήθηκε -DBUILD_TESTING=OFF στο CMake.</translation></message><message><source>LNG_00719</source><translation>Συνέπεια διαδρομής μικρογραφιών: Τα βοηθητικά παράθυρα πλέον επιλύουν τις μικρογραφίες της κάμερας από τον ενεργό κατάλογο διαμόρφωσης (-c / --demo) με συνέπεια.</translation></message><message><source>LNG_00720</source><translation>Διόρθωση επιλογής εξόδου πλήρους οθόνης: Εμποδίστηκε η τυχαία επιλογή πολλαπλών καμερών κατά την έξοδο από την προβολή πλήρους οθόνης με διπλό κλικ, ενώ διατηρείται η κανονική λειτουργία των Shift+Click, Shift+Arrow και της επιλογής εύρους πλέγματος.</translation></message><message><source>LNG_00721</source><translation>Ζωντανή προβολή Drag &amp; Drop: Σύρετε οποιοδήποτε πλακίδιο κάμερας σε μια άλλη υποδοχή για εναλλαγή θέσεων ή απόθεση φωτογραφικών μηχανών απευθείας από τα παράθυρα Recorder και Camera Search.</translation></message><message><source>LNG_00722</source><translation>Archive Drag &amp; Drop: Σύρετε κάμερες από την πλαϊνή γραμμή αρχείου σε οποιαδήποτε υποδοχή αναπαραγωγής ή σύρετε μεταξύ των υποδοχών για εναλλαγή και αναδιάταξη των προβολών.</translation></message><message><source>LNG_00723</source><translation>Πιο ομαλή αναπαραγωγή με πολλές κάμερες: Η προσθήκη μιας νέας κάμερας στο πλέγμα αναπαραγωγής αρχείου δεν διακόπτει πλέον ή επαναφορτώνει τις κάμερες που παίζουν ήδη.</translation></message><message><source>LNG_00724</source><translation>Επιδιόρθωση εκκίνησης αναπαραγωγής: Επιλύθηκε ένα πρόβλημα όπου ορισμένες εγγραφές κάμερας Hikvision θα μπορούσαν να κολλήσουν κατά τη φόρτωση στο παράθυρο Αναπαραγωγή αρχείου.</translation></message><message><source>LNG_00726</source><translation>Ειδοποίηση σφάλματος σύνδεσης εκκαθάρισης αρχείου: Όταν η σύνδεση στο SDK σε μια συσκευή εγγραφής αποτυγχάνει ή δεν είναι δυνατή η φόρτωση των λεπτομερειών εγγραφής, το πρόγραμμα αναπαραγωγής Archive εμφανίζει τώρα ένα σαφές προειδοποιητικό μήνυμα.</translation></message><message><source>LNG_00735</source><translation>Γλώσσα</translation></message><message><source>LNG_00740</source><translation>Κλασικοί δείκτες χρονολογικής ανίχνευσης κίνησης: Προστέθηκε μια λεπτή κίτρινη γραμμή πάνω από τις ράβδους εγγραφής στην Αναπαραγωγή αρχείου και τη γρήγορη αναπαραγωγή για όλες τις λειτουργίες εγγραφής Hikvision NVR, με γρήγορο προέλεγχο καναλιών και κουμπί εναλλαγής γραμμής χρόνου.</translation></message><message><source>LNG_00741</source><translation>Αρχειοθέτηση σημάτων πλευρικής γραμμής: Τα πλακίδια κάμερας εμφανίζουν τώρα ένα κίτρινο σήμα κίνησης όταν είναι ενεργή η κλασική ανίχνευση κίνησης και οι πτυσσόμενες κεφαλίδες της συσκευής εγγραφής εμφανίζουν ένα σήμα διατήρησης με την παλαιότερη ημερομηνία εγγραφής κατά την τοποθέτηση του δείκτη.</translation></message><message><source>LNG_00742</source><translation>Κωδικοποίηση χρωμάτων πολλών φωτογραφικών μηχανών και κουκκίδες ημερολογίου: Οι θύρες προβολής αρχείου που έχουν φορτωθεί χρησιμοποιούν χρωματικά περιγράμματα 1 εικονοστοιχείου που ταιριάζουν με τις γραμμές του χρόνου τους, το ημερολόγιο εμφανίζει έγχρωμες κουκκίδες ανά κάμερα για ημέρες με εγγραφές και η κεφαλίδα του ημερολογίου εμφανίζει την ηλικία διατήρησης κάθε κάμερας.</translation></message><message><source>LNG_00743</source><translation>Επανασχεδιασμένος διάλογος λήψης εγγραφής: Δημιουργήστε ξανά το παράθυρο εξαγωγής με ενοποιημένες σκούρες στρογγυλεμένες ενότητες, προεπιλογές γρήγορης διάρκειας (+15m, +30m, +1h, +2h), ένα ζωντανό σήμα διάρκειας, στοιχισμένα πεδία διαδρομής και συνεπή κουμπιά.</translation></message><message><source>LNG_00744</source><translation>Ταχύτερη φόρτωση χρονολογίου και μετατόπιση τα μεσάνυχτα: Ταχεία μηνιαία φόρτωση ημερολογίου και τμημάτων (ISAPI dailyDistribution, SDK MRD, γρήγορη αναζήτηση) και σταθερή μετατόπιση πολλαπλών καμερών τα μεσάνυχτα (00:00) με ομαλή αναπήδηση ενημερώσεων.</translation></message><message><source>LNG_00745</source><translation>Επισήμανση γρήγορης αναπαραγωγής Κλείσιμο: Προστέθηκε ένα κόκκινο χάπι υψηλής αντίθεσης στο κουμπί κλεισίματος γρήγορης αναπαραγωγής, ώστε να παραμένει καθαρά ορατό σε σκοτεινές ή φωτεινές σκηνές βίντεο.</translation></message><message><source>LNG_00746</source><translation>Ρυθμίσεις εξέχουσας γλώσσας και εναλλακτική στα αγγλικά: Μετακίνησε τον επιλογέα γλώσσας στη δική του ενότητα ανώτατου επιπέδου στις Ρυθμίσεις διεπαφής χρήστη, βελτίωσε την ανίχνευση γλώσσας του λειτουργικού συστήματος και πρόσθεσε ένα μόνιμο εναλλακτικό αγγλικό ανά κλειδί.</translation></message><message><source>LNG_00747</source><translation>Γρήγορη αναπαραγωγή Διόρθωση πρόσφατου πλάνας: Διεύρυνε το παράθυρο αναζήτησης εγγραφής γρήγορης αναπαραγωγής (-6 ώρες έως +2 ώρες), έτσι ώστε τα Hikvision NVR να επιστρέφουν πάντα ενεργά κομμάτια συνεχούς εγγραφής πολλών ωρών και αυτόματη ευθυγράμμιση της αναπαραγωγής ακόμα και όταν το ρολόι NVR υστερεί σε σχέση με τον υπολογιστή.</translation></message><message><source>LNG_00748</source><translation>Διόρθωση αναζήτησης τοπικής ζώνης ώρας ISAPI: Εναλλαγή Hikvision ISAPI εγγραφής και ερωτήματος αναζήτησης κίνησης από UTC σε τοπική ώρα ρολογιού τοίχου για να ταιριάζει με τη σημασιολογία NVR σε όλες τις ζώνες ώρας.</translation></message><message><source>LNG_00749</source><translation>Αυτόματη αντιστάθμιση μετατόπισης ρολογιού NVR: Ανιχνεύει αυτόματα τη μετατόπιση ρολογιού κάθε συσκευής εγγραφής (SDK/ISAPI), έτσι ώστε οι γραμμές εγγραφής και γραμμής χρόνου κίνησης τόσο στη Γρήγορη αναπαραγωγή όσο και στην Αρχειοθέτηση να ευθυγραμμίζονται με την τρέχουσα ώρα υπολογιστή, ενώ η αναζήτηση και οι λήψεις αναπαραγωγής μεταφράζουν τις χρονικές σημάνσεις πίσω στο ρολόι του NVR.</translation></message><message><source>LNG_00750</source><translation>Ρύθμιση μετατόπισης έναρξης γρήγορης αναπαραγωγής: Η Γρήγορη αναπαραγωγή τιμά τώρα τη διαμορφωμένη επιλογή «Έναρξη αναπαραγωγής ανά δευτερόλεπτο» (σφιγκωμένη στο παράθυρο γραμμής 30 λεπτών) αντί να χρησιμοποιεί μετατόπιση 60 δευτερολέπτων με σκληρό κώδικα.</translation></message><message><source>LNG_00752</source><translation>Παύση της ζωντανής προβολής μεγάλων πλεγμάτων ενώ η Αναπαραγωγή αρχείου είναι ανοιχτή</translation></message><message><source>LNG_00753</source><translation>Ελάχιστος αριθμός ενεργών καμερών στο πλέγμα</translation></message><message><source>LNG_00755</source><translation>Αρχειοθέτηση κεφαλίδας χρόνου Σύρετε και ΩΩ:Χλστ. Χρονικό άλμα: Σύρετε την κόκκινη κεφαλή αναπαραγωγής απευθείας στη λωρίδα χρόνου Αρχειοθέτησης (με οριζόντια αλλαγή μεγέθους δρομέα και μεταμεσονύκτια διασταύρωση) ή εισαγάγετε ώρα ΩΩ: χιλιοστά στη γραμμή εργαλείων για να μεταβείτε αμέσως.</translation></message><message><source>LNG_00756</source><translation>Παύση ζωντανής προβολής για μεγάλα πλέγματα κατά την αναπαραγωγή αρχείων: Προστέθηκε μια επιλογή Γενικών ρυθμίσεων (με ρυθμιζόμενο όριο ενεργής κάμερας 1-64, προεπιλογή 24) που διακόπτει τις ζωντανές ροές κάμερας και εμφανίζει μια επικάλυψη παύσης ενώ η Αναπαραγωγή αρχείου είναι ανοιχτή.</translation></message><message><source>LNG_00757</source><translation>Ταχύτερη αποκωδικοποίηση αρχειοθέτησης &amp; χαμηλότερη χρήση CPU σε αδράνεια: Αλλαγή μετατροπής Archive YV12 σε BGRA σε κλίμακα libsw με επιτάχυνση SIMD, προθέρμανση του PlayM4 κατά την προετοιμασία του SDK και μειωμένη μέτρηση στατιστικών στοιχείων αδράνειας συστήματος από 1 σε 10 δευτερόλεπτα.</translation></message><message><source>LNG_00758</source><translation>Archive Initial Seek Timeout Guard: Προστέθηκε ένας εναλλακτικός χρονοδιακόπτης 6 δευτερολέπτων, έτσι ώστε η αρχική στοίχιση αναπαραγωγής αρχείου να μην σταματά όταν καθυστερεί ή χάνεται μια απάντηση αντιστάθμισης ρολογιού NVR.</translation></message><message><source>LNG_00759</source><translation>Απλοποιημένο Κινέζικο Windows Installer: Προστέθηκε υποστήριξη απλοποιημένης κινεζικής γλώσσας (ChineseSimplified.isl) στο πρόγραμμα εγκατάστασης του Windows Inno Setup.</translation></message><message><source>LNG_00768</source><translation>Απενεργοποίηση ανενεργών καναλιών NVR/DVR (#18): Προστέθηκαν στοιχεία ελέγχου ενεργοποίησης/απενεργοποίησης ανά κανάλι και μαζικής λειτουργίας στο παράθυρο Κάμερες εγγραφής. Τα απενεργοποιημένα κανάλια παραμένουν κρυφά από την Αναπαραγωγή αρχείου (παράβλεψη διατήρησης και σαρώσεων κίνησης), την Αναζήτηση κάμερας, τη δημιουργία μικρογραφιών και τα προκαθορισμένα πλέγματα NVR.</translation></message><message><source>LNG_00769</source><translation>Ταχύτερη μετατροπή χρωματικού χώρου αρχειοθέτησης: Ρυθμίστε εκ νέου τις λεπτομέρειες του χρωματικού χώρου libswscale μόνο όταν αλλάζουν οι διαστάσεις του SwsContext ή του βίντεο αντί να το επαναλαμβάνετε σε κάθε καρέ.</translation></message><message><source>LNG_00770</source><translation>Clean Hikvision SDK Thread Shutdown Background: Αντικατέστησε το αποκομμένο νήμα έναρξης SDK με ένα νήμα που μπορεί να συνδεθεί ενωμένο στο ~HikvisionManager() και γονικό HikvisionManager στο QApplication.</translation></message><message><source>LNG_00777</source><translation>PTZ Pan / Tilt / Zoom Control (#19): Προστέθηκε πλήρης έλεγχος Hikvision PTZ (8 κατευθύνσεις, ταχύτητα 1-7, οπτικό ζουμ) με ανταπόκριση, σύρσιμο στην οθόνη D-pad (διπλό κλικ για επαναφορά) και διακοπή κίνησης με ασφάλεια.</translation></message><message><source>LNG_00778</source><translation>Επιδιορθώσεις PTZ και εστίασης πληκτρολογίου: Ελέγξτε το PTZ με τα πλήκτρα βέλους σε πλήρη οθόνη, προβολή 1x1 ή όποτε το πληκτρολόγιο PTZ είναι ανοιχτό (το Esc το κλείνει), χρησιμοποιήστε ενοποιημένο +/- οπτικό ζουμ (με εναλλακτική για κάμερες μόνο με ζουμ) και απολαύστε βελτιωμένη διατήρηση της εστίασης του πληκτρολογίου.</translation></message><message><source>LNG_00779</source><translation>Αυτόματη ανίχνευση και εναλλαγή PTZ ανά συσκευή εγγραφής / Εναλλαγή ανά κάμερα: Ανιχνεύει αυτόματα τη δυνατότητα PTZ ανά θύρα HTTP και αποκρύπτει τα στοιχεία ελέγχου σε κανάλια που δεν είναι PTZ, με γρήγορες εναλλαγές απενεργοποίησης PTZ στις Ρυθμίσεις εγγραφής και στις Κάμερες εγγραφής συν μεγεθυσμένα πλακίδια κάμερας και σταθερές αναλογίες διαστάσεων εικονιδίων.</translation></message><message><source>LNG_00780</source><translation>Λειτουργία επίδειξης Virtual PTZ (--demo): Προστέθηκε προσομοίωση διαδραστικής εικονικής μετατόπισης, κλίσης, διαγώνιας, ταχύτητας και ζουμ με ζωντανή ανάγνωση τηλεμετρίας σε 6 υπαίθρια δοκιμαστικά κανάλια.</translation></message><message><source>LNG_00781</source><translation>Κουμπί κλεισίματος PTZ Pad: Προστέθηκε ένα κουμπί κλεισίματος (x) στην επάνω δεξιά γωνία του πληκτρολογίου PTZ στην οθόνη, αντικατοπτρίζοντας τη λαβή μεταφοράς. Σταματά κάθε κίνηση, κρύβει το pad και επιστρέφει την εστίαση του πληκτρολογίου στη θύρα προβολής.</translation></message><message><source>LNG_00785</source><translation>Ταίριασμα βίντεο</translation></message><message><source>LNG_00786</source><translation>Γέμισμα (περικοπή)</translation></message><message><source>LNG_00787</source><translation>Fit (μπάρες)</translation></message><message><source>LNG_00788</source><translation>Τέντωμα</translation></message><message><source>LNG_00789</source><translation>Ελέγχει τον τρόπο με τον οποίο κλιμακώνονται τα πλακίδια ζωντανής κάμερας όταν ο λόγος διαστάσεων της κάμερας διαφέρει από το πλακίδιο. Γεμίστε τις άκρες των καλλιεργειών χωρίς παραμόρφωση. Το Fit δείχνει ολόκληρη την εικόνα με μαύρες γραμμές. Το Stretch γεμίζει το πλακίδιο τεντώνοντας την εικόνα.</translation></message><message><source>LNG_00790</source><translation>Σταθμός κάμερας</translation></message><message><source>LNG_00791</source><translation>Αποτρέψτε την αναστολή λειτουργίας του υπολογιστή ενώ το KVision είναι ανοιχτό</translation></message><message><source>LNG_00792</source><translation>Αποτρέψτε το κενό και την προφύλαξη οθόνης ενώ το KVision είναι ανοιχτό</translation></message><message><source>LNG_00793</source><translation>Ξεκινήστε το KVision σε πλήρη οθόνη όταν συνδέομαι</translation></message><message><source>LNG_00794</source><translation>Εκκινεί αυτόματα το KVision σε λειτουργία πλήρους οθόνης κατά τη σύνδεση χρήστη.</translation></message><message><source>LNG_00808</source><translation>Προσωρινός φάκελος λήψης</translation></message><message><source>LNG_00809</source><translation>Προεπιλογή (φάκελος προορισμού)</translation></message><message><source>LNG_00810</source><translation>Εθιμο</translation></message><message><source>LNG_00811</source><translation>Επιλέξτε το φάκελο προσωρινής λήψης</translation></message><message><source>LNG_00812</source><translation>Αποθηκεύει ενδιάμεσα αρχεία .pspart κατά τη λήψη (συμπεριλαμβανομένης της αποκρυπτογράφησης on-the-fly). Επιλέξτε ένα γρήγορο τοπικό SSD/NVMe κατά την εξαγωγή σε μονάδες USB, κοινόχρηστα στοιχεία δικτύου ή φακέλους συγχρονισμένους με σύννεφο.</translation></message><message><source>LNG_00814</source><translation>Να επιτρέπεται η αλλαγή του λόγου διαστάσεων της θύρας προβολής</translation></message><message><source>LNG_00827</source><translation>Επαναφορά θυρών προβολής</translation></message><message><source>LNG_00828</source><translation>Επαναφορά των ρυθμίσεων αναλογίας διαστάσεων που έχουν παρακαμφθεί με μη αυτόματο τρόπο σε όλες τις θύρες προβολής σε όλες τις διατάξεις (%1); Οι ρυθμίσεις ανά κάμερα στις επιλογές της συσκευής εγγραφής θα παραμείνουν αμετάβλητες.</translation></message><message><source>LNG_00829</source><translation>Προς το παρόν, καμία θύρα προβολής δεν έχει μη αυτόματη παράκαμψη αναλογίας διαστάσεων.</translation></message><message><source>LNG_00831</source><translation>Στοιχεία ελέγχου προσαρμογής βίντεο / αναλογίας διαστάσεων (Διατήρηση αναλογίας διαστάσεων, Γέμισμα / Περικοπή, Επέκταση) παγκοσμίως, ανά κάμερα (με μαζική επιλογή) και ανά θύρα προβολής μέσω του μενού δεξί κλικ και των Εργαλείων διάταξης και πλέγματος, καθώς και μια ενέργεια επαναφοράς θυρών προβολής με προστασία επιβεβαίωσης</translation></message><message><source>LNG_00832</source><translation>Διατηρήστε τις επιλογές συστήματος σε αφύπνιση και αποτροπή κενού οθόνης στις Γενικές ρυθμίσεις (ενεργοποιημένες από προεπιλογή, Windows και Linux/Flatpak), καθώς και αυτόματη εκκίνηση κατά τη σύνδεση και εκκίνηση σε λειτουργία πλήρους οθόνης</translation></message><message><source>LNG_00833</source><translation>Υποστήριξη κρυπτογραφημένης ροής Hikvision (BETA) μέσω Κλειδιού κρυπτογράφησης ροής (streamKey) στις Ρυθμίσεις εγγραφής για ζωντανή προβολή, αναπαραγωγή αρχειοθέτησης, μικρογραφίες κάμερας και αποκρυπτογραφημένες λήψεις εγγραφής MP4 κατά τη διάρκεια της πτήσης (οι μη κρυπτογραφημένες συσκευές εγγραφής παραμένουν αμετάβλητες)</translation></message><message><source>LNG_00834</source><translation>Προσαρμοσμένη επιλογή προσωρινού φακέλου (Προεπιλογή / Προσαρμοσμένη) για εγγραφή λήψεων με αυτόματη εναλλακτική, συν μια ενέργεια προβολής Επαναφοράς NVR με ένα κλικ στις Ρυθμίσεις εγγραφής</translation></message><message><source>LNG_00835</source><translation>Επανασχεδιασμένο παράθυρο Layout &amp; Grid Tools με κατάλληλο μέγεθος/κύλιση, ενεργό σήμα διάταξης, Split Selected Cell και υποστήριξη βοηθητικού παραθύρου. Esc-to-close στις Ρυθμίσεις, στις Κάμερες Εγγραφής και στα Εργαλεία διάταξης και πλέγματος. έγχρωμα εικονίδια δράσης και σταθερό τρεμόπαιγμα πλακιδίων κάμερας</translation></message><message><source>LNG_00836</source><translation>Απομονωμένες βιβλιοθήκες Hikvision SDK OpenSSL 1.1 σε έναν ιδιωτικό κατάλογο hik-openssl/ στο Linux για την αποφυγή διενέξεων TLS, βελτιωμένη αποκωδικοποίηση μικρογραφιών RTSP με αυτόματη εναλλακτική δευτερεύουσα ροή και σταθερή ορατότητα διάταξης NVR στο φίλτρο Χωρίς ομάδα και ευρετηρίαση SDK &gt;256 καναλιών</translation></message></context>
+        <message>
+            <source>LNG_00540</source>
+            <translation>Απλοποιημένα εσωτερικά URI: Εκκαθάριση εσωτερικών διευθύνσεων hikvision:// αφαιρώντας περιττές παραμέτρους θυρών και διαπιστευτηρίων.</translation>
+        </message>
+        <message>
+            <source>LNG_00541</source>
+            <translation>Διαχείριση προσαρμοσμένων θυρών: Διορθώθηκε η αναζήτηση εγγραφών HTTP ISAPI σε προσαρμοσμένες θύρες.</translation>
+        </message>
+        <message>
+            <source>LNG_00542</source>
+            <translation>Μετανάστευση URI: Προστέθηκε αυτόματη μετανάστευση κατά την εκκίνηση για εκκαθάριση παλαιών αποθηκευμένων URI hikvision://, αφαιρώντας διαπιστευτήρια και θύρες από το UI.</translation>
+        </message>
+        <message>
+            <source>LNG_00543</source>
+            <translation>Αρχεία καταγραφής διάγνωσης: Προστέθηκε επιλογή στις ρυθμίσεις για εγγραφή λεπτομερών αρχείων διάγνωσης FFmpeg και QML στο kvision_diagnostic.log.</translation>
+        </message>
+        <message>
+            <source>LNG_00544</source>
+            <translation>Διόρθωση ζωντανής ροής σε προσαρμοσμένες θύρες: Διορθώθηκε η ζωντανή προβολή βίντεο κατά τη χρήση προσαρμοσμένων θυρών HTTP/RTSP, προστέθηκαν δυναμικές ενημερώσεις προβολών και σωστή κωδικοποίηση URL.</translation>
+        </message>
+        <message>
+            <source>LNG_00545</source>
+            <translation>Αρχιτεκτονική εντοπισμού ISAPI: Αναθεωρήθηκε ο εντοπισμός καμερών για ανεξάρτητη σάρωση καναλιών IP Proxy, αναλογικών και ροών με αυτόματη διαπραγμάτευση Digest/Basic.</translation>
+        </message>
+        <message>
+            <source>LNG_00546</source>
+            <translation>Αναφορά μνήμης κονσόλας: Καταγράφει την ακριβή ποσότητα μνήμης RAM που επιστρέφεται στον πυρήνα του συστήματος μετά από κάθε περιοδική απελευθέρωση μνήμης.</translation>
+        </message>
+        <message>
+            <source>LNG_00547</source>
+            <translation>Αναθεώρηση κινεζικής (zh_CN) μετάφρασης: Όλα τα κείμενα διεπαφής στα κινεζικά ξαναγράφηκαν με ακριβή ορολογία βιντεοεπιτήρησης (PR #6 από @kunxiang1).</translation>
+        </message>
+        <message>
+            <source>LNG_00548</source>
+            <translation>ρόγραμμα εγκατάστασης Ubuntu/Debian &amp; αντιμετώπιση προβλημάτων: Προστέθηκε σκριπτ αυτόματης εγκατάστασης (tools/install_ubuntu.sh) και οδηγός RTSP/QtMultimedia και στα 22 εγχειρίδια.</translation>
+        </message>
+        <message>
+            <source>LNG_00549</source>
+            <translation>Δημιουργία πλήρων αρχείων καταγραφής διάγνωσης (απαιτείται επανεκκίνηση)</translation>
+        </message>
+        <message>
+            <source>LNG_00550</source>
+            <translation>Διορθώσεις σταθερότητας και ροών: Αυτόματη εναλλαγή σε αποκωδικοποίηση λογισμικού σε αποτυχία επιτάχυνσης υλικού, διόρθωση εναλλαγής ροής Auto/Sub για κανάλια hikvision:// χωρίς δευτερεύον URL, μετάφραση επιλογής αρχείων καταγραφής διάγνωσης, διατήρηση κρίσιμων σφαλμάτων QML στο stderr και ρητή δήλωση τύπου deleter AVDictionary σε C++17.</translation>
+        </message>
+        <message>
+            <source>LNG_00551</source>
+            <translation>Εισαγωγή / Εξαγωγή</translation>
+        </message>
+        <message>
+            <source>LNG_00552</source>
+            <translation>Δημιουργήστε αντίγραφα ασφαλείας και μεταφέρετε τις συσκευές εγγραφής, τις διατάξεις κάμερας και τις ρυθμίσεις εφαρμογών σας απρόσκοπτα μεταξύ Linux και Windows.</translation>
+        </message>
+        <message>
+            <source>LNG_00553</source>
+            <translation>Εξαγωγή διαμόρφωσης</translation>
+        </message>
+        <message>
+            <source>LNG_00554</source>
+            <translation>Αποθηκεύστε τις τρέχουσες ρυθμίσεις (καταγραφείς, διατάξεις κάμερας, προτιμήσεις) σε ένα αρχείο διαμόρφωσης συμβατό τόσο με Linux όσο και με Windows.</translation>
+        </message>
+        <message>
+            <source>LNG_00555</source>
+            <translation>Εξαγωγή ρυθμίσεων σε αρχείο...</translation>
+        </message>
+        <message>
+            <source>LNG_00556</source>
+            <translation>Εισαγωγή διαμόρφωσης</translation>
+        </message>
+        <message>
+            <source>LNG_00557</source>
+            <translation>Φόρτωση ρυθμίσεων από ένα αρχείο διαμόρφωσης (.conf / .ini). Οι διαδρομές στιγμιότυπων και εγγραφής βίντεο προσαρμόζονται αυτόματα στο τρέχον λειτουργικό σύστημα.</translation>
+        </message>
+        <message>
+            <source>LNG_00558</source>
+            <translation>Εισαγωγή ρυθμίσεων από αρχείο...</translation>
+        </message>
+        <message>
+            <source>LNG_00559</source>
+            <translation>Ενεργό αρχείο διαμόρφωσης</translation>
+        </message>
+        <message>
+            <source>LNG_00560</source>
+            <translation>Ανοίξτε το φάκελο διαμόρφωσης</translation>
+        </message>
+        <message>
+            <source>LNG_00561</source>
+            <translation>Οι ρυθμίσεις εξήχθησαν με επιτυχία στο: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00562</source>
+            <translation>Οι ρυθμίσεις εισήχθησαν με επιτυχία από: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00563</source>
+            <translation>Παρουσιάστηκε σφάλμα κατά την ανάγνωση ή την εγγραφή του αρχείου διαμόρφωσης.</translation>
+        </message>
+        <message>
+            <source>LNG_00564</source>
+            <translation>Προστέθηκε υποστήριξη για τη δημιουργία της εφαρμογής για Windows 64-bit (PR #7, @kunxiang1). Η νέα καρτέλα εισαγωγής και εξαγωγής ρυθμίσεων μεταφέρει αρχεία διαμόρφωσης μεταξύ Linux και Windows και προσαρμόζει τις διαδρομές αυτόματα (.conf / .ini). Στα Windows, οι ρυθμίσεις παραμέτρων αποθηκεύονται σε μορφή INI (%APPDATA%\KVision\KVision.ini). Διορθώθηκε η πρώτη κάθετο στις διαδρομές προς τους φακέλους στιγμιότυπου και βίντεο στα Windows.</translation>
+        </message>
+        <message>
+            <source>LNG_00565</source>
+            <translation>Διόρθωση λήψης και μετατροπής αρχείου: Επιλύθηκαν οι αποτυχίες μετατροπής .pspart σε .mp4 στα Windows με την ενσωμάτωση του ffmpeg.exe, τη διοχέτευση μετατροπής 3 επιπέδων (ffmpeg CLI με ήχο AAC, επανάληψη χωρίς ήχο -an και ενσωματωμένο remuxer libavformat), την άμεση ανάγνωση μεγέθους NTFS και την ομαλή ολοκλήρωση πριν το timeout του SDK.</translation>
+        </message>
+        <message>
+            <source>LNG_00566</source>
+            <translation>Διόρθωση αναζήτησης φακέλου στιγμιότυπων: Επιδιορθώθηκε το κουμπί «Αναζήτηση» στο παράθυρο γρήγορου στιγμιότυπου (SnapshotSavedDialog) και στις προβολές λήψης/ρυθμίσεων στα Windows μέσω του Context.openLocalFolder() με εφεδρικό explorer.exe.</translation>
+        </message>
+        <message>
+            <source>LNG_00567</source>
+            <translation>Εικονίδιο εκτελέσιμου Windows (.exe) και οπτικές βελτιώσεις: Ενσωματώθηκε το εικονίδιο πολλαπλής ανάλυσης (kvision.ico) και τα μεταδεδομένα έκδοσης (kvision.rc) στο kvision.exe και βελτιώθηκε το σκοτεινό θέμα Compact για τα πεδία CheckBox.</translation>
+        </message>
+        <message>
+            <source>LNG_00568</source>
+            <translation>Διόρθωση πίνακα στατιστικών συστήματος στα Windows: προστέθηκε εγγενής παρακολούθηση CPU και RAM (Win32), ανίχνευση θυγατρικών διεργασιών μέσω Toolhelp32, παρακολούθηση GPU και VRAM μέσω nvml.dll και μετρητών Windows PDH (NVIDIA, AMD, Intel) και σταθεροποίηση δειγματοληψίας δικτύου (Mbps).</translation>
+        </message>
+        <message>
+            <source>LNG_00582</source>
+            <translation>Λειτουργία «Απομακρυσμένο καταγραφικό (WAN / NAT)» &amp; έλεγχος θυρών: Προστέθηκε ενσωματωμένος έλεγχος θυρών TCP (SDK, RTSP, HTTP) και προφίλ βελτιστοποίησης WAN/NAT (εκτεταμένα buffer και χρονικά όρια FFmpeg, αυτόματο TCP, ροή Sub στο πλέγμα με εναλλαγή σε Main κατά τη μεγέθυνση, κλιμακωτή εκκίνηση καμερών και εκθετική επανασύνδεση), καθώς και μήνυμα OSD όταν η θύρα RTSP είναι κλειστή.</translation>
+        </message>
+        <message>
+            <source>LNG_00583</source>
+            <translation>Διορθώσεις ανίχνευσης καμερών &amp; απομακρυσμένης ροής (Issue #9): Διορθώθηκε η ανίχνευση αναλογικών (BNC/ομοαξονικών) και IP καναλιών σε υβριδικά DVR και NVR με κλειστή θύρα HTTP (ακριβής αντιστοίχιση RTSP, ονόματα OSD μέσω SDK και εφεδρική αναζήτηση χρονογραμμής αρχείου μέσω SDK NET_DVR_FindFile_V40), αντικαταστάθηκε το εξωτερικό curl με εγγενές δίκτυο Qt, επιλύθηκαν οι συγκρούσεις timeout/stimeout μεταξύ FFmpeg 4.x και 5.0+, προστέθηκε MakeKeyFrameSub και διορθώθηκε η εναλλαγή Sub -&gt; Main.</translation>
+        </message>
+        <message>
+            <source>LNG_00584</source>
+            <translation>Οι παράμετροι FFmpeg διαχειρίζονται αυτόματα από τη λειτουργία «Απομακρυσμένο καταγραφικό (WAN / NAT)».</translation>
+        </message>
+        <message>
+            <source>LNG_00587</source>
+            <translation>Ύψος ζώνης ενεργοποίησης επάνω γραμμής (px)</translation>
+        </message>
+        <message>
+            <source>LNG_00585</source>
+            <translation>Δυναμική αναδίπλωση προβολών στην επάνω μπάρα: Ανασχεδιάστηκε η επάνω γραμμή εργαλείων ώστε τα κουμπιά προβολών και καταγραφικών να αναδιπλώνονται δυναμικά σε πολλές γραμμές (διάταξη Flow) ανάλογα με το πλάτος του παραθύρου, με κατακόρυφη ακμή, ομοιόμορφα στρογγυλεμένες γωνίες και παρακολούθηση δείκτη σε επίπεδο παραθύρου.</translation>
+        </message>
+        <message>
+            <source>LNG_00586</source>
+            <translation>Κάθετες μπάρες κύλισης υψηλής αντίθεσης: Προστέθηκε ευδιάκριτη κάθετη μπάρα κύλισης στη λίστα καταγραφικών του διαλόγου κατάστασης NVR και διορθώθηκε η θέση και η ορατότητα των μπαρών κύλισης σε όλες τις καρτέλες ρυθμίσεων του πλαϊνού πίνακα με καθαρό περίγραμμα και κυανό φωτισμό.</translation>
+        </message>
+        <message>
+            <source>LNG_00590</source>
+            <translation>Χρόνος επιμονής στην επάνω γραμμή (ms)</translation>
+        </message>
+        <message>
+            <source>LNG_00591</source>
+            <translation>Ενεργοποίηση συγχώνευσης και διαχωρισμού θυρών προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00595</source>
+            <translation>Επέκταση πλέγματος επάνω ράβδου &amp; συντονισμός αυτόματης απόκρυψης: Αντικατάσταση του διακόπτη κλειδώματος πλέγματος με ένα συμπαγές διαστολέα chevron που διαθέτει συμβουλές εργαλείων δυναμικού κλειδώματος/ξεκλειδώματος, διατεταγμένα κουμπιά μεγέθους πλέγματος σε μήτρα 3x3 μέσα σε προεξοχή 4 σειρών με το κουμπί επιλογών στη σειρά 1, κουμπιά προκαθορισμένης προβολής ύψους δεξιά στοίχιση και κουμπιά προκαθορισμένης προβολής πάνω-κάτω γραμμής x. καθυστέρηση (ms, προεπιλογή 500 ms) συγχρονίστηκε ζωντανά στα παράθυρα.</translation>
+        </message>
+        <message>
+            <source>LNG_00596</source>
+            <translation>Μόνιμες συγχωνευμένες θύρες προβολής και συγχώνευση/διαίρεση μενού περιβάλλοντος: Διατηρημένα εκτάσεις συγχωνευμένων θυρών προβολής (savedColumnSpan/savedRowSpan) κατά την εναλλαγή μεταξύ μεγαλύτερων και μικρότερων δικτύων (π.χ. 4x4 -&gt; 2x2 -&gt; 4x4), διόρθωσε μια εκχώρηση μεγέθους αλλαγής μεγέθους segfault στο Viewnomdelgoic support, rightportsLac. συγχώνευση (υπομενού 2x2+ με ζωντανή προεπισκόπηση κυανού κελιού και έξυπνη αγκύρωση άκρων) και διαχωρισμός με ένα κλικ, καθώς και μια εναλλαγή Ρυθμίσεων για ενεργοποίηση/απενεργοποίηση.</translation>
+        </message>
+        <message>
+            <source>LNG_00597</source>
+            <translation>Περιβάλλοντα τοπικής προσαρμογής και αυτοματισμός κυκλοφορίας ετικετών: Αναβαθμίστηκε το translate_ts.py για αυτόματη τοποθέτηση των κλειδιών μετάφρασης στα ακριβή περιβάλλοντα QML τους, μετατοπισμένα πρόσφατα κλειδιά (LNG_00585–LNG_00594) σε όλες τις 23 γλώσσες και ενοποιημένες ροές εργασιών έκδοσης ετικετών, ώστε οι εκδόσεις v* να περιμένουν για το Debian/Ubuntu, και όλα τα Windows, για να δημοσιεύσουν όλα τα Assets.</translation>
+        </message>
+        <message>
+            <source>LNG_00598</source>
+            <translation>Διόρθωση επιμονής άμεσων ρυθμίσεων: Επιλύθηκε μια συνθήκη αγώνα μεταξύ των ρυθμίσεων QML (χρονοδιακόπτης 500 ms) και των επαναφορτώσεων παρακολούθησης αρχείων διαμόρφωσης που θα μπορούσαν να επαναφέρουν την "Απενεργοποίηση κινούμενης εικόνας εστίασης θυρών προβολής" και άλλες επιλογές του πλαισίου ελέγχου στην προηγούμενη κατάσταση του δίσκου. διατήρησε όλα τα πλαίσια ελέγχου πλαϊνής γραμμής και το lockGridSize αμέσως μέσω του Context.writeSetting(), αποκατέστησε τις αντιδραστικές συνδέσεις CheckBox και ξεπλύθηκαν οι ρυθμίσεις κατά την έξοδο από την εφαρμογή.</translation>
+        </message>
+        <message>
+            <source>LNG_00599</source>
+            <translation>Ρωσική τοπική προσαρμογή (PR #10): Προστέθηκε ο κατάλογος μετάφρασης Ρωσικής διεπαφής χρήστη (Русский (ИИ)) που συνεισέφερε στο PR #10 από τον @demon-5656, τον καταχωρούσε στο Context, στο SideBar και στο translate_ts.py και μετέφρασε και τις 30 νεότερες συμβολοσειρές μετά το PR (LNG_00569–LNG_00).</translation>
+        </message>
+        <message>
+            <source>LNG_00600</source>
+            <translation>Ομάδες διάταξης</translation>
+        </message>
+        <message>
+            <source>LNG_00621</source>
+            <translation>Διαφάνεια φόντου επάνω γραμμής</translation>
+        </message>
+        <message>
+            <source>LNG_00622</source>
+            <translation>0% = αδιαφανές φόντο, 100% = πλήρως διαφανές</translation>
+        </message>
+        <message>
+            <source>LNG_00635</source>
+            <translation>Προβολή Ομάδων και πτυσσόμενων πλαισίων επάνω γραμμής: Προστέθηκε μια καρτέλα Ομάδες διάταξης για να ομαδοποιήσετε προσαρμοσμένες προβολές, προβολές NVR και πλέγματα NVR σε πλαισιωμένα πλαίσια σύνδεσης με εικονίδιο δικτύου, επίμονες κενές ομάδες μέχρι τη διαγραφή, υπότιτλοι ενεργής προβολής σε κουμπιά συμπτυγμένης ομάδας, εναλλαγές καρφίτσωσης στη γραμμή τίτλου που συγχρονίζονται με το «Αυτόματο κλικ/Σύντυξη» με το «Κάλυψη/κλικ εκτός» από προεπιλογή. την επάνω γραμμή και τα ενσωματωμένα διαχωριστικά διακοπής γραμμής.</translation>
+        </message>
+        <message>
+            <source>LNG_00636</source>
+            <translation>Αναδιάταξη μεταφοράς και απόθεσης χωρίς διακοπή ροής: Προστέθηκε ζωντανή αναδιάταξη μεταφοράς και απόθεσης σε Προεπιλογές και Ομάδες διάταξης (κύριος ακολουθία επάνω γραμμής, σειρά ομάδας και μέλη ομάδας) καθώς και εναλλαγές "Εμφάνιση και ως μη ομαδοποιημένων", ενώ διατηρείται καθαρή η ενεργή ροή της κάμερας και συγχρονισμός σε βοηθητικά παράθυρα.</translation>
+        </message>
+        <message>
+            <source>LNG_00637</source>
+            <translation>Top Bar Transparency &amp; Settings / NVR Camera List UI Polish: Προστέθηκε ένα ρυθμιστικό ζωντανής διαφάνειας φόντου στην επάνω γραμμή (0%-100%) συγχρονισμένο στα παράθυρα, μια άμεση ενέργεια "Αποθήκευση αλλαγών" στην επεξεργασία NVR χωρίς υποχρεωτική εκ νέου ανακάλυψη, ενοποιημένες ακτίνες γωνίας σε όλες τις καρτέλες "Ρυθμίσεις" και το παράθυρο της λίστας κάμερας NVR (συμπεριλαμβανομένου ενός κουμπιού λίστας κάμερας NVR και thumb). εικονίδιο κεφαλίδας συσκευής εγγραφής και λεπτομερής τεκμηρίωση Προβολή Ομάδων.</translation>
+        </message>
+        <message>
+            <source>LNG_00638</source>
+            <translation>Επαλήθευση πόρων και σταθερότητας: Ελεγμένη δυναμική ομάδα επέκταση/σύμπτυξη, προβολή αναδιάταξης και διαδρομές επεξεργασίας NVR για να διασφαλιστεί η σωστή συγκέντρωση των παικτών και η μηδενική ανάπτυξη μνήμης.</translation>
+        </message>
+        <message>
+            <source>LNG_00641</source>
+            <translation>Επιδιόρθωση Startup View Restoration &amp; Hidden Views: Επαναφέρει πάντα την τελευταία ενεργή προβολή κατά την εκκίνηση χωρίς αντικατάσταση της αποθηκευμένης επιλογής, αποτρέπει αυστηρά την ενεργοποίηση ή την πρόταση κρυφών προβολών (επιστροφή στην πρώτη ορατή προβολή ή καμία εάν όλες είναι κρυφές) και αλλάζει σε έκδοση ενημέρωσης κώδικα (v2.7.10).</translation>
+        </message>
+        <message>
+            <source>LNG_00643</source>
+            <translation>Ενεργοποιήστε την "Προσθήκη κάμερας" στο μενού περιβάλλοντος</translation>
+        </message>
+        <message>
+            <source>LNG_00649</source>
+            <translation>Recorder NVR Recorder Drag-and-Drop, Προσθήκη Μενού Περιεχόμενου Κάμερας &amp; Επιλογή Μαζικής Διάταξης: Προστέθηκε κινούμενη αναδιάταξη μεταφοράς και απόθεσης για συσκευές εγγραφής NVR στις Ρυθμίσεις με ζωντανό διάκενο push-apart, συγχρονισμένο με το υπομενού "Προσθήκη κάμερας" με δεξί κλικ στο παράθυρο προβολής. Προστέθηκε πολλαπλή επιλογή πλέγματος κάμερας και προσθήκη δέσμης σε ενεργές διατάξεις με προτεραιότητα κενή υποδοχή, αυτόματη δημιουργία μικρογραφιών με σήματα ζωντανής προόδου, εκκαθάριση διαγραφής διαδοχικών καταγραφέων και επιλυμένες ρυθμίσεις NVR και δημιουργία διπλότυπης διάταξης.</translation>
+        </message>
+        <message>
+            <source>LNG_00650</source>
+            <translation>Καθαρή εγκατάσταση κατάρριψης εκκίνησης και επιδιόρθωση φορητότητας: Διορθώθηκε ένα άπειρο σφάλμα συγχρονισμού ρύθμισης παραμέτρων (SIGSEGV) σε νέες εγκαταστάσεις χωρίς υπάρχον αρχείο διαμόρφωσης, αναβάλλοντας τις ειδοποιήσεις configFileChanged και τις επίμονες σημαίες μετεγκατάστασης μορφής AV πριν από την εγγραφή επιλογών και αφαίρεσε το αχρησιμοποίητο περιβάλλον διανομής του minimally libavmagsions από το Linux. χωρίς λίμπτζακ.</translation>
+        </message>
+        <message>
+            <source>LNG_00651</source>
+            <translation>AppImage: Διορθώθηκε ο έλεγχος ταυτότητας RTSP SHA-256 Digest με Hikvision NVR (401 Μη εξουσιοδοτημένα)</translation>
+        </message>
+        <message>
+            <source>LNG_00652</source>
+            <translation>Διορθώθηκαν οι καταχωρήσεις μετάφρασης που λείπουν, μεικτή γλώσσα και είναι κατεστραμμένες καταχωρίσεις κράτησης θέσης και στους 23 καταλόγους γλωσσών</translation>
+        </message>
+        <message>
+            <source>LNG_00653</source>
+            <translation>Διεπαφή χρήστη</translation>
+        </message>
+        <message>
+            <source>LNG_00654</source>
+            <translation>Μέγεθος γραμματοσειράς σήματος πληροφοριών θύρας προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00666</source>
+            <translation>Προστέθηκε Γρήγορη αναζήτηση κάμερας (Ctrl+F / Ctrl+S) από την επάνω γραμμή και το μενού περιβάλλοντος της θύρας προβολής, εμφανίζοντας μικρογραφίες, εκχωρημένες προβολές και ενέργειες για επισήμανση στη διάταξη, αναπαραγωγή σε αρχείο 1x1 ή αντιστοίχιση στην επιλεγμένη θύρα προβολής.</translation>
+        </message>
+        <message>
+            <source>LNG_00667</source>
+            <translation>Προστέθηκε ένα εργαλείο επιλογής χρώματος στο Layouts για να προσαρμόσετε το χρώμα των κουμπιών διάταξης στην επάνω γραμμή, στις Ομάδες διάταξης και στα αποτελέσματα αναζήτησης κάμερας.</translation>
+        </message>
+        <message>
+            <source>LNG_00668</source>
+            <translation>Μετακινήθηκαν οι ρυθμίσεις του μενού περιβάλλοντος και της διεπαφής χρήστη σε μια αποκλειστική υποκαρτέλα Διεπαφή χρήστη στις Ρυθμίσεις, προστέθηκε ένα διαμορφώσιμο μέγεθος γραμματοσειράς σήματος πληροφοριών Viewport (1-72 px) και ενοποιημένα μεγέθη γραμματοσειράς ετικετών επιλογής.</translation>
+        </message>
+        <message>
+            <source>LNG_00669</source>
+            <translation>Ενημερώθηκε η επάνω γραμμή του παραθύρου αρχειοθέτησης για να σέβεται τη διαφάνεια του φόντου, εκσυγχρονίστηκε η λίστα κάμερας αρχειοθέτησης + το κουμπί και προστέθηκαν εικονίδια σε όλα τα στοιχεία του μενού περιβάλλοντος της θύρας προβολής.</translation>
+        </message>
+        <message>
+            <source>LNG_00670</source>
+            <translation>Αυτές οι προβολές έχουν περιορισμένη λειτουργικότητα και προορίζονται για την προσθήκη αυθαίρετων καμερών απευθείας μέσω ONVIF/RTSP ή μεμονωμένων καναλιών ONVIF/RTSP από άλλους τύπους συσκευών εγγραφής.</translation>
+        </message>
+        <message>
+            <source>LNG_00671</source>
+            <translation>Αυτές οι διατάξεις είναι τα προεπιλεγμένα πλέγματα από τις συσκευές εγγραφής NVR της Hikvision.</translation>
+        </message>
+        <message>
+            <source>LNG_00672</source>
+            <translation>ΣΥΝΙΣΤΕΙΤΑΙ</translation>
+        </message>
+        <message>
+            <source>LNG_00673</source>
+            <translation>Αυτές είναι προβολές κατασκευασμένες από τον χρήστη που αποτελούνται από διαθέσιμες διαμορφωμένες κάμερες από διάφορες συσκευές εγγραφής NVR.</translation>
+        </message>
+        <message>
+            <source>LNG_00675</source>
+            <translation>Ενεργοποιήστε την επιλογή «Μετονομασία».</translation>
+        </message>
+        <message>
+            <source>LNG_00679</source>
+            <translation>Μετονομασία φωτογραφικών μηχανών από Ζωντανή προβολή: Προστέθηκε μια επιλογή Μετονομασία στο μενού με δεξί κλικ της κάμερας (για κάμερες Hikvision) με ένα καθαρό αναδυόμενο παράθυρο διαλόγου και μια εναλλαγή στις Ρυθμίσεις μενού περιβάλλοντος.</translation>
+        </message>
+        <message>
+            <source>LNG_00680</source>
+            <translation>Clearer Disabled Menu Options: Βελτιώθηκε το μενού με το δεξί κλικ της θύρας προβολής, έτσι ώστε οι μη διαθέσιμες επιλογές να παραμένουν ευανάγνωστες σε μια σκοτεινή γκρι απόχρωση και ενοποιημένα χρώματα επισήμανσης αιώρησης.</translation>
+        </message>
+        <message>
+            <source>LNG_00681</source>
+            <translation>Βελτιωμένη οργάνωση διατάξεων: Μετακινήθηκαν οι ομάδες διάταξης σε μια υποκαρτέλα στην περιοχή Διατάξεις και τοποθετήθηκαν οι διατάξεις προβολών NVR (προβολές πλέγματος) στην κορυφή της σελίδας Διατάξεις.</translation>
+        </message>
+        <message>
+            <source>LNG_00682</source>
+            <translation>Translated Camera Count Label: Εντοπίστηκε η ετικέτα μέτρησης κάμερας στο υπομενού Προσθήκη κάμερας σε όλες τις υποστηριζόμενες γλώσσες.</translation>
+        </message>
+        <message>
+            <source>LNG_00683</source>
+            <translation>Συνεπή υποσέλιδα διαλόγου και προσαρμοστικά κουμπιά: Ενοποιημένες γραμμές υποσέλιδου και προσαρμοστικά πλάτη κουμπιών στα παράθυρα διαλόγου Μετονομασία κάμερας, Ρυθμίσεις θύρας προβολής, Κατάσταση NVR και Αποθηκευμένο στιγμιότυπο, πρόσθεσαν το όνομα της συσκευής εγγραφής στη Μετονομασία κάμερας και πραγματοποίησαν την προεπισκόπηση Επαναφορά πριν από την επιβεβαίωση.</translation>
+        </message>
+        <message>
+            <source>LNG_00684</source>
+            <translation>Αποθήκευση αξιόπιστων ρυθμίσεων: Διορθώθηκε ένα πρόβλημα όπου επιλογές όπως η πλήρης απενεργοποίηση του χειρισμού ήχου και η απενεργοποίηση της κινούμενης εικόνας μεγέθυνσης θυρών προβολής μπορούσαν να επαναφερθούν μετά το κλείσιμο των βοηθητικών παραθύρων ή την ενημέρωση. Οι ρυθμίσεις που άλλαξαν σε οποιοδήποτε παράθυρο παραμένουν πλέον αποθηκευμένες και συγχρονισμένες.</translation>
+        </message>
+        <message>
+            <source>LNG_00685</source>
+            <translation>Σταθερότητα δημιουργίας μικρογραφιών: Διορθώθηκε ένα σφάλμα (ειδικά στα Windows) κατά τη δημιουργία μικρογραφιών κάμερας ενώ η ζωντανή προβολή εκτελείται στο παρασκήνιο.</translation>
+        </message>
+        <message>
+            <source>LNG_00686</source>
+            <translation>Καθαρισμός εκκίνησης εφαρμογής: Εμπόδισε το άνοιγμα του παραθύρου του πίνακα άδειο κατά την εκκίνηση πριν ολοκληρωθεί η φόρτωση του κύριου παραθύρου μετά από ένα σφάλμα.</translation>
+        </message>
+        <message>
+            <source>LNG_00687</source>
+            <translation>Διόρθωση σφάλματος αναπαραγωγής αρχείου: Παλαιότερα, κατεστραμμένα ή ασυνήθιστου μεγέθους καρέ από τον αποκωδικοποιητή NVR θα μπορούσαν να υπερχειλίσουν τη μνήμη και να διακόψουν την αναπαραγωγή του αρχείου. Τώρα οι διαστάσεις και τα μεγέθη buffer επαληθεύονται αυστηρά πριν από την αντιγραφή πλαισίων.</translation>
+        </message>
+        <message>
+            <source>LNG_00688</source>
+            <translation>Συνεδρίες αρχείου πολλαπλών καμερών: Παλαιότερα, το άνοιγμα πολλών καμερών αρχειοθέτησης από μια συσκευή εγγραφής ταυτόχρονα θα μπορούσε να αντιγράψει τις συνδέσεις ή να αποσυνδέσει άλλα παράθυρα κατά λάθος. Τώρα οι ταυτόχρονες συνδέσεις μοιράζονται μια συνεδρία καθαρά και τα σφάλματα απομονώνονται.</translation>
+        </message>
+        <message>
+            <source>LNG_00689</source>
+            <translation>Άμεσες αλλαγές διαπιστευτηρίων: Προηγουμένως, η αλλαγή ονόματος χρήστη ή κωδικού πρόσβασης συσκευής εγγραφής συνέχιζε να χρησιμοποιεί ξανά την παλιά περίοδο λειτουργίας που είχε αποθηκευτεί προσωρινά από την IP/θύρα μέχρι την επανεκκίνηση. Τώρα ελέγχονται και τα διαπιστευτήρια, επομένως οι αλλαγές εφαρμόζονται αμέσως.</translation>
+        </message>
+        <message>
+            <source>LNG_00690</source>
+            <translation>Έλεγχοι σφαλμάτων εξαγωγής εγγραφής: Παλαιότερα, μερικά αρχεία άνω των 4 KB μετά από σφάλμα δικτύου/SDK μπορούσαν να επισημανθούν ως επιτυχημένες λήψεις MP4. Τώρα τα σφάλματα αφαιρούν σωστά τα ημιτελή αρχεία, αναμένουν την εκκίνηση του SDK και επικυρώνουν τις ημερομηνίες αναζήτησης.</translation>
+        </message>
+        <message>
+            <source>LNG_00691</source>
+            <translation>Όριο παραθύρου σε Windows και προσαρμοσμένες ρυθμίσεις παραμέτρων: Προηγουμένως, το όριο του βοηθητικού παραθύρου δεν λειτουργούσε στα Windows (το/proc ήταν μόνο για Linux) και οι προσαρμοσμένες διαμορφώσεις -c αγνοούνταν κατά την εκκίνηση. Τώρα οι κλειδαριές cross-platform επιβάλλουν το όριο παντού και το -c τηρείται.</translation>
+        </message>
+        <message>
+            <source>LNG_00692</source>
+            <translation>Ομαλότερα στοιχεία ελέγχου αρχειοθέτησης &amp; Banner κατάστασης: Παλαιότερα, η γρήγορη εκκίνηση της αρχειοθέτησης με πολλές κάμερες μπορούσε να αναβοσβήνει για λίγο μια κόκκινη προειδοποίηση Χωρίς εγγραφή και η κατάσταση FPS/αναπαραγωγής είχε κούρσες νημάτων. Τώρα οι ενημερώσεις κατάστασης είναι ατομικές και η εκκίνηση της αναπαραγωγής δεν αναβοσβήνει πλέον με κόκκινο χρώμα.</translation>
+        </message>
+        <message>
+            <source>LNG_00693</source>
+            <translation>Χαμηλότερη χρήση CPU αδράνειας σε ζωντανή προβολή: Παλαιότερα, ένα κρυφό εικονικό πρόγραμμα αναπαραγωγής παλαιού τύπου έγραφε στα 25 Hz σε κάθε πλακίδιο κάμερας. Τώρα φορτώνει μόνο όταν είναι ρητά ενεργοποιημένο και σταματά το χρονόμετρο του όταν είναι κρυφό.</translation>
+        </message>
+        <message>
+            <source>LNG_00694</source>
+            <translation>Επιδιορθώσεις Flatpak &amp; RPM Linux: Διορθώθηκαν οι διαδρομές αναζήτησης βιβλιοθήκης (INSTALL_RPATH) για το Hikvision SDK σε πακέτα Flatpak και RPM και ομαδοποιημένο FFmpeg 9.1 εντός Flatpak για αναπαραγωγή H.265 (HEVC) και έλεγχος ταυτότητας SHA-256 RTSP Digest.</translation>
+        </message>
+        <message>
+            <source>LNG_00695</source>
+            <translation>Αυτόματος έλεγχος για ενημερώσεις</translation>
+        </message>
+        <message>
+            <source>LNG_00696</source>
+            <translation>Ελέγξτε για ενημερώσεις</translation>
+        </message>
+        <message>
+            <source>LNG_00697</source>
+            <translation>Έλεγχος για ενημερώσεις...</translation>
+        </message>
+        <message>
+            <source>LNG_00698</source>
+            <translation>Χρησιμοποιείτε την πιο πρόσφατη έκδοση.</translation>
+        </message>
+        <message>
+            <source>LNG_00699</source>
+            <translation>Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις.</translation>
+        </message>
+        <message>
+            <source>LNG_00700</source>
+            <translation>Σίγαση παλμικής ενημέρωσης ένδειξη λάμψης</translation>
+        </message>
+        <message>
+            <source>LNG_00701</source>
+            <translation>Διαμόρφωση εισαγωγής — Διαδρομές αποθήκευσης</translation>
+        </message>
+        <message>
+            <source>LNG_00702</source>
+            <translation>Επιλέξτε πού θα αποθηκεύονται τα στιγμιότυπα και τα εξαγόμενα βίντεο σε αυτόν τον υπολογιστή:</translation>
+        </message>
+        <message>
+            <source>LNG_00703</source>
+            <translation>Φάκελος στιγμιότυπων (εικόνες):</translation>
+        </message>
+        <message>
+            <source>LNG_00704</source>
+            <translation>Φάκελος ηχογραφήσεων (βίντεο):</translation>
+        </message>
+        <message>
+            <source>LNG_00705</source>
+            <translation>Ξεφυλλίζω...</translation>
+        </message>
+        <message>
+            <source>LNG_00706</source>
+            <translation>Διατηρήστε την επικαιρότητα</translation>
+        </message>
+        <message>
+            <source>LNG_00707</source>
+            <translation>Προεπιλογές συστήματος</translation>
+        </message>
+        <message>
+            <source>LNG_00708</source>
+            <translation>Σε εισαγόμενο αρχείο: %1 (προσαρμοσμένο για αυτό το σύστημα)</translation>
+        </message>
+        <message>
+            <source>LNG_00709</source>
+            <translation>Σε εισαγόμενο αρχείο: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00710</source>
+            <translation>Εισαγωγή</translation>
+        </message>
+        <message>
+            <source>LNG_00711</source>
+            <translation>Ματαίωση</translation>
+        </message>
+        <message>
+            <source>LNG_00712</source>
+            <translation>Βελτιωμένες ειδοποιήσεις ενημέρωσης: Οι έλεγχοι ενημέρωσης χρησιμοποιούν τώρα ένα στατικό αρχείο έκδοσης version.json (με εναλλακτικό API παλαιού τύπου) και εκτελούνται κάθε 12 ώρες στο κύριο παράθυρο, με μια πράσινη λάμψη στο κουμπί Επιλογές και στην επάνω άκρη, καθώς και ρυθμίσεις για χειροκίνητο έλεγχο, εναλλαγή αυτόματων ελέγχων ή σίγαση της λάμψης.</translation>
+        </message>
+        <message>
+            <source>LNG_00713</source>
+            <translation>Οπτικές βελτιώσεις στην επάνω γραμμή: Επανασχεδιάστηκε το κουμπί Αρχειοθέτηση με μοντέρνο σκοτεινό στυλ και εικονίδιο αναπαραγωγής ιστορικού βίντεο και αντικατέστησε το θαυμαστικό στην ένδειξη σφάλματος NVR με ένα μεγαλύτερο επίπεδο προειδοποιητικό τρίγωνο SVG.</translation>
+        </message>
+        <message>
+            <source>LNG_00714</source>
+            <translation>Επιβεβαίωση διαδρομής αποθήκευσης κατά την εισαγωγή διαμόρφωσης: Η εισαγωγή ενός αρχείου διαμόρφωσης ανοίγει τώρα ένα παράθυρο διαλόγου για επιβεβαίωση ή επιλογή φακέλων στιγμιότυπων και βίντεο, εντοπίζοντας αυτόματα μη συμβατές διαδρομές από άλλο λειτουργικό σύστημα, λογαριασμό χρήστη ή μονάδα δίσκου που λείπει.</translation>
+        </message>
+        <message>
+            <source>LNG_00715</source>
+            <translation>Εκκαθάριση πίνακα επιλογών: Μετονόμασε την εσωτερική μονάδα SideBar σε OptionsPanel, καταργήθηκαν τα υπολείμματα πλευρικής γραμμής παλαιού τύπου και ενημερώθηκε η επεξήγηση εργαλείου Επιλογές, διατηρώντας παράλληλα πλήρως τις υπάρχουσες ρυθμίσεις χρήστη πλήρως συμβατές.</translation>
+        </message>
+        <message>
+            <source>LNG_00716</source>
+            <translation>NixOS / Nix Flakes &amp; KVision VMS Branding: Προστέθηκε επαληθευμένη υποστήριξη Nix Flakes για NixOS (x86_64-linux) και ανανεωμένη επωνυμία εφαρμογών που απευθύνονται στον χρήστη στο KVision VMS.</translation>
+        </message>
+        <message>
+            <source>LNG_00717</source>
+            <translation>Απομονωμένη λειτουργία επίδειξης (--demo): Εκκινήστε το KVision με δείγματα διαδικτυακών καμερών, προρυθμισμένες διατάξεις, μικρογραφίες και αναπαραγωγή αρχειοθέτησης σε μια προσωρινή διαμόρφωση χωρίς να αγγίξετε τις τοπικές ρυθμίσεις σας.</translation>
+        </message>
+        <message>
+            <source>LNG_00718</source>
+            <translation>Flatpak &amp; Flathub Readiness: Ενημερώθηκε ο χρόνος εκτέλεσης του KDE σε 5.15-25.08, προστέθηκαν μεταδεδομένα AppStream και μανιφέστο Flathub, άλλαξε το backback-x11 και τιμήθηκε -DBUILD_TESTING=OFF στο CMake.</translation>
+        </message>
+        <message>
+            <source>LNG_00719</source>
+            <translation>Συνέπεια διαδρομής μικρογραφιών: Τα βοηθητικά παράθυρα πλέον επιλύουν τις μικρογραφίες της κάμερας από τον ενεργό κατάλογο διαμόρφωσης (-c / --demo) με συνέπεια.</translation>
+        </message>
+        <message>
+            <source>LNG_00720</source>
+            <translation>Διόρθωση επιλογής εξόδου πλήρους οθόνης: Εμποδίστηκε η τυχαία επιλογή πολλαπλών καμερών κατά την έξοδο από την προβολή πλήρους οθόνης με διπλό κλικ, ενώ διατηρείται η κανονική λειτουργία των Shift+Click, Shift+Arrow και της επιλογής εύρους πλέγματος.</translation>
+        </message>
+        <message>
+            <source>LNG_00721</source>
+            <translation>Ζωντανή προβολή Drag &amp; Drop: Σύρετε οποιοδήποτε πλακίδιο κάμερας σε μια άλλη υποδοχή για εναλλαγή θέσεων ή απόθεση φωτογραφικών μηχανών απευθείας από τα παράθυρα Recorder και Camera Search.</translation>
+        </message>
+        <message>
+            <source>LNG_00722</source>
+            <translation>Archive Drag &amp; Drop: Σύρετε κάμερες από την πλαϊνή γραμμή αρχείου σε οποιαδήποτε υποδοχή αναπαραγωγής ή σύρετε μεταξύ των υποδοχών για εναλλαγή και αναδιάταξη των προβολών.</translation>
+        </message>
+        <message>
+            <source>LNG_00723</source>
+            <translation>Πιο ομαλή αναπαραγωγή με πολλές κάμερες: Η προσθήκη μιας νέας κάμερας στο πλέγμα αναπαραγωγής αρχείου δεν διακόπτει πλέον ή επαναφορτώνει τις κάμερες που παίζουν ήδη.</translation>
+        </message>
+        <message>
+            <source>LNG_00724</source>
+            <translation>Επιδιόρθωση εκκίνησης αναπαραγωγής: Επιλύθηκε ένα πρόβλημα όπου ορισμένες εγγραφές κάμερας Hikvision θα μπορούσαν να κολλήσουν κατά τη φόρτωση στο παράθυρο Αναπαραγωγή αρχείου.</translation>
+        </message>
+        <message>
+            <source>LNG_00726</source>
+            <translation>Ειδοποίηση σφάλματος σύνδεσης εκκαθάρισης αρχείου: Όταν η σύνδεση στο SDK σε μια συσκευή εγγραφής αποτυγχάνει ή δεν είναι δυνατή η φόρτωση των λεπτομερειών εγγραφής, το πρόγραμμα αναπαραγωγής Archive εμφανίζει τώρα ένα σαφές προειδοποιητικό μήνυμα.</translation>
+        </message>
+        <message>
+            <source>LNG_00735</source>
+            <translation>Γλώσσα</translation>
+        </message>
+        <message>
+            <source>LNG_00740</source>
+            <translation>Κλασικοί δείκτες χρονολογικής ανίχνευσης κίνησης: Προστέθηκε μια λεπτή κίτρινη γραμμή πάνω από τις ράβδους εγγραφής στην Αναπαραγωγή αρχείου και τη γρήγορη αναπαραγωγή για όλες τις λειτουργίες εγγραφής Hikvision NVR, με γρήγορο προέλεγχο καναλιών και κουμπί εναλλαγής γραμμής χρόνου.</translation>
+        </message>
+        <message>
+            <source>LNG_00741</source>
+            <translation>Αρχειοθέτηση σημάτων πλευρικής γραμμής: Τα πλακίδια κάμερας εμφανίζουν τώρα ένα κίτρινο σήμα κίνησης όταν είναι ενεργή η κλασική ανίχνευση κίνησης και οι πτυσσόμενες κεφαλίδες της συσκευής εγγραφής εμφανίζουν ένα σήμα διατήρησης με την παλαιότερη ημερομηνία εγγραφής κατά την τοποθέτηση του δείκτη.</translation>
+        </message>
+        <message>
+            <source>LNG_00742</source>
+            <translation>Κωδικοποίηση χρωμάτων πολλών φωτογραφικών μηχανών και κουκκίδες ημερολογίου: Οι θύρες προβολής αρχείου που έχουν φορτωθεί χρησιμοποιούν χρωματικά περιγράμματα 1 εικονοστοιχείου που ταιριάζουν με τις γραμμές του χρόνου τους, το ημερολόγιο εμφανίζει έγχρωμες κουκκίδες ανά κάμερα για ημέρες με εγγραφές και η κεφαλίδα του ημερολογίου εμφανίζει την ηλικία διατήρησης κάθε κάμερας.</translation>
+        </message>
+        <message>
+            <source>LNG_00743</source>
+            <translation>Επανασχεδιασμένος διάλογος λήψης εγγραφής: Δημιουργήστε ξανά το παράθυρο εξαγωγής με ενοποιημένες σκούρες στρογγυλεμένες ενότητες, προεπιλογές γρήγορης διάρκειας (+15m, +30m, +1h, +2h), ένα ζωντανό σήμα διάρκειας, στοιχισμένα πεδία διαδρομής και συνεπή κουμπιά.</translation>
+        </message>
+        <message>
+            <source>LNG_00744</source>
+            <translation>Ταχύτερη φόρτωση χρονολογίου και μετατόπιση τα μεσάνυχτα: Ταχεία μηνιαία φόρτωση ημερολογίου και τμημάτων (ISAPI dailyDistribution, SDK MRD, γρήγορη αναζήτηση) και σταθερή μετατόπιση πολλαπλών καμερών τα μεσάνυχτα (00:00) με ομαλή αναπήδηση ενημερώσεων.</translation>
+        </message>
+        <message>
+            <source>LNG_00745</source>
+            <translation>Επισήμανση γρήγορης αναπαραγωγής Κλείσιμο: Προστέθηκε ένα κόκκινο χάπι υψηλής αντίθεσης στο κουμπί κλεισίματος γρήγορης αναπαραγωγής, ώστε να παραμένει καθαρά ορατό σε σκοτεινές ή φωτεινές σκηνές βίντεο.</translation>
+        </message>
+        <message>
+            <source>LNG_00746</source>
+            <translation>Ρυθμίσεις εξέχουσας γλώσσας και εναλλακτική στα αγγλικά: Μετακίνησε τον επιλογέα γλώσσας στη δική του ενότητα ανώτατου επιπέδου στις Ρυθμίσεις διεπαφής χρήστη, βελτίωσε την ανίχνευση γλώσσας του λειτουργικού συστήματος και πρόσθεσε ένα μόνιμο εναλλακτικό αγγλικό ανά κλειδί.</translation>
+        </message>
+        <message>
+            <source>LNG_00747</source>
+            <translation>Γρήγορη αναπαραγωγή Διόρθωση πρόσφατου πλάνας: Διεύρυνε το παράθυρο αναζήτησης εγγραφής γρήγορης αναπαραγωγής (-6 ώρες έως +2 ώρες), έτσι ώστε τα Hikvision NVR να επιστρέφουν πάντα ενεργά κομμάτια συνεχούς εγγραφής πολλών ωρών και αυτόματη ευθυγράμμιση της αναπαραγωγής ακόμα και όταν το ρολόι NVR υστερεί σε σχέση με τον υπολογιστή.</translation>
+        </message>
+        <message>
+            <source>LNG_00748</source>
+            <translation>Διόρθωση αναζήτησης τοπικής ζώνης ώρας ISAPI: Εναλλαγή Hikvision ISAPI εγγραφής και ερωτήματος αναζήτησης κίνησης από UTC σε τοπική ώρα ρολογιού τοίχου για να ταιριάζει με τη σημασιολογία NVR σε όλες τις ζώνες ώρας.</translation>
+        </message>
+        <message>
+            <source>LNG_00749</source>
+            <translation>Αυτόματη αντιστάθμιση μετατόπισης ρολογιού NVR: Ανιχνεύει αυτόματα τη μετατόπιση ρολογιού κάθε συσκευής εγγραφής (SDK/ISAPI), έτσι ώστε οι γραμμές εγγραφής και γραμμής χρόνου κίνησης τόσο στη Γρήγορη αναπαραγωγή όσο και στην Αρχειοθέτηση να ευθυγραμμίζονται με την τρέχουσα ώρα υπολογιστή, ενώ η αναζήτηση και οι λήψεις αναπαραγωγής μεταφράζουν τις χρονικές σημάνσεις πίσω στο ρολόι του NVR.</translation>
+        </message>
+        <message>
+            <source>LNG_00750</source>
+            <translation>Ρύθμιση μετατόπισης έναρξης γρήγορης αναπαραγωγής: Η Γρήγορη αναπαραγωγή τιμά τώρα τη διαμορφωμένη επιλογή «Έναρξη αναπαραγωγής ανά δευτερόλεπτο» (σφιγκωμένη στο παράθυρο γραμμής 30 λεπτών) αντί να χρησιμοποιεί μετατόπιση 60 δευτερολέπτων με σκληρό κώδικα.</translation>
+        </message>
+        <message>
+            <source>LNG_00752</source>
+            <translation>Παύση της ζωντανής προβολής μεγάλων πλεγμάτων ενώ η Αναπαραγωγή αρχείου είναι ανοιχτή</translation>
+        </message>
+        <message>
+            <source>LNG_00753</source>
+            <translation>Ελάχιστος αριθμός ενεργών καμερών στο πλέγμα</translation>
+        </message>
+        <message>
+            <source>LNG_00755</source>
+            <translation>Αρχειοθέτηση κεφαλίδας χρόνου Σύρετε και ΩΩ:Χλστ. Χρονικό άλμα: Σύρετε την κόκκινη κεφαλή αναπαραγωγής απευθείας στη λωρίδα χρόνου Αρχειοθέτησης (με οριζόντια αλλαγή μεγέθους δρομέα και μεταμεσονύκτια διασταύρωση) ή εισαγάγετε ώρα ΩΩ: χιλιοστά στη γραμμή εργαλείων για να μεταβείτε αμέσως.</translation>
+        </message>
+        <message>
+            <source>LNG_00756</source>
+            <translation>Παύση ζωντανής προβολής για μεγάλα πλέγματα κατά την αναπαραγωγή αρχείων: Προστέθηκε μια επιλογή Γενικών ρυθμίσεων (με ρυθμιζόμενο όριο ενεργής κάμερας 1-64, προεπιλογή 24) που διακόπτει τις ζωντανές ροές κάμερας και εμφανίζει μια επικάλυψη παύσης ενώ η Αναπαραγωγή αρχείου είναι ανοιχτή.</translation>
+        </message>
+        <message>
+            <source>LNG_00757</source>
+            <translation>Ταχύτερη αποκωδικοποίηση αρχειοθέτησης &amp; χαμηλότερη χρήση CPU σε αδράνεια: Αλλαγή μετατροπής Archive YV12 σε BGRA σε κλίμακα libsw με επιτάχυνση SIMD, προθέρμανση του PlayM4 κατά την προετοιμασία του SDK και μειωμένη μέτρηση στατιστικών στοιχείων αδράνειας συστήματος από 1 σε 10 δευτερόλεπτα.</translation>
+        </message>
+        <message>
+            <source>LNG_00758</source>
+            <translation>Archive Initial Seek Timeout Guard: Προστέθηκε ένας εναλλακτικός χρονοδιακόπτης 6 δευτερολέπτων, έτσι ώστε η αρχική στοίχιση αναπαραγωγής αρχείου να μην σταματά όταν καθυστερεί ή χάνεται μια απάντηση αντιστάθμισης ρολογιού NVR.</translation>
+        </message>
+        <message>
+            <source>LNG_00759</source>
+            <translation>Απλοποιημένο Κινέζικο Windows Installer: Προστέθηκε υποστήριξη απλοποιημένης κινεζικής γλώσσας (ChineseSimplified.isl) στο πρόγραμμα εγκατάστασης του Windows Inno Setup.</translation>
+        </message>
+        <message>
+            <source>LNG_00768</source>
+            <translation>Απενεργοποίηση ανενεργών καναλιών NVR/DVR (#18): Προστέθηκαν στοιχεία ελέγχου ενεργοποίησης/απενεργοποίησης ανά κανάλι και μαζικής λειτουργίας στο παράθυρο Κάμερες εγγραφής. Τα απενεργοποιημένα κανάλια παραμένουν κρυφά από την Αναπαραγωγή αρχείου (παράβλεψη διατήρησης και σαρώσεων κίνησης), την Αναζήτηση κάμερας, τη δημιουργία μικρογραφιών και τα προκαθορισμένα πλέγματα NVR.</translation>
+        </message>
+        <message>
+            <source>LNG_00769</source>
+            <translation>Ταχύτερη μετατροπή χρωματικού χώρου αρχειοθέτησης: Ρυθμίστε εκ νέου τις λεπτομέρειες του χρωματικού χώρου libswscale μόνο όταν αλλάζουν οι διαστάσεις του SwsContext ή του βίντεο αντί να το επαναλαμβάνετε σε κάθε καρέ.</translation>
+        </message>
+        <message>
+            <source>LNG_00770</source>
+            <translation>Clean Hikvision SDK Thread Shutdown Background: Αντικατέστησε το αποκομμένο νήμα έναρξης SDK με ένα νήμα που μπορεί να συνδεθεί ενωμένο στο ~HikvisionManager() και γονικό HikvisionManager στο QApplication.</translation>
+        </message>
+        <message>
+            <source>LNG_00777</source>
+            <translation>PTZ Pan / Tilt / Zoom Control (#19): Προστέθηκε πλήρης έλεγχος Hikvision PTZ (8 κατευθύνσεις, ταχύτητα 1-7, οπτικό ζουμ) με ανταπόκριση, σύρσιμο στην οθόνη D-pad (διπλό κλικ για επαναφορά) και διακοπή κίνησης με ασφάλεια.</translation>
+        </message>
+        <message>
+            <source>LNG_00778</source>
+            <translation>Επιδιορθώσεις PTZ και εστίασης πληκτρολογίου: Ελέγξτε το PTZ με τα πλήκτρα βέλους σε πλήρη οθόνη, προβολή 1x1 ή όποτε το πληκτρολόγιο PTZ είναι ανοιχτό (το Esc το κλείνει), χρησιμοποιήστε ενοποιημένο +/- οπτικό ζουμ (με εναλλακτική για κάμερες μόνο με ζουμ) και απολαύστε βελτιωμένη διατήρηση της εστίασης του πληκτρολογίου.</translation>
+        </message>
+        <message>
+            <source>LNG_00779</source>
+            <translation>Αυτόματη ανίχνευση και εναλλαγή PTZ ανά συσκευή εγγραφής / Εναλλαγή ανά κάμερα: Ανιχνεύει αυτόματα τη δυνατότητα PTZ ανά θύρα HTTP και αποκρύπτει τα στοιχεία ελέγχου σε κανάλια που δεν είναι PTZ, με γρήγορες εναλλαγές απενεργοποίησης PTZ στις Ρυθμίσεις εγγραφής και στις Κάμερες εγγραφής συν μεγεθυσμένα πλακίδια κάμερας και σταθερές αναλογίες διαστάσεων εικονιδίων.</translation>
+        </message>
+        <message>
+            <source>LNG_00780</source>
+            <translation>Λειτουργία επίδειξης Virtual PTZ (--demo): Προστέθηκε προσομοίωση διαδραστικής εικονικής μετατόπισης, κλίσης, διαγώνιας, ταχύτητας και ζουμ με ζωντανή ανάγνωση τηλεμετρίας σε 6 υπαίθρια δοκιμαστικά κανάλια.</translation>
+        </message>
+        <message>
+            <source>LNG_00781</source>
+            <translation>Κουμπί κλεισίματος PTZ Pad: Προστέθηκε ένα κουμπί κλεισίματος (x) στην επάνω δεξιά γωνία του πληκτρολογίου PTZ στην οθόνη, αντικατοπτρίζοντας τη λαβή μεταφοράς. Σταματά κάθε κίνηση, κρύβει το pad και επιστρέφει την εστίαση του πληκτρολογίου στη θύρα προβολής.</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Ταίριασμα βίντεο</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Γέμισμα (περικοπή)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (μπάρες)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Τέντωμα</translation>
+        </message>
+        <message>
+            <source>LNG_00789</source>
+            <translation>Ελέγχει τον τρόπο με τον οποίο κλιμακώνονται τα πλακίδια ζωντανής κάμερας όταν ο λόγος διαστάσεων της κάμερας διαφέρει από το πλακίδιο. Γεμίστε τις άκρες των καλλιεργειών χωρίς παραμόρφωση. Το Fit δείχνει ολόκληρη την εικόνα με μαύρες γραμμές. Το Stretch γεμίζει το πλακίδιο τεντώνοντας την εικόνα.</translation>
+        </message>
+        <message>
+            <source>LNG_00790</source>
+            <translation>Σταθμός κάμερας</translation>
+        </message>
+        <message>
+            <source>LNG_00791</source>
+            <translation>Αποτρέψτε την αναστολή λειτουργίας του υπολογιστή ενώ το KVision είναι ανοιχτό</translation>
+        </message>
+        <message>
+            <source>LNG_00792</source>
+            <translation>Αποτρέψτε το κενό και την προφύλαξη οθόνης ενώ το KVision είναι ανοιχτό</translation>
+        </message>
+        <message>
+            <source>LNG_00793</source>
+            <translation>Ξεκινήστε το KVision σε πλήρη οθόνη όταν συνδέομαι</translation>
+        </message>
+        <message>
+            <source>LNG_00794</source>
+            <translation>Εκκινεί αυτόματα το KVision σε λειτουργία πλήρους οθόνης κατά τη σύνδεση χρήστη.</translation>
+        </message>
+        <message>
+            <source>LNG_00808</source>
+            <translation>Προσωρινός φάκελος λήψης</translation>
+        </message>
+        <message>
+            <source>LNG_00809</source>
+            <translation>Προεπιλογή (φάκελος προορισμού)</translation>
+        </message>
+        <message>
+            <source>LNG_00810</source>
+            <translation>Εθιμο</translation>
+        </message>
+        <message>
+            <source>LNG_00811</source>
+            <translation>Επιλέξτε το φάκελο προσωρινής λήψης</translation>
+        </message>
+        <message>
+            <source>LNG_00812</source>
+            <translation>Αποθηκεύει ενδιάμεσα αρχεία .pspart κατά τη λήψη (συμπεριλαμβανομένης της αποκρυπτογράφησης on-the-fly). Επιλέξτε ένα γρήγορο τοπικό SSD/NVMe κατά την εξαγωγή σε μονάδες USB, κοινόχρηστα στοιχεία δικτύου ή φακέλους συγχρονισμένους με σύννεφο.</translation>
+        </message>
+        <message>
+            <source>LNG_00814</source>
+            <translation>Να επιτρέπεται η αλλαγή του λόγου διαστάσεων της θύρας προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>Επαναφορά θυρών προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00828</source>
+            <translation>Επαναφορά των ρυθμίσεων αναλογίας διαστάσεων που έχουν παρακαμφθεί με μη αυτόματο τρόπο σε όλες τις θύρες προβολής σε όλες τις διατάξεις (%1); Οι ρυθμίσεις ανά κάμερα στις επιλογές της συσκευής εγγραφής θα παραμείνουν αμετάβλητες.</translation>
+        </message>
+        <message>
+            <source>LNG_00829</source>
+            <translation>Προς το παρόν, καμία θύρα προβολής δεν έχει μη αυτόματη παράκαμψη αναλογίας διαστάσεων.</translation>
+        </message>
+        <message>
+            <source>LNG_00831</source>
+            <translation>Στοιχεία ελέγχου προσαρμογής βίντεο / αναλογίας διαστάσεων (Διατήρηση αναλογίας διαστάσεων, Γέμισμα / Περικοπή, Επέκταση) παγκοσμίως, ανά κάμερα (με μαζική επιλογή) και ανά θύρα προβολής μέσω του μενού δεξί κλικ και των Εργαλείων διάταξης και πλέγματος, καθώς και μια ενέργεια επαναφοράς θυρών προβολής με προστασία επιβεβαίωσης</translation>
+        </message>
+        <message>
+            <source>LNG_00832</source>
+            <translation>Διατηρήστε τις επιλογές συστήματος σε αφύπνιση και αποτροπή κενού οθόνης στις Γενικές ρυθμίσεις (ενεργοποιημένες από προεπιλογή, Windows και Linux/Flatpak), καθώς και αυτόματη εκκίνηση κατά τη σύνδεση και εκκίνηση σε λειτουργία πλήρους οθόνης</translation>
+        </message>
+        <message>
+            <source>LNG_00833</source>
+            <translation>Υποστήριξη κρυπτογραφημένης ροής Hikvision (BETA) μέσω Κλειδιού κρυπτογράφησης ροής (streamKey) στις Ρυθμίσεις εγγραφής για ζωντανή προβολή, αναπαραγωγή αρχειοθέτησης, μικρογραφίες κάμερας και αποκρυπτογραφημένες λήψεις εγγραφής MP4 κατά τη διάρκεια της πτήσης (οι μη κρυπτογραφημένες συσκευές εγγραφής παραμένουν αμετάβλητες)</translation>
+        </message>
+        <message>
+            <source>LNG_00834</source>
+            <translation>Προσαρμοσμένη επιλογή προσωρινού φακέλου (Προεπιλογή / Προσαρμοσμένη) για εγγραφή λήψεων με αυτόματη εναλλακτική, συν μια ενέργεια προβολής Επαναφοράς NVR με ένα κλικ στις Ρυθμίσεις εγγραφής</translation>
+        </message>
+        <message>
+            <source>LNG_00835</source>
+            <translation>Επανασχεδιασμένο παράθυρο Layout &amp; Grid Tools με κατάλληλο μέγεθος/κύλιση, ενεργό σήμα διάταξης, Split Selected Cell και υποστήριξη βοηθητικού παραθύρου. Esc-to-close στις Ρυθμίσεις, στις Κάμερες Εγγραφής και στα Εργαλεία διάταξης και πλέγματος. έγχρωμα εικονίδια δράσης και σταθερό τρεμόπαιγμα πλακιδίων κάμερας</translation>
+        </message>
+        <message>
+            <source>LNG_00836</source>
+            <translation>Απομονωμένες βιβλιοθήκες Hikvision SDK OpenSSL 1.1 σε έναν ιδιωτικό κατάλογο hik-openssl/ στο Linux για την αποφυγή διενέξεων TLS, βελτιωμένη αποκωδικοποίηση μικρογραφιών RTSP με αυτόματη εναλλακτική δευτερεύουσα ροή και σταθερή ορατότητα διάταξης NVR στο φίλτρο Χωρίς ομάδα και ευρετηρίαση SDK &gt;256 καναλιών</translation>
+        </message>
+        <message>
+            <source>LNG_00837</source>
+            <translation>Αποκωδικοποίηση βίντεο (GPU / CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00838</source>
+            <translation>Μόνο CPU (Προεπιλογή)</translation>
+        </message>
+        <message>
+            <source>LNG_00839</source>
+            <translation>Αυτόματο (GPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00840</source>
+            <translation>Μέγιστες κάμερες για αποκωδικοποίηση GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00841</source>
+            <translation>Να επιτρέπεται η αποκωδικοποίηση GPU σε βοηθητικά παράθυρα</translation>
+        </message>
+        <message>
+            <source>LNG_00842</source>
+            <translation>Κάρτες γραφικών: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00843</source>
+            <translation>Δεν εντοπίστηκε</translation>
+        </message>
+        <message>
+            <source>LNG_00844</source>
+            <translation>Έλεγχος αποκωδικοποιητή υλικού...</translation>
+        </message>
+        <message>
+            <source>LNG_00845</source>
+            <translation>Αποκωδικοποιητής υλικού: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00846</source>
+            <translation>Δεν υπάρχει διαθέσιμος αποκωδικοποιητής υλικού (με χρήση CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00847</source>
+            <translation>Ενεργές υποδοχές GPU: %1 / %2</translation>
+        </message>
+        <message>
+            <source>LNG_00848</source>
+            <translation>Ζωντανή αποκωδικοποίηση: GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00849</source>
+            <translation>Ζωντανή αποκωδικοποίηση: CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00850</source>
+            <translation>Ζωντανή αποκωδικοποίηση: Μικτή (GPU + CPU)</translation>
+        </message>
+        <message>
+            <source>LNG_00851</source>
+            <translation>Ζωντανή αποκωδικοποίηση: Αδράνεια</translation>
+        </message>
+        <message>
+            <source>LNG_00852</source>
+            <translation>Ο ανιχνευτής GPU κατέρρευσε ή έληξε — Η αποκωδικοποίηση GPU απενεργοποιήθηκε για ασφάλεια σε αυτήν την περίοδο λειτουργίας.</translation>
+        </message>
+        <message>
+            <source>LNG_00853</source>
+            <translation>Προειδοποίηση: Η αποκωδικοποίηση υλικού αυξάνει τη χρήση VRAM σε μεγάλα πλέγματα κάμερας και πολλά παράθυρα. Εάν παρατηρήσετε μαύρα πλακίδια, τεχνουργήματα ή αστάθεια, μειώστε το όριο της κάμερας GPU ή επιστρέψτε στη CPU.</translation>
+        </message>
+        <message>
+            <source>LNG_00854</source>
+            <translation>Σχετικά με την αποκωδικοποίηση βίντεο GPU / CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00855</source>
+            <translation>Πώς λειτουργεί:
+Από προεπιλογή, το KVision αποκωδικοποιεί τις ροές H.264/H.265 στην CPU ενώ η GPU σχεδιάζει τα πλακίδια βίντεο στην οθόνη. Η ενεργοποίηση της αυτόματης (GPU) μεταφορτώνει την αποκωδικοποίηση βίντεο στην αποκλειστική μηχανή βίντεο της GPU σας (VA-API / CUDA σε Linux, D3D11VA / DXVA2 σε Windows), χρησιμοποιώντας ένα κοινό περιβάλλον υλικού σε όλες τις ροές.
+
+Συνέπειες:
+• Σημαντικά χαμηλότερη χρήση CPU σε μεγάλες ροές/4K/H.265.
+• Υψηλότερη χρήση VRAM (κάθε ροή GPU διατηρεί μια ομάδα αποκωδικοποίησης καρέ ~10-18 καρέ).
+• Τα αποκωδικοποιημένα καρέ εξακολουθούν να αντιγράφονται στη μνήμη RAM πριν τα αποδώσει το Qt Quick.
+• Οι κρυπτογραφημένες ροές Hikvision (streamKey) χρησιμοποιούν πάντα το PlayM4 σε CPU.
+• Οι GPU καταναλωτών (π.χ. NVIDIA NVDEC) ενδέχεται να επιβάλλουν όρια ταυτόχρονης περιόδου λειτουργίας.
+
+Ενσωματωμένα προστατευτικά ασφαλείας (3 στρώσεις):
+1. Όριο και παρακάμψεις: Η GPU είναι αυστηρά opt-in (η CPU παραμένει προεπιλεγμένη μετά τις ενημερώσεις), ισχύει μόνο μέχρι το ρυθμισμένο όριο κάμερας (συν την πλήρη οθόνη), παραμένει απενεργοποιημένη σε βοηθητικά παράθυρα εκτός εάν είναι ενεργοποιημένη και μπορεί να παρακαμφθεί ανά διάταξη (Προεπιλογή / GPU / CPU).
+2. Κάλυμμα σκληρής υποδοχής &amp; αυτόματη εναλλακτική: Οι υπερβολικές ροές ή οι αποτυχημένοι κωδικοποιητές GPU επιστρέφουν αυτόματα στην CPU χωρίς να κολλήσουν ή να αφήσουν μαύρα πλακίδια. ένα κατεστραμμένο περιβάλλον GPU ακυρώνεται και επαναφέρεται.
+3. Απομονωμένος ανιχνευτής (AppImage / Ασφαλής Flatpak): Η ανίχνευση υλικού εκτελείται σε μια ξεχωριστή υποδιεργασία --probe-gpu με χρονικό όριο 5 δευτερολέπτων, έτσι ώστε τα προγράμματα οδήγησης buggy να μην μπορούν ποτέ να διακόψουν το KVision.</translation>
+        </message>
+        <message>
+            <source>LNG_00860</source>
+            <translation>Εμφάνιση λεπτομερειών αποκωδικοποίησης στο σήμα της θύρας προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00861</source>
+            <translation>Παγκόσμια ροή κάμερας</translation>
+        </message>
+        <message>
+            <source>LNG_00862</source>
+            <translation>Αυτόματο (ανά μέγεθος πλέγματος)</translation>
+        </message>
+        <message>
+            <source>LNG_00863</source>
+            <translation>Κύριο ρεύμα</translation>
+        </message>
+        <message>
+            <source>LNG_00864</source>
+            <translation>Υπο-ροή</translation>
+        </message>
+        <message>
+            <source>LNG_00865</source>
+            <translation>Ισχύει για όλες τις κάμερες που έχουν οριστεί σε λειτουργία αυτόματης ροής. Οι παρακάμψεις ανά κάμερα παραμένουν σεβαστές.</translation>
+        </message>
+        <message>
+            <source>LNG_00866</source>
+            <translation>Τηλεχειριστήριο (Πίνακας Web LAN)</translation>
+        </message>
+        <message>
+            <source>LNG_00867</source>
+            <translation>Ελέγξτε το KVision από ένα πρόγραμμα περιήγησης στο τοπικό σας δίκτυο. Απενεργοποιημένο από προεπιλογή. Χρησιμοποιεί έλεγχο ταυτότητας HTTP Digest (ο κωδικός πρόσβασης αποθηκεύεται μόνο ως κατακερματισμός) και απορρίπτει συνδέσεις εκτός LAN.</translation>
+        </message>
+        <message>
+            <source>LNG_00868</source>
+            <translation>Όνομα χρήστη</translation>
+        </message>
+        <message>
+            <source>LNG_00869</source>
+            <translation>Σύνθημα</translation>
+        </message>
+        <message>
+            <source>LNG_00870</source>
+            <translation>Διατηρήστε τον υπάρχοντα κωδικό πρόσβασης</translation>
+        </message>
+        <message>
+            <source>LNG_00871</source>
+            <translation>Ελάχ. %1 χαρακτήρες</translation>
+        </message>
+        <message>
+            <source>LNG_00872</source>
+            <translation>Λιμάνι</translation>
+        </message>
+        <message>
+            <source>LNG_00873</source>
+            <translation>Ενεργοποιήστε το τηλεχειριστήριο</translation>
+        </message>
+        <message>
+            <source>LNG_00874</source>
+            <translation>Απενεργοποιήστε το τηλεχειριστήριο</translation>
+        </message>
+        <message>
+            <source>LNG_00875</source>
+            <translation>Δεν ήταν δυνατή η εκκίνηση του διακομιστή απομακρυσμένου ελέγχου: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00876</source>
+            <translation>Άνοιγμα σε πρόγραμμα περιήγησης (μόνο LAN): %1</translation>
+        </message>
+        <message>
+            <source>LNG_00877</source>
+            <translation>Σημείωση: Ίσως χρειαστεί να επιτρέψετε σε αυτήν τη θύρα TCP στο τείχος προστασίας του λειτουργικού σας συστήματος για τη σύνδεση συσκευών LAN.</translation>
+        </message>
+        <message>
+            <source>LNG_00886</source>
+            <translation>Κοντά</translation>
+        </message>
+        <message>
+            <source>LNG_00889</source>
+            <translation>Αποκωδικοποίηση &amp; Ποιότητα</translation>
+        </message>
+        <message>
+            <source>LNG_00890</source>
+            <translation>Τηλεχειριστήριο</translation>
+        </message>
+        <message>
+            <source>LNG_00891</source>
+            <translation>Μέγιστες ταυτόχρονες υποδοχές GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00892</source>
+            <translation>Σκληρό όριο ταυτόχρονων αποκωδικοποιητών υλικού σε όλες τις θύρες προβολής (ακόμη και σε διατάξεις Force GPU). Αυξήστε αυτήν την τιμή (π.χ. 25) εάν η GPU σας έχει αρκετή VRAM.</translation>
+        </message>
+        <message>
+            <source>LNG_00893</source>
+            <translation>Ξεκλειδώστε το κανάλι προσαρμοσμένης ενημέρωσης</translation>
+        </message>
+        <message>
+            <source>LNG_00894</source>
+            <translation>Προεπιλογή: Arkanista/KVision. Αποδέχεται κάτοχο/ρεπό ή πλήρη https:// URL στο version.json.</translation>
+        </message>
+        <message>
+            <source>LNG_00895</source>
+            <translation>Εκτός</translation>
+        </message>
+        <message>
+            <source>LNG_00896</source>
+            <translation>Αθέτηση</translation>
+        </message>
+        <message>
+            <source>LNG_00897</source>
+            <translation>Η ενημέρωση καναλιού αποθηκεύτηκε.</translation>
+        </message>
+        <message>
+            <source>LNG_00898</source>
+            <translation>Μη έγκυρη μορφή (χρησιμοποιήστε ιδιοκτήτη/repo ή https://...).</translation>
+        </message>
+        <message>
+            <source>LNG_00899</source>
+            <translation>Πρωτόκολλο &amp; ασφάλεια TLS</translation>
+        </message>
+        <message>
+            <source>LNG_00900</source>
+            <translation>HTTPS (SSL/TLS — Συνιστάται)</translation>
+        </message>
+        <message>
+            <source>LNG_00901</source>
+            <translation>HTTP (Μη κρυπτογραφημένο, μόνο LAN)</translation>
+        </message>
+        <message>
+            <source>LNG_00902</source>
+            <translation>Έλεγχος ταυτότητας &amp; Δίκτυο</translation>
+        </message>
+        <message>
+            <source>LNG_00903</source>
+            <translation>Πιστοποιητικό SHA-256: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00904</source>
+            <translation>Δημιουργία αυτουπογεγραμμένου πιστοποιητικού</translation>
+        </message>
+        <message>
+            <source>LNG_00905</source>
+            <translation>Προσαρμοσμένο πιστοποιητικό (.crt / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00906</source>
+            <translation>Προσαρμοσμένο ιδιωτικό κλειδί (.key / .pem)</translation>
+        </message>
+        <message>
+            <source>LNG_00907</source>
+            <translation>Αφήστε το κενό για να χρησιμοποιήσετε το αυτο-δημιουργημένο πιστοποιητικό που έχει υπογραφεί αυτόματα. Το πρόγραμμα περιήγησής σας θα ζητήσει να το εμπιστευτεί μία φορά κατά την πρώτη επίσκεψη.</translation>
+        </message>
+        <message>
+            <source>LNG_00908</source>
+            <translation>Το TLS / OpenSSL δεν είναι διαθέσιμο σε αυτό το σύστημα. Μεταβείτε σε HTTP ή εγκαταστήστε το OpenSSL.</translation>
+        </message>
+        <message>
+            <source>LNG_00909</source>
+            <translation>Αντιγραφή διεύθυνσης URL</translation>
+        </message>
+        <message>
+            <source>LNG_00910</source>
+            <translation>Αντιγράφηκε!</translation>
+        </message>
+        <message>
+            <source>LNG_00911</source>
+            <translation>Το τηλεχειριστήριο είναι διαθέσιμο μόνο στο κύριο παράθυρο του KVision (όχι στα βοηθητικά παράθυρα).</translation>
+        </message>
+        <message>
+            <source>LNG_00919</source>
+            <translation>ΕΝΕΡΓΟΣ</translation>
+        </message>
+        <message>
+            <source>LNG_00920</source>
+            <translation>ΑΝΑΠΗΡΟΣ</translation>
+        </message>
+        <message>
+            <source>LNG_00921</source>
+            <translation>Το πιστοποιητικό αναδημιουργήθηκε με επιτυχία.</translation>
+        </message>
+        <message>
+            <source>LNG_00922</source>
+            <translation>Εμφάνιση / απόκρυψη κωδικού πρόσβασης</translation>
+        </message>
+        <message>
+            <source>LNG_00923</source>
+            <translation>Αφήστε κενό για προεπιλογή (Arkanista/KVision)</translation>
+        </message>
+        <message>
+            <source>LNG_00924</source>
+            <translation>Προαιρετικές προσαρμοσμένες διαδρομές πιστοποιητικού TLS</translation>
+        </message>
+        <message>
+            <source>LNG_00945</source>
+            <translation>Προαιρετική αποκωδικοποίηση βίντεο υλικού (GPU) με καθολικά, ανά διάταξη (Προεπιλογή/GPU/CPU) και βοηθητικά στοιχεία ελέγχου παραθύρων, κοινόχρηστα όρια θυρίδων GPU, αυτόματη εναλλακτική λύση CPU, λεπτομερή σήματα αποκωδικοποίησης και γραφήματα χρήσης CPU, GPU και VRAM διπλής γραμμής (συνολική υποστήριξη με integrated Axetel9Vision) APU, κοινόχρηστη μνήμη GPU των Windows).</translation>
+        </message>
+        <message>
+            <source>LNG_00946</source>
+            <translation>Διακόπτης ποιότητας παγκόσμιας ζωντανής ροής (Αυτόματο / Κύριο / Δευτερεύον) για όλες τις κάμερες που έχει ρυθμιστεί σε Αυτόματη λειτουργία.</translation>
+        </message>
+        <message>
+            <source>LNG_00947</source>
+            <translation>Ενσωματωμένο τηλεχειριστήριο Web HTTPS LAN (απενεργοποιημένο από προεπιλογή) με ξεχωριστές ενότητες για το κύριο παράθυρο και κάθε βοηθητικό παράθυρο, πλήρης οθόνη ανά παράθυρο και προεπισκόπηση ζωντανού πλέγματος με λήψη καρέ κατ' απαίτηση, στοιχεία ελέγχου αποκωδικοποίησης ανά διάταξη, γραφήματα στατιστικών στοιχείων συστήματος, πλαίσια ελέγχου επικάλυψης/μενού περιβάλλοντος και εξαγωγή/εισαγωγή παραμέτρων.</translation>
+        </message>
+        <message>
+            <source>LNG_00948</source>
+            <translation>Αποκλειστικές καρτέλες Αποκωδικοποίηση &amp; Ποιότητα και Τηλεχειριστήριο στις Ρυθμίσεις, καθώς και μια προστατευμένη προσαρμοσμένη επιλογή καναλιού ενημέρωσης.</translation>
+        </message>
+        <message>
+            <source>LNG_00949</source>
+            <translation>Διορθώθηκε το πάγωμα/κόψιμο της διεπαφής χρήστη της επιφάνειας εργασίας κατά την αλλαγή γλώσσας, η απομακρυσμένη επανεκκίνηση διένεξης μιας παρουσίας, η ενσωματωμένη ανάγνωση στατιστικών GPU /proc/&lt;pid&gt;/fdinfo, η προεπιλεγμένη ονομασία διάταξης NVR στον πίνακα ιστού και τα Εργαλεία διάταξης και πλέγματος, η αναδίπλωση της πλευρικής γραμμής ρυθμίσεων και η διατήρηση μεγέθους παραθύρου σε πλήρη οθόνη/max.</translation>
+        </message>
+    <message><source>LNG_00950</source><translation>Αυτόματη προστασία ασφαλείας VRAM/RAM πριν από την εκχώρηση υποδοχών GPU (NVML, Linux sysfs, Windows DXGI και iGPU RAM) — αφήνει τις υπόλοιπες κάμερες με ασφάλεια στη CPU όταν η μνήμη εξαντλείται χωρίς να επιβραδύνεται η φόρτωση του δικτύου.</translation></message><message><source>LNG_00951</source><translation>Εναλλαγή διάταξης CPU/GPU χωρίς πάγωμα και αυτόματη επανεξισορρόπηση της υποδοχής: τα πλακίδια χωρίς ελεύθερη υποδοχή ή χώρο κεφαλής VRAM παραμένουν στην CPU χωρίς επανασύνδεση, ενώ η αλλαγή του ορίου υποδοχής GPU αναβαθμίζει αμέσως τις κάμερες CPU που αναμένουν ή απελευθερώνει υπερβολικές ροές GPU.</translation></message><message><source>LNG_00952</source><translation>Χαμηλότερη χρήση VRAM ανά ροή GPU (πιο σφιχτή ουρά πλαισίου υλικού), αυτόματο διακόπτη αποτυχίας κατανομής 30 δευτερολέπτων και ένδειξη ορίου VRAM στις Ρυθμίσεις και στον πίνακα Τηλεχειριστηρίου Ιστού.</translation></message><message><source>LNG_00953</source><translation>Αποκτήστε εκ νέου αυτόματα το Linux Keep Awake / Αποτρέψτε αναστολείς D-Bus κενού οθόνης εάν η προφύλαξη οθόνης επιφάνειας εργασίας ή η υπηρεσία διαχείρισης ενέργειας ξεκινήσει αργά κατά τη σύνδεση ή επανεκκινήσει.</translation></message><message><source>LNG_00955</source><translation>Διαφάνεια φόντου γραμμής ενεργειών θύρας προβολής</translation></message><message><source>LNG_00956</source><translation>Ελέγχει την αδιαφάνεια της γραμμής ενοποιημένης δράσης και έντασης στις θύρες προβολής ζωντανής προβολής και αρχειοθέτησης (0% = συμπαγές, 100% = διαφανές).</translation></message><message><source>LNG_00957</source><translation>Προφίλ απόδοσης (Αδύναμο υλικό)</translation></message><message><source>LNG_00958</source><translation>Κανονικό (Πλήρης)</translation></message><message><source>LNG_00959</source><translation>Eco (ομαλή)</translation></message><message><source>LNG_00960</source><translation>Ultra-Eco (Καρένα-κλειδιά)</translation></message><message><source>LNG_00961</source><translation>Λειτουργεί ανεξάρτητα από την αποκωδικοποίηση CPU/GPU και ισχύει μόνο για πλακίδια πλέγματος. Το άνοιγμα μιας κάμερας σε πλήρη οθόνη, 1:1 ή γρήγορη αναπαραγωγή επαναφέρει αυτόματα την πλήρη ποιότητα και ρυθμό καρέ. Το Eco χρησιμοποιεί ένα διαμορφώσιμο καπάκι FPS, απενεργοποιεί την εξομάλυνση, μειώνει την κλίμακα ροών μεγαλύτερου από 960 εικονοστοιχεία και παρακάμπτει τα καρέ B (εξοικονομεί κυρίως φορτίο GPU/compositor. Οι δευτερεύουσες ροές CCTV χωρίς καρέ B εξακολουθούν να αποκωδικοποιούν κάθε καρέ P). Το Ultra-Eco αποκωδικοποιεί βασικά καρέ μόνο σε πλέγματα με περισσότερες από 4 κάμερες (έως και 80-90% λιγότερη CPU και χαμηλότερη VRAM).</translation></message><message><source>LNG_00962</source><translation>Παύση της αποκωδικοποίησης και της απόδοσης βίντεο όταν ελαχιστοποιείται το παράθυρο</translation></message><message><source>LNG_00963</source><translation>Ισχύει ανεξάρτητα ανά παράθυρο (κύριο ή κάθε βοηθητικό παράθυρο). Διατηρεί τις ροές RTSP συνδεδεμένες κατά την παύση της αποκωδικοποίησης και της απόδοσης βίντεο μέχρι να αποκατασταθεί το παράθυρο.</translation></message><message><source>LNG_00964</source><translation>Όνομα σταθμού εργασίας</translation></message><message><source>LNG_00965</source><translation>Εμφανίζεται στην κεφαλίδα του τηλεχειριστηρίου Ιστού. Αφήστε κενό για να χρησιμοποιήσετε το όνομα κεντρικού υπολογιστή αυτού του υπολογιστή (%1).</translation></message><message><source>LNG_00966</source><translation>Έλεγχος πρόσβασης IP (Λίστα επιτρεπόμενων / Λίστα αποκλεισμού)</translation></message><message><source>LNG_00967</source><translation>Οι συνδέσεις που δεν αντιστοιχούν σε κανέναν κανόνα επιτρέπεται απορρίπτονται από προεπιλογή πριν από τη χειραψία TLS. Η λίστα αποκλεισμού έχει πάντα προτεραιότητα έναντι των κανόνων αποδοχής. Δυνατότητα επεξεργασίας μόνο από την εφαρμογή επιφάνειας εργασίας.</translation></message><message><source>LNG_00968</source><translation>Να επιτρέπονται ιδιωτικά/τοπικά δίκτυα (LAN, RFC 1918, link-local, ULA)</translation></message><message><source>LNG_00969</source><translation>Να επιτρέπεται πάντα ο localhost (127.0.0.1 / ::1)</translation></message><message><source>LNG_00970</source><translation>Επιτρεπόμενες IP / CIDR / εύρη (ένα ανά γραμμή, # σχόλιο)</translation></message><message><source>LNG_00971</source><translation>Αποκλεισμένες διευθύνσεις IP / CIDR / εύρη (υψηλότερη προτεραιότητα)</translation></message><message><source>LNG_00972</source><translation>Εφαρμόστε κανόνες IP</translation></message><message><source>LNG_00973</source><translation>Εφαρμόστηκαν κανόνες πρόσβασης IP.</translation></message><message><source>LNG_00974</source><translation>Μη έγκυρες καταχωρίσεις IP/CIDR: %1</translation></message><message><source>LNG_00975</source><translation>Προειδοποίηση: η λίστα επιτρεπόμενων περιέχει εύρη δημόσια ή μπαλαντέρ (π.χ. 0.0.0.0/0). Βεβαιωθείτε ότι το HTTPS και ο ισχυρός κωδικός πρόσβασης είναι ενεργοποιημένοι.</translation></message><message><source>LNG_00976</source><translation>Δοκιμή διεύθυνσης IP</translation></message><message><source>LNG_00977</source><translation>Επιτρέπεται (%1)</translation></message><message><source>LNG_00978</source><translation>Αποκλείστηκε (%1)</translation></message><message><source>LNG_00979</source><translation>Πρόσφατα αποκλεισμένες συνδέσεις</translation></message><message><source>LNG_00980</source><translation>+ Να επιτρέπεται</translation></message><message><source>LNG_00981</source><translation>Σαφής</translation></message><message><source>LNG_00989</source><translation>Όριο FPS πλέγματος (Eco)</translation></message><message><source>LNG_00990</source><translation>Αρχείο καταγραφής ελέγχου απομακρυσμένης πρόσβασης</translation></message><message><source>LNG_00991</source><translation>Μόνιμο ιστορικό απομακρυσμένων συνδέσεων, αποκλεισμένων συνδέσεων και ενεργειών απομακρυσμένου μενού (διατήρηση: %1 ημέρες). Προβολή μόνο για ανάγνωση.</translation></message><message><source>LNG_00996</source><translation>Αναζήτηση IP, χρήστη, δράση...</translation></message><message><source>LNG_00997</source><translation>Φρεσκάρω</translation></message><message><source>LNG_00998</source><translation>Δεν υπάρχουν καταχωρήσεις αρχείου καταγραφής ελέγχου που να αντιστοιχούν στο τρέχον φίλτρο.</translation></message><message><source>LNG_00999</source><translation>Εμφάνιση %1 από %2 καταχωρήσεις</translation></message><message><source>LNG_00992</source><translation>Ολοι</translation></message><message><source>LNG_00993</source><translation>Συνδέσεις</translation></message><message><source>LNG_00994</source><translation>Δράσεις</translation></message><message><source>LNG_00995</source><translation>Αποκλεισμένος</translation></message><message><source>LNG_01000</source><translation>Προαιρετική αποκωδικοποίηση βίντεο υλικού (GPU) (απενεργοποιημένη από προεπιλογή) με καθολικές ρυθμίσεις, ανά διάταξη και βοηθητικές ρυθμίσεις παραθύρου, αυτόματη προστασία ασφαλείας VRAM/RAM, ομαλή εναλλαγή CPU/GPU, δυναμική εξισορρόπηση θυρίδας και λεπτομερή σήματα αποκωδικοποίησης (το καλύτερο σε πιο αδύναμες CPU με αποκλειστική GPU).</translation></message><message><source>LNG_01001</source><translation>Ενσωματωμένος πίνακας τηλεχειριστηρίου Web HTTPS LAN (απενεργοποιημένος από προεπιλογή) με τμήματα ανά παράθυρο για κύρια και βοηθητικές οθόνες, ζωντανή προεπισκόπηση πλέγματος με λήψη καρέ κατ' απαίτηση, ζωντανά γραφήματα στατιστικών στοιχείων, εναλλαγή μενού εμφάνισης και δεξί κλικ, εξαγωγή/εισαγωγή, όνομα σταθμού εργασίας, απομνημονευμένες ρυθμίσεις φόρμας και προστατευμένο προσαρμοσμένο κανάλι ενημέρωσης.</translation></message><message><source>LNG_01002</source><translation>Ασφάλεια απομακρυσμένης πρόσβασης: Λίστα και αποκλεισμός επιτρεπόμενων IP/CIDR μόνο για επιτραπέζιους υπολογιστές (LAN και localhost επιτρέπεται από προεπιλογή) με ζωντανό δοκιμαστή IP και πρόσφατα αποκλεισμένη λίστα, συν ένα μόνιμο αρχείο καταγραφής ελέγχου 30 ημερών απομακρυσμένων συνδέσεων, αποκλεισμένων προσπαθειών και ενεργειών με δυνατότητα προβολής μόνο για ανάγνωση στις Ρυθμίσεις (διατήρηση με δυνατότητα επεξεργασίας.conf μόνο στο KVision).</translation></message><message><source>LNG_01003</source><translation>Προφίλ απόδοσης για πιο αδύναμο υλικό (Κανονικό, Eco με ρυθμιζόμενο όριο πλέγματος 5/8/10/12/15 FPS, έξυπνη μείωση κλίμακας πάνω από 960 px και απενεργοποιημένη εξομάλυνση και Ultra-Eco βασικά καρέ μόνο για πλέγματα άνω των 4 καμερών) συν πραγματική παύση ανά παράθυρο κατά την αποκωδικοποίηση και απόδοση του βίντεο (ελαχιστοποίηση 1W1 σε αποκωδικοποίηση και απόδοση του βίντεο).</translation></message><message><source>LNG_01004</source><translation>Ενοποιημένες τμηματικές γραμμές ενεργειών σε ζωντανές θύρες προβολής, αναπαραγωγή αρχειοθέτησης και λίστα καταγραφέων με ρυθμιζόμενη διαφάνεια, επανασχεδιασμένο πρόγραμμα επεξεργασίας Layout Groups με ζωντανή προεπισκόπηση και μεταφορά και απόθεση στην επάνω γραμμή, αποκλειστικές καρτέλες Αποκωδικοποίηση &amp; Ποιότητα και Τηλεχειριστήριο, καθολικός διακόπτης Auto/Main/Sub stream και ενσωματωμένος διακόπτης διπλής γραμμής CPU/GPU.</translation></message><message><source>LNG_01005</source><translation>Αυτόματη ανάκτηση των υπηρεσιών Linux Keep Awake / Αποτρέψτε το Screen Blanking κατά την καθυστερημένη εκκίνηση ή επανεκκίνηση, καθώς και διορθώσεις για παγώματα/κόψεις του διακόπτη γλώσσας, διατήρηση του κανόνα πρόσβασης IP, συνέχιση αναπαραγωγής μετά την κατάργηση ελαχιστοποίησης, διενέξεις απομακρυσμένης επανεκκίνησης, προεπιλεγμένη ονομασία διάταξης NVR, αναδίπλωση έκδοσης και διατήρηση μεγέθους παραθύρου.</translation></message></context>
     <context>
         <name>SingleInstanceWarning</name>
         <message>
@@ -4603,7 +6287,83 @@
             <source>LNG_00292</source>
             <translation>Συγχώνευση επισημασμένων κελιών</translation>
         </message>
-    <message><source>LNG_00817</source><translation>Δεν υπάρχει ενεργή διάταξη</translation></message><message><source>LNG_00818</source><translation>Παγκόσμια προεπιλογή</translation></message><message><source>LNG_00819</source><translation>Επιλεγμένη θύρα προβολής (#%1)</translation></message><message><source>LNG_00820</source><translation>Κάντε κλικ σε μια θύρα προβολής στο πλέγμα για να παρακάμψετε την αναλογία διαστάσεων</translation></message><message><source>LNG_00821</source><translation>Αθέτηση</translation></message><message><source>LNG_00822</source><translation>Επαναφορά παρακάμψεων διάταξης (%1)</translation></message><message><source>LNG_00823</source><translation>Ξεκλείδωμα αλλάζει μέγεθος πλέγματος</translation></message><message><source>LNG_00824</source><translation>Διαίρεση επιλεγμένου κελιού</translation></message><message><source>LNG_00825</source><translation>Επιλέξτε πολλά γειτονικά κελιά (Shift + κλικ) για να τα συγχωνεύσετε ή κάντε κλικ σε ένα συγχωνευμένο κελί για να το χωρίσετε ξανά.</translation></message><message><source>LNG_00786</source><translation>Γέμισμα (περικοπή)</translation></message><message><source>LNG_00787</source><translation>Fit (μπάρες)</translation></message><message><source>LNG_00788</source><translation>Τέντωμα</translation></message><message><source>LNG_00785</source><translation>Ταίριασμα βίντεο</translation></message><message><source>LNG_00830</source><translation>Επαναφορά των ρυθμίσεων αναλογίας διαστάσεων που έχουν παρακαμφθεί με μη αυτόματο τρόπο στις θύρες προβολής στην τρέχουσα διάταξη (%1); Οι ρυθμίσεις ανά κάμερα στις επιλογές της συσκευής εγγραφής θα παραμείνουν αμετάβλητες.</translation></message><message><source>LNG_00827</source><translation>Επαναφορά θυρών προβολής</translation></message></context>
+        <message>
+            <source>LNG_00817</source>
+            <translation>Δεν υπάρχει ενεργή διάταξη</translation>
+        </message>
+        <message>
+            <source>LNG_00818</source>
+            <translation>Παγκόσμια προεπιλογή</translation>
+        </message>
+        <message>
+            <source>LNG_00819</source>
+            <translation>Επιλεγμένη θύρα προβολής (#%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00820</source>
+            <translation>Κάντε κλικ σε μια θύρα προβολής στο πλέγμα για να παρακάμψετε την αναλογία διαστάσεων</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>Αθέτηση</translation>
+        </message>
+        <message>
+            <source>LNG_00822</source>
+            <translation>Επαναφορά παρακάμψεων διάταξης (%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00823</source>
+            <translation>Ξεκλείδωμα αλλάζει μέγεθος πλέγματος</translation>
+        </message>
+        <message>
+            <source>LNG_00824</source>
+            <translation>Διαίρεση επιλεγμένου κελιού</translation>
+        </message>
+        <message>
+            <source>LNG_00825</source>
+            <translation>Επιλέξτε πολλά γειτονικά κελιά (Shift + κλικ) για να τα συγχωνεύσετε ή κάντε κλικ σε ένα συγχωνευμένο κελί για να το χωρίσετε ξανά.</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Γέμισμα (περικοπή)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (μπάρες)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Τέντωμα</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Ταίριασμα βίντεο</translation>
+        </message>
+        <message>
+            <source>LNG_00830</source>
+            <translation>Επαναφορά των ρυθμίσεων αναλογίας διαστάσεων που έχουν παρακαμφθεί με μη αυτόματο τρόπο στις θύρες προβολής στην τρέχουσα διάταξη (%1); Οι ρυθμίσεις ανά κάμερα στις επιλογές της συσκευής εγγραφής θα παραμείνουν αμετάβλητες.</translation>
+        </message>
+        <message>
+            <source>LNG_00827</source>
+            <translation>Επαναφορά θυρών προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Προεπιλογή (καθολική)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Αναγκαστική GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Αναγκαστική CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00887</source>
+            <translation>Αποκωδικοποίηση βίντεο για αυτήν τη διάταξη</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportSettingsDialog</name>
         <message>
@@ -4678,7 +6438,31 @@
             <source>LNG_00058</source>
             <translation>Εκτός</translation>
         </message>
-    <message><source>LNG_00584</source><translation>Οι παράμετροι FFmpeg διαχειρίζονται αυτόματα από τη λειτουργία «Απομακρυσμένο καταγραφικό (WAN / NAT)».</translation></message><message><source>LNG_00821</source><translation>Αθέτηση</translation></message><message><source>LNG_00786</source><translation>Γέμισμα (περικοπή)</translation></message><message><source>LNG_00787</source><translation>Fit (μπάρες)</translation></message><message><source>LNG_00788</source><translation>Τέντωμα</translation></message><message><source>LNG_00785</source><translation>Ταίριασμα βίντεο</translation></message></context>
+        <message>
+            <source>LNG_00584</source>
+            <translation>Οι παράμετροι FFmpeg διαχειρίζονται αυτόματα από τη λειτουργία «Απομακρυσμένο καταγραφικό (WAN / NAT)».</translation>
+        </message>
+        <message>
+            <source>LNG_00821</source>
+            <translation>Αθέτηση</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Γέμισμα (περικοπή)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (μπάρες)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Τέντωμα</translation>
+        </message>
+        <message>
+            <source>LNG_00785</source>
+            <translation>Ταίριασμα βίντεο</translation>
+        </message>
+    </context>
     <context>
         <name>ViewportsLayout</name>
         <message>
@@ -4782,5 +6566,373 @@
             <source>LNG_00464</source>
             <translation>Είστε βέβαιοι ότι θέλετε να αφαιρέσετε την κάμερα από αυτό το παράθυρο προβολής;</translation>
         </message>
-    <message><source>LNG_00592</source><translation>Συγχώνευση θυρών προβολής</translation></message><message><source>LNG_00593</source><translation>Επιλέχτηκε συγχώνευση (%1×%1)</translation></message><message><source>LNG_00594</source><translation>Διαίρεση θυρών προβολής (%1×%1)</translation></message><message><source>LNG_00642</source><translation>Προσθήκη κάμερας</translation></message><message><source>LNG_00655</source><translation>Ερευνα...</translation></message><message><source>LNG_00674</source><translation>Μετονομάζω</translation></message><message><source>LNG_00678</source><translation>κάμερες</translation></message><message><source>LNG_00813</source><translation>Αναλογία διαστάσεων</translation></message><message><source>LNG_00786</source><translation>Γέμισμα (περικοπή)</translation></message><message><source>LNG_00787</source><translation>Fit (μπάρες)</translation></message><message><source>LNG_00788</source><translation>Τέντωμα</translation></message></context>
-<context><name>ReorderableViewRow</name><message><source>LNG_00278</source><translation>Ορατός</translation></message><message><source>LNG_00631</source><translation>Σύρετε για αναδιάταξη</translation></message><message><source>LNG_00660</source><translation>Χρώμα</translation></message><message><source>LNG_00661</source><translation>Αθέτηση</translation></message><message><source>LNG_00662</source><translation>Εθιμο...</translation></message></context><context><name>RecorderGroupsPanel</name></context><context><name>ViewGroupsPanel</name><message><source>LNG_00601</source><translation>Ομαδοποιήστε τυχόν διατάξεις (προσαρμοσμένες διατάξεις, προβολές NVR, πλέγματα NVR) για να πλαισιώσετε και να τις επισημάνετε μαζί στην επάνω γραμμή και επιλέξτε σειρά μέσω μεταφοράς και απόθεσης.</translation></message><message><source>LNG_00607</source><translation>Όλες οι διατάξεις</translation></message><message><source>LNG_00608</source><translation>Δεν έχουν διαμορφωθεί ακόμη διατάξεις.</translation></message><message><source>LNG_00609</source><translation>Δεν έχουν εκχωρηθεί ακόμη διατάξεις σε αυτήν την ομάδα.</translation></message><message><source>LNG_00610</source><translation>Μετακινήστε την ομάδα προς τα πάνω</translation></message><message><source>LNG_00611</source><translation>Μετακινήστε την ομάδα προς τα κάτω</translation></message><message><source>LNG_00612</source><translation>Σχέδιο</translation></message><message><source>LNG_00613</source><translation>Πλέγμα NVR</translation></message><message><source>LNG_00614</source><translation>Ανατέθηκε σε ομάδες:</translation></message><message><source>LNG_00615</source><translation>Ανάθεση σε ομάδες:</translation></message><message><source>LNG_00616</source><translation>Σειρά εμφάνισης επάνω γραμμής (σύρετε για αναδιάταξη ομάδων και μη ομαδοποιημένες διατάξεις)</translation></message><message><source>LNG_00617</source><translation>Εμφάνιση επίσης ως μη ομαδοποιημένη</translation></message><message><source>LNG_00618</source><translation>Δεν εμφανίζονται διατάξεις ως μη ομαδοποιημένες.</translation></message><message><source>LNG_00278</source><translation>Ορατός</translation></message><message><source>LNG_00602</source><translation>Νέο όνομα ομάδας...</translation></message><message><source>LNG_00603</source><translation>Δημιουργία ομάδας</translation></message><message><source>LNG_00604</source><translation>Μη ομαδοποιημένος</translation></message><message><source>LNG_00605</source><translation>Κατάργηση ομαδοποίησης όλων</translation></message><message><source>LNG_00606</source><translation>Αφαίρεση από την ομάδα</translation></message><message><source>LNG_00619</source><translation>Προβολή NVR</translation></message><message><source>LNG_00620</source><translation>Κάντε κλικ για ανάπτυξη/σύμπτυξη διατάξεων ομάδας για επαναδιάταξη μεταφοράς και απόθεσης</translation></message><message><source>LNG_00623</source><translation>Σύμπτυξη από προεπιλογή</translation></message><message><source>LNG_00626</source><translation>Είστε βέβαιοι ότι θέλετε να διαγράψετε την ομάδα "%1"; Οι διατάξεις θα παραμείνουν ανέπαφες.</translation></message><message><source>LNG_00627</source><translation>Ακολουθία κύριας επάνω γραμμής (μη ομαδοποιημένες προβολές και ομάδες — σύρετε για αναδιάταξη)</translation></message><message><source>LNG_00628</source><translation>Ομάδες (σύρετε κατακόρυφα για αναδιάταξη, επέκταση για αναδιάταξη διάταξης μέσα)</translation></message><message><source>LNG_00629</source><translation>Προσθήκη διαχωριστικού</translation></message><message><source>LNG_00630</source><translation>Διάλειμμα γραμμής</translation></message><message><source>LNG_00631</source><translation>Σύρετε για αναδιάταξη</translation></message><message><source>LNG_00639</source><translation>Κρυφές διατάξεις</translation></message><message><source>LNG_00640</source><translation>Δεν υπάρχουν κρυφές διατάξεις.</translation></message></context><context><name>TopBarViewDelegate</name><message><source>LNG_00624</source><translation>Κάντε κλικ για σύμπτυξη της ομάδας</translation></message><message><source>LNG_00633</source><translation>Ανοιχτή ομάδα καρφιτσώματος</translation></message><message><source>LNG_00634</source><translation>Ξεκαρφίτσωμα ομάδας (σύμπτυξη από προεπιλογή)</translation></message><message><source>LNG_00625</source><translation>Κάντε κλικ για επέκταση της ομάδας</translation></message></context><context><name>TopBarViewsArea</name></context><context><name>CameraSearchWindow</name><message><source>LNG_00656</source><translation>Αναζήτηση κάμερας</translation></message><message><source>LNG_00657</source><translation>Αναζήτηση κατά όνομα κάμερας ή συσκευής εγγραφής...</translation></message><message><source>LNG_00658</source><translation>Δεν βρέθηκαν κάμερες που να ταιριάζουν</translation></message><message><source>LNG_00659</source><translation>Δεν έχει εκχωρηθεί σε καμία προβολή</translation></message><message><source>LNG_00069</source><translation>Αντιστοιχισμένη κάμερα %1 Κεφ. %2 στη θύρα προβολής %3</translation></message><message><source>LNG_00068</source><translation>Εκχώρηση σε ενεργή θύρα προβολής</translation></message><message><source>LNG_00663</source><translation>Ανατέθηκε σε προβολές:</translation></message><message><source>LNG_00469</source><translation>Αναπαραγωγή</translation></message><message><source>LNG_00664</source><translation>Εκχώρηση σε επιλεγμένη θύρα προβολής</translation></message><message><source>LNG_00665</source><translation>Επισήμανση στη διάταξη</translation></message></context><context><name>CameraRenameWindow</name><message><source>LNG_00004</source><translation>ΟΧΙ</translation></message><message><source>LNG_00065</source><translation>Αλλαγή ονόματος κάμερας</translation></message><message><source>LNG_00064</source><translation>Κανάλι: %1</translation></message><message><source>LNG_00063</source><translation>Αρχικό όνομα: %1</translation></message><message><source>LNG_00062</source><translation>Κανένας</translation></message><message><source>LNG_00061</source><translation>Εισαγάγετε νέο όνομα κάμερας...</translation></message><message><source>LNG_00060</source><translation>Επαναφορά</translation></message><message><source>LNG_00059</source><translation>Ματαίωση</translation></message><message><source>LNG_00676</source><translation>Επιβεβαιώνω</translation></message><message><source>LNG_00677</source><translation>Ματαίωση</translation></message></context><context><name>NvrStatusManager</name><message><source>LNG_00516</source><translation>Προσομοίωση NVR</translation></message><message><source>LNG_00515</source><translation>Δίσκος 1</translation></message><message><source>LNG_00514</source><translation>Κρίσιμο σφάλμα/αποτυχία δίσκου (Προομοίωση)</translation></message><message><source>LNG_00513</source><translation>Χωρίς σύνδεση ή σφάλμα σύνδεσης (Προομοίωση)</translation></message><message><source>LNG_00512</source><translation>Δεν υπάρχει σφάλμα σύνδεσης ή σύνδεσης</translation></message><message><source>LNG_00511</source><translation>Σφάλμα κατά την ανάγνωση της κατάστασης NVR (SDK)</translation></message><message><source>LNG_00510</source><translation>Υψηλό φορτίο CPU (&gt;85%)</translation></message><message><source>LNG_00509</source><translation>Σφάλμα υλικού συσκευής</translation></message><message><source>LNG_00508</source><translation>Δίσκος %1</translation></message><message><source>LNG_00507</source><translation>Κρίσιμο σφάλμα/αποτυχία δίσκου</translation></message><message><source>LNG_00506</source><translation>Δίσκος χωρίς μορφοποίηση</translation></message><message><source>LNG_00505</source><translation>Ο δίσκος είναι γεμάτος (απενεργοποίηση αντικατάστασης)</translation></message></context></TS>
+        <message>
+            <source>LNG_00592</source>
+            <translation>Συγχώνευση θυρών προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00593</source>
+            <translation>Επιλέχτηκε συγχώνευση (%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00594</source>
+            <translation>Διαίρεση θυρών προβολής (%1×%1)</translation>
+        </message>
+        <message>
+            <source>LNG_00642</source>
+            <translation>Προσθήκη κάμερας</translation>
+        </message>
+        <message>
+            <source>LNG_00655</source>
+            <translation>Ερευνα...</translation>
+        </message>
+        <message>
+            <source>LNG_00674</source>
+            <translation>Μετονομάζω</translation>
+        </message>
+        <message>
+            <source>LNG_00678</source>
+            <translation>κάμερες</translation>
+        </message>
+        <message>
+            <source>LNG_00813</source>
+            <translation>Αναλογία διαστάσεων</translation>
+        </message>
+        <message>
+            <source>LNG_00786</source>
+            <translation>Γέμισμα (περικοπή)</translation>
+        </message>
+        <message>
+            <source>LNG_00787</source>
+            <translation>Fit (μπάρες)</translation>
+        </message>
+        <message>
+            <source>LNG_00788</source>
+            <translation>Τέντωμα</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReorderableViewRow</name>
+        <message>
+            <source>LNG_00278</source>
+            <translation>Ορατός</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>Σύρετε για αναδιάταξη</translation>
+        </message>
+        <message>
+            <source>LNG_00660</source>
+            <translation>Χρώμα</translation>
+        </message>
+        <message>
+            <source>LNG_00661</source>
+            <translation>Αθέτηση</translation>
+        </message>
+        <message>
+            <source>LNG_00662</source>
+            <translation>Εθιμο...</translation>
+        </message>
+        <message>
+            <source>LNG_00856</source>
+            <translation>Προεπιλογή (καθολική)</translation>
+        </message>
+        <message>
+            <source>LNG_00857</source>
+            <translation>Αναγκαστική GPU</translation>
+        </message>
+        <message>
+            <source>LNG_00858</source>
+            <translation>Αναγκαστική CPU</translation>
+        </message>
+        <message>
+            <source>LNG_00859</source>
+            <translation>Παράκαμψη αποκωδικοποίησης βίντεο ανά διάταξη (κάντε κλικ για κύκλο: Προεπιλογή / GPU / CPU)</translation>
+        </message>
+    </context>
+    <context>
+        <name>RecorderGroupsPanel</name>
+    </context>
+    <context>
+        <name>ViewGroupsPanel</name>
+        <message>
+            <source>LNG_00601</source>
+            <translation>Ομαδοποιήστε τυχόν διατάξεις (προσαρμοσμένες διατάξεις, προβολές NVR, πλέγματα NVR) για να πλαισιώσετε και να τις επισημάνετε μαζί στην επάνω γραμμή και επιλέξτε σειρά μέσω μεταφοράς και απόθεσης.</translation>
+        </message>
+        <message>
+            <source>LNG_00607</source>
+            <translation>Όλες οι διατάξεις</translation>
+        </message>
+        <message>
+            <source>LNG_00608</source>
+            <translation>Δεν έχουν διαμορφωθεί ακόμη διατάξεις.</translation>
+        </message>
+        <message>
+            <source>LNG_00609</source>
+            <translation>Δεν έχουν εκχωρηθεί ακόμη διατάξεις σε αυτήν την ομάδα.</translation>
+        </message>
+        <message>
+            <source>LNG_00610</source>
+            <translation>Μετακινήστε την ομάδα προς τα πάνω</translation>
+        </message>
+        <message>
+            <source>LNG_00611</source>
+            <translation>Μετακινήστε την ομάδα προς τα κάτω</translation>
+        </message>
+        <message>
+            <source>LNG_00612</source>
+            <translation>Σχέδιο</translation>
+        </message>
+        <message>
+            <source>LNG_00613</source>
+            <translation>Πλέγμα NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00614</source>
+            <translation>Ανατέθηκε σε ομάδες:</translation>
+        </message>
+        <message>
+            <source>LNG_00615</source>
+            <translation>Ανάθεση σε ομάδες:</translation>
+        </message>
+        <message>
+            <source>LNG_00616</source>
+            <translation>Σειρά εμφάνισης επάνω γραμμής (σύρετε για αναδιάταξη ομάδων και μη ομαδοποιημένες διατάξεις)</translation>
+        </message>
+        <message>
+            <source>LNG_00617</source>
+            <translation>Εμφάνιση επίσης ως μη ομαδοποιημένη</translation>
+        </message>
+        <message>
+            <source>LNG_00618</source>
+            <translation>Δεν εμφανίζονται διατάξεις ως μη ομαδοποιημένες.</translation>
+        </message>
+        <message>
+            <source>LNG_00278</source>
+            <translation>Ορατός</translation>
+        </message>
+        <message>
+            <source>LNG_00602</source>
+            <translation>Νέο όνομα ομάδας...</translation>
+        </message>
+        <message>
+            <source>LNG_00603</source>
+            <translation>Δημιουργία ομάδας</translation>
+        </message>
+        <message>
+            <source>LNG_00604</source>
+            <translation>Μη ομαδοποιημένος</translation>
+        </message>
+        <message>
+            <source>LNG_00605</source>
+            <translation>Κατάργηση ομαδοποίησης όλων</translation>
+        </message>
+        <message>
+            <source>LNG_00606</source>
+            <translation>Αφαίρεση από την ομάδα</translation>
+        </message>
+        <message>
+            <source>LNG_00619</source>
+            <translation>Προβολή NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00620</source>
+            <translation>Κάντε κλικ για ανάπτυξη/σύμπτυξη διατάξεων ομάδας για επαναδιάταξη μεταφοράς και απόθεσης</translation>
+        </message>
+        <message>
+            <source>LNG_00623</source>
+            <translation>Σύμπτυξη από προεπιλογή</translation>
+        </message>
+        <message>
+            <source>LNG_00626</source>
+            <translation>Είστε βέβαιοι ότι θέλετε να διαγράψετε την ομάδα "%1"; Οι διατάξεις θα παραμείνουν ανέπαφες.</translation>
+        </message>
+        <message>
+            <source>LNG_00627</source>
+            <translation>Ακολουθία κύριας επάνω γραμμής (μη ομαδοποιημένες προβολές και ομάδες — σύρετε για αναδιάταξη)</translation>
+        </message>
+        <message>
+            <source>LNG_00628</source>
+            <translation>Ομάδες (σύρετε κατακόρυφα για αναδιάταξη, επέκταση για αναδιάταξη διάταξης μέσα)</translation>
+        </message>
+        <message>
+            <source>LNG_00629</source>
+            <translation>Προσθήκη διαχωριστικού</translation>
+        </message>
+        <message>
+            <source>LNG_00630</source>
+            <translation>Διάλειμμα γραμμής</translation>
+        </message>
+        <message>
+            <source>LNG_00631</source>
+            <translation>Σύρετε για αναδιάταξη</translation>
+        </message>
+        <message>
+            <source>LNG_00639</source>
+            <translation>Κρυφές διατάξεις</translation>
+        </message>
+        <message>
+            <source>LNG_00640</source>
+            <translation>Δεν υπάρχουν κρυφές διατάξεις.</translation>
+        </message>
+    <message><source>LNG_00982</source><translation>Προεπισκόπηση και παραγγελία επάνω γραμμής</translation></message><message><source>LNG_00983</source><translation>Όλες οι διατάξεις</translation></message><message><source>LNG_00984</source><translation>Κεκρυμμένος</translation></message><message><source>LNG_00985</source><translation>Μόνο ομάδα</translation></message><message><source>LNG_00986</source><translation>Στο μπαρ</translation></message><message><source>LNG_00987</source><translation>Διατάξεις σε αυτήν την ομάδα</translation></message><message><source>LNG_00988</source><translation>Εναλλαγή ιδιότητας μέλους ομάδας</translation></message></context>
+    <context>
+        <name>TopBarViewDelegate</name>
+        <message>
+            <source>LNG_00624</source>
+            <translation>Κάντε κλικ για σύμπτυξη της ομάδας</translation>
+        </message>
+        <message>
+            <source>LNG_00633</source>
+            <translation>Ανοιχτή ομάδα καρφιτσώματος</translation>
+        </message>
+        <message>
+            <source>LNG_00634</source>
+            <translation>Ξεκαρφίτσωμα ομάδας (σύμπτυξη από προεπιλογή)</translation>
+        </message>
+        <message>
+            <source>LNG_00625</source>
+            <translation>Κάντε κλικ για επέκταση της ομάδας</translation>
+        </message>
+    </context>
+    <context>
+        <name>TopBarViewsArea</name>
+    </context>
+    <context>
+        <name>CameraSearchWindow</name>
+        <message>
+            <source>LNG_00656</source>
+            <translation>Αναζήτηση κάμερας</translation>
+        </message>
+        <message>
+            <source>LNG_00657</source>
+            <translation>Αναζήτηση κατά όνομα κάμερας ή συσκευής εγγραφής...</translation>
+        </message>
+        <message>
+            <source>LNG_00658</source>
+            <translation>Δεν βρέθηκαν κάμερες που να ταιριάζουν</translation>
+        </message>
+        <message>
+            <source>LNG_00659</source>
+            <translation>Δεν έχει εκχωρηθεί σε καμία προβολή</translation>
+        </message>
+        <message>
+            <source>LNG_00069</source>
+            <translation>Αντιστοιχισμένη κάμερα %1 Κεφ. %2 στη θύρα προβολής %3</translation>
+        </message>
+        <message>
+            <source>LNG_00068</source>
+            <translation>Εκχώρηση σε ενεργή θύρα προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00663</source>
+            <translation>Ανατέθηκε σε προβολές:</translation>
+        </message>
+        <message>
+            <source>LNG_00469</source>
+            <translation>Αναπαραγωγή</translation>
+        </message>
+        <message>
+            <source>LNG_00664</source>
+            <translation>Εκχώρηση σε επιλεγμένη θύρα προβολής</translation>
+        </message>
+        <message>
+            <source>LNG_00665</source>
+            <translation>Επισήμανση στη διάταξη</translation>
+        </message>
+    </context>
+    <context>
+        <name>CameraRenameWindow</name>
+        <message>
+            <source>LNG_00004</source>
+            <translation>ΟΧΙ</translation>
+        </message>
+        <message>
+            <source>LNG_00065</source>
+            <translation>Αλλαγή ονόματος κάμερας</translation>
+        </message>
+        <message>
+            <source>LNG_00064</source>
+            <translation>Κανάλι: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00063</source>
+            <translation>Αρχικό όνομα: %1</translation>
+        </message>
+        <message>
+            <source>LNG_00062</source>
+            <translation>Κανένας</translation>
+        </message>
+        <message>
+            <source>LNG_00061</source>
+            <translation>Εισαγάγετε νέο όνομα κάμερας...</translation>
+        </message>
+        <message>
+            <source>LNG_00060</source>
+            <translation>Επαναφορά</translation>
+        </message>
+        <message>
+            <source>LNG_00059</source>
+            <translation>Ματαίωση</translation>
+        </message>
+        <message>
+            <source>LNG_00676</source>
+            <translation>Επιβεβαιώνω</translation>
+        </message>
+        <message>
+            <source>LNG_00677</source>
+            <translation>Ματαίωση</translation>
+        </message>
+    </context>
+    <context>
+        <name>NvrStatusManager</name>
+        <message>
+            <source>LNG_00516</source>
+            <translation>Προσομοίωση NVR</translation>
+        </message>
+        <message>
+            <source>LNG_00515</source>
+            <translation>Δίσκος 1</translation>
+        </message>
+        <message>
+            <source>LNG_00514</source>
+            <translation>Κρίσιμο σφάλμα/αποτυχία δίσκου (Προομοίωση)</translation>
+        </message>
+        <message>
+            <source>LNG_00513</source>
+            <translation>Χωρίς σύνδεση ή σφάλμα σύνδεσης (Προομοίωση)</translation>
+        </message>
+        <message>
+            <source>LNG_00512</source>
+            <translation>Δεν υπάρχει σφάλμα σύνδεσης ή σύνδεσης</translation>
+        </message>
+        <message>
+            <source>LNG_00511</source>
+            <translation>Σφάλμα κατά την ανάγνωση της κατάστασης NVR (SDK)</translation>
+        </message>
+        <message>
+            <source>LNG_00510</source>
+            <translation>Υψηλό φορτίο CPU (&gt;85%)</translation>
+        </message>
+        <message>
+            <source>LNG_00509</source>
+            <translation>Σφάλμα υλικού συσκευής</translation>
+        </message>
+        <message>
+            <source>LNG_00508</source>
+            <translation>Δίσκος %1</translation>
+        </message>
+        <message>
+            <source>LNG_00507</source>
+            <translation>Κρίσιμο σφάλμα/αποτυχία δίσκου</translation>
+        </message>
+        <message>
+            <source>LNG_00506</source>
+            <translation>Δίσκος χωρίς μορφοποίηση</translation>
+        </message>
+        <message>
+            <source>LNG_00505</source>
+            <translation>Ο δίσκος είναι γεμάτος (απενεργοποίηση αντικατάστασης)</translation>
+        </message>
+    </context>
+</TS>

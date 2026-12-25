@@ -5,11 +5,17 @@ extern "C" {
 #include <libavutil/time.h>
 }
 
+#include <atomic>
+#include <QMutex>
 #include <QVideoSurfaceFormat>
 #include <QAudioOutput>
 
 #include "qmlavthread.h"
 #include "qmlavresampler.h"
+
+extern "C" {
+#include <libavutil/hwcontext.h>
+}
 
 struct AVCodecContext;
 
@@ -70,6 +76,11 @@ public:
     int packetQueueLength() const { return m_threadTask.argsQueue()->length(); }
     int frameQueueLength() const { return m_counters.frameQueueLength; }
 
+    void setKeyFramesOnly(bool enabled) { m_keyFramesOnly.store(enabled, std::memory_order_relaxed); }
+    void setFastDecode(bool enabled) { m_fastDecode.store(enabled, std::memory_order_relaxed); }
+    void setSkipNonRef(bool enabled) { m_skipNonRef.store(enabled, std::memory_order_relaxed); }
+    void requestResumeSync() { m_needResumeSync.store(true, std::memory_order_release); }
+
     auto &counters() { return m_counters; }
     const auto &counters() const { return m_counters; }
 
@@ -80,12 +91,18 @@ protected:
     QmlAVLoopController worker(const AVPacketPtr &avPacket);
 
     virtual bool initVideoDecoder([[maybe_unused]] const QmlAVOptions &avOptions) { return true; }
+    virtual bool onHwOpenFailed() { return false; }
+    virtual bool tryFallbackToSoftware([[maybe_unused]] bool invalidateDevice) { return false; }
+    virtual bool isHwDecoderConfigured() const { return false; }
+    virtual void noteDecodeError() {}
     virtual const std::shared_ptr<QmlAVFrame> makeFrame([[maybe_unused]] const AVFramePtr &avFrame,
                                                         [[maybe_unused]] const std::shared_ptr<QmlAVMediaContextHolder> &context) const {
         // NOTE: Cannot be pure virtual!
         // A stub method called on an early (static) binding when the destructor is executed.
         return {};
     }
+
+    bool reopenSoftwareCodec();
 
 protected:
     AVCodecContext *m_avCodecCtx;
@@ -97,11 +114,17 @@ private:
     QmlAVMediaContextHolder *m_context;
 
     const AVStream *m_avStream;
+    const AVCodec *m_avCodec = nullptr;
 
     QmlAVThreadTask<decltype(&QmlAVDecoder::worker)> m_threadTask;
     QmlAVThreadLiveController<QmlAVLoopController> m_thread;
 
     Counters m_counters;
+    std::atomic<bool> m_keyFramesOnly{false};
+    std::atomic<bool> m_fastDecode{false};
+    std::atomic<bool> m_skipNonRef{false};
+    std::atomic<bool> m_needResumeSync{false};
+    int m_resumeDroppedPackets = 0;
 };
 
 class QmlAVVideoDecoder final : public QmlAVDecoder
@@ -111,14 +134,35 @@ public:
     ~QmlAVVideoDecoder() override;
 
     std::shared_ptr<QmlAVHWOutput> hwOutput() const { return m_hwOutput; }
+    bool isHwActive() const { return m_hwActive.load(std::memory_order_relaxed); }
+    QString hwDecoderName() const;
+    QString codecDisplayName() const;
+    double estimatedVramMB() const { return m_estimatedVramKB.load(std::memory_order_relaxed) / 1024.0; }
+
+    static bool decodedWithin(bool hardware, int64_t ms);
 
 protected:
     bool initVideoDecoder(const QmlAVOptions &avOptions) override;
+    bool onHwOpenFailed() override;
+    bool tryFallbackToSoftware(bool invalidateDevice) override;
+    bool isHwDecoderConfigured() const override { return m_holdsHwSlot || m_hwDeviceType != AV_HWDEVICE_TYPE_NONE; }
+    void noteDecodeError() override;
     static AVPixelFormat negotiatePixelFormatCb(struct AVCodecContext *avCodecCtx, const AVPixelFormat *avCodecPixelFormats);
     const std::shared_ptr<QmlAVFrame> makeFrame(const AVFramePtr &avFrame, const std::shared_ptr<QmlAVMediaContextHolder> &context) const override;
 
 private:
+    void releaseHwResources(bool invalidateDevice);
+
     std::shared_ptr<QmlAVHWOutput> m_hwOutput;
+    AVHWDeviceType m_hwDeviceType = AV_HWDEVICE_TYPE_NONE;
+    bool m_holdsHwSlot = false;
+    mutable std::atomic<bool> m_hwActive{false};
+    mutable std::atomic<bool> m_deliveredHwFrame{false};
+    mutable std::atomic<int> m_consecutiveHwErrors{0};
+    mutable std::atomic<int> m_estimatedVramKB{0};
+    mutable QString m_hwDecoderName;
+    mutable QString m_codecDisplayName;
+    mutable QMutex m_metaMutex;
 };
 
 class QmlAVAudioDecoder final : public QmlAVDecoder
