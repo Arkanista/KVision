@@ -263,7 +263,48 @@ bool createBackup(const QString &configPath,
 
 QByteArray sanitizeConfigFile(const QString &filePath, QString *outError)
 {
-    QSettings src(filePath, QSettings::IniFormat);
+    QTemporaryDir tmpDir;
+    if (!tmpDir.isValid()) {
+        if (outError) {
+            *outError = QStringLiteral("Could not create temporary sanitized directory.");
+        }
+        return QByteArray();
+    }
+
+    QFile inFile(filePath);
+    if (!inFile.open(QIODevice::ReadOnly)) {
+        if (outError) {
+            *outError = QStringLiteral("Failed to open configuration file for reading.");
+        }
+        return QByteArray();
+    }
+    QByteArray raw = inFile.readAll();
+    inFile.close();
+    if (raw.startsWith("\xEF\xBB\xBF")) {
+        raw.remove(0, 3);
+    }
+    if (raw.trimmed().isEmpty()) {
+        if (outError) {
+            *outError = QStringLiteral("Configuration file is empty.");
+        }
+        return QByteArray();
+    }
+
+    const QString stagedSrcPath = tmpDir.filePath(QStringLiteral("source.conf"));
+    {
+        QFile stagedFile(stagedSrcPath);
+        if (!stagedFile.open(QIODevice::WriteOnly | QIODevice::Truncate)
+            || stagedFile.write(raw) != raw.size()) {
+            if (outError) {
+                *outError = QStringLiteral("Failed to stage configuration file for sanitization.");
+            }
+            return QByteArray();
+        }
+        stagedFile.flush();
+        stagedFile.close();
+    }
+
+    QSettings src(stagedSrcPath, QSettings::IniFormat);
     src.sync();
     if (src.status() != QSettings::NoError) {
         if (outError) {
@@ -279,13 +320,6 @@ QByteArray sanitizeConfigFile(const QString &filePath, QString *outError)
         return QByteArray();
     }
 
-    QTemporaryDir tmpDir;
-    if (!tmpDir.isValid()) {
-        if (outError) {
-            *outError = QStringLiteral("Could not create temporary sanitized directory.");
-        }
-        return QByteArray();
-    }
     const QString tmpPath = tmpDir.filePath(QStringLiteral("sanitized.conf"));
 
     {

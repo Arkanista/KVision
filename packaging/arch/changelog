@@ -5,6 +5,8 @@
   * Fixed WebUI backup restore/import NVR preservation, HTTPS-only POST /api/config/import, update/release URL validation, TLS rollback, PowerShell 5.1 (.NET 4.8) DER PKCS#1 TLS key export, password redaction edge cases, and IP ACL parsing
   * Widened and localized the WebUI Audit Log modal (no-wrap on Time/Type/IP/User/Action, LNG_01069-LNG_01074, e.iso || e.isoTime)
   * Fixed Eco/Ultra-Eco/Auto-GPU reactive camera thresholds and 1x1 exclusion, QmlAVDecoder stream type flags and keyFramesOnly resume sync, WindowVisibilityWatcher guards, cross-process diagnostic logging sync, clean quit unification, and Layout Groups "Collapsed by default" label (LNG_00623)
+  * Fixed cross-platform .conf import in WebUI and GUI (closed QTemporaryDir staging, UTF-8 BOM stripping, read-only source safety, 8 MB upload limit, QSettings::sync() AccessError retries, and bidirectional Linux/Windows path sanitization for downloadTempPath and RemoteControl certPath/keyPath)
+  * Fixed Windows Inno Setup installer version detection from CMakeLists.txt (VER_MAJ/VER_MIN/VER_PAT + VersionInfoVersion)
 
 3.3.2
   * Added WebUI configuration backup manager discovering systemd service backups (`backups/*.conf|*.ini`) and `.bak` files, with local create/restore, mandatory pre-restore safety backup, double confirmation, and HTTPS-only sanitized (redacted passwords) or full download

@@ -187,3 +187,31 @@ TEST(ConfigBackup, RedactsAtSignInUrlPasswordAndCommaInIniPassword)
     EXPECT_FALSE(text.contains(QStringLiteral("ss123")));
     EXPECT_TRUE(text.contains(QStringLiteral("rtsp://admin:***REDACTED***@192.168.1.50/stream")));
 }
+
+TEST(ConfigBackup, SanitizesReadOnlyAndBomPrefixedConfigFile)
+{
+    QTemporaryDir tmp;
+    ASSERT_TRUE(tmp.isValid());
+
+    const QString cfgPath = tmp.filePath(QStringLiteral("readonly_bom.conf"));
+    QFile f(cfgPath);
+    ASSERT_TRUE(f.open(QIODevice::WriteOnly));
+    f.write("\xEF\xBB\xBF[General]\n"
+            "language=en\n"
+            "[RemoteControl]\n"
+            "password=BomSecretPass\n");
+    f.close();
+    ASSERT_TRUE(QFile::setPermissions(cfgPath, QFileDevice::ReadOwner | QFileDevice::ReadGroup | QFileDevice::ReadOther));
+
+    QString err;
+    const QByteArray sanitized = ConfigBackup::sanitizeConfigFile(cfgPath, &err);
+    ASSERT_FALSE(sanitized.isEmpty()) << err.toStdString();
+
+    const QString text = QString::fromUtf8(sanitized);
+    EXPECT_TRUE(text.contains(QStringLiteral("language=en")));
+    EXPECT_FALSE(text.contains(QStringLiteral("BomSecretPass")));
+    EXPECT_FALSE(QFileInfo::exists(cfgPath + QStringLiteral(".lock")));
+
+    // Restore write permission so QTemporaryDir cleanup always succeeds cleanly on Windows
+    QFile::setPermissions(cfgPath, QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+}

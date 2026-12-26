@@ -28,7 +28,6 @@
 #include <QSysInfo>
 #include <QTcpSocket>
 #include <QTemporaryDir>
-#include <QTemporaryFile>
 #include <QTimer>
 #include <QUrlQuery>
 #include <algorithm>
@@ -47,7 +46,7 @@
 namespace {
 const char kRealm[] = "KVision";
 const int kMaxRequestBytes = 16 * 1024;
-const int kMaxConfigUploadBytes = 2 * 1024 * 1024;
+const int kMaxConfigUploadBytes = 8 * 1024 * 1024;
 const int kMaxConnections = 32;
 const int kRequestTimeoutMs = 30000;
 const int kSnapshotCaptureTimeoutMs = 12000;
@@ -2031,16 +2030,35 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
             respond(socket, 400, "application/json", "{\"ok\":false,\"error\":\"empty\"}");
             return;
         }
-        QTemporaryFile tmp(QDir::tempPath() + QStringLiteral("/kvision-remote-import-XXXXXX.conf"));
-        if (!tmp.open() || tmp.write(request.body) != request.body.size()) {
+        QByteArray body = request.body;
+        if (body.startsWith("\xEF\xBB\xBF")) {
+            body.remove(0, 3);
+        }
+        QTemporaryDir importTmpDir;
+        if (!importTmpDir.isValid()) {
+            qWarning() << "[RemoteControl] Failed to create temporary directory for config import:" << importTmpDir.errorString();
             respond(socket, 500, "application/json", "{\"ok\":false,\"error\":\"io\"}");
             return;
         }
-        tmp.flush();
+        const QString tmpPath = importTmpDir.filePath(QStringLiteral("import.conf"));
         {
-            QSettings check(tmp.fileName(), QSettings::IniFormat);
+            QFile tmpFile(tmpPath);
+            if (!tmpFile.open(QIODevice::WriteOnly | QIODevice::Truncate)
+                || tmpFile.write(body) != body.size()) {
+                qWarning() << "[RemoteControl] Failed to write staged config import file:" << tmpPath;
+                respond(socket, 500, "application/json", "{\"ok\":false,\"error\":\"io\"}");
+                return;
+            }
+            tmpFile.flush();
+            tmpFile.close();
+        }
+        {
+            QSettings check(tmpPath, QSettings::IniFormat);
             check.sync();
             if (check.status() != QSettings::NoError || check.allKeys().isEmpty()) {
+                qWarning() << "[RemoteControl] Rejected imported config:"
+                           << "status=" << check.status()
+                           << "keys=" << check.allKeys().size();
                 respond(socket, 400, "application/json", "{\"ok\":false,\"error\":\"invalid_config\"}");
                 return;
             }
@@ -2057,7 +2075,7 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
         }
         const bool restartAfter = (request.headers.value("x-kvision-restart") == "1");
         m_configImportOk = false;
-        emit configImportRequested(tmp.fileName(), restartAfter);
+        emit configImportRequested(tmpPath, restartAfter);
         logAudit(QStringLiteral("action"), QStringLiteral("config_import"), peer, authUser,
                  QStringLiteral("config-import"),
                  QStringLiteral("pre_backup=%1 ok=%2 restart=%3")
@@ -2065,7 +2083,7 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
                           m_configImportOk ? QStringLiteral("true") : QStringLiteral("false"),
                           restartAfter ? QStringLiteral("true") : QStringLiteral("false")));
         if (!m_configImportOk) {
-            respond(socket, 500, "application/json", "{\"ok\":false}");
+            respond(socket, 500, "application/json", "{\"ok\":false,\"error\":\"import_failed\"}");
             return;
         }
         QJsonObject obj;

@@ -11,6 +11,8 @@
 #include <QLocale>
 #include <QFileDialog>
 #include <QStandardPaths>
+#include <QTemporaryDir>
+#include <QThread>
 #include <QDesktopServices>
 #include <QApplication>
 #include <QGuiApplication>
@@ -973,6 +975,56 @@ bool Context::exportSettings(const QString &targetFilePath)
     return (dst.status() == QSettings::NoError) && QFileInfo::exists(dstPath);
 }
 
+namespace {
+
+bool stageReadableIniCopy(const QString &sourcePath,
+                          QTemporaryDir &tmpDir,
+                          QString *outStagedPath,
+                          QString *outError = nullptr)
+{
+    if (!tmpDir.isValid()) {
+        if (outError) {
+            *outError = QStringLiteral("Could not create temporary staging directory.");
+        }
+        return false;
+    }
+    QFile inFile(sourcePath);
+    if (!inFile.open(QIODevice::ReadOnly)) {
+        if (outError) {
+            *outError = QStringLiteral("Could not open source file for reading: %1").arg(inFile.errorString());
+        }
+        return false;
+    }
+    QByteArray raw = inFile.readAll();
+    inFile.close();
+    if (raw.startsWith("\xEF\xBB\xBF")) {
+        raw.remove(0, 3);
+    }
+    if (raw.trimmed().isEmpty()) {
+        if (outError) {
+            *outError = QStringLiteral("Source configuration file is empty.");
+        }
+        return false;
+    }
+    const QString stagedPath = tmpDir.filePath(QStringLiteral("source.conf"));
+    QFile outFile(stagedPath);
+    if (!outFile.open(QIODevice::WriteOnly | QIODevice::Truncate)
+        || outFile.write(raw) != raw.size()) {
+        if (outError) {
+            *outError = QStringLiteral("Could not write staged configuration copy: %1").arg(outFile.errorString());
+        }
+        return false;
+    }
+    outFile.flush();
+    outFile.close();
+    if (outStagedPath) {
+        *outStagedPath = stagedPath;
+    }
+    return true;
+}
+
+} // namespace
+
 QVariantMap Context::peekImportConfigPaths(const QString &sourceFilePath) const
 {
     QVariantMap result;
@@ -982,10 +1034,20 @@ QVariantMap Context::peekImportConfigPaths(const QString &sourceFilePath) const
     if (srcPath.isEmpty() || !QFileInfo::exists(srcPath))
         return result;
 
-    QSettings src(srcPath, QSettings::IniFormat);
-    src.sync();
-    if (src.status() != QSettings::NoError || src.allKeys().isEmpty())
+    QTemporaryDir tmpDir;
+    QString stagedPath, stageErr;
+    if (!stageReadableIniCopy(srcPath, tmpDir, &stagedPath, &stageErr)) {
+        qWarning() << "[Context] peekImportConfigPaths staging failed:" << srcPath << stageErr;
         return result;
+    }
+
+    QSettings src(stagedPath, QSettings::IniFormat);
+    src.sync();
+    if (src.status() != QSettings::NoError || src.allKeys().isEmpty()) {
+        qWarning() << "[Context] peekImportConfigPaths parse failed:"
+                   << srcPath << "status=" << src.status() << "keys=" << src.allKeys().size();
+        return result;
+    }
 
     const QString rawSnapshot = src.value(QStringLiteral("snapshotPath")).toString().trimmed();
     const QString rawVideo = src.value(QStringLiteral("videoPath")).toString().trimmed();
@@ -1009,17 +1071,46 @@ bool Context::importSettings(const QString &sourceFilePath,
                              const QString &overrideVideoPath)
 {
     QString srcPath = urlToLocalFile(sourceFilePath);
-    if (srcPath.isEmpty() || !QFileInfo::exists(srcPath))
+    if (srcPath.isEmpty() || !QFileInfo::exists(srcPath)) {
+        qWarning() << "[Context] importSettings source missing:" << srcPath;
         return false;
+    }
 
-    QSettings src(srcPath, QSettings::IniFormat);
-    src.sync();
-    if (src.status() != QSettings::NoError)
+    QTemporaryDir tmpDir;
+    QString stagedPath, stageErr;
+    if (!stageReadableIniCopy(srcPath, tmpDir, &stagedPath, &stageErr)) {
+        qWarning() << "[Context] importSettings staging failed:" << srcPath << stageErr;
         return false;
+    }
 
-    const QStringList keys = src.allKeys();
-    if (keys.isEmpty())
-        return false;
+    QList<QPair<QString, QVariant>> entries;
+    QString rawSnapshotPath;
+    QString rawVideoPath;
+    QString rawDownloadTempPath;
+    QString rawCertPath;
+    QString rawKeyPath;
+    {
+        QSettings src(stagedPath, QSettings::IniFormat);
+        src.sync();
+        if (src.status() != QSettings::NoError) {
+            qWarning() << "[Context] importSettings parse failed:" << srcPath << "status=" << src.status();
+            return false;
+        }
+        const QStringList keys = src.allKeys();
+        if (keys.isEmpty()) {
+            qWarning() << "[Context] importSettings source has no keys:" << srcPath;
+            return false;
+        }
+        rawSnapshotPath = src.value(QStringLiteral("snapshotPath")).toString();
+        rawVideoPath = src.value(QStringLiteral("videoPath")).toString();
+        rawDownloadTempPath = src.value(QStringLiteral("downloadTempPath")).toString().trimmed();
+        rawCertPath = src.value(QStringLiteral("RemoteControl/certPath")).toString().trimmed();
+        rawKeyPath = src.value(QStringLiteral("RemoteControl/keyPath")).toString().trimmed();
+        entries.reserve(keys.size());
+        for (const QString &key : keys) {
+            entries.append(qMakePair(key, src.value(key)));
+        }
+    }
 
     QString dstPath = m_config ? m_config->fileName() : QSettings().fileName();
     QFileInfo dstInfo(dstPath);
@@ -1050,27 +1141,67 @@ bool Context::importSettings(const QString &sourceFilePath,
     };
 
     const QString finalSnapshotPath = resolveFinalPath(
-        overrideSnapshotPath, src.value(QStringLiteral("snapshotPath")).toString(), defaultPicturesPath());
+        overrideSnapshotPath, rawSnapshotPath, defaultPicturesPath());
     const QString finalVideoPath = resolveFinalPath(
-        overrideVideoPath, src.value(QStringLiteral("videoPath")).toString(), defaultMoviesPath());
+        overrideVideoPath, rawVideoPath, defaultMoviesPath());
 
-    QSettings dst(dstPath, QSettings::IniFormat);
-    for (const QString &key : keys) {
-        // Preserve the currently open optionsWindow (legacy SidebarWindow QSettings category) geometry/visibility
-        if (key.startsWith(QStringLiteral("SidebarWindow/"))) {
-            continue;
+    const bool clearDownloadTempPath = !rawDownloadTempPath.isEmpty()
+        && !isUsableDirectoryPath(rawDownloadTempPath);
+    const bool certInvalid = !rawCertPath.isEmpty()
+        && (!isValidPlatformPath(urlToLocalFile(rawCertPath))
+            || !QFileInfo::exists(urlToLocalFile(rawCertPath)));
+    const bool keyInvalid = !rawKeyPath.isEmpty()
+        && (!isValidPlatformPath(urlToLocalFile(rawKeyPath))
+            || !QFileInfo::exists(urlToLocalFile(rawKeyPath)));
+    const bool clearRemoteCertPair = certInvalid || keyInvalid;
+
+    auto lastStatus = QSettings::NoError;
+    const int maxAttempts = 5;
+    for (int attempt = 1; attempt <= maxAttempts; ++attempt) {
+        QSettings dst(dstPath, QSettings::IniFormat);
+        for (const auto &entry : entries) {
+            const QString &key = entry.first;
+            // Preserve the currently open optionsWindow (legacy SidebarWindow QSettings category) geometry/visibility
+            if (key.startsWith(QStringLiteral("SidebarWindow/"))) {
+                continue;
+            }
+            if (key == QLatin1String("snapshotPath") || key == QLatin1String("videoPath")) {
+                continue;
+            }
+            if (clearDownloadTempPath
+                && (key == QLatin1String("downloadTempPath") || key == QLatin1String("downloadTempMode"))) {
+                continue;
+            }
+            if (clearRemoteCertPair
+                && (key == QLatin1String("RemoteControl/certPath") || key == QLatin1String("RemoteControl/keyPath"))) {
+                continue;
+            }
+            dst.setValue(key, entry.second);
         }
-        if (key == QStringLiteral("snapshotPath") || key == QStringLiteral("videoPath")) {
-            continue;
+        dst.setValue(QStringLiteral("snapshotPath"), finalSnapshotPath);
+        dst.setValue(QStringLiteral("videoPath"), finalVideoPath);
+        if (clearDownloadTempPath) {
+            dst.setValue(QStringLiteral("downloadTempPath"), QString());
+            dst.setValue(QStringLiteral("downloadTempMode"), QStringLiteral("default"));
         }
-        dst.setValue(key, src.value(key));
+        if (clearRemoteCertPair) {
+            dst.setValue(QStringLiteral("RemoteControl/certPath"), QString());
+            dst.setValue(QStringLiteral("RemoteControl/keyPath"), QString());
+        }
+        dst.sync();
+        lastStatus = dst.status();
+        if (lastStatus == QSettings::NoError || lastStatus != QSettings::AccessError) {
+            break;
+        }
+        qWarning() << "[Context] importSettings dst.sync() AccessError on attempt" << attempt
+                   << "of" << maxAttempts << "for" << dstPath << "- retrying...";
+        QThread::msleep(static_cast<unsigned long>(50 * attempt));
     }
-    dst.setValue(QStringLiteral("snapshotPath"), finalSnapshotPath);
-    dst.setValue(QStringLiteral("videoPath"), finalVideoPath);
-    dst.sync();
 
-    if (dst.status() != QSettings::NoError)
+    if (lastStatus != QSettings::NoError) {
+        qWarning() << "[Context] importSettings failed to write" << dstPath << "status=" << lastStatus;
         return false;
+    }
 
     scheduleConfigFileChanged(dstPath);
 

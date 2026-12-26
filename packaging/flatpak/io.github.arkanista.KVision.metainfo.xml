@@ -99,6 +99,8 @@
           <li>Fixed WebUI backup restore/import NVR preservation, HTTPS-only config import, PowerShell 5.1 TLS key generation on Windows, password redaction edge cases, and IP ACL parsing</li>
           <li>Widened and localized the WebUI Audit Log table without wrapping Time/Type/IP/User/Action columns</li>
           <li>Fixed Eco/Ultra-Eco/Auto-GPU thresholds, QmlAVDecoder stream type flags and keyFramesOnly resume sync, WindowVisibilityWatcher guards, and Layout Groups Collapsed by default label</li>
+          <li>Fixed cross-platform .conf import in WebUI and GUI (closed QTemporaryDir staging, UTF-8 BOM stripping, read-only safety, QSettings::sync() retries, and bidirectional Linux/Windows path sanitization)</li>
+          <li>Fixed Windows Inno Setup installer version detection from CMakeLists.txt</li>
         </ul>
       </description>
     </release>
