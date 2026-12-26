@@ -999,6 +999,30 @@ QString Context::readLocalFile(const QString &filePath) const
     return QString::fromUtf8(file.readAll());
 }
 
+void Context::setDiagnosticLoggingCallback(std::function<void(bool)> cb)
+{
+    m_diagLogCallback = std::move(cb);
+}
+
+void Context::setDiagnosticLoggingEnabled(bool enabled)
+{
+    if (m_diagLogCallback) {
+        m_diagLogCallback(enabled);
+    }
+}
+
+QVariantMap Context::diagnosticLogInfo() const
+{
+    const QString cfgPath = m_config ? m_config->fileName() : QSettings().fileName();
+    const QString logPath = QDir(QFileInfo(cfgPath).absolutePath()).filePath(QStringLiteral("log/kvision_diagnostic.log"));
+    const QFileInfo fi(logPath);
+    return QVariantMap{
+        { QStringLiteral("exists"), fi.exists() && fi.isFile() },
+        { QStringLiteral("path"), logPath },
+        { QStringLiteral("sizeBytes"), static_cast<qint64>(fi.exists() && fi.isFile() ? fi.size() : 0) }
+    };
+}
+
 #ifdef __linux__
 #include <malloc.h>
 

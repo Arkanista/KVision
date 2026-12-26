@@ -681,6 +681,111 @@
   .chk-row.disabled input[type="checkbox"] {
     cursor: not-allowed;
   }
+
+  /* Collapsible fieldsets */
+  fieldset.collapsible > legend {
+    cursor: pointer;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  fieldset.collapsible > legend:hover { color: #5efce8; }
+  fieldset.collapsible > legend .chev {
+    display: inline-block;
+    font-size: 10px;
+    transition: transform 0.14s;
+    color: var(--muted);
+  }
+  fieldset.collapsible.collapsed { padding-bottom: 10px; }
+  fieldset.collapsible.collapsed > legend .chev { transform: rotate(-90deg); }
+  fieldset.collapsible.collapsed > .fs-body { display: none; }
+
+  /* Hide badges toggle inside grid preview */
+  .grid-canvas.hide-badges .badges-top,
+  .grid-canvas.hide-badges .cam-badge { display: none; }
+  .grid-ctl-select {
+    min-height: 28px;
+    padding: 2px 6px;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--ctrl);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .grid-ctl-select:focus { outline: none; border-color: var(--accent); }
+
+  /* Generic dialog modals (NVR, Audit, Backups, Restore) */
+  .dialog-modal {
+    width: min(860px, 96vw);
+    height: auto;
+    max-height: 90vh;
+  }
+  .dialog-modal.narrow { width: min(520px, 94vw); }
+  .dialog-body {
+    padding: 14px 16px;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #0a0e12;
+  }
+  .banner {
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.4;
+    border: 1px solid var(--warn);
+    background: var(--warn-bg);
+    color: #fde68a;
+  }
+  .banner.danger {
+    border-color: var(--err);
+    background: var(--err-bg);
+    color: #fecaca;
+  }
+  .list-card {
+    background: #10161d;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .list-card.has-error { border-color: var(--err); }
+  .list-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .list-card-meta { font-size: 11px; color: var(--muted); }
+  .list-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .list-card-actions button { min-height: 28px; padding: 3px 9px; font-size: 11px; }
+  .err-list { margin: 0; padding-left: 16px; color: #fca5a5; font-size: 11px; }
+  .audit-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  .audit-table th, .audit-table td {
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid #1e293b;
+    vertical-align: top;
+  }
+  .audit-table th { color: var(--muted); font-weight: 700; position: sticky; top: 0; background: #0a0e12; }
+  .pill.err { color: var(--err); border-color: var(--err); background: var(--err-bg); }
+  .pill.ok { color: var(--ok); border-color: var(--ok); background: var(--ok-bg); }
+  .pill.warn { color: var(--warn); border-color: var(--warn); background: var(--warn-bg); }
+  button.danger { border-color: #991b1b; color: #fecaca; background: #3b1212; }
+  button.danger:hover:not(:disabled) { border-color: var(--err); background: #5a1a1a; color: #fff; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -702,126 +807,212 @@
       </div>
     </div>
     <div class="header-actions">
+      <button type="button" id="openNvrBtn">
+        <span data-l="nvrStatus">NVR Status</span>
+        <span class="pill" id="nvrHeaderPill" style="display:none;"></span>
+      </button>
+      <button type="button" id="openBackupsBtn" data-l="backups">Backups</button>
+      <button type="button" id="openAuditBtn" data-l="auditLog">Audit log</button>
       <button type="button" class="primary" id="openStatsBtn">System statistics</button>
+      <button type="button" id="toggleAllSectionsBtn" data-l="collapseAll">Collapse all</button>
     </div>
   </div>
 
-  <fieldset>
-    <legend><span data-l="layouts">Layouts</span> &bull; <span data-l="mainWindowLabel">Main window</span></legend>
-    <div class="section-head">
-      <div class="section-status">
-        <span class="dot" id="mainDot"></span>
-        <span class="active-name" id="mainActiveName">&hellip;</span>
-        <span class="aux-gpu-pill" id="mainGpuPill" style="display:none;"></span>
+  <fieldset class="collapsible" data-section="main">
+    <legend><span class="chev">&#9662;</span><span data-l="layouts">Layouts</span> &bull; <span data-l="mainWindowLabel">Main window</span></legend>
+    <div class="fs-body">
+      <div class="section-head">
+        <div class="section-status">
+          <span class="dot" id="mainDot"></span>
+          <span class="active-name" id="mainActiveName">&hellip;</span>
+          <span class="aux-gpu-pill" id="mainGpuPill" style="display:none;"></span>
+        </div>
+        <div class="section-actions">
+          <button type="button" id="identifyMonitorsBtn" data-l="identifyMonitors">Identify monitors</button>
+          <button type="button" id="openAuxBtn">+ <span data-l="openAuxWindow">Open auxiliary window</span></button>
+          <button type="button" id="mainFsBtn" aria-pressed="false" data-l="fullScreen">Fullscreen</button>
+          <button type="button" class="primary" id="mainGridBtn" data-l="gridPreview">Live grid preview</button>
+        </div>
       </div>
-      <div class="section-actions">
-        <button type="button" id="mainFsBtn" aria-pressed="false" data-l="fullScreen">Fullscreen</button>
-        <button type="button" class="primary" id="mainGridBtn" data-l="gridPreview">Live grid preview</button>
-      </div>
+      <div class="row aux-layouts" id="layouts"></div>
     </div>
-    <div class="row aux-layouts" id="layouts"></div>
   </fieldset>
 
   <div id="auxSections"></div>
 
-  <fieldset>
-    <legend data-l="streams">Global stream</legend>
-    <div class="row stack-mobile" id="streams"></div>
-    <div class="divider"></div>
-    <div class="stepper-row" style="margin-bottom:8px;">
-      <div class="stepper-label">
-        <span data-l="globalDecodingLabel">Video Decoding (GPU / CPU)</span>
-      </div>
-      <div class="dec-seg" id="globalDecodingSeg"></div>
-    </div>
-    <div class="stepper-row" style="margin-bottom:8px;">
-      <div class="stepper-label">
-        <span data-l="perfProfileLabel">Performance profile (weak hardware)</span>
-      </div>
-      <div class="dec-seg" id="perfProfileSeg"></div>
-    </div>
-    <div class="stepper-row" id="ecoFpsRow" style="margin-bottom:8px; display:none;">
-      <div class="stepper-label">
-        <span data-l="ecoMaxFpsLabel">Grid FPS limit (Eco)</span>
-      </div>
-      <div class="dec-seg" id="ecoFpsSeg"></div>
-    </div>
-    <div class="stepper-row">
-      <div class="stepper-label">
-        <span data-l="maxGpuSlots">Max concurrent GPU slots</span>
-        <span class="pill" id="gpuSlotsLivePill">0/8</span>
-      </div>
-      <div class="stepper">
-        <button type="button" id="slotsMinusBtn">&minus;</button>
-        <input type="number" id="slotsInput" min="1" max="64" value="8">
-        <button type="button" id="slotsPlusBtn">+</button>
-      </div>
-    </div>
-    <label class="chk-row" style="margin-top:8px;">
-      <input type="checkbox" id="allowGpuAuxChk">
-      <span data-l="allowGpuInAux">Allow GPU decoding in auxiliary windows</span>
-    </label>
-  </fieldset>
-
-  <fieldset>
-    <legend data-l="layoutDecodingSection">Video decoding per layout</legend>
-    <div class="dec-item dec-item-all" id="allLayoutsDecodingRow"></div>
-    <div class="dec-list" id="layoutDecodingList"></div>
-  </fieldset>
-
-  <fieldset>
-    <legend data-l="displaySection">Display &amp; Viewport Overlays</legend>
-    <div class="chk-grid" id="displayToggles"></div>
-  </fieldset>
-
-  <fieldset>
-    <legend data-l="contextMenuSection">Right-click context menu</legend>
-    <div id="cmMasterRow"></div>
-    <div class="divider"></div>
-    <div class="chk-grid" id="cmItems"></div>
-  </fieldset>
-
-  <fieldset>
-    <legend data-l="configSection">Configuration (Import / Export)</legend>
-    <div class="row stack-mobile">
-      <button type="button" class="primary" id="exportConfigBtn" data-l="exportConfig">Export configuration</button>
-    </div>
-    <div class="divider"></div>
-    <div class="file-row">
-      <div class="file-picker">
-        <input type="file" id="importFileInput" class="file-input-hidden" accept=".conf,.ini">
-        <label for="importFileInput" class="file-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-          <span data-l="chooseFile">Choose file...</span>
+  <fieldset class="collapsible" data-section="windows">
+    <legend><span class="chev">&#9662;</span><span data-l="windowsSection">Windows &amp; Placement</span></legend>
+    <div class="fs-body">
+      <div class="chk-grid">
+        <label class="chk-row">
+          <input type="checkbox" id="rememberWindowPlacementChk">
+          <span data-l="rememberWindowPlacement">Remember window positions across restarts</span>
         </label>
-        <div class="file-name" id="importFileName" data-l="noFileSelected">No file selected</div>
+        <label class="chk-row">
+          <input type="checkbox" id="rememberAuxLayoutsChk">
+          <span data-l="rememberAuxiliaryLayouts">Remember loaded view in auxiliary windows</span>
+        </label>
       </div>
-      <button type="button" class="warn" id="importConfigBtn" disabled data-l="importConfig">Import configuration</button>
+      <div class="row" style="margin-top:10px;">
+        <button type="button" class="warn" id="resetPlacementsBtn" data-l="resetWindowPlacements">Reset window positions to default</button>
+        <span class="status-line" id="placementsMsg" style="margin-top:0;"></span>
+      </div>
     </div>
-    <label class="unlock-row" style="margin-top:8px; margin-bottom:0;">
-      <input type="checkbox" id="restartAfterImport" checked>
-      <span data-l="restartAfterImport">Restart KVision automatically after import</span>
-    </label>
-    <div class="status-line" id="configMsg"></div>
   </fieldset>
 
-  <fieldset>
-    <legend data-l="program">Program &amp; Updates</legend>
-    <div class="row stack-mobile" id="program"></div>
-    <div class="status-line" id="updateStatusLine"></div>
-
-    <div class="divider"></div>
-    <label class="unlock-row">
-      <input type="checkbox" id="unlockChannel">
-      <span data-l="unlockChannel">Unlock custom update channel</span>
-    </label>
-    <div class="row">
-      <input type="text" id="channelInput" disabled placeholder="Arkanista/KVision" spellcheck="false" autocomplete="off">
-      <button type="button" class="primary" id="saveChannelBtn" disabled data-l="save">Save</button>
-      <button type="button" id="resetChannelBtn" disabled data-l="resetDefault">Default</button>
+  <fieldset class="collapsible" data-section="streams">
+    <legend><span class="chev">&#9662;</span><span data-l="streams">Global stream</span></legend>
+    <div class="fs-body">
+      <div class="row stack-mobile" id="streams"></div>
+      <div class="divider"></div>
+      <div class="stepper-row" style="margin-bottom:8px;">
+        <div class="stepper-label">
+          <span data-l="globalDecodingLabel">Video Decoding (GPU / CPU)</span>
+        </div>
+        <div class="dec-seg" id="globalDecodingSeg"></div>
+      </div>
+      <div class="stepper-row" style="margin-bottom:8px;">
+        <div class="stepper-label">
+          <span data-l="perfProfileLabel">Performance profile (weak hardware)</span>
+        </div>
+        <div class="dec-seg" id="perfProfileSeg"></div>
+      </div>
+      <div class="stepper-row" id="ecoFpsRow" style="margin-bottom:8px; display:none;">
+        <div class="stepper-label">
+          <span data-l="ecoMaxFpsLabel">Grid FPS limit (Eco)</span>
+        </div>
+        <div class="dec-seg" id="ecoFpsSeg"></div>
+      </div>
+      <div class="stepper-row">
+        <div class="stepper-label">
+          <span data-l="maxGpuSlots">Max concurrent GPU slots</span>
+          <span class="pill" id="gpuSlotsLivePill">0/8</span>
+        </div>
+        <div class="stepper">
+          <button type="button" id="slotsMinusBtn">&minus;</button>
+          <input type="number" id="slotsInput" min="1" max="64" value="8">
+          <button type="button" id="slotsPlusBtn">+</button>
+        </div>
+      </div>
+      <label class="chk-row" style="margin-top:8px;">
+        <input type="checkbox" id="allowGpuAuxChk">
+        <span data-l="allowGpuInAux">Allow GPU decoding in auxiliary windows</span>
+      </label>
     </div>
-    <p class="hint" data-l="channelHint">Default: Arkanista/KVision. Accepts owner/repo or a full https:// URL to version.json.</p>
-    <div class="status-line" id="channelMsg"></div>
+  </fieldset>
+
+  <fieldset class="collapsible" data-section="layoutDecoding">
+    <legend><span class="chev">&#9662;</span><span data-l="layoutDecodingSection">Video decoding per layout</span></legend>
+    <div class="fs-body">
+      <div class="dec-item dec-item-all" id="allLayoutsDecodingRow"></div>
+      <div class="dec-list" id="layoutDecodingList"></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="collapsible" data-section="display">
+    <legend><span class="chev">&#9662;</span><span data-l="displaySection">Display &amp; Viewport Overlays</span></legend>
+    <div class="fs-body">
+      <div class="chk-grid" id="displayToggles"></div>
+      <div class="divider"></div>
+      <div class="stepper-row">
+        <div class="stepper-label">
+          <span data-l="viewportBadgeFontSize">Viewport badge font size</span>
+        </div>
+        <div class="stepper">
+          <button type="button" id="badgeFontMinusBtn">&minus;</button>
+          <input type="number" id="badgeFontInput" min="1" max="72" value="8">
+          <button type="button" id="badgeFontPlusBtn">+</button>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="collapsible" data-section="contextMenu">
+    <legend><span class="chev">&#9662;</span><span data-l="contextMenuSection">Right-click context menu</span></legend>
+    <div class="fs-body">
+      <div id="cmMasterRow"></div>
+      <div class="divider"></div>
+      <div class="chk-grid" id="cmItems"></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="collapsible" data-section="diagnostics">
+    <legend><span class="chev">&#9662;</span><span data-l="diagnosticsSection">Diagnostics &amp; Logs</span></legend>
+    <div class="fs-body">
+      <div class="stepper-row" style="margin-bottom:8px;">
+        <div class="stepper-label">
+          <span data-l="nvrStatus">NVR Status</span>
+          <span class="pill" id="nvrSummaryPill">--</span>
+        </div>
+        <div class="section-actions">
+          <button type="button" id="diagNvrCheckBtn" data-l="nvrCheckNow">Check now</button>
+          <button type="button" class="primary" id="diagOpenNvrBtn" data-l="nvrStatus">NVR Status</button>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="stepper-row" style="margin-bottom:8px;">
+        <label class="chk-row" style="padding:0;">
+          <input type="checkbox" id="diagLogsChk">
+          <span data-l="enableDiagLogs">Enable diagnostic logs</span>
+        </label>
+        <div class="section-actions">
+          <span class="pill" id="diagLogSizePill">--</span>
+          <button type="button" id="downloadDiagLogBtn" data-l="downloadDiagLog">Download diagnostic log</button>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <button type="button" id="diagOpenAuditBtn" data-l="auditLog">Audit log</button>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="collapsible" data-section="config">
+    <legend><span class="chev">&#9662;</span><span data-l="configSection">Configuration (Import / Export)</span></legend>
+    <div class="fs-body">
+      <div class="row stack-mobile">
+        <button type="button" class="primary" id="exportConfigBtn" data-l="exportConfig">Export configuration</button>
+        <button type="button" id="openBackupsBtn2" data-l="manageBackups">Manage backups</button>
+      </div>
+      <div class="divider"></div>
+      <div class="file-row">
+        <div class="file-picker">
+          <input type="file" id="importFileInput" class="file-input-hidden" accept=".conf,.ini">
+          <label for="importFileInput" class="file-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span data-l="chooseFile">Choose file...</span>
+          </label>
+          <div class="file-name" id="importFileName" data-l="noFileSelected">No file selected</div>
+        </div>
+        <button type="button" class="warn" id="importConfigBtn" disabled data-l="importConfig">Import configuration</button>
+      </div>
+      <label class="unlock-row" style="margin-top:8px; margin-bottom:0;">
+        <input type="checkbox" id="restartAfterImport" checked>
+        <span data-l="restartAfterImport">Restart KVision automatically after import</span>
+      </label>
+      <div class="status-line" id="configMsg"></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="collapsible" data-section="program">
+    <legend><span class="chev">&#9662;</span><span data-l="program">Program &amp; Updates</span></legend>
+    <div class="fs-body">
+      <div class="row stack-mobile" id="program"></div>
+      <div class="status-line" id="updateStatusLine"></div>
+
+      <div class="divider"></div>
+      <label class="unlock-row">
+        <input type="checkbox" id="unlockChannel">
+        <span data-l="unlockChannel">Unlock custom update channel</span>
+      </label>
+      <div class="row">
+        <input type="text" id="channelInput" disabled placeholder="Arkanista/KVision" spellcheck="false" autocomplete="off">
+        <button type="button" class="primary" id="saveChannelBtn" disabled data-l="save">Save</button>
+        <button type="button" id="resetChannelBtn" disabled data-l="resetDefault">Default</button>
+      </div>
+      <p class="hint" data-l="channelHint">Default: Arkanista/KVision. Accepts owner/repo or a full https:// URL to version.json.</p>
+      <div class="status-line" id="channelMsg"></div>
+    </div>
   </fieldset>
 </main>
 
@@ -838,6 +1029,22 @@
         <span class="pill" id="gridVramPill"></span>
       </div>
       <div class="modal-actions">
+        <select id="gridSizeSelect" class="grid-ctl-select" title="Grid size">
+          <option value="1">1&times;1</option>
+          <option value="2">2&times;2</option>
+          <option value="3">3&times;3</option>
+          <option value="4">4&times;4</option>
+          <option value="5">5&times;5</option>
+          <option value="6">6&times;6</option>
+          <option value="7">7&times;7</option>
+          <option value="8">8&times;8</option>
+          <option value="9">9&times;9</option>
+        </select>
+        <div class="dec-seg" id="gridAspectSeg">
+          <button type="button" id="gridAspect169Btn" data-ar="16:9">16:9</button>
+          <button type="button" id="gridAspect43Btn" data-ar="4:3">4:3</button>
+        </div>
+        <button type="button" id="toggleBadgesBtn" aria-pressed="false" data-l="hideBadges">Hide badges</button>
         <span class="pill info-tip" id="gridNoticeTip" title="Live video is intentionally omitted to save CPU, GPU, and network resources.">i</span>
         <span class="pill" id="captureTimePill" style="display:none;"></span>
         <button type="button" class="primary" id="captureFramesBtn" data-l="captureFrames">Capture frames to view</button>
@@ -847,6 +1054,89 @@
     </div>
     <div class="grid-stage" id="gridStage">
       <div class="grid-canvas" id="gridCanvas"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="nvrModal" role="dialog" aria-modal="true">
+  <div class="modal dialog-modal">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span data-l="nvrStatus">NVR Status</span>
+        <span class="pill" id="nvrModalStatePill" style="display:none;"></span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="primary" id="nvrCheckNowBtn" data-l="nvrCheckNow">Check now</button>
+        <button type="button" id="closeNvrBtn" data-l="close">Close</button>
+      </div>
+    </div>
+    <div class="dialog-body" id="nvrBody"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="auditModal" role="dialog" aria-modal="true">
+  <div class="modal dialog-modal">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span data-l="auditLog">Audit log</span>
+        <span class="pill" id="auditRetentionPill"></span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="refreshAuditBtn" data-l="refresh">Refresh</button>
+        <button type="button" id="closeAuditBtn" data-l="close">Close</button>
+      </div>
+    </div>
+    <div class="dialog-body">
+      <div class="row" style="justify-content:space-between;">
+        <div class="dec-seg" id="auditCatSeg"></div>
+        <input type="text" id="auditSearchInput" placeholder="Search..." style="max-width:260px;">
+      </div>
+      <div id="auditTableWrap" style="overflow:auto; max-height:60vh;"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="backupsModal" role="dialog" aria-modal="true">
+  <div class="modal dialog-modal">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span data-l="backups">Backups</span>
+        <span class="pill mono" id="backupsDirPill" style="max-width:340px; overflow:hidden; text-overflow:ellipsis;"></span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="primary" id="createBackupBtn" data-l="createBackupNow">Create backup now</button>
+        <button type="button" id="refreshBackupsBtn" data-l="refresh">Refresh</button>
+        <button type="button" id="closeBackupsBtn" data-l="close">Close</button>
+      </div>
+    </div>
+    <div class="dialog-body">
+      <div class="banner" id="backupPasswordBanner" data-l="backupPasswordNotice">Security notice: Configuration backups contain stored NVR, camera, and WebUI passwords.</div>
+      <div class="banner danger" id="backupHttpBanner" style="display:none;" data-l="backupHttpsOnly">Downloads are disabled in plain HTTP mode. Enable HTTPS to download backup files.</div>
+      <div class="status-line" id="backupsMsg" style="margin-top:0;"></div>
+      <div id="backupsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="restoreConfirmModal" role="dialog" aria-modal="true">
+  <div class="modal dialog-modal narrow">
+    <div class="modal-header">
+      <div class="modal-title" data-l="restoreDialogTitle">Restore configuration backup</div>
+      <button type="button" id="closeRestoreConfirmBtn" data-l="close">Close</button>
+    </div>
+    <div class="dialog-body">
+      <div class="banner" id="restoreStep1Banner"></div>
+      <div class="banner danger" id="restoreStep2Banner" style="display:none;"></div>
+      <div class="pill mono" id="restoreTargetFilePill" style="align-self:flex-start;"></div>
+      <label class="unlock-row" id="restoreRestartRow" style="margin:4px 0 0;">
+        <input type="checkbox" id="restoreRestartChk" checked>
+        <span data-l="restartAfterRestore">Restart KVision automatically after restore</span>
+      </label>
+      <div class="row" style="justify-content:flex-end; margin-top:6px;">
+        <button type="button" id="restoreCancelBtn" data-l="cancel">Cancel</button>
+        <button type="button" class="warn" id="restoreStep1NextBtn" data-l="restoreContinue">Continue to final confirmation</button>
+        <button type="button" class="danger" id="restoreStep2ConfirmBtn" style="display:none;" data-l="restoreFinalConfirm">Yes, restore backup now</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1241,7 +1531,10 @@ function render(s) {
 
   const key = JSON.stringify({
     stationName: s.stationName,
-    layouts: s.layouts, aux: s.auxiliaryWindows, mainGpu: s.mainGpuActive,
+    layouts: s.layouts, aux: s.auxiliaryWindows, auxLimit: s.auxiliaryLimit,
+    rwp: s.rememberWindowPlacement, ral: s.rememberAuxiliaryLayouts,
+    diagOn: s.enableDiagnosticLogs, diagLog: s.diagnosticLog, nvr: s.nvr,
+    mainGpu: s.mainGpuActive,
     cur: s.currentLayout, stream: s.streamMode, videoDecodingMode: s.videoDecodingMode,
     performanceProfile: s.performanceProfile,
     ecoMaxFps: s.ecoMaxFps,
@@ -1255,6 +1548,61 @@ function render(s) {
     if (labels[n.dataset.l]) n.textContent = labels[n.dataset.l];
   });
   if (labels.gridNoVideoNotice) el("gridNoticeTip").title = labels.gridNoVideoNotice;
+  if (labels.searchPlaceholder) el("auditSearchInput").placeholder = labels.searchPlaceholder;
+  updateCollapseToggleLabel();
+  updateHideBadgesButton();
+
+  // Windows & placement controls
+  const auxList = Array.isArray(s.auxiliaryWindows) ? s.auxiliaryWindows : [];
+  const auxLim = Math.max(0, Math.min(3, Number(s.auxiliaryLimit ?? 1)));
+  el("openAuxBtn").disabled = auxList.length >= auxLim;
+  el("openAuxBtn").textContent = "+ " + (labels.openAuxWindow || "Open auxiliary window") + " (" + auxList.length + "/" + auxLim + ")";
+  el("rememberWindowPlacementChk").checked = !!s.rememberWindowPlacement;
+  el("rememberAuxLayoutsChk").checked = !!s.rememberAuxiliaryLayouts;
+
+  // NVR summary pills
+  const nvr = s.nvr || {};
+  const nvrErrCount = Number(nvr.errorCount || 0);
+  const nvrTotal = Number(nvr.totalCount || 0);
+  const nvrHdrPill = el("nvrHeaderPill");
+  const nvrSumPill = el("nvrSummaryPill");
+  if (nvr.hasErrors) {
+    nvrHdrPill.textContent = nvrErrCount + " !";
+    nvrHdrPill.className = "pill err";
+    nvrHdrPill.style.display = "inline-flex";
+    nvrSumPill.textContent = (labels.nvrErrorBadge || "ERROR") + " (" + nvrErrCount + ")";
+    nvrSumPill.className = "pill err";
+  } else if (nvrTotal > 0) {
+    nvrHdrPill.textContent = "OK";
+    nvrHdrPill.className = "pill ok";
+    nvrHdrPill.style.display = "inline-flex";
+    nvrSumPill.textContent = (labels.nvrOkBadge || "OK") + " (" + nvrTotal + ")";
+    nvrSumPill.className = "pill ok";
+  } else {
+    nvrHdrPill.style.display = "none";
+    nvrSumPill.textContent = "--";
+    nvrSumPill.className = "pill";
+  }
+
+  // Diagnostic logs controls
+  el("diagLogsChk").checked = !!s.enableDiagnosticLogs;
+  const dlog = s.diagnosticLog || {};
+  if (dlog.exists) {
+    el("diagLogSizePill").textContent = fmtBytes(dlog.sizeBytes || 0);
+    el("downloadDiagLogBtn").disabled = false;
+  } else {
+    el("diagLogSizePill").textContent = labels.noLogFile || "No log file yet";
+    el("downloadDiagLogBtn").disabled = true;
+  }
+
+  // Viewport badge font size stepper
+  const bf = Math.max(1, Math.min(72, Number((s.view && s.view.viewportBadgeFontSize) || 8)));
+  currentBadgeFontSize = bf;
+  if (document.activeElement !== el("badgeFontInput")) {
+    el("badgeFontInput").value = bf;
+  }
+  el("badgeFontMinusBtn").disabled = bf <= 1;
+  el("badgeFontPlusBtn").disabled = bf >= 72;
   const statsClean = stripIconPrefix(labels.systemStats, "System statistics");
   el("openStatsBtn").textContent = statsClean;
   el("statsTitle").textContent = statsClean;
@@ -1402,14 +1750,24 @@ function render(s) {
     return item;
   }));
 
-  const auxList = Array.isArray(s.auxiliaryWindows) ? s.auxiliaryWindows : [];
   el("auxSections").replaceChildren(...auxList.map(w => {
     const fs = document.createElement("fieldset");
-    fs.className = "aux-fieldset";
+    fs.className = "aux-fieldset collapsible";
+    const secKey = "aux_" + w.auxId;
+    fs.dataset.section = secKey;
+    if (collapsedSections[secKey]) fs.classList.add("collapsed");
 
     const leg = document.createElement("legend");
-    leg.textContent = (labels.auxWindowLabel || "Auxiliary window #%1").replace("%1", String(w.auxId));
+    const chev = document.createElement("span"); chev.className = "chev"; chev.innerHTML = "&#9662;";
+    const legTxt = document.createElement("span");
+    legTxt.textContent = (labels.auxWindowLabel || "Auxiliary window #%1").replace("%1", String(w.auxId));
+    leg.appendChild(chev);
+    leg.appendChild(legTxt);
+    leg.addEventListener("click", () => toggleSection(fs, secKey));
     fs.appendChild(leg);
+
+    const body = document.createElement("div");
+    body.className = "fs-body";
 
     const head = document.createElement("div");
     head.className = "section-head";
@@ -1450,16 +1808,21 @@ function render(s) {
     const gridBtn = mkBtn(labels.gridPreview || "Live grid preview", null, () => openGridModal(w.auxId), "primary");
     gridBtn.disabled = w.layoutIndex < 0;
     actions.appendChild(gridBtn);
+    actions.appendChild(mkBtn(labels.closeWindow || "Close window", null, () => {
+      const msg = (labels.closeAuxConfirm || "Close auxiliary window #%1?").replace("%1", String(w.auxId));
+      if (confirm(msg)) send("aux-close", w.auxId);
+    }, "warn"));
     head.appendChild(actions);
 
-    fs.appendChild(head);
+    body.appendChild(head);
 
     const row = document.createElement("div");
     row.className = "row aux-layouts";
     row.replaceChildren(...(s.layouts || []).map(l =>
       mkBtn(l.name, l.index === w.layoutIndex, () => send("aux-layout", w.auxId + ":" + l.index), "aux-layout-btn", l.badgeColor || "#00f5d4")
     ));
-    fs.appendChild(row);
+    body.appendChild(row);
+    fs.appendChild(body);
     return fs;
   }));
 
@@ -1779,10 +2142,503 @@ el("closeStatsBtn").addEventListener("click", closeStatsModal);
 el("statsModal").addEventListener("click", e => { if (e.target === el("statsModal")) closeStatsModal(); });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
+    if (el("restoreConfirmModal").classList.contains("open")) { closeRestoreConfirm(); return; }
+    if (el("backupsModal").classList.contains("open")) closeBackupsModal();
+    if (el("auditModal").classList.contains("open")) closeAuditModal();
+    if (el("nvrModal").classList.contains("open")) closeNvrModal();
     if (el("gridModal").classList.contains("open")) closeGridModal();
     if (el("statsModal").classList.contains("open")) closeStatsModal();
   }
 });
+
+/* Utility helpers for bytes & collapsible sections */
+let currentBadgeFontSize = 8;
+let hideGridBadges = false;
+try { hideGridBadges = localStorage.getItem("kvision_remote_hide_badges") === "1"; } catch (_) {}
+let collapsedSections = {};
+try { collapsedSections = JSON.parse(localStorage.getItem("kvision_remote_collapsed") || "{}") || {}; } catch (_) { collapsedSections = {}; }
+
+function saveCollapsedSections() {
+  try { localStorage.setItem("kvision_remote_collapsed", JSON.stringify(collapsedSections)); } catch (_) {}
+}
+function toggleSection(fs, key) {
+  const next = !fs.classList.contains("collapsed");
+  fs.classList.toggle("collapsed", next);
+  if (key) {
+    if (next) collapsedSections[key] = true;
+    else delete collapsedSections[key];
+    saveCollapsedSections();
+  }
+  updateCollapseToggleLabel();
+}
+function updateCollapseToggleLabel() {
+  const all = Array.from(document.querySelectorAll("fieldset.collapsible"));
+  const anyExpanded = all.some(f => !f.classList.contains("collapsed"));
+  const btn = el("toggleAllSectionsBtn");
+  if (!btn) return;
+  btn.textContent = anyExpanded ? (labels.collapseAll || "Collapse all") : (labels.expandAll || "Expand all");
+}
+document.querySelectorAll("fieldset.collapsible").forEach(fs => {
+  const key = fs.dataset.section;
+  if (key && collapsedSections[key]) fs.classList.add("collapsed");
+  const leg = fs.querySelector(":scope > legend");
+  if (leg) leg.addEventListener("click", () => toggleSection(fs, key));
+});
+el("toggleAllSectionsBtn").addEventListener("click", () => {
+  const all = Array.from(document.querySelectorAll("fieldset.collapsible"));
+  const anyExpanded = all.some(f => !f.classList.contains("collapsed"));
+  all.forEach(fs => {
+    const key = fs.dataset.section;
+    fs.classList.toggle("collapsed", anyExpanded);
+    if (key) {
+      if (anyExpanded) collapsedSections[key] = true;
+      else delete collapsedSections[key];
+    }
+  });
+  saveCollapsedSections();
+  updateCollapseToggleLabel();
+});
+updateCollapseToggleLabel();
+
+function fmtBytes(b) {
+  const n = Number(b || 0);
+  if (n >= 1024 * 1024) return (n / (1024 * 1024)).toFixed(2) + " MB";
+  if (n >= 1024) return (n / 1024).toFixed(1) + " KB";
+  return n + " B";
+}
+
+function updateHideBadgesButton() {
+  const btn = el("toggleBadgesBtn");
+  if (!btn) return;
+  btn.setAttribute("aria-pressed", hideGridBadges);
+  btn.textContent = hideGridBadges ? (labels.showBadges || "Show badges") : (labels.hideBadges || "Hide badges");
+  el("gridCanvas").classList.toggle("hide-badges", hideGridBadges);
+}
+el("toggleBadgesBtn").addEventListener("click", () => {
+  hideGridBadges = !hideGridBadges;
+  try { localStorage.setItem("kvision_remote_hide_badges", hideGridBadges ? "1" : "0"); } catch (_) {}
+  updateHideBadgesButton();
+});
+updateHideBadgesButton();
+
+/* Grid size & aspect ratio controls inside #gridModal */
+el("gridSizeSelect").addEventListener("change", () => {
+  const sz = parseInt(el("gridSizeSelect").value, 10);
+  if (isNaN(sz) || sz < 1 || sz > 9) return;
+  if (activeGridWindowId > 0) send("aux-grid-size", activeGridWindowId + ":" + sz);
+  else send("grid-size", sz);
+  setTimeout(refreshGrid, 250);
+});
+["gridAspect169Btn", "gridAspect43Btn"].forEach(id => {
+  el(id).addEventListener("click", () => {
+    const ar = el(id).dataset.ar;
+    if (activeGridWindowId > 0) send("aux-grid-aspect", activeGridWindowId + ":" + ar);
+    else send("grid-aspect", ar);
+    setTimeout(refreshGrid, 250);
+  });
+});
+
+/* Windows & Monitors controls */
+el("openAuxBtn").addEventListener("click", () => send("open-aux"));
+el("identifyMonitorsBtn").addEventListener("click", () => send("identify-monitors"));
+el("rememberWindowPlacementChk").addEventListener("change", () => {
+  send("remember-window-placement", el("rememberWindowPlacementChk").checked ? "on" : "off");
+});
+el("rememberAuxLayoutsChk").addEventListener("change", () => {
+  send("remember-auxiliary-layouts", el("rememberAuxLayoutsChk").checked ? "on" : "off");
+});
+el("resetPlacementsBtn").addEventListener("click", async () => {
+  if (!confirm(labels.resetPlacementsConfirm || "Reset window positions to default?")) return;
+  if (await send("reset-window-placements")) {
+    el("placementsMsg").textContent = labels.resetWindowPlacementsDone || "Window positions reset to default";
+    el("placementsMsg").className = "status-line ok";
+    setTimeout(() => { el("placementsMsg").textContent = ""; }, 3000);
+  }
+});
+
+/* Viewport badge font size stepper */
+function setBadgeFontSize(val) {
+  const n = Math.max(1, Math.min(72, parseInt(val, 10) || currentBadgeFontSize));
+  currentBadgeFontSize = n;
+  el("badgeFontInput").value = n;
+  el("badgeFontMinusBtn").disabled = n <= 1;
+  el("badgeFontPlusBtn").disabled = n >= 72;
+  send("viewport-badge-font-size", n);
+}
+el("badgeFontMinusBtn").addEventListener("click", () => setBadgeFontSize(currentBadgeFontSize - 1));
+el("badgeFontPlusBtn").addEventListener("click", () => setBadgeFontSize(currentBadgeFontSize + 1));
+el("badgeFontInput").addEventListener("change", () => setBadgeFontSize(el("badgeFontInput").value));
+
+/* Diagnostics & Logs controls */
+el("diagLogsChk").addEventListener("change", () => {
+  send("diagnostic-logs", el("diagLogsChk").checked ? "on" : "off");
+});
+el("diagNvrCheckBtn").addEventListener("click", () => send("nvr-check"));
+el("downloadDiagLogBtn").addEventListener("click", async () => {
+  try {
+    const r = await fetch(location.origin + "/api/diagnostic-log", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const blob = await r.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "kvision_diagnostic.log";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch (e) {
+    alert(labels.noLogFile || "No log file yet");
+  }
+});
+
+/* NVR Status Modal */
+let nvrPollTimer = null;
+async function refreshNvrStatus() {
+  try {
+    const r = await fetch(location.origin + "/api/nvr-status", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    const stPill = el("nvrModalStatePill");
+    if (d.isChecking) {
+      stPill.textContent = labels.nvrChecking || "Checking...";
+      stPill.className = "pill warn";
+      stPill.style.display = "inline-flex";
+      if (!nvrPollTimer) nvrPollTimer = setInterval(refreshNvrStatus, 1500);
+    } else {
+      stPill.style.display = "none";
+      if (nvrPollTimer) { clearInterval(nvrPollTimer); nvrPollTimer = null; }
+    }
+    const body = el("nvrBody");
+    const recs = Array.isArray(d.checkedRecorders) ? d.checkedRecorders : [];
+    if (recs.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "status-line";
+      empty.textContent = labels.noRecordersChecked || "No recorders checked yet.";
+      body.replaceChildren(empty);
+      return;
+    }
+    body.replaceChildren(...recs.map(rec => {
+      const card = document.createElement("div");
+      card.className = "list-card" + (rec.hasError ? " has-error" : "");
+      const head = document.createElement("div");
+      head.className = "list-card-head";
+      const left = document.createElement("div");
+      const title = document.createElement("div");
+      title.style.fontWeight = "700";
+      title.style.fontSize = "12px";
+      title.textContent = (rec.name || "NVR") + (rec.ip ? " (" + rec.ip + ")" : "");
+      const meta = document.createElement("div");
+      meta.className = "list-card-meta";
+      meta.textContent = rec.lastCheck || "";
+      left.appendChild(title);
+      left.appendChild(meta);
+      head.appendChild(left);
+
+      const right = document.createElement("div");
+      right.className = "list-card-actions";
+      right.appendChild(mkChk(labels.nvrMute || "Mute", !!rec.muted, on => {
+        send("nvr-mute", String(rec.name || "") + ":" + (on ? "on" : "off"));
+        setTimeout(refreshNvrStatus, 350);
+      }));
+      const badge = document.createElement("span");
+      badge.className = "pill " + (rec.hasError ? "err" : "ok");
+      badge.textContent = rec.hasError ? (labels.nvrErrorBadge || "ERROR") : (labels.nvrOkBadge || "OK");
+      right.appendChild(badge);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      if (rec.hasError && Array.isArray(rec.errors) && rec.errors.length > 0) {
+        const ul = document.createElement("ul");
+        ul.className = "err-list";
+        rec.errors.forEach(er => {
+          const li = document.createElement("li");
+          li.textContent = er.target ? (er.target + ": " + er.details) : String(er.details || er.type || "Error");
+          ul.appendChild(li);
+        });
+        card.appendChild(ul);
+      }
+      return card;
+    }));
+  } catch (e) {
+    setOffline(true);
+  }
+}
+function openNvrModal() {
+  el("nvrModal").classList.add("open");
+  refreshNvrStatus();
+}
+function closeNvrModal() {
+  el("nvrModal").classList.remove("open");
+  if (nvrPollTimer) { clearInterval(nvrPollTimer); nvrPollTimer = null; }
+}
+el("openNvrBtn").addEventListener("click", openNvrModal);
+el("diagOpenNvrBtn").addEventListener("click", openNvrModal);
+el("closeNvrBtn").addEventListener("click", closeNvrModal);
+el("nvrCheckNowBtn").addEventListener("click", () => {
+  send("nvr-check");
+  setTimeout(refreshNvrStatus, 250);
+});
+el("nvrModal").addEventListener("click", e => { if (e.target === el("nvrModal")) closeNvrModal(); });
+
+/* Audit Log Modal */
+let auditCategory = "all";
+let auditSearchTimer = null;
+function renderAuditCats() {
+  const cats = [
+    ["all", labels.auditAll || "All"],
+    ["auth", labels.auditLogins || "Logins"],
+    ["action", labels.auditActions || "Actions"],
+    ["blocked", labels.auditBlocked || "Blocked"],
+    ["system", labels.auditSystem || "System"]
+  ];
+  el("auditCatSeg").replaceChildren(...cats.map(([k, txt]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = txt;
+    if (auditCategory === k) b.className = "active-def";
+    b.setAttribute("aria-pressed", auditCategory === k);
+    b.onclick = () => { auditCategory = k; renderAuditCats(); refreshAuditLog(); };
+    return b;
+  }));
+}
+async function refreshAuditLog() {
+  try {
+    const q = encodeURIComponent(el("auditSearchInput").value.trim());
+    const r = await fetch(location.origin + "/api/audit-log?category=" + encodeURIComponent(auditCategory) + "&q=" + q + "&limit=200", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    el("auditRetentionPill").textContent = (labels.auditRetention || "Retention: %1 days").replace("%1", String(d.retentionDays || 30));
+    const entries = Array.isArray(d.entries) ? d.entries : [];
+    const wrap = el("auditTableWrap");
+    if (entries.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "status-line";
+      empty.textContent = labels.noAuditEntries || "No audit entries found.";
+      wrap.replaceChildren(empty);
+      return;
+    }
+    const tbl = document.createElement("table");
+    tbl.className = "audit-table";
+    const thead = document.createElement("thead");
+    const hr = document.createElement("tr");
+    ["Time", "Type", "IP", "User", "Action", "Detail"].forEach(h => {
+      const th = document.createElement("th"); th.textContent = h; hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    tbl.appendChild(thead);
+    const tbody = document.createElement("tbody");
+    entries.forEach(e => {
+      const tr = document.createElement("tr");
+      const tdTime = document.createElement("td"); tdTime.textContent = String(e.isoTime || "").replace("T", " ").replace("Z", "");
+      const tdType = document.createElement("td");
+      const pill = document.createElement("span");
+      const t = String(e.type || "");
+      pill.className = "pill" + (t.includes("fail") || t.includes("lock") || t.includes("block") ? " err" : (t === "login_ok" ? " ok" : ""));
+      pill.textContent = t;
+      tdType.appendChild(pill);
+      const tdIp = document.createElement("td"); tdIp.className = "mono"; tdIp.textContent = e.ip || "";
+      const tdUser = document.createElement("td"); tdUser.textContent = e.user || "";
+      const tdAct = document.createElement("td"); tdAct.textContent = e.action || "";
+      const tdDet = document.createElement("td"); tdDet.className = "mono"; tdDet.textContent = e.detail || "";
+      tr.append(tdTime, tdType, tdIp, tdUser, tdAct, tdDet);
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(tbody);
+    wrap.replaceChildren(tbl);
+  } catch (e) {
+    setOffline(true);
+  }
+}
+function openAuditModal() {
+  renderAuditCats();
+  el("auditModal").classList.add("open");
+  refreshAuditLog();
+}
+function closeAuditModal() { el("auditModal").classList.remove("open"); }
+el("openAuditBtn").addEventListener("click", openAuditModal);
+el("diagOpenAuditBtn").addEventListener("click", openAuditModal);
+el("refreshAuditBtn").addEventListener("click", refreshAuditLog);
+el("closeAuditBtn").addEventListener("click", closeAuditModal);
+el("auditSearchInput").addEventListener("input", () => {
+  if (auditSearchTimer) clearTimeout(auditSearchTimer);
+  auditSearchTimer = setTimeout(refreshAuditLog, 250);
+});
+el("auditModal").addEventListener("click", e => { if (e.target === el("auditModal")) closeAuditModal(); });
+
+/* Backups Modal & 2-step Restore Confirmation */
+let pendingRestoreName = "";
+let pendingRestoreStep = 1;
+
+function openRestoreConfirm(name) {
+  pendingRestoreName = name;
+  pendingRestoreStep = 1;
+  el("restoreTargetFilePill").textContent = name;
+  el("restoreStep1Banner").textContent = labels.restoreStep1Text || "Active settings will be backed up automatically before restoring this file. All current settings will be replaced.";
+  el("restoreStep1Banner").style.display = "block";
+  el("restoreStep2Banner").style.display = "none";
+  el("restoreRestartRow").style.display = "flex";
+  el("restoreRestartChk").checked = true;
+  el("restoreStep1NextBtn").style.display = "inline-flex";
+  el("restoreStep2ConfirmBtn").style.display = "none";
+  el("restoreConfirmModal").classList.add("open");
+}
+function closeRestoreConfirm() {
+  el("restoreConfirmModal").classList.remove("open");
+  pendingRestoreName = "";
+  pendingRestoreStep = 1;
+}
+el("closeRestoreConfirmBtn").addEventListener("click", closeRestoreConfirm);
+el("restoreCancelBtn").addEventListener("click", closeRestoreConfirm);
+el("restoreConfirmModal").addEventListener("click", e => { if (e.target === el("restoreConfirmModal")) closeRestoreConfirm(); });
+el("restoreStep1NextBtn").addEventListener("click", () => {
+  pendingRestoreStep = 2;
+  el("restoreStep1Banner").style.display = "none";
+  el("restoreStep2Banner").textContent = labels.restoreStep2Text || "Are you sure you know what you are doing? This will overwrite your active KVision configuration with:";
+  el("restoreStep2Banner").style.display = "block";
+  el("restoreStep1NextBtn").style.display = "none";
+  el("restoreStep2ConfirmBtn").style.display = "inline-flex";
+});
+el("restoreStep2ConfirmBtn").addEventListener("click", async () => {
+  const name = pendingRestoreName;
+  const restart = el("restoreRestartChk").checked;
+  if (!name) return;
+  closeRestoreConfirm();
+  const msg = el("backupsMsg");
+  try {
+    const r = await fetch(location.origin + "/api/backups/restore", {
+      method: "POST",
+      headers: { "X-KVision": "1", "Content-Type": "application/json" },
+      body: JSON.stringify({ name, restart })
+    });
+    const d = await r.json();
+    if (!r.ok || !d.ok) throw new Error(d.error || r.status);
+    msg.textContent = (labels.backupRestoredMsg || "Backup restored: %1 (safety backup: %2)")
+      .replace("%1", d.restored || name)
+      .replace("%2", d.preRestoreBackup || "");
+    msg.className = "status-line ok";
+    refreshBackups();
+    setTimeout(refresh, restart ? 3000 : 500);
+  } catch (e) {
+    msg.textContent = (labels.opFailed || "Operation failed") + ": " + e.message;
+    msg.className = "status-line err";
+  }
+});
+
+async function downloadBackup(name, mode) {
+  if (mode === "full") {
+    const warn = labels.downloadFullConfirm || "Warning: This file contains plaintext passwords, stream keys, and WebUI credentials. Download only over a trusted device and delete it when done. Continue?";
+    if (!confirm(warn)) return;
+  }
+  const msg = el("backupsMsg");
+  try {
+    const url = location.origin + "/api/backups/download?name=" + encodeURIComponent(name) + "&mode=" + encodeURIComponent(mode);
+    const r = await fetch(url, { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const blob = await r.blob();
+    const dlUrl = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = dlUrl;
+    const base = name.replace(/\.[^.]+$/, "");
+    a.download = mode === "full" ? name : (base + "_sanitized.conf");
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(dlUrl), 1000);
+  } catch (e) {
+    msg.textContent = (labels.opFailed || "Operation failed") + ": " + e.message;
+    msg.className = "status-line err";
+  }
+}
+
+async function refreshBackups() {
+  try {
+    const r = await fetch(location.origin + "/api/backups", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    el("backupsDirPill").textContent = d.backupDir || "";
+    el("backupsDirPill").title = d.backupDir || "";
+    const httpsOn = !!d.useHttps;
+    el("backupHttpBanner").style.display = httpsOn ? "none" : "block";
+    const files = Array.isArray(d.files) ? d.files : [];
+    const listEl = el("backupsList");
+    if (files.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "status-line";
+      empty.textContent = labels.noBackupsFound || "No backups found yet.";
+      listEl.replaceChildren(empty);
+      return;
+    }
+    listEl.replaceChildren(...files.map(f => {
+      const card = document.createElement("div");
+      card.className = "list-card";
+      const head = document.createElement("div");
+      head.className = "list-card-head";
+      const left = document.createElement("div");
+      const nameDiv = document.createElement("div");
+      nameDiv.className = "mono";
+      nameDiv.style.fontWeight = "700";
+      nameDiv.style.fontSize = "12px";
+      nameDiv.textContent = f.name;
+      const meta = document.createElement("div");
+      meta.className = "list-card-meta";
+      const dt = f.modifiedMs ? new Date(f.modifiedMs).toLocaleString() : "";
+      const srcPill = document.createElement("span");
+      srcPill.className = "pill";
+      srcPill.style.marginRight = "6px";
+      srcPill.textContent = f.source === "auto" ? (labels.backupSourceAuto || "Auto (.bak)") : (labels.backupSourceService || "Service backup");
+      meta.appendChild(srcPill);
+      meta.appendChild(document.createTextNode(dt + " \u2022 " + fmtBytes(f.sizeBytes || 0)));
+      left.appendChild(nameDiv);
+      left.appendChild(meta);
+      head.appendChild(left);
+
+      const actions = document.createElement("div");
+      actions.className = "list-card-actions";
+      const dlSan = mkBtn(labels.downloadSanitized || "Download (no passwords)", null, () => downloadBackup(f.name, "sanitized"), "primary");
+      dlSan.disabled = !httpsOn;
+      if (!httpsOn) dlSan.title = labels.backupHttpsOnly || "HTTPS required";
+      const dlFull = mkBtn(labels.downloadFull || "Download full (with passwords)", null, () => downloadBackup(f.name, "full"), "warn");
+      dlFull.disabled = !httpsOn;
+      if (!httpsOn) dlFull.title = labels.backupHttpsOnly || "HTTPS required";
+      const resBtn = mkBtn(labels.restoreBackup || "Restore", null, () => openRestoreConfirm(f.name), "danger");
+      actions.append(dlSan, dlFull, resBtn);
+      head.appendChild(actions);
+      card.appendChild(head);
+      return card;
+    }));
+  } catch (e) {
+    setOffline(true);
+  }
+}
+function openBackupsModal() {
+  el("backupsMsg").textContent = "";
+  el("backupsModal").classList.add("open");
+  refreshBackups();
+}
+function closeBackupsModal() { el("backupsModal").classList.remove("open"); }
+el("openBackupsBtn").addEventListener("click", openBackupsModal);
+el("openBackupsBtn2").addEventListener("click", openBackupsModal);
+el("refreshBackupsBtn").addEventListener("click", refreshBackups);
+el("closeBackupsBtn").addEventListener("click", closeBackupsModal);
+el("createBackupBtn").addEventListener("click", async () => {
+  const msg = el("backupsMsg");
+  try {
+    const r = await fetch(location.origin + "/api/backups/create", {
+      method: "POST",
+      headers: { "X-KVision": "1" }
+    });
+    const d = await r.json();
+    if (!r.ok || !d.ok) throw new Error(d.error || r.status);
+    msg.textContent = (labels.backupCreatedMsg || "Backup created: %1").replace("%1", d.file || "");
+    msg.className = "status-line ok";
+    refreshBackups();
+  } catch (e) {
+    msg.textContent = (labels.opFailed || "Operation failed") + ": " + e.message;
+    msg.className = "status-line err";
+  }
+});
+el("backupsModal").addEventListener("click", e => { if (e.target === el("backupsModal")) closeBackupsModal(); });
 
 function updateGridCanvasSize(g) {
   const stage = el("gridStage");
@@ -1850,6 +2706,15 @@ function renderGrid(g) {
   el("gridFlowPill").textContent = (labels.gridFlowing || "Flowing") + ": " + (sum.flowing || 0) + "/" + (sum.active || 0);
   el("gridGpuPill").textContent = "GPU: " + (sum.gpu || 0) + "  CPU: " + (sum.cpu || 0);
   el("gridVramPill").textContent = "~" + Number(sum.vramMB || 0).toFixed(1) + " MB VRAM";
+
+  if (document.activeElement !== el("gridSizeSelect") && cols === rows && cols >= 1 && cols <= 9) {
+    el("gridSizeSelect").value = String(cols);
+  }
+  const arStr = (Number(g.aspectWidth || 16) === 4 && Number(g.aspectHeight || 9) === 3) ? "4:3" : "16:9";
+  el("gridAspect169Btn").className = arStr === "16:9" ? "active-def" : "";
+  el("gridAspect43Btn").className = arStr === "4:3" ? "active-def" : "";
+  el("gridAspect169Btn").setAttribute("aria-pressed", arStr === "16:9");
+  el("gridAspect43Btn").setAttribute("aria-pressed", arStr === "4:3");
 
   updateGridCanvasSize(g);
   const canvas = el("gridCanvas");

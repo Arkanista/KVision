@@ -64,23 +64,44 @@ extern "C" {
 QFile *g_logFile = nullptr;
 QMutex g_logMutex;
 
+void setDiagnosticFileLogging(bool enabled) {
+    QMutexLocker locker(&g_logMutex);
+    if (!enabled) {
+        if (g_logFile) {
+            if (g_logFile->isOpen()) {
+                QTextStream out(g_logFile);
+                out << "=== KVision Log Stopped at " << QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss") << " ===\n";
+                out.flush();
+                g_logFile->close();
+            }
+            delete g_logFile;
+            g_logFile = nullptr;
+        }
+        return;
+    }
+    if (g_logFile) {
+        return;
+    }
+    const QString cfgPath = Context::config() ? Context::config()->fileName() : QSettings().fileName();
+    const QString logDir = QFileInfo(cfgPath).absolutePath() + QStringLiteral("/log");
+    QDir().mkpath(logDir);
+    const QString logFilePath = logDir + QStringLiteral("/kvision_diagnostic.log");
+    g_logFile = new QFile(logFilePath);
+    if (g_logFile->open(QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text)) {
+        QTextStream out(g_logFile);
+        out << "\n=== KVision Log Started at " << QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss") << " ===\n";
+        out.flush();
+    } else {
+        delete g_logFile;
+        g_logFile = nullptr;
+    }
+}
+
 void initFileLogging() {
+    Context::setDiagnosticLoggingCallback(setDiagnosticFileLogging);
     QSettings settings(Context::config() ? Context::config()->fileName() : QSettings().fileName(), QSettings::IniFormat);
     if (settings.value("enableDiagnosticLogs", false).toBool()) {
-        QString logDir = QFileInfo(settings.fileName()).absolutePath() + "/log";
-        QDir().mkpath(logDir);
-        QString logFilePath = logDir + "/kvision_diagnostic.log";
-        QMutexLocker locker(&g_logMutex);
-        if (!g_logFile) {
-            g_logFile = new QFile(logFilePath);
-            if (g_logFile->open(QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text)) {
-                QTextStream out(g_logFile);
-                out << "\n=== KVision Log Started at " << QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss") << " ===\n";
-            } else {
-                delete g_logFile;
-                g_logFile = nullptr;
-            }
-        }
+        setDiagnosticFileLogging(true);
     }
 }
 
@@ -113,16 +134,16 @@ void custom_ffmpeg_log_callback(void* ptr, int level, const char* fmt, va_list v
         return;
     }
 
-    if (g_logFile) {
+    {
         QMutexLocker locker(&g_logMutex);
-        if (g_logFile->isOpen()) {
+        if (g_logFile && g_logFile->isOpen()) {
             QTextStream out(g_logFile);
             out << QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss.zzz ") << "[FFmpeg] " << msg << "\n";
             out.flush();
+            return;
         }
-    } else {
-        fprintf(stderr, "[FFmpeg] %s\n", qPrintable(msg));
     }
+    fprintf(stderr, "[FFmpeg] %s\n", qPrintable(msg));
 }
 
 extern bool g_qmlav_enable_logs;
@@ -185,9 +206,9 @@ void customMessageHandler(QtMsgType type, const QMessageLogContext &context, con
         break;
     }
 
-    if (g_logFile) {
+    {
         QMutexLocker locker(&g_logMutex);
-        if (g_logFile->isOpen()) {
+        if (g_logFile && g_logFile->isOpen()) {
             QTextStream out(g_logFile);
             out << QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss.zzz ") << levelStr << ": " << msg << "\n";
             out.flush();

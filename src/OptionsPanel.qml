@@ -2767,6 +2767,7 @@ FocusScope {
                                 checked: generalSettings.enableDiagnosticLogs
                                 onToggled: {
                                     setPersistedSetting(generalSettings, "", "enableDiagnosticLogs", checked);
+                                    Context.setDiagnosticLoggingEnabled(checked);
                                     checked = Qt.binding(function() { return generalSettings.enableDiagnosticLogs; });
                                 }
                                 Layout.fillWidth: true
@@ -6026,6 +6027,10 @@ FocusScope {
                         case "ip_blocked": return "BLOCKED";
                         case "config_export": return "CONFIG EXP";
                         case "config_import": return "CONFIG IMP";
+                        case "backup_create": return "BACKUP NEW";
+                        case "backup_download": return "BACKUP DL";
+                        case "backup_restore": return "RESTORE";
+                        case "diagnostic_log": return "DIAG LOG";
                         case "grid_snapshots": return "SNAPSHOTS";
                         case "server_start": return "STARTED";
                         case "server_stop": return "STOPPED";
