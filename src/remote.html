@@ -160,13 +160,43 @@
     animation: pulse 1.6s ease-in-out infinite;
   }
   @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  #gridModal {
+    padding: 0;
+  }
+  #gridModal .modal {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
   .grid-stage {
     flex: 1 1 auto;
+    min-height: 0;
     padding: 10px;
     overflow: auto;
     display: grid;
     gap: 6px;
     background: #0a0e12;
+  }
+  .grid-stage.dense {
+    padding: 6px;
+    gap: 4px;
+  }
+  .grid-stage.dense .tile {
+    min-height: 60px;
+    padding: 3px 4px;
+  }
+  .grid-stage.dense .badge {
+    font-size: 8px;
+    padding: 1px 4px;
+  }
+  .grid-stage.dense .cam-badge {
+    font-size: 8px;
+    padding: 1px 4px;
   }
   .tile {
     position: relative;
@@ -1484,6 +1514,7 @@ function openGridModal(windowId) {
     ? (labels.mainWindowLabel || "Main window")
     : (labels.auxWindowLabel || "Auxiliary window #%1").replace("%1", String(nextWin));
   el("gridModal").classList.add("open");
+  document.body.style.overflow = "hidden";
   refreshGrid();
   if (!gridTimer) gridTimer = setInterval(refreshGrid, 2000);
 }
@@ -1498,6 +1529,7 @@ function clearCapturedFrames() {
 }
 function closeGridModal() {
   el("gridModal").classList.remove("open");
+  document.body.style.overflow = "";
   if (gridTimer) {
     clearInterval(gridTimer);
     gridTimer = null;
@@ -1753,8 +1785,11 @@ function renderGrid(g) {
   el("gridVramPill").textContent = "~" + Number(sum.vramMB || 0).toFixed(1) + " MB VRAM";
 
   const stage = el("gridStage");
+  const isDense = (cols >= 7 || rows >= 7);
+  stage.classList.toggle("dense", isDense);
+  const minRowPx = isDense ? 64 : 96;
   stage.style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
-  stage.style.gridTemplateRows = "repeat(" + rows + ", minmax(96px, 1fr))";
+  stage.style.gridTemplateRows = "repeat(" + rows + ", minmax(" + minRowPx + "px, 1fr))";
 
   const frag = document.createDocumentFragment();
   for (const c of (g.cells || [])) {
