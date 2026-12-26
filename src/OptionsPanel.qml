@@ -936,37 +936,6 @@ FocusScope {
                         horizontalAlignment: Text.AlignHCenter
                         Layout.fillWidth: true
                     }
-
-                    Text {
-                        text: qsTr("LNG_00319").arg(Qt.application.version)
-                        color: "#00f5d4"
-                        font {
-                            pixelSize: 12
-                            bold: true
-                        }
-                        horizontalAlignment: Text.AlignHCenter
-                        wrapMode: Text.Wrap
-                        Layout.fillWidth: true
-                    }
-
-                    Text {
-                        text: qsTr("LNG_00318")
-                        color: "#8898a6"
-                        font.pixelSize: 10
-                        horizontalAlignment: Text.AlignHCenter
-                        Layout.fillWidth: true
-                    }
-
-                    Text {
-                        text: qsTr("LNG_00317")
-                        color: "#ff7a00"
-                        font {
-                            pixelSize: 10
-                            bold: true
-                        }
-                        horizontalAlignment: Text.AlignHCenter
-                        Layout.fillWidth: true
-                    }
                 }
 
                 Rectangle {
@@ -1653,6 +1622,62 @@ FocusScope {
 
                         onClicked: tabsColumn.selectTab(8)
                     }
+
+                    // About Page Button
+                    Button {
+                        id: btnAbout
+                        Layout.fillWidth: true
+                        height: 40
+                        hoverEnabled: true
+
+                        background: Rectangle {
+                            color: tabsColumn.activeIndex === 11 ? "#1c242c" : (btnAbout.hovered ? "#141a21" : "transparent")
+                            radius: 6
+
+                            Rectangle {
+                                anchors.left: parent.left
+                                width: 3
+                                height: parent.height
+                                color: "#00f5d4"
+                                visible: tabsColumn.activeIndex === 11
+                            }
+                        }
+
+                        contentItem: RowLayout {
+                            anchors.fill: parent
+                            anchors.leftMargin: 12
+                            spacing: 12
+
+                            Image {
+                                Layout.preferredWidth: 14
+                                Layout.preferredHeight: 14
+                                sourceSize.width: 14
+                                sourceSize.height: 14
+                                fillMode: Image.PreserveAspectFit
+                                source: {
+                                    var c = tabsColumn.activeIndex === 11 ? "%2300f5d4" : (btnAbout.hovered ? "%23ffffff" : "%238898a6");
+                                    return "data:image/svg+xml;utf8," +
+                                           "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
+                                           "<circle cx='12' cy='12' r='9'/>" +
+                                           "<line x1='12' y1='11' x2='12' y2='16'/>" +
+                                           "<circle cx='12' cy='8' r='0.5' fill='" + c + "'/></svg>";
+                                }
+                            }
+
+                            Text {
+                                text: qsTr("LNG_01079")
+                                color: tabsColumn.activeIndex === 11 ? "#00f5d4" : (btnAbout.hovered ? "white" : "#8898a6")
+                                font {
+                                    pixelSize: 12
+                                    bold: tabsColumn.activeIndex === 11
+                                }
+                                Layout.fillWidth: true
+                                elide: Text.ElideRight
+                            }
+                        }
+
+                        onClicked: tabsColumn.selectTab(11)
+                    }
                 }
 
                 Item {
@@ -1734,16 +1759,6 @@ FocusScope {
                             Layout.fillWidth: true
                         }
                     }
-                }
-
-                // Footer version link
-                Text {
-                    text: "<a href=\"https://github.com/arkanista/kvision\" style=\"color: #8898a6; text-decoration: none;\">GitHub Project</a>"
-                    font.pixelSize: 11
-                    textFormat: Text.RichText
-                    horizontalAlignment: Text.AlignHCenter
-                    Layout.fillWidth: true
-                    onLinkActivated: Qt.openUrlExternally(link)
                 }
             }
         }
@@ -7306,6 +7321,607 @@ FocusScope {
                                 color: "#8a96a3"
                                 font.pixelSize: 10
                                 Layout.fillWidth: true
+                            }
+                        }
+                    }
+                }
+            }
+
+            // PAGE 11: About
+            ScrollView {
+                id: pageAboutScrollView
+                clip: true
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+
+                ScrollBar.vertical: StyledScrollBar {
+                    id: pageAboutScrollBar
+                    scrollView: pageAboutScrollView
+                }
+
+                ColumnLayout {
+                    id: pageAboutLayout
+                    x: 24
+                    width: pageAboutScrollView.width - 48
+                    spacing: 18
+
+                    property bool copiedKvisionCtl: false
+
+                    Timer {
+                        id: copyKvisionCtlTimer
+                        interval: 1500
+                        repeat: false
+                        onTriggered: pageAboutLayout.copiedKvisionCtl = false
+                    }
+
+                    Text {
+                        text: qsTr("LNG_01079")
+                        color: "#00f5d4"
+                        font {
+                            pixelSize: 16
+                            bold: true
+                        }
+                    }
+
+                    // Card 1: Identity & Version
+                    Rectangle {
+                        Layout.fillWidth: true
+                        color: "#141a21"
+                        border.color: "#2a3540"
+                        border.width: 1
+                        radius: 8
+                        implicitHeight: aboutIdentityCol.implicitHeight + 32
+
+                        ColumnLayout {
+                            id: aboutIdentityCol
+                            anchors.fill: parent
+                            anchors.margins: 16
+                            spacing: 12
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 16
+
+                                Image {
+                                    source: "qrc:/images/128.png"
+                                    Layout.preferredWidth: 64
+                                    Layout.preferredHeight: 64
+                                    fillMode: Image.PreserveAspectFit
+                                    smooth: true
+                                }
+
+                                ColumnLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 4
+
+                                    Text {
+                                        text: qsTr("LNG_00003")
+                                        color: "#ffffff"
+                                        font {
+                                            pixelSize: 18
+                                            bold: true
+                                        }
+                                        Layout.fillWidth: true
+                                    }
+
+                                    Text {
+                                        text: qsTr("LNG_00319").arg(Qt.application.version)
+                                        color: "#00f5d4"
+                                        font {
+                                            pixelSize: 13
+                                            bold: true
+                                        }
+                                        wrapMode: Text.Wrap
+                                        Layout.fillWidth: true
+                                    }
+
+                                    Text {
+                                        text: qsTr("LNG_01080")
+                                        color: "#8898a6"
+                                        font.pixelSize: 12
+                                        wrapMode: Text.WordWrap
+                                        Layout.fillWidth: true
+                                    }
+                                }
+                            }
+
+                            Rectangle {
+                                visible: rootOptionsPanel.hasNewVersion
+                                Layout.alignment: Qt.AlignLeft
+                                radius: 12
+                                color: aboutUpdateMouse.containsMouse ? "#219150" : "#1a3b2a"
+                                border.color: "#2ecc71"
+                                border.width: 1
+                                implicitWidth: aboutUpdateText.implicitWidth + 20
+                                implicitHeight: 26
+
+                                Text {
+                                    id: aboutUpdateText
+                                    anchors.centerIn: parent
+                                    text: qsTr("LNG_00309").arg(rootOptionsPanel.newVersionString)
+                                    color: aboutUpdateMouse.containsMouse ? "#ffffff" : "#55efc4"
+                                    font.pixelSize: 11
+                                    font.bold: true
+                                }
+
+                                MouseArea {
+                                    id: aboutUpdateMouse
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: Qt.openUrlExternally(rootOptionsPanel.newVersionUrl)
+                                }
+                            }
+                        }
+                    }
+
+                    // Card 2: Author, AI Creation & Original Author
+                    Rectangle {
+                        Layout.fillWidth: true
+                        color: "#141a21"
+                        border.color: "#2a3540"
+                        border.width: 1
+                        radius: 8
+                        implicitHeight: aboutCreditsCol.implicitHeight + 32
+
+                        ColumnLayout {
+                            id: aboutCreditsCol
+                            anchors.fill: parent
+                            anchors.margins: 16
+                            spacing: 10
+
+                            Text {
+                                text: qsTr("LNG_01081")
+                                color: "#00f5d4"
+                                font {
+                                    pixelSize: 13
+                                    bold: true
+                                }
+                                Layout.fillWidth: true
+                            }
+
+                            Text {
+                                text: qsTr("LNG_01082")
+                                color: "#ff7a00"
+                                font {
+                                    pixelSize: 13
+                                    bold: true
+                                }
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
+                            Text {
+                                text: qsTr("LNG_01083")
+                                color: "#e2e8f0"
+                                font.pixelSize: 12
+                                lineHeight: 1.35
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
+                            Rectangle {
+                                Layout.fillWidth: true
+                                Layout.topMargin: 2
+                                Layout.bottomMargin: 2
+                                height: 1
+                                color: "#2a3540"
+                            }
+
+                            Text {
+                                text: qsTr("LNG_01084")
+                                color: "#94a3b8"
+                                font.pixelSize: 12
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
+                            Text {
+                                text: "<a href=\"https://github.com/iEvgeny/cctv-viewer\" style=\"color: #8898a6; text-decoration: none;\">https://github.com/iEvgeny/cctv-viewer</a>"
+                                textFormat: Text.RichText
+                                font.pixelSize: 11
+                                Layout.fillWidth: true
+                                onLinkActivated: Qt.openUrlExternally(link)
+
+                                MouseArea {
+                                    anchors.fill: parent
+                                    acceptedButtons: Qt.NoButton
+                                    cursorShape: parent.hoveredLink !== "" ? Qt.PointingHandCursor : Qt.ArrowCursor
+                                }
+                            }
+                        }
+                    }
+
+                    // Card 3: Project & Buy Me a Coffee Support
+                    Rectangle {
+                        Layout.fillWidth: true
+                        color: "#141a21"
+                        border.color: "#2a3540"
+                        border.width: 1
+                        radius: 8
+                        implicitHeight: aboutSupportCol.implicitHeight + 32
+
+                        ColumnLayout {
+                            id: aboutSupportCol
+                            anchors.fill: parent
+                            anchors.margins: 16
+                            spacing: 12
+
+                            Text {
+                                text: qsTr("LNG_01085")
+                                color: "#00f5d4"
+                                font {
+                                    pixelSize: 13
+                                    bold: true
+                                }
+                                Layout.fillWidth: true
+                            }
+
+                            Text {
+                                text: qsTr("LNG_01086")
+                                color: "#cbd5e1"
+                                font.pixelSize: 12
+                                lineHeight: 1.35
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
+                            Flow {
+                                Layout.fillWidth: true
+                                spacing: 12
+
+                                Button {
+                                    id: aboutGithubBtn
+                                    height: 36
+                                    leftPadding: 14
+                                    rightPadding: 14
+                                    hoverEnabled: true
+
+                                    background: Rectangle {
+                                        color: aboutGithubBtn.pressed ? "#0f151b" : (aboutGithubBtn.hovered ? "#24303c" : "#1c242c")
+                                        radius: 6
+                                        border.color: aboutGithubBtn.hovered ? "#00f5d4" : "#2a3540"
+                                        border.width: 1
+                                    }
+
+                                    contentItem: RowLayout {
+                                        spacing: 8
+
+                                        Item {
+                                            Layout.preferredWidth: 16
+                                            Layout.preferredHeight: 16
+
+                                            Image {
+                                                id: aboutGithubIcon
+                                                source: "qrc:/images/github.svg"
+                                                anchors.fill: parent
+                                                fillMode: Image.PreserveAspectFit
+                                                layer.enabled: true
+                                            }
+
+                                            ColorOverlay {
+                                                anchors.fill: aboutGithubIcon
+                                                source: aboutGithubIcon
+                                                color: "#ffffff"
+                                                cached: true
+                                            }
+                                        }
+
+                                        Text {
+                                            text: qsTr("LNG_01087")
+                                            color: "#ffffff"
+                                            font.pixelSize: 12
+                                            font.bold: true
+                                        }
+                                    }
+
+                                    onClicked: Qt.openUrlExternally("https://github.com/Arkanista/KVision")
+                                }
+
+                                Button {
+                                    id: aboutCoffeeBtn
+                                    height: 36
+                                    leftPadding: 14
+                                    rightPadding: 14
+                                    hoverEnabled: true
+
+                                    background: Rectangle {
+                                        color: aboutCoffeeBtn.pressed ? "#E6C700" : (aboutCoffeeBtn.hovered ? "#FFE84D" : "#FFDD00")
+                                        radius: 6
+                                    }
+
+                                    contentItem: RowLayout {
+                                        spacing: 8
+
+                                        Image {
+                                            Layout.preferredWidth: 16
+                                            Layout.preferredHeight: 16
+                                            sourceSize.width: 16
+                                            sourceSize.height: 16
+                                            fillMode: Image.PreserveAspectFit
+                                            source: "data:image/svg+xml;utf8," +
+                                                    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'>" +
+                                                    "<path d='M18 8h1a4 4 0 0 1 0 8h-1'/>" +
+                                                    "<path d='M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z'/>" +
+                                                    "<line x1='6' y1='1' x2='6' y2='4'/>" +
+                                                    "<line x1='10' y1='1' x2='10' y2='4'/>" +
+                                                    "<line x1='14' y1='1' x2='14' y2='4'/></svg>"
+                                        }
+
+                                        Text {
+                                            text: qsTr("LNG_01088")
+                                            color: "#111111"
+                                            font.pixelSize: 12
+                                            font.bold: true
+                                        }
+                                    }
+
+                                    onClicked: Qt.openUrlExternally("https://buymeacoffee.com/arkanis")
+                                }
+                            }
+
+                            Text {
+                                text: "<a href=\"https://github.com/Arkanista/KVision\" style=\"color: #8898a6; text-decoration: none;\">https://github.com/Arkanista/KVision</a> &nbsp;&bull;&nbsp; <a href=\"https://buymeacoffee.com/arkanis\" style=\"color: #8898a6; text-decoration: none;\">https://buymeacoffee.com/arkanis</a>"
+                                textFormat: Text.RichText
+                                font.pixelSize: 11
+                                wrapMode: Text.Wrap
+                                Layout.fillWidth: true
+                                onLinkActivated: Qt.openUrlExternally(link)
+
+                                MouseArea {
+                                    anchors.fill: parent
+                                    acceptedButtons: Qt.NoButton
+                                    cursorShape: parent.hoveredLink !== "" ? Qt.PointingHandCursor : Qt.ArrowCursor
+                                }
+                            }
+                        }
+                    }
+
+                    // Card 4: Useful Repository Scripts (tools/)
+                    Rectangle {
+                        Layout.fillWidth: true
+                        Layout.bottomMargin: 24
+                        color: "#141a21"
+                        border.color: "#2a3540"
+                        border.width: 1
+                        radius: 8
+                        implicitHeight: aboutScriptsCol.implicitHeight + 32
+
+                        ColumnLayout {
+                            id: aboutScriptsCol
+                            anchors.fill: parent
+                            anchors.margins: 16
+                            spacing: 10
+
+                            Text {
+                                text: qsTr("LNG_01089")
+                                color: "#00f5d4"
+                                font {
+                                    pixelSize: 13
+                                    bold: true
+                                }
+                                Layout.fillWidth: true
+                            }
+
+                            Text {
+                                text: qsTr("LNG_01090")
+                                color: "#8898a6"
+                                font.pixelSize: 11
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
+                            // 1. tools/kvision-ctl.sh
+                            Rectangle {
+                                Layout.fillWidth: true
+                                color: "#0f151b"
+                                border.color: "#222c36"
+                                border.width: 1
+                                radius: 6
+                                implicitHeight: scriptCtlCol.implicitHeight + 20
+
+                                ColumnLayout {
+                                    id: scriptCtlCol
+                                    anchors.fill: parent
+                                    anchors.margins: 10
+                                    spacing: 6
+
+                                    Text {
+                                        text: "<a href=\"https://github.com/Arkanista/KVision/blob/master/tools/kvision-ctl.sh\" style=\"color: #00f5d4; text-decoration: none; font-family: monospace; font-weight: bold;\">tools/kvision-ctl.sh</a>"
+                                        textFormat: Text.RichText
+                                        font.pixelSize: 12
+                                        Layout.fillWidth: true
+                                        onLinkActivated: Qt.openUrlExternally(link)
+
+                                        MouseArea {
+                                            anchors.fill: parent
+                                            acceptedButtons: Qt.NoButton
+                                            cursorShape: parent.hoveredLink !== "" ? Qt.PointingHandCursor : Qt.ArrowCursor
+                                        }
+                                    }
+
+                                    Text {
+                                        text: qsTr("LNG_01091")
+                                        color: "#cbd5e1"
+                                        font.pixelSize: 11
+                                        wrapMode: Text.WordWrap
+                                        Layout.fillWidth: true
+                                    }
+
+                                    Rectangle {
+                                        Layout.fillWidth: true
+                                        color: "#0b0f13"
+                                        border.color: "#2a3540"
+                                        border.width: 1
+                                        radius: 4
+                                        implicitHeight: Math.max(30, cmdRow.implicitHeight + 8)
+
+                                        RowLayout {
+                                            id: cmdRow
+                                            anchors.fill: parent
+                                            anchors.leftMargin: 8
+                                            anchors.rightMargin: 4
+                                            spacing: 8
+
+                                            Text {
+                                                id: kvisionCtlCmdText
+                                                text: "curl -fsSL https://raw.githubusercontent.com/Arkanista/KVision/master/tools/kvision-ctl.sh | bash"
+                                                color: "#94a3b8"
+                                                font.family: "monospace"
+                                                font.pixelSize: 10
+                                                elide: Text.ElideRight
+                                                Layout.fillWidth: true
+                                            }
+
+                                            Button {
+                                                id: copyKvisionCtlBtn
+                                                height: 22
+                                                leftPadding: 10
+                                                rightPadding: 10
+                                                hoverEnabled: true
+
+                                                background: Rectangle {
+                                                    color: pageAboutLayout.copiedKvisionCtl ? "#1a3b2a" : (copyKvisionCtlBtn.hovered ? "#2a3540" : "#1c242c")
+                                                    border.color: pageAboutLayout.copiedKvisionCtl ? "#2ecc71" : (copyKvisionCtlBtn.hovered ? "#00f5d4" : "#2a3540")
+                                                    border.width: 1
+                                                    radius: 4
+                                                }
+
+                                                contentItem: Text {
+                                                    text: pageAboutLayout.copiedKvisionCtl ? qsTr("LNG_01096") : qsTr("LNG_01095")
+                                                    color: pageAboutLayout.copiedKvisionCtl ? "#55efc4" : "#e2e8f0"
+                                                    font.pixelSize: 10
+                                                    font.bold: true
+                                                    horizontalAlignment: Text.AlignHCenter
+                                                    verticalAlignment: Text.AlignVCenter
+                                                }
+
+                                                onClicked: {
+                                                    Clipboard.setText(kvisionCtlCmdText.text);
+                                                    pageAboutLayout.copiedKvisionCtl = true;
+                                                    copyKvisionCtlTimer.restart();
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            // 2. tools/mock_hikvision_server.py
+                            Rectangle {
+                                Layout.fillWidth: true
+                                color: "#0f151b"
+                                border.color: "#222c36"
+                                border.width: 1
+                                radius: 6
+                                implicitHeight: scriptMockCol.implicitHeight + 20
+
+                                ColumnLayout {
+                                    id: scriptMockCol
+                                    anchors.fill: parent
+                                    anchors.margins: 10
+                                    spacing: 4
+
+                                    Text {
+                                        text: "<a href=\"https://github.com/Arkanista/KVision/blob/master/tools/mock_hikvision_server.py\" style=\"color: #00f5d4; text-decoration: none; font-family: monospace; font-weight: bold;\">tools/mock_hikvision_server.py</a>"
+                                        textFormat: Text.RichText
+                                        font.pixelSize: 12
+                                        Layout.fillWidth: true
+                                        onLinkActivated: Qt.openUrlExternally(link)
+
+                                        MouseArea {
+                                            anchors.fill: parent
+                                            acceptedButtons: Qt.NoButton
+                                            cursorShape: parent.hoveredLink !== "" ? Qt.PointingHandCursor : Qt.ArrowCursor
+                                        }
+                                    }
+
+                                    Text {
+                                        text: qsTr("LNG_01092")
+                                        color: "#cbd5e1"
+                                        font.pixelSize: 11
+                                        wrapMode: Text.WordWrap
+                                        Layout.fillWidth: true
+                                    }
+                                }
+                            }
+
+                            // 3. tools/install_ubuntu.sh
+                            Rectangle {
+                                Layout.fillWidth: true
+                                color: "#0f151b"
+                                border.color: "#222c36"
+                                border.width: 1
+                                radius: 6
+                                implicitHeight: scriptUbuntuCol.implicitHeight + 20
+
+                                ColumnLayout {
+                                    id: scriptUbuntuCol
+                                    anchors.fill: parent
+                                    anchors.margins: 10
+                                    spacing: 4
+
+                                    Text {
+                                        text: "<a href=\"https://github.com/Arkanista/KVision/blob/master/tools/install_ubuntu.sh\" style=\"color: #00f5d4; text-decoration: none; font-family: monospace; font-weight: bold;\">tools/install_ubuntu.sh</a>"
+                                        textFormat: Text.RichText
+                                        font.pixelSize: 12
+                                        Layout.fillWidth: true
+                                        onLinkActivated: Qt.openUrlExternally(link)
+
+                                        MouseArea {
+                                            anchors.fill: parent
+                                            acceptedButtons: Qt.NoButton
+                                            cursorShape: parent.hoveredLink !== "" ? Qt.PointingHandCursor : Qt.ArrowCursor
+                                        }
+                                    }
+
+                                    Text {
+                                        text: qsTr("LNG_01093")
+                                        color: "#cbd5e1"
+                                        font.pixelSize: 11
+                                        wrapMode: Text.WordWrap
+                                        Layout.fillWidth: true
+                                    }
+                                }
+                            }
+
+                            // 4. tools/build_*.sh
+                            Rectangle {
+                                Layout.fillWidth: true
+                                color: "#0f151b"
+                                border.color: "#222c36"
+                                border.width: 1
+                                radius: 6
+                                implicitHeight: scriptBuildCol.implicitHeight + 20
+
+                                ColumnLayout {
+                                    id: scriptBuildCol
+                                    anchors.fill: parent
+                                    anchors.margins: 10
+                                    spacing: 4
+
+                                    Text {
+                                        text: "<a href=\"https://github.com/Arkanista/KVision/tree/master/tools\" style=\"color: #00f5d4; text-decoration: none; font-family: monospace; font-weight: bold;\">tools/build_*.sh</a>"
+                                        textFormat: Text.RichText
+                                        font.pixelSize: 12
+                                        Layout.fillWidth: true
+                                        onLinkActivated: Qt.openUrlExternally(link)
+
+                                        MouseArea {
+                                            anchors.fill: parent
+                                            acceptedButtons: Qt.NoButton
+                                            cursorShape: parent.hoveredLink !== "" ? Qt.PointingHandCursor : Qt.ArrowCursor
+                                        }
+                                    }
+
+                                    Text {
+                                        text: qsTr("LNG_01094")
+                                        color: "#cbd5e1"
+                                        font.pixelSize: 11
+                                        wrapMode: Text.WordWrap
+                                        Layout.fillWidth: true
+                                    }
+                                }
                             }
                         }
                     }
