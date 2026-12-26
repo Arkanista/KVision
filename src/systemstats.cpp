@@ -20,6 +20,7 @@
   #define getuid() 0UL
 #else
   #include <unistd.h>
+  #include <time.h>
 #endif
 #include <sys/types.h>
 
@@ -492,6 +493,39 @@ void SystemStats::onWorkDone(double cpu, double totalCpu, double gpu, double tot
     m_vramCapacity = vramCapacity;
     m_netUsage = net;
     emit statsChanged();
+}
+
+qint64 SystemStats::readSystemUptimeSeconds()
+{
+#ifdef _WIN32
+    return static_cast<qint64>(GetTickCount64() / 1000ULL);
+#else
+#ifdef CLOCK_BOOTTIME
+    struct timespec ts {};
+    if (clock_gettime(CLOCK_BOOTTIME, &ts) == 0 && ts.tv_sec >= 0) {
+        return static_cast<qint64>(ts.tv_sec);
+    }
+#endif
+    QFile uptimeFile(QStringLiteral("/proc/uptime"));
+    if (uptimeFile.open(QIODevice::ReadOnly)) {
+        const QByteArray raw = uptimeFile.read(64);
+        uptimeFile.close();
+        const QList<QByteArray> parts = raw.trimmed().split(' ');
+        if (!parts.isEmpty()) {
+            bool ok = false;
+            const double secs = parts.first().toDouble(&ok);
+            if (ok && secs >= 0.0) {
+                return static_cast<qint64>(secs);
+            }
+        }
+    }
+    return 0;
+#endif
+}
+
+qint64 SystemStats::systemUptimeSeconds() const
+{
+    return readSystemUptimeSeconds();
 }
 
 bool SystemStats::active() const

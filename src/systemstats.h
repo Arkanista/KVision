@@ -86,6 +86,7 @@ class SystemStats : public QObject
     Q_PROPERTY(double totalVramUsage READ totalVramUsage NOTIFY statsChanged)
     Q_PROPERTY(double vramCapacity READ vramCapacity NOTIFY statsChanged)
     Q_PROPERTY(double netUsage READ netUsage NOTIFY statsChanged)
+    Q_PROPERTY(qint64 systemUptimeSeconds READ systemUptimeSeconds NOTIFY statsChanged)
 
 public:
     explicit SystemStats(QObject *parent = nullptr);
@@ -100,6 +101,8 @@ public:
     double totalVramUsage() const { return m_totalVramUsage; }
     double vramCapacity() const { return m_vramCapacity; }
     double netUsage() const { return m_netUsage; }
+    qint64 systemUptimeSeconds() const;
+    static qint64 readSystemUptimeSeconds();
 
     bool active() const;
     void setActive(bool active);

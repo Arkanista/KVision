@@ -1210,7 +1210,9 @@ ApplicationWindow {
                     opFailed: qsTr("LNG_01060"),
                     restartAfterRestore: qsTr("LNG_01061"),
                     nvrNavShort: qsTr("LNG_01062"),
-                    statsNavShort: qsTr("LNG_01063")
+                    statsNavShort: qsTr("LNG_01063"),
+                    appUptime: qsTr("LNG_01067"),
+                    systemUptime: qsTr("LNG_01068")
                 }
             });
         }
@@ -1244,6 +1246,7 @@ ApplicationWindow {
                 totalVram: SystemStats.totalVramUsage,
                 vramCapacity: SystemStats.vramCapacity,
                 net: SystemStats.netUsage,
+                systemUptimeSeconds: SystemStats.systemUptimeSeconds,
                 gpuSlotsUsed: VideoDecoding.activeHwDecoders,
                 gpuSlotsMax: VideoDecoding.maxHwDecoders,
                 vramGuardActive: VideoDecoding.vramGuardActive,
@@ -4753,7 +4756,7 @@ ApplicationWindow {
     Rectangle {
         id: statsPanel
         width: 400
-        height: 390
+        height: 410
         x: 20
         y: 60
         color: "#59121214" // 35% opacity dark background for better readability
@@ -4779,6 +4782,18 @@ ApplicationWindow {
                 return (mb / 1024.0).toFixed(2) + " GB";
             }
             return mb.toFixed(0) + " MB";
+        }
+
+        function formatUptime(sec) {
+            var s = Math.max(0, Math.floor(Number(sec || 0)));
+            var d = Math.floor(s / 86400);
+            var h = Math.floor((s % 86400) / 3600);
+            var m = Math.floor((s % 3600) / 60);
+            var r = s % 60;
+            if (d > 0) return d + "d " + h + "h " + m + "m " + r + "s";
+            if (h > 0) return h + "h " + m + "m " + r + "s";
+            if (m > 0) return m + "m " + r + "s";
+            return r + "s";
         }
 
         function resetData() {
@@ -4934,6 +4949,15 @@ ApplicationWindow {
                     font.pixelSize: 11
                     font.bold: true
                 }
+            }
+
+            Text {
+                Layout.fillWidth: true
+                elide: Text.ElideRight
+                text: qsTr("LNG_01068") + ": " + statsPanel.formatUptime(SystemStats.systemUptimeSeconds)
+                color: "#00ff66"
+                font.pixelSize: 11
+                font.bold: true
             }
 
             RowLayout {

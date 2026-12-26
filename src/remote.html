@@ -836,6 +836,7 @@
           <div class="meta">
             <span id="versionText">&hellip;</span>
             <span class="pill" id="protoPill">HTTPS</span>
+            <span class="pill" id="appUptimePill" style="display:none; font-variant-numeric:tabular-nums;"></span>
             <span class="pill update" id="updatePill" style="display:none;"></span>
             <span class="pill offline" id="offlinePill" style="display:none;"></span>
           </div>
@@ -1193,6 +1194,7 @@
       <div class="modal-title">
         <span class="live-dot"></span>
         <span id="statsTitle">System statistics</span>
+        <span class="pill" id="statsSysUptimePill" style="display:none; font-variant-numeric:tabular-nums;"></span>
         <span class="pill" id="statsRamPill">RAM: --</span>
         <span class="pill" id="statsVramPill">VRAM: --</span>
         <span class="pill" id="statsSlotsPill">GPU: --</span>
@@ -1290,6 +1292,30 @@ function fmtNet(mbps) {
   if (v >= 1.0) return v.toFixed(1) + " Mbps";
   return (v * 1000.0).toFixed(0) + " kbps";
 }
+function fmtUptime(seconds) {
+  let s = Math.max(0, Math.floor(Number(seconds || 0)));
+  const d = Math.floor(s / 86400);
+  const h = Math.floor((s % 86400) / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  if (d > 0) return d + "d " + h + "h " + m + "m " + r + "s";
+  if (h > 0) return h + "h " + m + "m " + r + "s";
+  if (m > 0) return m + "m " + r + "s";
+  return r + "s";
+}
+let isOfflineState = false;
+let appUptimeBaseSec = null;
+let appUptimeSyncMs = 0;
+function updateAppUptimePill() {
+  const pill = el("appUptimePill");
+  if (appUptimeBaseSec === null) {
+    pill.style.display = "none";
+    return;
+  }
+  const elapsed = Math.max(0, Math.floor((Date.now() - appUptimeSyncMs) / 1000));
+  pill.textContent = (labels.appUptime || "App uptime") + ": " + fmtUptime(appUptimeBaseSec + elapsed);
+  pill.style.display = "inline-flex";
+}
 const el = id => document.getElementById(id);
 
 async function send(name, value) {
@@ -1309,6 +1335,7 @@ async function send(name, value) {
 }
 
 function setOffline(isOff) {
+  isOfflineState = !!isOff;
   const pill = el("offlinePill");
   pill.style.display = isOff ? "inline-flex" : "none";
   pill.textContent = labels.offline || "Offline";
@@ -1595,6 +1622,12 @@ function render(s) {
 
   if (!el("unlockChannel").checked && document.activeElement !== el("channelInput")) {
     el("channelInput").value = s.isCustomUpdateChannel ? (s.updateChannel || "") : "";
+  }
+
+  if (s.uptimeSeconds !== undefined && s.uptimeSeconds !== null) {
+    appUptimeBaseSec = Math.max(0, Math.floor(Number(s.uptimeSeconds) || 0));
+    appUptimeSyncMs = Date.now();
+    updateAppUptimePill();
   }
 
   const key = JSON.stringify({
@@ -2151,6 +2184,15 @@ async function refreshStats() {
     pushStat(statsHist.vramTotal, s.totalVram);
     pushStat(statsHist.vramApp, s.vram);
     pushStat(statsHist.net, s.net);
+
+    const sysUpPill = el("statsSysUptimePill");
+    const sysUpVal = Number(s.systemUptimeSeconds);
+    if (s.systemUptimeSeconds !== undefined && s.systemUptimeSeconds !== null && Number.isFinite(sysUpVal) && sysUpVal >= 0) {
+      sysUpPill.textContent = (labels.systemUptime || "System uptime") + ": " + fmtUptime(sysUpVal);
+      sysUpPill.style.display = "inline-flex";
+    } else {
+      sysUpPill.style.display = "none";
+    }
 
     el("statsRamPill").textContent = (labels.statsRam || "RAM: ") + Number(s.ram || 0).toFixed(1) + " MB";
     el("statsVramPill").textContent = (labels.statsVram || "VRAM: ") + fmtVram(s.vram);
@@ -2864,6 +2906,9 @@ async function refreshGrid() {
 
 refresh();
 setInterval(refresh, 5000);
+setInterval(() => {
+  if (!isOfflineState && appUptimeBaseSec !== null) updateAppUptimePill();
+}, 1000);
 </script>
 </body>
 </html>

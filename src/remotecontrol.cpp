@@ -1693,8 +1693,11 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
         respond(socket, 200, "text/html; charset=utf-8", page.readAll());
     } else if (request.method == "GET" && request.target == "/api/status") {
         emit statusRequested();
+        QJsonObject statusObj = QJsonObject::fromVariantMap(m_status);
+        const qint64 uptimeMs = qMax<qint64>(0, QDateTime::currentMSecsSinceEpoch() - m_startedAtMs);
+        statusObj.insert(QStringLiteral("uptimeSeconds"), static_cast<qint64>(uptimeMs / 1000));
         respond(socket, 200, "application/json",
-                QJsonDocument(QJsonObject::fromVariantMap(m_status)).toJson(QJsonDocument::Compact));
+                QJsonDocument(statusObj).toJson(QJsonDocument::Compact));
     } else if (request.method == "GET" && cleanPath == "/api/grid") {
         const int winId = parseWindowParam(request.target);
         if (winId > 0) {
