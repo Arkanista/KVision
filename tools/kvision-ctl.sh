@@ -7,7 +7,11 @@
 set -euo pipefail
 
 readonly FLATPAK_APP_ID="io.github.arkanista.KVision"
-readonly SCRIPT_NAME="$(basename "$0")"
+if [[ -f "${BASH_SOURCE[0]:-}" ]]; then
+    readonly SCRIPT_NAME="$(basename "${BASH_SOURCE[0]}")"
+else
+    readonly SCRIPT_NAME="kvision-ctl"
+fi
 
 TARGET_USER=""
 TARGET_UID=""
@@ -19,8 +23,22 @@ ACTIVATE_SESSION=0
 FORCE_KILL=0
 TIMEOUT_SECS=10
 INSTALL_LOCAL=0
+CUSTOM_PREFIX=""
+GIT_REF="master"
+TMP_DOWNLOAD=""
 COMMAND=""
 EXTRA_ARGS=()
+
+cleanup_tmp() {
+    if [[ -n "${TMP_DOWNLOAD:-}" ]]; then
+        rm -f "$TMP_DOWNLOAD"
+    fi
+}
+trap cleanup_tmp EXIT
+
+is_piped_execution() {
+    [[ ! -f "${BASH_SOURCE[0]:-}" ]]
+}
 
 IS_FLATPAK=0
 KVISION_CMD=()
@@ -35,7 +53,7 @@ SESSION_DISPLAY=""
 usage() {
     cat <<EOF
 Usage:
-  ${SCRIPT_NAME} [options] <start|stop|restart|status|install|uninstall> [-- <kvision args...>]
+  ${SCRIPT_NAME} [options] <start|stop|restart|status|install|update|uninstall> [-- <kvision args...>]
 
 Commands:
   start      Launch KVision in the target user's graphical session (Wayland/X11).
@@ -43,6 +61,7 @@ Commands:
   restart    Stop (if running) and start KVision for the target user.
   status     Show KVision status and detected graphical session for the target user.
   install    Install globally to /usr/local/bin/kvision-ctl (or ~/.local/bin/kvision-ctl with --local).
+  update     Download and install the latest version from GitHub.
   uninstall  Remove installed kvision-ctl from /usr/local/bin (or ~/.local/bin with --local).
 
 Options:
@@ -53,17 +72,27 @@ Options:
   --activate              Switch active VT/display to target user's session via 'loginctl activate'.
   --force                 With stop/restart: send SIGKILL if KVision does not exit within timeout.
   --timeout <seconds>     Timeout in seconds for start/stop wait (default: 10).
-  --local                 With install/uninstall: target ~/.local/bin/kvision-ctl without sudo (useful on NixOS).
+  --local                 With install/update/uninstall: target ~/.local/bin/kvision-ctl without sudo (useful on NixOS).
+  --prefix <dir>          Custom install directory (default: /usr/local/bin, or ~/.local/bin with --local).
+  --ref <branch|tag>      Git branch or tag for remote install/update (default: master).
+  --uninstall             Alias for the 'uninstall' command.
   -h, --help              Show usage help.
 
+Environment variables:
+  KVISION_BIN             Default path to kvision binary or AppImage.
+  KVISION_CTL_URL         Override download URL for remote install/update (mirrors/testing).
+
 Global install from GitHub:
-  curl -fsSL https://raw.githubusercontent.com/Arkanista/KVision/master/tools/kvision-ctl.sh -o /tmp/kvision-ctl && sudo install -m 0755 /tmp/kvision-ctl /usr/local/bin/kvision-ctl && rm -f /tmp/kvision-ctl
+  curl -fsSL https://raw.githubusercontent.com/Arkanista/KVision/master/tools/kvision-ctl.sh | bash
+  curl -fsSL https://raw.githubusercontent.com/Arkanista/KVision/master/tools/kvision-ctl.sh | bash -s -- --local
 
 Examples:
   ${SCRIPT_NAME} -u user start -- -f -k
   ${SCRIPT_NAME} -u user status
   ${SCRIPT_NAME} -u user --activate restart
   ${SCRIPT_NAME} -u user --force stop
+  ${SCRIPT_NAME} update
+  ${SCRIPT_NAME} uninstall
 EOF
 }
 
@@ -132,11 +161,36 @@ parse_args() {
                 INSTALL_LOCAL=1
                 shift
                 ;;
+            --prefix)
+                [[ $# -ge 2 ]] || die "Option $1 requires a directory path."
+                CUSTOM_PREFIX="$2"
+                shift 2
+                ;;
+            --prefix=*)
+                CUSTOM_PREFIX="${1#*=}"
+                shift
+                ;;
+            --ref)
+                [[ $# -ge 2 ]] || die "Option $1 requires a git branch or tag."
+                GIT_REF="$2"
+                shift 2
+                ;;
+            --ref=*)
+                GIT_REF="${1#*=}"
+                shift
+                ;;
+            --uninstall)
+                if [[ -n "$COMMAND" ]]; then
+                    die "Multiple commands specified: '$COMMAND' and 'uninstall'."
+                fi
+                COMMAND="uninstall"
+                shift
+                ;;
             -h|--help)
                 usage
                 exit 0
                 ;;
-            start|stop|restart|status|install|uninstall)
+            start|stop|restart|status|install|update|uninstall)
                 if [[ -n "$COMMAND" ]]; then
                     die "Multiple commands specified: '$COMMAND' and '$1'."
                 fi
@@ -153,8 +207,12 @@ parse_args() {
     done
 
     if [[ -z "$COMMAND" ]]; then
-        usage >&2
-        exit 1
+        if is_piped_execution; then
+            COMMAND="install"
+        else
+            usage >&2
+            exit 1
+        fi
     fi
 
     if ! [[ "$TIMEOUT_SECS" =~ ^[0-9]+$ ]] || [[ "$TIMEOUT_SECS" -lt 1 ]]; then
@@ -729,53 +787,139 @@ cmd_restart() {
     cmd_start
 }
 
-install_target_path() {
-    if [[ "$INSTALL_LOCAL" -eq 1 ]]; then
-        printf '%s\n' "${HOME}/.local/bin/kvision-ctl"
+resolve_install_dir() {
+    if [[ -n "$CUSTOM_PREFIX" ]]; then
+        printf '%s\n' "$CUSTOM_PREFIX"
+    elif [[ "$INSTALL_LOCAL" -eq 1 ]]; then
+        printf '%s\n' "${HOME}/.local/bin"
     else
-        printf '%s\n' "/usr/local/bin/kvision-ctl"
+        printf '%s\n' "/usr/local/bin"
     fi
+}
+
+auto_detect_local_self() {
+    if [[ "$INSTALL_LOCAL" -eq 0 && -z "$CUSTOM_PREFIX" && -f "${BASH_SOURCE[0]:-}" ]]; then
+        local self_real
+        self_real="$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || printf '%s' "${BASH_SOURCE[0]}")"
+        if [[ "$self_real" == "${HOME}/.local/bin/kvision-ctl" ]]; then
+            INSTALL_LOCAL=1
+        fi
+    fi
+}
+
+needs_sudo_for_dir() {
+    local dir="$1"
+    if [[ "$(id -u)" -eq 0 ]]; then
+        return 1
+    fi
+    if [[ "$INSTALL_LOCAL" -eq 1 && -z "$CUSTOM_PREFIX" ]]; then
+        return 1
+    fi
+    if [[ -d "$dir" ]]; then
+        [[ ! -w "$dir" ]]
+        return
+    fi
+    local parent
+    parent="$(dirname "$dir")"
+    while [[ ! -d "$parent" && "$parent" != "/" ]]; do
+        parent="$(dirname "$parent")"
+    done
+    [[ ! -w "$parent" ]]
+}
+
+download_and_validate_self() {
+    local out_file="$1"
+    local url="${KVISION_CTL_URL:-https://raw.githubusercontent.com/Arkanista/KVision/${GIT_REF}/tools/kvision-ctl.sh}"
+
+    echo "[*] Downloading kvision-ctl from: ${url}"
+    if command -v curl >/dev/null 2>&1; then
+        curl -fsSL "$url" -o "$out_file"
+    elif command -v wget >/dev/null 2>&1; then
+        wget -qO "$out_file" "$url"
+    else
+        die "Neither 'curl' nor 'wget' is installed. Please install one of them and retry."
+    fi
+
+    [[ -s "$out_file" ]] || die "Downloaded file is empty."
+
+    local first_line=""
+    IFS= read -r first_line < "$out_file" || true
+    case "$first_line" in
+        "#!/usr/bin/env bash"*|"#!/bin/bash"*) ;;
+        *)
+            die "Downloaded file does not look like a Bash script (unexpected header: '${first_line}')."
+            ;;
+    esac
+
+    bash -n "$out_file" || die "Downloaded script failed Bash syntax validation."
 }
 
 cmd_install() {
-    local dest dest_dir src_path
-    dest="$(install_target_path)"
-    dest_dir="$(dirname "$dest")"
-    src_path="$(readlink -f "$0" 2>/dev/null || printf '%s' "$0")"
-
-    if [[ "$src_path" == "$dest" ]]; then
-        echo "[*] Already installed at '${dest}'."
-        return 0
+    local force_remote="${1:-0}"
+    if [[ "$force_remote" -eq 1 ]]; then
+        auto_detect_local_self
     fi
 
-    if [[ "$INSTALL_LOCAL" -eq 1 ]]; then
-        mkdir -p "$dest_dir"
-        install -m 0755 "$src_path" "$dest"
-        if [[ ":${PATH}:" != *":${dest_dir}:"* ]]; then
-            echo "[*] Note: '${dest_dir}' is not in your PATH. Add this to your shell profile:"
-            echo "    export PATH=\"${dest_dir}:\$PATH\""
+    local install_dir dest src_file
+    install_dir="$(resolve_install_dir)"
+    dest="${install_dir}/kvision-ctl"
+
+    if [[ "$force_remote" -eq 0 && -f "${BASH_SOURCE[0]:-}" ]]; then
+        src_file="$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || printf '%s' "${BASH_SOURCE[0]}")"
+        if [[ "$src_file" == "$dest" ]]; then
+            echo "[*] Already installed at '${dest}'. Run 'kvision-ctl update' to fetch the latest version."
+            return 0
         fi
     else
-        run_as_root mkdir -p "$dest_dir"
-        run_as_root install -m 0755 "$src_path" "$dest"
+        TMP_DOWNLOAD="$(mktemp)"
+        download_and_validate_self "$TMP_DOWNLOAD"
+        src_file="$TMP_DOWNLOAD"
     fi
 
-    echo "[+] Installed '${dest}'. You can now run: kvision-ctl --help"
+    if needs_sudo_for_dir "$install_dir"; then
+        run_as_root mkdir -p "$install_dir"
+        run_as_root install -m 0755 "$src_file" "$dest"
+    else
+        mkdir -p "$install_dir"
+        install -m 0755 "$src_file" "$dest"
+    fi
+
+    if [[ "$force_remote" -eq 1 ]]; then
+        echo "[+] Updated '${dest}'."
+    else
+        echo "[+] Installed '${dest}'."
+    fi
+
+    if [[ ":${PATH}:" != *":${install_dir}:"* ]]; then
+        echo "[*] Note: '${install_dir}' is not in your PATH. Add this to your shell profile:"
+        echo "    export PATH=\"${install_dir}:\$PATH\""
+    fi
+
+    echo "[*] Quick start:"
+    echo "    kvision-ctl --help"
+    echo "    kvision-ctl -u user status"
+}
+
+cmd_update() {
+    cmd_install 1
 }
 
 cmd_uninstall() {
-    local dest
-    dest="$(install_target_path)"
+    auto_detect_local_self
+
+    local install_dir dest
+    install_dir="$(resolve_install_dir)"
+    dest="${install_dir}/kvision-ctl"
 
     if [[ ! -e "$dest" && ! -L "$dest" ]]; then
         echo "[*] Not installed at '${dest}'."
         return 0
     fi
 
-    if [[ "$INSTALL_LOCAL" -eq 1 ]]; then
-        rm -f "$dest"
-    else
+    if needs_sudo_for_dir "$install_dir"; then
         run_as_root rm -f "$dest"
+    else
+        rm -f "$dest"
     fi
 
     echo "[+] Removed '${dest}'."
@@ -785,7 +929,8 @@ main() {
     parse_args "$@"
 
     case "$COMMAND" in
-        install)   cmd_install; return 0 ;;
+        install)   cmd_install 0; return 0 ;;
+        update)    cmd_update; return 0 ;;
         uninstall) cmd_uninstall; return 0 ;;
     esac
 

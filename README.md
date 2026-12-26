@@ -168,10 +168,10 @@ To start, stop, restart, or inspect the KVision desktop GUI over SSH inside any 
 
 ```bash
 # Global system-wide install (Arch, Debian, Ubuntu, Fedora, Rocky/EL9)
-curl -fsSL https://raw.githubusercontent.com/Arkanista/KVision/master/tools/install_kvision_ctl.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Arkanista/KVision/master/tools/kvision-ctl.sh | bash
 
 # User-local install without sudo (e.g. NixOS):
-curl -fsSL https://raw.githubusercontent.com/Arkanista/KVision/master/tools/install_kvision_ctl.sh | bash -s -- --local
+curl -fsSL https://raw.githubusercontent.com/Arkanista/KVision/master/tools/kvision-ctl.sh | bash -s -- --local
 
 # Or from a cloned repository:
 sudo ./tools/kvision-ctl.sh install
@@ -184,6 +184,8 @@ kvision-ctl -u user start -- -f -k      # Launch fullscreen/kiosk in user 'user'
 kvision-ctl -u user status              # Check running status and detected Wayland/X11 session
 kvision-ctl -u user --activate restart  # Restart and switch active VT/monitor to user 'user'
 kvision-ctl -u user stop                # Graceful shutdown (--force for SIGKILL fallback)
+kvision-ctl update                      # Update to the latest version from GitHub
+kvision-ctl uninstall                   # Remove installed kvision-ctl
 ```
 
 ---
