@@ -18,6 +18,7 @@
   #define getuid() 0UL
 #else
   #include <unistd.h>
+  #include <csignal>
 #endif
 #include <sys/types.h>
 #include <cstdarg>
@@ -28,6 +29,7 @@
 #include <QMutexLocker>
 #include <QProcess>
 #include <QLockFile>
+#include <atomic>
 #include <memory>
 #include <cstdlib>
 #include <cstring>
@@ -63,11 +65,13 @@ extern "C" {
 
 QFile *g_logFile = nullptr;
 QMutex g_logMutex;
+std::atomic<bool> g_logFileActive{false};
 
 void setDiagnosticFileLogging(bool enabled) {
     QMutexLocker locker(&g_logMutex);
     if (!enabled) {
         if (g_logFile) {
+            g_logFileActive.store(false, std::memory_order_release);
             if (g_logFile->isOpen()) {
                 QTextStream out(g_logFile);
                 out << "=== KVision Log Stopped at " << QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss") << " ===\n";
@@ -88,6 +92,7 @@ void setDiagnosticFileLogging(bool enabled) {
     const QString logFilePath = logDir + QStringLiteral("/kvision_diagnostic.log");
     g_logFile = new QFile(logFilePath);
     if (g_logFile->open(QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text)) {
+        g_logFileActive.store(true, std::memory_order_release);
         QTextStream out(g_logFile);
         out << "\n=== KVision Log Started at " << QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss") << " ===\n";
         out.flush();
@@ -108,7 +113,7 @@ void initFileLogging() {
 void custom_ffmpeg_log_callback(void* ptr, int level, const char* fmt, va_list vl)
 {
     Q_UNUSED(ptr);
-    bool diagnosticLogsEnabled = Context::enableLogs() || (g_logFile != nullptr);
+    bool diagnosticLogsEnabled = Context::enableLogs() || g_logFileActive.load(std::memory_order_acquire);
     if (!diagnosticLogsEnabled || level > AV_LOG_WARNING) {
         return;
     }
@@ -151,7 +156,7 @@ extern bool g_qmlav_enable_logs;
 void customMessageHandler(QtMsgType type, const QMessageLogContext &context, const QString &msg)
 {
     Q_UNUSED(context);
-    bool diagnosticLogsEnabled = Context::enableLogs() || (g_logFile != nullptr);
+    bool diagnosticLogsEnabled = Context::enableLogs() || g_logFileActive.load(std::memory_order_acquire);
     if (!diagnosticLogsEnabled) {
         if (type == QtDebugMsg || type == QtInfoMsg) {
             return;
@@ -311,6 +316,9 @@ std::unique_ptr<QLockFile> acquireAuxiliarySlot(int limit)
 
 int main(int argc, char *argv[])
 {
+#ifndef _WIN32
+    std::signal(SIGPIPE, SIG_IGN);
+#endif
     // Isolated subprocess probe for hardware video decoding: prevents bad GPU/sandbox drivers from crashing the main app.
     if (argc >= 2 && std::strcmp(argv[1], "--probe-gpu") == 0) {
         const AVHWDeviceType probed = QmlAVHWDevice::autoType();

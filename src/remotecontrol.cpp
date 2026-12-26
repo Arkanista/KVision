@@ -902,6 +902,9 @@ void RemoteControl::syncWithConfig()
     const QString cfgPath = Context::config() ? Context::config()->fileName() : QSettings().fileName();
     QSettings settings(cfgPath, QSettings::IniFormat);
     settings.sync();
+    if (!QFileInfo::exists(cfgPath) || settings.status() != QSettings::NoError || settings.allKeys().isEmpty()) {
+        return;
+    }
     settings.beginGroup(QStringLiteral("RemoteControl"));
     const bool enabled = settings.value(QStringLiteral("enabled"), false).toBool();
     const QString user = settings.value(QStringLiteral("username"), QString()).toString().trimmed();

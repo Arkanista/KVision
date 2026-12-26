@@ -1,4 +1,7 @@
 #include <algorithm>
+#include <memory>
+#include <QDateTime>
+#include <QSet>
 #include <QRandomGenerator>
 #include <QFile>
 #include <QDir>
@@ -43,11 +46,19 @@ Context::~Context()
     m_instances.removeOne(this);
     if (m_instances.isEmpty()) {
         m_isShuttingDown = true;
-        for (QProcess *process : m_childProcesses) {
+        const QList<QProcess *> children = m_childProcesses;
+        m_childProcesses.clear();
+        m_childIds.clear();
+        for (QProcess *process : children) {
+            if (!process) {
+                continue;
+            }
+            process->disconnect();
             if (process->state() != QProcess::NotRunning) {
                 process->terminate();
                 process->waitForFinished(1000);
             }
+            process->deleteLater();
         }
         delete m_config;
         m_config = nullptr;
@@ -224,8 +235,25 @@ void Context::init()
             m_watcher->addPath(configDir);
         }
 
-        auto handleConfigChanged = [configPath](const QString &path) {
-            Q_UNUSED(path);
+        struct WatchedConfigState {
+            qint64 mtimeMs = -1;
+            qint64 size = -1;
+        };
+        const QFileInfo initialFi(configPath);
+        auto state = std::make_shared<WatchedConfigState>();
+        if (initialFi.exists()) {
+            state->mtimeMs = initialFi.lastModified().toMSecsSinceEpoch();
+            state->size = initialFi.size();
+        }
+
+        auto notifyConfigChanged = [configPath, state](const QFileInfo &fi) {
+            if (fi.exists()) {
+                state->mtimeMs = fi.lastModified().toMSecsSinceEpoch();
+                state->size = fi.size();
+            } else {
+                state->mtimeMs = -1;
+                state->size = -1;
+            }
             // Force reload settings file cache
             QSettings settings(configPath, QSettings::IniFormat);
             settings.sync();
@@ -233,8 +261,22 @@ void Context::init()
             scheduleConfigFileChanged(configPath);
         };
 
-        QObject::connect(m_watcher, &QFileSystemWatcher::fileChanged, handleConfigChanged);
-        QObject::connect(m_watcher, &QFileSystemWatcher::directoryChanged, handleConfigChanged);
+        QObject::connect(m_watcher, &QFileSystemWatcher::fileChanged, [configPath, notifyConfigChanged](const QString &path) {
+            Q_UNUSED(path);
+            notifyConfigChanged(QFileInfo(configPath));
+        });
+        QObject::connect(m_watcher, &QFileSystemWatcher::directoryChanged, [configPath, state, notifyConfigChanged](const QString &path) {
+            Q_UNUSED(path);
+            const bool watchDropped = !m_watcher || !m_watcher->files().contains(configPath);
+            const QFileInfo fi(configPath);
+            const bool exists = fi.exists();
+            const qint64 mtimeMs = exists ? fi.lastModified().toMSecsSinceEpoch() : -1;
+            const qint64 sz = exists ? fi.size() : -1;
+            if (!watchDropped && mtimeMs == state->mtimeMs && sz == state->size) {
+                return;
+            }
+            notifyConfigChanged(fi);
+        });
     }
 
     if (m_commandLineParser.isSet(presetOption)) {
@@ -324,13 +366,36 @@ void Context::prepareForExitOrRestart()
 void Context::startAuxiliaryProcess(int requestedId)
 {
     QString exePath = QCoreApplication::applicationFilePath();
+#ifndef _WIN32
+    const QString appImagePath = qEnvironmentVariable("APPIMAGE");
+    if (!appImagePath.isEmpty() && QFileInfo::exists(appImagePath)) {
+        exePath = appImagePath;
+    }
+#endif
     QString mainConfigPath = m_config ? m_config->fileName() : QSettings().fileName();
 
+    QSet<int> usedIds;
+    for (int id : m_childIds.values()) {
+        if (id > 0) {
+            usedIds.insert(id);
+        }
+    }
+    const QVariantList runningWins = QmlAVHWDevice::activeWindows();
+    for (const QVariant &v : runningWins) {
+        const QVariantMap entry = v.toMap();
+        if (entry.value(QStringLiteral("isAuxiliary")).toBool()) {
+            const int id = entry.value(QStringLiteral("auxId")).toInt();
+            if (id > 0) {
+                usedIds.insert(id);
+            }
+        }
+    }
+
     int nextId = 1;
-    if (requestedId >= 1 && requestedId <= 3 && !m_childIds.values().contains(requestedId)) {
+    if (requestedId >= 1 && requestedId <= 3 && !usedIds.contains(requestedId)) {
         nextId = requestedId;
     } else {
-        while (m_childIds.values().contains(nextId)) {
+        while (usedIds.contains(nextId)) {
             nextId++;
         }
     }
@@ -342,16 +407,31 @@ void Context::startAuxiliaryProcess(int requestedId)
     }
     arguments << "-c" << mainConfigPath << "--auxiliary" << "--auxiliary-id" << QString::number(nextId);
 
-    connect(process, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished), 
-            [process](int exitCode, QProcess::ExitStatus exitStatus) {
-        Q_UNUSED(exitCode);
-        Q_UNUSED(exitStatus);
+    auto cleaned = std::make_shared<bool>(false);
+    auto cleanupProcess = [process, cleaned]() {
+        if (*cleaned) {
+            return;
+        }
+        *cleaned = true;
         m_childIds.remove(process);
         m_childProcesses.removeOne(process);
         if (!m_isShuttingDown) {
             persistOpenAuxiliaryIds();
         }
         process->deleteLater();
+    };
+
+    connect(process, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished),
+            [cleanupProcess](int exitCode, QProcess::ExitStatus exitStatus) {
+        Q_UNUSED(exitCode);
+        Q_UNUSED(exitStatus);
+        cleanupProcess();
+    });
+    connect(process, &QProcess::errorOccurred,
+            [cleanupProcess](QProcess::ProcessError err) {
+        if (err == QProcess::FailedToStart) {
+            cleanupProcess();
+        }
     });
 
     m_childIds[process] = nextId;
