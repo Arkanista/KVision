@@ -60,10 +60,10 @@ Global install from GitHub:
   curl -fsSL https://raw.githubusercontent.com/Arkanista/KVision/master/tools/kvision-ctl.sh -o /tmp/kvision-ctl && sudo install -m 0755 /tmp/kvision-ctl /usr/local/bin/kvision-ctl && rm -f /tmp/kvision-ctl
 
 Examples:
-  ${SCRIPT_NAME} -u kiosk start -- -f -k
-  ${SCRIPT_NAME} -u kiosk status
-  ${SCRIPT_NAME} -u kiosk --activate restart
-  ${SCRIPT_NAME} -u kiosk --force stop
+  ${SCRIPT_NAME} -u user start -- -f -k
+  ${SCRIPT_NAME} -u user status
+  ${SCRIPT_NAME} -u user --activate restart
+  ${SCRIPT_NAME} -u user --force stop
 EOF
 }
 

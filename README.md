@@ -180,10 +180,10 @@ sudo ./tools/kvision-ctl.sh install
 Once installed, run `kvision-ctl` from anywhere without specifying paths:
 
 ```bash
-kvision-ctl -u kiosk start -- -f -k      # Launch fullscreen/kiosk in user 'kiosk' GUI session
-kvision-ctl -u kiosk status              # Check running status and detected Wayland/X11 session
-kvision-ctl -u kiosk --activate restart  # Restart and switch active VT/monitor to user 'kiosk'
-kvision-ctl -u kiosk stop                # Graceful shutdown (--force for SIGKILL fallback)
+kvision-ctl -u user start -- -f -k      # Launch fullscreen/kiosk in user 'user' GUI session
+kvision-ctl -u user status              # Check running status and detected Wayland/X11 session
+kvision-ctl -u user --activate restart  # Restart and switch active VT/monitor to user 'user'
+kvision-ctl -u user stop                # Graceful shutdown (--force for SIGKILL fallback)
 ```
 
 ---
