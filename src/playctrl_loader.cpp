@@ -32,11 +32,13 @@ void *loadPlayCtrlHandle()
         if (s_handle) {
             return;
         }
-        const QString firstErr = QString::fromLocal8Bit(dlerror() ? dlerror() : "unknown error");
+        const char *rawErr = dlerror();
+        const QString firstErr = QString::fromLocal8Bit(rawErr ? rawErr : "unknown error");
 
         const QString appDir = QCoreApplication::applicationDirPath();
         const QStringList candidates = {
             QDir(appDir).filePath(QStringLiteral("../lib/kvision/libPlayCtrl.so")),
+            QDir(appDir).filePath(QStringLiteral("../lib64/kvision/libPlayCtrl.so")),
             QDir(appDir).filePath(QStringLiteral("../src/hikvision_sdk/lib/libPlayCtrl.so")),
             QDir(appDir).filePath(QStringLiteral("libPlayCtrl.so")),
         };

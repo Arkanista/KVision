@@ -161,3 +161,29 @@ TEST(ConfigBackup, SanitizesPasswordsStreamKeysAndRtspUrls)
     EXPECT_TRUE(text.contains(QStringLiteral("192.168.1.100")));
     EXPECT_TRUE(text.contains(QStringLiteral("rtsp://admin:***REDACTED***@192.168.1.50:554")));
 }
+
+TEST(ConfigBackup, RedactsAtSignInUrlPasswordAndCommaInIniPassword)
+{
+    QTemporaryDir tmp;
+    ASSERT_TRUE(tmp.isValid());
+
+    const QString cfgPath = tmp.filePath(QStringLiteral("KVision.conf"));
+    QFile f(cfgPath);
+    ASSERT_TRUE(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write("[RemoteControl]\n"
+            "password=abc,12345\n"
+            "[ViewportsLayoutsCollection]\n"
+            "models=\"[{\\\"items\\\":[{\\\"url\\\":\\\"rtsp://admin:P@ss123@192.168.1.50/stream\\\"}]}]\"\n");
+    f.close();
+
+    QString err;
+    const QByteArray sanitized = ConfigBackup::sanitizeConfigFile(cfgPath, &err);
+    ASSERT_FALSE(sanitized.isEmpty()) << err.toStdString();
+
+    const QString text = QString::fromUtf8(sanitized);
+    EXPECT_FALSE(text.contains(QStringLiteral("abc")));
+    EXPECT_FALSE(text.contains(QStringLiteral("12345")));
+    EXPECT_FALSE(text.contains(QStringLiteral("P@ss123")));
+    EXPECT_FALSE(text.contains(QStringLiteral("ss123")));
+    EXPECT_TRUE(text.contains(QStringLiteral("rtsp://admin:***REDACTED***@192.168.1.50/stream")));
+}

@@ -76,7 +76,12 @@ public:
     int packetQueueLength() const { return m_threadTask.argsQueue()->length(); }
     int frameQueueLength() const { return m_counters.frameQueueLength; }
 
-    void setKeyFramesOnly(bool enabled) { m_keyFramesOnly.store(enabled, std::memory_order_relaxed); }
+    void setKeyFramesOnly(bool enabled) {
+        const bool prev = m_keyFramesOnly.exchange(enabled, std::memory_order_relaxed);
+        if (prev && !enabled) {
+            requestResumeSync();
+        }
+    }
     void setFastDecode(bool enabled) { m_fastDecode.store(enabled, std::memory_order_relaxed); }
     void setSkipNonRef(bool enabled) { m_skipNonRef.store(enabled, std::memory_order_relaxed); }
     void requestResumeSync() { m_needResumeSync.store(true, std::memory_order_release); }

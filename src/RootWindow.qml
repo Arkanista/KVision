@@ -401,7 +401,7 @@ ApplicationWindow {
             hasNewVersion = true;
             newVersionString = latest;
             var url = String(releaseUrl || "").trim();
-            newVersionUrl = url !== "" ? url : endpoints.defaultReleaseUrl;
+            newVersionUrl = /^https?:\/\//i.test(url) ? url : endpoints.defaultReleaseUrl;
             updateCheckStatus = "available";
         } else {
             hasNewVersion = false;
@@ -810,6 +810,10 @@ ApplicationWindow {
         var kp = String(keyPath || "").trim();
         var p = parseInt(port, 10);
 
+        if (u !== remoteSettings.username) {
+            remoteSettings.passwordHash = "";
+            Context.writeSetting("RemoteControl", "passwordHash", "");
+        }
         remoteSettings.username = u;
         remoteSettings.password = pw;
         remoteSettings.useHttps = tls;
@@ -895,8 +899,37 @@ ApplicationWindow {
         Context.writeSetting("AuxiliaryLayout_" + Context.auxiliaryId, "currentIndex", idx);
     }
 
-    function performCleanRestart() {
-        rootWindow.flushSettingsToDisk();
+    function performCleanRestart(skipFlush) {
+        if (!skipFlush) {
+            rootWindow.flushSettingsToDisk();
+            if (generalSettings.rememberWindowPlacement) {
+                WindowPlacement.savePlacement(rootWindow, rootWindow.windowPlacementCategory, Context.config.fullScreen);
+                if (!Context.isAuxiliary) {
+                    RemoteControl.broadcastAuxiliaryCommand("save-placement", 400);
+                    Context.prepareForExitOrRestart();
+                }
+            } else if (!Context.isAuxiliary) {
+                Context.clearSavedOpenAuxiliaryIds();
+            }
+        }
+        if (!Context.isAuxiliary) {
+            RemoteControl.broadcastAuxiliaryCommand("close", 300);
+        }
+        Context.restartApplication();
+    }
+
+    function performCleanQuit() {
+        if (!Context.isAuxiliary && !rootWindow.isSyncing) {
+            rootWindow.flushSettingsToDisk();
+        } else if (saveTimer.running) {
+            saveTimer.stop();
+            if (!rootWindow.isSyncing) {
+                var json = JSON.stringify(layoutsCollectionModel.toJSValue());
+                rootWindow.lastSavedModelsJson = json;
+                layoutsCollectionSettings.models = json;
+                console.log("[Sync] Emergency immediate layouts save completed on close.");
+            }
+        }
         if (generalSettings.rememberWindowPlacement) {
             WindowPlacement.savePlacement(rootWindow, rootWindow.windowPlacementCategory, Context.config.fullScreen);
             if (!Context.isAuxiliary) {
@@ -906,7 +939,15 @@ ApplicationWindow {
         } else if (!Context.isAuxiliary) {
             Context.clearSavedOpenAuxiliaryIds();
         }
-        Context.restartApplication();
+        if (Context.isAuxiliary && generalSettings.rememberAuxiliaryLayouts) {
+            rootWindow.saveAuxiliaryLayoutIndex();
+        }
+        if (!Context.isAuxiliary) {
+            RemoteControl.broadcastAuxiliaryCommand("close", 300);
+        }
+        rootWindow.closeAccepted = true;
+        rootWindow.hide();
+        Qt.quit();
     }
 
     function resetAllWindowPlacements() {
@@ -925,7 +966,8 @@ ApplicationWindow {
         id: remoteRestartTimer
         interval: 250
         repeat: false
-        onTriggered: rootWindow.performCleanRestart()
+        property bool skipFlush: false
+        onTriggered: rootWindow.performCleanRestart(remoteRestartTimer.skipFlush)
     }
 
     Timer {
@@ -1270,7 +1312,13 @@ ApplicationWindow {
         function onConfigImportRequested(tempFilePath, restartAfter) {
             var ok = Context.importSettings(tempFilePath);
             RemoteControl.setConfigImportResult(ok);
+            if (ok) {
+                rootWindow.lastRecordersSaveTime = 0;
+                rootWindow.lastSavedRecordersJson = "";
+                rootWindow.lastLoadedRecordersJson = "";
+            }
             if (ok && restartAfter) {
+                remoteRestartTimer.skipFlush = true;
                 remoteRestartTimer.restart();
             }
         }
@@ -1462,7 +1510,8 @@ ApplicationWindow {
                     Context.writeSetting("View", "viewportBadgeFontSize", fsVal);
                 }
             } else if (name === "restart") {
-                rootWindow.performCleanRestart();
+                remoteRestartTimer.skipFlush = false;
+                rootWindow.performCleanRestart(false);
             }
         }
     }
@@ -1595,6 +1644,7 @@ ApplicationWindow {
         var diskEnableDiagnosticLogs = Context.readSetting("", "enableDiagnosticLogs", false);
         if (generalSettings.enableDiagnosticLogs !== diskEnableDiagnosticLogs) {
             generalSettings.enableDiagnosticLogs = diskEnableDiagnosticLogs;
+            Context.setDiagnosticLoggingEnabled(diskEnableDiagnosticLogs);
         }
         var diskCheckForUpdatesEnabled = Context.readSetting("", "checkForUpdatesEnabled", true);
         if (generalSettings.checkForUpdatesEnabled !== diskCheckForUpdatesEnabled) {
@@ -2599,12 +2649,7 @@ ApplicationWindow {
     }
     Shortcut {
         sequence: StandardKey.Quit
-        onActivated: {
-            if (!Context.isAuxiliary && !rootWindow.isSyncing) {
-                rootWindow.flushSettingsToDisk();
-            }
-            Qt.quit();
-        }
+        onActivated: rootWindow.performCleanQuit()
     }
 
     Shortcut {
@@ -4713,34 +4758,7 @@ ApplicationWindow {
         confirmButtonText: qsTr("LNG_00005")
         cancelButtonText: qsTr("LNG_00004")
         isDanger: true
-        onAccepted: {
-            if (!Context.isAuxiliary && !rootWindow.isSyncing) {
-                rootWindow.flushSettingsToDisk();
-            } else if (saveTimer.running) {
-                saveTimer.stop();
-                if (!rootWindow.isSyncing) {
-                    var json = JSON.stringify(layoutsCollectionModel.toJSValue());
-                    rootWindow.lastSavedModelsJson = json;
-                    layoutsCollectionSettings.models = json;
-                    console.log("[Sync] Emergency immediate layouts save completed on close.");
-                }
-            }
-            if (generalSettings.rememberWindowPlacement) {
-                WindowPlacement.savePlacement(rootWindow, rootWindow.windowPlacementCategory, Context.config.fullScreen);
-                if (!Context.isAuxiliary) {
-                    RemoteControl.broadcastAuxiliaryCommand("save-placement", 400);
-                    Context.prepareForExitOrRestart();
-                }
-            } else if (!Context.isAuxiliary) {
-                Context.clearSavedOpenAuxiliaryIds();
-            }
-            if (Context.isAuxiliary && generalSettings.rememberAuxiliaryLayouts) {
-                rootWindow.saveAuxiliaryLayoutIndex();
-            }
-            rootWindow.closeAccepted = true;
-            rootWindow.hide();
-            Qt.quit();
-        }
+        onAccepted: rootWindow.performCleanQuit()
     }
 
     NvrStatusDialog {

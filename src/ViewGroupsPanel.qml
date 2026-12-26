@@ -1174,6 +1174,14 @@ ColumnLayout {
                             text: rootPanel.renameDraftText
                             onTextEdited: rootPanel.renameDraftText = text
                             onAccepted: rootPanel.renameGroup(rootPanel.activeGroupName, renameGroupField.text)
+                            Connections {
+                                target: rootPanel
+                                function onRenameDraftTextChanged() {
+                                    if (renameGroupField.text !== rootPanel.renameDraftText) {
+                                        renameGroupField.text = rootPanel.renameDraftText;
+                                    }
+                                }
+                            }
                             background: Rectangle {
                                 color: "#0f151b"
                                 radius: 5
@@ -1232,7 +1240,12 @@ ColumnLayout {
                         text: qsTr("LNG_00618")
                         checked: rootPanel.isGroupSelected ? rootPanel.isGroupCollapsedByDefault(rootPanel.activeGroupName) : false
                         palette.highlight: "#00f5d4"
-                        onToggled: rootPanel.setGroupCollapsedByDefault(rootPanel.activeGroupName, checked)
+                        onToggled: {
+                            rootPanel.setGroupCollapsedByDefault(rootPanel.activeGroupName, checked);
+                            checked = Qt.binding(function() {
+                                return rootPanel.isGroupSelected ? rootPanel.isGroupCollapsedByDefault(rootPanel.activeGroupName) : false;
+                            });
+                        }
                     }
 
                     // Draggable members order strip

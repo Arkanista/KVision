@@ -87,3 +87,16 @@ TEST(IpAccessControl, ValidationAndPublicWildcardDetection)
     EXPECT_TRUE(pub.valid);
     EXPECT_TRUE(pub.hasPublicOrWildcard);
 }
+
+TEST(IpAccessControl, HandlesCommasInCommentsAndCrossBlockPublicRanges)
+{
+    const auto withComments = IpAccessControl::parseRules(
+        QStringLiteral("# Office, VPN; branch\n10.0.0.0/24 // floor 1, desk 2\n192.168.1.10; 192.168.1.20"));
+    EXPECT_TRUE(withComments.valid);
+    EXPECT_EQ(withComments.count, 3);
+    EXPECT_FALSE(withComments.hasPublicOrWildcard);
+
+    const auto spanning = IpAccessControl::parseRules(QStringLiteral("10.0.0.1-192.168.1.1"));
+    EXPECT_TRUE(spanning.valid);
+    EXPECT_TRUE(spanning.hasPublicOrWildcard);
+}

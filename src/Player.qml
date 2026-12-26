@@ -202,14 +202,21 @@ FocusScope {
     readonly property int activeEcoMaxFps: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.generalSettings && rootWindow.generalSettings.ecoMaxFps > 0)
         ? rootWindow.generalSettings.ecoMaxFps
         : ((typeof generalSettings !== "undefined" && generalSettings && generalSettings.ecoMaxFps > 0) ? generalSettings.ecoMaxFps : 12)
+    property int activeCameraCountHint: -1
     readonly property int layoutActiveCameraCount: {
+        if (root.activeCameraCountHint >= 0) {
+            return root.activeCameraCountHint;
+        }
         var _c = root.layoutModel ? root.layoutModel.count : 0;
         void(_c);
         return (typeof rootWindow !== "undefined" && rootWindow && root.layoutModel && rootWindow.computeLayoutActiveCameraCount)
             ? rootWindow.computeLayoutActiveCameraCount(root.layoutModel)
             : 1;
     }
-    readonly property bool gridEcoActive: !root.isFullScreen && !root.isOneToOne && !root.isQuickPlayback
+    readonly property bool isSingleCellLayout: !!(root.layoutModel && root.layoutModel.size
+                                                  && root.layoutModel.size.width <= 1
+                                                  && root.layoutModel.size.height <= 1)
+    readonly property bool gridEcoActive: !root.isFullScreen && !root.isOneToOne && !root.isQuickPlayback && !root.isSingleCellLayout
     readonly property bool pausePresentationActive: {
         var pauseOpt = (typeof rootWindow !== "undefined" && rootWindow && rootWindow.generalSettings)
             ? !!rootWindow.generalSettings.pauseRenderWhenMinimized

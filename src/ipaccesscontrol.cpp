@@ -44,10 +44,22 @@ QString stripInlineComment(const QString &line)
 bool isBroadOrPublicRule(const IpAccessControl::Rule &rule)
 {
     if (rule.isRange) {
+        static const QList<QPair<QHostAddress, int>> kPrivateV4Blocks = {
+            QHostAddress::parseSubnet(QStringLiteral("10.0.0.0/8")),
+            QHostAddress::parseSubnet(QStringLiteral("172.16.0.0/12")),
+            QHostAddress::parseSubnet(QStringLiteral("192.168.0.0/16")),
+            QHostAddress::parseSubnet(QStringLiteral("127.0.0.0/8")),
+            QHostAddress::parseSubnet(QStringLiteral("169.254.0.0/16")),
+            QHostAddress::parseSubnet(QStringLiteral("100.64.0.0/10"))
+        };
         const QHostAddress startAddr(rule.rangeStart);
         const QHostAddress endAddr(rule.rangeEnd);
-        return !IpAccessControl::isPrivateOrLocal(startAddr)
-            || !IpAccessControl::isPrivateOrLocal(endAddr);
+        for (const auto &block : kPrivateV4Blocks) {
+            if (startAddr.isInSubnet(block) && endAddr.isInSubnet(block)) {
+                return false;
+            }
+        }
+        return true;
     }
     if (rule.subnet.protocol() == QAbstractSocket::IPv4Protocol) {
         if (rule.prefix < 8) {
@@ -146,12 +158,22 @@ IpAccessControl::ValidationResult IpAccessControl::parseRules(const QString &tex
         outRules->clear();
     }
 
-    const QStringList lines = text.split(QRegularExpression(QStringLiteral("[\\r\\n,;]+")));
-    for (const QString &rawLine : lines) {
-        const QString entry = stripInlineComment(rawLine);
-        if (entry.isEmpty()) {
+    const QStringList rawLines = text.split(QRegularExpression(QStringLiteral("[\\r\\n]+")));
+    QStringList entries;
+    for (const QString &rawLine : rawLines) {
+        const QString noComment = stripInlineComment(rawLine);
+        if (noComment.isEmpty()) {
             continue;
         }
+        const QStringList tokens = noComment.split(QRegularExpression(QStringLiteral("[,;]+")), Qt::SkipEmptyParts);
+        for (const QString &tok : tokens) {
+            const QString trimmed = tok.trimmed();
+            if (!trimmed.isEmpty()) {
+                entries.append(trimmed);
+            }
+        }
+    }
+    for (const QString &entry : entries) {
 
         Rule rule;
         rule.raw = entry;

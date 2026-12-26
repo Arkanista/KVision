@@ -42,6 +42,15 @@ enum class IpcStatus {
     Error
 };
 
+QString readIniStringValue(const QSettings &settings, const QString &key)
+{
+    const QVariant val = settings.value(key, QString());
+    if (val.type() == QVariant::StringList) {
+        return val.toStringList().join(QStringLiteral(", "));
+    }
+    return val.toString();
+}
+
 #ifdef _WIN32
 void attachParentConsoleIfNeeded()
 {
@@ -341,8 +350,8 @@ QJsonObject readOfflineRemoteStatus(const QString &configPath)
     const QString stationName = settings.value(QStringLiteral("stationName"), QString()).toString().trimmed();
     const bool allowPriv = settings.value(QStringLiteral("allowPrivateNetworks"), true).toBool();
     const bool allowLoop = settings.value(QStringLiteral("allowLoopback"), true).toBool();
-    const QString allowedIps = settings.value(QStringLiteral("allowedIps"), QString()).toString();
-    const QString blockedIps = settings.value(QStringLiteral("blockedIps"), QString()).toString();
+    const QString allowedIps = readIniStringValue(settings, QStringLiteral("allowedIps"));
+    const QString blockedIps = readIniStringValue(settings, QStringLiteral("blockedIps"));
     const int retention = qBound(1, settings.value(QStringLiteral("auditLogRetentionDays"), 30).toInt(), 3650);
     settings.endGroup();
 
@@ -411,8 +420,8 @@ QJsonObject applyOfflineRemoteConfig(const QString &configPath, const QJsonObjec
     const QString curStation = settings.value(QStringLiteral("stationName"), QString()).toString().trimmed();
     const bool curAllowPriv = settings.value(QStringLiteral("allowPrivateNetworks"), true).toBool();
     const bool curAllowLoop = settings.value(QStringLiteral("allowLoopback"), true).toBool();
-    const QString curAllowedIps = settings.value(QStringLiteral("allowedIps"), QString()).toString();
-    const QString curBlockedIps = settings.value(QStringLiteral("blockedIps"), QString()).toString();
+    const QString curAllowedIps = readIniStringValue(settings, QStringLiteral("allowedIps"));
+    const QString curBlockedIps = readIniStringValue(settings, QStringLiteral("blockedIps"));
     const int curRetention = qBound(1, settings.value(QStringLiteral("auditLogRetentionDays"), 30).toInt(), 3650);
     settings.endGroup();
 

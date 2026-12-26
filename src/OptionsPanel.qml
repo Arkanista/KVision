@@ -6103,6 +6103,21 @@ FocusScope {
                         }
                     }
 
+                    Connections {
+                        target: Context
+                        function onConfigFileChanged() {
+                            if (remotePageCol.isSyncingForm) {
+                                return;
+                            }
+                            if (rcStationNameField.activeFocus || rcUserField.activeFocus || rcPassField.activeFocus
+                                || rcPortField.activeFocus || rcCertPathField.activeFocus || rcKeyPathField.activeFocus
+                                || rcAllowIpsArea.activeFocus || rcBlockIpsArea.activeFocus) {
+                                return;
+                            }
+                            Qt.callLater(remotePageCol.syncRemoteForm);
+                        }
+                    }
+
                     function refreshAclValidation() {
                         allowValidation = RemoteControl.validateIpRules(rcAllowIpsArea.text);
                         blockValidation = RemoteControl.validateIpRules(rcBlockIpsArea.text);
@@ -7746,6 +7761,11 @@ FocusScope {
                             importSnapshotPathField.text,
                             importVideoPathField.text
                         );
+                        if (ok && typeof rootWindow !== "undefined" && rootWindow) {
+                            rootWindow.lastRecordersSaveTime = 0;
+                            rootWindow.lastSavedRecordersJson = "";
+                            rootWindow.lastLoadedRecordersJson = "";
+                        }
                         pageImportExportScrollView.statusSuccess = ok;
                         pageImportExportScrollView.statusMessage = ok
                             ? qsTr("LNG_00562").arg(importPathsDialog.sourcePath)

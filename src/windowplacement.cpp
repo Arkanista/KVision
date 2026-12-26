@@ -360,7 +360,7 @@ QString WindowPlacement::restoreAndShow(QWindow *window,
             window->setScreen(target);
             window->showFullScreen();
             QTimer::singleShot(180, this, [this, winPtr, targetState, normalRect]() {
-                if (!winPtr) {
+                if (!winPtr || !winPtr->isVisible()) {
                     return;
                 }
                 if (targetState == QLatin1String("maximized")) {
@@ -486,13 +486,30 @@ void WindowPlacement::resetWindowToDefault(QWindow *window)
     QScreen *primary = QGuiApplication::primaryScreen();
     const QRect avail = primary ? primary->availableGeometry() : QRect(0, 0, 1920, 1080);
     const QRect rect = computeClampedRect(avail, SavedWindowPlacement(), true);
-    if (primary) {
-        window->setScreen(primary);
-    }
-    window->showNormal();
     if (isWayland()) {
-        window->resize(rect.size());
+        if (primary && QGuiApplication::screens().size() > 1 && window->screen() != primary) {
+            QPointer<QWindow> winPtr(window);
+            window->setScreen(primary);
+            window->showFullScreen();
+            QTimer::singleShot(160, this, [winPtr, rect]() {
+                if (!winPtr || !winPtr->isVisible()) {
+                    return;
+                }
+                winPtr->showNormal();
+                winPtr->resize(rect.size());
+            });
+        } else {
+            if (primary) {
+                window->setScreen(primary);
+            }
+            window->showNormal();
+            window->resize(rect.size());
+        }
     } else {
+        if (primary) {
+            window->setScreen(primary);
+        }
+        window->showNormal();
         window->setGeometry(rect);
     }
 }

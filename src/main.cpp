@@ -68,37 +68,54 @@ QMutex g_logMutex;
 std::atomic<bool> g_logFileActive{false};
 
 void setDiagnosticFileLogging(bool enabled) {
-    QMutexLocker locker(&g_logMutex);
     if (!enabled) {
-        if (g_logFile) {
+        QFile *oldFile = nullptr;
+        {
+            QMutexLocker locker(&g_logMutex);
             g_logFileActive.store(false, std::memory_order_release);
-            if (g_logFile->isOpen()) {
-                QTextStream out(g_logFile);
+            oldFile = g_logFile;
+            g_logFile = nullptr;
+        }
+        if (oldFile) {
+            if (oldFile->isOpen()) {
+                QTextStream out(oldFile);
                 out << "=== KVision Log Stopped at " << QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss") << " ===\n";
                 out.flush();
-                g_logFile->close();
+                oldFile->close();
             }
-            delete g_logFile;
-            g_logFile = nullptr;
+            delete oldFile;
         }
         return;
     }
-    if (g_logFile) {
+    if (g_logFileActive.load(std::memory_order_acquire)) {
         return;
     }
     const QString cfgPath = Context::config() ? Context::config()->fileName() : QSettings().fileName();
     const QString logDir = QFileInfo(cfgPath).absolutePath() + QStringLiteral("/log");
     QDir().mkpath(logDir);
     const QString logFilePath = logDir + QStringLiteral("/kvision_diagnostic.log");
-    g_logFile = new QFile(logFilePath);
-    if (g_logFile->open(QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text)) {
-        g_logFileActive.store(true, std::memory_order_release);
-        QTextStream out(g_logFile);
+    QFile *newFile = new QFile(logFilePath);
+    if (!newFile->open(QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text)) {
+        delete newFile;
+        return;
+    }
+    {
+        QTextStream out(newFile);
         out << "\n=== KVision Log Started at " << QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss") << " ===\n";
         out.flush();
-    } else {
-        delete g_logFile;
-        g_logFile = nullptr;
+    }
+    bool installed = false;
+    {
+        QMutexLocker locker(&g_logMutex);
+        if (!g_logFile) {
+            g_logFile = newFile;
+            g_logFileActive.store(true, std::memory_order_release);
+            installed = true;
+        }
+    }
+    if (!installed) {
+        newFile->close();
+        delete newFile;
     }
 }
 

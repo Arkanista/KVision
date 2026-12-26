@@ -136,6 +136,15 @@ QByteArray emptyGridPayload()
         "\"cells\":[]}");
 }
 
+QString readIniStringValue(const QSettings &settings, const QString &key)
+{
+    const QVariant val = settings.value(key, QString());
+    if (val.type() == QVariant::StringList) {
+        return val.toStringList().join(QStringLiteral(", "));
+    }
+    return val.toString();
+}
+
 QHash<QByteArray, QByteArray> parseDigest(const QByteArray &header)
 {
     QHash<QByteArray, QByteArray> fields;
@@ -292,18 +301,35 @@ bool generateSelfSignedWithOpenSsl(const QString &certPath, const QString &keyPa
 #ifdef Q_OS_WIN
 bool generateSelfSignedWithPowerShell(const QString &certPath, const QString &keyPath)
 {
-    const QString psBin = QStandardPaths::findExecutable(QStringLiteral("powershell"));
+    QString psBin = QStandardPaths::findExecutable(QStringLiteral("pwsh"));
+    if (psBin.isEmpty()) {
+        psBin = QStandardPaths::findExecutable(QStringLiteral("powershell"));
+    }
     if (psBin.isEmpty()) {
         return false;
     }
     const QString nativeCert = QDir::toNativeSeparators(certPath).replace(QLatin1Char('\''), QStringLiteral("''"));
     const QString nativeKey = QDir::toNativeSeparators(keyPath).replace(QLatin1Char('\''), QStringLiteral("''"));
     const QString script = QStringLiteral(
+        "$ErrorActionPreference = 'Stop';"
+        "function DerLen([int]$n) {"
+        "  if ($n -lt 128) { return [byte[]]@($n) }"
+        "  if ($n -lt 256) { return [byte[]]@(0x81, $n) }"
+        "  return [byte[]]@(0x82, [byte](($n -shr 8) -band 0xFF), [byte]($n -band 0xFF))"
+        "}"
+        "function DerInt([byte[]]$v) {"
+        "  $i = 0; while ($i -lt ($v.Length - 1) -and $v[$i] -eq 0) { $i++ }"
+        "  $s = [byte[]]$v[$i..($v.Length - 1)];"
+        "  if (($s[0] -band 0x80) -ne 0) { $s = [byte[]]@(0) + $s }"
+        "  return [byte[]]@(0x02) + (DerLen $s.Length) + $s"
+        "}"
         "$rsa = [System.Security.Cryptography.RSA]::Create(2048);"
         "$req = [System.Security.Cryptography.X509Certificates.CertificateRequest]::new('CN=KVision Remote Control', $rsa, [System.Security.Cryptography.HashAlgorithmName]::SHA256, [System.Security.Cryptography.RSASignaturePadding]::Pkcs1);"
         "$cert = $req.CreateSelfSigned([DateTimeOffset]::UtcNow.AddDays(-1), [DateTimeOffset]::UtcNow.AddYears(10));"
         "$certPem = \"-----BEGIN CERTIFICATE-----`n\" + [Convert]::ToBase64String($cert.RawData, 'InsertLineBreaks') + \"`n-----END CERTIFICATE-----`n\";"
-        "$keyBytes = $rsa.ExportRSAPrivateKey();"
+        "$p = $rsa.ExportParameters($true);"
+        "$body = [byte[]]((DerInt ([byte[]]@(0))) + (DerInt $p.Modulus) + (DerInt $p.Exponent) + (DerInt $p.D) + (DerInt $p.P) + (DerInt $p.Q) + (DerInt $p.DP) + (DerInt $p.DQ) + (DerInt $p.InverseQ));"
+        "$keyBytes = [byte[]](@([byte]0x30) + (DerLen $body.Length) + $body);"
         "$keyPem = \"-----BEGIN RSA PRIVATE KEY-----`n\" + [Convert]::ToBase64String($keyBytes, 'InsertLineBreaks') + \"`n-----END RSA PRIVATE KEY-----`n\";"
         "[IO.File]::WriteAllText('%1', $certPem);"
         "[IO.File]::WriteAllText('%2', $keyPem);"
@@ -774,24 +800,45 @@ QString RemoteControl::controlPipeName(const QString &configPath)
 bool RemoteControl::start(int port, const QString &username, const QString &passwordHash,
                           bool useHttps, const QString &customCertPath, const QString &customKeyPath)
 {
-    stop();
     if (username.isEmpty() || passwordHash.size() != 32 || port < 1024 || port > 65535) {
         setLastError(QStringLiteral("Invalid username, password, or port (1024-65535)."));
         return false;
     }
 
+    const bool wasRunning = running();
+    const int prevPort = m_activePort;
+    const bool prevHttps = m_useHttps;
+    const QString prevUser = m_username;
+    const QByteArray prevHash = m_passwordHash;
+    const QString prevCustomCert = m_activeCustomCertPath;
+    const QString prevCustomKey = m_activeCustomKeyPath;
+    const QString prevCertPath = m_certPath;
+    const QString prevCertFingerprint = m_certFingerprint;
+#ifndef QT_NO_SSL
+    const QSslCertificate prevSslCert = m_sslCert;
+    const QSslKey prevSslKey = m_sslKey;
+#endif
+
     if (useHttps) {
         if (!loadTlsMaterials(customCertPath, customKeyPath, false)) {
+#ifndef QT_NO_SSL
+            m_sslCert = prevSslCert;
+            m_sslKey = prevSslKey;
+#endif
+            setCertInfo(prevCertPath, prevCertFingerprint);
             return false;
         }
-#ifndef QT_NO_SSL
-        static_cast<TlsTcpServer *>(m_server)->configureTls(true, m_sslCert, m_sslKey);
-#endif
-    } else {
-#ifndef QT_NO_SSL
-        static_cast<TlsTcpServer *>(m_server)->configureTls(false, QSslCertificate(), QSslKey());
-#endif
     }
+
+    stop();
+
+#ifndef QT_NO_SSL
+    if (useHttps) {
+        static_cast<TlsTcpServer *>(m_server)->configureTls(true, m_sslCert, m_sslKey);
+    } else {
+        static_cast<TlsTcpServer *>(m_server)->configureTls(false, QSslCertificate(), QSslKey());
+    }
+#endif
 
     m_useHttps = useHttps;
     m_username = username;
@@ -801,6 +848,23 @@ bool RemoteControl::start(int port, const QString &username, const QString &pass
 
     if (!m_server->listen(QHostAddress::Any, static_cast<quint16>(port))) {
         const QString err = m_server->errorString();
+        m_useHttps = prevHttps;
+        m_username = prevUser;
+        m_passwordHash = prevHash;
+        m_activeCustomCertPath = prevCustomCert;
+        m_activeCustomKeyPath = prevCustomKey;
+#ifndef QT_NO_SSL
+        m_sslCert = prevSslCert;
+        m_sslKey = prevSslKey;
+        static_cast<TlsTcpServer *>(m_server)->configureTls(prevHttps, prevSslCert, prevSslKey);
+#endif
+        setCertInfo(prevCertPath, prevCertFingerprint);
+        if (wasRunning && prevPort >= 1024 && prevPort <= 65535
+            && m_server->listen(QHostAddress::Any, static_cast<quint16>(prevPort))) {
+            m_activePort = static_cast<int>(m_server->serverPort());
+            qWarning().noquote() << "[Remote] Rolled back to previous listener on port" << m_activePort;
+            emit runningChanged();
+        }
         setLastError(err);
         qWarning() << "[Remote] Could not listen on port" << port << err;
         return false;
@@ -918,8 +982,8 @@ void RemoteControl::syncWithConfig()
     const QString keyPath = settings.value(QStringLiteral("keyPath"), QString()).toString().trimmed();
     const bool allowPriv = settings.value(QStringLiteral("allowPrivateNetworks"), true).toBool();
     const bool allowLoop = settings.value(QStringLiteral("allowLoopback"), true).toBool();
-    const QString allowedIps = settings.value(QStringLiteral("allowedIps"), QString()).toString();
-    const QString blockedIps = settings.value(QStringLiteral("blockedIps"), QString()).toString();
+    const QString allowedIps = readIniStringValue(settings, QStringLiteral("allowedIps"));
+    const QString blockedIps = readIniStringValue(settings, QStringLiteral("blockedIps"));
     const int retention = qBound(1, settings.value(QStringLiteral("auditLogRetentionDays"), 30).toInt(), 3650);
     settings.endGroup();
 
@@ -997,8 +1061,8 @@ QJsonObject RemoteControl::buildRemoteStatusJson() const
     const QString stationName = settings.value(QStringLiteral("stationName"), QString()).toString().trimmed();
     const bool allowPriv = settings.value(QStringLiteral("allowPrivateNetworks"), true).toBool();
     const bool allowLoop = settings.value(QStringLiteral("allowLoopback"), true).toBool();
-    const QString allowedIps = settings.value(QStringLiteral("allowedIps"), QString()).toString();
-    const QString blockedIps = settings.value(QStringLiteral("blockedIps"), QString()).toString();
+    const QString allowedIps = readIniStringValue(settings, QStringLiteral("allowedIps"));
+    const QString blockedIps = readIniStringValue(settings, QStringLiteral("blockedIps"));
     const int retention = qBound(1, settings.value(QStringLiteral("auditLogRetentionDays"), 30).toInt(), 3650);
     settings.endGroup();
 
@@ -1058,8 +1122,8 @@ QJsonObject RemoteControl::handleControlConfigure(const QJsonObject &req)
     const QString curStation = settings.value(QStringLiteral("stationName"), QString()).toString().trimmed();
     const bool curAllowPriv = settings.value(QStringLiteral("allowPrivateNetworks"), true).toBool();
     const bool curAllowLoop = settings.value(QStringLiteral("allowLoopback"), true).toBool();
-    const QString curAllowedIps = settings.value(QStringLiteral("allowedIps"), QString()).toString();
-    const QString curBlockedIps = settings.value(QStringLiteral("blockedIps"), QString()).toString();
+    const QString curAllowedIps = readIniStringValue(settings, QStringLiteral("allowedIps"));
+    const QString curBlockedIps = readIniStringValue(settings, QStringLiteral("blockedIps"));
     const int curRetention = qBound(1, settings.value(QStringLiteral("auditLogRetentionDays"), 30).toInt(), 3650);
     settings.endGroup();
 
@@ -1464,10 +1528,11 @@ void RemoteControl::forwardToAuxiliary(int auxId, const QByteArray &jsonLine, in
             finish(200, buf->left(nl));
         }
     });
-    connect(ipc, &QLocalSocket::disconnected, ipc, [buf, finish, fail, done]() {
+    connect(ipc, &QLocalSocket::disconnected, ipc, [ipc, buf, finish, fail, done]() {
         if (*done) {
             return;
         }
+        buf->append(ipc->readAll());
         const QByteArray trimmed = buf->trimmed();
         if (!trimmed.isEmpty()) {
             finish(200, trimmed);
@@ -1477,10 +1542,20 @@ void RemoteControl::forwardToAuxiliary(int auxId, const QByteArray &jsonLine, in
     });
 #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
     connect(ipc, &QLocalSocket::errorOccurred, ipc,
-            [fail](QLocalSocket::LocalSocketError) { fail(); });
+            [fail](QLocalSocket::LocalSocketError err) {
+                if (err == QLocalSocket::PeerClosedError) {
+                    return;
+                }
+                fail();
+            });
 #else
     connect(ipc, QOverload<QLocalSocket::LocalSocketError>::of(&QLocalSocket::error), ipc,
-            [fail](QLocalSocket::LocalSocketError) { fail(); });
+            [fail](QLocalSocket::LocalSocketError err) {
+                if (err == QLocalSocket::PeerClosedError) {
+                    return;
+                }
+                fail();
+            });
 #endif
 
     timer->start(timeoutMs);
@@ -1946,6 +2021,10 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
     } else if (request.method == "POST" && request.target == "/api/config/import") {
         if (request.headers.value("x-kvision") != "1") {
             respond(socket, 403, "text/plain", "Forbidden");
+            return;
+        }
+        if (!m_useHttps) {
+            respond(socket, 403, "application/json", "{\"ok\":false,\"error\":\"https_required\"}");
             return;
         }
         if (request.body.trimmed().isEmpty()) {

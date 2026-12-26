@@ -32,7 +32,7 @@ QString redactUrlCredentials(const QString &input)
         return input;
     }
     static const QRegularExpression kUrlCredRe(
-        QStringLiteral(R"(([a-zA-Z][a-zA-Z0-9+.\-]*://[^/\s:@"'\\]+:)([^/\s@"'\\]+)(@))"));
+        QStringLiteral(R"(([a-zA-Z][a-zA-Z0-9+.\-]*://[^/\s:@"'\\]+:)([^/\s"'\\]+)(@))"));
     QString out = input;
     out.replace(kUrlCredRe, QStringLiteral("\\1%1\\3").arg(QLatin1String(kRedacted)));
     return out;
@@ -294,7 +294,10 @@ QByteArray sanitizeConfigFile(const QString &filePath, QString *outError)
             QVariant val = src.value(key);
             if (key == QLatin1String("RemoteControl/password")
                 || key == QLatin1String("RemoteControl/passwordHash")) {
-                if (!val.toString().isEmpty()) {
+                const bool hasVal = (val.type() == QVariant::StringList)
+                    ? !val.toStringList().isEmpty()
+                    : !val.toString().isEmpty();
+                if (hasVal) {
                     val = QString::fromLatin1(kRedacted);
                 }
             } else if (key == QLatin1String("Hikvision/recordersJson")) {

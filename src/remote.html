@@ -1482,12 +1482,13 @@ async function exportConfig(mode) {
 el("exportConfigSanitizedBtn").addEventListener("click", () => exportConfig("sanitized"));
 el("exportConfigFullBtn").addEventListener("click", () => exportConfig("full"));
 
+let currentIsHttps = true;
 function updateImportFileDisplay() {
   const input = el("importFileInput");
   const nameBox = el("importFileName");
   const files = input.files;
   const hasFile = !!(files && files.length > 0);
-  el("importConfigBtn").disabled = !hasFile;
+  el("importConfigBtn").disabled = !currentIsHttps || !hasFile;
   if (hasFile) {
     nameBox.textContent = files[0].name;
     nameBox.title = files[0].name;
@@ -1522,6 +1523,9 @@ el("importConfigBtn").addEventListener("click", async () => {
       body: text
     });
     const d = await r.json().catch(() => ({}));
+    if (r.status === 403 && d.error === "https_required") {
+      throw new Error(labels.backupHttpsOnly || "HTTPS required");
+    }
     if (!r.ok || !d.ok) throw new Error(d.error || r.status);
     msg.textContent = (labels.importSuccess || "Configuration imported.")
       + (d.preImportBackup ? (" (" + d.preImportBackup + ")") : "");
@@ -1553,14 +1557,18 @@ function render(s) {
 
   const proto = (s.protocol || "HTTPS").toUpperCase();
   const isHttps = (proto === "HTTPS");
+  currentIsHttps = isHttps;
   const protoPill = el("protoPill");
   protoPill.textContent = proto;
   protoPill.className = "pill " + (isHttps ? "https" : "http");
   el("configHttpBanner").style.display = isHttps ? "none" : "block";
   el("exportConfigSanitizedBtn").disabled = !isHttps;
   el("exportConfigFullBtn").disabled = !isHttps;
+  el("importFileInput").disabled = !isHttps;
   el("exportConfigSanitizedBtn").title = isHttps ? "" : (labels.backupHttpsOnly || "HTTPS required");
   el("exportConfigFullBtn").title = isHttps ? "" : (labels.backupHttpsOnly || "HTTPS required");
+  el("importConfigBtn").title = isHttps ? "" : (labels.backupHttpsOnly || "HTTPS required");
+  updateImportFileDisplay();
 
   const updPill = el("updatePill");
   if (s.updateText) {
@@ -1592,12 +1600,17 @@ function render(s) {
       const txt = document.createTextNode((s.updateText || "Update available") + timeStr + " ");
       updLine.appendChild(txt);
       if (s.updateUrl) {
-        const a = document.createElement("a");
-        a.href = s.updateUrl;
-        a.target = "_blank";
-        a.rel = "noopener";
-        a.textContent = s.updateUrl;
-        updLine.appendChild(a);
+        const safeUrl = String(s.updateUrl).trim();
+        if (/^https?:\/\//i.test(safeUrl)) {
+          const a = document.createElement("a");
+          a.href = safeUrl;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = safeUrl;
+          updLine.appendChild(a);
+        } else {
+          updLine.appendChild(document.createTextNode(safeUrl));
+        }
       }
       updLine.className = "status-line ok";
     } else {
@@ -2522,7 +2535,7 @@ async function refreshAuditLog() {
     const tbody = document.createElement("tbody");
     entries.forEach(e => {
       const tr = document.createElement("tr");
-      const tdTime = document.createElement("td"); tdTime.textContent = String(e.isoTime || "").replace("T", " ").replace("Z", "");
+      const tdTime = document.createElement("td"); tdTime.textContent = String(e.iso || e.isoTime || "").replace("T", " ").replace("Z", "");
       const tdType = document.createElement("td");
       const pill = document.createElement("span");
       const t = String(e.type || "");

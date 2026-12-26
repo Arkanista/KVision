@@ -187,10 +187,19 @@ void WindowVisibilityWatcher::onActiveChanged()
 
 void WindowVisibilityWatcher::onFrameSwapped()
 {
+    if (!m_window) {
+        return;
+    }
     const qint64 now = m_clock.elapsed();
     m_hasEverBeenExposed = true;
     m_lastFrameSwappedMs = now;
     m_probeSentMs = 0;
+
+    if (m_minimizedSticky
+        || m_window->visibility() == QWindow::Minimized
+        || m_window->visibility() == QWindow::Hidden) {
+        return;
+    }
 
     if (m_paused && (now - m_pausedAtMs) >= kResumeFrameGuardMs) {
         m_debounceTimer.stop();

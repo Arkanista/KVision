@@ -55,10 +55,18 @@ Context::~Context()
             }
             process->disconnect();
             if (process->state() != QProcess::NotRunning) {
-                process->terminate();
-                process->waitForFinished(1000);
+                if (!process->waitForFinished(400)) {
+#ifndef _WIN32
+                    process->terminate();
+                    process->waitForFinished(800);
+#endif
+                    if (process->state() != QProcess::NotRunning) {
+                        process->kill();
+                        process->waitForFinished(1000);
+                    }
+                }
             }
-            process->deleteLater();
+            delete process;
         }
         delete m_config;
         m_config = nullptr;
@@ -392,7 +400,10 @@ void Context::startAuxiliaryProcess(int requestedId)
     }
 
     int nextId = 1;
-    if (requestedId >= 1 && requestedId <= 3 && !usedIds.contains(requestedId)) {
+    if (requestedId >= 1 && requestedId <= 3) {
+        if (usedIds.contains(requestedId)) {
+            return;
+        }
         nextId = requestedId;
     } else {
         while (usedIds.contains(nextId)) {
