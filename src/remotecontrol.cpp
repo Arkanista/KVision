@@ -1381,26 +1381,6 @@ void RemoteControl::handleAuxSocket(QLocalSocket *socket)
             socket->write("{\"ok\":true}\n");
             socket->flush();
             socket->disconnectFromServer();
-        } else if (cmd == QLatin1String("grid-size")) {
-            const int sz = req.value(QStringLiteral("size")).toInt(-1);
-            if (sz >= 1 && sz <= 9) {
-                emit commandReceived(QStringLiteral("grid-size"), QString::number(sz));
-                socket->write("{\"ok\":true}\n");
-            } else {
-                socket->write("{\"ok\":false,\"error\":\"invalid_size\"}\n");
-            }
-            socket->flush();
-            socket->disconnectFromServer();
-        } else if (cmd == QLatin1String("grid-aspect")) {
-            const QString ar = req.value(QStringLiteral("aspect")).toString();
-            if (ar == QLatin1String("16:9") || ar == QLatin1String("4:3")) {
-                emit commandReceived(QStringLiteral("grid-aspect"), ar);
-                socket->write("{\"ok\":true}\n");
-            } else {
-                socket->write("{\"ok\":false,\"error\":\"invalid_aspect\"}\n");
-            }
-            socket->flush();
-            socket->disconnectFromServer();
         } else {
             socket->write("{\"ok\":false,\"error\":\"unknown_cmd\"}\n");
             socket->flush();
@@ -2074,40 +2054,6 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
                 return;
             }
             respond(socket, 400, "application/json", "{\"ok\":false,\"error\":\"invalid_aux_close\"}");
-            return;
-        } else if (name == QLatin1String("aux-grid-size")) {
-            const QStringList parts = value.split(QLatin1Char(':'));
-            if (parts.size() == 2) {
-                bool okAux = false, okSz = false;
-                const int auxId = parts[0].toInt(&okAux);
-                const int sz = parts[1].toInt(&okSz);
-                if (okAux && okSz && auxId > 0 && sz >= 1 && sz <= 9) {
-                    qInfo().noquote() << "[Remote] Command" << name << value << "from" << peer;
-                    logAudit(QStringLiteral("action"), QStringLiteral("command"), peer, authUser, name, value);
-                    forwardToAuxiliary(auxId,
-                                       QByteArray("{\"cmd\":\"grid-size\",\"size\":") + QByteArray::number(sz) + "}\n",
-                                       2500, QPointer<QTcpSocket>(socket), false);
-                    return;
-                }
-            }
-            respond(socket, 400, "application/json", "{\"ok\":false,\"error\":\"invalid_aux_grid_size\"}");
-            return;
-        } else if (name == QLatin1String("aux-grid-aspect")) {
-            const int colonIdx = value.indexOf(QLatin1Char(':'));
-            if (colonIdx > 0) {
-                bool okAux = false;
-                const int auxId = value.left(colonIdx).toInt(&okAux);
-                const QString ar = value.mid(colonIdx + 1);
-                if (okAux && auxId > 0 && (ar == QLatin1String("16:9") || ar == QLatin1String("4:3"))) {
-                    qInfo().noquote() << "[Remote] Command" << name << value << "from" << peer;
-                    logAudit(QStringLiteral("action"), QStringLiteral("command"), peer, authUser, name, value);
-                    forwardToAuxiliary(auxId,
-                                       QByteArray("{\"cmd\":\"grid-aspect\",\"aspect\":\"") + ar.toUtf8() + "\"}\n",
-                                       2500, QPointer<QTcpSocket>(socket), false);
-                    return;
-                }
-            }
-            respond(socket, 400, "application/json", "{\"ok\":false,\"error\":\"invalid_aux_grid_aspect\"}");
             return;
         }
         qInfo().noquote() << "[Remote] Command" << name << value << "from" << peer;

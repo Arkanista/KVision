@@ -1449,24 +1449,6 @@ ApplicationWindow {
                 Context.writeSetting("", "rememberAuxiliaryLayouts", ralOn);
             } else if (name === "reset-window-placements") {
                 rootWindow.resetAllWindowPlacements();
-            } else if (name === "grid-size") {
-                var gs = parseInt(value, 10);
-                if (!isNaN(gs) && gs >= 1 && gs <= 9 && stackLayout.currentIndex >= 0 && stackLayout.currentIndex < layoutsCollectionModel.count) {
-                    var gsModel = layoutsCollectionModel.get(stackLayout.currentIndex);
-                    if (gsModel) {
-                        gsModel.size = Qt.size(gs, gs);
-                    }
-                }
-            } else if (name === "grid-aspect") {
-                if ((value === "16:9" || value === "4:3") && stackLayout.currentIndex >= 0 && stackLayout.currentIndex < layoutsCollectionModel.count) {
-                    var arModel = layoutsCollectionModel.get(stackLayout.currentIndex);
-                    if (arModel) {
-                        arModel.aspectRatio = (value === "4:3") ? Qt.size(4, 3) : Qt.size(16, 9);
-                        if (typeof rootWindow.setRootWindowRatio === "function") {
-                            rootWindow.setRootWindowRatio(arModel.aspectRatio);
-                        }
-                    }
-                }
             } else if (name === "viewport-badge-font-size") {
                 var fsVal = parseInt(value, 10);
                 if (!isNaN(fsVal)) {

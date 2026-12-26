@@ -745,19 +745,6 @@
   /* Hide badges toggle inside grid preview */
   .grid-canvas.hide-badges .badges-top,
   .grid-canvas.hide-badges .cam-badge { display: none; }
-  .grid-ctl-select {
-    min-height: 28px;
-    padding: 2px 6px;
-    font: inherit;
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--text);
-    background: var(--ctrl);
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    cursor: pointer;
-  }
-  .grid-ctl-select:focus { outline: none; border-color: var(--accent); }
 
   /* Generic dialog modals (NVR, Audit, Backups, Restore) */
   .dialog-modal {
@@ -1097,21 +1084,6 @@
         <span class="pill" id="gridVramPill"></span>
       </div>
       <div class="modal-actions">
-        <select id="gridSizeSelect" class="grid-ctl-select" title="Grid size">
-          <option value="1">1&times;1</option>
-          <option value="2">2&times;2</option>
-          <option value="3">3&times;3</option>
-          <option value="4">4&times;4</option>
-          <option value="5">5&times;5</option>
-          <option value="6">6&times;6</option>
-          <option value="7">7&times;7</option>
-          <option value="8">8&times;8</option>
-          <option value="9">9&times;9</option>
-        </select>
-        <div class="dec-seg" id="gridAspectSeg">
-          <button type="button" id="gridAspect169Btn" data-ar="16:9">16:9</button>
-          <button type="button" id="gridAspect43Btn" data-ar="4:3">4:3</button>
-        </div>
         <button type="button" id="toggleBadgesBtn" aria-pressed="false" data-l="hideBadges">Hide badges</button>
         <span class="pill info-tip" id="gridNoticeTip" title="Live video is intentionally omitted to save CPU, GPU, and network resources.">i</span>
         <span class="pill" id="captureTimePill" style="display:none;"></span>
@@ -2305,23 +2277,6 @@ el("toggleBadgesBtn").addEventListener("click", () => {
 });
 updateHideBadgesButton();
 
-/* Grid size & aspect ratio controls inside #gridModal */
-el("gridSizeSelect").addEventListener("change", () => {
-  const sz = parseInt(el("gridSizeSelect").value, 10);
-  if (isNaN(sz) || sz < 1 || sz > 9) return;
-  if (activeGridWindowId > 0) send("aux-grid-size", activeGridWindowId + ":" + sz);
-  else send("grid-size", sz);
-  setTimeout(refreshGrid, 250);
-});
-["gridAspect169Btn", "gridAspect43Btn"].forEach(id => {
-  el(id).addEventListener("click", () => {
-    const ar = el(id).dataset.ar;
-    if (activeGridWindowId > 0) send("aux-grid-aspect", activeGridWindowId + ":" + ar);
-    else send("grid-aspect", ar);
-    setTimeout(refreshGrid, 250);
-  });
-});
-
 /* Windows & Monitors controls */
 el("openAuxBtn").addEventListener("click", () => send("open-aux"));
 el("identifyMonitorsBtn").addEventListener("click", () => send("identify-monitors"));
@@ -2790,15 +2745,6 @@ function renderGrid(g) {
   el("gridFlowPill").textContent = (labels.gridFlowing || "Flowing") + ": " + (sum.flowing || 0) + "/" + (sum.active || 0);
   el("gridGpuPill").textContent = "GPU: " + (sum.gpu || 0) + "  CPU: " + (sum.cpu || 0);
   el("gridVramPill").textContent = "~" + Number(sum.vramMB || 0).toFixed(1) + " MB VRAM";
-
-  if (document.activeElement !== el("gridSizeSelect") && cols === rows && cols >= 1 && cols <= 9) {
-    el("gridSizeSelect").value = String(cols);
-  }
-  const arStr = (Number(g.aspectWidth || 16) === 4 && Number(g.aspectHeight || 9) === 3) ? "4:3" : "16:9";
-  el("gridAspect169Btn").className = arStr === "16:9" ? "active-def" : "";
-  el("gridAspect43Btn").className = arStr === "4:3" ? "active-def" : "";
-  el("gridAspect169Btn").setAttribute("aria-pressed", arStr === "16:9");
-  el("gridAspect43Btn").setAttribute("aria-pressed", arStr === "4:3");
 
   updateGridCanvasSize(g);
   const canvas = el("gridCanvas");
