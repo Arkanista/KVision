@@ -50,5 +50,9 @@ if [ -f "kvision.rc" ]; then
     sed -i "s/VALUE \"ProductVersion\",   \"[^\"]*\"/VALUE \"ProductVersion\",   \"${NEW_VER}\\\\0\"/" kvision.rc
 fi
 
-echo "[+] Updated CMakeLists.txt, PKGBUILD, kvision.spec, README.md, and kvision.rc to ${NEW_VER}."
+if [ -f "packaging/windows/kvision.iss" ]; then
+    sed -i "s/#define MyAppVersion \"[^\"]*\"/#define MyAppVersion \"${NEW_VER}\"/" packaging/windows/kvision.iss
+fi
+
+echo "[+] Updated CMakeLists.txt, PKGBUILD, kvision.spec, README.md, kvision.rc, and kvision.iss to ${NEW_VER}."
 echo "[*] Remember to add release notes to CHANGELOG.md, debian/changelog, packaging/arch/changelog, and src/OptionsPanel.qml."

@@ -216,10 +216,17 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $cmakeText = Get-Content CMakeLists.txt -Raw
-          $ver = "2.8.1"
-          if ($cmakeText -match 'project\s*\(\s*kvision\s+VERSION\s+([0-9]+\.[0-9]+\.[0-9]+)') {
+          $maj = $null; $min = $null; $pat = $null; $ver = $null
+          if ($cmakeText -match '(?m)^set\(\s*VER_MAJ\s+([0-9]+)\s*\)') { $maj = $Matches[1] }
+          if ($cmakeText -match '(?m)^set\(\s*VER_MIN\s+([0-9]+)\s*\)') { $min = $Matches[1] }
+          if ($cmakeText -match '(?m)^set\(\s*VER_PAT\s+([0-9]+)\s*\)') { $pat = $Matches[1] }
+          if ($null -ne $maj -and $null -ne $min -and $null -ne $pat) {
+            $ver = "$maj.$min.$pat"
+          } elseif ($cmakeText -match 'project\s*\(\s*kvision\s+VERSION\s+([0-9]+\.[0-9]+\.[0-9]+)') {
             $ver = $Matches[1]
           }
+          if (-not $ver) { throw "Failed to parse version from CMakeLists.txt" }
+          Write-Host "Installer version: $ver"
           $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) {
             choco install innosetup -y --no-progress

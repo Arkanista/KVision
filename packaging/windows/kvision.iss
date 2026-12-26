@@ -1,5 +1,5 @@
 #ifndef MyAppVersion
-  #define MyAppVersion "2.8.1"
+  #define MyAppVersion "3.3.3"
 #endif
 
 #ifndef SourceDir
@@ -11,6 +11,7 @@ AppId={{7B6E8E5A-3A2C-4F1D-9B7A-8C4E2D1F9A01}
 AppName=KVision VMS
 AppVersion={#MyAppVersion}
 AppVerName=KVision VMS {#MyAppVersion}
+VersionInfoVersion={#MyAppVersion}
 AppPublisher=Arkanista
 AppPublisherURL=https://github.com/Arkanista/KVision
 AppSupportURL=https://github.com/Arkanista/KVision/issues
