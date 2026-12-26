@@ -2821,16 +2821,22 @@ FocusScope {
                                         radius: 4
                                         border.color: auxiliaryLimitField.activeFocus ? "#ff7a00" : "#2a3540"
                                     }
-                                    onTextChanged: {
-                                        var val = parseInt(text);
-                                        if (!isNaN(val) && val > 3) {
-                                            text = "3";
+                                    onTextEdited: {
+                                        var val = parseInt(text.trim(), 10);
+                                        if (!isNaN(val)) {
+                                            if (val < 0) val = 0;
+                                            if (val > 3) {
+                                                val = 3;
+                                                text = "3";
+                                            }
+                                            setPersistedSetting(generalSettings, "", "auxiliaryLimit", val);
                                         }
                                     }
                                     onEditingFinished: {
-                                        var val = parseInt(text);
+                                        var val = parseInt(text.trim(), 10);
                                         if (!isNaN(val) && val >= 0 && val <= 3) {
-                                            generalSettings.auxiliaryLimit = val;
+                                            setPersistedSetting(generalSettings, "", "auxiliaryLimit", val);
+                                            text = val.toString();
                                         } else {
                                             text = generalSettings.auxiliaryLimit.toString();
                                         }
@@ -3379,12 +3385,19 @@ FocusScope {
                                             radius: 4
                                             border.color: playbackOffsetSecondsField.activeFocus ? "#ff7a00" : "#2a3540"
                                         }
+                                        onTextEdited: {
+                                            var val = parseInt(text.trim(), 10);
+                                            if (!isNaN(val) && val >= 0 && val <= 9999999) {
+                                                setPersistedSetting(generalSettings, "", "playbackOffsetSeconds", val);
+                                            }
+                                        }
                                         onEditingFinished: {
-                                            var val = parseInt(text)
+                                            var val = parseInt(text.trim(), 10);
                                             if (!isNaN(val) && val >= 0) {
-                                                generalSettings.playbackOffsetSeconds = val
+                                                setPersistedSetting(generalSettings, "", "playbackOffsetSeconds", val);
+                                                text = val.toString();
                                             } else {
-                                                text = generalSettings.playbackOffsetSeconds.toString()
+                                                text = generalSettings.playbackOffsetSeconds.toString();
                                             }
                                         }
                                     }
@@ -3425,12 +3438,19 @@ FocusScope {
                                             radius: 4
                                             border.color: playbackTimelineHoursField.activeFocus ? "#ff7a00" : "#2a3540"
                                         }
-                                        onEditingFinished: {
-                                            var val = parseInt(text)
+                                        onTextEdited: {
+                                            var val = parseInt(text.trim(), 10);
                                             if (!isNaN(val) && val >= 1 && val <= 24) {
-                                                generalSettings.playbackTimelineHours = val
+                                                setPersistedSetting(generalSettings, "", "playbackTimelineHours", val);
+                                            }
+                                        }
+                                        onEditingFinished: {
+                                            var val = parseInt(text.trim(), 10);
+                                            if (!isNaN(val) && val >= 1 && val <= 24) {
+                                                setPersistedSetting(generalSettings, "", "playbackTimelineHours", val);
+                                                text = val.toString();
                                             } else {
-                                                text = generalSettings.playbackTimelineHours.toString()
+                                                text = generalSettings.playbackTimelineHours.toString();
                                             }
                                         }
                                     }
@@ -3581,7 +3601,7 @@ FocusScope {
                                                 border.color: snapshotPathField.activeFocus ? "#ff7a00" : "#2a3540"
                                             }
                                             onEditingFinished: {
-                                                generalSettings.snapshotPath = text
+                                                setPersistedSetting(generalSettings, "", "snapshotPath", text);
                                                 Context.mkpath(text)
                                             }
                                         }
@@ -3610,7 +3630,7 @@ FocusScope {
                                                  }
                                                  var selected = Context.selectFolder(qsTr("LNG_00237"), initial);
                                                  if (selected && selected !== "") {
-                                                     generalSettings.snapshotPath = selected;
+                                                     setPersistedSetting(generalSettings, "", "snapshotPath", selected);
                                                      Context.mkpath(selected);
                                                  }
                                              }
@@ -3644,7 +3664,7 @@ FocusScope {
                                                 border.color: videoPathField.activeFocus ? "#ff7a00" : "#2a3540"
                                             }
                                             onEditingFinished: {
-                                                generalSettings.videoPath = text
+                                                setPersistedSetting(generalSettings, "", "videoPath", text);
                                                 Context.mkpath(text)
                                             }
                                         }
@@ -3673,7 +3693,7 @@ FocusScope {
                                                  }
                                                  var selected = Context.selectFolder(qsTr("LNG_00235"), initial);
                                                  if (selected && selected !== "") {
-                                                     generalSettings.videoPath = selected;
+                                                     setPersistedSetting(generalSettings, "", "videoPath", selected);
                                                      Context.mkpath(selected);
                                                  }
                                              }
@@ -7740,16 +7760,37 @@ FocusScope {
     Connections {
         target: generalSettings
         function onSnapshotPathChanged() {
-            snapshotPathField.text = generalSettings.snapshotPath;
+            if (!snapshotPathField.activeFocus && snapshotPathField.text !== generalSettings.snapshotPath) {
+                snapshotPathField.text = generalSettings.snapshotPath;
+            }
         }
         function onVideoPathChanged() {
-            videoPathField.text = generalSettings.videoPath;
+            if (!videoPathField.activeFocus && videoPathField.text !== generalSettings.videoPath) {
+                videoPathField.text = generalSettings.videoPath;
+            }
         }
         function onDownloadTempPathChanged() {
-            downloadTempPathField.text = generalSettings.downloadTempPath;
+            if (!downloadTempPathField.activeFocus && downloadTempPathField.text !== generalSettings.downloadTempPath) {
+                downloadTempPathField.text = generalSettings.downloadTempPath;
+            }
         }
         function onAuxiliaryLimitChanged() {
-            auxiliaryLimitField.text = generalSettings.auxiliaryLimit.toString();
+            var targetStr = generalSettings.auxiliaryLimit.toString();
+            if (!auxiliaryLimitField.activeFocus && auxiliaryLimitField.text !== targetStr) {
+                auxiliaryLimitField.text = targetStr;
+            }
+        }
+        function onPlaybackOffsetSecondsChanged() {
+            var targetStr = generalSettings.playbackOffsetSeconds.toString();
+            if (!playbackOffsetSecondsField.activeFocus && playbackOffsetSecondsField.text !== targetStr) {
+                playbackOffsetSecondsField.text = targetStr;
+            }
+        }
+        function onPlaybackTimelineHoursChanged() {
+            var targetStr = generalSettings.playbackTimelineHours.toString();
+            if (!playbackTimelineHoursField.activeFocus && playbackTimelineHoursField.text !== targetStr) {
+                playbackTimelineHoursField.text = targetStr;
+            }
         }
     }
 
