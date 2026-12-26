@@ -102,3 +102,50 @@ jobs:
             release-assets/*.rpm
             release-assets/*.flatpak
             release-assets/version.json
+
+      - name: Prune stale assets from linux-latest
+        if: "!contains(github.ref_name, '-')"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view linux-latest --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            for asset in $(gh release view linux-latest --repo "${{ github.repository }}" --json assets --jq '.assets[].name | select(endswith(".deb") or endswith(".rpm") or endswith(".pkg.tar.zst") or endswith(".AppImage") or endswith(".AppImage.zsync") or endswith(".flatpak"))'); do
+              echo "Deleting stale linux-latest asset: $asset"
+              gh release delete-asset linux-latest "$asset" --repo "${{ github.repository }}" --yes || true
+            done
+          fi
+
+      - name: Sync rolling linux-latest pre-release
+        if: "!contains(github.ref_name, '-')"
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: linux-latest
+          name: Linux Packages (DEB, RPM, Flatpak, AppImage, Arch x64)
+          prerelease: true
+          fail_on_unmatched_files: true
+          files: |
+            release-assets/*.deb
+            release-assets/*.rpm
+            release-assets/*.pkg.tar.zst
+            release-assets/*.AppImage
+            release-assets/*.AppImage.zsync
+            release-assets/*.flatpak
+
+      - name: Sync rolling windows-latest pre-release
+        if: "!contains(github.ref_name, '-')"
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: windows-latest
+          name: Windows x64
+          prerelease: true
+          fail_on_unmatched_files: true
+          body: |
+            Windows x64 build of KVision.
+
+            MSVC 2022 (Visual Studio 17), Qt 5.15.2 msvc2019_64, FFmpeg 8.1
+            shared, Hikvision HCNetSDK 6.1.9.48 runtime. Use the installer
+            (`KVision-windows-x64-setup.exe`) or unpack the portable archive
+            (`KVision-windows-x64.zip`) anywhere and run `kvision.exe`.
+          files: |
+            release-assets/*.zip
+            release-assets/*.exe
