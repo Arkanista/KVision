@@ -1,3 +1,11 @@
+3.3.2
+  * Added WebUI configuration backup manager discovering systemd service backups (`backups/*.conf|*.ini`) and `.bak` files, with local create/restore, mandatory pre-restore safety backup, double confirmation, and HTTPS-only sanitized (redacted passwords) or full download
+  * Applied consistent HTTPS-only export (sanitized/full) and double-confirmed pre-import backup security rules to Configuration Import/Export
+  * Added WebUI NVR status monitor with alert muting, dynamic restart-free diagnostic log toggle and download, and a read-only audit log viewer
+  * Added WebUI auxiliary window open/close (bypassing desktop GUI close dialog), 3-second monitor identification overlay, window placement settings, viewport badge font size stepper, grid preview badge hiding, and collapsible sections
+  * Redesigned WebUI header into a 2-row bar with compact icon navigation (`Statistics`, `NVR`, `Backups`, `Audit log`) that fits cleanly across all 23 languages
+  * Fixed Windows `QTemporaryFile` sharing lock in config sanitization, `QUrl::FullyDecoded` query parsing in `/api/audit-log`, and `.bak` restore temp copying
+
 3.3.1
   * Added headless SSH/console CLI control (`kvision remote status|setup|enable|disable|config`) over local user-scoped IPC with live GUI sync and offline KVision.conf fallback
   * Added `kvision version [--running] [--json]` and `kvision status [--json]` to inspect the running instance version, PID, uptime, and WebUI URLs without X11/Wayland

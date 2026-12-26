@@ -90,6 +90,18 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="3.3.2" date="2026-12-26">
+      <description>
+        <p>Expands the Web Remote Control panel with backup management, NVR health monitoring, dynamic diagnostic logging, audit log viewing, window controls, and unified HTTPS-only export/import security.</p>
+        <ul>
+          <li>Added WebUI backup manager discovering systemd backup service files and .bak backups, with local create/restore, mandatory pre-restore backup, double confirmation, and HTTPS-only sanitized or full downloads</li>
+          <li>Aligned Configuration Import/Export with HTTPS-only sanitized/full downloads, double confirmation, and automatic pre-import safety backups</li>
+          <li>Added WebUI NVR status monitor with alert muting, dynamic diagnostic log toggle and download, and a read-only audit log viewer</li>
+          <li>Added auxiliary window open/close, 3-second monitor identification overlay, window placement controls, viewport badge font size stepper, grid preview badge hiding, and collapsible sections</li>
+          <li>Redesigned WebUI header into a compact 2-row navigation bar and fixed Windows temp file locking, audit query decoding, and .bak restore safety</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.3.1" date="2026-12-26">
       <description>
         <p>Adds headless SSH/console control for the Web Remote Control panel, live running-instance version inspection, and cross-platform multi-monitor window placement with auxiliary view restoration.</p>

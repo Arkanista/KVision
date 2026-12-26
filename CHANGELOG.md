@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.3.2] - 2026-12-26
+
+KVision VMS **3.3.2** expands the built-in **Web Remote Control panel** with configuration backup management, NVR health monitoring, dynamic diagnostic logging, a read-only audit log viewer, auxiliary window & monitor controls, collapsible sections, and unified HTTPS-only security protections.
+
+### WebUI Backup Manager & Consistent Export/Import Security
+
+* **Automatic backup discovery & local restore (`ConfigBackup`)**: Detects configuration backups created by the systemd backup service (`backups/*.conf|*.ini` from `scripts/setup-backup.sh`) alongside the automatic `KVision.conf.bak` file. Create new timestamped backups (`0600`) and restore directly on the host machine (so passwords never leave the computer) with a **mandatory pre-restore safety backup** (`KVision_pre_restore_*.conf`) and **double confirmation**.
+* **HTTPS-only downloads with password redaction**: Both **Backups** and **Configuration Export** now block downloads over plain HTTP (`403 https_required`) and offer two explicit options over HTTPS: **Download (no passwords)** (redacting WebUI passwords/hashes, NVR passwords, `streamKey`, and RTSP URL credentials) or **Download full (with passwords)** after a security warning. **Configuration Import** likewise requires double confirmation and creates a pre-import safety backup (`KVision_pre_import_*.conf`).
+* **Safer Windows temp handling & `.bak` restore**: Uses `QTemporaryDir` for sanitized config generation (avoiding Windows `QSettings` share-lock conflicts) and copies backups into a temporary directory before restoring so restoring `KVision.conf.bak` never races with safety-backup rotation.
+
+### WebUI NVR Status, Diagnostics & Audit Log
+
+* **NVR status modal**: Inspect all checked recorders, error details, mute alerts per recorder, and trigger manual **Check now** refreshes directly from the WebUI (with a live OK/error indicator in the header).
+* **Dynamic diagnostic logging**: Toggle `enableDiagnosticLogs` live without restarting KVision (thread-safe file handle switching) and download `kvision_diagnostic.log` (last 4 MB when large) from the browser.
+* **Read-only audit log viewer**: Filter remote logins, actions, blocked IPs, and system events by category and search query (with `QUrl::FullyDecoded` handling for spaces and IPv6 addresses).
+
+### WebUI Layout, Window Controls & Quality-of-Life
+
+* **Redesigned 2-row header & compact labels**: Cleanly separated brand/collapse bar and equal-width 4-column icon navigation (`Statistics`, `NVR`, `Backups`, `Audit log`) with overflow-safe truncation so buttons fit cleanly across all 23 languages.
+* **Windows & Placement controls**: Open auxiliary windows (up to `auxiliaryLimit`), close auxiliary windows remotely without blocking on the desktop confirmation dialog, trigger a 3-second **Identify monitors** overlay (`MAIN` / `#1` / `#2` + display name/resolution), toggle placement/view persistence, and reset window positions.
+* **Collapsible sections, badge font size & preview badge toggle**: Collapse/expand any section (persisted in `localStorage`) with a **Collapse all / Expand all** toggle, adjust **Viewport badge font size** (`1–72`), and toggle **Hide badges** inside the live grid preview modal.
+
 ## [3.3.1] - 2026-12-26
 
 KVision VMS **3.3.1** adds **headless SSH / console control** for the built-in Web Remote Control panel, **live running-instance version inspection**, and **cross-platform multi-monitor window placement & auxiliary view restoration** (including Linux Wayland).
