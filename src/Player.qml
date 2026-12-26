@@ -1201,8 +1201,18 @@ FocusScope {
             if (callback) callback(null);
             return false;
         }
-        var w = (targetWidth && targetWidth > 0) ? targetWidth : 320;
-        var h = (targetHeight && targetHeight > 0) ? targetHeight : 180;
+        var maxW = (targetWidth && targetWidth > 0) ? targetWidth : 320;
+        var maxH = (targetHeight && targetHeight > 0) ? targetHeight : 180;
+        var ratio = videoContainer.width / videoContainer.height;
+        var w = maxW;
+        var h = Math.round(w / ratio);
+        var capH = Math.round(maxH * 1.5);
+        if (h > capH) {
+            h = capH;
+            w = Math.round(h * ratio);
+        }
+        w = Math.max(32, w);
+        h = Math.max(32, h);
         var ok = videoContainer.grabToImage(function(result) {
             if (callback) callback(result ? result.image : null);
         }, Qt.size(w, h));

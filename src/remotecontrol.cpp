@@ -18,6 +18,7 @@
 #include <QLocalServer>
 #include <QLocalSocket>
 #include <QNetworkInterface>
+#include <QPainter>
 #include <QProcess>
 #include <QRandomGenerator>
 #include <QSettings>
@@ -127,7 +128,7 @@ int parseWindowParam(const QByteArray &target)
 QByteArray emptyGridPayload()
 {
     return QByteArrayLiteral(
-        "{\"layoutName\":\"\",\"columns\":1,\"rows\":1,"
+        "{\"layoutName\":\"\",\"columns\":1,\"rows\":1,\"aspectWidth\":16,\"aspectHeight\":9,\"videoFillMode\":\"stretch\","
         "\"summary\":{\"total\":0,\"active\":0,\"flowing\":0,\"connecting\":0,\"error\":0,\"gpu\":0,\"cpu\":0,\"vramMB\":0},"
         "\"cells\":[]}");
 }
@@ -1481,6 +1482,13 @@ void RemoteControl::addGridSnapshot(int requestId, int cellIndex, const QImage &
     QImage scaled = (image.width() > effectiveMaxW)
                         ? image.scaledToWidth(effectiveMaxW, Qt::SmoothTransformation)
                         : image;
+    if (scaled.hasAlphaChannel()) {
+        QImage flattened(scaled.size(), QImage::Format_RGB32);
+        flattened.fill(Qt::black);
+        QPainter painter(&flattened);
+        painter.drawImage(0, 0, scaled);
+        scaled = flattened;
+    }
     QByteArray jpegBytes;
     QBuffer buf(&jpegBytes);
     if (!buf.open(QIODevice::WriteOnly)) {

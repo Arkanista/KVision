@@ -34,7 +34,7 @@ kvision remote disable                    # stop WebUI (CLI IPC bridge stays act
 ### WebUI & Stability Fixes
 
 * **Capture all snapshots on large grids (up to 9×9 / 81 cameras)**: Removed the hardcoded 36-cell cap in WebUI live grid preview snapshot capture, added bounded capture concurrency (12 frames in flight) with adaptive thumbnail resolution and JPEG quality for dense grids, and raised capture/IPC timeouts and response buffer limits so every active tile loads reliably in both main and auxiliary windows.
-* **Full-viewport WebUI grid preview modal**: Expanded the live grid preview modal to fill the entire browser viewport with compact dense-grid tile sizing so large grids (such as 9×9) use all available screen space.
+* **Full-viewport WebUI grid preview modal with unified header & preserved aspect ratio**: Expanded the live grid preview modal to fill the entire browser viewport with a single compact header bar (info tooltip, capture timestamp, and actions), preserved the configured layout aspect ratio (`16:9` / `4:3`) and merged cell ratios, and respected each camera's `videoFillMode` (`fit` / `fill` / `stretch`) when rendering captured snapshots.
 
 ## [3.3.0] - 2026-12-25
 

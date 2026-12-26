@@ -173,34 +173,58 @@
     border-radius: 0;
     box-shadow: none;
   }
+  #gridModal .modal-header {
+    padding: 6px 12px;
+    gap: 6px 10px;
+  }
+  #gridModal .modal-header button {
+    min-height: 28px;
+    padding: 3px 10px;
+    font-size: 11px;
+  }
+  .info-tip {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    justify-content: center;
+    cursor: help;
+    color: var(--muted);
+  }
   .grid-stage {
     flex: 1 1 auto;
     min-height: 0;
-    padding: 10px;
+    padding: 8px;
     overflow: auto;
-    display: grid;
-    gap: 6px;
+    display: flex;
     background: #0a0e12;
   }
   .grid-stage.dense {
     padding: 6px;
-    gap: 4px;
   }
-  .grid-stage.dense .tile {
-    min-height: 60px;
+  .grid-canvas {
+    margin: auto;
+    display: grid;
+    flex: 0 0 auto;
+    gap: 5px;
+  }
+  .grid-canvas.dense {
+    gap: 3px;
+  }
+  .grid-canvas.dense .tile {
     padding: 3px 4px;
   }
-  .grid-stage.dense .badge {
+  .grid-canvas.dense .badge {
     font-size: 8px;
     padding: 1px 4px;
   }
-  .grid-stage.dense .cam-badge {
+  .grid-canvas.dense .cam-badge {
     font-size: 8px;
     padding: 1px 4px;
   }
   .tile {
     position: relative;
-    min-height: 92px;
+    min-height: 0;
+    min-width: 0;
     background: linear-gradient(145deg, #131a22 0%, #0d1218 100%);
     border: 1px solid #26323d;
     border-radius: 5px;
@@ -263,10 +287,14 @@
     color: var(--text);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
+  .tile.has-frame { background: #000; }
   .tile-frame {
     position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; opacity: 0.88; z-index: 0; pointer-events: none;
+    object-fit: fill; opacity: 0.88; z-index: 0; pointer-events: none;
   }
+  .tile-frame.fit-contain { object-fit: contain; }
+  .tile-frame.fit-cover { object-fit: cover; }
+  .tile-frame.fit-stretch { object-fit: fill; }
   .tile.has-frame .flow-center { opacity: 0; pointer-events: none; }
   .layout-item {
     display: flex; align-items: stretch; gap: 4px; flex: 1 1 220px;
@@ -444,17 +472,8 @@
     border-radius: 4px;
     background: #0c1216;
   }
-  .modal-toolbar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 10px; padding: 8px 16px;
-    background: #10161d;
-    border-bottom: 1px solid var(--border);
-  }
-  .modal-notice {
-    margin: 0; font-size: 11px; color: var(--muted); flex: 1 1 240px;
-  }
   .modal-actions {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
   }
   .aux-bar {
     display: flex;
@@ -818,17 +837,17 @@
         <span class="pill" id="gridGpuPill"></span>
         <span class="pill" id="gridVramPill"></span>
       </div>
-      <button type="button" id="closeGridBtn" data-l="close">Close</button>
-    </div>
-    <div class="modal-toolbar">
-      <p class="modal-notice" data-l="gridNoVideoNotice">Live video is intentionally omitted to save CPU, GPU, and network resources.</p>
       <div class="modal-actions">
+        <span class="pill info-tip" id="gridNoticeTip" title="Live video is intentionally omitted to save CPU, GPU, and network resources.">i</span>
         <span class="pill" id="captureTimePill" style="display:none;"></span>
         <button type="button" class="primary" id="captureFramesBtn" data-l="captureFrames">Capture frames to view</button>
         <button type="button" id="clearFramesBtn" style="display:none;" data-l="clearFrames">Clear frames</button>
+        <button type="button" id="closeGridBtn" data-l="close">Close</button>
       </div>
     </div>
-    <div class="grid-stage" id="gridStage"></div>
+    <div class="grid-stage" id="gridStage">
+      <div class="grid-canvas" id="gridCanvas"></div>
+    </div>
   </div>
 </div>
 
@@ -1235,6 +1254,7 @@ function render(s) {
     if (n.id === "importFileName" && el("importFileInput").files && el("importFileInput").files.length > 0) return;
     if (labels[n.dataset.l]) n.textContent = labels[n.dataset.l];
   });
+  if (labels.gridNoVideoNotice) el("gridNoticeTip").title = labels.gridNoVideoNotice;
   const statsClean = stripIconPrefix(labels.systemStats, "System statistics");
   el("openStatsBtn").textContent = statsClean;
   el("statsTitle").textContent = statsClean;
@@ -1764,6 +1784,53 @@ document.addEventListener("keydown", e => {
   }
 });
 
+function updateGridCanvasSize(g) {
+  const stage = el("gridStage");
+  const canvas = el("gridCanvas");
+  if (!stage || !canvas || !g) return;
+  const cols = Math.max(1, Number(g.columns || 1));
+  const rows = Math.max(1, Number(g.rows || 1));
+  const arW = Math.max(1, Number(g.aspectWidth || 16));
+  const arH = Math.max(1, Number(g.aspectHeight || 9));
+  const isDense = (cols >= 7 || rows >= 7);
+  stage.classList.toggle("dense", isDense);
+  canvas.classList.toggle("dense", isDense);
+
+  const pad = isDense ? 6 : 8;
+  const gap = isDense ? 3 : 5;
+  const totalGapW = (cols - 1) * gap;
+  const totalGapH = (rows - 1) * gap;
+  const availW = Math.max(120, stage.clientWidth - pad * 2);
+  const availH = Math.max(120, stage.clientHeight - pad * 2);
+
+  const layoutRatio = (arW * cols) / (arH * rows);
+  let innerW = Math.max(1, availW - totalGapW);
+  let innerH = Math.max(1, availH - totalGapH);
+  if (innerW / innerH <= layoutRatio) {
+    innerH = innerW / layoutRatio;
+  } else {
+    innerW = innerH * layoutRatio;
+  }
+  const minCellH = 44;
+  if (innerH / rows < minCellH) {
+    innerH = minCellH * rows;
+    innerW = innerH * layoutRatio;
+  }
+  const gridW = Math.round(innerW + totalGapW);
+  const gridH = Math.round(innerH + totalGapH);
+
+  canvas.style.width = gridW + "px";
+  canvas.style.height = gridH + "px";
+  canvas.style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
+  canvas.style.gridTemplateRows = "repeat(" + rows + ", minmax(0, 1fr))";
+}
+
+window.addEventListener("resize", () => {
+  if (lastGridData && el("gridModal").classList.contains("open")) {
+    updateGridCanvasSize(lastGridData);
+  }
+});
+
 function renderGrid(g) {
   lastGridData = g;
   const cols = Math.max(1, g.columns || 1);
@@ -1784,12 +1851,8 @@ function renderGrid(g) {
   el("gridGpuPill").textContent = "GPU: " + (sum.gpu || 0) + "  CPU: " + (sum.cpu || 0);
   el("gridVramPill").textContent = "~" + Number(sum.vramMB || 0).toFixed(1) + " MB VRAM";
 
-  const stage = el("gridStage");
-  const isDense = (cols >= 7 || rows >= 7);
-  stage.classList.toggle("dense", isDense);
-  const minRowPx = isDense ? 64 : 96;
-  stage.style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
-  stage.style.gridTemplateRows = "repeat(" + rows + ", minmax(" + minRowPx + "px, 1fr))";
+  updateGridCanvasSize(g);
+  const canvas = el("gridCanvas");
 
   const frag = document.createDocumentFragment();
   for (const c of (g.cells || [])) {
@@ -1801,7 +1864,9 @@ function renderGrid(g) {
 
     if (frameSrc) {
       const img = document.createElement("img");
-      img.className = "tile-frame";
+      const fm = String(c.videoFillMode || g.videoFillMode || "stretch");
+      const fitCls = fm === "fit" ? "fit-contain" : (fm === "fill" ? "fit-cover" : "fit-stretch");
+      img.className = "tile-frame " + fitCls;
       img.src = frameSrc;
       img.alt = c.cameraName || "";
       tile.appendChild(img);
@@ -1875,7 +1940,7 @@ function renderGrid(g) {
     }
     frag.appendChild(tile);
   }
-  stage.replaceChildren(frag);
+  canvas.replaceChildren(frag);
 }
 
 async function refreshGrid() {

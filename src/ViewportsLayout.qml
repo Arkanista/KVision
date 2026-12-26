@@ -41,6 +41,10 @@ FocusScope {
     function getGridSnapshot() {
         var cols = (root.size && root.size.width > 0) ? root.size.width : 1;
         var rows = (root.size && root.size.height > 0) ? root.size.height : 1;
+        var arW = (root.model && root.model.aspectRatio && root.model.aspectRatio.width > 0) ? root.model.aspectRatio.width : 16;
+        var arH = (root.model && root.model.aspectRatio && root.model.aspectRatio.height > 0) ? root.model.aspectRatio.height : 9;
+        var defaultFillMode = (typeof generalSettings !== "undefined" && generalSettings && generalSettings.videoFillMode)
+            ? String(generalSettings.videoFillMode) : "stretch";
         var cells = [];
         var total = 0, active = 0, flowing = 0, connecting = 0, error = 0, gpu = 0, cpu = 0, vramMB = 0;
         if (root.model) {
@@ -62,6 +66,12 @@ FocusScope {
                 var decoder = "Software";
                 var codec = "";
                 var cellVram = 0;
+                var cellFillMode = defaultFillMode;
+                if (p && p.videoFillMode) {
+                    cellFillMode = String(p.videoFillMode);
+                } else if (vItem.videoFillMode && String(vItem.videoFillMode) !== "") {
+                    cellFillMode = String(vItem.videoFillMode);
+                }
                 if (!isEmpty) {
                     active++;
                     if (p) {
@@ -98,7 +108,8 @@ FocusScope {
                     hwDecoding: hw,
                     decoder: decoder,
                     codec: codec,
-                    vramMB: cellVram
+                    vramMB: cellVram,
+                    videoFillMode: cellFillMode
                 });
             }
         }
@@ -119,6 +130,9 @@ FocusScope {
             layoutName: resolvedLayoutName,
             columns: cols,
             rows: rows,
+            aspectWidth: arW,
+            aspectHeight: arH,
+            videoFillMode: defaultFillMode,
             videoDecodingMode: (root.model && root.model.videoDecodingMode) ? String(root.model.videoDecodingMode) : "",
             summary: {
                 total: total,
