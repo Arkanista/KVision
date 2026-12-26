@@ -168,14 +168,13 @@ To start, stop, restart, or inspect the KVision desktop GUI over SSH inside any 
 
 ```bash
 # Global system-wide install (Arch, Debian, Ubuntu, Fedora, Rocky/EL9)
-curl -fsSL https://raw.githubusercontent.com/Arkanista/KVision/master/tools/kvision-ctl.sh -o /tmp/kvision-ctl \
-  && sudo install -m 0755 /tmp/kvision-ctl /usr/local/bin/kvision-ctl \
-  && rm -f /tmp/kvision-ctl
+curl -fsSL https://raw.githubusercontent.com/Arkanista/KVision/master/tools/install_kvision_ctl.sh | bash
+
+# User-local install without sudo (e.g. NixOS):
+curl -fsSL https://raw.githubusercontent.com/Arkanista/KVision/master/tools/install_kvision_ctl.sh | bash -s -- --local
 
 # Or from a cloned repository:
 sudo ./tools/kvision-ctl.sh install
-# User-local install without sudo (e.g. NixOS):
-./tools/kvision-ctl.sh --local install
 ```
 
 Once installed, run `kvision-ctl` from anywhere without specifying paths:
