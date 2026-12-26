@@ -1412,13 +1412,25 @@ ApplicationWindow {
                 }
             } else if (name === "close") {
                 if (Context.isAuxiliary) {
+                    if (saveTimer.running) {
+                        saveTimer.stop();
+                        if (!rootWindow.isSyncing) {
+                            var closeJson = JSON.stringify(layoutsCollectionModel.toJSValue());
+                            rootWindow.lastSavedModelsJson = closeJson;
+                            layoutsCollectionSettings.models = closeJson;
+                        }
+                    }
                     if (generalSettings.rememberWindowPlacement) {
                         WindowPlacement.savePlacement(rootWindow, rootWindow.windowPlacementCategory, Context.config.fullScreen);
                     }
                     if (generalSettings.rememberAuxiliaryLayouts) {
                         rootWindow.saveAuxiliaryLayoutIndex();
                     }
-                    Qt.callLater(function() { rootWindow.close(); });
+                    rootWindow.closeAccepted = true;
+                    Qt.callLater(function() {
+                        rootWindow.hide();
+                        Qt.quit();
+                    });
                 }
             } else if (name === "identify-monitors") {
                 rootWindow.showMonitorIdentify();

@@ -1035,8 +1035,11 @@
   <fieldset class="collapsible" data-section="config">
     <legend><span class="chev">&#9662;</span><span data-l="configSection">Configuration (Import / Export)</span></legend>
     <div class="fs-body">
+      <div class="banner" data-l="backupPasswordNotice" style="margin-bottom:8px;">Security notice: Configuration backups contain stored NVR, camera, and WebUI passwords.</div>
+      <div class="banner danger" id="configHttpBanner" style="display:none; margin-bottom:8px;" data-l="backupHttpsOnly">Downloads are disabled in plain HTTP mode. Enable HTTPS to download backup files.</div>
       <div class="row stack-mobile">
-        <button type="button" class="primary" id="exportConfigBtn" data-l="exportConfig">Export configuration</button>
+        <button type="button" class="primary" id="exportConfigSanitizedBtn" data-l="downloadSanitized">Download (no passwords)</button>
+        <button type="button" class="warn" id="exportConfigFullBtn" data-l="downloadFull">Download full (with passwords)</button>
         <button type="button" id="openBackupsBtn2" data-l="manageBackups">Manage backups</button>
       </div>
       <div class="divider"></div>
@@ -1439,27 +1442,34 @@ function mkChk(text, checked, onchange, extraClass, disabled) {
   return lbl;
 }
 
-el("exportConfigBtn").addEventListener("click", async () => {
+async function exportConfig(mode) {
+  if (mode === "full") {
+    const warn = labels.downloadFullConfirm || "Warning: This file contains plaintext passwords, stream keys, and WebUI credentials. Download only over a trusted device and delete it when done. Continue?";
+    if (!confirm(warn)) return;
+  }
   const msg = el("configMsg");
   try {
-    const r = await fetch(location.origin + "/api/config/export", { cache: "no-store" });
+    const r = await fetch(location.origin + "/api/config/export?mode=" + encodeURIComponent(mode), { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
     const blob = await r.blob();
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
+    const fname = mode === "full" ? "KVision.conf" : "KVision_sanitized.conf";
     a.href = url;
-    a.download = "KVision.conf";
+    a.download = fname;
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    msg.textContent = "KVision.conf";
+    msg.textContent = fname;
     msg.className = "status-line ok";
   } catch (e) {
     msg.textContent = labels.importError || "Error";
     msg.className = "status-line err";
   }
-});
+}
+el("exportConfigSanitizedBtn").addEventListener("click", () => exportConfig("sanitized"));
+el("exportConfigFullBtn").addEventListener("click", () => exportConfig("full"));
 
 function updateImportFileDisplay() {
   const input = el("importFileInput");
@@ -1484,6 +1494,7 @@ el("importConfigBtn").addEventListener("click", async () => {
   const files = el("importFileInput").files;
   if (!files || !files.length) return;
   if (!confirm(labels.importConfirm || "Import configuration and overwrite current settings?")) return;
+  if (!confirm((labels.restoreStep2Text || "Are you sure you know what you are doing? This will overwrite your active KVision configuration with:") + "\n\n" + files[0].name)) return;
   const msg = el("configMsg");
   const btn = el("importConfigBtn");
   btn.disabled = true;
@@ -1499,14 +1510,16 @@ el("importConfigBtn").addEventListener("click", async () => {
       },
       body: text
     });
-    if (!r.ok) throw new Error(r.status);
-    msg.textContent = labels.importSuccess || "Configuration imported.";
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) throw new Error(d.error || r.status);
+    msg.textContent = (labels.importSuccess || "Configuration imported.")
+      + (d.preImportBackup ? (" (" + d.preImportBackup + ")") : "");
     msg.className = "status-line ok";
     el("importFileInput").value = "";
     updateImportFileDisplay();
     setTimeout(refresh, restart ? 3000 : 500);
   } catch (e) {
-    msg.textContent = labels.importError || "Configuration import failed.";
+    msg.textContent = (labels.importError || "Configuration import failed.") + ": " + e.message;
     msg.className = "status-line err";
     btn.disabled = false;
   }
@@ -1528,9 +1541,15 @@ function render(s) {
   el("versionText").textContent = s.version || "";
 
   const proto = (s.protocol || "HTTPS").toUpperCase();
+  const isHttps = (proto === "HTTPS");
   const protoPill = el("protoPill");
   protoPill.textContent = proto;
-  protoPill.className = "pill " + (proto === "HTTPS" ? "https" : "http");
+  protoPill.className = "pill " + (isHttps ? "https" : "http");
+  el("configHttpBanner").style.display = isHttps ? "none" : "block";
+  el("exportConfigSanitizedBtn").disabled = !isHttps;
+  el("exportConfigFullBtn").disabled = !isHttps;
+  el("exportConfigSanitizedBtn").title = isHttps ? "" : (labels.backupHttpsOnly || "HTTPS required");
+  el("exportConfigFullBtn").title = isHttps ? "" : (labels.backupHttpsOnly || "HTTPS required");
 
   const updPill = el("updatePill");
   if (s.updateText) {
