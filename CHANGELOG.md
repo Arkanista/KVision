@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.3.3] - 2026-12-26
+
+KVision VMS **3.3.3** delivers stability and process-hardening fixes (including the silent Unix `SIGPIPE` crash when opening auxiliary windows from WebUI), cross-platform primary-monitor detection and reliable multi-monitor window reset, WebUI security/restore/audit-log fixes, and desktop decoding and UI improvements.
+
+### Stability & Process Hardening
+
+* **Eliminated silent Unix `SIGPIPE` crashes**: Ignore `SIGPIPE` on Unix/Linux so writing to a closed local IPC or HTTP socket (e.g., when launching auxiliary windows from the WebUI) no longer terminates the process without a coredump.
+* **Hardened config watcher & auxiliary process lifecycle**: Deduplicate `QFileSystemWatcher::directoryChanged` events using mtime/size checks to prevent reload storms from `remote_audit.jsonl`, preserve `APPIMAGE` and skip active-window ID collisions in `Context::startAuxiliaryProcess()`, clean up `FailedToStart` processes, harden `~Context()` teardown (`waitForFinished` → `terminate` → `kill` + synchronous `delete`), move diagnostic log I/O outside non-recursive `g_logMutex`, guard `RemoteControl::syncWithConfig()` against empty/errored `QSettings`, and capture a single `dlerror()` with `../lib64/kvision/libPlayCtrl.so` fallback in `playctrl_loader.cpp`.
+
+### Cross-Platform Multi-Monitor Placement & Reset
+
+* **Cross-platform primary monitor resolution**: Use native `QGuiApplication::primaryScreen()` on Windows, X11, and macOS (and single-monitor setups), while reading the active setup from KDE Plasma `kwinoutputconfig.json` (supporting both `outputIndex` and older `outputId` UUID formats) or GNOME `monitors.xml` on multi-monitor Linux Wayland (with safe fallback to Qt's primary screen). Applied consistently across startup restoration, disconnected-monitor fallback, saving, and reset.
+* **Cross-process window reset to primary screen**: Propagate **Reset window positions to default** across all open Main and Auxiliary processes via `placementResetEpoch` and `reset-placement` IPC without re-saving stale geometry. On multi-monitor Wayland, briefly `hide()` (with a reference-counted `quitOnLastWindowClosed` guard so streams stay alive) to destroy the old `xdg_toplevel` before anchoring on the primary screen; on Windows and X11, verify and re-apply geometry 60 ms after `showNormal()`.
+* **Visibility watcher & Wayland timer guards**: Guard `WindowVisibilityWatcher::onFrameSwapped()` against null, minimized, and hidden windows, and guard the Wayland 180 ms anchor timer with `isVisible()`.
+
+### WebUI Security, Restore, Audit Log & Desktop UI Fixes
+
+* **Restore/import safety & security**: Preserve NVR configurations across WebUI backup restore/import restarts (`skipFlush` + cleared recorder save caches), enforce HTTPS-only on `POST /api/config/import`, validate `updateUrl`/`releaseUrl` schemes (`^https?://`), roll back `RemoteControl::start()` on TLS load failure, handle `PeerClosedError` drain in `forwardToAuxiliary()`, and fix Windows PowerShell 5.1 (.NET 4.8) DER PKCS#1 RSA TLS key export.
+* **Password redaction & IP ACL edge cases**: Fix RTSP URL password redaction when passwords contain `@`, redact `QVariant::StringList` INI values containing commas in `RemoteControl/password` and `passwordHash`, strip inline comments before splitting IP ACL lists on `,`/`;`, and require IP ranges to stay within the same private CIDR block.
+* **Widened & localized WebUI Audit Log**: Expand the Audit Log modal (`min(1200px, 96vw)`), prevent wrapping on `Time`, `Type`, `IP`, `User`, and `Action` columns (wrapping only `Detail`), localize column headers across all 23 languages (`LNG_01069`–`LNG_01074`), and fix timestamp rendering (`e.iso || e.isoTime`).
+* **Decoding, state sync & Layout Groups fixes**: Add reactive `activeCameraCountHint` for Eco/Ultra-Eco/Auto-GPU thresholds and exclude `1×1` layouts from `gridEcoActive`; pass explicit `TypeVideo`/`TypeAudio` flags to `QmlAVDecoder` and trigger `requestResumeSync()` on `keyFramesOnly` `true → false`; clear stale `passwordHash` when changing `username`; sync `RemoteControl` form and `enableDiagnosticLogs` across processes; unify `Ctrl+Q` / quit-dialog clean exit (`performCleanQuit()`); and fix the Layout Groups `"Collapsed by default"` checkbox label (`LNG_00623`) and bindings.
+
 ## [3.3.2] - 2026-12-26
 
 KVision VMS **3.3.2** expands the built-in **Web Remote Control panel** with configuration backup management, NVR health monitoring, dynamic diagnostic logging, a read-only audit log viewer, auxiliary window & monitor controls, collapsible sections, and unified HTTPS-only security protections.

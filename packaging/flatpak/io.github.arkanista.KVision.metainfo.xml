@@ -90,6 +90,18 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="3.3.3" date="2026-12-26">
+      <description>
+        <p>Fixes silent Unix SIGPIPE crashes, improves cross-platform primary-monitor detection and window reset, and resolves WebUI security, restore, audit log, decoder, and UI issues.</p>
+        <ul>
+          <li>Ignored SIGPIPE on Unix/Linux and hardened config watcher, auxiliary process startup/teardown, diagnostic log mutex handling, and libPlayCtrl.so loading</li>
+          <li>Added cross-platform primary monitor resolution (Windows, X11, macOS, KDE Plasma and GNOME Wayland) and synced Reset window positions across all open windows onto the primary screen</li>
+          <li>Fixed WebUI backup restore/import NVR preservation, HTTPS-only config import, PowerShell 5.1 TLS key generation on Windows, password redaction edge cases, and IP ACL parsing</li>
+          <li>Widened and localized the WebUI Audit Log table without wrapping Time/Type/IP/User/Action columns</li>
+          <li>Fixed Eco/Ultra-Eco/Auto-GPU thresholds, QmlAVDecoder stream type flags and keyFramesOnly resume sync, WindowVisibilityWatcher guards, and Layout Groups Collapsed by default label</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.3.2" date="2026-12-26">
       <description>
         <p>Expands the Web Remote Control panel with backup management, NVR health monitoring, dynamic diagnostic logging, audit log viewing, window controls, and unified HTTPS-only export/import security.</p>

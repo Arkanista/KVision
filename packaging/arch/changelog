@@ -1,3 +1,11 @@
+3.3.3
+  * Ignored SIGPIPE on Unix/Linux to eliminate silent crashes when opening auxiliary windows from WebUI, and hardened QFileSystemWatcher, auxiliary process startup/teardown, diagnostic log mutex handling, RemoteControl::syncWithConfig(), and libPlayCtrl.so loading
+  * Resolved the primary monitor cross-platform (native QGuiApplication::primaryScreen() on Windows/X11/macOS; KDE Plasma kwinoutputconfig.json and GNOME monitors.xml on multi-monitor Linux Wayland) across startup, fallback, save, and reset
+  * Synced Reset window positions across all open Main and Auxiliary processes via placementResetEpoch/IPC and reliably moved every window back to the primary screen (Wayland hide + fresh xdg_toplevel anchor with quitOnLastWindowClosed guard; Windows/X11 60 ms geometry follow-up)
+  * Fixed WebUI backup restore/import NVR preservation, HTTPS-only POST /api/config/import, update/release URL validation, TLS rollback, PowerShell 5.1 (.NET 4.8) DER PKCS#1 TLS key export, password redaction edge cases, and IP ACL parsing
+  * Widened and localized the WebUI Audit Log modal (no-wrap on Time/Type/IP/User/Action, LNG_01069-LNG_01074, e.iso || e.isoTime)
+  * Fixed Eco/Ultra-Eco/Auto-GPU reactive camera thresholds and 1x1 exclusion, QmlAVDecoder stream type flags and keyFramesOnly resume sync, WindowVisibilityWatcher guards, cross-process diagnostic logging sync, clean quit unification, and Layout Groups "Collapsed by default" label (LNG_00623)
+
 3.3.2
   * Added WebUI configuration backup manager discovering systemd service backups (`backups/*.conf|*.ini`) and `.bak` files, with local create/restore, mandatory pre-restore safety backup, double confirmation, and HTTPS-only sanitized (redacted passwords) or full download
   * Applied consistent HTTPS-only export (sanitized/full) and double-confirmed pre-import backup security rules to Configuration Import/Export
