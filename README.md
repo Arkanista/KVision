@@ -163,6 +163,30 @@ kvision remote disable
 * When KVision is **not** running, `kvision remote enable|config|disable` validates your settings and writes them offline to `KVision.conf` (including the Digest `passwordHash`) so they apply on next start — pass `--require-running` in scripts to fail instead.
 * When KVision **is** running, changes take effect immediately and sync live to the desktop *Settings → Remote Control* panel.
 
+#### Remote Launch / Stop over SSH on a Selected User Account (Linux)
+To start, stop, restart, or inspect the KVision desktop GUI over SSH inside any logged-in Linux user's graphical session (Wayland or X11 — Arch, Debian, Ubuntu, Fedora, Rocky/EL9, NixOS, Flatpak, or AppImage), install `kvision-ctl` globally directly from GitHub:
+
+```bash
+# Global system-wide install (Arch, Debian, Ubuntu, Fedora, Rocky/EL9)
+curl -fsSL https://raw.githubusercontent.com/Arkanista/KVision/master/tools/kvision-ctl.sh -o /tmp/kvision-ctl \
+  && sudo install -m 0755 /tmp/kvision-ctl /usr/local/bin/kvision-ctl \
+  && rm -f /tmp/kvision-ctl
+
+# Or from a cloned repository:
+sudo ./tools/kvision-ctl.sh install
+# User-local install without sudo (e.g. NixOS):
+./tools/kvision-ctl.sh --local install
+```
+
+Once installed, run `kvision-ctl` from anywhere without specifying paths:
+
+```bash
+kvision-ctl -u kiosk start -- -f -k      # Launch fullscreen/kiosk in user 'kiosk' GUI session
+kvision-ctl -u kiosk status              # Check running status and detected Wayland/X11 session
+kvision-ctl -u kiosk --activate restart  # Restart and switch active VT/monitor to user 'kiosk'
+kvision-ctl -u kiosk stop                # Graceful shutdown (--force for SIGKILL fallback)
+```
+
 ---
 
 ## Screenshots
