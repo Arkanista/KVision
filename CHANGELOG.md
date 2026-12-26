@@ -4,26 +4,28 @@ All notable changes to this project will be documented in this file.
 
 ## [3.3.3] - 2026-12-26
 
-KVision VMS **3.3.3** delivers stability and process-hardening fixes (including the silent Unix `SIGPIPE` crash when opening auxiliary windows from WebUI), cross-platform primary-monitor detection and reliable multi-monitor window reset, WebUI security/restore/audit-log fixes, and desktop decoding and UI improvements.
+KVision VMS **3.3.3** is a stability and quality-of-life update focused on reliable configuration import across Windows and Linux, improved multi-monitor window reset, Web Remote Control fixes, and smoother video decoding and UI behavior.
 
-### Stability & Process Hardening
+### Stability & Multi-Window Reliability
 
-* **Eliminated silent Unix `SIGPIPE` crashes**: Ignore `SIGPIPE` on Unix/Linux so writing to a closed local IPC or HTTP socket (e.g., when launching auxiliary windows from the WebUI) no longer terminates the process without a coredump.
-* **Hardened config watcher & auxiliary process lifecycle**: Deduplicate `QFileSystemWatcher::directoryChanged` events using mtime/size checks to prevent reload storms from `remote_audit.jsonl`, preserve `APPIMAGE` and skip active-window ID collisions in `Context::startAuxiliaryProcess()`, clean up `FailedToStart` processes, harden `~Context()` teardown (`waitForFinished` → `terminate` → `kill` + synchronous `delete`), move diagnostic log I/O outside non-recursive `g_logMutex`, guard `RemoteControl::syncWithConfig()` against empty/errored `QSettings`, and capture a single `dlerror()` with `../lib64/kvision/libPlayCtrl.so` fallback in `playctrl_loader.cpp`.
+* **Fixed unexpected app exits when opening auxiliary windows from WebUI**: Resolved a Linux crash where closing a remote connection while launching a secondary window could silently terminate KVision.
+* **More reliable auxiliary windows & settings sync**: Prevented unnecessary configuration reloads during audit logging, fixed window ID conflicts and AppImage launches for auxiliary windows, improved clean shutdown behavior (`Ctrl+Q` and quit confirmation), and improved Hikvision SDK loading on Fedora/RHEL systems.
 
-### Cross-Platform Multi-Monitor Placement & Reset
+### Multi-Monitor Placement & Reset
 
-* **Cross-platform primary monitor resolution**: Use native `QGuiApplication::primaryScreen()` on Windows, X11, and macOS (and single-monitor setups), while reading the active setup from KDE Plasma `kwinoutputconfig.json` (supporting both `outputIndex` and older `outputId` UUID formats) or GNOME `monitors.xml` on multi-monitor Linux Wayland (with safe fallback to Qt's primary screen). Applied consistently across startup restoration, disconnected-monitor fallback, saving, and reset.
-* **Cross-process window reset to primary screen**: Propagate **Reset window positions to default** across all open Main and Auxiliary processes via `placementResetEpoch` and `reset-placement` IPC without re-saving stale geometry. On multi-monitor Wayland, briefly `hide()` (with a reference-counted `quitOnLastWindowClosed` guard so streams stay alive) to destroy the old `xdg_toplevel` before anchoring on the primary screen; on Windows and X11, verify and re-apply geometry 60 ms after `showNormal()`.
-* **Visibility watcher & Wayland timer guards**: Guard `WindowVisibilityWatcher::onFrameSwapped()` against null, minimized, and hidden windows, and guard the Wayland 180 ms anchor timer with `isVisible()`.
+* **Accurate primary monitor detection**: KVision now reliably detects your primary display across Windows, macOS, X11, and multi-monitor Linux Wayland desktops (KDE Plasma and GNOME) for startup placement, disconnected-monitor fallback, and resets.
+* **Reset window positions moves all open windows back to the primary screen**: Clicking **Reset window positions to default** now resets both the main window and all open auxiliary windows at once and reliably returns them to the primary monitor — including on KDE Plasma Wayland, Windows, and X11 — without interrupting live streams.
 
-### WebUI Security, Restore, Audit Log & Desktop UI Fixes
+### Configuration Import, Backups & WebUI Security
 
-* **Restore/import safety & security**: Preserve NVR configurations across WebUI backup restore/import restarts (`skipFlush` + cleared recorder save caches), enforce HTTPS-only on `POST /api/config/import`, validate `updateUrl`/`releaseUrl` schemes (`^https?://`), roll back `RemoteControl::start()` on TLS load failure, handle `PeerClosedError` drain in `forwardToAuxiliary()`, and fix Windows PowerShell 5.1 (.NET 4.8) DER PKCS#1 RSA TLS key export.
-* **Password redaction & IP ACL edge cases**: Fix RTSP URL password redaction when passwords contain `@`, redact `QVariant::StringList` INI values containing commas in `RemoteControl/password` and `passwordHash`, strip inline comments before splitting IP ACL lists on `,`/`;`, and require IP ranges to stay within the same private CIDR block.
-* **Widened & localized WebUI Audit Log**: Expand the Audit Log modal (`min(1200px, 96vw)`), prevent wrapping on `Time`, `Type`, `IP`, `User`, and `Action` columns (wrapping only `Detail`), localize column headers across all 23 languages (`LNG_01069`–`LNG_01074`), and fix timestamp rendering (`e.iso || e.isoTime`).
-* **Decoding, state sync & Layout Groups fixes**: Add reactive `activeCameraCountHint` for Eco/Ultra-Eco/Auto-GPU thresholds and exclude `1×1` layouts from `gridEcoActive`; pass explicit `TypeVideo`/`TypeAudio` flags to `QmlAVDecoder` and trigger `requestResumeSync()` on `keyFramesOnly` `true → false`; clear stale `passwordHash` when changing `username`; sync `RemoteControl` form and `enableDiagnosticLogs` across processes; unify `Ctrl+Q` / quit-dialog clean exit (`performCleanQuit()`); and fix the Layout Groups `"Collapsed by default"` checkbox label (`LNG_00623`) and bindings.
-* **Cross-platform `.conf` import & Windows installer version fixes**: Replace `QTemporaryFile` with a closed `QTemporaryDir` file in WebUI `POST /api/config/import` (fixing Windows file-sharing lock errors) and raise the upload limit to 8 MB; stage source `.conf` files strictly read-only with UTF-8 BOM stripping in `Context::peekImportConfigPaths()`, `Context::importSettings()`, and `ConfigBackup::sanitizeConfigFile()`; retry `QSettings::sync()` on transient `AccessError` locks; bidirectionally clear incompatible `downloadTempPath` and `RemoteControl/certPath`/`keyPath` values when importing across Linux and Windows; and fix Windows Inno Setup installer version parsing (`VER_MAJ`/`VER_MIN`/`VER_PAT` + `VersionInfoVersion`).
+* **Reliable `.conf` import on Windows & Linux (GUI and WebUI)**: Fixed file-locking errors that broke WebUI configuration imports on Windows and caused occasional GUI import failures. KVision now safely imports read-only or BOM-encoded `.conf` files, retries automatically if another process briefly locks the config file, raises the WebUI upload limit to 8 MB, and automatically clears incompatible folder or TLS certificate paths when migrating configs between Linux and Windows.
+* **Preserved NVR recorders & stronger WebUI security**: Fixed an issue where NVR settings could be lost on restart after restoring a backup or importing a config via WebUI, enforced HTTPS for WebUI config imports, improved password redaction for special characters (`@` and commas), tightened IP access control parsing, and fixed automatic self-signed HTTPS certificate generation on Windows (PowerShell 5.1).
+
+### WebUI, Video Decoding & Desktop UI Improvements
+
+* **Cleaner, localized WebUI Audit Log**: Widened the Audit Log dialog, prevented awkward line wrapping in the Time, Type, IP, User, and Action columns, fixed entry timestamps, and translated all column headers into all 23 supported languages.
+* **Video decoding & Eco mode fixes**: Fixed Eco, Ultra-Eco, and Auto-GPU camera count thresholds (excluding single-camera `1×1` views from grid Eco mode), improved stream recovery when leaving keyframes-only mode, and prevented minimized windows from resuming decoding prematurely.
+* **UI & Windows installer polish**: Fixed the **"Collapsed by default"** checkbox label in the Layout Groups editor, improved cross-process sync for diagnostic logging and WebUI settings, and fixed the Windows installer so it properly displays version **3.3.3**.
 
 ## [3.3.2] - 2026-12-26
 
