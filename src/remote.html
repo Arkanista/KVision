@@ -758,6 +758,7 @@
     height: auto;
     max-height: 90vh;
   }
+  .dialog-modal.wide { width: min(1200px, 96vw); }
   .dialog-modal.narrow { width: min(520px, 94vw); }
   .dialog-body {
     padding: 14px 16px;
@@ -813,7 +814,9 @@
     border-bottom: 1px solid #1e293b;
     vertical-align: top;
   }
-  .audit-table th { color: var(--muted); font-weight: 700; position: sticky; top: 0; background: #0a0e12; }
+  .audit-table th { color: var(--muted); font-weight: 700; position: sticky; top: 0; background: #0a0e12; white-space: nowrap; }
+  .audit-table td.nowrap { white-space: nowrap; word-break: normal; }
+  .audit-table td.detail-col { word-break: break-word; overflow-wrap: anywhere; }
   .pill.err { color: var(--err); border-color: var(--err); background: var(--err-bg); }
   .pill.ok { color: var(--ok); border-color: var(--ok); background: var(--ok-bg); }
   .pill.warn { color: var(--warn); border-color: var(--warn); background: var(--warn-bg); }
@@ -1122,7 +1125,7 @@
 </div>
 
 <div class="modal-backdrop" id="auditModal" role="dialog" aria-modal="true">
-  <div class="modal dialog-modal">
+  <div class="modal dialog-modal wide">
     <div class="modal-header">
       <div class="modal-title">
         <span data-l="auditLog">Audit log</span>
@@ -2527,7 +2530,14 @@ async function refreshAuditLog() {
     tbl.className = "audit-table";
     const thead = document.createElement("thead");
     const hr = document.createElement("tr");
-    ["Time", "Type", "IP", "User", "Action", "Detail"].forEach(h => {
+    [
+      labels.auditColTime || "Time",
+      labels.auditColType || "Type",
+      labels.auditColIp || "IP",
+      labels.auditColUser || "User",
+      labels.auditColAction || "Action",
+      labels.auditColDetail || "Detail"
+    ].forEach(h => {
       const th = document.createElement("th"); th.textContent = h; hr.appendChild(th);
     });
     thead.appendChild(hr);
@@ -2535,17 +2545,17 @@ async function refreshAuditLog() {
     const tbody = document.createElement("tbody");
     entries.forEach(e => {
       const tr = document.createElement("tr");
-      const tdTime = document.createElement("td"); tdTime.textContent = String(e.iso || e.isoTime || "").replace("T", " ").replace("Z", "");
-      const tdType = document.createElement("td");
+      const tdTime = document.createElement("td"); tdTime.className = "mono nowrap"; tdTime.textContent = String(e.iso || e.isoTime || "").replace("T", " ").replace("Z", "");
+      const tdType = document.createElement("td"); tdType.className = "nowrap";
       const pill = document.createElement("span");
       const t = String(e.type || "");
       pill.className = "pill" + (t.includes("fail") || t.includes("lock") || t.includes("block") ? " err" : (t === "login_ok" ? " ok" : ""));
       pill.textContent = t;
       tdType.appendChild(pill);
-      const tdIp = document.createElement("td"); tdIp.className = "mono"; tdIp.textContent = e.ip || "";
-      const tdUser = document.createElement("td"); tdUser.textContent = e.user || "";
-      const tdAct = document.createElement("td"); tdAct.textContent = e.action || "";
-      const tdDet = document.createElement("td"); tdDet.className = "mono"; tdDet.textContent = e.detail || "";
+      const tdIp = document.createElement("td"); tdIp.className = "mono nowrap"; tdIp.textContent = e.ip || "";
+      const tdUser = document.createElement("td"); tdUser.className = "nowrap"; tdUser.textContent = e.user || "";
+      const tdAct = document.createElement("td"); tdAct.className = "nowrap"; tdAct.textContent = e.action || "";
+      const tdDet = document.createElement("td"); tdDet.className = "mono detail-col"; tdDet.textContent = e.detail || "";
       tr.append(tdTime, tdType, tdIp, tdUser, tdAct, tdDet);
       tbody.appendChild(tr);
     });

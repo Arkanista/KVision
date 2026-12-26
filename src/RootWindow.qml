@@ -20,6 +20,7 @@ ApplicationWindow {
 
     visible: false
     property bool placementRestored: false
+    property string lastHandledPlacementResetEpoch: String(Context.readSetting("", "placementResetEpoch", "") || "")
     readonly property string windowPlacementCategory: Context.isAuxiliary ? ("AuxiliaryWindow_" + Context.auxiliaryId) : "RootWindow"
 
     WindowVisibilityWatcher {
@@ -950,13 +951,22 @@ ApplicationWindow {
         Qt.quit();
     }
 
+    function applyLocalWindowPlacementReset() {
+        savePlacementTimer.stop();
+        rootWindow.placementRestored = false;
+        Context.config.fullScreen = false;
+        rootWindow.lastNonMinimizedVisibility = Window.Windowed;
+        WindowPlacement.resetWindowToDefault(rootWindow);
+    }
+
     function resetAllWindowPlacements() {
         savePlacementTimer.stop();
         WindowPlacement.clearAllSavedPlacements();
         Context.clearSavedOpenAuxiliaryIds();
-        Context.config.fullScreen = false;
-        rootWindow.lastNonMinimizedVisibility = Window.Windowed;
-        WindowPlacement.resetWindowToDefault(rootWindow);
+        var epoch = String(Date.now());
+        rootWindow.lastHandledPlacementResetEpoch = epoch;
+        Context.writeSetting("", "placementResetEpoch", epoch);
+        rootWindow.applyLocalWindowPlacementReset();
         if (!Context.isAuxiliary) {
             RemoteControl.broadcastAuxiliaryCommand("reset-placement", 400);
         }
@@ -1254,7 +1264,13 @@ ApplicationWindow {
                     nvrNavShort: qsTr("LNG_01062"),
                     statsNavShort: qsTr("LNG_01063"),
                     appUptime: qsTr("LNG_01067"),
-                    systemUptime: qsTr("LNG_01068")
+                    systemUptime: qsTr("LNG_01068"),
+                    auditColTime: qsTr("LNG_01069"),
+                    auditColType: qsTr("LNG_01070"),
+                    auditColIp: qsTr("LNG_01071"),
+                    auditColUser: qsTr("LNG_01072"),
+                    auditColAction: qsTr("LNG_01073"),
+                    auditColDetail: qsTr("LNG_01074")
                 }
             });
         }
@@ -1428,10 +1444,11 @@ ApplicationWindow {
                     rootWindow.saveAuxiliaryLayoutIndex();
                 }
             } else if (name === "reset-placement") {
-                savePlacementTimer.stop();
-                Context.config.fullScreen = false;
-                rootWindow.lastNonMinimizedVisibility = Window.Windowed;
-                WindowPlacement.resetWindowToDefault(rootWindow);
+                var diskEpoch = String(Context.readSetting("", "placementResetEpoch", "") || "");
+                if (diskEpoch !== "") {
+                    rootWindow.lastHandledPlacementResetEpoch = diskEpoch;
+                }
+                rootWindow.applyLocalWindowPlacementReset();
             } else if (name === "check-updates") {
                 rootWindow.checkForUpdates(true);
             } else if (name === "set-update-channel") {
@@ -2408,6 +2425,11 @@ ApplicationWindow {
 
             // 3. Check and live-reload General Settings
             rootWindow.loadGeneralSettings();
+            var diskResetEpoch = String(Context.readSetting("", "placementResetEpoch", "") || "");
+            if (diskResetEpoch !== "" && diskResetEpoch !== rootWindow.lastHandledPlacementResetEpoch) {
+                rootWindow.lastHandledPlacementResetEpoch = diskResetEpoch;
+                rootWindow.applyLocalWindowPlacementReset();
+            }
             rootWindow.loadRemoteSettings();
             if (rootWindow.isStartupComplete && !Context.isAuxiliary) {
                 RemoteControl.syncWithConfig();

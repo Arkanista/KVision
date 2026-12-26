@@ -1237,7 +1237,7 @@ ColumnLayout {
                     }
 
                     CheckBox {
-                        text: qsTr("LNG_00618")
+                        text: qsTr("LNG_00623")
                         checked: rootPanel.isGroupSelected ? rootPanel.isGroupCollapsedByDefault(rootPanel.activeGroupName) : false
                         palette.highlight: "#00f5d4"
                         onToggled: {
