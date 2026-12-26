@@ -6,6 +6,7 @@
 #include <QRect>
 #include <QString>
 
+class QScreen;
 class QWindow;
 
 class WindowPlacement : public QObject
@@ -52,6 +53,14 @@ public:
     static int matchScreenIndex(const QList<ScreenDescriptor> &screens,
                                 const SavedWindowPlacement &saved,
                                 int primaryIndex = 0);
+    static QString parseKWinPrimaryConnector(const QByteArray &jsonData,
+                                             const QList<ScreenDescriptor> &activeScreens);
+    static QString parseGnomePrimaryConnector(const QByteArray &xmlData,
+                                              const QList<ScreenDescriptor> &activeScreens);
+    static int resolvePrimaryScreenIndex(const QList<ScreenDescriptor> &screens,
+                                         int qtPrimaryIndex,
+                                         bool wayland,
+                                         const QString &configDir = QString());
     static QRect computeClampedRect(const QRect &availableGeom,
                                     const SavedWindowPlacement &saved,
                                     bool useDefaultCentered);
@@ -75,7 +84,11 @@ signals:
 
 private:
     QString effectiveConfigPath() const;
+    QScreen *resolvePrimaryScreen() const;
     QString m_configPath;
+    quint64 m_resetSeq = 0;
+    int m_hideGuardDepth = 0;
+    bool m_savedQuitOnLast = true;
 };
 
 #endif // WINDOWPLACEMENT_H

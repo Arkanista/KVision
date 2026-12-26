@@ -3,6 +3,7 @@
 #include "../../../windowplacement.h"
 
 #include <QDir>
+#include <QFile>
 #include <QSettings>
 #include <QTemporaryDir>
 
@@ -179,4 +180,182 @@ TEST(WindowPlacement, ReadAndClearConfigRemovesAllWindowsAndOpenAuxIds)
     QSettings check(cfgPath, QSettings::IniFormat);
     check.sync();
     EXPECT_FALSE(check.contains(QStringLiteral("openAuxiliaryIds")));
+}
+
+TEST(WindowPlacement, ParseKWinPrimaryConnectorMatchesActiveSetupByPriorityAndPosition)
+{
+    const QByteArray json = R"([
+        {
+            "name": "outputs",
+            "data": [
+                { "connectorName": "HDMI-A-1", "uuid": "uuid-hdmi1" },
+                { "connectorName": "DP-3", "uuid": "uuid-dp3" },
+                { "connectorName": "HDMI-A-2", "uuid": "uuid-hdmi2" }
+            ]
+        },
+        {
+            "name": "setups",
+            "data": [
+                {
+                    "lidClosed": false,
+                    "outputs": [
+                        { "enabled": true, "outputIndex": 0, "position": { "x": 0, "y": 360 }, "priority": 2 },
+                        { "enabled": true, "outputIndex": 1, "position": { "x": 1920, "y": 0 }, "priority": 1 },
+                        { "enabled": false, "outputIndex": 2, "position": { "x": 4480, "y": 0 }, "priority": 3 }
+                    ]
+                },
+                {
+                    "lidClosed": false,
+                    "outputs": [
+                        { "enabled": true, "outputIndex": 0, "position": { "x": 0, "y": 360 }, "priority": 2 },
+                        { "enabled": true, "outputIndex": 1, "position": { "x": 1920, "y": 0 }, "priority": 1 },
+                        { "enabled": true, "outputIndex": 2, "position": { "x": 4480, "y": 0 }, "priority": 3 }
+                    ]
+                }
+            ]
+        }
+    ])";
+
+    const QList<WindowPlacement::ScreenDescriptor> twoMonitors = {
+        makeScreen(QStringLiteral("HDMI-A-1"), QString(), QString(), QString(), QRect(0, 360, 1920, 1080)),
+        makeScreen(QStringLiteral("DP-3"), QString(), QString(), QString(), QRect(1920, 0, 2560, 1440)),
+    };
+    EXPECT_EQ(WindowPlacement::parseKWinPrimaryConnector(json, twoMonitors), QStringLiteral("DP-3"));
+
+    const QList<WindowPlacement::ScreenDescriptor> threeMonitors = {
+        makeScreen(QStringLiteral("HDMI-A-1"), QString(), QString(), QString(), QRect(0, 360, 1920, 1080)),
+        makeScreen(QStringLiteral("DP-3"), QString(), QString(), QString(), QRect(1920, 0, 2560, 1440)),
+        makeScreen(QStringLiteral("HDMI-A-2"), QString(), QString(), QString(), QRect(4480, 0, 2648, 1490)),
+    };
+    EXPECT_EQ(WindowPlacement::parseKWinPrimaryConnector(json, threeMonitors), QStringLiteral("DP-3"));
+
+    // Legacy/older KWin 6 outputId UUID format
+    const QByteArray uuidJson = R"([
+        {
+            "name": "outputs",
+            "data": [
+                { "connectorName": "HDMI-A-1", "uuid": "uuid-a" },
+                { "connectorName": "DP-3", "uuid": "uuid-b" }
+            ]
+        },
+        {
+            "name": "setups",
+            "data": [
+                {
+                    "lidClosed": false,
+                    "outputs": [
+                        { "enabled": true, "outputId": "uuid-a", "position": { "x": 0, "y": 0 }, "priority": 2 },
+                        { "enabled": true, "outputId": "uuid-b", "position": { "x": 1920, "y": 0 }, "priority": 1 }
+                    ]
+                }
+            ]
+        }
+    ])";
+    EXPECT_EQ(WindowPlacement::parseKWinPrimaryConnector(uuidJson, twoMonitors), QStringLiteral("DP-3"));
+
+    // No matching active topology returns empty
+    const QList<WindowPlacement::ScreenDescriptor> singleMonitor = {
+        makeScreen(QStringLiteral("DP-9"), QString(), QString(), QString(), QRect(0, 0, 1920, 1080)),
+    };
+    EXPECT_TRUE(WindowPlacement::parseKWinPrimaryConnector(json, singleMonitor).isEmpty());
+}
+
+TEST(WindowPlacement, ParseGnomePrimaryConnectorSelectsPrimaryInMatchingConfiguration)
+{
+    const QByteArray xml = R"(
+<monitors version="2">
+  <configuration>
+    <logicalmonitor>
+      <x>0</x>
+      <y>0</y>
+      <primary>yes</primary>
+      <monitor>
+        <monitorspec><connector>eDP-1</connector></monitorspec>
+      </monitor>
+    </logicalmonitor>
+  </configuration>
+  <configuration>
+    <logicalmonitor>
+      <x>0</x>
+      <y>0</y>
+      <monitor>
+        <monitorspec><connector>HDMI-A-1</connector></monitorspec>
+      </monitor>
+    </logicalmonitor>
+    <logicalmonitor>
+      <x>1920</x>
+      <y>0</y>
+      <primary>yes</primary>
+      <monitor>
+        <monitorspec><connector>DP-3</connector></monitorspec>
+      </monitor>
+    </logicalmonitor>
+  </configuration>
+</monitors>
+)";
+
+    const QList<WindowPlacement::ScreenDescriptor> screens = {
+        makeScreen(QStringLiteral("HDMI-A-1"), QString(), QString(), QString(), QRect(0, 0, 1920, 1080)),
+        makeScreen(QStringLiteral("DP-3"), QString(), QString(), QString(), QRect(1920, 0, 2560, 1440)),
+    };
+    EXPECT_EQ(WindowPlacement::parseGnomePrimaryConnector(xml, screens), QStringLiteral("DP-3"));
+
+    const QList<WindowPlacement::ScreenDescriptor> otherScreens = {
+        makeScreen(QStringLiteral("DP-1"), QString(), QString(), QString(), QRect(0, 0, 1920, 1080)),
+        makeScreen(QStringLiteral("DP-2"), QString(), QString(), QString(), QRect(1920, 0, 1920, 1080)),
+    };
+    EXPECT_TRUE(WindowPlacement::parseGnomePrimaryConnector(xml, otherScreens).isEmpty());
+}
+
+TEST(WindowPlacement, ResolvePrimaryScreenIndexRespectsWaylandFlagAndFallbacks)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const QList<WindowPlacement::ScreenDescriptor> screens = {
+        makeScreen(QStringLiteral("HDMI-A-1"), QString(), QString(), QString(), QRect(0, 360, 1920, 1080)),
+        makeScreen(QStringLiteral("DP-3"), QString(), QString(), QString(), QRect(1920, 0, 2560, 1440)),
+    };
+
+    // Empty config dir falls back to Qt primary index
+    EXPECT_EQ(WindowPlacement::resolvePrimaryScreenIndex(screens, 0, true, dir.path()), 0);
+    EXPECT_EQ(WindowPlacement::resolvePrimaryScreenIndex(screens, 1, false, dir.path()), 1);
+
+    // GNOME monitors.xml used when kwinoutputconfig.json is absent
+    {
+        QFile f(QDir(dir.path()).filePath(QStringLiteral("monitors.xml")));
+        ASSERT_TRUE(f.open(QIODevice::WriteOnly));
+        f.write(R"(
+<monitors version="2">
+  <configuration>
+    <logicalmonitor>
+      <x>0</x><y>360</y>
+      <monitor><monitorspec><connector>HDMI-A-1</connector></monitorspec></monitor>
+    </logicalmonitor>
+    <logicalmonitor>
+      <x>1920</x><y>0</y><primary>yes</primary>
+      <monitor><monitorspec><connector>DP-3</connector></monitorspec></monitor>
+    </logicalmonitor>
+  </configuration>
+</monitors>)");
+        f.close();
+    }
+    EXPECT_EQ(WindowPlacement::resolvePrimaryScreenIndex(screens, 0, false, dir.path()), 0);
+    EXPECT_EQ(WindowPlacement::resolvePrimaryScreenIndex(screens, 0, true, dir.path()), 1);
+
+    // KWin config overrides when present
+    {
+        QFile f(QDir(dir.path()).filePath(QStringLiteral("kwinoutputconfig.json")));
+        ASSERT_TRUE(f.open(QIODevice::WriteOnly));
+        f.write(R"([
+            { "name": "outputs", "data": [ { "connectorName": "HDMI-A-1" }, { "connectorName": "DP-3" } ] },
+            { "name": "setups", "data": [ { "lidClosed": false, "outputs": [
+                { "enabled": true, "outputIndex": 0, "position": { "x": 0, "y": 360 }, "priority": 1 },
+                { "enabled": true, "outputIndex": 1, "position": { "x": 1920, "y": 0 }, "priority": 2 }
+            ] } ] }
+        ])");
+        f.close();
+    }
+    EXPECT_EQ(WindowPlacement::resolvePrimaryScreenIndex(screens, 1, true, dir.path()), 0);
+    EXPECT_EQ(WindowPlacement::resolvePrimaryScreenIndex(screens, 1, false, dir.path()), 1);
 }

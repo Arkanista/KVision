@@ -1,13 +1,21 @@
 #include "windowplacement.h"
 
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QGuiApplication>
+#include <QHash>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QPointer>
 #include <QScreen>
+#include <QSet>
 #include <QSettings>
+#include <QStandardPaths>
 #include <QTimer>
 #include <QWindow>
+#include <QXmlStreamReader>
 #include <QtGlobal>
 
 namespace {
@@ -16,6 +24,19 @@ const int kMinWindowWidth = 320;
 const int kMinWindowHeight = 200;
 const int kDefaultWindowWidth = 1280 + 48;
 const int kDefaultWindowHeight = 720;
+const qint64 kMaxDisplayConfigBytes = 1024 * 1024;
+
+QByteArray readBoundedFile(const QString &path, qint64 maxBytes)
+{
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)) {
+        return QByteArray();
+    }
+    if (file.size() > maxBytes) {
+        return QByteArray();
+    }
+    return file.read(maxBytes);
+}
 
 QString normalizeWindowState(const QString &raw)
 {
@@ -169,6 +190,360 @@ int WindowPlacement::matchScreenIndex(const QList<ScreenDescriptor> &screens,
     return safePrimary;
 }
 
+QString WindowPlacement::parseKWinPrimaryConnector(const QByteArray &jsonData,
+                                                   const QList<ScreenDescriptor> &activeScreens)
+{
+    if (jsonData.isEmpty() || activeScreens.isEmpty()) {
+        return QString();
+    }
+
+    QJsonParseError parseError;
+    const QJsonDocument doc = QJsonDocument::fromJson(jsonData, &parseError);
+    if (parseError.error != QJsonParseError::NoError || !doc.isArray()) {
+        return QString();
+    }
+
+    QJsonArray outputsArr;
+    QJsonArray setupsArr;
+    const QJsonArray rootArr = doc.array();
+    for (const QJsonValue &entryVal : rootArr) {
+        if (!entryVal.isObject()) {
+            continue;
+        }
+        const QJsonObject entryObj = entryVal.toObject();
+        const QString name = entryObj.value(QStringLiteral("name")).toString();
+        if (name == QLatin1String("outputs")) {
+            outputsArr = entryObj.value(QStringLiteral("data")).toArray();
+        } else if (name == QLatin1String("setups")) {
+            setupsArr = entryObj.value(QStringLiteral("data")).toArray();
+        }
+    }
+
+    if (outputsArr.isEmpty() || setupsArr.isEmpty()) {
+        return QString();
+    }
+
+    QVector<QString> connectorByIndex;
+    connectorByIndex.reserve(outputsArr.size());
+    QHash<QString, QString> connectorByUuid;
+    for (const QJsonValue &outVal : outputsArr) {
+        if (!outVal.isObject()) {
+            connectorByIndex.append(QString());
+            continue;
+        }
+        const QJsonObject outObj = outVal.toObject();
+        const QString connector = outObj.value(QStringLiteral("connectorName")).toString().trimmed();
+        connectorByIndex.append(connector);
+        const QString uuid = outObj.value(QStringLiteral("uuid")).toString().trimmed();
+        if (!uuid.isEmpty() && !connector.isEmpty()) {
+            connectorByUuid.insert(uuid, connector);
+        }
+    }
+
+    QHash<QString, QPoint> activePosByLower;
+    for (const ScreenDescriptor &s : activeScreens) {
+        const QString lower = s.name.trimmed().toLower();
+        if (!lower.isEmpty()) {
+            activePosByLower.insert(lower, s.geometry.topLeft());
+        }
+    }
+    if (activePosByLower.isEmpty()) {
+        return QString();
+    }
+
+    int bestScore = -1;
+    QString bestPrimary;
+
+    for (const QJsonValue &setupVal : setupsArr) {
+        if (!setupVal.isObject()) {
+            continue;
+        }
+        const QJsonObject setupObj = setupVal.toObject();
+        const QJsonArray setupOutputs = setupObj.value(QStringLiteral("outputs")).toArray();
+        const bool lidClosed = setupObj.value(QStringLiteral("lidClosed")).toBool(false);
+
+        QSet<QString> enabledConnectorsLower;
+        int posMatches = 0;
+        bool validMatch = true;
+
+        bool hasPositivePrio = false;
+        int bestPosPrio = 0;
+        QString bestPosPrimary;
+        bool hasNonNegPrio = false;
+        int bestNonNegPrio = 0;
+        QString bestNonNegPrimary;
+
+        for (const QJsonValue &soVal : setupOutputs) {
+            if (!soVal.isObject()) {
+                continue;
+            }
+            const QJsonObject soObj = soVal.toObject();
+            if (soObj.contains(QStringLiteral("enabled")) && !soObj.value(QStringLiteral("enabled")).toBool(true)) {
+                continue;
+            }
+
+            QString connector;
+            const QJsonValue idxVal = soObj.value(QStringLiteral("outputIndex"));
+            if (idxVal.isDouble()) {
+                const int idx = idxVal.toInt(-1);
+                if (idx >= 0 && idx < connectorByIndex.size()) {
+                    connector = connectorByIndex.at(idx);
+                }
+            }
+            if (connector.isEmpty()) {
+                const QString outputId = soObj.value(QStringLiteral("outputId")).toString().trimmed();
+                if (!outputId.isEmpty()) {
+                    connector = connectorByUuid.value(outputId);
+                }
+            }
+            if (connector.isEmpty()) {
+                validMatch = false;
+                break;
+            }
+
+            const QString lower = connector.toLower();
+            if (!activePosByLower.contains(lower)) {
+                validMatch = false;
+                break;
+            }
+            enabledConnectorsLower.insert(lower);
+
+            const QJsonValue posVal = soObj.value(QStringLiteral("position"));
+            if (posVal.isObject()) {
+                const QJsonObject posObj = posVal.toObject();
+                if (posObj.value(QStringLiteral("x")).isDouble() && posObj.value(QStringLiteral("y")).isDouble()) {
+                    const QPoint pos(posObj.value(QStringLiteral("x")).toInt(),
+                                     posObj.value(QStringLiteral("y")).toInt());
+                    if (activePosByLower.value(lower) == pos) {
+                        ++posMatches;
+                    }
+                }
+            }
+
+            if (soObj.value(QStringLiteral("priority")).isDouble()) {
+                const int prio = soObj.value(QStringLiteral("priority")).toInt(-1);
+                if (prio > 0 && (!hasPositivePrio || prio < bestPosPrio)) {
+                    hasPositivePrio = true;
+                    bestPosPrio = prio;
+                    bestPosPrimary = connector;
+                }
+                if (prio >= 0 && (!hasNonNegPrio || prio < bestNonNegPrio)) {
+                    hasNonNegPrio = true;
+                    bestNonNegPrio = prio;
+                    bestNonNegPrimary = connector;
+                }
+            }
+        }
+
+        if (!validMatch || enabledConnectorsLower.size() != activePosByLower.size()) {
+            continue;
+        }
+
+        const QString chosenPrimary = hasPositivePrio ? bestPosPrimary : (hasNonNegPrio ? bestNonNegPrimary : QString());
+        if (chosenPrimary.isEmpty()) {
+            continue;
+        }
+
+        const int score = 100 + posMatches * 10 + (lidClosed ? 0 : 1);
+        if (score > bestScore) {
+            bestScore = score;
+            bestPrimary = chosenPrimary;
+        }
+    }
+
+    return bestPrimary;
+}
+
+QString WindowPlacement::parseGnomePrimaryConnector(const QByteArray &xmlData,
+                                                    const QList<ScreenDescriptor> &activeScreens)
+{
+    if (xmlData.isEmpty() || activeScreens.isEmpty()) {
+        return QString();
+    }
+
+    QHash<QString, QPoint> activePosByLower;
+    for (const ScreenDescriptor &s : activeScreens) {
+        const QString lower = s.name.trimmed().toLower();
+        if (!lower.isEmpty()) {
+            activePosByLower.insert(lower, s.geometry.topLeft());
+        }
+    }
+    if (activePosByLower.isEmpty()) {
+        return QString();
+    }
+
+    QXmlStreamReader xml(xmlData);
+    int bestScore = -1;
+    QString bestPrimary;
+
+    bool inConfig = false;
+    bool inLogical = false;
+    bool inMonitor = false;
+    bool inMonitorSpec = false;
+
+    QSet<QString> cfgConnectorsLower;
+    int cfgPosMatches = 0;
+    QString cfgPrimary;
+
+    bool logicalPrimary = false;
+    bool hasX = false;
+    bool hasY = false;
+    int logicalX = 0;
+    int logicalY = 0;
+    QStringList logicalConnectors;
+
+    while (!xml.atEnd()) {
+        const auto token = xml.readNext();
+        if (token == QXmlStreamReader::StartElement) {
+            const QStringRef tag = xml.name();
+            if (tag == QLatin1String("configuration")) {
+                inConfig = true;
+                cfgConnectorsLower.clear();
+                cfgPosMatches = 0;
+                cfgPrimary.clear();
+            } else if (inConfig && tag == QLatin1String("logicalmonitor")) {
+                inLogical = true;
+                logicalPrimary = false;
+                hasX = false;
+                hasY = false;
+                logicalX = 0;
+                logicalY = 0;
+                logicalConnectors.clear();
+            } else if (inLogical && tag == QLatin1String("monitor")) {
+                inMonitor = true;
+            } else if (inMonitor && tag == QLatin1String("monitorspec")) {
+                inMonitorSpec = true;
+            } else if (inLogical && !inMonitor && tag == QLatin1String("x")) {
+                bool ok = false;
+                const int val = xml.readElementText().trimmed().toInt(&ok);
+                if (ok) {
+                    hasX = true;
+                    logicalX = val;
+                }
+            } else if (inLogical && !inMonitor && tag == QLatin1String("y")) {
+                bool ok = false;
+                const int val = xml.readElementText().trimmed().toInt(&ok);
+                if (ok) {
+                    hasY = true;
+                    logicalY = val;
+                }
+            } else if (inLogical && !inMonitor && tag == QLatin1String("primary")) {
+                const QString text = xml.readElementText().trimmed().toLower();
+                logicalPrimary = (text == QLatin1String("yes") || text == QLatin1String("true") || text == QLatin1String("1"));
+            } else if (inMonitorSpec && tag == QLatin1String("connector")) {
+                const QString conn = xml.readElementText().trimmed();
+                if (!conn.isEmpty()) {
+                    logicalConnectors.append(conn);
+                }
+            }
+        } else if (token == QXmlStreamReader::EndElement) {
+            const QStringRef tag = xml.name();
+            if (tag == QLatin1String("monitorspec")) {
+                inMonitorSpec = false;
+            } else if (tag == QLatin1String("monitor")) {
+                inMonitor = false;
+            } else if (tag == QLatin1String("logicalmonitor")) {
+                inLogical = false;
+                for (const QString &conn : logicalConnectors) {
+                    const QString lower = conn.toLower();
+                    cfgConnectorsLower.insert(lower);
+                    if (hasX && hasY && activePosByLower.contains(lower)
+                        && activePosByLower.value(lower) == QPoint(logicalX, logicalY)) {
+                        ++cfgPosMatches;
+                    }
+                    if (logicalPrimary && cfgPrimary.isEmpty()) {
+                        cfgPrimary = conn;
+                    }
+                }
+            } else if (tag == QLatin1String("configuration")) {
+                inConfig = false;
+                if (!cfgPrimary.isEmpty() && cfgConnectorsLower.size() == activePosByLower.size()) {
+                    bool allMatch = true;
+                    for (const QString &lower : cfgConnectorsLower) {
+                        if (!activePosByLower.contains(lower)) {
+                            allMatch = false;
+                            break;
+                        }
+                    }
+                    if (allMatch) {
+                        const int score = 100 + cfgPosMatches * 10;
+                        if (score > bestScore) {
+                            bestScore = score;
+                            bestPrimary = cfgPrimary;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (xml.hasError()) {
+        return QString();
+    }
+    return bestPrimary;
+}
+
+int WindowPlacement::resolvePrimaryScreenIndex(const QList<ScreenDescriptor> &screens,
+                                               int qtPrimaryIndex,
+                                               bool wayland,
+                                               const QString &configDir)
+{
+    if (screens.isEmpty()) {
+        return -1;
+    }
+    const int safeQtPrimary = qBound(0, qtPrimaryIndex, screens.size() - 1);
+    if (!wayland || screens.size() <= 1) {
+        return safeQtPrimary;
+    }
+
+    const QString baseDir = configDir.isEmpty()
+        ? QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation)
+        : configDir;
+    if (baseDir.isEmpty()) {
+        return safeQtPrimary;
+    }
+
+    QString primaryConnector;
+    const QString kwinPath = QDir(baseDir).filePath(QStringLiteral("kwinoutputconfig.json"));
+    const QByteArray kwinData = readBoundedFile(kwinPath, kMaxDisplayConfigBytes);
+    if (!kwinData.isEmpty()) {
+        primaryConnector = parseKWinPrimaryConnector(kwinData, screens);
+    }
+
+    if (primaryConnector.isEmpty()) {
+        const QString gnomePath = QDir(baseDir).filePath(QStringLiteral("monitors.xml"));
+        const QByteArray gnomeData = readBoundedFile(gnomePath, kMaxDisplayConfigBytes);
+        if (!gnomeData.isEmpty()) {
+            primaryConnector = parseGnomePrimaryConnector(gnomeData, screens);
+        }
+    }
+
+    if (!primaryConnector.isEmpty()) {
+        for (int i = 0; i < screens.size(); ++i) {
+            if (screens.at(i).name.compare(primaryConnector, Qt::CaseInsensitive) == 0) {
+                return i;
+            }
+        }
+    }
+
+    return safeQtPrimary;
+}
+
+QScreen *WindowPlacement::resolvePrimaryScreen() const
+{
+    int qtPrimaryIdx = 0;
+    const QList<ScreenDescriptor> descriptors = collectScreens(qtPrimaryIdx);
+    const QList<QScreen *> screens = QGuiApplication::screens();
+    if (descriptors.isEmpty() || screens.isEmpty()) {
+        return QGuiApplication::primaryScreen();
+    }
+    const int idx = resolvePrimaryScreenIndex(descriptors, qtPrimaryIdx, isWayland());
+    if (idx >= 0 && idx < screens.size() && screens.at(idx)) {
+        return screens.at(idx);
+    }
+    return QGuiApplication::primaryScreen();
+}
+
 QRect WindowPlacement::computeClampedRect(const QRect &availableGeom,
                                           const SavedWindowPlacement &saved,
                                           bool useDefaultCentered)
@@ -310,10 +685,13 @@ QString WindowPlacement::restoreAndShow(QWindow *window,
         targetState = QStringLiteral("fullscreen");
     }
 
-    int primaryIdx = 0;
-    const QList<ScreenDescriptor> descriptors = collectScreens(primaryIdx);
+    int qtPrimaryIdx = 0;
+    const QList<ScreenDescriptor> descriptors = collectScreens(qtPrimaryIdx);
+    const int primaryIdx = resolvePrimaryScreenIndex(descriptors, qtPrimaryIdx, isWayland());
     const QList<QScreen *> screens = QGuiApplication::screens();
-    QScreen *target = QGuiApplication::primaryScreen();
+    QScreen *target = (primaryIdx >= 0 && primaryIdx < screens.size() && screens.at(primaryIdx))
+        ? screens.at(primaryIdx)
+        : QGuiApplication::primaryScreen();
 
     if (useSaved && !descriptors.isEmpty()) {
         const int matched = matchScreenIndex(descriptors, saved, primaryIdx);
@@ -433,7 +811,7 @@ void WindowPlacement::savePlacement(QWindow *window,
         scr = QGuiApplication::screenAt(window->geometry().center());
     }
     if (!scr) {
-        scr = QGuiApplication::primaryScreen();
+        scr = resolvePrimaryScreen();
     }
 
     const QList<QScreen *> screens = QGuiApplication::screens();
@@ -483,24 +861,60 @@ void WindowPlacement::resetWindowToDefault(QWindow *window)
     if (!window) {
         return;
     }
-    QScreen *primary = QGuiApplication::primaryScreen();
+    const quint64 seq = ++m_resetSeq;
+    QScreen *primary = resolvePrimaryScreen();
     const QRect avail = primary ? primary->availableGeometry() : QRect(0, 0, 1920, 1080);
     const QRect rect = computeClampedRect(avail, SavedWindowPlacement(), true);
     QPointer<QWindow> winPtr(window);
+    QPointer<QScreen> primaryPtr(primary);
+
     if (isWayland()) {
         if (primary && QGuiApplication::screens().size() > 1) {
-            window->setScreen(primary);
-            window->showFullScreen();
-            QTimer::singleShot(180, this, [this, winPtr, rect]() {
-                if (!winPtr || !winPtr->isVisible()) {
+            if (m_hideGuardDepth == 0) {
+                m_savedQuitOnLast = QGuiApplication::quitOnLastWindowClosed();
+                QGuiApplication::setQuitOnLastWindowClosed(false);
+            }
+            ++m_hideGuardDepth;
+            window->hide();
+            QTimer::singleShot(60, this, [this, seq, winPtr, primaryPtr, rect]() {
+                const bool execute = (seq == m_resetSeq && winPtr);
+                QRect targetRect = rect;
+                if (execute) {
+                    QScreen *scr = primaryPtr ? primaryPtr.data() : resolvePrimaryScreen();
+                    if (scr) {
+                        targetRect = computeClampedRect(scr->availableGeometry(), SavedWindowPlacement(), true);
+                        winPtr->setScreen(scr);
+                    }
+                    winPtr->resize(targetRect.size());
+                    winPtr->create();
+                    if (scr) {
+                        winPtr->setScreen(scr);
+                    }
+                    winPtr->showFullScreen();
+                }
+
+                if (m_hideGuardDepth > 0) {
+                    --m_hideGuardDepth;
+                    if (m_hideGuardDepth == 0) {
+                        QGuiApplication::setQuitOnLastWindowClosed(m_savedQuitOnLast);
+                    }
+                }
+
+                if (!execute) {
                     return;
                 }
-                winPtr->showNormal();
-                winPtr->resize(rect.size());
-                QTimer::singleShot(150, this, [this, winPtr]() {
-                    if (winPtr) {
-                        emit placementSettled(winPtr.data(), QStringLiteral("windowed"));
+
+                QTimer::singleShot(180, this, [this, seq, winPtr, targetRect]() {
+                    if (seq != m_resetSeq || !winPtr || !winPtr->isVisible()) {
+                        return;
                     }
+                    winPtr->showNormal();
+                    winPtr->resize(targetRect.size());
+                    QTimer::singleShot(150, this, [this, seq, winPtr]() {
+                        if (seq == m_resetSeq && winPtr) {
+                            emit placementSettled(winPtr.data(), QStringLiteral("windowed"));
+                        }
+                    });
                 });
             });
         } else {
@@ -509,8 +923,8 @@ void WindowPlacement::resetWindowToDefault(QWindow *window)
             }
             window->showNormal();
             window->resize(rect.size());
-            QTimer::singleShot(150, this, [this, winPtr]() {
-                if (winPtr) {
+            QTimer::singleShot(150, this, [this, seq, winPtr]() {
+                if (seq == m_resetSeq && winPtr) {
                     emit placementSettled(winPtr.data(), QStringLiteral("windowed"));
                 }
             });
@@ -521,8 +935,25 @@ void WindowPlacement::resetWindowToDefault(QWindow *window)
         }
         window->showNormal();
         window->setGeometry(rect);
-        QTimer::singleShot(150, this, [this, winPtr]() {
-            if (winPtr) {
+        QTimer::singleShot(60, this, [this, seq, winPtr, primaryPtr, avail]() {
+            if (seq != m_resetSeq || !winPtr || !winPtr->isVisible()) {
+                return;
+            }
+            QScreen *scr = primaryPtr ? primaryPtr.data() : resolvePrimaryScreen();
+            const QRect targetAvail = scr ? scr->availableGeometry() : avail;
+            const QRect targetRect = computeClampedRect(targetAvail, SavedWindowPlacement(), true);
+            if ((scr && winPtr->screen() != scr)
+                || winPtr->geometry() != targetRect
+                || winPtr->visibility() != QWindow::Windowed) {
+                if (scr) {
+                    winPtr->setScreen(scr);
+                }
+                winPtr->showNormal();
+                winPtr->setGeometry(targetRect);
+            }
+        });
+        QTimer::singleShot(150, this, [this, seq, winPtr]() {
+            if (seq == m_resetSeq && winPtr) {
                 emit placementSettled(winPtr.data(), QStringLiteral("windowed"));
             }
         });
