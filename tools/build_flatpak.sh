@@ -17,11 +17,12 @@ ARCH="$(uname -m)"
 BUILD_DIR="${HOME}/.cache/kvision-flatpak-build"
 REPO_DIR="${HOME}/.cache/kvision-flatpak-repo"
 LINT_DIR="${HOME}/.cache/kvision-flatpak-lint"
+STATE_DIR="${FLATPAK_STATE_DIR:-${HOME}/.cache/kvision-flatpak-state}"
 rm -rf "$BUILD_DIR" "$REPO_DIR" "$LINT_DIR"
-mkdir -p "${HOME}/.cache"
+mkdir -p "${HOME}/.cache" "$STATE_DIR"
 
 echo "[*] Building Flatpak for io.github.arkanista.KVision (${PKG_VERSION}, ${ARCH})..."
-flatpak-builder --user --force-clean --repo="$REPO_DIR" "$BUILD_DIR" \
+flatpak-builder --user --force-clean --state-dir="$STATE_DIR" --repo="$REPO_DIR" "$BUILD_DIR" \
     packaging/flatpak/io.github.arkanista.KVision.yml
 
 echo "[*] Verifying Flatpak RPATH, Hikvision SDK, and bundled FFmpeg 9.1..."

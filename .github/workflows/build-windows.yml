@@ -35,6 +35,7 @@ on:
 
 jobs:
   build:
+    if: github.ref_type == 'tag' || github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Release v')
     runs-on: windows-2022
     permissions:
       contents: write   # softprops/action-gh-release has to create the release
@@ -42,39 +43,76 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Cache Qt 5.15.2 (msvc2019_64)
+        id: cache-qt
+        uses: actions/cache@v4
+        with:
+          path: D:\a\qt
+          key: windows-qt-5.15.2-msvc2019_64-v1
+
       - name: Install Qt 5.15.2 (msvc2019_64)
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          pip install aqtinstall
-          $mirrors = @(
-            "https://mirrors.ocf.berkeley.edu/qt",
-            "https://mirror.netcologne.de/qtproject",
-            "https://ftp.fau.de/qtproject",
-            "https://download.qt.io"
-          )
           $qt = "D:\a\qt\5.15.2\msvc2019_64"
-          foreach ($m in $mirrors) {
-            Write-Host "Installing Qt 5.15.2 from mirror: $m ..."
-            aqt install-qt windows desktop 5.15.2 win64_msvc2019_64 -b $m --outputdir D:\a\qt --archives qtbase qtdeclarative qtmultimedia qttools qttranslations qtsvg qtquickcontrols2 qtquickcontrols qtgraphicaleffects
-            if ($LASTEXITCODE -eq 0 -and (Test-Path "$qt\bin\windeployqt.exe")) { break }
-            Write-Host "Mirror $m failed, trying next mirror..."
+          if (-not (Test-Path "$qt\bin\windeployqt.exe")) {
+            pip install aqtinstall
+            $mirrors = @(
+              "https://mirrors.ocf.berkeley.edu/qt",
+              "https://mirror.netcologne.de/qtproject",
+              "https://ftp.fau.de/qtproject",
+              "https://download.qt.io"
+            )
+            foreach ($m in $mirrors) {
+              Write-Host "Installing Qt 5.15.2 from mirror: $m ..."
+              aqt install-qt windows desktop 5.15.2 win64_msvc2019_64 -b $m --outputdir D:\a\qt --archives qtbase qtdeclarative qtmultimedia qttools qttranslations qtsvg qtquickcontrols2 qtquickcontrols qtgraphicaleffects
+              if ($LASTEXITCODE -eq 0 -and (Test-Path "$qt\bin\windeployqt.exe")) { break }
+              Write-Host "Mirror $m failed, trying next mirror..."
+            }
+          } else {
+            Write-Host "Using cached Qt 5.15.2 at $qt"
           }
           if (-not (Test-Path "$qt\bin\windeployqt.exe")) { throw "Qt install incomplete: $qt" }
           "QT_DIR=$qt" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Cache FFmpeg 8.1 shared (BtbN)
+        id: cache-ffmpeg
+        uses: actions/cache@v4
+        with:
+          path: D:\a\ffmpeg-8.1
+          key: windows-ffmpeg-8.1-v1
 
       - name: Download FFmpeg 8.1 shared (BtbN)
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $u = "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-gpl-shared-8.1.zip"
-          Invoke-WebRequest -Uri $u -OutFile ffmpeg.zip -UserAgent "curl"
-          Expand-Archive ffmpeg.zip -DestinationPath ffmpeg
-          $d = (Get-ChildItem ffmpeg -Directory | Select-Object -First 1).FullName
-          if (-not (Test-Path "$d\include\libavcodec\avcodec.h")) { throw "FFmpeg headers missing in $d" }
+          $ffRoot = "D:\a\ffmpeg-8.1"
+          $d = $null
+          if (Test-Path $ffRoot) {
+            $d = (Get-ChildItem $ffRoot -Directory | Select-Object -First 1).FullName
+          }
+          if (-not $d -or -not (Test-Path "$d\include\libavcodec\avcodec.h")) {
+            $u = "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-gpl-shared-8.1.zip"
+            Invoke-WebRequest -Uri $u -OutFile ffmpeg.zip -UserAgent "curl"
+            if (Test-Path $ffRoot) { Remove-Item $ffRoot -Recurse -Force }
+            New-Item -ItemType Directory -Force -Path $ffRoot | Out-Null
+            Expand-Archive ffmpeg.zip -DestinationPath $ffRoot
+            Remove-Item ffmpeg.zip -Force
+            $d = (Get-ChildItem $ffRoot -Directory | Select-Object -First 1).FullName
+          } else {
+            Write-Host "Using cached FFmpeg 8.1 at $d"
+          }
+          if (-not $d -or -not (Test-Path "$d\include\libavcodec\avcodec.h")) { throw "FFmpeg headers missing in $d" }
           "FFMPEG_INC=$d\include" | Out-File -FilePath $env:GITHUB_ENV -Append
           "FFMPEG_LIB=$d\lib"     | Out-File -FilePath $env:GITHUB_ENV -Append
           "FFMPEG_BIN=$d\bin"     | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Cache Hikvision SDK runtime DLLs
+        id: cache-hiksdk
+        uses: actions/cache@v4
+        with:
+          path: D:\a\hiksdk-6.1.9.48
+          key: windows-hiksdk-1.0.0-v1
 
       # The repo ships the Linux .so build of the Hikvision SDK; there is no
       # redistributable MSVC build, so take the DLLs from a PyPI wheel and make
@@ -83,12 +121,24 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          pip download HCNetSDK-python==1.0.0 --platform win_amd64 --only-binary=:all: --no-deps -d hikwheel
-          $whl = (Get-ChildItem hikwheel\*.whl | Select-Object -First 1).FullName
-          # Expand-Archive rejects unknown extensions -> rename to .zip first
-          Copy-Item $whl hik.zip
-          Expand-Archive hik.zip -DestinationPath hiksdk -Force
-          $dll = Get-ChildItem hiksdk -Recurse -Filter HCNetSDK.dll | Select-Object -First 1
+          $sdkRoot = "D:\a\hiksdk-6.1.9.48"
+          $dll = $null
+          if (Test-Path $sdkRoot) {
+            $dll = Get-ChildItem $sdkRoot -Recurse -Filter HCNetSDK.dll | Select-Object -First 1
+          }
+          if (-not $dll) {
+            pip download HCNetSDK-python==1.0.0 --platform win_amd64 --only-binary=:all: --no-deps -d hikwheel
+            $whl = (Get-ChildItem hikwheel\*.whl | Select-Object -First 1).FullName
+            # Expand-Archive rejects unknown extensions -> rename to .zip first
+            Copy-Item $whl hik.zip
+            if (Test-Path $sdkRoot) { Remove-Item $sdkRoot -Recurse -Force }
+            New-Item -ItemType Directory -Force -Path $sdkRoot | Out-Null
+            Expand-Archive hik.zip -DestinationPath $sdkRoot -Force
+            Remove-Item hik.zip -Force
+            $dll = Get-ChildItem $sdkRoot -Recurse -Filter HCNetSDK.dll | Select-Object -First 1
+          } else {
+            Write-Host "Using cached Hikvision SDK at $($dll.DirectoryName)"
+          }
           if (-not $dll) { throw "HCNetSDK.dll not found inside the wheel" }
           Write-Host "SDK dir: $($dll.DirectoryName)"
           Write-Host "$((Get-ChildItem $dll.DirectoryName -Filter *.dll).Count) DLLs"

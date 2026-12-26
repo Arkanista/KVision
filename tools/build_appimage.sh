@@ -53,8 +53,12 @@ if [ "${SKIP_APT_DEPS:-0}" != "1" ]; then
         qtwayland5
 fi
 
+TOOLS_DIR="$(pwd)/appimage-tools"
+FFMPEG_PATCH_HASH="$(sha256sum tools/patches/ffmpeg-4.4.6-digest.diff | awk '{print $1}')"
+CACHED_LIBAVFORMAT="$TOOLS_DIR/libavformat-58.76.100-${FFMPEG_PATCH_HASH}.so.58"
+
 LIBAVFORMAT_VERSION="$(pkg-config --modversion libavformat)"
-if [ "$LIBAVFORMAT_VERSION" = "58.76.100" ] && [ "${SKIP_APT_DEPS:-0}" != "1" ]; then
+if [ "$LIBAVFORMAT_VERSION" = "58.76.100" ] && [ "${SKIP_APT_DEPS:-0}" != "1" ] && [ ! -f "$CACHED_LIBAVFORMAT" ]; then
     $SUDO apt-get install -y --no-install-recommends \
         nasm patch libbz2-dev zlib1g-dev libgnutls28-dev libxml2-dev \
         libgme-dev libopenmpt-dev libchromaprint-dev libbluray-dev \
@@ -73,7 +77,6 @@ ARCH="$(uname -m)"
 
 BUILD_DIR="${BUILD_DIR:-build-appimage}"
 APPDIR="$(pwd)/AppDir"
-TOOLS_DIR="$(pwd)/appimage-tools"
 BUILD_JOBS="${BUILD_JOBS:-$(nproc)}"
 
 rm -rf "$BUILD_DIR" "$APPDIR"
@@ -87,32 +90,39 @@ DESTDIR="$APPDIR" cmake --install "$BUILD_DIR"
 # Ubuntu 22.04 ships FFmpeg 4.4. Keep its ABI for the rest of the bundle
 # and build only libavformat with the upstream Digest authentication backport.
 if [ "$LIBAVFORMAT_VERSION" = "58.76.100" ]; then
-    echo "[*] Building AppImage libavformat with SHA-256 Digest support..."
-    FFMPEG_ARCHIVE="$TOOLS_DIR/ffmpeg-4.4.6.tar.xz"
-    if [ ! -f "$FFMPEG_ARCHIVE" ]; then
-        curl -fsSL --retry 3 -o "$FFMPEG_ARCHIVE.part" https://ffmpeg.org/releases/ffmpeg-4.4.6.tar.xz
-        mv "$FFMPEG_ARCHIVE.part" "$FFMPEG_ARCHIVE"
-    fi
-    printf '%s  %s\n' 2290461f467c08ab801731ed412d8e724a5511d6c33173654bd9c1d2e25d0617 "$FFMPEG_ARCHIVE" | sha256sum --check
+    if [ -f "$CACHED_LIBAVFORMAT" ]; then
+        echo "[*] Using cached patched libavformat.so.58 (${FFMPEG_PATCH_HASH:0:12})..."
+        install -Dm755 "$CACHED_LIBAVFORMAT" "$APPDIR/usr/lib/libavformat.so.58"
+    else
+        echo "[*] Building AppImage libavformat with SHA-256 Digest support..."
+        FFMPEG_ARCHIVE="$TOOLS_DIR/ffmpeg-4.4.6.tar.xz"
+        if [ ! -f "$FFMPEG_ARCHIVE" ]; then
+            curl -fsSL --retry 3 -o "$FFMPEG_ARCHIVE.part" https://ffmpeg.org/releases/ffmpeg-4.4.6.tar.xz
+            mv "$FFMPEG_ARCHIVE.part" "$FFMPEG_ARCHIVE"
+        fi
+        printf '%s  %s\n' 2290461f467c08ab801731ed412d8e724a5511d6c33173654bd9c1d2e25d0617 "$FFMPEG_ARCHIVE" | sha256sum --check
 
-    FFMPEG_SOURCE="$BUILD_DIR/ffmpeg-4.4.6"
-    tar -xJf "$FFMPEG_ARCHIVE" -C "$BUILD_DIR"
-    patch --batch -d "$FFMPEG_SOURCE" -p1 < tools/patches/ffmpeg-4.4.6-digest.diff
-    (
-        cd "$FFMPEG_SOURCE"
-        ./configure --enable-shared --disable-static --disable-programs --disable-doc \
-            --disable-avdevice --disable-avfilter --disable-postproc --disable-swscale \
-            --disable-swresample --disable-autodetect --enable-gpl --enable-zlib \
-            --enable-bzlib --enable-gnutls --enable-libxml2 --enable-libgme \
-            --enable-libopenmpt --enable-chromaprint --enable-libbluray \
-            --enable-librabbitmq --enable-libsrt --enable-libssh --enable-libzmq
-        ln -s "$(pkg-config --variable=libdir libavcodec)/libavcodec.so" libavcodec/libavcodec.so
-        ln -s "$(pkg-config --variable=libdir libavutil)/libavutil.so" libavutil/libavutil.so
-        make -j"$BUILD_JOBS" -o libavcodec/libavcodec.so -o libavutil/libavutil.so libavformat/libavformat.so
-    )
-    install -Dm755 "$FFMPEG_SOURCE/libavformat/libavformat.so.58" "$APPDIR/usr/lib/libavformat.so.58"
-    strip --strip-unneeded "$APPDIR/usr/lib/libavformat.so.58"
-    patchelf --set-rpath "\$ORIGIN" "$APPDIR/usr/lib/libavformat.so.58"
+        FFMPEG_SOURCE="$BUILD_DIR/ffmpeg-4.4.6"
+        tar -xJf "$FFMPEG_ARCHIVE" -C "$BUILD_DIR"
+        patch --batch -d "$FFMPEG_SOURCE" -p1 < tools/patches/ffmpeg-4.4.6-digest.diff
+        (
+            cd "$FFMPEG_SOURCE"
+            ./configure --enable-shared --disable-static --disable-programs --disable-doc \
+                --disable-avdevice --disable-avfilter --disable-postproc --disable-swscale \
+                --disable-swresample --disable-autodetect --enable-gpl --enable-zlib \
+                --enable-bzlib --enable-gnutls --enable-libxml2 --enable-libgme \
+                --enable-libopenmpt --enable-chromaprint --enable-libbluray \
+                --enable-librabbitmq --enable-libsrt --enable-libssh --enable-libzmq
+            ln -s "$(pkg-config --variable=libdir libavcodec)/libavcodec.so" libavcodec/libavcodec.so
+            ln -s "$(pkg-config --variable=libdir libavutil)/libavutil.so" libavutil/libavutil.so
+            make -j"$BUILD_JOBS" -o libavcodec/libavcodec.so -o libavutil/libavutil.so libavformat/libavformat.so
+        )
+        install -Dm755 "$FFMPEG_SOURCE/libavformat/libavformat.so.58" "$APPDIR/usr/lib/libavformat.so.58"
+        strip --strip-unneeded "$APPDIR/usr/lib/libavformat.so.58"
+        patchelf --set-rpath "\$ORIGIN" "$APPDIR/usr/lib/libavformat.so.58"
+        rm -f "$TOOLS_DIR"/libavformat-58.76.100-*.so.58
+        install -Dm755 "$APPDIR/usr/lib/libavformat.so.58" "$CACHED_LIBAVFORMAT"
+    fi
 fi
 
 # Bundle ffmpeg CLI alongside kvision binary so HikvisionDownloader resolves it locally
@@ -229,4 +239,5 @@ if [ -f "${BUILT_APPIMAGE}.zsync" ]; then
     mv -f "${BUILT_APPIMAGE}.zsync" "dist/${OUTPUT}.zsync"
     echo "[+] Created zsync update file: dist/${OUTPUT}.zsync"
 fi
+chmod -R a+rX "$TOOLS_DIR"
 echo "[+] Created AppImage: dist/${OUTPUT} ($(du -h "dist/${OUTPUT}" | cut -f1))"

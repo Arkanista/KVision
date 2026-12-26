@@ -36,6 +36,7 @@ on:
 jobs:
   build-rpm:
     name: RPM (${{ matrix.label }})
+    if: github.ref_type == 'tag' || github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Release v')
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false

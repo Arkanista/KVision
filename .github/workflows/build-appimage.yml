@@ -38,12 +38,21 @@ on:
 jobs:
   build-appimage:
     name: AppImage (x86_64)
+    if: github.ref_type == 'tag' || github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Release v')
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository with submodules
         uses: actions/checkout@v4
         with:
           submodules: recursive
+
+      - name: Cache AppImage tools & patched libavformat
+        uses: actions/cache@v4
+        with:
+          path: appimage-tools
+          key: appimage-tools-v1-${{ hashFiles('tools/patches/ffmpeg-4.4.6-digest.diff') }}
+          restore-keys: |
+            appimage-tools-v1-
 
       - name: Build portable AppImage inside ubuntu:22.04
         run: |
