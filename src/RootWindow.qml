@@ -1019,6 +1019,19 @@ ApplicationWindow {
                 isCustomUpdateChannel: generalSettings.updateChannel !== "",
                 layouts: layoutsList,
                 auxiliaryWindows: auxWindows,
+                auxiliaryLimit: generalSettings.auxiliaryLimit,
+                rememberWindowPlacement: generalSettings.rememberWindowPlacement,
+                rememberAuxiliaryLayouts: generalSettings.rememberAuxiliaryLayouts,
+                enableDiagnosticLogs: generalSettings.enableDiagnosticLogs,
+                diagnosticLog: Context.diagnosticLogInfo(),
+                nvr: {
+                    monitoringEnabled: NvrStatusManager.monitoringEnabled,
+                    hasConfiguredRecorders: NvrStatusManager.hasConfiguredRecorders,
+                    isChecking: NvrStatusManager.isChecking,
+                    hasErrors: NvrStatusManager.hasErrors,
+                    totalCount: NvrStatusManager.checkedRecorders.length,
+                    errorCount: NvrStatusManager.errors.length
+                },
                 mainGpuActive: mainGpuActive,
                 currentLayout: stackLayout.currentIndex,
                 currentLayoutName: mainCurrentLayoutName,
@@ -1039,7 +1052,8 @@ ApplicationWindow {
                     showCameraInfo: viewSettings.showCameraInfo,
                     showDecodingDetails: viewSettings.showDecodingDetails,
                     hoverControlIcons: viewSettings.hoverControlIcons,
-                    showInfoOnHoverOnly: viewSettings.showInfoOnHoverOnly
+                    showInfoOnHoverOnly: viewSettings.showInfoOnHoverOnly,
+                    viewportBadgeFontSize: viewSettings.viewportBadgeFontSize
                 },
                 contextMenu: {
                     enableContextMenu: generalSettings.enableContextMenu,
@@ -1136,7 +1150,67 @@ ApplicationWindow {
                     channelInvalid: qsTr("LNG_00898"),
                     updChecking: qsTr("LNG_00697"),
                     updLatest: qsTr("LNG_00698"),
-                    updError: qsTr("LNG_00699")
+                    updError: qsTr("LNG_00699"),
+                    nvrStatus: qsTranslate("NvrStatusDialog", "LNG_00110"),
+                    nvrChecking: qsTranslate("NvrStatusDialog", "LNG_00109"),
+                    nvrMute: qsTranslate("NvrStatusDialog", "LNG_00106"),
+                    nvrErrorBadge: qsTranslate("NvrStatusDialog", "LNG_00105"),
+                    nvrOkBadge: qsTranslate("NvrStatusDialog", "LNG_00104"),
+                    nvrCheckNow: qsTranslate("NvrStatusDialog", "LNG_00101"),
+                    enableDiagLogs: qsTranslate("OptionsPanel", "LNG_00549"),
+                    viewportBadgeFontSize: qsTranslate("OptionsPanel", "LNG_00654"),
+                    rememberWindowPlacement: qsTranslate("OptionsPanel", "LNG_01006"),
+                    rememberAuxiliaryLayouts: qsTranslate("OptionsPanel", "LNG_01013"),
+                    resetWindowPlacements: qsTranslate("OptionsPanel", "LNG_01008"),
+                    resetWindowPlacementsDone: qsTranslate("OptionsPanel", "LNG_01009"),
+                    windowsSection: qsTr("LNG_01016"),
+                    openAuxWindow: qsTr("LNG_01017"),
+                    closeWindow: qsTr("LNG_01018"),
+                    closeAuxConfirm: qsTr("LNG_01019"),
+                    identifyMonitors: qsTr("LNG_01020"),
+                    resetPlacementsConfirm: qsTr("LNG_01021"),
+                    diagnosticsSection: qsTr("LNG_01022"),
+                    downloadDiagLog: qsTr("LNG_01023"),
+                    noLogFile: qsTr("LNG_01024"),
+                    auditLog: qsTr("LNG_01025"),
+                    auditAll: qsTr("LNG_01026"),
+                    auditLogins: qsTr("LNG_01027"),
+                    auditActions: qsTr("LNG_01028"),
+                    auditBlocked: qsTr("LNG_01029"),
+                    auditSystem: qsTr("LNG_01030"),
+                    searchPlaceholder: qsTr("LNG_01031"),
+                    refresh: qsTr("LNG_01032"),
+                    backups: qsTr("LNG_01033"),
+                    manageBackups: qsTr("LNG_01034"),
+                    createBackupNow: qsTr("LNG_01035"),
+                    restoreBackup: qsTr("LNG_01036"),
+                    downloadSanitized: qsTr("LNG_01037"),
+                    downloadFull: qsTr("LNG_01038"),
+                    backupPasswordNotice: qsTr("LNG_01039"),
+                    backupHttpsOnly: qsTr("LNG_01040"),
+                    restoreDialogTitle: qsTr("LNG_01041"),
+                    restoreStep1Text: qsTr("LNG_01042"),
+                    restoreContinue: qsTr("LNG_01043"),
+                    restoreStep2Text: qsTr("LNG_01044"),
+                    restoreFinalConfirm: qsTr("LNG_01045"),
+                    cancel: qsTr("LNG_01046"),
+                    downloadFullConfirm: qsTr("LNG_01047"),
+                    noBackupsFound: qsTr("LNG_01048"),
+                    hideBadges: qsTr("LNG_01049"),
+                    showBadges: qsTr("LNG_01050"),
+                    collapseAll: qsTr("LNG_01051"),
+                    expandAll: qsTr("LNG_01052"),
+                    backupSourceService: qsTr("LNG_01053"),
+                    backupSourceAuto: qsTr("LNG_01054"),
+                    noAuditEntries: qsTr("LNG_01055"),
+                    noRecordersChecked: qsTr("LNG_01056"),
+                    backupCreatedMsg: qsTr("LNG_01057"),
+                    backupRestoredMsg: qsTr("LNG_01058"),
+                    auditRetention: qsTr("LNG_01059"),
+                    opFailed: qsTr("LNG_01060"),
+                    restartAfterRestore: qsTr("LNG_01061"),
+                    nvrNavShort: qsTr("LNG_01062"),
+                    statsNavShort: qsTr("LNG_01063")
                 }
             });
         }
@@ -1311,6 +1385,79 @@ ApplicationWindow {
                 rootWindow.checkForUpdates(true);
             } else if (name === "set-update-channel") {
                 rootWindow.setUpdateChannel(value);
+            } else if (name === "nvr-check") {
+                NvrStatusManager.checkNow();
+            } else if (name === "nvr-mute") {
+                var muteStr = String(value || "");
+                var sepIdx = muteStr.lastIndexOf(":");
+                if (sepIdx > 0) {
+                    var recName = muteStr.substring(0, sepIdx);
+                    var muteOn = (muteStr.substring(sepIdx + 1) === "on");
+                    NvrStatusManager.setRecorderMuted(recName, muteOn);
+                }
+            } else if (name === "diagnostic-logs") {
+                var diagOn = (value === "on");
+                generalSettings.enableDiagnosticLogs = diagOn;
+                Context.writeSetting("", "enableDiagnosticLogs", diagOn);
+                Context.setDiagnosticLoggingEnabled(diagOn);
+            } else if (name === "open-aux") {
+                if (!Context.isAuxiliary) {
+                    var winsList = Context.activeWindows();
+                    var auxOpenCount = 0;
+                    for (var ow = 0; ow < winsList.length; ++ow) {
+                        if (winsList[ow] && winsList[ow].isAuxiliary) auxOpenCount++;
+                    }
+                    var auxMax = Math.max(0, Math.min(3, generalSettings.auxiliaryLimit));
+                    if (auxOpenCount < auxMax) {
+                        Context.startAuxiliaryProcess();
+                    }
+                }
+            } else if (name === "close") {
+                if (Context.isAuxiliary) {
+                    if (saveTimer.running) {
+                        saveTimer.stop();
+                        if (!rootWindow.isSyncing) {
+                            var closeJson = JSON.stringify(layoutsCollectionModel.toJSValue());
+                            rootWindow.lastSavedModelsJson = closeJson;
+                            layoutsCollectionSettings.models = closeJson;
+                        }
+                    }
+                    if (generalSettings.rememberWindowPlacement) {
+                        WindowPlacement.savePlacement(rootWindow, rootWindow.windowPlacementCategory, Context.config.fullScreen);
+                    }
+                    if (generalSettings.rememberAuxiliaryLayouts) {
+                        rootWindow.saveAuxiliaryLayoutIndex();
+                    }
+                    rootWindow.closeAccepted = true;
+                    Qt.callLater(function() {
+                        rootWindow.hide();
+                        Qt.quit();
+                    });
+                }
+            } else if (name === "identify-monitors") {
+                rootWindow.showMonitorIdentify();
+                if (!Context.isAuxiliary) {
+                    RemoteControl.broadcastAuxiliaryCommand("identify", 300);
+                }
+            } else if (name === "identify") {
+                rootWindow.showMonitorIdentify();
+            } else if (name === "remember-window-placement") {
+                var rwpOn = (value === "on");
+                generalSettings.rememberWindowPlacement = rwpOn;
+                Context.writeSetting("", "rememberWindowPlacement", rwpOn);
+            } else if (name === "remember-auxiliary-layouts") {
+                var ralOn = (value === "on");
+                generalSettings.rememberAuxiliaryLayouts = ralOn;
+                Context.writeSetting("", "rememberAuxiliaryLayouts", ralOn);
+            } else if (name === "reset-window-placements") {
+                rootWindow.resetAllWindowPlacements();
+            } else if (name === "viewport-badge-font-size") {
+                var fsVal = parseInt(value, 10);
+                if (!isNaN(fsVal)) {
+                    fsVal = Math.max(1, Math.min(72, fsVal));
+                    viewSettings.viewportBadgeFontSize = fsVal;
+                    Context.writeSetting("View", "viewportBadgeFontSize", fsVal);
+                }
             } else if (name === "restart") {
                 rootWindow.performCleanRestart();
             }
@@ -5602,6 +5749,67 @@ ApplicationWindow {
             item.show();
             item.raise();
         }
+    }
+
+    function showMonitorIdentify() {
+        identifyMonitorOverlay.visible = true;
+        identifyMonitorTimer.restart();
+    }
+
+    Rectangle {
+        id: identifyMonitorOverlay
+        anchors.centerIn: parent
+        z: 9999
+        visible: false
+        enabled: false
+        width: Math.min(parent.width * 0.72, 560)
+        height: 210
+        radius: 14
+        color: "#e60f151b"
+        border.color: "#00f5d4"
+        border.width: 3
+
+        ColumnLayout {
+            anchors.centerIn: parent
+            spacing: 8
+            width: parent.width - 36
+
+            Text {
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignHCenter
+                text: Context.isAuxiliary ? ("#" + Context.auxiliaryId) : "MAIN"
+                color: "#00f5d4"
+                font.pixelSize: 64
+                font.bold: true
+            }
+            Text {
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignHCenter
+                text: Context.isAuxiliary
+                    ? (qsTr("LNG_00940").arg(Context.auxiliaryId))
+                    : qsTr("LNG_00942")
+                color: "#ffffff"
+                font.pixelSize: 18
+                font.bold: true
+                elide: Text.ElideRight
+            }
+            Text {
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignHCenter
+                text: (rootWindow.screen ? rootWindow.screen.name : "")
+                    + (rootWindow.screen ? ("  •  " + rootWindow.screen.width + "×" + rootWindow.screen.height) : "")
+                color: "#94a3b8"
+                font.pixelSize: 13
+                elide: Text.ElideRight
+            }
+        }
+    }
+
+    Timer {
+        id: identifyMonitorTimer
+        interval: 3000
+        repeat: false
+        onTriggered: identifyMonitorOverlay.visible = false
     }
 
     CursorShape {

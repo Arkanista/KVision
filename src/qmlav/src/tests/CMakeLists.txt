@@ -10,7 +10,7 @@ set(RUN_TARGET run_unit_tests)
 
 file(GLOB TESTS CONFIGURE_DEPENDS "*.h" "*.cpp")
 
-add_executable(${BUILD_TARGET} ${TESTS} ${QMLAV_FILES} ../../../ipaccesscontrol.cpp ../../../remoteauditlog.cpp ../../../windowplacement.cpp)
+add_executable(${BUILD_TARGET} ${TESTS} ${QMLAV_FILES} ../../../ipaccesscontrol.cpp ../../../remoteauditlog.cpp ../../../windowplacement.cpp ../../../configbackup.cpp)
 
 target_link_libraries(${BUILD_TARGET} PRIVATE GTest::GTest GTest::Main)
 foreach (ITEM ${QT_LINK_DEPENDENCIES})

@@ -10,6 +10,7 @@
 #include <QUrl>
 #include <QFileSystemWatcher>
 #include <QVariant>
+#include <functional>
 
 #include "config.h"
 
@@ -86,6 +87,9 @@ public:
     Q_INVOKABLE void writeSetting(const QString &category, const QString &key, const QVariant &value);
     Q_INVOKABLE bool startCameraDrag(QObject *source, const QString &cameraUrl, const QString &cameraName = QString()) const;
     Q_INVOKABLE void setDragCursorActive(bool active) const;
+    Q_INVOKABLE void setDiagnosticLoggingEnabled(bool enabled);
+    Q_INVOKABLE QVariantMap diagnosticLogInfo() const;
+    static void setDiagnosticLoggingCallback(std::function<void(bool)> cb);
     Q_INVOKABLE void restartApplication() const;
     static bool restartRequested();
 
@@ -122,6 +126,7 @@ private:
     inline static QList<Context*> m_instances;
     inline static QString m_language;
     inline static bool m_dragCursorActive = false;
+    inline static std::function<void(bool)> m_diagLogCallback;
 };
 
 #endif // CONTEXT_H

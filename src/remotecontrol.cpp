@@ -1,5 +1,7 @@
 #include "remotecontrol.h"
+#include "configbackup.h"
 #include "context.h"
+#include "nvrstatusmanager.h"
 
 #include <QBuffer>
 #include <QCoreApplication>
@@ -25,6 +27,7 @@
 #include <QStandardPaths>
 #include <QSysInfo>
 #include <QTcpSocket>
+#include <QTemporaryDir>
 #include <QTemporaryFile>
 #include <QTimer>
 #include <QUrlQuery>
@@ -1369,6 +1372,16 @@ void RemoteControl::handleAuxSocket(QLocalSocket *socket)
             socket->write("{\"ok\":true}\n");
             socket->flush();
             socket->disconnectFromServer();
+        } else if (cmd == QLatin1String("identify")) {
+            emit commandReceived(QStringLiteral("identify"), QString());
+            socket->write("{\"ok\":true}\n");
+            socket->flush();
+            socket->disconnectFromServer();
+        } else if (cmd == QLatin1String("close")) {
+            emit commandReceived(QStringLiteral("close"), QString());
+            socket->write("{\"ok\":true}\n");
+            socket->flush();
+            socket->disconnectFromServer();
         } else {
             socket->write("{\"ok\":false,\"error\":\"unknown_cmd\"}\n");
             socket->flush();
@@ -1695,18 +1708,235 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
         emit statsRequested();
         respond(socket, 200, "application/json",
                 QJsonDocument(QJsonObject::fromVariantMap(m_statsStatus)).toJson(QJsonDocument::Compact));
-    } else if (request.method == "GET" && request.target == "/api/config/export") {
-        emit configExportRequested();
-        logAudit(QStringLiteral("action"), QStringLiteral("config_export"), peer, authUser,
-                 QStringLiteral("config-export"), QStringLiteral("KVision.conf"));
+    } else if (request.method == "GET" && request.target == "/api/nvr-status") {
+        QJsonObject obj;
+        if (NvrStatusManager *mgr = NvrStatusManager::instance()) {
+            obj.insert(QStringLiteral("ok"), true);
+            obj.insert(QStringLiteral("monitoringEnabled"), mgr->monitoringEnabled());
+            obj.insert(QStringLiteral("hasConfiguredRecorders"), mgr->hasConfiguredRecorders());
+            obj.insert(QStringLiteral("isChecking"), mgr->isChecking());
+            obj.insert(QStringLiteral("hasErrors"), mgr->hasErrors());
+            obj.insert(QStringLiteral("checkedRecorders"), QJsonArray::fromVariantList(mgr->checkedRecorders()));
+            obj.insert(QStringLiteral("errors"), QJsonArray::fromVariantList(mgr->errors()));
+        } else {
+            obj.insert(QStringLiteral("ok"), false);
+            obj.insert(QStringLiteral("error"), QStringLiteral("nvr_manager_unavailable"));
+        }
+        respond(socket, 200, "application/json", QJsonDocument(obj).toJson(QJsonDocument::Compact));
+    } else if (request.method == "GET" && request.target == "/api/diagnostic-log") {
         const QString cfgPath = Context::config() ? Context::config()->fileName() : QSettings().fileName();
-        QFile cfgFile(cfgPath);
-        if (!cfgFile.open(QIODevice::ReadOnly)) {
-            respond(socket, 500, "text/plain", "Could not read configuration file");
+        const QString logPath = QDir(QFileInfo(cfgPath).absolutePath()).filePath(QStringLiteral("log/kvision_diagnostic.log"));
+        QFile logFile(logPath);
+        if (!logFile.exists() || !logFile.open(QIODevice::ReadOnly)) {
+            respond(socket, 404, "application/json", "{\"ok\":false,\"error\":\"log_not_found\"}");
             return;
         }
-        respond(socket, 200, "text/plain; charset=utf-8", cfgFile.readAll(),
-                "Content-Disposition: attachment; filename=\"KVision.conf\"\r\n");
+        const qint64 kMaxLogBytes = 4 * 1024 * 1024;
+        QByteArray content;
+        if (logFile.size() > kMaxLogBytes) {
+            logFile.seek(logFile.size() - kMaxLogBytes);
+            content = "[... truncated to last 4 MB ...]\n" + logFile.readAll();
+        } else {
+            content = logFile.readAll();
+        }
+        logFile.close();
+        logAudit(QStringLiteral("action"), QStringLiteral("diagnostic_log"), peer, authUser,
+                 QStringLiteral("diagnostic-log"), QStringLiteral("kvision_diagnostic.log"));
+        respond(socket, 200, "text/plain; charset=utf-8", content,
+                "Content-Disposition: attachment; filename=\"kvision_diagnostic.log\"\r\n");
+    } else if (request.method == "GET" && cleanPath == "/api/audit-log") {
+        const QUrlQuery query(qPos >= 0 ? QString::fromUtf8(request.target.mid(qPos + 1)) : QString());
+        const QString category = query.queryItemValue(QStringLiteral("category"), QUrl::FullyDecoded);
+        const QString searchText = query.queryItemValue(QStringLiteral("q"), QUrl::FullyDecoded);
+        bool okLimit = false;
+        int limit = query.queryItemValue(QStringLiteral("limit")).toInt(&okLimit);
+        if (!okLimit) {
+            limit = 200;
+        }
+        limit = qBound(1, limit, 500);
+        QJsonObject obj;
+        obj.insert(QStringLiteral("ok"), true);
+        obj.insert(QStringLiteral("retentionDays"), m_auditLog.retentionDays());
+        obj.insert(QStringLiteral("totalCount"), m_auditLog.count());
+        obj.insert(QStringLiteral("entries"), QJsonArray::fromVariantList(m_auditLog.query(category, searchText, limit)));
+        respond(socket, 200, "application/json", QJsonDocument(obj).toJson(QJsonDocument::Compact));
+    } else if (request.method == "GET" && request.target == "/api/backups") {
+        const QString cfgPath = Context::config() ? Context::config()->fileName() : QSettings().fileName();
+        QJsonObject obj;
+        obj.insert(QStringLiteral("ok"), true);
+        obj.insert(QStringLiteral("backupDir"), ConfigBackup::backupDirForConfig(cfgPath));
+        obj.insert(QStringLiteral("useHttps"), m_useHttps);
+        obj.insert(QStringLiteral("files"), ConfigBackup::listBackups(cfgPath));
+        respond(socket, 200, "application/json", QJsonDocument(obj).toJson(QJsonDocument::Compact));
+    } else if (request.method == "GET" && cleanPath == "/api/backups/download") {
+        if (!m_useHttps) {
+            respond(socket, 403, "application/json", "{\"ok\":false,\"error\":\"https_required\"}");
+            return;
+        }
+        const QUrlQuery query(qPos >= 0 ? QString::fromUtf8(request.target.mid(qPos + 1)) : QString());
+        const QString name = query.queryItemValue(QStringLiteral("name"), QUrl::FullyDecoded);
+        QString mode = query.queryItemValue(QStringLiteral("mode")).toLower();
+        if (mode.isEmpty()) {
+            mode = QStringLiteral("sanitized");
+        }
+        if (mode != QLatin1String("sanitized") && mode != QLatin1String("full")) {
+            respond(socket, 400, "application/json", "{\"ok\":false,\"error\":\"invalid_mode\"}");
+            return;
+        }
+        const QString cfgPath = Context::config() ? Context::config()->fileName() : QSettings().fileName();
+        QString resolvedPath;
+        if (!ConfigBackup::resolveBackupPath(cfgPath, name, &resolvedPath)) {
+            respond(socket, 404, "application/json", "{\"ok\":false,\"error\":\"backup_not_found\"}");
+            return;
+        }
+        QByteArray payload;
+        QString downloadName = name;
+        if (mode == QLatin1String("full")) {
+            QFile f(resolvedPath);
+            if (!f.open(QIODevice::ReadOnly)) {
+                respond(socket, 500, "application/json", "{\"ok\":false,\"error\":\"io\"}");
+                return;
+            }
+            payload = f.readAll();
+            f.close();
+        } else {
+            QString err;
+            payload = ConfigBackup::sanitizeConfigFile(resolvedPath, &err);
+            if (payload.isEmpty()) {
+                respond(socket, 500, "application/json",
+                        QJsonDocument(QJsonObject{{QStringLiteral("ok"), false}, {QStringLiteral("error"), err}}).toJson(QJsonDocument::Compact));
+                return;
+            }
+            const QString base = QFileInfo(name).completeBaseName();
+            downloadName = QStringLiteral("%1_sanitized.conf").arg(base.isEmpty() ? QStringLiteral("backup") : base);
+        }
+        downloadName.replace(QLatin1Char('"'), QLatin1Char('_'));
+        downloadName.replace(QLatin1Char('\r'), QLatin1Char('_'));
+        downloadName.replace(QLatin1Char('\n'), QLatin1Char('_'));
+        logAudit(QStringLiteral("action"), QStringLiteral("backup_download"), peer, authUser,
+                 QStringLiteral("backup-download"), QStringLiteral("%1 (%2)").arg(name, mode));
+        respond(socket, 200, "text/plain; charset=utf-8", payload,
+                QByteArray("Content-Disposition: attachment; filename=\"") + downloadName.toUtf8() + "\"\r\n");
+    } else if (request.method == "POST" && request.target == "/api/backups/create") {
+        if (request.headers.value("x-kvision") != "1") {
+            respond(socket, 403, "text/plain", "Forbidden");
+            return;
+        }
+        emit configExportRequested();
+        const QString cfgPath = Context::config() ? Context::config()->fileName() : QSettings().fileName();
+        QString createdName, err;
+        if (!ConfigBackup::createBackup(cfgPath, QStringLiteral("KVision"), &createdName, &err)) {
+            respond(socket, 500, "application/json",
+                    QJsonDocument(QJsonObject{{QStringLiteral("ok"), false}, {QStringLiteral("error"), err}}).toJson(QJsonDocument::Compact));
+            return;
+        }
+        logAudit(QStringLiteral("action"), QStringLiteral("backup_create"), peer, authUser,
+                 QStringLiteral("backup-create"), createdName);
+        QJsonObject obj;
+        obj.insert(QStringLiteral("ok"), true);
+        obj.insert(QStringLiteral("file"), createdName);
+        obj.insert(QStringLiteral("files"), ConfigBackup::listBackups(cfgPath));
+        respond(socket, 200, "application/json", QJsonDocument(obj).toJson(QJsonDocument::Compact));
+    } else if (request.method == "POST" && request.target == "/api/backups/restore") {
+        if (request.headers.value("x-kvision") != "1") {
+            respond(socket, 403, "text/plain", "Forbidden");
+            return;
+        }
+        const QJsonObject body = QJsonDocument::fromJson(request.body).object();
+        const QString name = body.value(QStringLiteral("name")).toString();
+        const bool restartAfter = body.value(QStringLiteral("restart")).toBool(true);
+        const QString cfgPath = Context::config() ? Context::config()->fileName() : QSettings().fileName();
+        QString backupPath;
+        if (!ConfigBackup::resolveBackupPath(cfgPath, name, &backupPath)) {
+            respond(socket, 404, "application/json", "{\"ok\":false,\"error\":\"backup_not_found\"}");
+            return;
+        }
+        {
+            QSettings check(backupPath, QSettings::IniFormat);
+            check.sync();
+            if (check.status() != QSettings::NoError || check.allKeys().isEmpty()) {
+                respond(socket, 400, "application/json", "{\"ok\":false,\"error\":\"invalid_backup\"}");
+                return;
+            }
+        }
+        emit configExportRequested();
+        QString preBackupName, preErr;
+        if (!ConfigBackup::createBackup(cfgPath, QStringLiteral("KVision_pre_restore"), &preBackupName, &preErr)) {
+            respond(socket, 500, "application/json",
+                    QJsonDocument(QJsonObject{{QStringLiteral("ok"), false},
+                                              {QStringLiteral("error"), preErr.isEmpty() ? QStringLiteral("pre_backup_failed") : preErr}})
+                        .toJson(QJsonDocument::Compact));
+            return;
+        }
+        QTemporaryDir restoreTmpDir;
+        if (!restoreTmpDir.isValid()) {
+            respond(socket, 500, "application/json", "{\"ok\":false,\"error\":\"io\"}");
+            return;
+        }
+        const QString restoreSourcePath = restoreTmpDir.filePath(QStringLiteral("restore.conf"));
+        if (!QFile::copy(backupPath, restoreSourcePath)) {
+            respond(socket, 500, "application/json", "{\"ok\":false,\"error\":\"io\"}");
+            return;
+        }
+        m_configImportOk = false;
+        emit configImportRequested(restoreSourcePath, restartAfter);
+        logAudit(QStringLiteral("action"), QStringLiteral("backup_restore"), peer, authUser,
+                 QStringLiteral("backup-restore"),
+                 QStringLiteral("restored=%1 pre_backup=%2 ok=%3 restart=%4")
+                     .arg(name, preBackupName,
+                          m_configImportOk ? QStringLiteral("true") : QStringLiteral("false"),
+                          restartAfter ? QStringLiteral("true") : QStringLiteral("false")));
+        if (!m_configImportOk) {
+            respond(socket, 500, "application/json", "{\"ok\":false,\"error\":\"restore_failed\"}");
+            return;
+        }
+        QJsonObject obj;
+        obj.insert(QStringLiteral("ok"), true);
+        obj.insert(QStringLiteral("restored"), name);
+        obj.insert(QStringLiteral("preRestoreBackup"), preBackupName);
+        obj.insert(QStringLiteral("restarting"), restartAfter);
+        respond(socket, 200, "application/json", QJsonDocument(obj).toJson(QJsonDocument::Compact));
+    } else if (request.method == "GET" && cleanPath == "/api/config/export") {
+        if (!m_useHttps) {
+            respond(socket, 403, "application/json", "{\"ok\":false,\"error\":\"https_required\"}");
+            return;
+        }
+        const QUrlQuery query(qPos >= 0 ? QString::fromUtf8(request.target.mid(qPos + 1)) : QString());
+        QString mode = query.queryItemValue(QStringLiteral("mode")).toLower();
+        if (mode.isEmpty()) {
+            mode = QStringLiteral("sanitized");
+        }
+        if (mode != QLatin1String("sanitized") && mode != QLatin1String("full")) {
+            respond(socket, 400, "application/json", "{\"ok\":false,\"error\":\"invalid_mode\"}");
+            return;
+        }
+        emit configExportRequested();
+        const QString cfgPath = Context::config() ? Context::config()->fileName() : QSettings().fileName();
+        QByteArray payload;
+        QByteArray downloadName;
+        if (mode == QLatin1String("full")) {
+            QFile cfgFile(cfgPath);
+            if (!cfgFile.open(QIODevice::ReadOnly)) {
+                respond(socket, 500, "application/json", "{\"ok\":false,\"error\":\"io\"}");
+                return;
+            }
+            payload = cfgFile.readAll();
+            cfgFile.close();
+            downloadName = "KVision.conf";
+        } else {
+            QString err;
+            payload = ConfigBackup::sanitizeConfigFile(cfgPath, &err);
+            if (payload.isEmpty()) {
+                respond(socket, 500, "application/json",
+                        QJsonDocument(QJsonObject{{QStringLiteral("ok"), false}, {QStringLiteral("error"), err}}).toJson(QJsonDocument::Compact));
+                return;
+            }
+            downloadName = "KVision_sanitized.conf";
+        }
+        logAudit(QStringLiteral("action"), QStringLiteral("config_export"), peer, authUser,
+                 QStringLiteral("config-export"), QStringLiteral("KVision.conf (%1)").arg(mode));
+        respond(socket, 200, "text/plain; charset=utf-8", payload,
+                "Content-Disposition: attachment; filename=\"" + downloadName + "\"\r\n");
     } else if (request.method == "POST" && request.target == "/api/config/import") {
         if (request.headers.value("x-kvision") != "1") {
             respond(socket, 403, "text/plain", "Forbidden");
@@ -1730,19 +1960,34 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
                 return;
             }
         }
+        emit configExportRequested();
+        const QString cfgPath = Context::config() ? Context::config()->fileName() : QSettings().fileName();
+        QString preBackupName, preErr;
+        if (!ConfigBackup::createBackup(cfgPath, QStringLiteral("KVision_pre_import"), &preBackupName, &preErr)) {
+            respond(socket, 500, "application/json",
+                    QJsonDocument(QJsonObject{{QStringLiteral("ok"), false},
+                                              {QStringLiteral("error"), preErr.isEmpty() ? QStringLiteral("pre_backup_failed") : preErr}})
+                        .toJson(QJsonDocument::Compact));
+            return;
+        }
         const bool restartAfter = (request.headers.value("x-kvision-restart") == "1");
         m_configImportOk = false;
         emit configImportRequested(tmp.fileName(), restartAfter);
         logAudit(QStringLiteral("action"), QStringLiteral("config_import"), peer, authUser,
                  QStringLiteral("config-import"),
-                 QStringLiteral("ok=%1 restart=%2").arg(m_configImportOk ? QStringLiteral("true") : QStringLiteral("false"),
-                                                        restartAfter ? QStringLiteral("true") : QStringLiteral("false")));
+                 QStringLiteral("pre_backup=%1 ok=%2 restart=%3")
+                     .arg(preBackupName,
+                          m_configImportOk ? QStringLiteral("true") : QStringLiteral("false"),
+                          restartAfter ? QStringLiteral("true") : QStringLiteral("false")));
         if (!m_configImportOk) {
             respond(socket, 500, "application/json", "{\"ok\":false}");
             return;
         }
-        respond(socket, 200, "application/json",
-                restartAfter ? "{\"ok\":true,\"restarting\":true}" : "{\"ok\":true,\"restarting\":false}");
+        QJsonObject obj;
+        obj.insert(QStringLiteral("ok"), true);
+        obj.insert(QStringLiteral("preImportBackup"), preBackupName);
+        obj.insert(QStringLiteral("restarting"), restartAfter);
+        respond(socket, 200, "application/json", QJsonDocument(obj).toJson(QJsonDocument::Compact));
     } else if (request.method == "POST" && cleanPath == "/api/grid-snapshots") {
         if (request.headers.value("x-kvision") != "1") {
             respond(socket, 403, "text/plain", "Forbidden");
@@ -1810,6 +2055,17 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
             }
             respond(socket, 400, "application/json", "{\"ok\":false,\"error\":\"invalid_aux_fullscreen\"}");
             return;
+        } else if (name == QLatin1String("aux-close")) {
+            bool okAux = false;
+            const int auxId = value.toInt(&okAux);
+            if (okAux && auxId > 0) {
+                qInfo().noquote() << "[Remote] Command" << name << value << "from" << peer;
+                logAudit(QStringLiteral("action"), QStringLiteral("command"), peer, authUser, name, value);
+                forwardToAuxiliary(auxId, "{\"cmd\":\"close\"}\n", 2500, QPointer<QTcpSocket>(socket), false);
+                return;
+            }
+            respond(socket, 400, "application/json", "{\"ok\":false,\"error\":\"invalid_aux_close\"}");
+            return;
         }
         qInfo().noquote() << "[Remote] Command" << name << value << "from" << peer;
         logAudit(QStringLiteral("action"), QStringLiteral("command"), peer, authUser, name, value);
@@ -1871,7 +2127,7 @@ void RemoteControl::respond(QTcpSocket *socket, int code, const QByteArray &type
 {
     static const QHash<int, QByteArray> reasons = {
         {200, "OK"}, {400, "Bad Request"}, {401, "Unauthorized"}, {403, "Forbidden"},
-        {404, "Not Found"}, {413, "Payload Too Large"}, {429, "Too Many Requests"}, {500, "Internal Server Error"}};
+        {404, "Not Found"}, {413, "Payload Too Large"}, {429, "Too Many Requests"}, {500, "Internal Server Error"}, {503, "Service Unavailable"}};
     socket->setProperty("answered", true);
     socket->write("HTTP/1.1 " + QByteArray::number(code) + ' ' + reasons.value(code) + "\r\n"
                   "Content-Type: " + type + "\r\n"

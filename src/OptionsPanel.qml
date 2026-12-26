@@ -127,6 +127,15 @@ FocusScope {
 
     property var changelogData: [
         {
+            version: "v3.3.2",
+            date: "26.12.2026",
+            changes: [
+                QT_TR_NOOP("LNG_01064"),
+                QT_TR_NOOP("LNG_01065"),
+                QT_TR_NOOP("LNG_01066")
+            ]
+        },
+        {
             version: "v3.3.1",
             date: "26.12.2026",
             changes: [
@@ -2767,6 +2776,7 @@ FocusScope {
                                 checked: generalSettings.enableDiagnosticLogs
                                 onToggled: {
                                     setPersistedSetting(generalSettings, "", "enableDiagnosticLogs", checked);
+                                    Context.setDiagnosticLoggingEnabled(checked);
                                     checked = Qt.binding(function() { return generalSettings.enableDiagnosticLogs; });
                                 }
                                 Layout.fillWidth: true
@@ -6026,6 +6036,10 @@ FocusScope {
                         case "ip_blocked": return "BLOCKED";
                         case "config_export": return "CONFIG EXP";
                         case "config_import": return "CONFIG IMP";
+                        case "backup_create": return "BACKUP NEW";
+                        case "backup_download": return "BACKUP DL";
+                        case "backup_restore": return "RESTORE";
+                        case "diagnostic_log": return "DIAG LOG";
                         case "grid_snapshots": return "SNAPSHOTS";
                         case "server_start": return "STARTED";
                         case "server_stop": return "STOPPED";
