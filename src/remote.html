@@ -73,11 +73,17 @@
     gap: 8px;
   }
   .header-nav button {
+    min-width: 0;
     min-height: 34px;
     padding: 6px 10px;
     font-size: 11.5px;
     gap: 6px;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .header-nav button > span:not(.pill) {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -843,11 +849,11 @@
     <div class="header-nav">
       <button type="button" class="primary" id="openStatsBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        <span id="openStatsText">System statistics</span>
+        <span id="openStatsText" data-l="statsNavShort">Statistics</span>
       </button>
       <button type="button" id="openNvrBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-        <span data-l="nvrStatus">NVR Status</span>
+        <span data-l="nvrNavShort">NVR</span>
         <span class="pill" id="nvrHeaderPill" style="display:none;"></span>
       </button>
       <button type="button" id="openBackupsBtn">
@@ -1422,7 +1428,13 @@ async function exportConfig(mode) {
   const msg = el("configMsg");
   try {
     const r = await fetch(location.origin + "/api/config/export?mode=" + encodeURIComponent(mode), { cache: "no-store" });
-    if (!r.ok) throw new Error(r.status);
+    if (!r.ok) {
+      msg.textContent = r.status === 403
+        ? (labels.backupHttpsOnly || "HTTPS required")
+        : ((labels.opFailed || "Operation failed") + " (" + r.status + ")");
+      msg.className = "status-line err";
+      return;
+    }
     const blob = await r.blob();
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -1436,7 +1448,7 @@ async function exportConfig(mode) {
     msg.textContent = fname;
     msg.className = "status-line ok";
   } catch (e) {
-    msg.textContent = labels.importError || "Error";
+    msg.textContent = labels.opFailed || "Operation failed";
     msg.className = "status-line err";
   }
 }
@@ -1660,7 +1672,6 @@ function render(s) {
   el("badgeFontMinusBtn").disabled = bf <= 1;
   el("badgeFontPlusBtn").disabled = bf >= 72;
   const statsClean = stripIconPrefix(labels.systemStats, "System statistics");
-  el("openStatsText").textContent = statsClean;
   el("statsTitle").textContent = statsClean;
 
   const layoutMap = {};

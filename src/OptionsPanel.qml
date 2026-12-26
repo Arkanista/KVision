@@ -127,6 +127,15 @@ FocusScope {
 
     property var changelogData: [
         {
+            version: "v3.3.2",
+            date: "26.12.2026",
+            changes: [
+                QT_TR_NOOP("LNG_01064"),
+                QT_TR_NOOP("LNG_01065"),
+                QT_TR_NOOP("LNG_01066")
+            ]
+        },
+        {
             version: "v3.3.1",
             date: "26.12.2026",
             changes: [

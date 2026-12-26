@@ -1208,7 +1208,9 @@ ApplicationWindow {
                     backupRestoredMsg: qsTr("LNG_01058"),
                     auditRetention: qsTr("LNG_01059"),
                     opFailed: qsTr("LNG_01060"),
-                    restartAfterRestore: qsTr("LNG_01061")
+                    restartAfterRestore: qsTr("LNG_01061"),
+                    nvrNavShort: qsTr("LNG_01062"),
+                    statsNavShort: qsTr("LNG_01063")
                 }
             });
         }

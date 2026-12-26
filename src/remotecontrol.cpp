@@ -27,6 +27,7 @@
 #include <QStandardPaths>
 #include <QSysInfo>
 #include <QTcpSocket>
+#include <QTemporaryDir>
 #include <QTemporaryFile>
 #include <QTimer>
 #include <QUrlQuery>
@@ -1745,8 +1746,8 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
                 "Content-Disposition: attachment; filename=\"kvision_diagnostic.log\"\r\n");
     } else if (request.method == "GET" && cleanPath == "/api/audit-log") {
         const QUrlQuery query(qPos >= 0 ? QString::fromUtf8(request.target.mid(qPos + 1)) : QString());
-        const QString category = query.queryItemValue(QStringLiteral("category"));
-        const QString searchText = query.queryItemValue(QStringLiteral("q"));
+        const QString category = query.queryItemValue(QStringLiteral("category"), QUrl::FullyDecoded);
+        const QString searchText = query.queryItemValue(QStringLiteral("q"), QUrl::FullyDecoded);
         bool okLimit = false;
         int limit = query.queryItemValue(QStringLiteral("limit")).toInt(&okLimit);
         if (!okLimit) {
@@ -1867,8 +1868,18 @@ void RemoteControl::handle(QTcpSocket *socket, const Request &request)
                         .toJson(QJsonDocument::Compact));
             return;
         }
+        QTemporaryDir restoreTmpDir;
+        if (!restoreTmpDir.isValid()) {
+            respond(socket, 500, "application/json", "{\"ok\":false,\"error\":\"io\"}");
+            return;
+        }
+        const QString restoreSourcePath = restoreTmpDir.filePath(QStringLiteral("restore.conf"));
+        if (!QFile::copy(backupPath, restoreSourcePath)) {
+            respond(socket, 500, "application/json", "{\"ok\":false,\"error\":\"io\"}");
+            return;
+        }
         m_configImportOk = false;
-        emit configImportRequested(backupPath, restartAfter);
+        emit configImportRequested(restoreSourcePath, restartAfter);
         logAudit(QStringLiteral("action"), QStringLiteral("backup_restore"), peer, authUser,
                  QStringLiteral("backup-restore"),
                  QStringLiteral("restored=%1 pre_backup=%2 ok=%3 restart=%4")

@@ -10,7 +10,7 @@
 #include <QJsonObject>
 #include <QRegularExpression>
 #include <QSettings>
-#include <QTemporaryFile>
+#include <QTemporaryDir>
 #include <algorithm>
 
 namespace ConfigBackup {
@@ -279,15 +279,14 @@ QByteArray sanitizeConfigFile(const QString &filePath, QString *outError)
         return QByteArray();
     }
 
-    QTemporaryFile tmp(QDir::tempPath() + QStringLiteral("/kvision-sanitized-XXXXXX.conf"));
-    if (!tmp.open()) {
+    QTemporaryDir tmpDir;
+    if (!tmpDir.isValid()) {
         if (outError) {
-            *outError = QStringLiteral("Could not create temporary sanitized file.");
+            *outError = QStringLiteral("Could not create temporary sanitized directory.");
         }
         return QByteArray();
     }
-    const QString tmpPath = tmp.fileName();
-    tmp.close();
+    const QString tmpPath = tmpDir.filePath(QStringLiteral("sanitized.conf"));
 
     {
         QSettings dst(tmpPath, QSettings::IniFormat);
