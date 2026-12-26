@@ -35,9 +35,7 @@
   main { max-width: 780px; margin: 0 auto; padding: 20px 16px 48px; }
   .header-card {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
     gap: 12px;
     background: var(--card);
     border: 1px solid var(--border);
@@ -45,6 +43,49 @@
     padding: 14px 18px;
     margin-bottom: 16px;
   }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .header-ghost-btn {
+    min-height: 28px;
+    padding: 4px 10px;
+    font-size: 11px;
+    gap: 6px;
+    color: var(--muted);
+    background: transparent;
+    border-color: #24303b;
+  }
+  .header-ghost-btn:hover:not(:disabled) {
+    color: var(--text);
+    background: var(--ctrl);
+    border-color: #3f5060;
+  }
+  .header-ghost-btn svg { width: 13px; height: 13px; flex: 0 0 auto; }
+  .header-nav {
+    border-top: 1px solid #22303c;
+    padding-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .header-nav button {
+    min-height: 34px;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    gap: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .header-nav button svg { width: 14px; height: 14px; flex: 0 0 auto; }
+  @media (max-width: 600px) {
+    .header-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .btn-icon { width: 14px; height: 14px; flex: 0 0 auto; }
   .brand {
     display: flex;
     align-items: center;
@@ -791,30 +832,45 @@
 <body>
 <main>
   <div class="header-card">
-    <div class="brand">
-      <img class="app-icon" src="/icon.png" alt="KVision" width="38" height="38">
-      <div>
-        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
-          <h1 id="title" style="margin:0;">KVision VMS</h1>
-          <span class="pill" id="stationPill" style="display:none; color:#00f5d4; border-color:#214f52; background:#10232b; font-size:11px;"></span>
-        </div>
-        <div class="meta">
-          <span id="versionText">&hellip;</span>
-          <span class="pill" id="protoPill">HTTPS</span>
-          <span class="pill update" id="updatePill" style="display:none;"></span>
-          <span class="pill offline" id="offlinePill" style="display:none;"></span>
+    <div class="header-top">
+      <div class="brand">
+        <img class="app-icon" src="/icon.png" alt="KVision" width="38" height="38">
+        <div>
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h1 id="title" style="margin:0;">KVision VMS</h1>
+            <span class="pill" id="stationPill" style="display:none; color:#00f5d4; border-color:#214f52; background:#10232b; font-size:11px;"></span>
+          </div>
+          <div class="meta">
+            <span id="versionText">&hellip;</span>
+            <span class="pill" id="protoPill">HTTPS</span>
+            <span class="pill update" id="updatePill" style="display:none;"></span>
+            <span class="pill offline" id="offlinePill" style="display:none;"></span>
+          </div>
         </div>
       </div>
+      <button type="button" class="header-ghost-btn" id="toggleAllSectionsBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/></svg>
+        <span id="toggleAllSectionsText" data-l="collapseAll">Collapse all</span>
+      </button>
     </div>
-    <div class="header-actions">
+    <div class="header-nav">
+      <button type="button" class="primary" id="openStatsBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span id="openStatsText">System statistics</span>
+      </button>
       <button type="button" id="openNvrBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
         <span data-l="nvrStatus">NVR Status</span>
         <span class="pill" id="nvrHeaderPill" style="display:none;"></span>
       </button>
-      <button type="button" id="openBackupsBtn" data-l="backups">Backups</button>
-      <button type="button" id="openAuditBtn" data-l="auditLog">Audit log</button>
-      <button type="button" class="primary" id="openStatsBtn">System statistics</button>
-      <button type="button" id="toggleAllSectionsBtn" data-l="collapseAll">Collapse all</button>
+      <button type="button" id="openBackupsBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+        <span data-l="backups">Backups</span>
+      </button>
+      <button type="button" id="openAuditBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span data-l="auditLog">Audit log</span>
+      </button>
     </div>
   </div>
 
@@ -828,8 +884,6 @@
           <span class="aux-gpu-pill" id="mainGpuPill" style="display:none;"></span>
         </div>
         <div class="section-actions">
-          <button type="button" id="identifyMonitorsBtn" data-l="identifyMonitors">Identify monitors</button>
-          <button type="button" id="openAuxBtn">+ <span data-l="openAuxWindow">Open auxiliary window</span></button>
           <button type="button" id="mainFsBtn" aria-pressed="false" data-l="fullScreen">Fullscreen</button>
           <button type="button" class="primary" id="mainGridBtn" data-l="gridPreview">Live grid preview</button>
         </div>
@@ -843,6 +897,17 @@
   <fieldset class="collapsible" data-section="windows">
     <legend><span class="chev">&#9662;</span><span data-l="windowsSection">Windows &amp; Placement</span></legend>
     <div class="fs-body">
+      <div class="row stack-mobile">
+        <button type="button" id="openAuxBtn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span id="openAuxText" data-l="openAuxWindow">Open auxiliary window</span>
+        </button>
+        <button type="button" id="identifyMonitorsBtn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span data-l="identifyMonitors">Identify monitors</span>
+        </button>
+      </div>
+      <div class="divider"></div>
       <div class="chk-grid">
         <label class="chk-row">
           <input type="checkbox" id="rememberWindowPlacementChk">
@@ -1556,7 +1621,7 @@ function render(s) {
   const auxList = Array.isArray(s.auxiliaryWindows) ? s.auxiliaryWindows : [];
   const auxLim = Math.max(0, Math.min(3, Number(s.auxiliaryLimit ?? 1)));
   el("openAuxBtn").disabled = auxList.length >= auxLim;
-  el("openAuxBtn").textContent = "+ " + (labels.openAuxWindow || "Open auxiliary window") + " (" + auxList.length + "/" + auxLim + ")";
+  el("openAuxText").textContent = (labels.openAuxWindow || "Open auxiliary window") + " (" + auxList.length + "/" + auxLim + ")";
   el("rememberWindowPlacementChk").checked = !!s.rememberWindowPlacement;
   el("rememberAuxLayoutsChk").checked = !!s.rememberAuxiliaryLayouts;
 
@@ -1604,7 +1669,7 @@ function render(s) {
   el("badgeFontMinusBtn").disabled = bf <= 1;
   el("badgeFontPlusBtn").disabled = bf >= 72;
   const statsClean = stripIconPrefix(labels.systemStats, "System statistics");
-  el("openStatsBtn").textContent = statsClean;
+  el("openStatsText").textContent = statsClean;
   el("statsTitle").textContent = statsClean;
 
   const layoutMap = {};
@@ -2174,9 +2239,9 @@ function toggleSection(fs, key) {
 function updateCollapseToggleLabel() {
   const all = Array.from(document.querySelectorAll("fieldset.collapsible"));
   const anyExpanded = all.some(f => !f.classList.contains("collapsed"));
-  const btn = el("toggleAllSectionsBtn");
-  if (!btn) return;
-  btn.textContent = anyExpanded ? (labels.collapseAll || "Collapse all") : (labels.expandAll || "Expand all");
+  const txt = el("toggleAllSectionsText");
+  if (!txt) return;
+  txt.textContent = anyExpanded ? (labels.collapseAll || "Collapse all") : (labels.expandAll || "Expand all");
 }
 document.querySelectorAll("fieldset.collapsible").forEach(fs => {
   const key = fs.dataset.section;
