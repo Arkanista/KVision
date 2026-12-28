@@ -85,11 +85,58 @@ jobs:
             --assets-dir release-assets \
             --output release-notes.md
 
+      - name: Resolve release title from annotated tag
+        id: release_title
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+
+          tag = os.environ["TAG_NAME"]
+          ref = f"refs/tags/{tag}"
+
+          def read_tag_meta() -> tuple[str, str]:
+              out = subprocess.check_output(
+                  ["git", "for-each-ref", "--format=%(objecttype)\t%(contents:subject)", ref],
+                  text=True,
+              ).strip()
+              if not out:
+                  return "", ""
+              parts = out.split("\t", 1)
+              return parts[0].strip(), (parts[1].strip() if len(parts) > 1 else "")
+
+          obj_type, subject = read_tag_meta()
+          if not obj_type:
+              subprocess.run(
+                  ["git", "fetch", "--depth=1", "origin", f"{ref}:{ref}"],
+                  check=False,
+              )
+              obj_type, subject = read_tag_meta()
+
+          default_title = f"KVision VMS {tag}"
+          if obj_type == "tag" and subject:
+              low = subject.lower()
+              if low.startswith("kvision"):
+                  title = subject
+              elif subject in (tag, f"Release {tag}"):
+                  title = default_title
+              else:
+                  title = f"{default_title} - {subject}"
+          else:
+              title = default_title
+
+          title = " ".join(title.splitlines()).strip() or default_title
+          print(f"Resolved release title: {title}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"title={title}\n")
+          PY
+
       - name: Create or update GitHub Release with all assets
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: KVision VMS ${{ github.ref_name }}
+          name: ${{ steps.release_title.outputs.title }}
           prerelease: ${{ contains(github.ref_name, '-') }}
           body_path: release-notes.md
           fail_on_unmatched_files: true
