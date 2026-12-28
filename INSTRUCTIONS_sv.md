@@ -3,10 +3,10 @@
 <a href="https://buymeacoffee.com/arkanis" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="42" style="height: 42px !important; width: auto !important;"></a>
 
 > [!TIP]
-> **Stöd projektet:** Om du tycker att KVision är användbart och gillar programvaran kan du stödja dess utveckling genom att [bjuda mig på en kaffe](https://buymeacoffee.com/arkanis)! ☕
+> **Stöd KVision:** Om du tycker att den här programvaran är användbar och tycker om att använda den kan du stödja utvecklingen av den genom att [köpa en kaffe till mig](https://buymeacoffee.com/arkanis)! ☕
 
-> [!OBS]
-> Den här bruksanvisningen har automatiskt översatts och formaterats med hjälp av artificiell intelligens (AI).
+> [!NOTE]
+> Denna bruksanvisning har automatiskt översatts och formaterats med hjälp av artificiell intelligens (AI).
 
 **KVision** är en avancerad skrivbordsapplikation i VMS (Video Management System) klass designad för samtidig visning av live-videoströmmar (RTSP/ONVIF) och integration med Hikvision NVR/DVR-inspelare (både i Live-läge och Playback-arkivläge).
 
@@ -25,115 +25,151 @@ Programmet har optimerats för stabilitet, smidig drift (60 FPS) och minimal sys
 8. [Ladda ner inspelningar (nedladdare)](#8-downloading-recordings-downloader)
 9. [Avancerade inställningar och anpassning i fönstret Alternativ](#9-advanced-settings-and-customization-in-options-window)
 10. [Kortkommandon och muskontroller](#10-keyboard-shortcuts-and-mouse-controls)
-11. [Ta ögonblicksbilder och konfiguration av sökväg](#11-taking-snapshots-and-path-configuration)
+11. [Ta ögonblicksbilder och sökvägskonfiguration](#11-taking-snapshots-and-path-configuration)
+12. [Headless CLI-fjärrkontroll och versionsinspektion (SSH / konsol)](#12-headless-cli-remote-control--version-inspection-ssh--console)
 
 ---
 
 ## 1. Beskrivning av knappåtgärder
 
-Det här avsnittet beskriver innebörden av alla grafiska ikoner och knappar som används i programmet.
+Det här avsnittet beskriver innebörden av alla ikoner och knappar som används i programmet.
 
 ### Översta verktygsfältet
-* {ICON:quit} **Stäng fönster**: Ber om bekräftelse och stänger det aktiva fönstret eller programmet.
-* {ICON:pin} **Fastfält**: Låser det övre fältet i utökat läge eller aktiverar automatisk komprimering.
-* {ICON:fullscreen} **Helskärm**: Växlar det aktiva fönstret till helskärmsläge.
-* {ICON:minimize} **Minimera**: Minimerar programfönstret till systemets aktivitetsfält.
-* {ICON:options} **Alternativ**: Öppnar eller stänger fönstret för konfigurationsalternativ (inställningar och brännare).
-* {ICON:new_window} **Nytt fönster**: Öppnar ett nytt, oberoende extra fönster för kameraströmmar.
-* {ICON:archive} **Arkiv**: Öppnar arkivfönstret för uppspelningsinspelningar (tidslinje och kalender).
-* {ICON:instructions} **Instruktioner**: Öppnar den här användarhandboken och fönstret för teknisk assistans.
-* {ICON:stats} **Stats**: Växlar den glidande systemstatistikpanelen (CPU, RAM, GPU, Net).
-* {ICON:lock} **Grid-lås**: Inaktiverar rutnätsdelningsjusteringar för att skydda din aktiva layout.
-* {ICON:hamburger} **Fler alternativ**: Öppnar den glidande verktygslådan för avancerade divisionsstorlekar, förhållanden och cellsammanfogning.
+* {ICON:quit} **Stäng fönstret**: Ber om bekräftelse och avslutar programmet rent.
+* {ICON:pin} **Pin Bar**: Låser den övre stapeln expanderad eller låter den automatiskt döljas när pekaren lämnar.
+* {ICON:fullscreen} **Helskärm**: Växlar helskärmsläge för det aktiva fönstret.
+* {ICON:minimize} **Minimera**: Minimerar fönstret till systemets aktivitetsfält.
+* {ICON:options} **Alternativ**: Öppnar eller stänger sidopanelen med inspelare, layouter, inställningar och verktyg.
+* {ICON:new_window} **Nytt fönster**: Öppnar ett oberoende extrafönster för kameravisning med flera bildskärmar.
+* {ICON:search} **Kamerasökning (`Ctrl+F` / `Ctrl+S`)**: Öppnar snabb kamerasökning efter namn eller IP över alla inspelare och layouter.
+* {ICON:nvr_status} **NVR Health Status**: Grön (OK) eller pulserande röd (fel) övervakningsindikator — klicka för att öppna `NvrStatusDialog`.
+* {ICON:archive} **Arkiv**: Öppnar uppspelningsarkivfönstret.
+* {ICON:instructions} **Manuell**: Öppnar detta användarmanualfönster.
+* {ICON:stats} **Statistik**: Växlar vänster systemövervakningspanel (CPU, RAM, GPU, VRAM, nätverk).
+* {ICON:lock} **Lås rutnät**: Förhindrar oavsiktlig redigering eller storleksändring av kamerans rutnät.
+* {ICON:hamburger} **Fler alternativ**: Öppnar avancerade layout- och rutnätsverktyg (bildförhållande, avkodning, asymmetrisk cellsammanfogning).
 
 ### Viewport-överlägg (kameror)
-* {ICON:snapshot} **Snapshot**: Fångar en förlustfri fullupplöst bild och sparar den som en JPEG-fil.
-* {ICON:play} **Kameraarkiv**: Startar tidslinjens uppspelningsfönster för denna kamera (15 minuter bakåt).
-* {ICON:quick_play} **Snabb uppspelning (minispelare)**: Initierar en arkivuppspelning i vyporten för de senaste 30 minuterna, så att du snabbt kan granska de senaste bilderna direkt i kamerarutan utan att lämna Live View.
-* {ICON:grid_1x1} **Försök 1:1**: Visar videoströmmen i sin ursprungliga upplösning utan att töjas ut.
-* {ICON:zoom_in} **Interaktiv zoom**: Växlar klicka-och-dra-förstoring för ett valt markeringsområde.
-* {ICON:zoom_out} **Återställ zoom**: Återställer den digitala förstoringen och återställer hela kamerans synfält.
-* {ICON:speaker_unmute} **Stäng av ljud**: Representerar en ljudström som inte är avstängd; Om du klickar på den stängs strömmen av.
-* {ICON:speaker_mute} **Slå på ljud**: Representerar en dämpad ljudström; Om du klickar på den avaktiveras ljudet för strömmen.
+* {ICON:snapshot} **Snapshot**: Fångar en fullupplöst JPEG-bild direkt från avkodaren.
+* {ICON:play} **Kameraarkiv**: Öppnar arkivuppspelning för den kameran med den konfigurerade tillbakaspolningsförskjutningen.
+* {ICON:quick_play} **Snabbuppspelning (minispelare)**: Spelar upp de senaste 30 minuterna direkt inuti kamerarutan utan att lämna Live View eller öppna hela arkivfönstret.
+* {ICON:grid_1x1} **1:1-läge**: Visar videon med sin ursprungliga pixelupplösning utan att töjas ut.
+* {ICON:zoom_in} **Zooma in**: Aktiverar interaktiv markeringszoom. Håll ned `Shift` medan du drar för att låsa ett 16:9-förhållande. Håll ned och dra mittenknappen för att panorera den zoomade vyn.
+* {ICON:zoom_out} **Återställ zoom**: Avslutar digital zoom och återställer hela kameraramen.
+* {ICON:ptz} **PTZ-kontroll**: Öppnar 8-vägs D-pad på skärmen, hastighetsväljare (`1–7`), optisk zoom (`+` / `−`), draghandtag och stängningsknapp (`×`) för PTZ-kompatibla Hikvision-kameror.
+* {ICON:speaker_unmute} **Stäng av ljud**: Indikerar aktivt ljud; klicka för att stänga av ljudet.
+* {ICON:speaker_mute} **Slå på ljud**: Indikerar avstängt ljud; klicka för att stänga av ljudet.
 
-### Uppspelningsfönsterkontroller
+### Uppspelningsarkivfönster
 
-**Kontroller överst:**
-* {ICON:close} **Stäng**: Stänger spelarfönstret för uppspelningsarkivet.
-* {ICON:pin} **Fastfält**: Låser det övre fältet i utökat läge eller aktiverar automatisk komprimering.
-* {ICON:fullscreen} **Helskärm**: Växlar uppspelningsfönstret till helskärmsläge.
-* {ICON:sidebar} **Visa/dölj sidofält**: Växlar synligheten för det vänstra sidofältet som innehåller kameror och inspelare.
-* {ICON:timeline_show} / {ICON:timeline_hide} **Visa/dölj tidslinje**: Visar eller döljer den nedre panelen som innehåller tidslinjen och uppspelningskontrollerna.
-* {ICON:video_folder} **Videomapp**: Öppnar den lokala systemmappen som innehåller nedladdade videoklipp.
-* {ICON:photo_folder} **Snapshot-mapp**: Öppnar den lokala systemmappen som innehåller tagna ögonblicksbilder.
-* rutnätsknappar `1x1`, `1x2`, `2x1`, `2x2`: Ändrar kamerans layout för uppspelningsfönstret till 1, 2 (vertikal/horisontell) eller 4 samtidiga vyer.
+**Översta fältet:**
+* {ICON:close} **Stäng**: Stänger uppspelningsarkivfönstret.
+* {ICON:pin} **Pin Bar**: Låser den övre raden expanderad eller tillåter automatisk döljning.
+* {ICON:fullscreen} **Helskärm**: Växlar helskärmsläge.
+* {ICON:sidebar} **Visa/dölj sidofält**: Växlar sidofältet för kamera och inspelare.
+* {ICON:timeline_show} / {ICON:timeline_hide} **Visa/dölj tidslinje**: Växlar den nedre tidslinjen och navigeringskontrollerna.
+* {ICON:video_folder} **Videomapp**: Öppnar systemmappen som innehåller nedladdade MP4-klipp.
+* {ICON:photo_folder} **Snapshots Folder**: Öppnar systemmappen som innehåller sparade ögonblicksbilder.
+* Grid-knappar `1x1`, `1x2`, `2x1`, `2x2`: Växla samtidig uppspelning mellan 1, 2 (horisontell/vertikal) eller 4 kameror.
 
-**Nedre fältet och tidslinjekontroller:**
-* {ICON:prev_day} **Föregående dag**: Navigerar till inspelningar från föregående kalenderdag.
-* {ICON:calendar_select} **Datumväljare**: Öppnar en kalenderdialog för att välja ett specifikt datum för uppspelning.
-* {ICON:next_day} **Nästa dag**: Navigerar till inspelningar av nästa kalenderdag.
-* {ICON:today} **Idag**: Ändrar omedelbart uppspelningsfokus till den aktuella kalenderdagen.
-* {ICON:refresh_recordings} **Uppdatera inspelningar**: Uppdaterar och återförfrågar tillgängliga inspelningssegment från enheten.
-* {ICON:zoom_1h} / {ICON:zoom_8h} / {ICON:zoom_24h} **Zoomförinställningar för tidslinje**: Skalar det synliga fönstret på tidslinjen (till 1 timme, 8 timmar eller 24 timmar) för navigering med hög precision.
-* {ICON:timeline_center} **Centrera tidslinjen**: Centrerar tidslinjevyn exakt runt den aktuella uppspelningstidsstämpeln.
-* {ICON:speed_1x} / {ICON:speed_2x} / {ICON:speed_4x} **Uppspelningshastighet**: Justerar videouppspelningsmultiplikatorn (standard 1x hastighet, 2x accelererad eller 4x snabb uppspelning).
-* {ICON:download} **Ladda ner**: Öppnar nedladdningsverktyget för att exportera ett definierat videosegment från enheten.
-* {ICON:jump_back_60} / {ICON:jump_back_45} / {ICON:jump_back_15} **Hoppa bakåt**: Spolar tillbaka uppspelningens tidsstämpel med 60, 45 eller 15 sekunder.
-* {ICON:play} / {ICON:pause} **Spela upp/pausa**: Startar eller pausar uppspelningen av arkivvideoströmmen.
-* {ICON:jump_forward_15} / {ICON:jump_forward_45} / {ICON:jump_forward_60} **Hoppa framåt**: Förskjuter uppspelningens tidsstämpel med 15, 45 eller 60 sekunder.
+**Nedre stapel och tidslinje:**
+* {ICON:prev_day} **Föregående dag**: Hoppar till föregående dags inspelningar.
+* {ICON:calendar_select} **Datumväljare (kalender)**: Öppnar en interaktiv kalender för att välja ett datum.
+* {ICON:next_day} **Nästa dag**: Hoppar till nästa dags inspelningar.
+* {ICON:today} **Idag**: Hoppar direkt tillbaka till dagens inspelningar.
+* {ICON:refresh_recordings} **Uppdatera inspelningar**: Rensar cacheminnet och frågar om inspelaren efter tillgängliga segment.
+* {ICON:zoom_1h} / {ICON:zoom_8h} / {ICON:zoom_24h} **Tidslinjezoom**: Ställer in den synliga tidslinjen till 1 timme, 8 timmar eller 24 timmar.
+* {ICON:timeline_center} **Center tidslinje**: Centrerar tidslinjevyn på det aktuella spelhuvudet.
+* {ICON:speed_1x} / {ICON:speed_2x} / {ICON:speed_4x} **Uppspelningshastighet**: Växlar mellan 1x, 2x och 4x hastighet.
+* {ICON:download} **Ladda ner**: Öppnar inspelningsexportverktyget för att spara ett klipp på disk.
+* {ICON:jump_back_60} / {ICON:jump_back_45} / {ICON:jump_back_15} **Hoppa tillbaka**: Spolar tillbaka med 60, 45 eller 15 sekunder.
+* {ICON:play} / {ICON:pause} **Spela/pausa**: Startar eller pausar arkivuppspelning.
+* {ICON:jump_forward_15} / {ICON:jump_forward_45} / {ICON:jump_forward_60} **Hoppa framåt**: Hoppa framåt med 15, 45 eller 60 sekunder.
 
-**Andra diagnostiska och allmänna ikoner:**
-* {ICON:calendar} **Kalender**: Representerar kalender-/schemakonfigurationer.
-* {ICON:clock} **Tid**: Representerar klock- eller tidsindikatorer.
-* {ICON:zoom} **Zoom**: Representerar skalning eller digital zoomkonfiguration.
-* {ICON:timeline_toggle} **Tidslinjeväxling**: Representerar växling eller uppdatering av kronologiska vyer.
-* {ICON:trash} **Ta bort**: Tar säkert bort konfigurerade brännare eller layouter med bekräftelse.
-* {ICON:warning} **Varning**: Visas i dialogrutor för oåterkalleliga åtgärder eller raderingsvarningar.
+**Andra diagnostik- och kontrollikoner:**
+* {ICON:calendar} **Kalender**: Kalenderrelaterade åtgärder.
+* {ICON:clock} **Tid**: Tidsnavigering och val av intervall.
+* {ICON:zoom} **Skala**: Zooma vyer och tidslinjer.
+* {ICON:timeline_toggle} **Tidslinjeväxling**: Tidslinjesynlighet och uppdatering.
+* {ICON:trash} **Ta bort**: Tar säkert bort konfigurerade inspelare eller layouter.
+* {ICON:warning} **Varning**: Viktiga systemmeddelanden och bekräftelsedialoger.
 
 ---
 
 ## 2. Installation och start
 
-### Installera på Arch Linux (Pacman)
-För att installera programmet från det förberedda binära paketet, gå till katalogen `packaging/arch/` och kör:
+Förbyggda paket för alla plattformar som stöds publiceras på [GitHub Releases](https://github.com/Arkanista/KVision/releases).
+
+### Windows (x64)
+* **Installationsprogram:** Ladda ner och kör `KVision-windows-x64-setup.exe`.
+* **Bärbar:** Extrahera `KVision-windows-x64.zip` till valfri mapp och kör `kvision.exe`.
+
+### Arch Linux / CachyOS / Manjaro (Pacman)
+Så här installerar du från det förbyggda paketet:
 ```bash
-sudo pacman -U kvision-2.8.5-1-x86_64.pkg.tar.zst
+sudo pacman -U kvision-<version>-1-x86_64.pkg.tar.zst
 ```
-Paketet kommer automatiskt att installera programmet, aktiveringsfilen `.desktop` och de nödvändiga Hikvision SDK-biblioteken till systemsökvägen `/usr/lib/kvision`.
+Detta installerar applikationen, startprogrammet `.desktop` och Hikvision SDK-biblioteken under `/usr/lib/kvision`.
 
-### Manuell kompilering (från källkod)
-Om du vill kompilera programmet manuellt (t.ex. på en annan Linux-distribution) istället för att använda det färdiga paketet:
+### Debian / Ubuntu (förbyggd `.deb`)
+```bash
+sudo apt install ./kvision_<version>_*_amd64.deb
+```
 
-1. Installera de nödvändiga bygg- och körtidsberoendena med din pakethanterare. För Arch Linux / CachyOS:
+### Fedora/RHEL (`.rpm`)
+```bash
+sudo dnf install ./kvision-<version>.*.rpm
+```
+
+### Linux Portable (AppImage)
+Gör körbar och kör (deltauppdateringar stöds via den medföljande `.zsync`-filen):
+```bash
+chmod +x KVision-<version>-x86_64.AppImage
+./KVision-<version>-x86_64.AppImage
+```
+
+### Linux Flatpak
+```bash
+flatpak install --user KVision-<version>-x86_64.flatpak
+flatpak run io.github.arkanista.KVision
+```
+
+### NixOS / Nix Flakes (`x86_64-linux`)
+```bash
+nix run github:Arkanista/KVision
+```
+
+### Bygga från källan (Linux)
+Om du föredrar att bygga manuellt:
+
+1. Installera bygg- och körtidsberoenden. På Arch Linux / CachyOS:
    ```bash
    sudo pacman -S base-devel cmake qt5-declarative qt5-multimedia qt5-quickcontrols qt5-quickcontrols2 qt5-svg qt5-graphicaleffects qt5-tools ffmpeg git qt5-wayland
    ```
-2. Konfigurera projektet med CMake:
+2. Konfigurera med CMake:
    ```bash
    cmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
    ```
-3. Kompilera koden:
+3. Sammanställa:
    ```bash
    cmake --build build -j$(nproc)
    ```
-4. Installera programmet i systemet:
+4. Installera:
    ```bash
    sudo cmake --install build
    ```
 
+### Bygger på Ubuntu / Debian (och derivat)
 
-### Installation på Ubuntu / Debian (och derivat)
-
-#### Alternativ A: Snabb automatiserad installation (Rekommenderas)
-Du kan kompilera och installera KVision med alla beroenden i ett enda steg med hjälp av det medföljande skriptet:
+#### Alternativ A: Snabbinstallationsskript (rekommenderas)
 ```bash
 git clone --recurse-submodules https://github.com/Arkanista/KVision.git
 cd KVision
 ./tools/install_ubuntu.sh
 ```
 
-#### Alternativ B: Manuell steg-för-steg-installation
-1. Aktivera `universe`-förrådet (krävs på Ubuntu 22.04 / 24.04 för Qt5-multimediepaket) och installera beroenden:
+#### Alternativ B: Manuell konstruktion steg-för-steg
+1. Aktivera `universe`-förvaret (krävs på Ubuntu 22.04 / 24.04 för Qt5 multimediapaket) och installera beroenden:
    ```bash
    sudo add-apt-repository -y universe
    sudo apt update
@@ -148,392 +184,467 @@ cd KVision
      qml-module-qtquick-shapes \
      qtwayland5
    ```
-2. Konfigurera och kompilera projektet:
+2. Konfigurera och bygg:
    ```bash
    cmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
    cmake --build build -j$(nproc)
    ```
-3. Installera i systemet:
+3. Installera:
    ```bash
    sudo cmake --install build
    ```
 
-### Start
-Programmet kan startas från systemmenyn eller genom att skriva i terminalen:
+### Lansering och användbara CLI-flaggor
+Starta KVision från din programmeny eller genom att köra:
 ```bash
 kvision
 ```
 
-### 🔧 Felsökning: Videoströmmar och Ubuntu-installation
+Vanliga startflaggor:
+* `--full-screen` — starta omedelbart i helskärmsläge (används även av autostart av inloggning).
+* `-c, --config <path>` — använd en anpassad `KVision.conf` / `KVision.ini` konfigurationsfil.
+* `--verbose` — skriv ut detaljerade diagnostiska loggar till konsolen (`[PTZ]`, GPU, WebUI, etc.).
+* `--demo` — starta isolerat demoläge med virtuella kameror och PTZ-simulering (berör inte din riktiga konfiguration).
+* `--auxiliary` — intern flagga som används när extra fönster för flera bildskärmar skapas.
 
-#### Kameror upptäcks, men Live View visar en svart skärm eller ett utropstecken
-Om KVision ansluter till din NVR och hämtar kameranamnen, men videoströmmarna inte spelas upp:
+Huvudlösa CLI-kommandon (`kvision version`, `kvision status`, `kvision remote ...`) som körs utan en visningsserver dokumenteras i [avsnitt 12](#12-headless-cli-remote-control--version-inspection-ssh--console).
 
-1. **Saknade QtMultimedia runtime-plugins (Ubuntu/Debian):**
-   Se till att runtime-multimedieplugins är installerade:
+### Felsökning: Live View och videoströmmar (Ubuntu / Debian)
+
+#### Kameror upptäcks, men brickor visar en svart skärm eller ett utropstecken
+1. ** Saknar QtMultimedia plugins på Ubuntu:**
    ```bash
    sudo apt update
    sudo apt install -y libqt5multimedia5-plugins qml-module-qtmultimedia
    ```
-   Utan `libqt5multimedia5-plugins` kan inte Qt Quicks `VideoOutput`-motor rendera avkodade videoramar på skärmen.
+   Utan `libqt5multimedia5-plugins` kan Qt Quick `VideoOutput` inte rendera avkodade ramar.
 
-2. **RTSP-transportprotokoll (UDP-paketförlust):**
-   Som standard kan RTSP-strömförhandling försöka UDP. De flesta brandväggar, routrar med portvidarebefordran (NAT) och Hikvision-enheter blockerar UDP-paket.
-   * I KVision öppnar du **NVR-inställningar** (kugghjulsikonen) och redigerar din inspelare.
-   * Ställ in **RTSP Transport** på **`TCP`** (istället för Auto eller UDP).
+2. **RTSP-transportprotokoll (UDP blockerad):**
+   De flesta routrar (särskilt med NAT/port forwarding) och många Hikvision-inspelare blockerar UDP-paket. Öppna **Inspelare**, redigera inspelaren och växla **RTSP Transport** från `Auto` eller `UDP` till **`TCP`**.
 
-3. **Säkerställ fullständig installation (`sudo cmake --install build`):**
-   Kör inte den binära filen direkt från mappen `build/` utan installation. Att köra `sudo cmake --install build` installerar Hikvision SDK-komponenterna i systemets multi-arch-sökväg (`/usr/lib/x86_64-linux-gnu/kvision`), vilket krävs för uppspelningsfunktioner.
+3. **Fullständig installation krävs (`sudo cmake --install build`):**
+   Kör inte KVision direkt från `build/` utan att installera. `sudo cmake --install build` kopierar Hikvision SDK-bibliotek till `/usr/lib/x86_64-linux-gnu/kvision`, vilket krävs för arkivuppspelning.
 
-4. **Verifiera RTSP-ström utanför KVision:**
-   Du kan kontrollera om kamerans RTSP-ström är tillgänglig genom att köra:
+4. **Testa RTSP-strömmen utanför KVision:**
    ```bash
-   ffplay -rtsp_transport tcp "rtsp://ANVÄNDARE:LÖSENORD@IP:PORT/Streaming/Channels/101"
+   ffplay -rtsp_transport tcp "rtsp://USER:PASSWORD@IP:PORT/Streaming/Channels/101"
    ```
-   Om `ffplay` strömmar korrekt med `-rtsp_transport tcp`, men KVision visar en svart skärm, kontrollera att `libqt5multimedia5-plugins` är installerat.
+   Om `ffplay` spelar korrekt med `-rtsp_transport tcp` medan KVision visar en svart skärm, installera `libqt5multimedia5-plugins`.
 
-5. **Isolera nätverks-/routerproblem med Mock NVR-servern:**
-   Du kan köra en lokal simulerad Hikvision NVR för att testa strömning och anpassade portar i en helt isolerad miljö:
+5. **Testa lokalt med den inbyggda NVR-simulatorn:**
    ```bash
    python3 tools/mock_hikvision_server.py --http-port 17080 --rtsp-port 17554
    ```
-   Lägg sedan till en ny NVR i KVision med:
-   * **IP:** `127.0.0.1`
-   * **HTTP-port:** `17080`
-   * **RTSP-port:** `17554`
-   * **Användarnamn:** `admin`
-   * **Lösenord:** `12345`
-   * **RTSP Transport:** `TCP`
-   
-   Klicka på **"Upptäck kameror"** och spara. Om videon spelas upp med testservern fungerar KVision korrekt och problemet beror på nätverk/NAT/brandvägg eller den fysiska enheten.
+   Lägg till en inspelare i KVision med IP `127.0.0.1`, HTTP-port `17080`, RTSP-port `17554`, användare `admin`, lösenord `12345`, och transportera `TCP`, klicka sedan på **Detektera kameror** och spara. Om testdiagram med liveklockor visas fungerar KVision korrekt och problemet ligger i nätverket eller fysiska NVR-inställningar.
 
-### Felsökning av systemskalning (KDE Plasma)
+### Felsökning av bildskärmsskalning (KDE Plasma)
 
-Från och med version 2.4.4 upptäcker KVision automatiskt och tillämpar fraktionerad skrivbordsskalning korrekt (t.ex. 125 %, 145 %, 150 %) konfigurerad i KDE-plasmainställningar genom att upprätthålla inbyggda High DPI-pass-through-policyer i Qt. Användargränssnittet bör nu skalas korrekt ur lådan utan några manuella ingrepp.
+Sedan v2.4.4 känner KVision automatiskt av och tillämpar fraktionerad skrivbordsskalning (125 %, 145 %, 150 %) konfigurerad i KDE Plasma.
 
 #### Native Wayland Support
-
-För att säkerställa bästa skalningsupplevelse och prestanda under Wayland, se till att du har det valfria paketet `qt5-wayland` installerat på ditt system. Detta gör att KVision kan köras inbyggt på Wayland istället för att falla tillbaka till XWayland.
-
-För Arch Linux / Manjaro / CachyOS:
+För optimal skalning och prestanda under Wayland, installera `qt5-wayland` (Arch / Manjaro / CachyOS) eller `qtwayland5` (Debian / Ubuntu / Linux Mint):
 ```bash
 sudo pacman -S qt5-wayland
-```
-
-För Debian / Ubuntu / Linux Mint:
-```bash
+# or
 sudo apt install qtwayland5
 ```
 
-#### Manuell åsidosättning av skalning (Legacy/Fallback)
-
-Om du kör en äldre version, en ovanlig konfiguration, eller helt enkelt vill tvinga fram en annan skalningsfaktor manuellt än resten av systemet, kan du fortfarande åsidosätta applikationsskalningen med hjälp av miljövariabler.
-
-Till exempel, för att tvinga fram **150 %** skalning, starta programmet från terminalen med:
+#### Åsidosätt manuell skalning
+Så här tvingar du fram en specifik skalfaktor (t.ex. **150 %**):
 ```bash
 env QT_FONT_DPI=96 QT_SCALE_FACTOR=1.5 kvision
 ```
-
-*(Du kan tillämpa detta permanent genom att redigera programstartaren `kvision.desktop` i KDE:s menyredigerare och lägga till dessa variabler i fältet "Miljövariabler").*
 
 ---
 
 ## 3. Hantera NVR/DVR-inspelare
 
-Så här konfigurerar du anslutningen till en Hikvision-inspelare:
-1. Öppna alternativfönstret och gå till fliken **Inspelare** (serverikon).
-2. Ange enhetens åtkomstdetaljer:
+Så här konfigurerar du en Hikvision-inspelare:
+1. Öppna sidoalternativpanelen och välj fliken **Inspelare** (serverikon).
+2. Ange enhetens anslutningsinställningar:
    * **IP-adress**: Inspelarens nätverksadress.
-   * **Port**: SDK-nätverksporten (standard är `8000`).
-   * **Användarnamn**: Användarnamn (t.ex. `admin`).
-   * **Lösenord**: Lösenord för åtkomst till brännaren.
-3. Klicka på **Anslut och upptäck** (eller **Spara och uppdatera**).
-4. Efter lyckad anslutning kommer applikationen automatiskt att upptäcka alla aktiva kameror (kanaler) som är anslutna till NVR/DVR och lägga till dem i listan.
-5. Genom att klicka på knappen **Generera rutnät** skapas automatiskt en visningsportlayout (förinställd) som innehåller alla aktiva kameror från den NVR-enheten i en optimal rutnätslayout.
-6. **Visa kameralistor (NvrCamerasWindow)**: Genom att klicka på datorskärmens ikonknapp på en inspelares kort öppnas ett särskilt fönster som visar alla upptäckta kamerakanaler som interaktiva brickor.
-7. **Generera miniatyrer (Generera miniatyrer)**: I listfönstret för NVR-kameror är knappen *"Generera miniatyrer"* tillgänglig. Genom att klicka på den får applikationen kommandon att dra enstaka bildrutor från varje kanals underström i bakgrunden och ställer in dem som bakgrundsminiatyrbilder. Detta ger en snabb visuell förhandsvisning av varje kamera utan att starta hela liveflöden.
-8. **Tilldela kameror till visningsportar (dra och släpp eller klicka-och-lägg till)**: Du kan ta tag i valfri kameraruta i NVR-kameralistans fönster (eller en resultatrad i **Kamerasökning**) och dra och släpp den direkt till valfri visningsport i Live View-rutnätet. Alternativt, vänsterklicka på en visningsportruta i huvudrutnätet för att välja den, klicka sedan på den gröna **"+" (Tilldela till aktiv visningsport)**-knappen på önskad kamera – strömmen laddas omedelbart i den platsen.
-9. **SDK-sessionsstatus (punktindikator)**: Bredvid varje inspelares IP på listan finns det en färgad statusprick:
-   * **Grön (INLOGGAD IN)**: Representerar en aktiv Hikvision SDK-session, som krävs för PTZ-kontroll, tidslinjearkiveringsförfrågningar och nedladdning.
-   * **Röd (INTE LOGGADE IN)**: Ingen aktiv SDK-session är för närvarande etablerad (t.ex. före den första SDK-begäran eller efter manuell/automatisk utloggning). Observera att kamera RTSP live-flöden kommer att fortsätta att spela oberoende av SDK-sessionsstatus.
-10. **Byte namn på lokal kamera**: Klicka på ikonen **Redigera** (penna) på valfri kameraruta i listan över NVR-kameror. Detta öppnar en dialogruta där du kan ställa in ett anpassat namn för kameran. Detta namn sparas lokalt och uppdateras omedelbart över live-spelare, tidslinje och brickvyer utan att ändra den fysiska NVR-enheten. Du kan när som helst återställa den till standardnamnet.
-11. **Ta bort en brännare från listan**: Bredvid varje konfigurerad brännare på listan finns en röd papperskorgsknapp. Genom att klicka på det initieras ett säkerhetsprotokoll i två steg som är utformat för att förhindra oavsiktlig radering:
-    * **Steg 1 (Bekräftelse)**: En dialogruta med titeln *“Confirm NVR Deletion”* visas och frågar om du är säker på att du vill radera inspelaren.
-    * **Steg 2 (Varning)**: En andra varningsdialogruta med titeln *"Varning!"* visas och frågar om du är helt säker och medveten om vad du gör.
-    * **Effekt av radering**: Efter att ha accepterat den andra varningen loggar programmet ut från den NVR-enheten i bakgrunden, raderar dess post från applikationskonfigurationen och **soppar automatiskt listan över förinställda layouter** och tar bort alla dynamiska rutnät som genererats för denna NVR-enhet.
+   * **SDK-port**: Hikvision SDK-port (standard `8000`).
+   * **HTTP/ISAPI-port**: HTTP/ISAPI-port för kameraupptäckt och PTZ-kapacitetskontroller (standard `80`).
+   * **RTSP-port**: RTSP-videoströmningsport (standard `554`).
+   * **RTSP Transport**: `TCP`, `UDP`, eller `Auto` (`TCP` rekommenderas).
+   * **Användarnamn**: Inspelarens användarnamn (t.ex. `admin`).
+   * **Lösenord**: Inspelarens lösenord.
+   * **Stream Key (BETA, valfritt)**: För inspelare med Hikvision *Stream Encryption* aktiverat, ange den skiftlägeskänsliga verifieringskoden (inkluderar en visa/dölj-växling). Möjliggör AES-128-dekryptering för livevisning (via SDK), arkivuppspelning, miniatyrbilder och dekrypterade MP4-nedladdningar i farten. Eftersom krypterad video avkodas på CPU:n istället för GPU:n, lämna det här fältet tomt för okrypterade inspelare.
+   * **Inaktivera PTZ-växling**: Döljer PTZ-kontroller för alla kanaler på den här inspelaren (användbart för analoga DVR-enheter med fasta kameror).
+3. Klicka på **Anslut** (eller **Spara**).
+4. KVision upptäcker automatiskt aktiva kameror (kanaler) och lägger till dem i inspelningslistan.
+5. **Färgkodade åtgärder & Återställ NVR-layout**: Inspelningskortets åtgärdsknappar är färgkodade för snabb skanning. Om en inspelares förinställda rutnätslayout raderades klickar du på **Återställ NVR-layout** för att återskapa den (inaktiveras automatiskt när en layout redan finns, inklusive dolda).
+6. **Fönster för kameralista (`NvrCamerasWindow`)**: Klicka på bildskärmsikonen på ett inspelareskort för att öppna den sida vid sida kameralistan. Härifrån kan du:
+   * **Generera miniatyrer**: Hämtar bakgrundsbilder från underströmmar så att du snabbt kan känna igen kameror.
+   * **Inaktivera inaktiva NVR/DVR-kanaler**: Använd växlar per kanal eller bulk (*Välj/avmarkera alla*, *Visa inaktiverade kanaler*). Inaktiverade kanaler utelämnas från arkivets sidofält (hoppar över onödiga kvarhållnings- och rörelsefrågor), kamerasökning, generering av batch-miniatyrbilder, *Lägg till alla kanaler* och NVR-förinställd rutnätsstorlek samtidigt som anpassade namn bevaras vid återupptäckt.
+   * **Inaktivera PTZ per kamera**: Snabbväxling för att dölja PTZ-kontroller för en enskild kanal.
+   * **Per-camera Video Fit (`Fill` / `Fit` / `Stretch`)**: Växlingsikon med en enkel sida och bulkåtgärd för utvalda kameror.
+   * **Tilldela kameror (Dra & Släpp eller Klicka & Tilldela)**: Dra valfri kamerabricka direkt till en visningsport, eller välj en visningsport och klicka på den gröna **+**-knappen.
+   * **Byt namn på kameror lokalt**: Klicka på pennikonen för att tilldela ett lokalt alias utan att ändra själva NVR:n (klicka på **Återställ** för att återställa standardnamnet).
+7. **SDK-inloggningsstatuspunkt**:
+   * **Grön (INLOGGAD IN)**: Aktiv Hikvision SDK-session (behövs för PTZ, arkivuppspelning och nedladdningar).
+   * **Röd (INTE LOGGADE IN)**: Ingen aktiv SDK-session. Okrypterade RTSP-liveströmmar fungerar fortfarande oberoende (krypterade `streamKey`-kanaler kräver SDK).
+8. **NVR Health Status Monitoring (`NvrStatusDialog`)**: KVision mäter inspelare i bakgrunden för offline-/inloggningsfel, CPU-överbelastning (>85%), hårdvarufel, HDD/S.M.A.R.T. fel, oformaterade enheter och fulla enheter utan loop överskrivning. Status är tillgänglig från den översta raden och WebUI, med varningsavstängning per brännare och manuell **Kolla nu**.
+9. **Ta bort en brännare**: Klicka på den röda papperskorgen och slutför tvåstegsbekräftelsen (*Bekräfta NVR-borttagning* -> *Varning!*). KVision loggar ut, tar bort brännaren från konfigurationen och rensar upp dess automatiskt genererade förinställda rutnät.
 
 ---
 
 ## 4. Live View och Viewport Overlays
 
-Programmets huvudfönster visar liveflödet:
-* **Kamera rutnät**: Visar RTSP-strömmar eller -flöden direkt från Hikvision SDK.
-* **Stream Quality Selection**: Genom att högerklicka på en kameravy kan du välja **Main Stream** för högsta upplösning eller **Sub Stream** för att minska belastningen på nätverk och grafikkort.
-* **Dubbelklicka på helskärmsväxling**: Dubbelklicka med vänster musknapp på valfri kamerans vyport maximerar den omedelbart för att fylla hela det aktiva fönsterområdet (enkel visningsport i helskärm). Genom att dubbelklicka igen återställs den ursprungliga rutnätslayouten för flera kameror.
-* **Auto-dölja övre fältet**: Det översta alternativverktygsfältet (topToolBar) kan automatiskt kollapsa till den övre kanten av skärmen när muspekaren lämnar sitt område (det här alternativet kan konfigureras i Inställningar -> *"Dölj översta fältet automatiskt"* eller direkt med hjälp av nålikonen i det övre fältet).
-* **Multi-monitor och extra fönster**: Du kan öppna oberoende ytterligare (extra) fönster för att köra olika rutnätslayouter samtidigt på flera skärmar eller monitorer. För att öppna ett nytt fönster, använd kortkommandot `Ctrl+N` eller klicka på knappen **"Nytt fönster"** i verktygsfältet överst. Varje fönster kan konfigureras med sin egen rutnätsstorlek och vald förinställd layout. För att säkerställa maximal stabilitet i konfigurationer med flera bildskärmar, startar alla fönster strikt centrerat på den primära skärmen med 90 % av dess upplösning.
+Huvudfönstret renderar livevideoströmmar:
+* **Camera Grid**: Visar RTSP-strömmar eller direkta Hikvision SDK-strömmar samtidigt.
+* **Stream Quality Selection**: Högerklicka på en ruta för att välja **Main Stream** (högsta kvalitet) eller **Sub Stream** (lägre bandbredd och belastning). Du kan också byta alla *Auto* kameror globalt i *Inställningar → Avkodning och kvalitet*.
+* **Video Fit & Aspect Ratio (`Stretch` / `Fit` / `Fill`)**: Styr hur kameraflöden fyller sina brickor på tre nivåer:
+  * **Globalt** i *Inställningar → Användargränssnitt* och *Layout & Grid Tools*.
+  * **Per kamera** i *Inspelningskameror*.
+  * **Per viewport** via högerklicka på **Aspect Ratio**-undermenyn, *Viewport Settings* eller *Layout & Grid Tools* (med en **Reset viewports**-knapp för att rensa manuella åsidosättningar av viewport utan att påverka kamerainställningarna på brännarens nivå).
+* **Kamerasökning (`Ctrl+F` / `Ctrl+S`)**: Sök bland alla inspelare och layouter efter namn eller IP. Om du klickar på ett resultat hoppar du till dess vy och markerar brickan; du kan också dra ett resultat direkt till valfri visningsport.
+* **Snabb helskärmsväxling (dubbelklicka)**: Dubbelklicka på valfri kameraruta för att maximera den till helskärm; dubbelklicka igen för att återställa rutnätet.
+* **Dölj automatiskt översta fältet**: Fäst eller dölj det övre fältet automatiskt (konfigurerbar triggerhöjd i px, dölj fördröjning i ms och bakgrundstransparens i *Inställningar → Användargränssnitt*).
+* **Multi-Monitor & Auxiliary Windows**: Öppna oberoende extra fönster via `Ctrl+N` eller **Nytt fönster** (gräns `0–3`). KVision kommer ihåg varje fönsters målmonitor (matchad av serienummer, utdatanamn, modell eller index – inklusive Linux Wayland / KDE KWin / GNOME), normala dimensioner, position, tillstånd (`windowed`/`maximized`/`fullscreen`), lista över öppna extrafönster och varje hjälpfönsters senast laddade layout. Om du klickar på **Återställ fönsterpositioner till standard** flyttas huvudfönstret och alla öppna extrafönster tillbaka till den primära monitorn samtidigt utan att avbryta liveströmmar.
 
-### Viewport Overlay-knappar
-I det nedre högra hörnet av varje kamerapanel/vyport visas en kontrollpanel med fem funktionella ikoner när du håller muspekaren över den (beroende på användargränssnittets inställningar):
-1. **Kameraikon (Snapshot)**: Låter dig ta en skärmdump från kameraflödet. Ögonblicksbilden sparas i strömmens fulla, ursprungliga upplösning direkt från avkodarens rambuffert, vilket undviker förluster på grund av den aktuella storleken på visningspanelen eller skärmupplösningsskalningen. Lyckad lagring av ögonblicksbilder bekräftas av att kameraikonen blinkar orange (`#ff7a00`) i exakt 1 sekund.
-2. **Spelningsikon (arkiv)**: Används för att snabbt öppna inspelningsarkivet. Om du klickar på den här knappen startas automatiskt tidslinjen `PlaybackWindow` för den här kameran och startar uppspelningen **exakt 15 minuter före den aktuella systemtiden** (en bekväm snabb förskjutning bakåt).
-3. **Cirkulär pilikon (snabbuppspelning/minispelare)**: Aktiverar en snabb uppspelning i vyporten av kameraarkivinspelningar från de senaste 30 minuterna direkt inuti kamerapanelen utan att lämna liverutnätet eller starta hela arkivfönstret.
-   * **Kontrollpanel**: När den är aktiv visas en glidande kontrollpanel längst ned i visningsporten som innehåller:
-     * **Spela upp/pausa**: Pausar eller återupptar uppspelningsströmmen.
-     * **Time & Offset Display**: Visar aktuell uppspelningstidsstämpel och dess relativa ålder jämfört med realtid (t.ex. `-12:34` representerar 12 minuter och 34 sekunder sedan).
-     * **Interaktiv tidslinjeskjutare**: Gör det möjligt att klicka eller dra för att söka var som helst inom 30-minutersbufferten. Tillgängliga inspelningssegment är markerade med blågrön bakgrund och ett rött spelhuvud markerar den aktuella positionen.
-     * **Hastighetsmultiplikator**: Går igenom uppspelningshastigheterna (`1x`, `2x` och `4x`) för att skanna bilder snabbt.
-     * **Stäng (✕)**: Stänger minispelaren och återställer ögonblicksbilden till liveflödet.
-   * **Stöd för panorerbar zoom**: Precis som i Live View kan du använda förstoringsglasverktyget för att zooma in på en del av minispelaren, eller håll nere musknappen i mitten och dra för att panorera runt.
-4. **1:1-ikon (native skala)**: Växlar bildskärmsläge från bildpunkt till bildpunkt. När det är aktiverat sträcks videon inte ut eller förvrängs för att fylla brickgränserna, utan centreras istället och visas i sin ursprungliga upplösning. När detta läge är aktivt är knappbakgrunden och "1:1"-texten markerade i ljust neonljus-turkos.
-5. **Ikon för förstoringsglas (interaktiv zoom)**: Låter dig förstora en specifik region i videoflödet:
-   * **Aktivering**: Genom att klicka på ikonen växlas den till ett aktivt läge (turkos höjdpunkt). Markören ändrar form och ett verktygstips instruerar: *"Klicka och dra på kameraflödet för att zooma"*.
-   * **Användning**: Vänsterklicka och dra en rektangulär markeringsram över liveflödet. Viewporten kommer automatiskt att beskära och skala det valda området för att fylla hela brickan.
-     * **Proportionell zoom**: Håll ned **Skift**-tangenten medan du ritar zoomrektangeln för att tvinga markeringen att låsa sig i ett bildförhållande på 16:9, strikt begränsat till vyportens gränser.
-     * **Panorera den zoomade bilden (panorera zoom)**: När du har zoomat in kan du hålla ned **mellan musknappen (rullhjulet)** och dra markören för att fritt panorera den förstorade vyn runt videons synfält. Detta fungerar i livevyn, uppspelningsarkivet och minispelaren.
-   * **Återställ**: När du zoomar in ändrar förstoringsglasikonen sin ikon (röd kant med ett minustecken). Om du klickar på den återställs zoomen omedelbart och återgår till hela kameraflödet.
-6. **Fyrapilsikon (PTZ-kontroll)**: Visas endast på kanaler som inspelaren rapporterar som PTZ-kompatibla (upptäcks automatiskt via ISAPI `PTZCtrlProxy` / `PTZCtrl` funktioner; om förmågan inte kan fastställas visas ikonen ändå). Om du klickar på den växlar du en PTZ-platta på skärmen på vänster sida av visningsporten:
-   * **Riktningsknappar**: Tryck och håll ned någon av de åtta pilarna (upp, ner, vänster, höger och diagonaler) för att flytta kameran; den stannar så snart knappen släpps.
-   * **Hastighet (mitten)**: Visar PTZ-hastigheten (`1–7`, standard `4`). Vänsterklick ökar den, högerklick minskar.
+### Viewport Control Overlays
+I det nedre högra hörnet av varje kameraruta (alltid synlig eller när du håller muspekaren, beroende på användargränssnittets inställningar) sitter en **enhetlig segmenterad åtgärdsfält** (med justerbar bakgrundstransparens) som innehåller upp till sex kontroller. Det övre vänstra hörnet kan också visa anslutningsstatus och ett **GPU/CPU-avkodningsmärke** (med valfri drivrutin och uppskattade VRAM-detaljer).
+
+1. **Kameraikon (Snapshot)**: Fångar en JPEG-bild med naturlig upplösning (kvalitet 98) direkt från avkodaren och blinkar orange (`#ff7a00`) i 1 sekund.
+2. **Uppspelningsikon (arkiv)**: Öppnar `PlaybackWindow` för den kameran med start vid den konfigurerade tillbakaspolningsförskjutningen (*Inställningar → Uppspelning*).
+3. **Böjd pilikon (snabbuppspelning/minispelare)**: Spelar upp de senaste 30 minuterna direkt inuti kamerarutan utan att lämna Live View.
+   * **Kontroller**: Spela upp/pausa, tidsstämpel och relativ offset (t.ex. `-12:34`), interaktiv tidslinjereglage med blågröna inspelningssegment, hastighetsväxling (`1x`, `2x`, `4x`) och stängningsknapp (`✕`).
+   * **Zooma och panorera**: Fullständig interaktiv markeringszoom och panorering med mittenklick fungerar inuti minispelaren.
+4. **1:1-ikon (Native Scale)**: Visar video pixel-för-pixel i sin ursprungliga upplösning utan att sträckas ut (markerat i ljust teal när aktiv).
+5. **Förstoringsikon (interaktiv zoom)**: Dra en rektangel för att digitalt zooma in i en region:
+   * **Proportionell zoom**: Håll ned **Skift** medan du drar för att låsa bildförhållandet 16:9.
+   * **Panorera zoom**: Håll ned **mellanmusknappen** och dra för att panorera runt den zoomade bilden (live, arkiv och minispelare).
+   * **Återställ**: Klicka på minusförstoraren med röd kant för att återgå till hela bilden.
+6. **Fyrapilsikon (PTZ-kontroll)**: Visas endast på PTZ-kompatibla kanaler (autoprobed via ISAPI `PTZCtrlProxy` / `PTZCtrl`; förblir synlig om kapaciteten inte kan fastställas). Kan stängas av per brännare eller per kamera. Klicka för att växla PTZ-plattan på skärmen:
+   * **8-vägs D-pad**: Tryck och håll ned för att panorera/luta/flytta diagonalt; släpp för att stoppa.
+   * **Hastighetsväljare (mitten)**: `1–7` (standard `4`). Vänsterklicka snabbare, högerklicka långsammare.
    * **+ / −**: Optisk zoom in/ut medan den hålls nedtryckt.
-   * **Tangentbord**: I helskärm (eller en 1x1-layout) panorerar och lutar piltangenterna kameran medan den hålls. Rörelse stoppas också automatiskt när du lämnar helskärm, byter kamera eller tappar fokus.
+   * **Draghandtag & Stäng-knapp**: Dra i hörnhandtaget för att flytta om dynan (dubbelklicka för att återställa). Klicka på den cirkulära stängningsknappen (`×`) i det övre högra hörnet för att stoppa rörelsen, dölja plattan och återställa tangentbordets fokus till visningsporten.
+   * **Tangentbord**: Piltangenterna panorerar/lutar medan de hålls i helskärm, 1x1-layout eller när PTZ-plattan är öppen (`Esc` stänger plattan i rutnätsvy). Rörelsen stoppas automatiskt vid förlust av fokus, källan byter eller avslutar helskärm.
 
 ---
 
 ## 5. Skärmlayouter, förinställningar och verktygsfält
 
-Layouter låter dig organisera arrangemanget av kameror på skärmen. Från fliken **Förinställningar** (stjärnikon) kan du:
-* **Skapa nya förinställningar**: Lägg till din egen layout med valfri konfiguration av kolumner och rader (t.ex. 2x2, 3x3, 4x4).
-* **Tilldela och byt kameror**: Dra valfri kamera från NVR-kameralistan eller kamerasökningsfönstret och släpp den direkt på en visningsport i huvudrutnätet (eller välj en visningsport och klicka på den gröna **"+"**-knappen). För att byta två kameror i Live View, ta tag i en bricka och dra den direkt till en annan plats i rutnätet — markören ändras till en gripande hand och markerar målcellen rent; högerklickskontextmenyalternativet **"Swap viewports"** förblir också tillgängligt.
+Hantera sparade layouter på fliken **Förinställningar** (stjärnikon):
+* **Skapa nya förinställningar**: Lägg till anpassade layouter med valfritt antal kolumner/rader (t.ex. 2x2, 3x3, 4x4).
+* **Anpassad märkesfärg och avkodningsläge**: Tilldela en anpassad märkesfärg och åsidosätt **Videoavkodning (`Default` / `GPU` / `CPU`)** per layout.
+* **Tilldela och byt kameror**: Dra kameror från *Inspelningskameror* eller *Kamerasökning* till valfri visningsport (eller välj en ruta och klicka på **+**). Dra en visningsport till en annan för att byta dem, eller använd högerklicka på **Swap viewport**.
 
-### Knappar översta fältet (Övre verktygsfältet)
-Det övre skjutbara verktygsfältet tillhandahåller en omfattande uppsättning navigerings- och programkontrollknappar:
-1. **Stäng fönster (röd ✕ knapp)**: Stänger det aktiva fönstret. För att förhindra oavsiktliga klick, fångar den upp stängningshändelsen och uppmanar dig med en dialogruta för att bekräfta att programmet avslutas.
-2. **Fästknapp**: Styr det automatiska döljningsbeteendet för det övre verktygsfältet. När stiftet pekar vertikalt (nålt tillstånd), låses stången på plats och förblir permanent synlig. När stiftet vrids med -45 grader (oplåst läge), glider stången automatiskt uppåt och utom synhåll när musen lämnar sitt område.
-3. **Helskärm (ikon med gröna pilar)**: Växlar omedelbart det aktiva fönstret till helskärmsläge och tillbaka. I helskärmsläge pekar pilarna inåt (komprimera), och i fönsterläge pekar de utåt (expandera).
-4. **Minimera (cyan minimeringsikon)**: Minimerar programfönstret till aktivitetsfältet. Om du återställer det återställs fönstret till dess exakta tidigare läge (t.ex. maximerat eller helskärm).
-5. **⚙️ ALTERNATIV (OPCJE)**: Växlar fönstret för konfigurationsalternativ. Om fönstret redan är öppet stänger du det genom att klicka på den här knappen.
-6. **📺 NYTT FÖNSTER (NOWE OKNO)**: Öppnar en ny, oberoende och fullt konfigurerbar `Auxiliary Window`, perfekt för att utöka dina kameralayouter över flera bildskärmsinställningar.
-7. **ARKIV**: Öppnar en tom `PlaybackWindow` (inspelningsspelare) med aktiv tidslinje och kalender, vilket tillåter manuella strömnings- och kameraval från valfri konfigurerad NVR via sidofältslistan.
-8. **INSTRUKTIONER (INSTRUKCJA)**: Öppnar det här manualfönstret och laddar hela användardokumentationen på engelska eller polska beroende på din aktiva plats.
-9. **📊 STATS (STATYSTYKI)-omkopplare**: Växlingsknapp för att dra ut övervakningspanelen för systemstatistik från den vänstra skärmkanten.
-10. **Grid Lock Switch (Hänglås)**: Växla som, när den är PÅ (markerad i ljust orange), inaktiverar rutnätsändringsåtgärder på de intilliggande rutnätsknapparna, vilket skyddar din aktiva kameralayout från oavsiktliga ändringar.
-11. **Väljare av rutnätsstorlek (från 1x1 till 9x9)**: En rad med nio knappar som låter dig omedelbart definiera rad- och kolumnstrukturen för din visningsport (från en enda kamera 1x1-vy upp till 81 samtidiga kameraflöden i en 9x9-layout). Den för närvarande aktiva storleken markeras i ljust orange.
-12. **Fler alternativ (Hamburgermeny med tre rader)**: Knapp som öppnar den skjutbara verktygslådan `Layout & Grid Tools` för avancerad rutnätsinställning, geometrijusteringar och felsökningsalternativ (detaljerad nedan).
-13. **Förinställda/Visa-knappar**: Dynamiskt återgivna knappar på höger sida av verktygsfältet som representerar dina konfigurerade och synliga förinställda layouter (t.ex. *📹 NVR*, *Visa 1*, etc.). Genom att klicka på en knapp växlar rutnätet omedelbart. Den aktiva vyn framhäver i starkt ljus-turkos.
+### Översta verktygsfältets kontroller
+1. **Stäng fönster (rött ✕)**: Frågar om utgångsbekräftelse.
+2. **Pin Bar**: Låser den övre stapeln synlig eller aktiverar automatisk döljning.
+3. **Helskärm**: Växlar helskärmsläge.
+4. **Minimera**: Minimerar fönstret och återställer dess tidigare tillstånd.
+5. **ALTERNATIV**: Öppnar den vänstra sidopanelen (inspelare, layouter, grupper, inställningar, import/export, ändringslogg, om).
+6. **NYTT FÖNSTER**: Öppnar ett extra fönster för flera bildskärmar.
+7. **SÖK**: Öppnar kamerasökning (`Ctrl+F` / `Ctrl+S`).
+8. **NVR STATUS**: Grön eller pulserande röd hälsoindikator som öppnar `NvrStatusDialog`.
+9. **ARKIV**: Öppnar fönstret för uppspelningsarkiv.
+10. **MANUELL**: Öppnar detta dokumentationsfönster.
+11. **STATS**: Växlar den vänstra panelen Systemstatistik.
+12. **Lås rutnät (hänglås)**: Låser gallerdimensioner mot oavsiktliga ändringar.
+13. **Gridstorleksknappar (1x1 till 9x9)**: Växlar mellan 1 och 81 samtidiga brickor.
+14. **Fler alternativ (Hamburgermeny)**: Öppnar `Layout & Grid Tools`.
+15. **Förinställda/Visa & Gruppknappar**: Dynamiskt renderade layout- och gruppknappar.
 
-### Avancerad rutnätsanpassning och kvoter (layout och rutnätsverktyg)
-Genom att öppna menyn Hamburger (fler alternativ) visas en specialiserad layoutverktygslåda. För att aktivera dess kontroller:
-1. **Lås upp verktygspanelen**: Växla omkopplaren "Lås upp verktygsrutan" längst upp. Detta är en explicit säkerhetsåtgärd för att förhindra oavsiktliga ändringar av komplexa layouter.
-2. **Anpassad fönsterindelning (F2 eller tryck-och-håll)**: Verktygslådan visar rutnätsdelningsknappar från 1x1 till 9x9. En extremt avancerad funktion är möjligheten att **åsidosätta och redigera divisionsstorlekar**. Om du klickar och håller ned någon rutnätsknapp med vänster musknapp (eller fokuserar den och trycker på **F2**), visas en textruta. Du kan skriva valfri anpassad eller asymmetrisk division (som `2x3`, `1x4`, etc.) och trycka på Enter. Knappen omprogrammeras omedelbart och om du klickar på den tillämpas din anpassade layout på huvudvyporten.
-3. **Geometriska förhållanden**: Gör det möjligt att tvinga rutnätsvisningen till specifika bildförhållanden:
-   * **16:9 Bildförhållande**: Låser och skalar rutnätsbehållaren till widescreen 16:9-format (standard för moderna IP-kameror).
-   * **4:3-bildförhållande**: Anpassar rutnätsbehållaren till det traditionella 4:3-förhållandet (vanligt i äldre analoga/IP-kameror).
-4. **Gridoperationer (sammanfoga markerade celler)**: Få tillgång till den asymmetriska cellsammanfogningsfunktionen (detaljerad i avsnitt 9.2).
+### Layout- och rutnätsverktyg (`ToolsWindow`)
+Den uppdaterade `ToolsWindow` visar den aktiva vyrubriken, stöder helskärm för extrafönster och stängs med `Esc`:
+1. **Lås upp verktygsrutan**: Säkerhetsväxling förhindrar oavsiktliga redigeringar.
+2. **Custom Grid Division (`F2` / Hold)**: Tryck och håll en rutnätsstorleksknapp eller välj den och tryck på **`F2`** för att programmera om den med en anpassad asymmetrisk delning (t.ex. `2x3`, `1x4`).
+3. **Geometrikvot**: Kraft **16:9** eller **4:3** rutnätsgeometri.
+4. **Video Fit & Reset viewports**: Integrerad `Stretch` / `Fit` / `Fill` väljare och **Reset viewports**-knapp.
+5. **Avkodningsläge per layout**: Växla den aktiva layouten mellan *Standard*, *GPU* och *CPU*.
+6. **Gridlås och celloperationer**: Synkroniserad rutnätslåsväxling, **Slå samman markerade celler** och **Dela vald cell**.
 
-
-### Visa grupper, hopfällbara dockningsboxar och dra-och-släpp-organisation
-När du hanterar många kameralayouter håller **Layoutgrupper** den övre raden ren genom att bunta ihop relaterade **Anpassade layouter**, **NVR-vyer** och **NVR-rutnät** i märkta, hopfällbara ramar utan att avbryta livevideoströmmar eller byta layout i förtid.
+### Layoutgrupper, hopfällbara dockningsboxar och dra-och-släpp-beställning
+Den omgjorda redigeraren för **Layoutgrupper** har en layout med två kolumner med en **liveförhandsgranskning i toppfältet**, dra-och-släpp-ordning, avgränsare och tydliga växlar för **Dold/Endast Grupp/På**.
 
 #### Skapa, byta namn på och ta bort grupper
-1. Öppna panelen Alternativ (**{ICON:options}**) och välj **Layoutgrupper** (den fjärde fliken nedan **Förinställningar**).
-2. Skriv ett namn i fältet **Nytt gruppnamn...** och klicka på **Skapa grupp** (eller tryck på **Retur**).
-3. Klicka på ett grupprubrikfält i listan för att redigera dess namn direkt och tryck på **Retur** för att spara.
-4. Klicka på papperskorgen bredvid en grupp för att ta bort gruppbehållaren - alla layouter inuti förblir säkra och oskadda. Genom att använda **Ungroup all** löser du upp varje grupp samtidigt som alla layouter hålls intakta.
+1. Öppna Alternativ (**{ICON:options}**) och välj **Layoutgrupper** (nedan **Förinställningar**).
+2. Skriv ett namn i **Nytt gruppnamn...** och klicka på **Skapa grupp** (eller tryck på **Retur**).
+3. Klicka på gruppnamnsfältet för att byta namn på det och bekräfta med **Retur**.
+4. Papperskorgen tar bara bort gruppen (layouterna förblir intakta). **Lös upp grupp** tar bort alla grupper på en gång.
 
 #### Tilldela layouter och "Visa även som ogrupperad"
-* Expandera den nedersta poolen **Alla layouter** / **Ogrupperad** eller något gruppkort för att växla medlemskap.
-* Vilken layout som helst (**Layout**, **NVR View**, **NVR Grid**) kan tillhöra en eller flera grupper samtidigt.
-* Även när en layout tillhör en grupp kan du aktivera **Visa även som ogrupperad** bredvid den layouten så att en extra fristående genvägsknapp också förblir synlig i det översta fältet utanför grupperna.
+* Vilken layout som helst (**Custom**, **NVR View** eller **NVR Grid**) kan tillhöra en eller flera grupper.
+* Om du aktiverar **Visa även som ogrupperad** behålls en oberoende knapp för den layouten i det översta fältet utöver dess gruppmedlemskap.
 
-#### Komprimerat piller kontra expanderad gruppram
-* **Komprimerat läge**: Återges som ett kompakt piller med exakt samma höjd som en standardvyknapp, med NVR-nätverksikonen och gruppnamnet med versaler. Om en layout i den gruppen för närvarande är aktiv, blir den komprimerade knappen cyan och visar den **aktiva vyns namn som en mindre undertext** direkt under gruppnamnet. Klicka på det kollapsade pillret för att smidigt utöka gruppen.
-* **Utökat tillstånd**: Animeras mjukt och öppnas i en inramad dockningsbox som visar NVR-nätverksikonen, versaler, stiftväxling och alla medlemsvyknappar inuti. Klicka på kollapsen (`▾`) till vänster om grupphuvudet för att vika tillbaka den manuellt.
+#### Komprimerad knapp kontra expanderad ruta
+* **Komprimerad**: Matchar höjden på en standardvyknapp och visar gruppnamnet med versaler (plus namnet på den aktiva vyn under när en medlemsvy är aktiv).
+* **Utökad**: Animeras smidigt till en kantad behållare med en nålikon, komprimeringspil (`▾`) och knappar för alla tilldelade vyer.
 
-#### Fästa öppet och automatiskt kollapsbeteende ({ICON:pin})
-Varje grupp har en **Komprimerad som standard**-växling i **Layoutgrupper** som förblir synkroniserad i realtid med ikonen **{ICON:pin} Pin** i titelraden i topplisten:
-* **Findad öppen (vertikal cyan stift / "Komprimerad som standard" AV)**: Gruppen förblir expanderad permanent tills du komprimerar den manuellt eller stänger av stiftet.
-* **Standard-komprimerad (lutad grå nål / "Komprimerad som standard" PÅ)**: Om du expanderar en standard-komprimerad grupp kan du bläddra i dess vyer tillfälligt, sedan **komprimeras den automatiskt** så fort du klickar någonstans utanför gruppen, flyttar muspekaren ut från det övre fältområdet, komprimerar själva översta fältet eller öppnar en annan standardgrupp. Om du lossar en redan öppen grupp markeras den som standard-komprimerad omedelbart samtidigt som den lämnas öppen tills du klickar någon annanstans eller lämnar den övre raden.
+#### Fästa och "komprimerat som standard" ({ICON:pin})
+* **Fäst vertikalt (av)**: Förblir expanderad tills den komprimeras manuellt.
+* **Minimeras som standard (på)**: Sätter ihop automatiskt när du klickar utanför, flyttar från den översta raden, döljer den översta raden eller expanderar en annan automatiskt komprimerande grupp.
 
-#### Dra-och-släpp-beställning och linjebrytningsseparatorer (`↵`)
-* **Mastersekvens för det övre fältet**: Högst upp i **Inställningar → Layoutgrupper**, dra marker horisontellt inuti rutan **Övre fältsekvens** för att ställa in den exakta visningsordningen från vänster till höger för fristående vyknappar, grupper och avgränsare.
-* **Omordning av grupper och inre vyer**: Dra gruppkort vertikalt (eller använd upp-/nedpilarna) för att ändra ordning på grupplistan, och expandera valfritt gruppkort i Inställningar för att dra dess medlemslayouter i din föredragna ordning. I **Förinställningar** kan layouter också ändras genom att dra och släppa.
-* **Lägga till linjebrytningsseparatorer (`Add separator`)**: Klicka på **Lägg till separator** för att infoga ett violett `↵ Line break`-chip var som helst i sekvensen i toppfältet (klicka på dess `×`-ikon för att ta bort).
-* **Smart Separator Regel**: När intilliggande grupper bredvid en separator **komprimeras**, förblir komprimerade gruppknappar tillsammans på samma rad i exakt konfigurerad ordning; när endera sidan runt avgränsaren innehåller en **expanderad** grupp, bryter avgränsaren automatiskt linjer rent före och/eller efter den utökade gruppen så att verktygsfälten med flera rader förblir prydligt justerade.
-* Alla ändringar i toppfältet och gruppen uppdateras live över huvud- och extraskärmar (`New Window`) samtidigt som befintliga RTSP/NVR-kameraströmmar fungerar smidigt.
+#### Dra-och-släpp-beställning och radbrytningsseparatorer (`↵`)
+* Dra brickor horisontellt i **Övre stapelordning** för att ordna ogrupperade vyer, grupper och avgränsare.
+* Klicka på **Lägg till avgränsare** för att infoga en `↵ New line`-markör (delar rader när intilliggande grupper expanderas).
+* Alla ändringar synkroniseras live mellan huvud- och extrafönster utan att avbryta videoströmmar.
 
 ---
 
 ## 6. Systemstatistikpanel (Systemstatistik)
 
-Den här panelen glider ut från den vänstra kanten av Live View-skärmen och övervakar datorns hälsa och belastningen som genereras av programmet:
-* **Övervakade parametrar**:
-  * **CPU/RAM**: Användning av huvudprocessorn (i % av alla kärnor) och RAM-minnet som används direkt av `kvision`-processen och dess relaterade nedladdningsunderprocesser.
-  * **GPU/VRAM**: Grafikkorts kärnanvändning (i %) och mängden VRAM-grafikminne som upptas av rendering och hårdvaruavkodning (stöder fullständig lista över GPU-processer med XML-parsern från `nvidia-smi`).
-  * **NÄTVERK (nät)**: Faktisk nedladdningshastighet för applikationen från alla aktiva livespelare, arkivspelare och inspelningsnedladdningsprocesser.
-* **Multithreading (Stutter-Free)**: Process- och GPU-datainsamling körs på en separat systemtråd (`StatsWorker`). Detta förhindrar eventuell mikrostamning vid videorendering (inga ramar faller).
-* **Fästfunktion**: Genom att klicka på knappen **"Fäst"** (stiftikon) låses panelen i expanderat tillstånd.
-* **Estetik**: Diagrammen har ljusa, neongröna kanter, en gradientfyllning under diagramkurvan och en balanserad bakgrundstransparens på 35 % för att säkerställa textläsbarhet.
+Glider ut från den vänstra kanten av Live View för att övervaka datortillstånd och programbelastning:
+* **Dubbellinjediagram (totalt system vs. KVision)**:
+  * **CPU**: Systemets totala CPU-användning tillsammans med KVisions egen process-CPU-användning.
+  * **GPU/VRAM**: Grafikkorts kärnbelastning och VRAM-användning (totalt system kontra KVision), plus aktiva GPU-platser. Stöder dedikerade GPU:er (NVIDIA NVML / `nvidia-smi`, AMD, Windows DXGI) och **integrerade GPU:er** (Intel `i915`/`xe`, AMD APU, Windows delat GPU-minne).
+  * **RAM**: Minnesanvändning av `kvision` och underordnade processer.
+  * **Nätverk**: Faktisk inkommande bithastighet över alla aktiva live-, arkiv- och nedladdningssessioner.
+* **Multithreaded (`StatsWorker`)**: Datainsamling körs på en dedikerad tråd för att undvika att videoramen tappas.
+* **Fäst växla**: Klicka på **Håll öppen** (nålikon) för att låsa panelen expanderad.
 
 ---
 
 ## 7. Uppspelningsarkivspelare
 
-Tillgängligt genom att klicka på klocka/spela-ikonen bredvid en specifik kamera eller inspelare. Det möjliggör samtidig visning av arkiverade inspelningar från flera Hikvision-kameror i fulltidssynkronisering.
+Öppna via uppspelnings-/arkivikonen på valfri kamera eller inspelare för att granska synkroniserade Hikvision-inspelningar över flera kanaler.
 
 ### Tidslinje och kontroller:
-* **Snabbstart (15 minuter tillbaka)**: När du öppnar arkivet från livevyn startar spelaren automatiskt från ett ögonblick som faller **exakt 15 minuter före aktuell systemtid** (istället för att starta vid midnatt). Detta möjliggör omedelbar visning av en händelse som just inträffade.
-* **Navigering**: Tidslinjen kan rullas åt vänster och höger genom att dra den med vänster musknapp.
-* **Zooma (Skalning)**: Du kan smidigt ändra tidslinjeskalan med musens rullningshjul (eller zoomknappar) – från att se hela dagen ner till en exakt 10-minuters precisionsvy.
-* **Genvägar för snabbzoom**: Den nedre kontrollfältet har dedikerade cirkulära ikonknappar för att omedelbart skala tidslinjevyn:
-  * **"1h"-ikon**: Zoomar in tidslinjen för detaljerad inspektion över en 1-timmesperiod.
-  * **ikonen "8h"**: Zoomar tidslinjen för att visa ett 8-timmarsintervall.
-  * **"24h"-ikon**: Återställer zoomen så att den passar hela 24-timmarsdagen på en enda skärm.
-  * **Centrera (Mål)-ikon**: Centrerar omedelbart tidslinjen så att den röda uppspelningsindikatorn är exakt i mitten av skärmen (ersätter den gamla textknappen).
-* **Datumnavigering (kalender och dagar)**: Kontroller bredvid det visade datumet tillåter snabba hopp:
-  * Knapparna **„<” (föregående dag)** och **„>” (Nästa dag)**: Låter dig hoppa 24 timmar bakåt eller framåt direkt utan att öppna kalenderdialogrutan.
-  * **Kalenderikon**: Öppnar kalenderpopupen för att välja ett specifikt datum.
-  * **Uppdatera-ikon**: Framtvingar en ny sökning av inspelningar. Genom att klicka på den sveper den lokala cachen för inspelning av tillgänglighetssegment för alla aktiva kanaler och skickar nya frågor till NVR, vilket är mycket användbart för att ladda filer som spelats in för bara några ögonblick sedan (ersätter den gamla textknappen).
-  * **Ikon för idag (dagens datum/nummer)**: Hoppar omedelbart tillbaka till den aktuella dagen (ersätter den gamla textknappen).
-* **Genvägar för uppspelningshastighet**:
-  * **ikoner "1x", "2x" och "4x"**: Ändra uppspelningshastighetsmultiplikatorn direkt.
-* **VCR-hoppknappar**:
-  * **ikoner "15", "45" och "60" med cirkulära pilar**: Låter dig snabbt hoppa bakåt eller framåt med det angivna antalet sekunder.
-* **Inspelningstillgänglighetsstaplar**: Färgade staplar som representerar de hittade videosegmenten på inspelarens disk återges under tidslinjen. Ett cachningssystem hindrar dem från att flimra när de dras.
-* **Auto-follow (Indikatorspårning)**: Uppspelningsindikatorn (vertikal röd linje) övervakas konstant. Om indikatorn går utanför det synliga området för tidslinjen kommer vyn automatiskt att rulla för att centrera den. Detta alternativ är intelligent låst under manuell dragning av indikatorn av användaren.
+* **Konfigurerbar återspolningsförskjutning**: Öppnande av arkivuppspelning från Live View hoppar tillbaka med den offset som konfigurerats i *Inställningar → Uppspelning* (`playbackOffsetSeconds`).
+* **Konfigurerbar förinställd tidslinjespann**: Ställ in standardtid för synlig tidslinje (`playbackTimelineHours`) i *Inställningar → Uppspelning*.
+* **Pausa stora rutnät på arkiv**: Aktivera `pauseLargeGridsOnArchive` (med en kameratröskel) för att pausa tunga rutnät medan du granskar arkivmaterial.
+* **Navigering och zoom**: Dra tidslinjen åt vänster/höger med musen och zooma mjukt med rullningshjulet.
+* **Genvägar för snabbzoom**: Runda knappar **1h**, **8h** och **24h** plus ikonen **Center (hårkors)**.
+* **Datumnavigering**: **<** (previous day), **>** (nästa dag), **Kalender**, **Uppdatera** (rensar cacheminne och återförfrågningar) och **Idag**.
+* **Hastighet och VCR-hopp**: **1x**, **2x**, **4x** uppspelningshastigheter och **15**, **45**, **60** sekunders hoppknappar.
+* **Tillgänglighetsstaplar & Auto-Follow**: Färgade staplar visar inspelade segment på disken. Det röda spelhuvudet spåras kontinuerligt och centreras automatiskt när vyn lämnas (pausas medan du drar manuellt).
 
-### Kameras sidopanel i uppspelningsfönstret
-En vertikal sidolista på spelarens högra kant listar alla konfigurerade NVR:er och deras kamerakanaler:
-* **Lägga till och ordna om kanaler (dra och släpp och klicka)**: Klicka på en kanal (eller dess **"+"**-knapp) i sidofältet för att lägga till den i den aktiva platsen, eller dra valfri kamera direkt till valfri spelarplats (inklusive tomma platser) utan att avbryta eller ladda om kameror som redan spelas. Du kan också dra spelarplatser direkt mellan varandra på arkivrutnätet för att byta positioner; Om du klickar på en aktiv kamera i sidofältet igen tas den bort från rutnätet.
-* **Kanalkontextmeny**: Genom att högerklicka på en aktiv videoslot i uppspelningsrutnätet öppnas en meny för att:
-  * Växla videokvalitet (Main Stream / Sub Stream).
-  * Stäng/ta bort den aktiva spelaren från arkivuppspelningen.
+### Arkiv kamera sidofält
+Listar alla aktiva (icke-inaktiverade) kanaler över konfigurerade inspelare:
+* **Lägg till och byt (dra och släpp eller klicka)**: Klicka på en kanal (eller dess **+**-knapp) eller dra den till valfri spelarplats utan att avbryta pågående spelare. Dra spelare mellan slots för att byta dem.
+* **Kontextmeny**: Högerklicka på en plats för att byta huvud-/underström eller stänga spelaren.
 
 ---
 
 ## 8. Ladda ner inspelningar (nedladdning)
 
-Från Playback Archive-fönstret kan du ladda ner valda segment av inspelningar direkt till din dators enhet som MP4-filer:
-1. Klicka på nedladdningsikonen (nedåtpil) bredvid den valda kameran.
-2. Välj tidsintervall (start och slut på inspelningen).
-3. Välj destinationsfilens lagringsplats.
+Exportera valda inspelningsintervall direkt till MP4 från Playback Archive-fönstret:
+1. Klicka på nedladdningsikonen (nedåtpil) för kameran.
+2. Välj start- och sluttidsintervall.
+3. Välj destinationsvägen.
 4. Klicka på **Ladda ner**.
 
 ### Avancerade nedladdningsfunktioner:
-* **Sekventiell nedladdning av segment (1 GB delar)**: Programmet delar automatiskt upp din tidsintervallsfråga i fysiska filsegment (ungefär 1 GB vardera på NVR-enheten) och laddar ner och konverterar dem en efter en (med hjälp av tillfälliga `.pspart`-filer som konverteras direkt till `.mp4`-format). Detta säkerställer mycket stabila nedladdningar med lång varaktighet utan minnesspill eller FFmpeg-konvertering hänger sig.
-* **Visualisering av övergripande framsteg**: Förloppsindikatorn (ljus blågrön färg) visar det övergripande nedladdningsförloppet för kameran över alla segment. Statustexten på förloppsfältet visar den aktuella delen och procentsatserna, t.ex. `Downloading part 1 of 3... 45% (Overall: 15%)`, med en konturstil för att garantera läsbarhet på alla bakgrunder.
-* **Rengöring av IP-filnamn**: Videofilnamn (och live-/arkivögonblicksbilder) tas automatiskt bort från NVR/DVR IP-adresser för att hålla dem rena och läsbara för människor (t.ex. `4_Wejscie_glowne_2026-06-15.mp4` istället för `<RECORDER_IP>_4_Wejscie...`).
+* **Sekventiell nedladdning av segment (1 GB-delar)**: Delar automatiskt upp långa intervall i ~1 GB-segment och laddar ner/återuppgraderar dem sekventiellt via temporära `.pspart`-filer till `.mp4`.
+* **On-the-fly-dekryptering (Stream Encryption BETA)**: Inspelare med en konfigurerad `streamKey` dekrypterar automatiskt och matar ut spelbara `.mp4`-filer.
+* **Anpassad temporär nedladdningsmapp (`Default` / `Custom`)**: Välj en dedikerad katalog för tillfälliga `.pspart`-filer i *Inställningar → Spara* — perfekt för USB-enheter, NAS-resurser eller molnsynkroniserade mappar.
+* **Visualisering av övergripande framsteg**: Visar både den aktuella delens framsteg och den totala procentandelen för alla segment.
+* **Filnamns-IP-rengöring**: Avlägsnar automatiskt inspelarens IP-adresser från video- och snapshot-filnamn (t.ex. `4_Main_Entrance_2026-06-15.mp4`).
 
 ---
 
 ## 9. Avancerade inställningar och anpassning i fönstret Alternativ
 
-Alternativ- och konfigurationsfönstret (`SideBar`) består av sex dedikerade flikar:
+Alternativs sidofält är organiserat i tydliga huvudflikar och underflikar (*Viewport Details* och *Layout & Grid Tools* öppnas kontextuellt via högerklick eller hamburgermenyn):
 
-### 1. Viewport-detaljer (monitorikon)
-Visar avancerade parametrar för den för närvarande valda rutnätsrutan. Tillåter dig att:
-* Ange en anpassad **Primär ström-URL** (RTSP/ONVIF) och en **Sekundär Backup-URL** för manuella konfigurationer.
-* Växla att stänga av/avaktivera ljudkanalen för det valda kameraflödet.
-* Mata in avancerade avkodare åsidosätter i textrutan **FFmpeg Options Override**.
-> [!TIPS]
-> För den snabbaste strömanslutningen och maximal stabilitet över RTSP är de rekommenderade parametrarna:
-> ```ini
-> -analyzeduration 0 -probesize 500000 -fflags nobuffer -flags low_delay -rtsp_transport tcp
-> ```
+### 1. Inspelare (serverikon)
+Fullständig Hikvision NVR/DVR-anslutningshanterare inklusive SDK/HTTP/RTSP-portar, Stream Key, PTZ-växling, layoutåterställning och kamerahantering med inaktiv kanalväxling (se avsnitt 3).
 
-### 2. Layout- och rutnätsverktyg (skjutreglageikon)
-Avancerade anpassningsalternativ för skärmrutnät:
-* Snabbväxling för helskärmsläge.
-* **Asymmetrisk cellsammanfogning (sammanfoga markerade celler)**: En mycket avancerad layoutredigerare. Håll ned **Ctrl** eller **Skift** och klicka för att välja flera intilliggande brickor på rutnätet, eller använd ditt tangentbord genom att hålla ned **Skift** och navigera med **piltangenterna**, klicka sedan på "Sammanfoga markerade celler" för att slå ihop dem till en enda större visningsport. Detta gör att du kan skapa helt anpassade asymmetriska rutmönster (t.ex. en stor kamerapanel med mindre flöden som omger den).
+### 2. Förinställningar/vyer (stjärnikon)
+Skapa sparade rutnätslayouter, ändra ordning via **dra-och-släpp**, växla översta fältets synlighet, välj en **märkesfärg** och åsidosätt **Videoavkodning (`Default` / `GPU` / `CPU`)** per layout.
 
-### 3. Inspelare (serverikon)
-Fullständig konfigurationshanterare för anslutningar till Hikvision NVR/DVR-enheter (beskrivs i detalj i avsnitt 3).
+#### 2a. Layoutgrupper (under Förinställningar)
+Redaktör med två kolumner med förhandsgranskning av den övre raden i realtid: hopfällbara inramade grupper, **Komprimerade som standard** / standardinställningar för stift, **Ladbrytning** (`↵`) avgränsare, *Dold/endast grupp/på fält* växlar och dra-och-släpp-ordning (se avsnitt 5).
 
-### 4. Förinställningar (stjärnikon)
-Hantera dina sparade rutnätslayouter och kameratilldelningar. Tillåter att skapa tomma rutnätsmallar, ändra deras ordning, växla deras översta fältets synlighet (via "Synlig"-omkopplaren) eller aktivera dem i det aktuella fönstret.
+### 3. Inställningar (kugghjulsikon)
+* **Allmänt**:
+  * **Tillåt att flera applikationsinstanser körs** (läge för en instans som standard).
+  * **Extra fönstergräns** (`0–3`).
+  * **Kom ihåg fönsterpositioner, bildskärmar och öppna fönster efter omstart** (`rememberWindowPlacement`).
+  * **Kom ihåg laddad vy i extrafönster efter omstart** (`rememberAuxiliaryLayouts`).
+  * **Återställ fönsterpositioner till standard** — flyttar huvudfönstret och alla öppna extrafönster tillbaka till den primära monitorn utan att avbryta liveströmmar.
+  * **Generera fullständiga diagnostiska loggar** (`kvision_diagnostic.log`) – även växlande live utan omstart från WebUI.
+  * **Sök automatiskt efter uppdateringar** (var 12:e timme), **Stäng av pulserande uppdateringsglöd** och **Anpassad uppdateringskanal** (`updateChannel`).
+* **Kamerastation**:
+  * **Förhindra datorns viloläge när KVision är öppet** (aktiverat som standard).
+  * **Förhindra skärmtomning och skärmsläckare medan KVision är öppen** (aktiverat som standard; på Linux, återhämtar automatiskt D-Bus-hämmare om skrivbordstjänsterna startar sent eller omstartar).
+  * **Starta KVision helskärm när jag loggar in** (Linux XDG autostart utanför Flatpak; Windows `HKCU\...\Run` registernyckel; inaktiverad som standard).
+* **Ljud**:
+  * **Inaktivera ljudet helt**.
+  * **Att maximera kameran till helskärm slår inte på ljudet**.
+* **NVR-statusövervakning (`NvrMonitoring`)**:
+  * Individuella växlar för offline-/inloggningsfel, CPU-överbelastning (>85 %), hårdvarufel i brännaren, hårddiskfel, oformaterade enheter och fulla enheter utan loopöverskrivning.
+* **Uppspelning**:
+  * Standardförskjutning för tillbakaspolning (`playbackOffsetSeconds`), standardtidslinjespann (`playbackTimelineHours`) och **Pausa livevisning på stora rutnät när arkivet är öppet** (`pauseLargeGridsOnArchive` + tröskel).
+* **Spara**:
+  * Standardsökväg för ögonblicksbilder, standardsökväg för inspelningar och **Tillfällig nedladdningsmapp (`Default` / `Custom`)** för `.pspart`-filer.
+* **System Media Configuration (FFmpeg)**:
+  * Globala standardalternativ för FFmpeg för nya kameror (rekommenderas: `-analyzeduration 100000 -probesize 500000 -fflags nobuffer -flags low_delay`) och knappen **Uppdatera alla kameror**.
+  * > [!TIPS]
+  * > På äldre konfigurationer, ändra `-analyzeduration 0` till `-analyzeduration 100000` (0.1s) så att kameror utan ljudspår inte stannar under FFmpegs 5-sekunders timeout.
+  * `-fflags nobuffer` sänker latensen men kan stamma på instabila länkar; `-flags low_delay` snabbar upp renderingen men kan smeta ut B-frame-strömmar under snabb rörelse.
+  * Markera **"Ignorera globala FFmpeg-inställningar"** i en individuell dialogruta för visningsportinställningar för att utesluta den brickan från massuppdateringar.
+* **Språk**: Systemstandard plus **22 ytterligare språk** (totalt 23 språk).
 
-### 4a. Layoutgrupper (gruppikon)
-Dedikerad arbetsyta nedan **Förinställningar** för att gruppera anpassade layouter, NVR-vyer och NVR-rutnät i hopfällbara inramade dockningsrutor på det översta fältet, ändra ordning på förinställningar och grupper via dra-och-släpp, konfigurera **Komprimerad som standard** / Fäst standardvärden, infoga **radbrytning** avgränsare (`↵`) steg för steg i avsnitt 5).
+#### 3a. Användargränssnitt (under Inställningar)
+* **Kontextmenyinställningar (9 växlar)**: Aktivera högerklicksmeny, Tillåt byte av visningsportar, Aktivera *Ta bort kamera*, Aktivera *Byt namn*, Tillåt ändring av visningsportinställningar, Aktivera *Strömval*, Tillåt ändring av visningsportens bildförhållande (*Videopassning*), Aktivera sammanfogning och dela visningsportar*, och Aktivera *Lägg till kamera*.
+* **Video Fit**: Globalt läge `Stretch` / `Fit` / `Fill` och knappen **Återställ visningsportar**.
+* **Viewport Overlays**: Kanalstatus (överst till vänster), kamerainformation (nederst till vänster), **avkodningsdetaljer i märket**, kontrollikoner endast vid hovring, informationsfält endast vid hovring, **viewport-märkets teckensnittsstorlek (`viewportBadgeFontSize`)** och **handlings- och volymfältets bakgrundstransparens (`0%–100%`)**.
+* **Översta fältet och fönsterbeteende**: Visa översta fältet som standard, **sväva triggerhöjd (px)**, **dölj fördröjning (ms)**, **Översta fältets bakgrundsgenomskinlighet (`0%–100%`)**, dölj muspekaren i helskärm och **inaktivera visningsportens zoomanimering**.
 
-### 5. Inställningar (kugghjulsikon)
-Tillåter justering av globala appinställningar:
-* **Tillåt körning av flera instanser**: Om du markerar den här rutan kan du starta flera parallella kopior av KVision-processen (som standard begränsar den körningar till en enda aktiv instans).
-* **Inställningar för automatisk komprimering**: Anpassar skjutanimeringstid för den översta raden och statistikpanelen.
-* **Övre fältets bakgrundsgenomskinlighet**: Justerar bakgrundsopaciteten för den översta fältet (`0%` = solid ogenomskinlig mörk yta, `100%` = helt transparent bakgrund), synkroniserad live över fönster.
-* **Tillåt byte av visningsportar**: Kryssrutan *"Tillåt byta visningsportplatser"* låter dig omorganisera kamerapositioner på rutnätet i farten (högerklicka på källrutan -> Välj "Byt vyportar" -> Vänsterklicka på målbrickan).
-* **Högerklicksbehörigheter**: Växlar till att låsa/låsa upp interaktiva kontroller i högerklickskontextmenyn (Aktivera snabbmeny, Tillåt byte av visningsportar, Aktivera alternativet "Ta bort kamera", Tillåt att ändra visningsportinställningar, Aktivera val av strömmen Huvud/Subkvalitet).
-* **Automatisk avstängning**: Slår automatiskt på ljudströmmen för den aktiva visningsporten när du går in i helskärmsläge.
-* **Dölj markör i helskärmsläge**: Kryssrutan *"Dölj markör i helskärmsläge"* döljer automatiskt muspekaren efter en kort inaktivitetsperiod under helskärmsvisning för att säkerställa en fri vy.
-* **Språkval**: Byter omedelbart gränssnittsöversättning (Systemstandard, polska, engelska).
-* **Användargränssnittsinställningar**: Dölj/visa statusetiketter för visningsport eller kontrollmärken (som att automatiskt dölja kontrollöverläggen i det nedre högra hörnet av brickor om de inte svävar).
-* **Standardalternativ för FFmpeg och massuppdatering**: Gör det möjligt att konfigurera globala FFmpeg-alternativ som tillämpas på nya visningsportar (rekommenderas: `-analyzeduration 100000 -probesize 500000 -fflags nobuffer -flags low_delay`).
-  * > **[REKOMMENDATION]** Om du migrerar från en äldre version av KVision (före v2.4.5), rekommenderas det starkt att ändra `-analyzeduration 0` till `-analyzeduration 100000` i de globala inställningarna och klicka på "Uppdatera alla kameror". Att ställa in `0` på strömmar utan ljudspår orsakar förseningar i bytet eftersom FFmpeg blockerar för en hårdkodad 5-sekunders timeout i väntan på ljudpaket. Att ställa in ett mycket lågt värde (t.ex. 100 000 mikrosekunder = 0,1s) löser detta problem fullständigt samtidigt som omedelbar växling bibehålls.
-  * **Knappen Uppdatera alla kameror**: Knappen *„Zaktualizuj wszystkie kamery”* tillämpar dessa globala alternativ på alla konfigurerade visningsportar.
-  * **Flaggor med låg latens (`nobuffer`, `low_delay`)**:
-    * `-fflags nobuffer` inaktiverar intern demuxer-paketbuffring för att eliminera strömningsfördröjning över tid, men kan orsaka stamning om din nätverksanslutning till kameran är instabil.
-    * `-flags low_delay` säger åt avkodaren att mata ut ramar omedelbart, men kan orsaka korta artefakter/smeta i strömmar som använder B-ramar under snabba rörelser.
-  * **Åsidosätt kryssrutan**: Du kan utesluta specifika vyportar från globala uppdateringar eller dynamiska standardinställningar genom att markera **"Nie uwzględniaj zmian w globalnych ustawieniach FFMpeg"** i den individuella dialogrutan för visningsportinställningar. Användbar för att felsöka kameror som stammar.
+#### 3b. Avkodning och kvalitet (under Inställningar)
+Hårdvaruacceleration är **strikt opt-in** — KVision har som standard CPU-avkodning:
+* **Videoavkodning (GPU/CPU)**:
+  * Globalt läge: `CPU` (standard) eller `Auto (GPU)`.
+  * Kameratröskel för automatisk layout (`maxGpuStreams`) och delad samtidig **GPU-kortplatsgräns (`1–64`, `maxGpuSlots`)** över alla fönster (liveändringar balanserar om smidigt efter 300 ms).
+  * **Helskärmsprioritet** och automatiskt **VRAM/RAM-säkerhetsskydd** (NVML, Linux DRM sysfs, Windows DXGI) med en 30-sekunders drivrutinsbrytare och `VRAM limit` statusindikator.
+  * **Tillåt GPU-avkodning i extrafönster** och **Visa avkodningsdetaljer i viewport-märket**.
+  * Per-layout åsidosätter (*Standard / GPU / CPU*).
+* **Prestandaprofil (svag hårdvara)** (oberoende av CPU/GPU-avkodning):
+  * **Normal (Full)**: Inbyggd upplösning, jämn skalning, obegränsad FPS (standard).
+  * **Eco (Smooth)**: Konfigurerbart rutnät FPS-lock (`5 / 8 / 10 / 12 / 15`), B-frame-hoppning, smart nedskalning av strömmar bredare än `960 px` till `640 px` (lämnar vanliga delströmmar orörda) och inaktiverad rutnätsutjämning.
+  * **Ultra-Eco (Keyframes)**: Nyckelrutor endast på rutnät med fler än 4 kameror.
+  * Fullständig kvalitet och FPS återställs automatiskt i helskärm, 1:1-läge och snabb uppspelning.
+* **Pausa videoavkodning och rendering när fönstret är minimerat**: Pausa per fönster över Windows, X11 och Wayland/KWin samtidigt som RTSP-anslutningarna hålls vid liv.
+* **Global Camera Stream**: Växla alla *Auto* kameror globalt mellan `Auto`, `Main stream` och `Sub-stream` (manuellt fästa kameror behåller sitt val).
 
+#### 3c. Fjärrkontroll — LAN WebUI (under Inställningar)
+Inbyggd kontrollpanel för lokalt nätverk (**inaktiverad som standard**):
+* **Protokoll och säkerhet**: Standardinställningen är **HTTPS (TLS 1.2+)** med ett automatiskt genererat självsignerat certifikat (eller anpassat `.crt`/`.key`), HTTP Digest-autentisering, konfigurerbart arbetsstationsnamn och port (standard `8787`).
+* **WebUI-funktioner**:
+  * Kontroller per fönster för huvud- och varje extra fönster (layout-omkopplare, helskärm, öppna/stäng extra fönster, 3-sekunders **Identifiera monitorer**-överlägg, växlar för placering/visningsbeständighet, återställ fönsterpositioner).
+  * **Live Grid Preview**: Stöder upp till `9×9` (81 kameror), ögonblicksbilder på begäran som bevarar bildförhållande och `Video fit`, och en **Dölj märken**-växling.
+  * Fjärrstyrd GPU/CPU, platsgränser, prestandaprofil, märkesstorlek, överlagring och kontextmenykontroller.
+  * Dual-line statistikdiagram i realtid (CPU/GPU/VRAM/RAM/nätverk).
+  * **NVR-statusmodal** (felinformation, tystnad per inspelningsenhet, *Kontrollera nu*).
+  * **Backup Manager (`ConfigBackup`) & Export/Import**: Upptäcker `backups/` och `KVision.conf.bak`, skapar nya säkerhetskopior (`0600`), stöder lokal återställning och import på värdsidan med en **obligatorisk säkerhetskopiering** och **dubbel bekräftelse**. Nedladdningar kräver **HTTPS** och erbjuder **inga lösenord** (redigering av WebUI-lösenord/hashar, NVR-lösenord, `streamKey` och RTSP URL-uppgifter) eller **full** (efter en säkerhetsvarning).
+  * Live **Diagnostisk loggning växla** och loggnedladdning, skrivskyddad **Revisionsloggvisare**, uppdateringskontroll och fjärromstart.
+* **IP-åtkomstkontroll (endast skrivbord/CLI, Default-Deny)**: Tillåter privata LAN-nätverk (RFC 1918) och lokal värd som standard. Stöder individuella IP-adresser, CIDR-undernät och IPv4-intervall (blockeringslistan åsidosätter alltid godkännandelistan), en live-IP-testare, offentliga/wildcard-varningar och nyligen blockerade IP-adresser med ett klick *+ Tillåt*.
+* **30-dagars granskningslogg (`remote_audit.jsonl`)**: Beständig logg över inloggningar, lockouter, blockerade IP-adresser, serverhändelser och WebUI-åtgärder med kategorifiltrering (*Alla / Inloggningar / Åtgärder / Blockerade*) och sökning. Retention (standard `30` dagar, intervall `1–3650`) är avsiktligt redigerbar endast via `KVision.conf` eller CLI.
 
-### 6. Ändringslogg (klocka/dokumentikon)
-Presenterar en interaktiv tidslinje som visar hela utgivningshistoriken, uppdateringar, buggfixar och funktionstillägg för KVision, vilket säkerställer att du har direkt tillgång till programuppdateringsdetaljer.
+### 4. Importera/exportera (ikon för säkerhetskopiering)
+Överför fullständiga konfigurationer (`KVision.conf` / `KVision.ini`) mellan Linux och Windows med automatisk sanering av sökvägar, rensning av inkompatibel mapp/TLS-certifikatsökväg, en säkerhetskopia före import och information om aktiv konfigurationsfilssökväg.
+
+### 5. Ändringslogg (dokument/klockikon)
+Interaktiv utgivningshistorik för KVision-versioner, nya funktioner och buggfixar.
+
+### 6. Om (infoikon)
+Versionsinformation, författarkrediter, original `cctv-viewer` kredit, GitHub/supportlänkar och länkar till användbara arkivskript under `tools/`.
 
 ---
 
 ## 10. Kortkommandon och muskontroller
 
 ### Kortkommandon:
-| Tangent / Genväg | Åtgärd |
+| Tangent / Genväg | Handling |
 |---|---|
 | **F** / **F11** | Växla helskärmsläge. |
-| **M** | Stänga av / slå på ljudet (fungerar för den aktiva kameran med ljud). |
-| **Utrymme** | Spela upp / Pausa uppspelning i fönstret Playback Archive. |
-| **Alt + 1** till **Alt + 9** | Snabbväxling till en förinställning/layout vid index 1 till 9. |
-| **Alt + vänsterpil** | Snabbväxling till föregående förinställning/layout i samlingen. |
-| **Alt + högerpil** | Snabbväxling till nästa förinställning/layout i samlingen. |
-| **Piltangenter (Upp/Ner/Vänster/Höger)** | Navigera och flytta det aktiva fokuset/valet mellan kamerans visningsportar. |
-| **Skift + piltangenter** | Välj flera intilliggande kameravyportar samtidigt (används för cellsammanfogning, etc.). |
-| **Ctrl + N** | Öppna ett nytt, oberoende extra fönster. |
-| **+** / **-** | Zooma in / Zooma ut (PTZ-kompatibla Hikvision-kameror). |
-| **Piltangenter** (helskärm / 1x1 layout) | Panorera/luta PTZ-kompatibla Hikvision-kameror medan de hålls; släpp för att stoppa. |
-| **Skift** (dra markeringsram) | Tvinga markeringsvalet att låsa i ett bildförhållande på 16:9 under interaktiv zoom. |
-| **Esc** | Avsluta helskärmsläge / avbryt aktivt val av visningsport. |
+| **M** | Stänga av / slå på ljudet (aktiv kamera med ljud). |
+| **Utrymme** | Spela upp/pausa i fönstret Playback Archive. |
+| **Alt + 1** till **Alt + 9** | Växla till förinställnings-/layoutindex 1 till 9. |
+| **Alt + vänsterpil** | Växla till föregående förinställning/layout. |
+| **Alt + högerpil** | Växla till nästa förinställning/layout. |
+| **Piltangenter (upp/ner/vänster/höger)** | Navigera aktivt val mellan kamerans visningsportar. |
+| **Skift + piltangenter** | Välj flera intilliggande visningsportar (t.ex. för cellsammanfogning). |
+| **Ctrl + F** / **Ctrl + S** | Öppna / växla kamerasökning. |
+| **Ctrl + N** | Öppna ett nytt extrafönster. |
+| **Ctrl + Q** | Avsluta KVision (med bekräftelseprompt). |
+| **F2** | Redigera anpassad rutnätsuppdelning i *Layout & Grid Tools*. |
+| **+** / **-** | Optisk zoom in/ut (PTZ-kompatibla Hikvision-kameror). |
+| **Piltangenter** (helskärm / 1x1 / PTZ-platta öppen) | Panorera/luta PTZ-kompatibla Hikvision-kameror medan de hålls; släpp för att stoppa. |
+| **Skift** (dra markeringsram) | Lås bildförhållandet 16:9 under interaktiv zoom. |
+| **Esc** | Stäng helskärm/stäng aktiva dialogrutor, stäng PTZ-knappen, *Alternativ/Inställningar*, *Inspelningskameror* eller *Layout- och rutnätsverktyg*. |
 
 ### Musinteraktion:
 * **Vänster musknapp**:
-  * **Dubbelklicka** på en kameravy i rutnätet maximerar den till helskärm. Ytterligare ett dubbelklick återställer rutnätsvyn.
-  * Dra tidslinjen i uppspelningsfönstret för att navigera.
-* **Mellan musknapp (klicka och dra rullningshjul)**:
-  * Dra för att panorera och flytta den digitalt zoomade/förstorade bilden runt synfältets synfält (fungerar i Live, Arkiv och Mini-spelare).
+  * **Dubbelklicka** på en kameraruta för att maximera den till helskärm; dubbelklicka igen för att återställa rutnätet.
+  * Dra tidslinjen i Playback Archive för smidig navigering.
+* **Mellan musknapp (klicka och dra på hjulet)**:
+  * Panorera digitalt zoomad video (Live, Arkiv och Mini-spelare).
 * **Höger musknapp (sammanhangsmeny)**:
-  * Öppnar en snabbinställningsmeny för den valda visningsporten (gör det möjligt att ta bort kameran från rutnätet, växla mellan huvud-/underströmmar eller komma åt individuella visningsparametrar).
-* **Rullhjul för mus**:
-  * Justerar skalan (Zoom) för tidslinjen i uppspelningsarkivspelaren.
+  * Öppnar snabba åtgärder för den klickade brickan (ta bort, byt namn på, lägg till kamera, val av huvud/underström, bildförhållande, sammanfoga/delning, visningsportinställningar).
+* **Scrollhjul för mus**:
+  * Zooma tidslinjen i Playback Archive.
 
 ---
 
 ## 11. Ta ögonblicksbilder och sökvägskonfiguration
 
-Applikationen låter dig snabbt ta högkvalitativa ögonblicksbilder från valfri kameravy i både Live View och Playback Archive-läge.
+Fånga högkvalitativa ögonblicksbilder från valfri visningsport i Live View eller Playback Archive.
 
 ### Ta ögonblicksbilder:
-1. En kameraikonöverlagringsknapp finns i det nedre högra hörnet av varje visningsport (detaljerad information i avsnitt 4).
-2. Genom att klicka på kameraikonen fångar ramen och sparar den som en JPEG-bild (kvalitet 98 - praktiskt taget förlustfri).
-3. En lyckad tagning bekräftas av att kameraikonen blinkar orange (`#ff7a00`) i exakt 1 sekund.
-4. **Full upplösning**: I läget Playback Archive sparas ögonblicksbilder med strömmens fullständiga källupplösning direkt från avkodarens rambuffert, oavsett den aktiva visningsportens storlek på skärmen eller skärmskalning.
+1. Klicka på kameraikonen i det nedre högra hörnet av valfri visningsport.
+2. Ramen sparas som en JPEG (kvalitet 98 — praktiskt taget förlustfri).
+3. Kameraikonen blinkar orange (`#ff7a00`) i 1 sekund för att bekräfta.
+4. **Fullupplösning**: Arkivögonblicksbilder fångas med strömmens fullständiga inbyggda avkodarupplösning oavsett brickstorlek eller skärmskalning.
 
 ### Spara sökvägskonfigurationer:
-1. Gå till fliken **Inställningar** (kugghjulsikonen i alternativfönstret).
-2. Under avsnittet **Spara** ("Zapis") kan du konfigurera standardsökvägarna:
-   * **Standardsökväg för ögonblicksbilder**: Mapp där ögonblicksbilder kommer att sparas (standard är `~/Obrazy/CCTV`).
-   * **Standardinspelningssökväg**: Mapp där nedladdade MP4-videor kommer att sparas (standard är `~/Wideo/CCTV`).
-3. Om du klickar på webbläsarknappen `...` öppnas ditt operativsystems ursprungliga mappväljare (Breeze i KDE).
-4. **Webbläsarknappbeteende**: Katalogväljaren öppnas exakt vid den sökväg som anges i textfältet (om den finns). Om fältet är tomt, ogiltigt eller pekar på en mapp som du inte har tillgång till, faller dialogrutan tillbaka och öppnas i din hemkatalog (`~/`).
+1. Gå till **Inställningar** (kugghjulsikon).
+2. Konfigurera under **Spara**:
+   * **Standardsökväg för ögonblicksbilder**: Mapp för ögonblicksbilder (standard till mappen OS Pictures, t.ex. `Pictures/CCTV`).
+   * **Standardinspelningssökväg**: Mapp för nedladdade MP4-klipp (standard till OS Videos-mappen, t.ex. `Videos/CCTV`).
+   * **Tillfällig nedladdningsmapp (`Default` / `Custom`)**: Mapp för temporära `.pspart`-filer skapade under MP4-exporter.
+3. Genom att klicka på `...` öppnas den inbyggda OS-mappväljaren.
+4. **Webbläsarknappbeteende**: Öppnas vid den konfigurerade sökvägen om den finns; annars faller tillbaka till din hemkatalog.
 
 ### Användargränssnittsinställningar (UI):
-1. Gå till fliken **Inställningar** (kugghjulsikonen i alternativfönstret) eller öppna fönstret **Alternativ** ("Opcje").
-2. I avsnittet **Användargränssnittsinställningar** kan du anpassa synligheten för element överlagrade på kamerakafelki/viewports:
-   * **Visa kanalstatus i det övre vänstra hörnet av visningsporten** (standard aktiverat) — Visar information om strömladdning, uppspelning och anslutningsstatus.
-   * **Visa kamerainformation i det nedre vänstra hörnet av visningsporten** (standard aktiverad) — Visar kameranamnet som hämtats från Hikvision-inspelaren.
-   * **Visa kontrollikoner i det nedre högra hörnet av visningsporten endast när du håller muspekaren** (standard aktiverad) — Döljer automatiskt kontrollknappspanelen (ögonblicksbild, arkiv, 1:1 pixel-till-pixel, regionzoom) när muspekaren är utanför den specifika kameravisningsporten. Ikonerna visas direkt så fort du flyttar musen över visningsporten (inget klick krävs) och försvinner när du lämnar, vilket maximerar synligheten för dina kameraströmmar.
-   * **Visa informationsfält endast när du svävar** (standard inaktiverat) — Analogt alternativ som döljer statusen längst upp till vänster och namnet längst ner till vänster i visningsportarna, och visar en helt ren kameraström om inte markören flyttas över den specifika kamerarutan.
+1. Gå till **Inställningar → Användargränssnitt**.
+2. Anpassa kakelöverlägg och läsbarhet:
+   * **Visa kanalstatus i det övre vänstra hörnet** (standard aktiverad).
+   * **Visa kamerainformation i det nedre vänstra hörnet** (standard aktiverat).
+   * **Visa avkodningsdetaljer i viewport-märket** (standardinaktiverad) — visar GPU/CPU-drivrutin och uppskattat VRAM.
+   * **Visa kontrollikoner endast när du svävar** (standard aktiverad).
+   * **Visa informationsfält endast när du håller muspekaren** (standard inaktiverad).
+   * **Viewport-märkets teckensnittsstorlek** och **Action- och volymfältets bakgrundstransparens** (`0%–100%`).
+
+---
+
+## 12. Huvudlös CLI-fjärrkontroll och versionsinspektion (SSH / konsol)
+
+KVision inkluderar ett huvudlöst konsolläge som körs **utan en skrivbordsskärmsserver (`DISPLAY` / Wayland)**, vilket gör den idealisk för att hantera en kameraarbetsstation över SSH. Den kommunicerar med den pågående skrivbordsinstansen via en användarspecifik lokal IPC-socket (`kvision-ctl-<hash>`) — på Linux är `libPlayCtrl.so` lazy-loaded så stdout och `--json`-utgången innehåller inget `XOpenDisplay`-brus.
+
+### Grundläggande kommandon
+```bash
+# Check binary version and the running KVision instance version (PID, uptime)
+kvision version
+kvision version --running          # prints only the running version (exit 1 if stopped)
+kvision version --running --json
+
+# Show running instance status, station name, config file, and active WebUI URLs
+kvision status
+kvision status --json
+
+# Inspect WebUI Remote Control status (live or saved KVision.conf if stopped)
+kvision remote status
+kvision remote status --json
+
+# Interactive setup wizard in the terminal (hidden password prompt)
+kvision remote setup
+
+# Enable and configure WebUI in one command (recommended: --password-stdin)
+printf 'StrongPass123\n' | kvision remote enable --user admin --port 8787 --https --station-name "Gate" --password-stdin
+
+# Update IP access rules or regenerate the self-signed TLS certificate on the fly
+kvision remote config --allow-private true --allow-ip "10.0.0.0/24" --block-ip "192.168.1.99"
+kvision remote config --regen-cert
+
+# Disable WebUI immediately (version/status/remote CLI remains available)
+kvision remote disable
+```
+
+### Vanliga alternativ
+
+* `-c, --config <path>` — rikta in en anpassad `KVision.conf` / `KVision.ini`-fil.
+* `--demo` — rikta in sig på en isolerad `--demo`-lägesinstans.
+* `--json` — matar ut maskinläsbar JSON (fungerar rent med `jq`).
+* `--require-running` — avsluta med ett fel om ingen matchande KVision-instans körs.
+* `-u, --user <name>` — HTTP Digest användarnamn.
+* `--password-prompt` / `--password-stdin` — ange lösenordet säkert utan att lämna det i skalhistoriken eller `ps` (minst 8 tecken).
+* `-p, --port <1024-65535>` — WebUI-lyssningsport (standard `8787`).
+* `--https` / `--http` — tjäna över TLS 1.2+ (standard) eller vanlig HTTP.
+* `--cert <path>` / `--key <path>` / `--regen-cert` — använd anpassade PEM-certifikat/nyckelfiler eller generera det automatiskt självsignerade certifikatet.
+* `--station-name <name>` — anpassat arbetsstationsnamn som visas i WebUI-huvudet.
+* `--allow-private <true|false>` / `--allow-loopback <true|false>` — växla mellan RFC 1918 LAN och lokal värdåtkomst.
+* `--allow-ip <rules>` / `--block-ip <rules>` — IP/CIDR/IPv4-intervallets godkännandelista och blockeringslista (blockeringslistan åsidosätter alltid godkännandelistan).
+* `--audit-retention <days>` — lagringsperiod för revisionslogg (`1–3650` dagar).
+
+### Offline reserv- och säkerhetsanteckningar
+
+* **När KVision inte körs**, validerar `kvision remote enable|config|disable` alla ingångar och sparar dem offline till `KVision.conf` (inklusive Digest `passwordHash`) så att de tillämpas automatiskt vid nästa uppstart. Skicka `--require-running` i automatiseringsskript för att kräva en live-instans.
+* **När KVision körs** gäller uppdateringar omedelbart och synkroniseras live till *Inställningar → Fjärrkontroll* om fönstret Inställningar är öppet.
+* **Användarägande**: Den lokala IPC-socket är begränsad till samma OS-användare som kör KVision på skrivbordet. Om du ansluter via SSH som `root`, kör `sudo -u <desktop-user> kvision remote ...`.
+* Fungerar identiskt med paketerade binärfiler och `.AppImage`-filer (använd hela sökvägen till `.AppImage` om den inte finns i `$PATH`).

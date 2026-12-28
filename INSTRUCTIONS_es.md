@@ -3,9 +3,9 @@
 <a href="https://buymeacoffee.com/arkanis" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="42" style="height: 42px !important; width: auto !important;"></a>
 
 > [!TIP]
-> **Apoya el proyecto:** Si encuentras útil KVision y te gusta el software, ¡puedes apoyar su desarrollo [invitándome a un café](https://buymeacoffee.com/arkanis)! ☕
+> **Soporte KVision:** Si encuentra útil este software y disfruta usándolo, puede apoyar su desarrollo [invitándome un café](https://buymeacoffee.com/arkanis). ☕
 
-> [!NOTA]
+> [!NOTE]
 > Este manual de instrucciones ha sido traducido y formateado automáticamente con la ayuda de Inteligencia Artificial (IA).
 
 **KVision** es una aplicación de escritorio avanzada de clase VMS (Sistema de gestión de video) diseñada para la visualización simultánea de transmisiones de video en vivo (RTSP/ONVIF) y la integración con grabadoras NVR/DVR de Hikvision (tanto en modo en vivo como en modo de archivo de reproducción).
@@ -26,114 +26,150 @@ El programa ha sido optimizado para brindar estabilidad, funcionamiento fluido (
 9. [Configuración avanzada y personalización en la ventana de opciones](#9-advanced-settings-and-customization-in-options-window)
 10. [Atajos de teclado y controles del mouse](#10-keyboard-shortcuts-and-mouse-controls)
 11. [Tomar instantáneas y configurar la ruta](#11-taking-snapshots-and-path-configuration)
+12. [Control remoto CLI sin cabeza e inspección de versión (SSH/consola)](#12-headless-cli-remote-control--version-inspection-ssh--console)
 
 ---
 
 ## 1. Descripción de las acciones de los botones
 
-Esta sección describe el significado de todos los iconos gráficos y botones utilizados en la aplicación.
+Esta sección describe el significado de todos los iconos y botones utilizados en la aplicación.
 
 ### Barra de herramientas superior
-* {ICON:quit} **Cerrar ventana**: solicita confirmación y cierra la ventana o aplicación activa.
-* {ICON:pin} **Pin Bar**: bloquea la barra superior en un estado expandido o habilita el colapso automático.
-* {ICON:fullscreen} **Pantalla completa**: cambia la ventana activa al modo de pantalla completa.
-* {ICON:minimize} **Minimizar**: Minimiza la ventana de la aplicación a la barra de tareas del sistema.
-* {ICON:options} **Opciones**: Abre o cierra la ventana de opciones de configuración (configuraciones y grabadores).
-* {ICON:new_window} **Nueva ventana**: abre una ventana auxiliar nueva e independiente para las transmisiones de la cámara.
-* {ICON:archive} **Archivo**: abre la ventana de archivo de grabaciones de reproducción (línea de tiempo y calendario).
-* {ICON:instructions} **Instrucciones**: Abre este manual de usuario y la ventana de asistencia técnica.
-* {ICON:stats} **Estadísticas**: alterna el panel deslizante de estadísticas del sistema (CPU, RAM, GPU, Net).
-* {ICON:lock} **Bloqueo de cuadrícula**: deshabilita los ajustes de división de la cuadrícula para proteger su diseño activo.
-* {ICON:hamburger} **Más opciones**: abre la caja de herramientas deslizante para tamaños de división avanzados, proporciones y combinación de celdas.
+* {ICON:quit} **Cerrar ventana**: Solicita confirmación y sale de la aplicación limpiamente.
+* {ICON:pin} **Pin Bar**: bloquea la barra superior expandida o permite que se oculte automáticamente cuando el puntero se retira.
+* {ICON:fullscreen} **Pantalla completa**: alterna el modo de pantalla completa para la ventana activa.
+* {ICON:minimize} **Minimizar**: Minimiza la ventana a la barra de tareas del sistema.
+* {ICON:options} **Opciones**: Abre o cierra el panel lateral con grabadoras, diseños, configuraciones y herramientas.
+* {ICON:new_window} **Nueva ventana**: Abre una ventana auxiliar independiente para la visualización de cámaras en varios monitores.
+* {ICON:search} **Búsqueda de cámara (`Ctrl+F` / `Ctrl+S`)**: abre una búsqueda rápida de cámaras por nombre o IP en todas las grabadoras y diseños.
+* {ICON:nvr_status} **Estado de salud del NVR**: Indicador de monitoreo verde (OK) o rojo intermitente (error): haga clic para abrir `NvrStatusDialog`.
+* {ICON:archive} **Archivo**: Abre la ventana Archivo de reproducción.
+* {ICON:instructions} **Manual**: Abre esta ventana de manual de usuario.
+* {ICON:stats} **Estadísticas**: alterna el panel izquierdo de monitoreo del sistema (CPU, RAM, GPU, VRAM, Red).
+* {ICON:lock} **Bloquear cuadrícula**: evita la edición accidental o el cambio de tamaño de la cuadrícula de la cámara.
+* {ICON:hamburger} **Más opciones**: abre herramientas avanzadas de diseño y cuadrícula (relación de aspecto, decodificación, fusión de celdas asimétricas).
 
 ### Superposiciones de ventanas gráficas (cámaras)
-* {ICON:snapshot} **Instantánea**: captura una imagen de resolución completa sin pérdidas y la guarda como un archivo JPEG.
-* {ICON:play} **Archivo de cámara**: inicia la ventana de reproducción de la línea de tiempo para esta cámara (15 minutos hacia atrás).
-* {ICON:quick_play} **Reproducción rápida (minirreproductor)**: inicia una reproducción de archivo en la ventana gráfica de los últimos 30 minutos, lo que le permite revisar rápidamente imágenes recientes directamente en el mosaico de la cámara sin salir de la vista en vivo.
-* {ICON:grid_1x1} **Pruebe 1:1**: muestra la transmisión de video en su resolución nativa original sin estirarse.
-* {ICON:zoom_in} **Zoom interactivo**: alterna la ampliación al hacer clic y arrastrar para una región de marco seleccionada.
-* {ICON:zoom_out} **Restablecer zoom**: restablece la ampliación digital y restaura el campo de visión completo de la cámara.
-* {ICON:speaker_unmute} **Silenciar audio**: representa una transmisión de audio no silenciada; al hacer clic en él se silencia la transmisión.
-* {ICON:speaker_mute} **Activar audio**: representa una transmisión de audio silenciada; al hacer clic en él se reactiva la transmisión.
+* {ICON:snapshot} **Instantánea**: Captura un cuadro JPEG de resolución completa directamente desde el decodificador.
+* {ICON:play} **Archivo de cámara**: abre la reproducción de archivos para esa cámara con el desplazamiento de rebobinado configurado.
+* {ICON:quick_play} **Reproducción rápida (minirreproductor)**: reproduce los últimos 30 minutos directamente dentro del mosaico de la cámara sin salir de Live View ni abrir la ventana de archivo completa.
+* {ICON:grid_1x1} **Modo 1:1**: muestra el vídeo en su resolución nativa de píxeles sin estirarlo.
+* {ICON:zoom_in} **Acercar**: habilita el zoom de marquesina interactivo. Mantenga presionado `Shift` mientras arrastra para bloquear una proporción de 16:9. Mantenga presionado y arrastre el botón central del mouse para desplazarse por la vista ampliada.
+* {ICON:zoom_out} **Restablecer zoom**: sale del zoom digital y restaura el fotograma completo de la cámara.
+* {ICON:ptz} **Control PTZ**: Abre el D-pad de 8 direcciones en pantalla, el selector de velocidad (`1–7`), el zoom óptico (`+` / `−`), el controlador de arrastre y el botón de cierre (`×`) para cámaras Hikvision con capacidad PTZ.
+* {ICON:speaker_unmute} **Silenciar audio**: Indica audio activo; haga clic para silenciar.
+* {ICON:speaker_mute} **Activar audio**: Indica audio silenciado; haga clic para activar el sonido.
 
-### Controles de la ventana de reproducción
+### Ventana de archivo de reproducción
 
-**Controles de la barra superior:**
-* {ICON:close} **Cerrar**: cierra la ventana del reproductor de archivos de reproducción.
-* {ICON:pin} **Pin Bar**: bloquea la barra superior en un estado expandido o habilita el colapso automático.
-* {ICON:fullscreen} **Pantalla completa**: alterna la ventana de reproducción al modo de pantalla completa.
-* {ICON:sidebar} **Mostrar/Ocultar barra lateral**: alterna la visibilidad de la barra lateral izquierda que contiene cámaras y grabadoras.
-* {ICON:timeline_show} / {ICON:timeline_hide} **Mostrar/Ocultar línea de tiempo**: muestra u oculta el panel inferior que contiene la línea de tiempo y los controles de reproducción.
-* {ICON:video_folder} **Carpeta de vídeos**: abre la carpeta del sistema local que contiene los clips de vídeo descargados.
-* {ICON:photo_folder} **Carpeta de instantáneas**: abre la carpeta del sistema local que contiene las instantáneas capturadas.
-* botones de cuadrícula `1x1`, `1x2`, `2x1`, `2x2`: cambia el diseño de visualización de la cámara de la ventana de reproducción a 1, 2 (vertical/horizontal) o 4 vistas simultáneas.
+**Barra superior:**
+* {ICON:close} **Cerrar**: Cierra la ventana del Archivo de Reproducción.
+* {ICON:pin} **Pin Bar**: bloquea la barra superior expandida o permite ocultarla automáticamente.
+* {ICON:fullscreen} **Pantalla completa**: alterna el modo de pantalla completa.
+* {ICON:sidebar} **Mostrar/Ocultar barra lateral**: alterna la barra lateral de la lista de cámaras y grabadoras.
+* {ICON:timeline_show} / {ICON:timeline_hide} **Mostrar/Ocultar línea de tiempo**: alterna la línea de tiempo inferior y los controles de navegación.
+* {ICON:video_folder} **Carpeta de videos**: abre la carpeta del sistema que contiene los clips MP4 descargados.
+* {ICON:photo_folder} **Carpeta de instantáneas**: abre la carpeta del sistema que contiene las instantáneas guardadas.
+* Botones de cuadrícula `1x1`, `1x2`, `2x1`, `2x2`: cambian la reproducción simultánea entre 1, 2 (horizontal/vertical) o 4 cámaras.
 
-**Controles de la barra inferior y de la línea de tiempo:**
-* {ICON:prev_day} **Día anterior**: navega a las grabaciones del día calendario anterior.
-* {ICON:calendar_select} **Selector de fecha**: abre un cuadro de diálogo de calendario para seleccionar una fecha específica para la reproducción.
-* {ICON:next_day} **Día siguiente**: navega a las grabaciones del siguiente día calendario.
-* {ICON:today} **Hoy**: cambia instantáneamente el foco de reproducción al día calendario actual.
-* {ICON:refresh_recordings} **Actualizar grabaciones**: actualiza y vuelve a consultar los segmentos de grabación disponibles desde el dispositivo.
-* {ICON:zoom_1h} / {ICON:zoom_8h} / {ICON:zoom_24h} **Preajustes de zoom de línea de tiempo**: escala la ventana visible de la línea de tiempo (a 1 hora, 8 horas o 24 horas) para una navegación de alta precisión.
-* {ICON:timeline_center} **Centrar línea de tiempo**: centra la vista de la línea de tiempo con precisión alrededor de la marca de tiempo de reproducción actual.
-* {ICON:speed_1x} / {ICON:speed_2x} / {ICON:speed_4x} **Velocidad de reproducción**: ajusta el multiplicador de reproducción de video (velocidad estándar 1x, reproducción acelerada 2x o reproducción rápida 4x).
-* {ICON:download} **Descargar**: abre la herramienta de descarga para exportar un segmento de video definido desde el dispositivo.
-* {ICON:jump_back_60} / {ICON:jump_back_45} / {ICON:jump_back_15} **Saltar hacia atrás**: rebobina la marca de tiempo de reproducción 60, 45 o 15 segundos.
-* {ICON:play} / {ICON:pause} **Reproducir/Pausar**: inicia o pausa la reproducción de la secuencia de vídeo del archivo.
-* {ICON:jump_forward_15} / {ICON:jump_forward_45} / {ICON:jump_forward_60} **Saltar hacia adelante**: avanza la marca de tiempo de reproducción en 15, 45 o 60 segundos.
+**Barra inferior y línea de tiempo:**
+* {ICON:prev_day} **Día anterior**: salta a las grabaciones del día anterior.
+* {ICON:calendar_select} **Selector de fecha (Calendario)**: Abre un calendario interactivo para elegir una fecha.
+* {ICON:next_day} **Día siguiente**: salta a las grabaciones del día siguiente.
+* {ICON:today} **Hoy**: regresa directamente a las grabaciones de hoy.
+* {ICON:refresh_recordings} **Actualizar grabaciones**: borra el caché y vuelve a consultar la grabadora para detectar segmentos disponibles.
+* {ICON:zoom_1h} / {ICON:zoom_8h} / {ICON:zoom_24h} **Zoom de línea de tiempo**: establece el intervalo de línea de tiempo visible en 1 hora, 8 horas o 24 horas.
+* {ICON:timeline_center} **Centrar línea de tiempo**: centra la vista de la línea de tiempo en el cabezal de reproducción actual.
+* {ICON:speed_1x} / {ICON:speed_2x} / {ICON:speed_4x} **Velocidad de reproducción**: Cambia entre velocidad 1x, 2x y 4x.
+* {ICON:download} **Descargar**: abre la herramienta de exportación de grabaciones para guardar un clip en el disco.
+* {ICON:jump_back_60} / {ICON:jump_back_45} / {ICON:jump_back_15} **Retroceder**: retrocede 60, 45 o 15 segundos.
+* {ICON:play} / {ICON:pause} **Reproducir / Pausa**: Inicia o pausa la reproducción del archivo.
+* {ICON:jump_forward_15} / {ICON:jump_forward_45} / {ICON:jump_forward_60} **Saltar hacia adelante**: avanza 15, 45 o 60 segundos.
 
-**Otros íconos generales y de diagnóstico:**
-* {ICON:calendar} **Calendario**: Representa configuraciones de calendario/programación.
-* {ICON:clock} **Hora**: Representa indicadores de estado temporal o de reloj.
-* {ICON:zoom} **Zoom**: Representa configuraciones de escala o zoom digital.
-* {ICON:timeline_toggle} **Alternar línea de tiempo**: representa alternar o actualizar vistas cronológicas.
-* {ICON:trash} **Eliminar**: elimina de forma segura grabadoras o diseños configurados con confirmación.
-* {ICON:warning} **Advertencia**: Se muestra en cuadros de diálogo para acciones irreversibles o advertencias de eliminación.
+**Otros íconos de diagnóstico y control:**
+* {ICON:calendar} **Calendario**: Acciones relacionadas con el calendario.
+* {ICON:clock} **Hora**: Navegación horaria y selección de rango.
+* {ICON:zoom} **Escala**: Ampliación de vistas y líneas de tiempo.
+* {ICON:timeline_toggle} **Alternar línea de tiempo**: Visibilidad y actualización de la línea de tiempo.
+* {ICON:trash} **Eliminar**: Elimina de forma segura grabadoras o diseños configurados.
+* {ICON:warning} **Advertencia**: Avisos importantes del sistema y cuadros de diálogo de confirmación.
 
 ---
 
 ## 2. Instalación y lanzamiento
 
-### Instalación en Arch Linux (Pacman)
-Para instalar el programa desde el paquete binario preparado, vaya al directorio `packaging/arch/` y ejecute:
+Los paquetes prediseñados para todas las plataformas compatibles se publican en [GitHub Releases](https://github.com/Arkanista/KVision/releases).
+
+### Ventanas (x64)
+* **Instalador:** Descargue y ejecute `KVision-windows-x64-setup.exe`.
+* **Portátil:** Extraiga `KVision-windows-x64.zip` a cualquier carpeta y ejecute `kvision.exe`.
+
+### ArchLinux/CachyOS/Manjaro (Pacman)
+Para instalar desde el paquete prediseñado:
 ```bash
-sudo pacman -U kvision-2.8.5-1-x86_64.pkg.tar.zst
+sudo pacman -U kvision-<version>-1-x86_64.pkg.tar.zst
 ```
-El paquete instalará automáticamente el programa, el archivo de activación `.desktop` y las bibliotecas SDK de Hikvision requeridas en la ruta del sistema `/usr/lib/kvision`.
+Esto instala la aplicación, el iniciador `.desktop` y las bibliotecas SDK de Hikvision en `/usr/lib/kvision`.
 
-### Compilación manual (desde el código fuente)
-Si desea compilar el programa manualmente (por ejemplo, en otra distribución de Linux) en lugar de utilizar el paquete ya preparado:
+### Debian/Ubuntu (prediseñado `.deb`)
+```bash
+sudo apt install ./kvision_<version>_*_amd64.deb
+```
 
-1. Instale las dependencias de compilación y tiempo de ejecución necesarias utilizando su administrador de paquetes. Para Arch Linux/CachyOS:
+### Fedora/RHEL (`.rpm`)
+```bash
+sudo dnf install ./kvision-<version>.*.rpm
+```
+
+### Linux portátil (AppImage)
+Haga ejecutable y ejecútelo (las actualizaciones delta se admiten a través del archivo `.zsync` adjunto):
+```bash
+chmod +x KVision-<version>-x86_64.AppImage
+./KVision-<version>-x86_64.AppImage
+```
+
+### Paquete plano de Linux
+```bash
+flatpak install --user KVision-<version>-x86_64.flatpak
+flatpak run io.github.arkanista.KVision
+```
+
+### NixOS / Nix Flakes (`x86_64-linux`)
+```bash
+nix run github:Arkanista/KVision
+```
+
+### Construyendo desde la fuente (Linux)
+Si prefieres construir manualmente:
+
+1. Instale las dependencias de compilación y tiempo de ejecución. En Arch Linux/CachyOS:
    ```bash
    sudo pacman -S base-devel cmake qt5-declarative qt5-multimedia qt5-quickcontrols qt5-quickcontrols2 qt5-svg qt5-graphicaleffects qt5-tools ffmpeg git qt5-wayland
    ```
-2. Configure el proyecto usando CMake:
+2. Configurar con CMake:
    ```bash
    cmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
    ```
-3. Compile el código:
+3. Compilar:
    ```bash
    cmake --build build -j$(nproc)
    ```
-4. Instale la aplicación en el sistema:
+4. Instalar:
    ```bash
    sudo cmake --install build
    ```
 
+### Construyendo sobre Ubuntu/Debian (y derivados)
 
-### Instalación en Ubuntu / Debian (y derivados)
-
-#### Opción A: Instalador automático rápido (Recomendado)
-Puede compilar e instalar KVision con todas las dependencias en un solo paso utilizando el script de configuración proporcionado:
+#### Opción A: Script de instalación rápida (recomendado)
 ```bash
 git clone --recurse-submodules https://github.com/Arkanista/KVision.git
 cd KVision
 ./tools/install_ubuntu.sh
 ```
 
-#### Opción B: Instalación manual paso a paso
-1. Habilite el repositorio `universe` (requerido en Ubuntu 22.04 / 24.04 para paquetes multimedia Qt5) e instale las dependencias:
+#### Opción B: Construcción manual paso a paso
+1. Habilite el repositorio `universe` (requerido en Ubuntu 22.04/24.04 para paquetes multimedia Qt5) e instale las dependencias:
    ```bash
    sudo add-apt-repository -y universe
    sudo apt update
@@ -148,392 +184,467 @@ cd KVision
      qml-module-qtquick-shapes \
      qtwayland5
    ```
-2. Configure y compile el proyecto:
+2. Configurar y construir:
    ```bash
    cmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
    cmake --build build -j$(nproc)
    ```
-3. Instale en el sistema:
+3. Instalar:
    ```bash
    sudo cmake --install build
    ```
 
-### Lanzamiento
-El programa se puede iniciar desde el menú del sistema o escribiendo en la terminal:
+### Lanzamiento y banderas CLI útiles
+Inicie KVision desde el menú de su aplicación o ejecutando:
 ```bash
 kvision
 ```
 
-### 🔧 Solución de problemas: Transmisiones de video y configuración en Ubuntu
+Banderas de inicio comunes:
+* `--full-screen` — comienza inmediatamente en modo de pantalla completa (también utilizado por el inicio automático de inicio de sesión).
+* `-c, --config <path>` — utiliza un archivo de configuración personalizado `KVision.conf` / `KVision.ini`.
+* `--verbose`: imprime registros de diagnóstico detallados en la consola (`[PTZ]`, GPU, WebUI, etc.).
+* `--demo` — inicia el modo de demostración aislado con cámaras virtuales y simulación PTZ (no afecta su configuración real).
+* `--auxiliary` — bandera interna utilizada al generar ventanas auxiliares de múltiples monitores.
 
-#### Las cámaras se detectan, pero Live View muestra una pantalla negra o un signo de exclamación
-Si KVision se conecta a su NVR y recupera los nombres de las cámaras, pero las transmisiones de video no se reproducen:
+Los comandos CLI sin cabeza (`kvision version`, `kvision status`, `kvision remote ...`) que se ejecutan sin un servidor de visualización están documentados en la [Sección 12](#12-headless-cli-remote-control--version-inspection-ssh--console).
 
-1. **Faltan complementos en tiempo de ejecución de QtMultimedia (Ubuntu/Debian):**
-   Asegúrese de que los complementos multimedia estén instalados (son independientes de los encabezados de desarrollo):
+### Solución de problemas: visualización en vivo y transmisiones de video (Ubuntu/Debian)
+
+#### Se detectan cámaras, pero los mosaicos muestran una pantalla negra o un signo de exclamación
+1. **Faltan complementos de QtMultimedia en Ubuntu:**
    ```bash
    sudo apt update
    sudo apt install -y libqt5multimedia5-plugins qml-module-qtmultimedia
    ```
-   Sin `libqt5multimedia5-plugins`, el motor `VideoOutput` de Qt Quick no puede renderizar cuadros de video decodificados en la pantalla.
+   Sin `libqt5multimedia5-plugins`, Qt Quick `VideoOutput` no puede renderizar fotogramas decodificados.
 
-2. **Protocolo de transporte RTSP (Pérdida de paquetes UDP):**
-   Por defecto, la negociación RTSP puede intentar UDP. La mayoría de los firewalls, enrutadores con reenvío de puertos (NAT) y dispositivos Hikvision descartan paquetes UDP.
-   * En KVision, abra **Configuración de NVR** (icono de engranaje) y edite su grabador.
-   * Cambie **Transporte RTSP** a **`TCP`** (en lugar de Auto o UDP).
+2. **Protocolo de transporte RTSP (UDP bloqueado):**
+   La mayoría de los enrutadores (especialmente con NAT/reenvío de puertos) y muchas grabadoras Hikvision bloquean los paquetes UDP. Abra **Grabadoras**, edite la grabadora y cambie **Transporte RTSP** de `Auto` o `UDP` a **`TCP`**.
 
-3. **Garantizar una instalación completa (`sudo cmake --install build`):**
-   No ejecute el binario directamente desde la carpeta `build/` sin instalarlo. La ejecución de `sudo cmake --install build` instala los componentes del SDK de Hikvision en la ruta multiarquitectura del sistema (`/usr/lib/x86_64-linux-gnu/kvision`), necesaria para que las funciones de reproducción y archivo localicen los renderizadores.
+3. **Requiere instalación completa (`sudo cmake --install build`):**
+   No ejecute KVision directamente desde `build/` sin instalarlo. `sudo cmake --install build` copia las bibliotecas del SDK de Hikvision en `/usr/lib/x86_64-linux-gnu/kvision`, que es necesario para la reproducción de archivos.
 
-4. **Verificar la transmisión RTSP fuera de KVision:**
-   Puede comprobar si la transmisión RTSP de su cámara es accesible en su sistema ejecutando:
+4. **Pruebe la transmisión RTSP fuera de KVision:**
    ```bash
-   ffplay -rtsp_transport tcp "rtsp://USUARIO:CONTRASEÑA@IP:PUERTO/Streaming/Channels/101"
+   ffplay -rtsp_transport tcp "rtsp://USER:PASSWORD@IP:PORT/Streaming/Channels/101"
    ```
-   Si `ffplay` transmite correctamente con `-rtsp_transport tcp`, pero KVision muestra una pantalla negra, asegúrese de tener instalado `libqt5multimedia5-plugins`.
+   Si `ffplay` se reproduce correctamente con `-rtsp_transport tcp` mientras KVision muestra una pantalla negra, instale `libqt5multimedia5-plugins`.
 
-5. **Aislar problemas de red/enrutador frente a problemas locales mediante el servidor simulador NVR:**
-   Puede ejecutar un NVR Hikvision simulado local para probar la transmisión y los puertos personalizados en un entorno completamente aislado (sin red externa, enrutador ni NVR físico):
+5. **Prueba localmente con el simulador NVR integrado:**
    ```bash
    python3 tools/mock_hikvision_server.py --http-port 17080 --rtsp-port 17554
    ```
-   Luego en KVision, agregue un nuevo NVR con:
-   * **IP:** `127.0.0.1`
-   * **Puerto HTTP:** `17080`
-   * **Puerto RTSP:** `17554`
-   * **Usuario:** `admin`
-   * **Contraseña:** `12345`
-   * **Transporte RTSP:** `TCP`
-   
-   Haga clic en **"Descubrir cámaras"** y agregue. Si el video se reproduce con el servidor de prueba, KVision y el manejo de puertos funcionan correctamente en su sistema, y cualquier falla con su NVR real se debe al enrutamiento de red/NAT/firewall o a la configuración del dispositivo físico.
+   Agregue una grabadora en KVision usando IP `127.0.0.1`, puerto HTTP `17080`, puerto RTSP `17554`, usuario `admin`, contraseña `12345` y transporte `TCP`, luego haga clic en **Detectar cámaras** y guarde. Si aparecen gráficos de prueba con relojes en vivo, KVision funciona correctamente y el problema radica en la red o la configuración física del NVR.
 
-### Solución de problemas de escalado del sistema (KDE Plasma)
+### Solución de problemas de escala de pantalla (KDE Plasma)
 
-A partir de la versión 2.4.4, KVision detecta automáticamente y aplica correctamente el escalamiento fraccional del escritorio (por ejemplo, 125%, 145%, 150%) configurado en la configuración de KDE Plasma al aplicar políticas nativas de transferencia de alto DPI en Qt. La interfaz de usuario ahora debería escalarse correctamente desde el primer momento, sin ninguna intervención manual.
+Desde v2.4.4, KVision detecta y aplica automáticamente el escalado fraccional del escritorio (125%, 145%, 150%) configurado en KDE Plasma.
 
 #### Soporte nativo de Wayland
-
-Para garantizar la mejor experiencia de escalado y rendimiento en Wayland, asegúrese de tener el paquete opcional `qt5-wayland` instalado en su sistema. Esto permite que KVision se ejecute de forma nativa en Wayland en lugar de recurrir a XWayland.
-
-Para Arch Linux/Manjaro/CachyOS:
+Para un escalado y rendimiento óptimos en Wayland, instale `qt5-wayland` (Arch/Manjaro/CachyOS) o `qtwayland5` (Debian/Ubuntu/Linux Mint):
 ```bash
 sudo pacman -S qt5-wayland
-```
-
-Para Debian/Ubuntu/Linux Mint:
-```bash
+# or
 sudo apt install qtwayland5
 ```
 
-#### Anulación de escalado manual (heredado/retroceso)
-
-Si está ejecutando una versión anterior, una configuración inusual o simplemente desea forzar manualmente un factor de escala diferente al del resto del sistema, aún puede anular el escalado de la aplicación utilizando variables de entorno.
-
-Por ejemplo, para forzar el escalado **150%**, inicie la aplicación desde la terminal con:
+#### Anulación de escala manual
+Para forzar un factor de escala específico (por ejemplo, **150%**):
 ```bash
 env QT_FONT_DPI=96 QT_SCALE_FACTOR=1.5 kvision
 ```
-
-*(Puede aplicar esto permanentemente editando el iniciador de aplicaciones `kvision.desktop` en el editor de menú de KDE y agregando estas variables al campo "Variables de entorno").*
 
 ---
 
 ## 3. Gestión de grabadoras NVR/DVR
 
-Para configurar la conexión a una grabadora Hikvision:
-1. Abra la ventana de opciones y vaya a la pestaña **Grabadoras** (icono del servidor).
-2. Ingrese los detalles de acceso al dispositivo:
-   * **Dirección IP**: La dirección de red de la grabadora.
-   * **Puerto**: el puerto de red del SDK (el valor predeterminado es `8000`).
-   * **Nombre de usuario**: nombre de usuario (por ejemplo, `admin`).
-   * **Contraseña**: Contraseña para acceder al grabador.
-3. Haga clic en **Conectar y descubrir** (o **Guardar y actualizar**).
-4. Tras una conexión exitosa, la aplicación detectará automáticamente todas las cámaras (canales) activos conectados al NVR/DVR y las agregará a la lista.
-5. Al hacer clic en el botón **Generar cuadrícula**, se creará automáticamente un diseño de ventana gráfica (preestablecido) que contiene todas las cámaras activas de ese NVR en un diseño de cuadrícula óptimo.
-6. **Visualización de listas de cámaras (NvrCamerasWindow):**: al hacer clic en el botón del icono del monitor de la computadora en la tarjeta de cualquier grabadora, se abre una ventana dedicada que muestra todos los canales de cámara detectados como mosaicos interactivos.
-7. **Generación de miniaturas (Generar miniaturas)**: En la ventana de lista de cámaras NVR, hay disponible un botón *«Generar miniaturas»*. Al hacer clic en él, se ordena a la aplicación que extraiga fotogramas individuales del Sub Stream de cada canal en segundo plano, configurándolos como miniaturas de fondo del mosaico. Esto proporciona una vista previa visual rápida de cada cámara sin iniciar transmisiones en vivo completas.
-8. **Asignación de cámaras a ventanas gráficas (arrastrar y soltar o hacer clic y agregar)**: puede tomar cualquier mosaico de cámara en la ventana de lista de cámaras NVR (o una fila de resultados en **Búsqueda de cámara**) y arrastrarlo y soltarlo directamente en cualquier ventana gráfica en la cuadrícula de Vista en vivo. Alternativamente, haga clic con el botón izquierdo en un mosaico de ventana gráfica en la cuadrícula principal para seleccionarlo, luego haga clic en el botón verde **"+" (Asignar a ventana gráfica activa)** en la cámara deseada; la transmisión se cargará instantáneamente en esa ranura.
-9. **Estado de sesión del SDK (indicador de punto)**: junto a la IP de cada grabadora en la lista, hay un punto de estado de color:
-   * **Verde (INICIAR SESIÓN)**: representa una sesión activa del SDK de Hikvision, que es necesaria para el control PTZ, las solicitudes de archivo de la línea de tiempo y la descarga.
-   * **Rojo (NO INICIAR SESIÓN)**: actualmente no hay ninguna sesión de SDK activa establecida (por ejemplo, antes de la primera solicitud de SDK o después del cierre de sesión manual/automático). Tenga en cuenta que las transmisiones en vivo RTSP de la cámara continuarán reproduciéndose independientemente del estado de la sesión del SDK.
-10. **Cambio de nombre de cámara local**: en cualquier mosaico de cámara en la lista de cámaras NVR, haga clic en el icono **Editar** (lápiz). Esto abre un cuadro de diálogo que le permite establecer un nombre personalizado para la cámara. Este nombre se guarda localmente y se actualiza instantáneamente en los reproductores en vivo, la línea de tiempo y las vistas de mosaicos sin modificar el dispositivo NVR físico. Puede restablecerlo al nombre predeterminado en cualquier momento.
-11. **Eliminar una grabadora de la lista**: al lado de cada grabadora configurada en la lista, hay un botón rojo de papelera. Al hacer clic en él, se inicia un protocolo de seguridad de dos etapas diseñado para evitar la eliminación accidental:
-    * **Paso 1 (Confirmación)**: Aparece un cuadro de diálogo titulado *“Confirmar eliminación de NVR”* que le pregunta si está seguro de que desea eliminar la grabadora.
-    * **Paso 2 (Advertencia)**: Aparece un segundo cuadro de diálogo de advertencia titulado *“¡Advertencia!”*, que le pregunta si está absolutamente seguro y es consciente de lo que está haciendo.
-    * **Efecto de eliminación**: al aceptar la segunda advertencia, el programa cierra sesión en ese NVR en segundo plano, elimina su entrada de la configuración de la aplicación y **barre automáticamente la lista de diseños preestablecidos**, eliminando todas las cuadrículas dinámicas generadas para este dispositivo NVR.
+Para configurar una grabadora Hikvision:
+1. Abra el panel de opciones lateral y seleccione la pestaña **Grabadoras** (icono de servidor).
+2. Ingrese la configuración de conexión del dispositivo:
+   * **Dirección IP**: Dirección de red de la grabadora.
+   * **Puerto SDK**: Puerto SDK de Hikvision (predeterminado `8000`).
+   * **Puerto HTTP/ISAPI**: Puerto HTTP/ISAPI para detección de cámaras y comprobaciones de capacidad PTZ (predeterminado `80`).
+   * **Puerto RTSP**: Puerto de transmisión de video RTSP (predeterminado `554`).
+   * **Transporte RTSP**: `TCP`, `UDP` o `Auto` (se recomienda `TCP`).
+   * **Nombre de usuario**: nombre de usuario del registrador (por ejemplo, `admin`).
+   * **Contraseña**: Contraseña de la grabadora.
+   * **Clave de transmisión (BETA, opcional)**: para grabadoras con Hikvision *Stream Encryption* habilitado, ingrese el código de verificación que distingue entre mayúsculas y minúsculas (incluye un interruptor para mostrar/ocultar). Habilita el descifrado AES-128 para visualización en vivo (a través de SDK), reproducción de archivos, miniaturas y descargas MP4 descifradas sobre la marcha. Debido a que el vídeo cifrado se decodifica en la CPU en lugar de en la GPU, deje este campo vacío para grabadoras no cifradas.
+   * **Desactivar alternancia de PTZ**: oculta los controles de PTZ para todos los canales de esta grabadora (útil para DVR analógicos con cámaras fijas).
+3. Haga clic en **Conectar** (o **Guardar**).
+4. KVision detecta automáticamente cámaras (canales) activos y las agrega a la lista de grabadoras.
+5. **Acciones codificadas por colores y restauración del diseño del NVR**: Los botones de acción de la tarjeta grabadora están codificados por colores para un escaneo rápido. Si se eliminó el diseño de cuadrícula preestablecido de una grabadora, haga clic en **Restaurar diseño de NVR** para recrearlo (se desactiva automáticamente cuando ya existe un diseño, incluidos los ocultos).
+6. **Ventana de lista de cámaras (`NvrCamerasWindow`)**: haga clic en el icono del monitor en una tarjeta de grabadora para abrir la lista de cámaras en mosaico. Desde aquí puedes:
+   * **Generar miniaturas**: recupera instantáneas de fondo de subtransmisiones para que puedas reconocer las cámaras rápidamente.
+   * **Deshabilitar canales NVR/DVR inactivos**: use alternancia por canal o masiva (*Seleccionar/deseleccionar todo*, *Mostrar canales deshabilitados*). Los canales deshabilitados se omiten en la barra lateral de Archivo (omitiendo consultas innecesarias de retención y movimiento), Búsqueda de cámara, generación de miniaturas por lotes, *Agregar todos los canales* y tamaño de cuadrícula preestablecido de NVR mientras se conservan los nombres personalizados durante el redescubrimiento.
+   * **Desactivar PTZ por cámara**: alternancia rápida para ocultar los controles PTZ para un canal individual.
+   * **Ajuste de video por cámara (`Fill` / `Fit` / `Stretch`)**: ícono de alternancia de un solo mosaico y acción masiva para cámaras seleccionadas.
+   * **Asignar cámaras (Arrastrar y soltar o Hacer clic y asignar)**: arrastre cualquier mosaico de cámara directamente a una ventana gráfica o seleccione una ventana gráfica y haga clic en el botón verde **+**.
+   * **Cambiar el nombre de las cámaras localmente**: haga clic en el ícono de lápiz para asignar un alias local sin cambiar el NVR (haga clic en **Restablecer** para restaurar el nombre predeterminado).
+7. **Punto de estado de inicio de sesión del SDK**:
+   * **Verde (INICIAR SESIÓN)**: Sesión activa del SDK de Hikvision (necesaria para PTZ, reproducción de archivos y descargas).
+   * **Rojo (NO INICIAR SESIÓN)**: No hay sesión de SDK activa. Las transmisiones en vivo RTSP sin cifrar aún funcionan de forma independiente (los canales `streamKey` cifrados requieren SDK).
+8. **Monitoreo del estado de salud de NVR (`NvrStatusDialog`)**: KVision sondea las grabadoras en segundo plano para detectar errores de conexión/inicio de sesión, sobrecarga de CPU (>85%), fallas de hardware, HDD/S.M.A.R.T. errores, unidades sin formato y unidades llenas sin sobrescritura de bucle. Se puede acceder al estado desde la barra superior y la interfaz de usuario web, con silenciamiento de alerta por grabadora y manual **Verificar ahora**.
+9. **Eliminación de una grabadora**: Haga clic en el ícono de papelera rojo y complete la confirmación de dos pasos (*Confirmar eliminación de NVR* -> *¡Advertencia!*). KVision cierra sesión, elimina la configuración de la grabadora y limpia sus cuadrículas preestablecidas generadas automáticamente.
 
 ---
 
 ## 4. Vista en vivo y superposiciones de ventanas gráficas
 
-La ventana principal del programa muestra la transmisión en vivo:
-* **Camera Grid**: muestra transmisiones RTSP o feeds directamente desde el SDK de Hikvision.
-* **Selección de calidad de transmisión**: al hacer clic con el botón derecho en la ventana gráfica de una cámara, puede seleccionar la **transmisión principal** para obtener la resolución más alta o la **transmisión secundaria** para reducir la carga de la red y la tarjeta gráfica.
-* **Alternar pantalla completa con doble clic**: al hacer doble clic con el botón izquierdo del mouse en cualquier ventana gráfica de la cámara, se maximiza instantáneamente para llenar toda el área activa de la ventana (pantalla completa de una sola ventana gráfica). Al hacer doble clic nuevamente se restaura el diseño de cuadrícula multicámara original.
-* **Ocultar automáticamente la barra superior**: la barra de herramientas de opciones superior (topToolBar) puede contraerse automáticamente al borde superior de la pantalla cuando el cursor del mouse sale de su área (esta opción se puede configurar en Configuración -> *"Colapsar automáticamente la barra superior"* o directamente usando el ícono de pin en la barra superior).
-* **Ventanas auxiliares y de monitores múltiples**: puede abrir ventanas adicionales (auxiliares) independientes para ejecutar diferentes diseños de cuadrícula simultáneamente en múltiples pantallas o monitores. Para abrir una nueva ventana, utilice el método abreviado de teclado `Ctrl+N` o haga clic en el botón **"Nueva ventana"** en la barra de herramientas superior deslizable. Cada ventana se puede configurar con su propio tamaño de cuadrícula y diseño preestablecido seleccionado. Para garantizar la máxima estabilidad en configuraciones de varios monitores, todas las ventanas se inician estrictamente centradas en la pantalla principal al 90% de su resolución.
+La ventana principal muestra transmisiones de video en vivo:
+* **Camera Grid**: muestra transmisiones RTSP o transmisiones directas del SDK de Hikvision simultáneamente.
+* **Selección de calidad de transmisión**: haga clic derecho en un mosaico para elegir **Transmisión principal** (calidad más alta) o **Transmisión secundaria** (menor ancho de banda y carga). También puede cambiar todas las cámaras *Auto* globalmente en *Configuración → Decodificación y Calidad*.
+* **Ajuste de vídeo y relación de aspecto (`Stretch` / `Fit` / `Fill`)**: controla cómo las transmisiones de la cámara llenan sus mosaicos en tres niveles:
+  * **Globalmente** en *Configuración → Interfaz de usuario* y *Herramientas de diseño y cuadrícula*.
+  * **Por cámara** en *Cámaras grabadoras*.
+  * **Por ventana gráfica** mediante el clic derecho en el submenú **Relación de aspecto**, *Configuración de ventana gráfica* o *Herramientas de diseño y cuadrícula* (con un botón **Restablecer ventanas gráficas** para borrar las anulaciones manuales de ventana gráfica sin afectar la configuración de la cámara a nivel de grabadora).
+* **Búsqueda de cámara (`Ctrl+F` / `Ctrl+S`)**: busque en todas las grabadoras y diseños por nombre o IP. Al hacer clic en un resultado, se salta a su vista y se resalta el mosaico; También puede arrastrar un resultado directamente a cualquier ventana gráfica.
+* **Alternancia rápida de pantalla completa (doble clic)**: haga doble clic en cualquier mosaico de la cámara para maximizarlo a pantalla completa; haga doble clic nuevamente para restaurar la cuadrícula.
+* **Ocultar automáticamente la barra superior**: fije u oculte automáticamente la barra superior (altura del disparador configurable en px, retraso de ocultación en ms y transparencia del fondo en *Configuración → Interfaz de usuario*).
+* **Ventanas auxiliares y de monitores múltiples**: abra ventanas auxiliares independientes mediante `Ctrl+N` o **Nueva ventana** (límite `0–3`). KVision recuerda el monitor de destino de cada ventana (coincidente por número de serie, nombre de salida, modelo o índice, incluido Linux Wayland / KDE KWin / GNOME), dimensiones normales, posición, estado (`windowed`/`maximized`/`fullscreen`), lista de ventanas auxiliares abiertas y el último diseño cargado de cada ventana auxiliar durante los reinicios. Al hacer clic en **Restablecer las posiciones de las ventanas a las predeterminadas** se mueve la ventana principal y todas las ventanas auxiliares abiertas nuevamente al monitor principal simultáneamente sin interrumpir las transmisiones en vivo.
 
-### Botones de superposición de ventana gráfica
-En la esquina inferior derecha de cada mosaico/ventana gráfica de la cámara, se muestra un panel de control con cinco íconos funcionales al pasar el cursor del mouse sobre él (según las preferencias de la interfaz de usuario):
-1. **Icono de cámara (instantánea):** le permite tomar una captura de pantalla de la transmisión de la cámara. La instantánea se guarda en la resolución nativa completa de la transmisión directamente desde el búfer de cuadros del decodificador, evitando pérdidas debido al tamaño actual del mosaico de la ventana gráfica o la escala de resolución de la pantalla. El guardado exitoso de la instantánea se confirma cuando el ícono de la cámara parpadea en naranja (`#ff7a00`) durante exactamente 1 segundo.
-2. **Icono de reproducción (Archivo):** se utiliza para abrir rápidamente el archivo de grabaciones. Al hacer clic en este botón, se inicia automáticamente la línea de tiempo `PlaybackWindow` para esta cámara específica, iniciando la reproducción **exactamente 15 minutos antes de la hora actual del sistema** (un desplazamiento rápido y conveniente hacia atrás).
-3. **Icono de flecha circular (reproducción rápida/minirreproductor):** activa una reproducción rápida en la ventana gráfica de las grabaciones del archivo de la cámara de los últimos 30 minutos directamente dentro del mosaico de la cámara sin salir de la cuadrícula en vivo ni abrir la ventana de archivo completa.
-   * **Panel de control**: cuando está activo, aparece un panel de control deslizante en la parte inferior de la ventana gráfica que contiene:
-     * **Reproducir/Pausar**: pausa o reanuda la transmisión de reproducción.
-     * **Visualización de hora y desplazamiento**: muestra la marca de tiempo de reproducción actual y su antigüedad relativa en comparación con el tiempo real (por ejemplo, `-12:34` representa hace 12 minutos y 34 segundos).
-     * **Control deslizante de línea de tiempo interactiva**: permite hacer clic o arrastrar para buscar cualquier lugar dentro del búfer de 30 minutos. Los segmentos de grabación disponibles están resaltados con un fondo verde azulado y un cabezal de reproducción rojo marca la posición actual.
-     * **Multiplicador de velocidad**: alterna entre velocidades de reproducción (`1x`, `2x` y `4x`) para escanear el metraje rápidamente.
-     * **Cerrar (✕)**: cierra el minirreproductor y regresa instantáneamente la ventana gráfica a la transmisión en vivo.
-   * **Compatibilidad con zoom panorámico**: al igual que en la vista en vivo, puedes usar la herramienta de lupa para acercar una región del minirreproductor, o mantener presionado el botón central del mouse y arrastrar para desplazarte.
-4. **Icono 1:1 (escala nativa)**: alterna el modo de visualización de vídeo de píxel a píxel. Cuando está habilitado, el vídeo no se estira ni se distorsiona para llenar los límites del mosaico, sino que se centra y se muestra en su resolución nativa original. Cuando este modo está activo, el fondo del botón y el texto "1:1" se resaltan en una brillante luz de neón color turquesa.
-5. **Icono de lupa (zoom interactivo)**: le permite ampliar cualquier región específica de la transmisión de video:
-   * **Activación**: Al hacer clic en el icono, éste cambia a un estado activo (resaltado en turquesa). El cursor cambia de forma y una información sobre herramientas indica: *“Haga clic y arrastre en la transmisión de la cámara para hacer zoom”*.
-   * **Operación**: haga clic con el botón izquierdo y arrastre una región de marco rectangular sobre la transmisión en vivo. La ventana gráfica recortará y escalará automáticamente el área seleccionada para llenar todo el mosaico.
-     * **Zoom proporcional**: mantenga presionada la tecla **Mayús** mientras dibuja el rectángulo de zoom para forzar que la selección se bloquee en una relación de aspecto de 16:9, estrictamente restringida a los límites de la ventana gráfica.
-     * **Desplazamiento de la imagen ampliada (Pan Zoom)**: una vez ampliado, puede mantener presionado el **botón central del mouse (rueda de desplazamiento)** y arrastrar el cursor para desplazarse libremente por la vista ampliada alrededor del campo de visión del video. Esto funciona en la vista en vivo, el archivo de reproducción y el minirreproductor.
-   * **Restablecer**: cuando se hace zoom, el ícono de la lupa cambia de ícono (borde rojo con un signo menos). Al hacer clic en él, se restablece inmediatamente el zoom y se vuelve a la transmisión completa de la cámara.
-6. **Icono de cuatro flechas (control PTZ)**: se muestra solo en los canales que la grabadora informa como compatibles con PTZ (detectados automáticamente a través de las capacidades ISAPI `PTZCtrlProxy` / `PTZCtrl`; si no se puede determinar la capacidad, el icono se muestra de todos modos). Al hacer clic en él, se alterna un panel PTZ en pantalla en el lado izquierdo de la ventana gráfica:
-   * **Botones de dirección**: Mantenga presionada cualquiera de las ocho flechas (arriba, abajo, izquierda, derecha y diagonales) para mover la cámara; se detiene tan pronto como se suelta el botón.
-   * **Velocidad (centro)**: Muestra la velocidad de PTZ (`1–7`, predeterminado `4`). El clic izquierdo lo aumenta, el clic derecho lo disminuye.
-   * **+ / −**: Acercar / alejar el zoom óptico mientras se mantiene presionado.
-   * **Teclado**: en pantalla completa (o en un diseño 1x1), las teclas de flecha desplazan e inclinan la cámara mientras se sostienen. El movimiento también se detiene automáticamente al salir de la pantalla completa, cambiar de cámara o perder el enfoque.
+### Superposiciones de control de ventanas gráficas
+En la esquina inferior derecha de cada mosaico de cámara (siempre visible o al pasar el mouse, según la configuración de la interfaz de usuario) se encuentra una **barra de acción segmentada unificada** (con transparencia de fondo ajustable) que contiene hasta seis controles. La esquina superior izquierda también puede mostrar el estado de la conexión y una **insignia de decodificación de GPU/CPU** (con controlador opcional y detalles de VRAM estimados).
+
+1. **Icono de cámara (instantánea)**: captura un cuadro JPEG de resolución nativa (calidad 98) directamente desde el decodificador y parpadea en naranja (`#ff7a00`) durante 1 segundo.
+2. **Icono de reproducción (Archivo)**: Abre `PlaybackWindow` para esa cámara comenzando en el desplazamiento de rebobinado configurado (*Configuración → Reproducción*).
+3. **Icono de flecha curva (reproducción rápida/minirreproductor)**: reproduce los últimos 30 minutos directamente dentro del mosaico de la cámara sin salir de Live View.
+   * **Controles**: Reproducir/Pausa, marca de tiempo y desplazamiento relativo (por ejemplo, `-12:34`), control deslizante de línea de tiempo interactivo con segmentos de grabación verde azulado, cambio de velocidad (`1x`, `2x`, `4x`) y botón de cierre (`✕`).
+   * **Zoom y panorámica**: el zoom de marquesina interactivo completo y la panorámica con el botón central funcionan dentro del minirreproductor.
+4. **Icono 1:1 (escala nativa)**: muestra el video píxel por píxel en su resolución nativa sin estirarlo (resaltado en verde azulado brillante cuando está activo).
+5. **Icono de lupa (zoom interactivo)**: arrastre un rectángulo para ampliar digitalmente una región:
+   * **Zoom proporcional**: Mantenga presionada la tecla **Shift** mientras arrastra para bloquear una relación de aspecto de 16:9.
+   * **Pan Zoom**: Mantenga presionado el **botón central del mouse** y arrastre para desplazarse alrededor de la imagen ampliada (en vivo, archivo y minirreproductor).
+   * **Restablecer**: haga clic en la lupa menos con borde rojo para volver al fotograma completo.
+6. **Icono de cuatro flechas (control PTZ)**: se muestra solo en canales compatibles con PTZ (sondeo automático a través de ISAPI `PTZCtrlProxy` / `PTZCtrl`; permanece visible si no se pueden determinar las capacidades). Se puede desactivar por grabador o por cámara. Haga clic para alternar el panel PTZ en pantalla:
+   * **Pad direccional de 8 direcciones**: manténgalo presionado para desplazarse/inclinarse/moverse en diagonal; suelte para parar.
+   * **Selector de velocidad (centro)**: `1–7` (por defecto `4`). Haga clic izquierdo más rápido, haga clic derecho más lento.
+   * **+ / −**: Acercar/alejar el zoom óptico mientras se mantiene presionado.
+   * **Arrastrar controlador y botón Cerrar**: arrastre el controlador de agarre de la esquina para reposicionar el pad (haga doble clic para restablecer). Haga clic en el botón circular de cierre (`×`) en la esquina superior derecha para detener el movimiento, ocultar el teclado y devolver el foco del teclado a la ventana gráfica.
+   * **Teclado**: las teclas de flecha se desplazan/inclinan mientras se mantienen en pantalla completa, diseño 1x1 o cuando el panel PTZ está abierto (`Esc` cierra el panel en la vista de cuadrícula). El movimiento se detiene automáticamente al perder el enfoque, cambiar de fuente o salir de la pantalla completa.
 
 ---
 
 ## 5. Diseños de pantalla, ajustes preestablecidos y barra de herramientas
 
-Los diseños le permiten organizar la disposición de las cámaras en la pantalla. Desde la pestaña **Presets** (icono de estrella) puedes:
-* **Crear nuevos ajustes preestablecidos**: agregue su propio diseño con cualquier configuración de columnas y filas (por ejemplo, 2x2, 3x3, 4x4).
-* **Asignar e intercambiar cámaras**: arrastre cualquier cámara desde la lista de cámaras NVR o la ventana de búsqueda de cámaras y suéltela directamente en una ventana gráfica en la cuadrícula principal (o seleccione una ventana gráfica y haga clic en el botón verde **"+"**). Para intercambiar dos cámaras en Live View, tome un mosaico y arrástrelo directamente a otra ranura de la cuadrícula; el cursor cambia a una mano que agarra y resalta la celda objetivo limpiamente; la opción del menú contextual del botón derecho **"Cambiar ventanas gráficas"** también permanece disponible.
+Administre diseños guardados en la pestaña **Preajustes** (icono de estrella):
+* **Cree nuevos ajustes preestablecidos**: agregue diseños personalizados con cualquier número de columnas/filas (por ejemplo, 2x2, 3x3, 4x4).
+* **Color de insignia personalizado y modo de decodificación**: Asigne un color de insignia personalizado y anule **Decodificación de video (`Default` / `GPU` / `CPU`)** por diseño.
+* **Asignar e intercambiar cámaras**: arrastre cámaras desde *Cámaras grabadas* o *Búsqueda de cámara* a cualquier ventana gráfica (o seleccione un mosaico y haga clic en **+**). Arrastre una ventana gráfica sobre otra para intercambiarlas, o haga clic con el botón derecho en **Intercambiar ventanas gráficas**.
 
-### Botones de la barra superior (barra de herramientas superior)
-La barra de herramientas deslizante superior proporciona un conjunto completo de botones de navegación y control de aplicaciones:
-1. **Cerrar ventana (botón rojo ✕)**: cierra la ventana activa. Para evitar clics accidentales, intercepta el evento de cierre y le solicita con un cuadro de diálogo que confirme la salida de la aplicación.
-2. **Botón Fijar**: controla el comportamiento de ocultación automática de la barra de herramientas superior. Cuando el pasador apunta verticalmente (estado fijado), la barra queda bloqueada en su lugar y permanece permanentemente visible. Cuando el pin se gira -45 grados (estado sin fijar), la barra se desliza automáticamente hacia arriba fuera de la vista cuando el mouse abandona su área.
-3. **Pantalla completa (icono de flechas verdes):** cambia instantáneamente la ventana activa al modo de pantalla completa y viceversa. En el modo de pantalla completa, las flechas apuntan hacia adentro (contraer) y en el modo de ventana, apuntan hacia afuera (expandir).
-4. **Minimizar (icono de minimización cian)**: Minimiza la ventana de la aplicación a la barra de tareas. Restaurarla devuelve la ventana a su estado anterior exacto (por ejemplo, maximizada o en pantalla completa).
-5. **⚙️ OPCIONES (OPCJE)**: alterna la ventana de opciones de configuración. Si la ventana ya está abierta, al hacer clic en este botón se cierra.
-6. **📺 NUEVA VENTANA (AHORA OKNO):** abre un `Auxiliary Window` nuevo, independiente y totalmente configurable, perfecto para expandir los diseños de su cámara en múltiples configuraciones de monitor.
-7. **ARCHIVO**: abre un `PlaybackWindow` (reproductor de grabaciones) vacío con una línea de tiempo y un calendario activos, lo que permite seleccionar transmisiones manuales y canales de cámara desde cualquier NVR configurado a través de la lista de la barra lateral.
-8. **INSTRUCCIONES (INSTRUKCJA)**: Abre esta ventana de manual, cargando la documentación de usuario completa en inglés o polaco dependiendo de su configuración regional activa.
-9. **📊 Interruptor de ESTADÍSTICAS (STATYSTYKI):**: cambie el interruptor para deslizar hacia afuera el panel de monitoreo de Estadísticas del sistema desde el borde izquierdo de la pantalla.
-10. **Interruptor de bloqueo de cuadrícula (candado):**: interruptor que, cuando está activado (resaltado en naranja brillante), desactiva las acciones de cambio de tamaño de la cuadrícula en los botones de la cuadrícula adyacentes, protegiendo el diseño de su cámara activa de cambios accidentales.
-11. **Selectores de tamaño de cuadrícula (de 1x1 a 9x9):**: una fila de nueve botones que le permite definir instantáneamente la estructura de filas y columnas de su ventana gráfica (desde una vista 1x1 de una sola cámara hasta 81 transmisiones de cámara simultáneas en un diseño de 9x9). El tamaño actualmente activo se resalta en naranja brillante.
-12. **Más opciones (menú hamburguesa con tres líneas)**: botón que abre la caja de herramientas deslizante `Layout & Grid Tools` para ajuste avanzado de la cuadrícula, ajustes de geometría y opciones de depuración (detalladas a continuación).
-13. **Botones preestablecidos/ver**: botones renderizados dinámicamente en el lado derecho de la barra de herramientas que representan sus diseños preestablecidos configurados y visibles (por ejemplo, *📹 NVR*, *Ver 1*, etc.). Al hacer clic en un botón se cambia inmediatamente la cuadrícula. La vista activa resalta con una luz brillante de color turquesa.
+### Controles de la barra de herramientas superior
+1. **Cerrar ventana (rojo ✕)**: solicita confirmación de salida.
+2. **Barra de pines**: bloquea la barra superior visible o habilita la ocultación automática.
+3. **Pantalla completa**: alterna el modo de pantalla completa.
+4. **Minimizar**: Minimiza la ventana y restaura su estado anterior.
+5. **OPCIONES**: Abre el panel lateral izquierdo (grabadores, diseños, grupos, configuraciones, importación/exportación, registro de cambios, acerca de).
+6. **NUEVA VENTANA**: Abre una ventana auxiliar de múltiples monitores.
+7. **BÚSQUEDA**: abre la búsqueda de cámara (`Ctrl+F` / `Ctrl+S`).
+8. **ESTADO DEL NVR**: Indicador de salud verde o rojo intermitente abriéndose `NvrStatusDialog`.
+9. **ARCHIVO**: Abre la ventana Archivo de reproducción.
+10. **MANUAL**: Abre esta ventana de documentación.
+11. **ESTADÍSTICAS**: alterna el panel izquierdo de Estadísticas del sistema.
+12. **Bloquear cuadrícula (candado)**: bloquea las dimensiones de la cuadrícula contra cambios accidentales.
+13. **Botones de tamaño de cuadrícula (1x1 a 9x9)**: cambia entre 1 y 81 mosaicos simultáneos.
+14. **Más opciones (Menú de hamburguesas)**: Abre `Layout & Grid Tools`.
+15. **Botones preestablecidos/ver y grupo**: botones de diseño y grupo renderizados dinámicamente.
 
-### Personalización y proporciones avanzadas de cuadrícula (herramientas de diseño y cuadrícula)
-Al abrir el menú Hamburguesa (Más opciones), aparece una caja de herramientas de diseño especializada. Para activar sus controles:
-1. **Desbloquear panel de herramientas**: active el interruptor "Desbloquear panel de herramientas" en la parte superior. Esta es una medida de seguridad explícita para evitar cambios accidentales en diseños complejos.
-2. **División de ventana personalizada (F2 o mantener presionado):**: la caja de herramientas muestra botones de división de cuadrícula de 1x1 a 9x9. Una característica extremadamente avanzada es la capacidad de **anular y editar tamaños de división**. Si hace clic y mantiene presionado cualquier botón de la cuadrícula con el botón izquierdo del mouse (o lo enfoca y presiona **F2**), aparece un cuadro de texto. Puede escribir cualquier división personalizada o asimétrica (como `2x3`, `1x4`, etc.) y presionar Enter. El botón se reprograma instantáneamente y, al hacer clic en él, se aplica su diseño personalizado a la ventana principal.
-3. **Proporciones de geometría**: permite forzar la visualización de la cuadrícula a proporciones de aspecto específicas:
-   * **Relación de aspecto 16:9**: bloquea y escala el contenedor de cuadrícula al formato panorámico 16:9 (estándar para las cámaras IP modernas).
-   * **Relación de aspecto 4:3**: adapta el contenedor de cuadrícula a la relación tradicional 4:3 (común en cámaras analógicas/IP heredadas).
-4. **Operaciones de cuadrícula (fusionar celdas resaltadas)**: acceda a la función de combinación de celdas asimétricas (detallada en la Sección 9.2).
+### Herramientas de diseño y cuadrícula (`ToolsWindow`)
+El `ToolsWindow` actualizado muestra el encabezado de la vista activa, admite pantalla completa para ventanas auxiliares y se cierra con `Esc`:
+1. **Panel de herramientas de desbloqueo**: palanca de seguridad que evita ediciones accidentales.
+2. **División de cuadrícula personalizada (`F2` / Mantener)**: Mantenga presionado un botón de tamaño de cuadrícula o selecciónelo y presione **`F2`** para reprogramarlo con una división asimétrica personalizada (por ejemplo, `2x3`, `1x4`).
+3. **Relación de geometría**: Fuerza la geometría de la cuadrícula **16:9** o **4:3**.
+4. **Ajustar y restablecer ventanas gráficas de video**: Selector `Stretch` / `Fit` / `Fill` integrado y botón **Restablecer ventanas gráficas**.
+5. **Modo de decodificación por diseño**: cambia el diseño activo entre *Predeterminado*, *GPU* y *CPU*.
+6. **Bloqueo de cuadrícula y operaciones de celda**: alternar bloqueo de cuadrícula sincronizado, **Fusionar celdas resaltadas** y **Dividir celda seleccionada**.
 
-
-### Ver grupos, cajas de muelle plegables y organización de arrastrar y soltar
-Al administrar muchos diseños de cámara, los **Grupos de diseño** mantienen limpia la barra superior agrupando **Diseños personalizados**, **Vistas NVR** y **Cuadrículas NVR** relacionados dentro de marcos etiquetados y plegables sin interrumpir las transmisiones de video en vivo ni cambiar los diseños prematuramente.
+### Grupos de diseño, cajas de muelle plegables y ordenación mediante arrastrar y soltar
+El editor de **Grupos de diseño** rediseñado presenta un diseño de dos columnas con una **vista previa en vivo de la barra superior**, ordenación mediante arrastrar y soltar, separadores y opciones claras para **Oculto/Solo grupo/En la barra**.
 
 #### Crear, cambiar el nombre y eliminar grupos
-1. Abra el panel Opciones (**{ICON:options}**) y seleccione **Grupos de diseño** (la cuarta pestaña debajo de **Preajustes**).
-2. Escriba un nombre en el campo **Nuevo nombre de grupo...** y haga clic en **Crear grupo** (o presione **Entrar**).
-3. Haga clic en cualquier campo de encabezado de grupo dentro de la lista para editar su nombre en línea y presione **Entrar** para guardar.
-4. Haga clic en el ícono de la papelera al lado de un grupo para eliminar el contenedor del grupo; todos los diseños internos permanecen seguros y ilesos. El uso de **Desagrupar todo** disuelve todos los grupos y mantiene todos los diseños intactos.
+1. Abra Opciones (**{ICON:options}**) y seleccione **Grupos de diseño** (debajo de **Preajustes**).
+2. Escriba un nombre en **Nuevo nombre de grupo...** y haga clic en **Crear grupo** (o presione **Entrar**).
+3. Haga clic en el campo del nombre del grupo para cambiarle el nombre y confirme con **Intro**.
+4. El ícono de la papelera elimina solo el grupo (los diseños permanecen intactos). **Disolver grupo** elimina todos los grupos a la vez.
 
 #### Asignación de diseños y "Mostrar también como desagrupados"
-* Expanda la parte inferior **Todos los diseños** / **No agrupado** grupo o cualquier tarjeta de grupo para alternar la membresía.
-* Cualquier diseño (**Diseño**, **Vista NVR**, **Cuadrícula NVR**) puede pertenecer a uno o varios grupos al mismo tiempo.
-* Incluso cuando un diseño pertenece a un grupo, puedes activar **Mostrar también como no agrupado** junto a ese diseño para que un botón de acceso directo independiente adicional también permanezca visible en la barra superior fuera de los grupos.
+* Cualquier diseño (**Personalizado**, **Vista NVR** o **Cuadrícula NVR**) puede pertenecer a uno o más grupos.
+* Al habilitar **Mostrar también como desagrupado** se mantiene un botón independiente para ese diseño en la barra superior además de su membresía en el grupo.
 
-#### Píldora colapsada versus marco de grupo expandido
-* **Estado contraído**: se representa como una pastilla compacta de exactamente la misma altura que un botón de vista estándar, que muestra el ícono de red NVR y el nombre del grupo en mayúsculas. Si un diseño dentro de ese grupo está actualmente activo, el botón contraído se vuelve cian y muestra el **nombre de la vista activa como un subtítulo más pequeño** directamente debajo del nombre del grupo. Haga clic en la pastilla colapsada para expandir suavemente el grupo.
-* **Estado ampliado**: anima suavemente la apertura en un cuadro de acoplamiento enmarcado que muestra el ícono de la red NVR, el título en mayúsculas, la alternancia de pines y todos los botones de vista de miembros en su interior. Haga clic en el galón para contraer (`▾`) a la izquierda del encabezado del grupo para plegarlo manualmente.
+#### Botón contraído versus cuadro expandido
+* **Contraído**: coincide con la altura de un botón de vista estándar y muestra el nombre del grupo en mayúsculas (más el nombre de la vista activa debajo cuando una vista de miembro está activa).
+* **Ampliado**: se anima suavemente en un contenedor con borde con un icono de alfiler, una flecha para contraer (`▾`) y botones para todas las vistas asignadas.
 
-#### Comportamiento de fijación de apertura y colapso automático ({ICON:pin})
-Cada grupo tiene un botón **Contraído de forma predeterminada** en **Grupos de diseño** que permanece sincronizado en tiempo real con el icono **{ICON:pin} Pin** en la barra de título de la barra superior:
-* **Fijado abierto (pin cian vertical / "Contraído de forma predeterminada" desactivado)**: el grupo permanece expandido permanentemente hasta que lo contraigas manualmente o desactives el pin.
-* **Contraído por defecto (pin gris inclinado / "Contraído por defecto" activado)**: expandir un grupo contraído por defecto le permite explorar sus vistas temporalmente, luego **se contrae automáticamente** tan pronto como hace clic en cualquier lugar fuera del grupo, mueve el cursor del mouse fuera del área de la barra superior, contrae la barra superior o abre otro grupo contraído por defecto. Al desanclar un grupo ya abierto, se marca inmediatamente como predeterminado colapsado y se deja abierto hasta que haga clic en otro lugar o abandone la barra superior.
+#### Fijar y "Contraer de forma predeterminada" ({ICON:pin})
+* **Fijado verticalmente (desactivado)**: permanece expandido hasta que se contrae manualmente.
+* **Contraído de forma predeterminada (activado)**: se contrae automáticamente al hacer clic afuera, salir de la barra superior, ocultar la barra superior o expandir otro grupo de contraer automáticamente.
 
 #### Orden de arrastrar y soltar y separadores de salto de línea (`↵`)
-* **Secuencia maestra de la barra superior**: en la parte superior de **Configuración → Grupos de diseño**, arrastre los chips horizontalmente dentro del cuadro **Secuencia de la barra superior principal** para establecer el orden de visualización exacto de izquierda a derecha de los botones, grupos y separadores de la vista independiente.
-* **Reordenación de grupos y vistas internas**: arrastre las tarjetas de grupo verticalmente (o use las flechas arriba/abajo) para reordenar la lista de grupos y expanda cualquier tarjeta de grupo en Configuración para arrastrar los diseños de sus miembros a su orden preferido. En **Preajustes**, los diseños también se pueden reordenar arrastrando y soltando.
-* **Agregar separadores de salto de línea (`Add separator`)**: haga clic en **Agregar separador** para insertar un chip `↵ Line break` violeta en cualquier lugar de la secuencia de la barra superior (haga clic en su ícono `×` para eliminarlo).
-* **Regla del separador inteligente**: cuando los grupos adyacentes junto a un separador están **contraídos**, los botones del grupo contraído permanecen juntos en la misma fila en el orden exacto configurado; Una vez que cada lado alrededor del separador contiene un grupo **expandido**, el separador automáticamente divide las líneas limpiamente antes y/o después del grupo expandido para que las barras de herramientas de varias filas permanezcan perfectamente alineadas.
-* Todos los cambios de grupo y de la barra superior se actualizan en vivo en las pantallas principal y auxiliar (`New Window`) mientras mantienen las transmisiones de cámara RTSP/NVR existentes funcionando sin problemas.
+* Arrastre los mosaicos horizontalmente en **orden de barra superior** para organizar vistas desagrupadas, grupos y separadores.
+* Haga clic en **Agregar separador** para insertar un marcador `↵ New line` (divide las filas cuando se expanden los grupos adyacentes).
+* Todos los cambios se sincronizan en vivo entre las ventanas principal y auxiliar sin interrumpir las transmisiones de video.
 
 ---
 
 ## 6. Panel de estadísticas del sistema (Estadísticas del sistema)
 
-Deslizándose desde el borde izquierdo de la pantalla Live View, este panel monitorea el estado de la computadora y la carga generada por la aplicación:
-* **Parámetros monitoreados**:
-  * **CPU/RAM**: uso del procesador principal (en % de todos los núcleos) y la RAM utilizada directamente por el proceso `kvision` y sus subprocesos de descarga relacionados.
-  * **GPU/VRAM**: utilización del núcleo de la tarjeta gráfica (en %) y cantidad de memoria gráfica VRAM ocupada por el procesamiento y la decodificación de hardware (admite una lista completa de procesos de GPU utilizando el analizador XML de `nvidia-smi`).
-  * **RED (Neto)**: velocidad de transferencia de descarga real de la aplicación desde todos los reproductores en vivo activos, reproductores de archivos y procesos de descarga de grabaciones.
-* **Subprocesos múltiples (sin tartamudeos)**: la recopilación de datos del proceso y de la GPU se ejecuta en un subproceso del sistema independiente (`StatsWorker`). Esto evita cualquier micro-tartamudeo en la renderización de vídeo (sin caídas de fotogramas).
-* **Función de fijación**: al hacer clic en el botón **"Fijar"** (icono de fijación) se bloquea el panel en su estado expandido.
-* **Estética**: los gráficos presentan bordes de color verde neón brillante, un relleno degradado debajo de la curva del gráfico y una transparencia de fondo equilibrada del 35 % para garantizar la legibilidad del texto.
+Se desliza desde el borde izquierdo de Live View para monitorear el estado de la computadora y la carga de aplicaciones:
+* **Gráficos de dos líneas (sistema total frente a KVision)**:
+  * **CPU**: uso general de la CPU del sistema junto con el uso de la CPU del proceso propio de KVision.
+  * **GPU/VRAM**: Carga del núcleo de la tarjeta gráfica y uso de VRAM (sistema total frente a KVision), además de ranuras de GPU activas. Admite GPU dedicadas (NVIDIA NVML / `nvidia-smi`, AMD, Windows DXGI) y **GPU integradas** (Intel `i915`/`xe`, AMD APU, memoria GPU compartida de Windows).
+  * **RAM**: Uso de memoria de `kvision` y procesos secundarios.
+  * **Red**: tasa de bits entrante real en todas las sesiones activas en vivo, de archivo y de descarga.
+* **Multiproceso (`StatsWorker`)**: la recopilación de datos se ejecuta en un hilo dedicado para evitar caídas de cuadros de video.
+* **Alternar pin**: haga clic en **Mantener abierto** (icono de pin) para bloquear el panel expandido.
 
 ---
 
 ## 7. Reproductor de archivo de reproducción
 
-Disponible haciendo clic en el ícono de reloj/reproducción al lado de una cámara o grabadora específica. Permite la visualización simultánea de grabaciones archivadas de múltiples cámaras Hikvision en sincronización de tiempo completo.
+Ábralo a través del ícono de reproducción/archivo en cualquier cámara o grabadora para revisar grabaciones Hikvision sincronizadas en múltiples canales.
 
 ### Línea de tiempo y controles:
-* **Inicio rápido (15 minutos atrás):**: al abrir el archivo desde la vista en vivo, el reproductor comienza automáticamente desde un momento que cae **exactamente 15 minutos antes de la hora actual del sistema** (en lugar de comenzar a medianoche). Esto permite la visualización inmediata de un evento que acaba de ocurrir.
-* **Navegación**: la línea de tiempo se puede desplazar hacia la izquierda y hacia la derecha arrastrándola con el botón izquierdo del ratón.
-* **Zoom (escala):** puede cambiar suavemente la escala de la línea de tiempo con la rueda de desplazamiento del mouse (o los botones de Zoom), desde ver el día completo hasta una vista precisa de precisión de 10 minutos.
-* **Atajos de zoom rápido**: la barra de control inferior presenta botones de iconos circulares dedicados para escalar instantáneamente la vista de la línea de tiempo:
-  * **Icono "1h":** amplía la línea de tiempo para realizar una inspección detallada en un lapso de 1 hora.
-  * **Icono "8h":** amplía la línea de tiempo para mostrar un lapso de 8 horas.
-  * **Icono de "24 horas":** restablece el zoom para ajustar el día completo de 24 horas en una sola pantalla.
-  * **Icono de centro (objetivo):** centra inmediatamente la línea de tiempo para que el indicador de reproducción rojo esté exactamente en el centro de la pantalla (reemplazando el antiguo botón de texto).
-* **Navegación por fechas (calendario y días)**: los controles junto a la fecha mostrada permiten saltos rápidos:
-  * Botones **"<" (día anterior)** y **">" (día siguiente)**: le permiten retroceder o avanzar 24 horas instantáneamente sin abrir el cuadro de diálogo del calendario.
-  * **Icono de calendario**: abre la ventana emergente del calendario para seleccionar una fecha específica.
-  * **Icono de actualización**: fuerza una nueva búsqueda de grabaciones. Al hacer clic en él, se barre el caché local de segmentos de disponibilidad de grabación para todos los canales activos y envía nuevas consultas al NVR, lo cual es muy útil para cargar archivos grabados hace apenas unos momentos (reemplazando el botón de texto anterior).
-  * **Icono de hoy (fecha/número de hoy):** salta instantáneamente al día actual (reemplazando el botón de texto anterior).
-* **Atajos de velocidad de reproducción**:
-  * **Iconos „1x”, „2x” y „4x”**: cambia instantáneamente el multiplicador de velocidad de reproducción.
-* **Botones de salto del VCR**:
-  * **Iconos de "15", "45" y "60" con flechas circulares**: te permiten avanzar o retroceder rápidamente la cantidad de segundos especificada.
-* **Barras de disponibilidad de grabación**: las barras de colores que representan los segmentos de vídeo encontrados en el disco de la grabadora se muestran debajo de la línea de tiempo. Un sistema de almacenamiento en caché evita que parpadeen mientras se arrastran.
-* **Seguimiento automático (seguimiento del indicador):**: el indicador de reproducción (línea roja vertical) se monitorea constantemente. Si el indicador sale del rango visible de la línea de tiempo, la vista se desplazará automáticamente para centrarlo. Esta opción se bloquea de forma inteligente durante el arrastre manual del indicador por parte del usuario.
+* **Desplazamiento de rebobinado configurable**: Al abrir la reproducción del archivo desde Live View se retrocede según el desplazamiento configurado en *Configuración → Reproducción* (`playbackOffsetSeconds`).
+* **Intervalo de línea de tiempo predeterminado configurable**: establece la duración de la línea de tiempo visible predeterminada (`playbackTimelineHours`) en *Configuración → Reproducción*.
+* **Pausar cuadrículas grandes en archivo**: habilite `pauseLargeGridsOnArchive` (con un umbral de cámara) para pausar cuadrículas en vivo pesadas mientras revisa el material de archivo.
+* **Navegación y zoom**: arrastre la línea de tiempo hacia la izquierda o hacia la derecha con el mouse y haga zoom suavemente con la rueda de desplazamiento.
+* **Atajos de zoom rápido**: Botones redondos **1h**, **8h** y **24h** más el icono **Centro (cruz)**.
+* **Navegación por fecha**: **<** (previous day), **>** (día siguiente), **Calendario**, **Actualizar** (borra el caché y vuelve a consultar) y **Hoy**.
+* **Saltos de velocidad y VCR**: velocidades de reproducción **1x**, **2x**, **4x** y botones de salto de **15**, **45**, **60** segundos.
+* **Barras de disponibilidad y seguimiento automático**: las barras de colores muestran segmentos grabados en el disco. El cabezal de reproducción rojo recibe un seguimiento continuo y se centra automáticamente al salir de la vista (se detiene mientras se arrastra manualmente).
 
-### Panel lateral de la cámara en la ventana de reproducción
-Una lista lateral vertical en el borde derecho del reproductor enumera todos los NVR configurados y sus canales de cámara:
-* **Agregar y reorganizar canales (arrastrar, soltar y hacer clic):**: haga clic en un canal (o en su botón **"+"**) en la barra lateral para agregarlo a la ranura activa, o arrastre cualquier cámara directamente a cualquier ranura de jugador (incluidas las ranuras vacías) sin interrumpir ni recargar las cámaras que ya se están reproduciendo. También puedes arrastrar espacios de jugadores directamente entre sí en la cuadrícula de archivo para intercambiar posiciones; Al hacer clic nuevamente en una cámara activa en la barra lateral, se elimina de la cuadrícula.
-* **Menú contextual del canal**: al hacer clic con el botón derecho en una ranura de vídeo activa en la cuadrícula de reproducción, se abre un menú para:
-  * Alternar calidad de vídeo (Transmisión principal/Transmisión secundaria).
-  * Cerrar/eliminar el reproductor activo de la reproducción del archivo.
+### Barra lateral de cámara de archivo
+Enumera todos los canales activos (no deshabilitados) en las grabadoras configuradas:
+* **Agregar e intercambiar (arrastrar y soltar o hacer clic)**: haz clic en un canal (o en su botón **+**) o arrástralo a cualquier ranura de jugador sin interrumpir a los jugadores en ejecución. Arrastra jugadores entre tragamonedas para intercambiarlos.
+* **Menú contextual**: haga clic derecho en una ranura para cambiar la transmisión principal/secundaria o cerrar el reproductor.
 
 ---
 
 ## 8. Descarga de grabaciones (descargador)
 
-Desde la ventana Archivo de reproducción, puede descargar segmentos seleccionados de grabaciones directamente a la unidad de su computadora como archivos MP4:
-1. Haga clic en el ícono de descarga (flecha hacia abajo) al lado de la cámara seleccionada.
-2. Seleccione el rango de tiempo (inicio y final de la grabación).
-3. Seleccione la ubicación para guardar el archivo de destino.
+Exporte los rangos de grabación seleccionados directamente a MP4 desde la ventana Archivo de reproducción:
+1. Haga clic en el icono de descarga (flecha hacia abajo) de la cámara.
+2. Seleccione el rango de tiempo de inicio y finalización.
+3. Elija la ruta de destino.
 4. Haga clic en **Descargar**.
 
 ### Funciones de descarga avanzadas:
-* **Descarga secuencial de segmentos (partes de 1 GB)**: el programa divide automáticamente su consulta de rango de tiempo en segmentos de archivos físicos (aproximadamente 1 GB cada uno en la unidad NVR) y los descarga y convierte uno por uno (utilizando archivos temporales `.pspart` que se convierten directamente al formato `.mp4`). Esto garantiza descargas altamente estables de rangos de larga duración sin desbordamiento de memoria ni bloqueos de conversión de FFmpeg.
-* **Visualización del progreso general**: la barra de progreso (color verde azulado brillante) muestra el progreso de descarga general de la cámara en todos los segmentos. El texto de estado superpuesto en la barra de progreso muestra la parte actual y los porcentajes, por ejemplo, `Downloading part 1 of 3... 45% (Overall: 15%)`, con un estilo de contorno para garantizar la legibilidad en cualquier fondo.
-* **Limpieza de IP de nombre de archivo**: los nombres de archivos de vídeo (y las instantáneas en vivo/archivadas) se eliminan automáticamente de las direcciones IP de NVR/DVR para mantenerlos limpios y legibles por humanos (por ejemplo, `4_Wejscie_glowne_2026-06-15.mp4` en lugar de `<RECORDER_IP>_4_Wejscie...`).
+* **Descarga de segmentos secuenciales (partes de 1 GB)**: divide automáticamente rangos largos en segmentos de ~1 GB y los descarga/remuxiza secuencialmente a través de archivos temporales `.pspart` en `.mp4`.
+* **Descifrado sobre la marcha (Stream Encryption BETA)**: Las grabadoras con un `streamKey` configurado descifran y generan automáticamente archivos `.mp4` reproducibles.
+* **Carpeta de descarga temporal personalizada (`Default` / `Custom`)**: elija un directorio dedicado para archivos temporales `.pspart` en *Configuración → Guardar*: ideal para unidades USB, recursos compartidos NAS o carpetas sincronizadas en la nube.
+* **Visualización del progreso general**: muestra tanto el progreso de la pieza actual como el porcentaje general en todos los segmentos.
+* **Limpieza de IP de nombre de archivo**: elimina automáticamente las direcciones IP de la grabadora de los nombres de archivos de vídeo e instantáneas (por ejemplo, `4_Main_Entrance_2026-06-15.mp4`).
 
 ---
 
 ## 9. Configuración avanzada y personalización en la ventana de opciones
 
-La ventana de opciones y configuración (`SideBar`) consta de seis pestañas dedicadas:
+La barra lateral de Opciones está organizada en pestañas principales y subpestañas claras (*Detalles de la ventana gráfica* y *Herramientas de diseño y cuadrícula* se abren contextualmente haciendo clic con el botón derecho o el menú de hamburguesa):
 
-### 1. Detalles de la ventana gráfica (icono de monitor)
-Muestra los parámetros avanzados del mosaico de cuadrícula seleccionado actualmente. Le permite:
-* Escriba una **URL de transmisión principal** personalizada (RTSP/ONVIF) y una **URL de copia de seguridad secundaria** para configuraciones manuales.
-* Alterna silenciar/activar el canal de audio de la transmisión de la cámara seleccionada.
-* Ingrese anulaciones de decodificador avanzado en el cuadro de texto **Anulación de opciones de FFmpeg**.
-> [!CONSEJO]
-> Para obtener la conexión de transmisión más rápida y la máxima estabilidad a través de RTSP, los parámetros recomendados son:
-> ```ini
-> -analyzeduration 0 -probesize 500000 -fflags nobuffer -flags low_delay -rtsp_transport tcp
-> ```
+### 1. Grabadoras (icono del servidor)
+Administrador de conexión completo de Hikvision NVR/DVR que incluye puertos SDK/HTTP/RTSP, Stream Key, alternancia de PTZ, restauración de diseño y administración de cámara con alternancia de canales inactivos (consulte la Sección 3).
 
-### 2. Herramientas de diseño y cuadrícula (icono de controles deslizantes)
-Opciones avanzadas de personalización de la cuadrícula de pantalla:
-* Cambio rápido para el modo de pantalla completa.
-* **Fusión de celdas asimétricas (Fusionar celdas resaltadas)**: un editor de diseño muy avanzado. Mantenga presionada la tecla **Ctrl** o **Mayús** y haga clic para seleccionar varios mosaicos adyacentes en la cuadrícula, o use su teclado manteniendo presionada la tecla **Mayús** y navegando con las **teclas de flecha**, luego haga clic en "Combinar celdas resaltadas" para fusionarlas en una única ventana gráfica más grande. Esto le permite crear diseños de cuadrícula asimétrica totalmente personalizados (por ejemplo, un panel de cámara enorme con feeds más pequeños a su alrededor).
+### 2. Presets/Vistas (Icono de estrella)
+Cree diseños de cuadrícula guardados, reordene mediante **arrastrar y soltar**, alterne la visibilidad de la barra superior, elija un **color de insignia** y anule la **Decodificación de video (`Default` / `GPU` / `CPU`)** por diseño.
 
-### 3. Grabadoras (icono del servidor)
-Administrador de configuración completo para conexiones a dispositivos NVR/DVR de Hikvision (descrito en detalle en la Sección 3).
+#### 2a. Grupos de diseño (en Presets)
+Editor de dos columnas con vista previa en vivo de la barra superior: grupos enmarcados plegables, **contraído de forma predeterminada**/valores predeterminados de pin, separadores de **salto de línea** (`↵`), *oculto/solo grupo/en la barra* y ordenamiento mediante arrastrar y soltar (consulte la Sección 5).
 
-### 4. Presets (icono de estrella)
-Administrador de sus diseños de cuadrícula guardados y asignaciones de cámara. Permite crear plantillas de cuadrícula vacías, cambiar su orden, alternar su visibilidad en la barra superior (a través del interruptor "Visible") o activarlas en la ventana actual.
+### 3. Configuración (icono de engranaje)
+* **Generalidades**:
+  * **Permitir ejecutar múltiples instancias de aplicaciones** (modo de instancia única de forma predeterminada).
+  * **Límite de ventana auxiliar** (`0–3`).
+  * **Recuerde las posiciones de las ventanas, los monitores y las ventanas abiertas después del reinicio** (`rememberWindowPlacement`).
+  * **Recuerde la vista cargada en ventanas auxiliares después del reinicio** (`rememberAuxiliaryLayouts`).
+  * **Restablecer las posiciones de las ventanas a las predeterminadas**: mueve la ventana principal y todas las ventanas auxiliares abiertas al monitor principal sin interrumpir las transmisiones en vivo.
+  * **Genere registros de diagnóstico completos** (`kvision_diagnostic.log`): también se puede alternar en vivo sin reiniciar desde la WebUI.
+  * **Buscar actualizaciones automáticamente** (cada 12 horas), **Silenciar el brillo de actualización pulsante** y **Canal de actualización personalizado** (`updateChannel`).
+* **Estación de cámara**:
+  * **Evita que la computadora entre en suspensión mientras KVision está abierto** (habilitado de forma predeterminada).
+  * **Evita que la pantalla se ponga en blanco y el protector de pantalla mientras KVision está abierto** (habilitado de forma predeterminada; en Linux, vuelve a adquirir inhibidores de D-Bus automáticamente si los servicios de escritorio se inician tarde o se reinician).
+  * **Inicie KVision en pantalla completa cuando inicio sesión** (inicio automático de Linux XDG fuera de Flatpak; clave de registro de Windows `HKCU\...\Run`; deshabilitado de forma predeterminada).
+* **Audio**:
+  * **Desactiva el audio por completo**.
+  * **Maximizar la cámara a pantalla completa no activa el silencio**.
+* **Monitoreo de estado de NVR (`NvrMonitoring`)**:
+  * Alternadores individuales para errores de inicio de sesión/fuera de línea, sobrecarga de CPU (>85%), fallas de hardware de la grabadora, errores de HDD, unidades sin formato y unidades llenas sin sobrescritura de bucle.
+* **Reproducción**:
+  * Desplazamiento de rebobinado predeterminado (`playbackOffsetSeconds`), intervalo de línea de tiempo predeterminado (`playbackTimelineHours`) y **Pausar la vista en vivo en cuadrículas grandes cuando el archivo está abierto** (`pauseLargeGridsOnArchive` + umbral).
+* **Guardando**:
+  * Ruta de instantáneas predeterminada, ruta de grabaciones predeterminada y **Carpeta de descarga temporal (`Default` / `Custom`)** para archivos `.pspart`.
+* **Configuración de medios del sistema (FFmpeg)**:
+  * Opciones globales de FFmpeg predeterminadas para cámaras nuevas (recomendado: `-analyzeduration 100000 -probesize 500000 -fflags nobuffer -flags low_delay`) y el botón **Actualizar todas las cámaras**.
+  * > [!CONSEJO]
+  * > En configuraciones anteriores, cambie `-analyzeduration 0` a `-analyzeduration 100000` (0,1 s) para que las cámaras sin pistas de audio no se detengan durante el tiempo de espera de 5 segundos de FFmpeg.
+  * `-fflags nobuffer` reduce la latencia pero puede tartamudear en enlaces inestables; `-flags low_delay` acelera el renderizado, pero puede emborronar las secuencias de fotogramas B en cámara rápida.
+  * Marque **"Ignorar la configuración global de FFmpeg"** en un cuadro de diálogo de Configuración de ventana gráfica individual para excluir ese mosaico de las actualizaciones masivas.
+* **Idioma**: predeterminado del sistema más **22 idiomas adicionales** (23 idiomas en total).
 
-### 4a. Grupos de diseño (icono de grupos)
-Espacio de trabajo dedicado debajo de **Preajustes** para agrupar diseños personalizados, vistas de NVR y cuadrículas de NVR en cajas de acoplamiento enmarcadas plegables en la barra superior, reordenar ajustes preestablecidos y grupos mediante arrastrar y soltar, configurar **Contraído de forma predeterminada**/Pin predeterminados, insertar separadores de **Salto de línea** (`↵`) y alternar **Mostrar también como desagrupado** (descrito paso a paso en la Sección 5).
+#### 3a. Interfaz de usuario (en Configuración)
+* **Configuración del menú contextual (9 alternancias)**: Habilitar el menú contextual, Permitir el intercambio de ventanas gráficas, Habilitar *Quitar cámara*, Habilitar *Cambiar nombre*, Permitir cambiar la configuración de las ventanas gráficas, Habilitar *Selección de transmisión*, Permitir cambiar la relación de aspecto de las ventanas gráficas (*Ajuste de video*), Habilitar fusionar y dividir ventanas gráficas y Habilitar *Agregar cámara*.
+* **Video Fit**: Modo global `Stretch` / `Fit` / `Fill` y botón **Restablecer ventanas gráficas**.
+* **Superposiciones de ventana gráfica**: estado del canal (arriba a la izquierda), información de la cámara (abajo a la izquierda), **detalles de decodificación en la insignia**, íconos de control solo al pasar el mouse, campos de información solo al pasar el mouse, **tamaño de fuente de la insignia de la ventana gráfica (`viewportBadgeFontSize`)** y **transparencia de fondo de la barra de acción y volumen (`0%–100%`)**.
+* **Comportamiento de la ventana y la barra superior**: muestra la barra superior de forma predeterminada, **altura del disparador al pasar el mouse (px)**, **oculta demora (ms)**, **transparencia del fondo de la barra superior (`0%–100%`)**, oculta el cursor del mouse en pantalla completa y **deshabilita la animación de zoom de la ventana gráfica**.
 
-### 5. Configuración (icono de engranaje)
-Permite ajustar la configuración global de la aplicación:
-* **Permitir ejecutar múltiples instancias**: marcar esta casilla permite lanzar múltiples copias paralelas del proceso de KVision (de manera predeterminada, restringe las ejecuciones a una única instancia activa).
-* **Configuración de colapso automático**: personaliza el tiempo de la animación deslizante para la barra superior y el panel de estadísticas.
-* **Transparencia del fondo de la barra superior**: ajusta la opacidad del fondo de la barra superior (`0%` = superficie oscura opaca sólida, `100%` = fondo completamente transparente), sincronizado en vivo en todas las ventanas.
-* **Permitir el intercambio de ventanas gráficas**: la casilla de verificación *"Permitir el intercambio de lugares de las ventanas gráficas"* le permite reorganizar las posiciones de la cámara en la cuadrícula sobre la marcha (haga clic con el botón derecho en el mosaico de origen -> Elija "Intercambiar ventanas gráficas" -> haga clic con el botón izquierdo en el mosaico de destino).
-* **Permisos de clic derecho**: cambia para bloquear/desbloquear controles interactivos en el menú contextual del botón derecho (Habilitar el menú contextual, Permitir el intercambio de ventanas gráficas, Habilitar la opción 'Eliminar cámara', Permitir cambiar la configuración de la ventana gráfica, Habilitar la selección de calidad principal/secundaria de la transmisión).
-* **Activar silencio automáticamente**: activa automáticamente la transmisión de audio de la ventana gráfica activa al ingresar al modo de pantalla completa.
-* **Ocultar cursor en pantalla completa**: la casilla de verificación *"Ocultar cursor en modo de pantalla completa"* oculta automáticamente el cursor del mouse después de un breve período de inactividad durante la visualización en pantalla completa para garantizar una vista sin obstáculos.
-* **Selección de idioma**: cambia instantáneamente la traducción de la interfaz (predeterminado del sistema, polaco, inglés).
-* **Preferencias de UI**: Ocultar/mostrar etiquetas de estado de la ventana gráfica o insignias de control (como ocultar automáticamente las superposiciones de control en la esquina inferior derecha de los mosaicos a menos que se coloque el cursor sobre él).
-* **Opciones de FFmpeg predeterminadas y actualización masiva**: permite configurar opciones globales de FFmpeg aplicadas a nuevas ventanas gráficas (recomendado: `-analyzeduration 100000 -probesize 500000 -fflags nobuffer -flags low_delay`).
-  * > **[RECOMENDACIÓN]** Si está migrando desde una versión anterior de KVision (anterior a v2.4.5), se recomienda cambiar `-analyzeduration 0` a `-analyzeduration 100000` en la configuración global y hacer clic en "Actualizar todas las cámaras". Configurar `0` en transmisiones sin una pista de audio provoca retrasos en el cambio porque FFmpeg se bloqueará durante un tiempo de espera codificado de 5 segundos en espera de paquetes de audio. Establecer un valor muy bajo (por ejemplo, 100.000 microsegundos = 0,1 s) resuelve completamente este problema manteniendo la conmutación instantánea.
-  * **Botón Actualizar todas las cámaras**: El botón *„Zaktualizuj wszystkie kamery”* aplica estas opciones globales a todas las ventanas gráficas configuradas.
-  * **Indicadores de baja latencia (`nobuffer`, `low_delay`)**:
-    * `-fflags nobuffer` desactiva el almacenamiento en búfer interno de paquetes del demultiplexor para eliminar el retraso en la transmisión con el tiempo, pero puede provocar interrupciones si la conexión de red a la cámara es inestable.
-    * `-flags low_delay` le indica al decodificador que genere fotogramas inmediatamente, pero puede provocar breves artefactos o manchas en secuencias que utilizan fotogramas B en movimientos rápidos.
-  * **Anular casilla de verificación**: puede excluir ventanas gráficas específicas de actualizaciones globales o valores predeterminados dinámicos marcando **"Nie uwzględniaj zmian w globalnych ustawieniach FFMpeg"** en el cuadro de diálogo Configuración de ventana gráfica individual. Útil para solucionar problemas de cámaras que tartamudean.
+#### 3b. Decodificación y calidad (en Configuración)
+La aceleración de hardware es **estrictamente opcional**: KVision utiliza de forma predeterminada la decodificación de CPU:
+* **Decodificación de vídeo (GPU/CPU)**:
+  * Modo global: `CPU` (predeterminado) o `Auto (GPU)`.
+  * Umbral de cámara de diseño automático (`maxGpuStreams`) y **límite de ranura de GPU concurrente compartido (`1–64`, `maxGpuSlots`)** en todas las ventanas (los cambios en vivo se reequilibran sin problemas después de 300 ms).
+  * **Prioridad de pantalla completa** y **protección de seguridad VRAM/RAM** automática (NVML, Linux DRM sysfs, Windows DXGI) con un disyuntor de controlador de 30 segundos e indicador de estado `VRAM limit`.
+  * **Permitir decodificación de GPU en ventanas auxiliares** y **Mostrar detalles de decodificación en la insignia de la ventana gráfica**.
+  * Anulaciones por diseño (*Predeterminado/GPU/CPU*).
+* **Perfil de rendimiento (hardware débil)** (independiente de la decodificación de CPU/GPU):
+  * **Normal (completo)**: resolución nativa, escalado suave, FPS sin límite (predeterminado).
+  * **Eco (Suave)**: Límite de FPS de cuadrícula configurable (`5 / 8 / 10 / 12 / 15`), salto de fotograma B, reducción de escala inteligente de transmisiones más anchas que `960 px` a `640 px` (sin modificar las subtransmisiones regulares) y suavizado de cuadrícula deshabilitado.
+  * **Ultra-Eco (fotogramas clave)**: fotogramas clave solo en cuadrículas con más de 4 cámaras.
+  * La calidad nativa completa y los FPS se restauran automáticamente en pantalla completa, modo 1:1 y reproducción rápida.
+* **Pausar la decodificación y renderizado de video cuando la ventana está minimizada**: pausa por ventana en Windows, X11 y Wayland/KWin mientras mantiene activas las conexiones RTSP.
+* **Transmisión global de cámaras**: cambia todas las cámaras *automáticas* globalmente entre `Auto`, `Main stream` y `Sub-stream` (las cámaras fijadas manualmente mantienen su elección).
 
+#### 3c. Control remoto: LAN WebUI (en Configuración)
+Panel de control web de red local integrado (**deshabilitado de forma predeterminada**):
+* **Protocolo y seguridad**: El valor predeterminado es **HTTPS (TLS 1.2+)** con un certificado autofirmado generado automáticamente (o personalizado `.crt`/`.key`), autenticación HTTP Digest, nombre de estación de trabajo configurable y puerto (predeterminado `8787`).
+* **Capacidades de la interfaz de usuario web**:
+  * Controles por ventana para la ventana principal y cada ventana auxiliar (cambio de diseño, pantalla completa, abrir/cerrar ventanas auxiliares, superposición de **identificación de monitores** de 3 segundos, alternancia de persistencia de ubicación/vista, restablecimiento de posiciones de ventana).
+  * **Vista previa de cuadrícula en vivo**: Admite hasta `9×9` (81 cámaras), instantáneas bajo demanda que conservan la relación de aspecto y `Video fit` y una opción para **Ocultar insignias**.
+  * GPU/CPU remota, límites de ranuras, perfil de rendimiento, tamaño de fuente de la insignia, superposición y controles del menú contextual.
+  * Gráficos de estadísticas de doble línea en tiempo real (CPU/GPU/VRAM/RAM/red).
+  * **Modal de estado de NVR** (detalles del error, silencio por grabadora, *Verificar ahora*).
+  * **Administrador de copias de seguridad (`ConfigBackup`) y exportación/importación**: descubre `backups/` y `KVision.conf.bak`, crea nuevas copias de seguridad (`0600`), admite la restauración e importación del lado del host local con una **copia de seguridad obligatoria** y una **confirmación doble**. Las descargas requieren **HTTPS** y ofrecen **sin contraseñas** (eliminación de contraseñas/hashes de WebUI, contraseñas de NVR, `streamKey` y credenciales de URL RTSP) o **completas** (después de una advertencia de seguridad).
+  * **Alternancia de registro de diagnóstico** en vivo y descarga de registros, **visor de registros de auditoría** de solo lectura, verificación de actualizaciones y reinicio remoto.
+* **Control de acceso IP (escritorio/solo CLI, denegación predeterminada)**: permite redes LAN privadas (RFC 1918) y localhost de forma predeterminada. Admite IP individuales, subredes CIDR y rangos de IPv4 (la lista bloqueada siempre anula la lista permitida), un probador de IP en vivo, advertencias públicas/comodín e IP bloqueadas recientemente con un solo clic *+ Permitir*.
+* **Registro de auditoría de 30 días (`remote_audit.jsonl`)**: Registro persistente solo para el propietario de inicios de sesión, bloqueos, IP bloqueadas, eventos del servidor y acciones de WebUI con filtrado de categorías (*Todos/Inicios de sesión/Acciones/Bloqueados*) y búsqueda. La retención (`30` días predeterminados, rango `1–3650`) se puede editar intencionalmente solo a través de `KVision.conf` o CLI.
 
-### 6. Registro de cambios (icono de reloj/documento)
-Presenta una línea de tiempo interactiva que muestra el historial completo de lanzamientos, actualizaciones, correcciones de errores y funciones adicionales de KVision, lo que garantiza que tenga acceso directo a los detalles de las actualizaciones del programa.
+### 4. Importar/Exportar (icono de copia de seguridad)
+Transfiera configuraciones completas (`KVision.conf` / `KVision.ini`) entre Linux y Windows con desinfección automática de rutas, limpieza de rutas de certificados TLS/carpetas incompatibles, una copia de seguridad de seguridad antes de la importación e información de ruta de archivo de configuración activa.
+
+### 5. Registro de cambios (icono de documento/reloj)
+Historial de lanzamientos interactivo de versiones de KVision, nuevas funciones y correcciones de errores.
+
+### 6. Acerca de (icono de información)
+Información de la versión, créditos del autor, crédito original de `cctv-viewer`, enlaces de GitHub/soporte y enlaces a scripts de repositorio útiles en `tools/`.
 
 ---
 
 ## 10. Atajos de teclado y controles del mouse
 
 ### Atajos de teclado:
-| Tecla/Atajo | Acción |
+| Tecla/atajo | Acción |
 |---|---|
 | **F** / **F11** | Alternar el modo de pantalla completa. |
-| **M** | Silenciar/activar audio (funciona para la cámara activa con audio). |
-| **Espacio** | Reproducir/Pausar la reproducción en la ventana Archivo de reproducción. |
-| **Alt + 1** a **Alt + 9** | Cambio rápido a un preajuste/diseño en los índices 1 a 9. |
-| **Alt + Flecha izquierda** | Cambio rápido al ajuste preestablecido/diseño anterior de la colección. |
-| **Alt + Flecha derecha** | Cambio rápido al siguiente ajuste preestablecido/diseño de la colección. |
-| **Teclas de flecha (arriba/abajo/izquierda/derecha)** | Navegue y mueva el enfoque/selección activo entre las ventanas de visualización de la cámara. |
-| **Mayús + teclas de flecha** | Seleccione varias ventanas de visualización de cámaras adyacentes simultáneamente (utilizadas para fusionar celdas, etc.). |
-| **Ctrl + N** | Abra una nueva ventana auxiliar independiente. |
-| **+** / **-** | Acercar/alejar (cámaras Hikvision con capacidad PTZ). |
-| **teclas de flecha** (pantalla completa / diseño 1x1) | Cámaras Hikvision con capacidad de giro/inclinación PTZ mientras se sostiene; suelte para parar. |
-| **Mayús** (arrastrar marco) | Fuerce la selección de marco para bloquear una relación de aspecto de 16:9 durante el zoom interactivo. |
-| **Esc** | Salga del modo de pantalla completa/cancele la selección de ventana gráfica activa. |
+| **METRO** | Silenciar/reactivar audio (cámara activa con audio). |
+| **Espacio** | Reproducir/Pausar en la ventana Archivo de reproducción. |
+| **Alt + 1** a **Alt + 9** | Cambie al índice de preajuste/diseño del 1 al 9. |
+| **Alt + Flecha izquierda** | Cambia al diseño/preajuste anterior. |
+| **Alt + Flecha derecha** | Cambie al siguiente preajuste/diseño. |
+| **Teclas de flecha (arriba/abajo/izquierda/derecha)** | Navegue por la selección activa entre ventanas gráficas de la cámara. |
+| **Mayús + teclas de flecha** | Seleccione varias ventanas gráficas adyacentes (por ejemplo, para fusionar celdas). |
+| **Ctrl + F** / **Ctrl + S** | Abra/alterne la búsqueda de cámara. |
+| **Ctrl + N** | Abra una nueva ventana auxiliar. |
+| **Ctrl + Q** | Salga de KVision (con mensaje de confirmación). |
+| **F2** | Edite la división de cuadrícula personalizada en *Herramientas de diseño y cuadrícula*. |
+| **+** / **-** | Acercar/alejar el zoom óptico (cámaras Hikvision con capacidad PTZ). |
+| **Teclas de flecha** (pantalla completa / 1x1 / teclado PTZ abierto) | Cámaras Hikvision con capacidad de giro/inclinación PTZ mientras se sostiene; suelte para parar. |
+| **Mayús** (arrastrar marquesina) | Bloquee la relación de aspecto 16:9 durante el zoom interactivo. |
+| **Esc** | Salga de la pantalla completa/cierre los cuadros de diálogo activos, cierre el panel PTZ, *Opciones/Configuración*, *Cámaras grabadoras* o *Herramientas de diseño y cuadrícula*. |
 
 ### Interacción del ratón:
 * **Botón izquierdo del ratón**:
-  * **Haga doble clic** en la ventana gráfica de una cámara en la cuadrícula para maximizarla a pantalla completa. Otro doble clic restaura la vista de cuadrícula.
-  * Arrastra la línea de tiempo en la ventana de Reproducción para navegar.
-* **Botón central del ratón (haga clic y arrastre con la rueda de desplazamiento)**:
-  * Arrastre para desplazarse y mover la imagen ampliada/ampliada digitalmente alrededor del campo de visión de la ventana gráfica (funciona en Live, Archive y Mini-player).
-* **Botón derecho del ratón (menú contextual)**:
-  * Abre un menú de configuración rápida para la ventana gráfica seleccionada (permite eliminar la cámara de la cuadrícula, cambiar entre secuencias principal/secundaria o acceder a parámetros de visualización individuales).
+  * **Haga doble clic** en un mosaico de cámara para maximizarlo a pantalla completa; haga doble clic nuevamente para restaurar la cuadrícula.
+  * Arrastre la línea de tiempo en Playback Archive para una navegación fluida.
+* **Botón central del ratón (hacer clic con la rueda y arrastrar)**:
+  * Panorámica de vídeo con zoom digital (en vivo, archivo y minirreproductor).
+* **Botón derecho del ratón (Menú contextual)**:
+  * Abre acciones rápidas para el mosaico en el que se hizo clic (eliminar, cambiar el nombre, agregar cámara, selección de transmisión principal/secundaria, relación de aspecto, fusionar/dividir, configuración de ventana gráfica).
 * **Rueda de desplazamiento del ratón**:
-  * Ajusta la escala (Zoom) de la línea de tiempo en el reproductor de archivos de reproducción.
+  * Haga zoom en la línea de tiempo en Playback Archive.
 
 ---
 
 ## 11. Toma de instantáneas y configuración de rutas
 
-La aplicación le permite capturar rápidamente instantáneas de alta calidad desde cualquier ventana de visualización de la cámara, tanto en el modo Vista en vivo como en el modo Archivo de reproducción.
+Capture instantáneas de alta calidad desde cualquier ventana gráfica en Vista en vivo o Archivo de reproducción.
 
 ### Tomar instantáneas:
-1. Un botón de superposición de icono de cámara está disponible en la esquina inferior derecha de cada ventana gráfica (detallado en la Sección 4).
-2. Al hacer clic en el icono de la cámara se captura el fotograma y se guarda como una imagen JPEG (calidad 98, prácticamente sin pérdidas).
-3. Una captura exitosa se confirma cuando el ícono de la cámara parpadea en naranja (`#ff7a00`) durante exactamente 1 segundo.
-4. **Resolución completa**: en el modo Archivo de reproducción, las instantáneas se guardan con la resolución de origen nativa completa de la transmisión directamente desde el búfer de fotogramas del descodificador, independientemente del tamaño de la ventana gráfica activa en la pantalla o de la escala de visualización.
+1. Haga clic en el icono de la cámara superpuesto en la esquina inferior derecha de cualquier ventana gráfica.
+2. El fotograma se guarda como JPEG (calidad 98, prácticamente sin pérdidas).
+3. El icono de la cámara parpadea en naranja (`#ff7a00`) durante 1 segundo para confirmar.
+4. **Resolución completa**: las instantáneas de archivo se capturan con la resolución completa del decodificador nativo de la transmisión, independientemente del tamaño del mosaico o la escala de visualización.
 
 ### Guardar configuraciones de ruta:
-1. Vaya a la pestaña **Configuración** (icono de engranaje en la ventana de opciones).
-2. En la sección **Guardar** ("Zapis") puedes configurar las rutas predeterminadas:
-   * **Ruta de instantáneas predeterminada**: carpeta donde se guardarán las instantáneas (el valor predeterminado es `~/Obrazy/CCTV`).
-   * **Ruta de grabaciones predeterminada**: carpeta donde se guardarán los videos MP4 descargados (el valor predeterminado es `~/Wideo/CCTV`).
-3. Al hacer clic en el botón del navegador `...` se abre el selector de carpetas nativas de su sistema operativo (Breeze en KDE).
-4. **Comportamiento del botón del navegador**: el selector de directorio se abre precisamente en la ruta escrita en el campo de texto (si existe). Si el campo está vacío, no es válido o apunta a una carpeta a la que no tiene acceso, el cuadro de diálogo vuelve a aparecer y se abre en su directorio de inicio (`~/`).
+1. Vaya a **Configuración** (icono de engranaje).
+2. En **Guardando**, configure:
+   * **Ruta de instantáneas predeterminada**: Carpeta para instantáneas (la carpeta predeterminada es la Imágenes del sistema operativo, por ejemplo, `Pictures/CCTV`).
+   * **Ruta de grabación predeterminada**: Carpeta para clips MP4 descargados (la carpeta de videos del sistema operativo está predeterminada, por ejemplo, `Videos/CCTV`).
+   * **Carpeta de descarga temporal (`Default` / `Custom`)**: Carpeta para archivos temporales `.pspart` creados durante las exportaciones MP4.
+3. Al hacer clic en `...` se abre el selector de carpetas del sistema operativo nativo.
+4. **Comportamiento del botón del navegador**: se abre en la ruta configurada si existe; de lo contrario, vuelve a su directorio de inicio.
 
 ### Configuración de la interfaz de usuario (UI):
-1. Vaya a la pestaña **Configuración** (icono de engranaje en la ventana de opciones) o abra la ventana **Opciones** ("Opcje").
-2. En la sección **Configuración de la interfaz de usuario**, puede personalizar la visibilidad de los elementos superpuestos en los kafelki/viewports de la cámara:
-   * **Mostrar el estado del canal en la esquina superior izquierda de la ventana gráfica** (habilitado de forma predeterminada): muestra información sobre la carga, la reproducción y el estado de la conexión.
-   * **Mostrar información de la cámara en la esquina inferior izquierda de la ventana gráfica** (activado de forma predeterminada): muestra el nombre de la cámara recuperado de la grabadora Hikvision.
-   * **Mostrar íconos de control en la esquina inferior derecha de la ventana gráfica solo al pasar el cursor** (habilitado de manera predeterminada): oculta automáticamente el panel de botones de control (instantánea, archivo, 1:1 píxel a píxel, zoom regional) cuando el cursor del mouse está fuera de la ventana gráfica de esa cámara específica. Los íconos aparecen instantáneamente tan pronto como mueve el mouse sobre la ventana gráfica (no es necesario hacer clic) y desaparecen al salir, maximizando la visibilidad de las transmisiones de su cámara.
-   * **Mostrar campos de información solo al pasar el cursor** (deshabilitado de forma predeterminada): opción análoga que oculta el estado en la parte superior izquierda y el nombre en la parte inferior izquierda de las ventanas gráficas, mostrando una secuencia de cámara completamente limpia a menos que el cursor se mueva sobre ese mosaico de cámara específico.
+1. Vaya a **Configuración → Interfaz de usuario**.
+2. Personalice las superposiciones de mosaicos y la legibilidad:
+   * **Mostrar el estado del canal en la esquina superior izquierda** (habilitado de forma predeterminada).
+   * **Mostrar información de la cámara en la esquina inferior izquierda** (habilitado de forma predeterminada).
+   * **Mostrar detalles de decodificación en la insignia de la ventana gráfica** (deshabilitado de forma predeterminada): muestra el controlador de GPU/CPU y la VRAM estimada.
+   * **Mostrar íconos de control solo al pasar el cursor** (habilitado de forma predeterminada).
+   * **Mostrar campos de información solo al pasar el cursor** (deshabilitado de forma predeterminada).
+   * **Tamaño de fuente de la insignia de la ventana gráfica** y **Transparencia del fondo de la barra de acción y volumen** (`0%–100%`).
+
+---
+
+## 12. Control remoto CLI sin cabeza e inspección de versiones (SSH/consola)
+
+KVision incluye un modo de consola sin cabeza que se ejecuta **sin un servidor de pantalla de escritorio (`DISPLAY` / Wayland)**, lo que lo hace ideal para administrar una estación de trabajo con cámara a través de SSH. Se comunica con la instancia de escritorio en ejecución a través de un socket IPC local con alcance de usuario (`kvision-ctl-<hash>`); en Linux, `libPlayCtrl.so` se carga de forma diferida, por lo que la salida estándar y la salida `--json` no contienen ruido `XOpenDisplay`.
+
+### Comandos básicos
+```bash
+# Check binary version and the running KVision instance version (PID, uptime)
+kvision version
+kvision version --running          # prints only the running version (exit 1 if stopped)
+kvision version --running --json
+
+# Show running instance status, station name, config file, and active WebUI URLs
+kvision status
+kvision status --json
+
+# Inspect WebUI Remote Control status (live or saved KVision.conf if stopped)
+kvision remote status
+kvision remote status --json
+
+# Interactive setup wizard in the terminal (hidden password prompt)
+kvision remote setup
+
+# Enable and configure WebUI in one command (recommended: --password-stdin)
+printf 'StrongPass123\n' | kvision remote enable --user admin --port 8787 --https --station-name "Gate" --password-stdin
+
+# Update IP access rules or regenerate the self-signed TLS certificate on the fly
+kvision remote config --allow-private true --allow-ip "10.0.0.0/24" --block-ip "192.168.1.99"
+kvision remote config --regen-cert
+
+# Disable WebUI immediately (version/status/remote CLI remains available)
+kvision remote disable
+```
+
+### Opciones comunes
+
+* `-c, --config <path>` — apunta a un archivo personalizado `KVision.conf` / `KVision.ini`.
+* `--demo` — apunta a una instancia de modo `--demo` aislada.
+* `--json` — salida JSON legible por máquina (funciona limpiamente con `jq`).
+* `--require-running` — sale con un error si no se está ejecutando ninguna instancia de KVision coincidente.
+* `-u, --user <name>` — Nombre de usuario de resumen HTTP.
+* `--password-prompt` / `--password-stdin`: ingresa la contraseña de forma segura sin dejarla en el historial del shell o `ps` (mínimo 8 caracteres).
+* `-p, --port <1024-65535>` — Puerto de escucha WebUI (predeterminado `8787`).
+* `--https` / `--http`: sirve a través de TLS 1.2+ (predeterminado) o HTTP simple.
+* `--cert <path>` / `--key <path>` / `--regen-cert`: use archivos de clave/certificado PEM personalizados o regenere el certificado autofirmado.
+* `--station-name <name>` — nombre de la estación de trabajo personalizada que se muestra en el encabezado de la WebUI.
+* `--allow-private <true|false>` / `--allow-loopback <true|false>` — alternar RFC 1918 LAN y acceso al host local.
+* `--allow-ip <rules>` / `--block-ip <rules>` — Lista de permitidos y lista de bloqueo de rango IP/CIDR/IPv4 (la lista de bloqueo siempre anula la lista de permitidos).
+* `--audit-retention <days>` — período de retención del registro de auditoría (`1–3650` días).
+
+### Notas de seguridad y respaldo sin conexión
+
+* **Cuando KVision no se está ejecutando**, `kvision remote enable|config|disable` valida todas las entradas y las guarda sin conexión en `KVision.conf` (incluido el resumen `passwordHash`) para que se apliquen automáticamente en el siguiente inicio. Pase `--require-running` en scripts de automatización para requerir una instancia en vivo.
+* **Cuando KVision se está ejecutando**, las actualizaciones se aplican inmediatamente y se sincronizan en vivo con *Configuración → Control remoto* si la ventana Configuración está abierta.
+* **Propiedad del usuario**: el socket IPC local está restringido al mismo usuario del sistema operativo que ejecuta KVision en el escritorio. Si te conectas vía SSH como `root`, ejecuta `sudo -u <desktop-user> kvision remote ...`.
+* Funciona de manera idéntica con archivos binarios empaquetados y archivos `.AppImage` (use la ruta completa al `.AppImage` si no está en `$PATH`).

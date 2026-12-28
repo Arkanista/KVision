@@ -20,6 +20,7 @@ on:
       - "kvision.rc"
       - "qtquickcontrols2.conf"
       - "packaging/windows/**"
+      - "tools/build_ffmpeg_windows.sh"
       - ".github/workflows/build-windows.yml"
   pull_request:
     paths:
@@ -31,10 +32,39 @@ on:
       - "kvision.rc"
       - "qtquickcontrols2.conf"
       - "packaging/windows/**"
+      - "tools/build_ffmpeg_windows.sh"
       - ".github/workflows/build-windows.yml"
 
 jobs:
+  ffmpeg:
+    name: Trimmed FFmpeg (cross-compiled)
+    if: github.ref_type == 'tag' || github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Release v')
+    runs-on: ubuntu-24.04
+    container: debian:trixie
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Cache
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ffmpeg-windows
+          key: ffmpeg-windows-${{ hashFiles('tools/build_ffmpeg_windows.sh') }}
+
+      - name: Build
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: bash tools/build_ffmpeg_windows.sh ffmpeg-windows
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ffmpeg-windows
+          path: ffmpeg-windows
+          retention-days: 1
+
   build:
+    needs: ffmpeg
     if: github.ref_type == 'tag' || github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Release v')
     runs-on: windows-2022
     permissions:
@@ -75,34 +105,19 @@ jobs:
           if (-not (Test-Path "$qt\bin\windeployqt.exe")) { throw "Qt install incomplete: $qt" }
           "QT_DIR=$qt" | Out-File -FilePath $env:GITHUB_ENV -Append
 
-      - name: Cache FFmpeg 8.1 shared (BtbN)
-        id: cache-ffmpeg
-        uses: actions/cache@v4
+      - name: Download the trimmed FFmpeg
+        uses: actions/download-artifact@v4
         with:
-          path: D:\a\ffmpeg-8.1
-          key: windows-ffmpeg-8.1-v1
+          name: ffmpeg-windows
+          path: ffmpeg
 
-      - name: Download FFmpeg 8.1 shared (BtbN)
+      - name: Locate FFmpeg
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $ffRoot = "D:\a\ffmpeg-8.1"
-          $d = $null
-          if (Test-Path $ffRoot) {
-            $d = (Get-ChildItem $ffRoot -Directory | Select-Object -First 1).FullName
-          }
-          if (-not $d -or -not (Test-Path "$d\include\libavcodec\avcodec.h")) {
-            $u = "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-gpl-shared-8.1.zip"
-            Invoke-WebRequest -Uri $u -OutFile ffmpeg.zip -UserAgent "curl"
-            if (Test-Path $ffRoot) { Remove-Item $ffRoot -Recurse -Force }
-            New-Item -ItemType Directory -Force -Path $ffRoot | Out-Null
-            Expand-Archive ffmpeg.zip -DestinationPath $ffRoot
-            Remove-Item ffmpeg.zip -Force
-            $d = (Get-ChildItem $ffRoot -Directory | Select-Object -First 1).FullName
-          } else {
-            Write-Host "Using cached FFmpeg 8.1 at $d"
-          }
-          if (-not $d -or -not (Test-Path "$d\include\libavcodec\avcodec.h")) { throw "FFmpeg headers missing in $d" }
+          $d = (Resolve-Path ffmpeg).Path
+          if (-not (Test-Path "$d\include\libavcodec\avcodec.h")) { throw "FFmpeg headers missing in $d" }
+          "FFMPEG_DIR=$d"         | Out-File -FilePath $env:GITHUB_ENV -Append
           "FFMPEG_INC=$d\include" | Out-File -FilePath $env:GITHUB_ENV -Append
           "FFMPEG_LIB=$d\lib"     | Out-File -FilePath $env:GITHUB_ENV -Append
           "FFMPEG_BIN=$d\bin"     | Out-File -FilePath $env:GITHUB_ENV -Append
@@ -206,6 +221,9 @@ jobs:
           if (Test-Path "$env:FFMPEG_BIN\ffmpeg.exe") {
             Copy-Item "$env:FFMPEG_BIN\ffmpeg.exe" $out\
           }
+          if (Test-Path "$env:FFMPEG_DIR\licenses") {
+            Copy-Item "$env:FFMPEG_DIR\licenses" "$out\licenses\ffmpeg" -Recurse
+          }
           Compress-Archive -Path "$out\*" -DestinationPath KVision-windows-x64.zip
           Write-Host "--- package ---"
           Get-ChildItem $out | Select-Object -First 40 | ForEach-Object { Write-Host $_.Name }
@@ -259,8 +277,7 @@ jobs:
           body: |
             Windows x64 build of KVision.
 
-            MSVC 2022 (Visual Studio 17), Qt 5.15.2 msvc2019_64, FFmpeg 8.1
-            shared, Hikvision HCNetSDK 6.1.9.48 runtime. Use the installer
+            MSVC 2022 (Visual Studio 17), Qt 5.15.2 msvc2019_64, FFmpeg 8.1.4 (trimmed), Hikvision HCNetSDK 6.1.9.48 runtime. Use the installer
             (`KVision-windows-x64-setup.exe`) or unpack the portable archive
             (`KVision-windows-x64.zip`) anywhere and run `kvision.exe`.
           files: |

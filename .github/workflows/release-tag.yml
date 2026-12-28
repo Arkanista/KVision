@@ -49,6 +49,7 @@ jobs:
       - name: Download all release artifacts
         uses: actions/download-artifact@v4
         with:
+          pattern: "*[vV]ision-*"
           path: release-assets
           merge-multiple: true
 
@@ -142,8 +143,7 @@ jobs:
           body: |
             Windows x64 build of KVision.
 
-            MSVC 2022 (Visual Studio 17), Qt 5.15.2 msvc2019_64, FFmpeg 8.1
-            shared, Hikvision HCNetSDK 6.1.9.48 runtime. Use the installer
+            MSVC 2022 (Visual Studio 17), Qt 5.15.2 msvc2019_64, FFmpeg 8.1.4 (trimmed), Hikvision HCNetSDK 6.1.9.48 runtime. Use the installer
             (`KVision-windows-x64-setup.exe`) or unpack the portable archive
             (`KVision-windows-x64.zip`) anywhere and run `kvision.exe`.
           files: |

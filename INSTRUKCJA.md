@@ -39,19 +39,22 @@ W tej sekcji opisano znaczenie wszystkich ikon i przycisków używanych w aplika
 * {ICON:minimize} **Minimalizuj**: Zwija okno programu na systemowy pasek zadań.
 * {ICON:options} **Opcje**: Otwiera lub zamyka wysuwany panel boczny ustawień i rejestratorów.
 * {ICON:new_window} **Nowe Okno**: Otwiera niezależne, dodatkowe okno pomocnicze na podgląd kamer.
+* {ICON:search} **Wyszukiwarka kamer (`Ctrl+F` / `Ctrl+S`)**: Otwiera szybkie wyszukiwanie kamer po nazwie lub adresie IP we wszystkich rejestratorach i układach.
+* {ICON:nvr_status} **Status zdrowia NVR**: Zielony (OK) lub pulsujący czerwony (błąd) wskaźnik monitoringu rejestratorów — kliknięcie otwiera okno diagnostyki `NvrStatusDialog`.
 * {ICON:archive} **Archiwum**: Otwiera odtwarzacz archiwum nagrań (Playback Window).
 * {ICON:instructions} **Instrukcja**: Wyświetla to okno z dokumentacją i pomocą techniczną.
-* {ICON:stats} **Statystyki**: Włącza/wyłącza lewy panel monitorujący zasoby systemowe (CPU, RAM, GPU, Sieć).
+* {ICON:stats} **Statystyki**: Włącza/wyłącza lewy panel monitorujący zasoby systemowe (CPU, RAM, GPU, VRAM, Sieć).
 * {ICON:lock} **Blokada Siatki**: Blokuje edycję i przypadkową zmianę układu siatki kamer.
-* {ICON:hamburger} **Więcej Opcji**: Otwiera zaawansowane narzędzia asymetrycznego scalania i geometrii siatki.
+* {ICON:hamburger} **Więcej Opcji**: Otwiera zaawansowane narzędzia układu, proporcji, dekodowania i asymetrycznego scalania siatki.
 
 ### Nakładki Viewportów (Kamery)
 * {ICON:snapshot} **Stopklatka**: Wykonuje bezstratny zrzut obrazu w pełnej rozdzielczości do pliku JPEG.
-* {ICON:play} **Archiwum Kamery**: Przechodzi do odtwarzania archiwum tej kamery (offset -15 minut wstecz).
+* {ICON:play} **Archiwum Kamery**: Przechodzi do odtwarzania archiwum tej kamery (z konfigurowalnym cofnięciem czasu).
 * {ICON:quick_play} **Szybki podgląd wstecz (Mini-odtwarzacz)**: Uruchamia odtwarzanie nagrań z ostatnich 30 minut bezpośrednio wewnątrz danego kafelka kamery, umożliwiając szybki przegląd niedawnych zdarzeń bez opuszczania widoku na żywo i bez otwierania pełnego okna archiwum.
 * {ICON:grid_1x1} **Tryb 1:1**: Wyświetla wideo w jego oryginalnej, natywnej rozdzielczości (bez rozciągania).
 * {ICON:zoom_in} **Powiększenie**: Włącza interaktywne zbliżenie wybranego prostokątem fragmentu wideo. Przytrzymanie klawisza `Shift` w trakcie zaznaczania wymusza proporcje 16:9. Przytrzymanie i przeciągnięcie wciśniętego kółka myszy pozwala na swobodne przesuwanie powiększonego obrazu (Pan Zoom).
 * {ICON:zoom_out} **Reset Zoomu**: Wyłącza zbliżenie cyfrowe i przywraca oryginalny kadr kamery.
+* {ICON:ptz} **Sterowanie PTZ**: Otwiera ekranowy panel 8-kierunkowy (pan/tilt/skosy), selektor prędkości (`1–7`), zoom optyczny (`+` / `−`), uchwyt przeciągania w rogu i przycisk zamykania (`×`) dla kamer Hikvision obsługujących PTZ.
 * {ICON:speaker_unmute} **Wyciszenie Audio**: Wskazuje odciszony dźwięk; kliknięcie wycisza strumień audio kamery.
 * {ICON:speaker_mute} **Odciszenie Audio**: Wskazuje wyciszony dźwięk; kliknięcie włącza strumień audio kamery.
 
@@ -93,14 +96,46 @@ W tej sekcji opisano znaczenie wszystkich ikon i przycisków używanych w aplika
 
 ## 2. Instalacja i Uruchamianie
 
-### Instalacja pakietu Arch Linux (Pacman)
-Aby zainstalować program z przygotowanej paczki binarnej, przejdź do katalogu `packaging/arch/` i wykonaj:
+Gotowe pakiety instalacyjne dla wszystkich wspieranych systemów są publikowane na stronie [GitHub Releases](https://github.com/Arkanista/KVision/releases).
+
+### Windows (x64)
+* **Instalator:** Pobierz i uruchom `KVision-windows-x64-setup.exe`.
+* **Wersja przenośna (Portable):** Rozpakuj `KVision-windows-x64.zip` do wybranego folderu i uruchom `kvision.exe`.
+
+### Arch Linux / CachyOS / Manjaro (Pacman)
+Aby zainstalować program z przygotowanej paczki binarnej, wykonaj:
 ```bash
-sudo pacman -U kvision-2.8.5-1-x86_64.pkg.tar.zst
+sudo pacman -U kvision-<version>-1-x86_64.pkg.tar.zst
 ```
 Pakiet automatycznie zainstaluje program, plik aktywacyjny `.desktop` oraz wymagane biblioteki Hikvision SDK w systemowej ścieżce `/usr/lib/kvision`.
 
-> **Uwaga (FFmpeg 9):** Paczka jest w pełni kompatybilna z bibliotekami FFmpeg 9 (`libavutil.so.61`) oraz nowoczesnymi środowiskami Arch Linux / CachyOS.
+### Debian / Ubuntu (gotowy pakiet `.deb`)
+```bash
+sudo apt install ./kvision_<version>_*_amd64.deb
+```
+
+### Fedora / RHEL (`.rpm`)
+```bash
+sudo dnf install ./kvision-<version>.*.rpm
+```
+
+### Linux Portable (AppImage)
+Nadaj uprawnienia do uruchomienia i odpal plik (aktualizacje różnicowe obsługiwane są przez plik `.zsync`):
+```bash
+chmod +x KVision-<version>-x86_64.AppImage
+./KVision-<version>-x86_64.AppImage
+```
+
+### Linux Flatpak
+```bash
+flatpak install --user KVision-<version>-x86_64.flatpak
+flatpak run io.github.arkanista.KVision
+```
+
+### NixOS / Nix Flakes (`x86_64-linux`)
+```bash
+nix run github:Arkanista/KVision
+```
 
 ### Ręczna kompilacja (ze źródeł)
 Jeśli zamiast gotowej paczki chcesz skompilować program ręcznie (np. na innej dystrybucji Linuksa):
@@ -122,7 +157,7 @@ Jeśli zamiast gotowej paczki chcesz skompilować program ręcznie (np. na innej
    sudo cmake --install build
    ```
 
-### Instalacja na Ubuntu / Debian (oraz pochodnych)
+### Kompilacja na Ubuntu / Debian (oraz pochodnych)
 
 #### Opcja A: Szybki skrypt instalacyjny (Zalecane)
 Możesz skompilować i zainstalować KVision ze wszystkimi zależnościami jednym poleceniem przy użyciu dołączonego skryptu:
@@ -132,7 +167,7 @@ cd KVision
 ./tools/install_ubuntu.sh
 ```
 
-#### Opcja B: Ręczna instalacja krok po kroku
+#### Opcja B: Ręczna kompilacja krok po kroku
 1. Włącz repozytorium `universe` (wymagane na Ubuntu 22.04 / 24.04 dla pakietów multimedialnych Qt5) i zainstaluj pakiety:
    ```bash
    sudo add-apt-repository -y universe
@@ -158,13 +193,22 @@ cd KVision
    sudo cmake --install build
    ```
 
-### Uruchamianie
+### Uruchamianie i przydatne flagi wiersza poleceń
 Program można uruchomić z menu systemowego lub wpisując w terminalu:
 ```bash
 kvision
 ```
 
-### 🔧 Rozwiązywanie problemów: Podgląd na żywo i strumienie wideo (Ubuntu / Debian)
+Najważniejsze flagi startowe:
+* `--full-screen` — uruchomienie od razu w trybie pełnoekranowym (używane m.in. przy autostarcie po zalogowaniu).
+* `-c, --config <ścieżka>` — użycie niestandardowego pliku konfiguracyjnego `KVision.conf` / `KVision.ini`.
+* `--verbose` — szczegółowe logi diagnostyczne w konsoli (m.in. `[PTZ]`, GPU, WebUI).
+* `--demo` — uruchomienie trybu demonstracyjnego w izolowanej konfiguracji z wirtualnymi kamerami oraz symulacją PTZ (bez ingerencji w rzeczywiste ustawienia).
+* `--auxiliary` — uruchamianie dodatkowego okna pomocniczego (zarządzane automatycznie przez aplikację).
+
+Polecenia konsolowe działające bez pulpitu (`kvision version`, `kvision status`, `kvision remote ...`) zostały szczegółowo opisane w [Sekcji 12](#12-zdalne-sterowanie-webui-i-sprawdzanie-wersji-z-konsoli--ssh-cli).
+
+### Rozwiązywanie problemów: Podgląd na żywo i strumienie wideo (Ubuntu / Debian)
 
 #### Kamery zostały wykryte, ale w kafelkach widnieje czarny ekran lub wykrzyknik
 Jeśli KVision łączy się z rejestratorem i poprawnie pobiera nazwy/listę kamer, ale obraz wideo się nie wyświetla:
@@ -179,7 +223,7 @@ Jeśli KVision łączy się z rejestratorem i poprawnie pobiera nazwy/listę kam
 
 2. **Protokół transportu RTSP (blokowanie pakietów UDP):**
    Domyślnie negocjacja strumienia RTSP może próbować protokołu UDP. Większość domowych i firmowych routerów (zwłaszcza z przekierowaniem portów / NAT) oraz wiele rejestratorów Hikvision blokuje pakiety UDP.
-   * W KVision otwórz **Ustawienia NVR** (ikona zębatki na pasku bocznym) i przejdź do edycji rejestratora.
+   * W KVision otwórz **Rejestratory** (ikona serwera na pasku bocznym) i przejdź do edycji rejestratora.
    * Zmień pole **Transport RTSP** z `Auto` lub `UDP` na **`TCP`**.
 
 3. **Konieczność pełnej instalacji (`sudo cmake --install build`):**
@@ -204,7 +248,7 @@ Jeśli KVision łączy się z rejestratorem i poprawnie pobiera nazwy/listę kam
    * **Użytkownik:** `admin`
    * **Hasło:** `12345`
    * **Transport RTSP:** `TCP`
-   
+
    Kliknij **„Wykryj kamery”** i zapisz. Jeśli w siatce pojawią się plansze testowe z zegarem czasu rzeczywistego, oznacza to, że KVision oraz obsługa niestandardowych portów działają na Twoim komputerze bez zarzutu, a problem z fizycznym NVR leży po stronie sieci lub ustawień urządzenia.
 
 ### Rozwiązywanie problemów ze skalowaniem (KDE Plasma)
@@ -244,23 +288,29 @@ Aby skonfigurować połączenie z rejestratorem Hikvision:
 1. Otwórz panel boczny opcji i przejdź do zakładki **Rejestratory** (ikona serwera).
 2. Wprowadź dane dostępowe urządzenia:
    * **Adres IP**: Adres sieciowy rejestratora.
-   * **Port**: Port sieciowy SDK (domyślnie `8000`).
+   * **Port SDK**: Port sieciowy SDK Hikvision (domyślnie `8000`).
+   * **Port HTTP / ISAPI**: Port komunikacji HTTP/ISAPI do wykrywania kamer i możliwości PTZ (domyślnie `80`).
+   * **Port RTSP**: Port strumieni wideo RTSP (domyślnie `554`).
+   * **Transport RTSP**: Wybór protokołu (`TCP`, `UDP` lub `Auto`; zalecane `TCP`).
    * **Użytkownik**: Nazwa użytkownika (np. `admin`).
    * **Hasło**: Hasło dostępowe do rejestratora.
+   * **Klucz strumienia / Stream key (BETA, opcjonalnie)**: Dla rejestratorów z włączonym szyfrowaniem strumienia Hikvision (*Stream Encryption*) wprowadź kod weryfikacyjny (rozróżnia wielkość liter; dostępny jest przycisk pokaż/ukryj hasło). Umożliwia odszyfrowywanie obrazu AES-128 na żywo (przez SDK), w odtwarzaczu archiwum, na miniaturach oraz podczas pobierania plików MP4. Ponieważ zaszyfrowane strumienie są dekodowane na CPU zamiast GPU, dla nieszyfrowanych rejestratorów pozostaw to pole puste.
+   * **Wyłącz PTZ dla rejestratora**: Przełącznik pozwalający całkowicie ukryć kontrolki PTZ dla wszystkich kamer z tego urządzenia (przydatne w analogowych rejestratorach DVR ze stałymi kamerami).
 3. Kliknij **Połącz** (lub **Zapisz**).
 4. Po pomyślnym połączeniu aplikacja automatycznie wykryje wszystkie aktywne kamery (kanały) podłączone do NVR/DVR i doda je do listy.
-5. Kliknięcie przycisku **Generuj siatkę** automatycznie utworzy gotowy układ (preset) zawierający wszystkie działające kamery z danego NVR w optymalnym układzie siatki.
-6. **Wyświetlanie list kamer (NvrCamerasWindow)**: Kliknięcie przycisku z ikoną monitora komputerowego na kafelku danego rejestratora otwiera dedykowane okno z kafelkową listą wykrytych kamer.
-7. **Generowanie miniatur (Generate thumbnails)**: W oknie kamer rejestratora dostępny jest przycisk *„Generate thumbnails”* (Generuj miniatury). Po jego kliknięciu program pobiera w tle pojedyncze klatki ze strumieni pomocniczych (Sub Stream) z rejestratora i ustawia je jako miniatury tła kafelków kamer, co pozwala na szybką orientację wizualną bez uruchamiania pełnego odtwarzania.
-8. **Przypisywanie kamer do podglądu (Drag & Drop oraz Kliknij i Przypisz)**: Możesz chwycić dowolny kafelek kamery z okna listy kamer rejestratora (albo wiersz w **Wyszukiwarce kamer**) i przeciągnąć go bezpośrednio na wybrany viewport w oknie podglądu na żywo. Tradycyjnie możesz też najpierw kliknąć lewym przyciskiem myszy wybrany viewport w siatce głównej, aby go zaznaczyć, a następnie kliknąć zielony przycisk **„+” (Przypisz do aktywnego podglądu)** na wybranej kamerze — strumień natychmiast załaduje się we wskazanym slocie.
-9. **Statusy zalogowania SDK (Wskaźnik kropki)**: Obok nazwy każdego rejestratora na liście znajduje się kolorowa kropka statusu:
-   * **Zielona (LOGGED IN)**: Oznacza aktywne połączenie sesyjne SDK Hikvision (wymagane do operacji PTZ, obsługi archiwum i pobierania).
-   * **Czerwona (NOT LOGGED IN)**: Brak aktywnego połączenia sesyjnego SDK (np. przed pierwszym żądaniem lub po wylogowaniu). Warto pamiętać, że strumienie na żywo (RTSP) działają niezależnie od statusu sesji SDK.
-10. **Lokalna zmiana nazw kamer**: Na kafelku kamery na liście kamer rejestratora NVR kliknij ikonę **Edycji** (ołówka). Otworzy to okno dialogowe, w którym możesz wpisać nową nazwę dla danej kamery. Zmiana ta jest zapisywana lokalnie w programie i natychmiast aktualizuje nazwę na kafelku, na żywo w odtwarzaczach oraz na osi czasu odtwarzacza archiwalnego, bez modyfikacji fizycznych ustawień na urządzeniu NVR. W dowolnej chwili nazwę można przywrócić do domyślnej, klikając przycisk „Resetuj”.
-11. **Usuwanie rejestratora z listy**: Na liście skonfigurowanych rejestratorów obok każdego urządzenia znajduje się czerwona ikona kosza. Kliknięcie jej uruchamia dwuetapową procedurę bezpieczeństwa mającą zapobiec przypadkowemu usunięciu:
-    * **Krok 1 (Potwierdzenie usunięcia)**: Wyświetla się okno dialogowe *„Confirm NVR Deletion”* z zapytaniem, czy na pewno chcesz usunąć rejestrator.
-    * **Krok 2 (Ostrzeżenie)**: Wyświetla się drugie okno ostrzegawcze *„Warning!”* z pytaniem, czy jesteś w pełni świadomy konsekwencji usunięcia.
-    * **Skutek usunięcia**: Po zatwierdzeniu drugiego dialogu program wylogowuje się z danego rejestratora w tle, usuwa jego dane z konfiguracji aplikacji, a także **automatycznie czyści kolekcję presetów**, usuwając z niej wszystkie siatki wideo wygenerowane dynamicznie dla tego urządzenia.
+5. **Kolorowe przyciski akcji i Przywróć układ NVR**: Przyciski akcji na karcie każdego rejestratora są oznaczone kolorami dla szybkiego skanowania wzrokowego. Jeśli domyślny preset siatki dla danego rejestratora został usunięty, przycisk **Przywróć układ NVR** pozwala go odtworzyć jednym kliknięciem (przycisk jest nieaktywny, gdy układ już istnieje, również gdy jest ukryty).
+6. **Wyświetlanie list kamer (`NvrCamerasWindow`)**: Kliknięcie przycisku z ikoną monitora na kafelku danego rejestratora otwiera dedykowane okno z kafelkową listą wykrytych kamer. W tym oknie możesz:
+   * **Generować miniatury (`Generate thumbnails`)**: Pobiera w tle pojedyncze klatki ze strumieni pomocniczych (Sub Stream) i ustawia je jako miniatury tła kafelków.
+   * **Wyłączać nieaktywne kanały NVR/DVR**: Przełączniki dla pojedynczych kanałów oraz operacje zbiorcze (*Zaznacz/odznacz wszystkie*, przełącznik *Pokaż wyłączone kanały*). Wyłączone kanały są pomijane na pasku bocznym Archiwum (wraz z pomijaniem zapytań o retencję i ruch), w Wyszukiwarce kamer, przy zbiorczym generowaniu miniatur, akcji *Dodaj wszystkie kanały* oraz przy wyliczaniu rozmiaru siatki presetów NVR — zachowując własne nazwy kamer przy ponownym wykrywaniu.
+   * **Wyłączać PTZ dla pojedynczej kamery**: Indywidualny przełącznik wyłączający ikonę i panel PTZ na wybranym kanale.
+   * **Ustawiać dopasowanie obrazu (`Video fit`) per kamera**: Przycisk przełączania trybu (`Fill` / `Fit` / `Stretch`) na pojedynczym kafelku oraz akcja zbiorcza dla zaznaczonych kamer.
+   * **Przypisywać kamery do podglądu (Drag & Drop oraz Kliknij i Przypisz)**: Chwyć kafelek kamery i przeciągnij go bezpośrednio na wybrany viewport na siatce (albo zaznacz viewport i kliknij zielony przycisk **„+”**).
+   * **Lokalnie zmieniać nazwy kamer**: Ikona ołówka pozwala nadać lokalną nazwę bez modyfikacji ustawień na rejestratorze (z opcją przywrócenia domyślnej nazwy przyciskiem „Resetuj”).
+7. **Statusy zalogowania SDK (Wskaźnik kropki)**: Obok nazwy każdego rejestratora na liście znajduje się kolorowa kropka statusu:
+   * **Zielona (LOGGED IN)**: Aktywne połączenie sesyjne SDK Hikvision (wymagane do operacji PTZ, obsługi archiwum i pobierania).
+   * **Czerwona (NOT LOGGED IN)**: Brak aktywnego połączenia sesyjnego SDK (np. przed pierwszym żądaniem lub po wylogowaniu). Strumienie na żywo RTSP działają niezależnie od statusu sesji SDK (z wyjątkiem strumieni zaszyfrowanych `streamKey`).
+8. **Monitorowanie zdrowia rejestratorów (`NvrStatusDialog`)**: KVision w tle cyklicznie sprawdza stan rejestratorów pod kątem błędów offline/logowania, przeciążenia CPU (>85%), usterek sprzętowych, błędów HDD/S.M.A.R.T., niesformatowanych dysków oraz przepełnionych dysków bez nadpisywania. Status jest widoczny na pasku górnym oraz w WebUI, z możliwością wyciszenia alertów dla wybranego rejestratora i ręcznego uruchomienia **Sprawdź teraz**.
+9. **Usuwanie rejestratora z listy**: Czerwona ikona kosza uruchamia dwuetapowe potwierdzenie bezpieczeństwa (*Confirm NVR Deletion* -> *Warning!*), po czym program wylogowuje się z rejestratora, usuwa go z konfiguracji i automatycznie czyści wygenerowane dla niego presety siatki.
 
 ---
 
@@ -268,36 +318,35 @@ Aby skonfigurować połączenie z rejestratorem Hikvision:
 
 Okno główne programu odpowiada za wyświetlanie obrazu na żywo:
 * **Siatka kamer**: Wyświetla jednocześnie strumienie RTSP lub bezpośrednio z SDK Hikvision.
-* **Wybór jakości strumienia**: Klikając prawym przyciskiem myszy na dany kafelek kamery, możesz wybrać strumień główny (**Main Stream**) o najwyższej rozdzielczości lub pomocniczy (**Sub Stream**) w celu zmniejszenia obciążenia sieci i karty graficznej.
+* **Wybór jakości strumienia**: Klikając prawym przyciskiem myszy na dany kafelek kamery, możesz wybrać strumień główny (**Main Stream**) o najwyższej rozdzielczości lub pomocniczy (**Sub Stream**) w celu zmniejszenia obciążenia sieci i karty graficznej (dostępny jest też globalny przełącznik w *Ustawienia → Dekodowanie i jakość*).
+* **Dopasowanie obrazu / proporcje (`Stretch` / `Fit` / `Fill`)**: Możesz wybrać sposób wypełniania kafelka przez wideo na trzech poziomach:
+  * **Globalnie** w *Ustawienia → Interfejs użytkownika* oraz *Narzędzia układu i siatki*.
+  * **Per kamera** w oknie *Kamery rejestratora*.
+  * **Per viewport** przez podmenu prawego przycisku myszy **Proporcje obrazu**, *Ustawienia viewportu* oraz *Narzędzia układu i siatki* (wraz z przyciskiem **Resetuj viewporty**, który czyści ręczne nadpisania kafelków bez usuwania ustawień kamer na poziomie rejestratora).
+* **Wyszukiwarka kamer (`Ctrl+F` / `Ctrl+S`)**: Pozwala błyskawicznie znaleźć kamerę po nazwie lub adresie IP we wszystkich rejestratorach i układach. Kliknięcie wyniku przełącza na odpowiedni widok z podświetleniem kafelka; możesz też przeciągnąć znalezioną kamerę bezpośrednio na dowolny slot siatki.
 * **Szybkie przełączanie pełnego ekranu (Double-Click)**: Dwukrotne kliknięcie lewym przyciskiem myszy na dowolny kafelek kamery w siatce natychmiast maksymalizuje go na cały obszar wyświetlania (pełny ekran pojedynczego kafelka). Ponowne dwukrotne kliknięcie przywraca poprzednią siatkę wielu kamer.
-* **Auto-ukrywanie paska górnego**: Pasek górny (topToolBar) może automatycznie zwijać się do górnej krawędzi ekranu po zjechaniu z niego kursorem myszy (opcja konfigurowalna w zakładce Ustawienia -> *„Automatycznie zwijaj pasek górny”* lub bezpośrednio za pomocą przycisku pinezki na pasku górnym).
-* **Obsługa wielu monitorów i okien pomocniczych**: Aplikacja pozwala na otwieranie niezależnych, dodatkowych okien pomocniczych (tzw. Auxiliary Windows), co ułatwia jednoczesny podgląd różnych siatek kamer na wielu monitorach lub ekranach. Aby otworzyć nowe okno pomocnicze, użyj skrótu klawiszowego `Ctrl+N` lub kliknij przycisk **„NOWE OKNO”** na pasku narzędzi u góry ekranu. Każde z okien może mieć własny rozmiar siatki oraz wybrany układ presetów. W celu zapewnienia maksymalnej stabilności na konfiguracjach wielomonitorowych, wszystkie okna uruchamiają się rygorystycznie wycentrowane na głównym ekranie w rozmiarze stanowiącym 90% jego rozdzielczości.
+* **Auto-ukrywanie paska górnego**: Pasek górny może automatycznie zwijać się do górnej krawędzi ekranu po zjechaniu z niego kursorem myszy (opcja konfigurowalna w *Ustawienia → Interfejs użytkownika* lub przyciskiem pinezki; z regulowaną wysokością obszaru aktywacji w px, opóźnieniem ukrycia w ms oraz przezroczystością tła).
+* **Obsługa wielu monitorów i okien pomocniczych**: Możesz otworzyć niezależne dodatkowe okna pomocnicze (`Auxiliary Windows`) skrótem `Ctrl+N` lub przyciskiem **„NOWE OKNO”** (do limitu `0–3` ustawianego w opcjach). KVision zapamiętuje docelowy monitor każdego okna (dopasowywany po numerze seryjnym, nazwie wyjścia, modelu lub indeksie — w tym na Linux Wayland / KDE KWin / GNOME), normalny rozmiar i położenie, stan (`okno`, `zmaksymalizowane`, `pełny ekran`), listę otwartych okien pomocniczych oraz ostatnio załadowany układ w każdym oknie pomocniczym. Przycisk **Przywróć domyślne położenie okien** w ustawieniach jednocześnie przenosi wszystkie otwarte okna z powrotem na główny monitor bez przerywania strumieni.
 
 ### Przyciski Sterujące na Kafelkach (Viewportach)
-W prawym dolnym rogu każdego kafelka kamery po najechaniu na niego kursorem myszy (zależnie od ustawień interfejsu) wyświetla się nakładkowy panel zawierający do sześciu funkcjonalnych ikon sterowania:
-1. **Ikona Aparatu (Stopklatka)**: Umożliwia wykonanie zrzutu ekranu z kamery. Zrzut jest zapisywany w pełnej, natywnej rozdzielczości strumienia bezpośrednio z dekodera, bez strat wynikających z aktualnego rozmiaru okna lub skalowania na ekranie. Pomyślne zapisanie stopklatki potwierdzane jest rozbłyskiem ikony aparatu na kolor pomarańczowy (`#ff7a00`) przez dokładnie 1 sekundę.
-2. **Ikona Play (Archiwum)**: Służy do szybkiego przejścia do odtwarzacza archiwalnego. Po kliknięciu automatycznie uruchamia okno osi czasu `PlaybackWindow` dla tej konkretnej kamery, rozpoczynając odtwarzanie **dokładnie 15 minut przed aktualnym czasem systemowym** (wygodny offset wsteczny).
-3. **Ikona Zakręconej Strzałki (Szybki podgląd wstecz / Mini-odtwarzacz)**: Uruchamia błyskawiczne odtwarzanie nagrań archiwalnych z ostatnich 30 minut bezpośrednio wewnątrz kafelka danej kamery, bez konieczności opuszczania widoku na żywo i otwierania pełnego okna archiwum.
-   * **Panel Sterowania**: Po aktywacji u dołu kafelka pojawia się wysuwany mini-panel kontrolny zawierający:
-     * **Odtwarzaj/Pauza**: Wstrzymuje lub wznawia odtwarzanie nagrania.
-     * **Wskaźnik Czasu i Przesunięcia**: Pokazuje aktualny czas odtwarzania oraz jego wiek względny wobec czasu rzeczywistego (np. `-12:34` oznacza nagranie sprzed 12 minut i 34 sekund).
-     * **Interaktywny Suwak Osi Czasu**: Umożliwia klikanie i przeciąganie w celu przewinięcia nagrania w dowolne miejsce 30-minutowego bufora. Dostępne fragmenty nagrań są wyróżnione turkusowymi paskami tła, a czerwona kreska wskazuje aktualną pozycję.
-     * **Prędkość Odtwarzania**: Przełącza mnożnik prędkości (`1x`, `2x`, `4x`) w celu szybkiego przeglądania materiału.
-     * **Zamknij (✕)**: Wyłącza szybki podgląd i natychmiast przywraca widok kamery na żywo.
-   * **Obsługa Zoomu i Przesuwania**: Wewnątrz mini-odtwarzacza w pełni działa interaktywne powiększanie lupą oraz przesuwanie powiększonego obrazu środkowym przyciskiem myszy (Pan Zoom).
-4. **Ikona 1:1 (Skalowanie natywne)**: Przełącza tryb wyświetlania wideo piksel-w-piksel. Po włączeniu obraz nie jest rozciągany do granic kafelka, lecz wyświetlany w swojej oryginalnej, niezniekształconej rozdzielczości na środku obszaru viewportu. Gdy tryb jest aktywny, tło przycisku i napis podświetlają się na jaskrawy kolor jasnoturkusowy.
-5. **Ikona Lupy (Interaktywne Powiększenie)**: Pozwala na przybliżenie wybranego regionu wideo:
-   * **Aktywacja**: Kliknięcie ikony przełącza przycisk w stan aktywny (podświetlenie na turkusowo). Kursor zmienia kształt, a tooltip instruuje: *“Kliknij i przeciągnij po obrazie kamery, aby przybliżyć”*.
-   * **Działanie**: Użytkownik zaznacza lewym przyciskiem myszy prostokątny obszar na obrazie. Viewport automatycznie kadruje i powiększa wybrany fragment tak, by wypełnił cały kafelek.
-     * **Proporcjonalny zoom**: Przytrzymanie klawisza **Shift** w trakcie rysowania prostokąta powiększenia wymusza zablokowanie proporcji zaznaczenia do formatu 16:9, ściśle ograniczonego do obszaru kafelka.
-     * **Przesuwanie powiększonego obrazu (Pan Zoom)**: Po przybliżeniu obrazu możesz przytrzymać **środkowy przycisk myszy (kółko przewijania)** i przeciągać kursor, aby swobodnie przesuwać powiększony widok w polu widzenia kamery. Funkcja ta działa w trybie podglądu na żywo, archiwum Playback oraz w mini-odtwarzaczu.
-   * **Reset**: Gdy obraz jest przybliżony, ikona lupy zmienia swój wygląd (czerwona obwódka i minus w środku). Kliknięcie jej natychmiast resetuje przybliżenie i przywraca pełen kadr kamery.
-6. **Ikona z czterema strzałkami (Sterowanie PTZ)**: Wyświetlana tylko na kanałach obsługujących PTZ (wykrywane automatycznie przez ISAPI `PTZCtrlProxy` / `PTZCtrl`; jeśli nie można ustalić możliwości kanału, ikona pozostaje widoczna). Można ją również wyłączyć dla wybranego rejestratora w **Ustawieniach rejestratorów** lub dla pojedynczej kamery w oknie **Kamery rejestratora** (przydatne dla rejestratorów analogowych DVR ze stałymi kamerami). Kliknięcie włącza lub ukrywa ekranowy panel PTZ po lewej stronie kafelka:
-   * **Przyciski kierunkowe**: Naciśnij i przytrzymaj dowolną z ośmiu strzałek (góra, dół, lewo, prawo oraz skosy), aby obracać/pochylać kamerę; ruch zatrzymuje się natychmiast po puszczeniu przycisku.
-   * **Prędkość (środek)**: Wyświetla prędkość PTZ (`1–7`, domyślnie `4`). Kliknięcie lewym przyciskiem myszy zwiększa prędkość, a prawym zmniejsza.
+W prawym dolnym rogu każdego kafelka kamery (po najechaniu kursorem lub na stałe, zależnie od ustawień interfejsu) wyświetla się **ujednolicony segmentowy pasek akcji** (z regulowaną przezroczystością tła w ustawieniach), zawierający do sześciu ikon sterowania. W lewym górnym rogu może też pojawiać się plakietka statusu oraz **plakietka dekodowania GPU/CPU** (opcjonalnie ze sterownikiem i szacowanym zużyciem VRAM).
+
+1. **Ikona Aparatu (Stopklatka)**: Zapisuje zrzut ekranu w pełnej, natywnej rozdzielczości strumienia bezpośrednio z dekodera (JPEG jakość 98). Pomyślny zapis sygnalizowany jest rozbłyskiem ikony na pomarańczowo (`#ff7a00`) przez 1 sekundę.
+2. **Ikona Play (Archiwum)**: Otwiera okno `PlaybackWindow` dla tej kamery, startując od skonfigurowanego przesunięcia czasowego wstecz (konfigurowalne w *Ustawienia → Odtwarzanie*).
+3. **Ikona Zakręconej Strzałki (Szybki podgląd wstecz / Mini-odtwarzacz)**: Uruchamia błyskawiczne odtwarzanie nagrań archiwalnych z ostatnich 30 minut bezpośrednio wewnątrz kafelka danej kamery, bez opuszczania widoku na żywo.
+   * **Panel Sterowania**: Odtwarzaj/Pauza, wskaźnik czasu i przesunięcia (np. `-12:34`), interaktywny suwak osi czasu z turkusowymi paskami dostępnych nagrań, wybór prędkości (`1x`, `2x`, `4x`) oraz przycisk zamknięcia (`✕`).
+   * **Obsługa Zoomu i Przesuwania**: Wewnątrz mini-odtwarzacza w pełni działa interaktywne powiększanie lupą oraz przesuwanie obrazu środkowym przyciskiem myszy (Pan Zoom).
+4. **Ikona 1:1 (Skalowanie natywne)**: Przełącza tryb wyświetlania wideo piksel-w-piksel w oryginalnej rozdzielczości bez rozciągania. Aktywny tryb podświetla się na jasnoturkusowo.
+5. **Ikona Lupy (Interaktywne Powiększenie)**: Pozwala przybliżyć prostokątem wybrany fragment obrazu:
+   * **Proporcjonalny zoom**: Przytrzymanie klawisza **Shift** w trakcie rysowania prostokąta wymusza proporcje 16:9.
+   * **Przesuwanie powiększonego obrazu (Pan Zoom)**: Przytrzymaj **środkowy przycisk myszy (kółko)** i przeciągaj, aby przesuwać powiększony kadr (działa na żywo, w archiwum i w mini-odtwarzaczu).
+   * **Reset**: Gdy obraz jest przybliżony, kliknięcie lupy (czerwona obwódka i minus) przywraca pełen kadr.
+6. **Ikona z czterema strzałkami (Sterowanie PTZ)**: Wyświetlana tylko na kanałach obsługujących PTZ (wykrywane automatycznie przez ISAPI `PTZCtrlProxy` / `PTZCtrl`; jeśli nie można ustalić możliwości, ikona zostaje widoczna). Można ją wyłączyć dla całego rejestratora lub pojedynczej kamery. Kliknięcie otwiera ekranowy panel PTZ:
+   * **Przyciski kierunkowe**: 8 kierunków (góra, dół, lewo, prawo oraz skosy) — ruch trwa podczas przytrzymania przycisku.
+   * **Prędkość (środek)**: Zakres `1–7` (domyślnie `4`). Lewy klik zwiększa prędkość, prawy zmniejsza.
    * **+ / −**: Przybliżanie / oddalanie optyczne podczas przytrzymania przycisku.
-   * **Przesuwanie panelu**: Przeciągnij uchwyt w lewym górnym narożniku panelu PTZ, aby ustawić go w dowolnym miejscu kafelka (dwukrotne kliknięcie uchwytu przywraca domyślną pozycję).
-   * **Klawiatura**: Na pełnym ekranie, w układzie 1x1 lub przy otwartym panelu PTZ klawisze strzałek obracają i pochylają kamerę podczas przytrzymania (`Esc` zamyka panel PTZ w widoku siatki). Ruch zatrzymuje się również automatycznie po wyjściu z pełnego ekranu, zmianie kamery lub utracie fokusu.
+   * **Przesuwanie i zamykanie**: Uchwyt w lewym górnym rogu pozwala przeciągnąć panel (dwuklik resetuje pozycję). Okrągły przycisk zamknięcia (`×`) w prawym górnym rogu zatrzymuje ruch, chowa panel i oddaje fokus klawiatury do viewportu.
+   * **Klawiatura**: Na pełnym ekranie, w układzie 1x1 lub przy otwartym panelu PTZ klawisze strzałek obracają/pochylają kamerę podczas przytrzymania (`Esc` zamyka panel PTZ w widoku siatki). Ruch zatrzymuje się automatycznie po wyjściu z pełnego ekranu, zmianie kamery lub utracie fokusu.
 
 ---
 
@@ -305,109 +354,95 @@ W prawym dolnym rogu każdego kafelka kamery po najechaniu na niego kursorem mys
 
 Układy pozwalają organizować rozmieszczenie kamer na ekranie. Z poziomu zakładki **Układy** (ikona gwiazdki) możesz:
 * **Tworzyć nowe presety**: Dodaj własny układ o dowolnej konfiguracji kolumn i wierszy (np. 2x2, 3x3, 4x4).
-* **Przypisywać i zamieniać kamery**: Chwyć kamerę z listy kamer rejestratora lub wyszukiwarki i upuść ją bezpośrednio na wybranym viewporcie w siatce głównej (albo zaznacz viewport i kliknij zielony przycisk **„+”**). Aby zamienić dwie kamery miejscami w widoku na żywo, chwyć kafelek i przeciągnij go bezpośrednio na inny slot na siatce — kursor zmieni się w chwytającą dłoń, a docelowe pole podświetli się przed upuszczeniem. Nadal dostępna jest też opcja **„Zamień miejscami”** w menu kontekstowym pod prawym przyciskiem myszy.
+* **Konfigurować kolor i dekodowanie**: Możesz przypisać indywidualny kolor etykiety układu oraz wymusić tryb dekodowania dla konkretnego układu (*Domyślny* / *GPU* / *CPU*).
+* **Przypisywać i zamieniać kamery**: Chwyć kamerę z listy kamer rejestratora lub wyszukiwarki i upuść ją bezpośrednio na wybranym viewporcie w siatce głównej (albo zaznacz viewport i kliknij zielony przycisk **„+”**). Aby zamienić dwie kamery miejscami w widoku na żywo, chwyć kafelek i przeciągnij go na inny slot (nadal działa też opcja **„Zamień miejscami”** pod prawym przyciskiem myszy).
 
 ### Przyciski Paska Górnego (Top Tool Bar)
 Pasek górny zawiera kompletny zestaw kontrolek nawigacyjnych i funkcyjnych aplikacji:
-1. **Zamknięcie Okna (Czerwony przycisk ✕)**: Zamyka aktywne okno. W celu zapobieżenia przypadkowym kliknięciom przechwytuje zdarzenie zamknięcia i wyświetla okno dialogowe z prośbą o potwierdzenie wyjścia z programu.
-2. **Pinezka (Pin Bar)**: Kontroluje mechanizm automatycznego zwijania paska górnego. Gdy pinezka jest ustawiona pionowo (stan przypięty), pasek górny jest stale zablokowany w pozycji wysuniętej. Gdy pinezka jest obrócona o -45 stopni (stan odpięty), pasek automatycznie wsuwa się pod górną krawędź ekranu po opuszczeniu go przez kursor myszy.
-3. **Pełen Ekran (Zielona ikona strzałek)**: Służy do błyskawicznego przełączania aktywnego okna w tryb pełnoekranowy i z powrotem. W trybie pełnoekranowym strzałki są skierowane do wewnątrz (zwężenie), a w okienkowym na zewnątrz (rozszerzenie).
-4. **Minimalizuj (Błękitna ikona minimalizacji)**: Minimalizuje okno programu na pasek zadań systemu operacyjnego. Po przywróceniu okno powraca dokładnie do swojego poprzedniego stanu (np. zmaksymalizowanego lub pełnoekranowego).
-5. **⚙️ OPCJE**: Otwiera wysuwane z lewej krawędzi okno ustawień, rejestratorów, presetów i dziennika zmian. Jeżeli panel boczny jest już otwarty, przycisk zamyka go.
-6. **📺 NOWE OKNO**: Otwiera nowe, niezależne i w pełni konfigurowalne okno pomocnicze (`Auxiliary Window`), idealne do rozciągnięcia podglądu kamer na konfiguracjach wielomonitorowych.
-7. **ARCHIVE**: Otwiera pusty odtwarzacz archiwum nagrań (`PlaybackWindow`) z aktywną osią czasu i kalendarzem, umożliwiając ręczny wybór kanałów i kamer z poziomu listy bocznej.
-8. **INSTRUKCJA**: Uruchamia to okno pomocy technicznej zawierające pełną dokumentację użytkownika w języku polskim lub angielskim (zależnie od wybranej lokalizacji).
-9. **Przełącznik 📊 STATYSTYKI**: Suwak włączający/wyłączający wysuwany z lewej krawędzi ekranu panel monitoringu zużycia zasobów komputera.
-10. **Przełącznik Blokady Siatki (Kłódeczka)**: Przełącznik, który po włączeniu (podświetlenie suwaka na jaskrawy pomarańczowy kolor) blokuje możliwość klikania i zmieniania rozmiaru siatki podglądu za pomocą sąsiednich przycisków siatki, zabezpieczając aktywny układ przed przypadkowym zniekształceniem.
-11. **Przycisk Rozmiarów Siatki (od 1x1 do 9x9)**: Zestaw dziewięciu przycisków umożliwiających błyskawiczne zdefiniowanie liczby kolumn i wierszy siatki (od pojedynczej kamery 1x1, aż do jednoczesnego wyświetlania 81 kamer w układzie 9x9). Aktywny rozmiar podświetla się na pomarańczowo.
-12. **Więcej Opcji (Hamburger Menu z trzema kreskami)**: Przycisk otwierający wyskakujące okienko `Layout & Grid Tools` (Narzędzia Układu i Siatki), umożliwiające zaawansowaną parametryzację siatki (szczegółowy opis poniżej).
-13. **Przyciski Presetów/Widoków**: Dynamicznie renderowane przyciski na prawym skraju paska górnego, odzwierciedlające zdefiniowane i włączone w opcjach presety układów kamer (np. *📹 Rejestrator*, *Widok 1*, itp.). Kliknięcie przycisku natychmiast przełącza siatkę na przypisany preset. Aktywny widok podświetla się na jaskrawy turkusowy kolor.
+1. **Zamknięcie Okna (Czerwony przycisk ✕)**: Przechwytuje zdarzenie zamknięcia i wyświetla okno dialogowe z potwierdzeniem wyjścia.
+2. **Pinezka (Pin Bar)**: Blokuje pasek w pozycji rozwiniętej lub pozwala na jego automatyczne ukrywanie po opuszczeniu przez kursor myszy.
+3. **Pełen Ekran**: Błyskawicznie przełącza aktywne okno w tryb pełnoekranowy i z powrotem.
+4. **Minimalizuj**: Minimalizuje okno na pasek zadań. Po przywróceniu okno wraca do poprzedniego stanu.
+5. **OPCJE**: Otwiera wysuwany z lewej krawędzi panel ustawień, rejestratorów, presetów, grup, importu/eksportu, changelogu i informacji o programie.
+6. **NOWE OKNO**: Otwiera niezależne okno pomocnicze (`Auxiliary Window`) dla konfiguracji wielomonitorowych.
+7. **WYSZUKAJ**: Otwiera wyszukiwarkę kamer (`Ctrl+F` / `Ctrl+S`).
+8. **STATUS NVR**: Zielona lub pulsująca czerwona kontrolka zdrowia rejestratorów (otwiera `NvrStatusDialog`).
+9. **ARCHIVE**: Otwiera odtwarzacz archiwum nagrań (`PlaybackWindow`).
+10. **INSTRUKCJA**: Uruchamia to okno dokumentacji użytkownika.
+11. **STATYSTYKI**: Przełącza wysuwany panel monitoringu zużycia zasobów komputera.
+12. **Blokada Siatki (Kłódeczka)**: Zabezpiecza aktywny układ przed przypadkową zmianą rozmiaru siatki.
+13. **Przyciski Rozmiarów Siatki (od 1x1 do 9x9)**: Szybkie przełączanie liczby kolumn i wierszy (do 81 kamer jednocześnie).
+14. **Więcej Opcji (Hamburger Menu)**: Otwiera okno `Layout & Grid Tools` (Narzędzia Układu i Siatki).
+15. **Przyciski Presetów/Widoków**: Dynamicznie renderowane przyciski przypisanych układów i grup.
 
-### Zaawansowana parametryzacja siatki i proporcji (Layout & Grid Tools)
-Po otwarciu panelu hamburgera (Więcej opcji) pojawia się dedykowany przybornik narzędziowy. Aby aktywować jego funkcje:
-1. **Odblokowanie panelu (Unlock tools pane)**: Należy zaznaczyć przełącznik na samej górze panelu. Zabezpiecza to przed przypadkową zmianą zaawansowanych parametrów układu ekranu.
-2. **Niestandardowy podział siatki (Window Division - F2 / Przytrzymanie)**: Panel wyświetla przyciski siatki od 1x1 do 9x9. Cechą unikalną tego okna jest możliwość **edytowania domyślnych rozmiarów podziału**. Jeśli klikniesz i przytrzymasz dany przycisk lewym klawiszem myszy (oraz zaznaczysz go i naciśniesz klawisz **F2**), otworzy się pole tekstowe. Możesz w nim wpisać własny, asymetryczny lub niestandardowy podział (np. `2x3`, `1x4` itp.) i zatwierdzić klawiszem Enter. Przycisk zostanie natychmiast przeprogramowany, a kliknięcie go zmieni siatkę na zdefiniowaną przez Ciebie.
-3. **Proporcje geometrii siatki (Geometry Ratio)**: Umożliwia wymuszenie proporcji wyświetlania całej siatki:
-   * **16:9 Aspect Ratio**: Blokuje i dopasowuje okno siatki do szerokiego formatu kinowego 16:9 (standard dla większości kamer IP).
-   * **4:3 Aspect Ratio**: Dopasowuje siatkę do klasycznego formatu kwadratowego 4:3 (częsty dla starszych kamer analogowych/IP).
-4. **Operacje na siatce (Merge Highlighted Cells)**: Umożliwia asymetryczne scalanie komórek (szczegółowo opisane w Sekcji 9.2).
+### Zaawansowana parametryzacja siatki i proporcji (`Layout & Grid Tools`)
+Odświeżone okno `ToolsWindow` zawiera nagłówek aktywnego widoku, obsługę pełnego ekranu dla okien pomocniczych oraz zamykanie klawiszem `Esc`:
+1. **Odblokowanie panelu (`Unlock tools pane`)**: Zabezpiecza przed przypadkową zmianą zaawansowanych parametrów układu.
+2. **Niestandardowy podział siatki (`F2` / Przytrzymanie)**: Przyciski siatki od 1x1 do 9x9 można przeprogramować — przytrzymaj lewy przycisk myszy lub zaznacz i wciśnij **`F2`**, wpisz własny podział (np. `2x3`, `1x4`) i zatwierdź klawiszem Enter.
+3. **Proporcje geometrii siatki (`Geometry Ratio`)**: Pozwala wymusić proporcje **16:9** lub **4:3**.
+4. **Dopasowanie obrazu (`Video fit`) i Reset viewports**: Zintegrowany wybór `Stretch` / `Fit` / `Fill` oraz przycisk resetowania nadpisanych proporcji pojedynczych viewportów.
+5. **Dekodowanie dla bieżącego układu**: Szybki wybór trybu dekodowania (*Domyślny* / *GPU* / *CPU*).
+6. **Blokada siatki i operacje na komórkach**: Zsynchronizowany przełącznik blokady siatki, **Scal zaznaczone komórki (`Merge Highlighted Cells`)** oraz **Podziel zaznaczoną komórkę (`Split Selected Cell`)**.
 
 ### Grupy widoków, zwijane ramki na pasku górnym i sortowanie przeciąganiem
-Przy większej liczbie kamer i widoków funkcja **Grupy układów** pozwala uporządkować górny pasek narzędziowy, łącząc dowolne **Układy własne**, **Widoki NVR** i **Siatki NVR** w estetyczne, zwijane ramki z podpisem — bez przerywania aktywnego podglądu kamer.
+Zakładka **Grupy układów** posiada przejrzysty, dwukolumnowy edytor z **podglądem paska górnego na żywo**, przeciąganiem elementów, separatorami oraz czytelnymi stanami **Ukryty / Tylko w grupie / Na pasku**.
 
 #### Tworzenie, zmiana nazwy i usuwanie grup
-1. Otwórz panel boczny opcji (**{ICON:options}**) i wybierz zakładkę **Grupy układów** (czwarta pozycja pod **Układami**).
+1. Otwórz panel opcji (**{ICON:options}**) i wybierz **Grupy układów** (pod **Układami**).
 2. Wpisz nazwę w polu **Nazwa nowej grupy...** i kliknij **Utwórz grupę** (lub naciśnij **Enter**).
-3. Kliknij bezpośrednio pole nazwy na karcie grupy, aby zmienić jej nazwę, a następnie zatwierdź klawiszem **Enter**.
-4. Kliknięcie ikony kosza przy grupie usuwa jedynie samą grupę — przypisane do niej układy pozostają bezpiecznie zachowane. Przycisk **Rozwiąż grupę** usuwa wszystkie grupy jednocześnie, zachowując układy.
+3. Kliknij pole nazwy na karcie grupy, aby zmienić jej nazwę, i zatwierdź **Enter**.
+4. Ikona kosza usuwa wyłącznie grupę (układy pozostają zachowane). Przycisk **Rozwiąż grupę** usuwa wszystkie grupy jednocześnie.
 
 #### Przypisywanie układów i przełącznik „Pokaż też jako nieprzypisany”
-* Rozwiń dolną listę **Wszystkie układy** / **Bez grupy** lub wybraną kartę grupy, aby dodawać albo usuwać układy z grupy.
-* Dowolny widok (**Układ**, **Widok NVR**, **Siatka NVR**) może należeć jednocześnie do jednej lub wielu grup.
-* Nawet jeśli układ należy już do grupy, włączenie przy nim przełącznika **Pokaż też jako nieprzypisany** sprawi, że na pasku górnym nadal będzie widoczny także jego osobny, niezależny przycisk poza grupami.
+* Dowolny widok (**Układ**, **Widok NVR**, **Siatka NVR**) może należeć do jednej lub wielu grup.
+* Włączenie przełącznika **Pokaż też jako nieprzypisany** sprawia, że układ pozostaje widoczny na pasku górnym także jako osobny przycisk poza grupami.
 
 #### Zwinięty przycisk grupy a rozwinięta ramka
-* **Stan zwinięty**: Przycisk zwiniętej grupy ma dokładnie taką samą wysokość jak standardowy przycisk pojedynczego widoku, wyświetla ikonę sieci NVR oraz nazwę grupy wielkimi literami. Jeżeli aktualnie włączony jest jeden z widoków znajdujących się w tej grupie, zwinięty przycisk podświetla się na turkusowo, a bezpośrednio pod nazwą grupy pojawia się **drobna, czytelna nazwa włączonego widoku**. Kliknięcie przycisku płynnie rozwija grupę.
-* **Stan rozwinięty**: Grupa płynnie animuje się do obramowanego kontenera z nagłówkiem zawierającym ikonę sieci NVR, nazwę grupy, ikonę pinezki oraz przyciski wszystkich przypisanych widoków. Kliknięcie strzałki zwijania (`▾`) po lewej stronie nagłówka ręcznie zwija grupę z powrotem do pojedynczego przycisku.
+* **Stan zwinięty**: Przycisk ma wysokość standardowego przycisku widoku i pokazuje nazwę grupy wielkimi literami (oraz nazwę aktywnego widoku pod spodem, jeśli należy on do tej grupy).
+* **Stan rozwinięty**: Animowany kontener z nagłówkiem, ikoną pinezki, strzałką zwijania (`▾`) i przyciskami wszystkich przypisanych widoków.
 
 #### Przypinanie pinezką i opcja „Domyślnie zwinięta” ({ICON:pin})
-Każda grupa posiada w ustawieniach przełącznik **Domyślnie zwinięta**, który jest na stałe zsynchronizowany z ikoną **{ICON:pin} pinezki** na belce tytułowej rozwiniętej grupy:
-* **Przypięta pionowo (turkusowa pinezka / opcja „Domyślnie zwinięta” WYŁĄCZONA)**: Grupa pozostaje rozwinięta na stałe aż do jej ręcznego zwinięcia strzałką (`▾`) lub odpięcia pinezką.
-* **Domyślnie zwinięta (pochylona szara pinezka / opcja „Domyślnie zwinięta” WŁĄCZONA)**: Po rozwinięciu takiej grupy możesz swobodnie korzystać z jej widoków, natomiast **zwinie się ona automatycznie**, gdy klikniesz poza jej obszar, wyjedziesz kursorem poza obszar górnego paska, zwiniesz sam pasek górny albo rozwiniesz inną grupę domyślnie zwiniętą. Kliknięcie pinezki w celu odpięcia otwartej grupy zmienia jej tryb na domyślnie zwiniętą bez natychmiastowego zamykania — zamknie się dopiero po kliknięciu w inne miejsce lub opuszczeniu paska górnego.
+* **Przypięta pionowo (opcja wyłączona)**: Grupa pozostaje rozwinięta na stałe do ręcznego zwinięcia.
+* **Domyślnie zwinięta (opcja włączona)**: Grupa zwija się automatycznie po kliknięciu poza jej obszar, opuszczeniu paska górnego, zwinięciu paska lub rozwinięciu innej grupy domyślnie zwiniętej.
 
-#### Kolejność metodą przeciągnij i upuść oraz separatory nowej linii (`↵`)
-* **Kolejność nadrzędna na pasku górnym**: Na górze zakładki **Grupy układów** przeciągaj kafelki w poziomie w sekcji **Kolejność na górnym pasku**, aby ustalić dokładną kolejność niepogrupowanych widoków, całych grup oraz separatorów.
-* **Kolejność grup i widoków wewnątrz grup**: Karty grup możesz przeciągać w pionie (lub użyć strzałek ↑/↓), a po rozwinięciu karty grupy w ustawieniach możesz przeciągać poszczególne widoki wewnątrz niej. Również w samej zakładce **Układy** możesz zmieniać kolejność presetów przeciąganiem.
-* **Dodawanie separatora (`Dodaj separator`)**: Kliknij **Dodaj separator**, aby wstawić fioletowy kafelek `↵ Nowa linia` w dowolnym miejscu paska (kliknij `×` na separatorze, aby go usunąć).
-* **Zasada działania separatora**: Gdy grupy sąsiadujące z separatorem są **zwinięte**, pozostają jako przyciski w tej samej linii co pozostałe widoki z pełnym zachowaniem ustawionej kolejności; dopiero po **rozwinięciu** grupy sąsiadującej z separatorem wiersze paska rozdzielają się przed i/lub za grupą, dzięki czemu rozwinięte ramki układają się czytelnie i nie burzą układu przycisków.
-* Wszystkie zmiany w grupach i kolejności synchronizują się na żywo pomiędzy oknem głównym oraz oknami pomocniczymi (`Nowe okno`) i nie przerywają trwającego odtwarzania strumieni z kamer.
+#### Kolejność przeciąganiem i separatory nowej linii (`↵`)
+* Przeciągaj kafelki w poziomie w sekcji **Kolejność na górnym pasku**, aby ułożyć kolejność widoków, grup i separatorów.
+* Kliknij **Dodaj separator**, aby wstawić znacznik `↵ Nowa linia` (rozdziela wiersze, gdy sąsiadująca grupa jest rozwinięta).
+* Wszystkie zmiany synchronizują się na żywo między oknem głównym i oknami pomocniczymi bez przerywania odtwarzania.
 
 ---
 
 ## 6. Panel Statystyk Systemowych (System Stats)
 
 Wysuwany z lewej krawędzi ekranu Live View panel służy do monitorowania kondycji komputera oraz obciążenia generowanego przez aplikację:
-* **Monitorowane parametry**:
-  * **CPU / RAM**: Zużycie procesora głównego (w % wszystkich rdzeni) oraz pamięci RAM zużywanej bezpośrednio przez proces `kvision` i powiązane z nim podprocesy pobierające.
-  * **GPU / VRAM**: Zużycie rdzenia karty graficznej (w %) oraz ilość pamięci graficznej VRAM zajmowanej przez renderowanie i sprzętowe dekodowanie (obsługuje pełny wykaz procesów graficznych za pomocą parsera XML z `nvidia-smi`).
-  * **SIEĆ (Network)**: Rzeczywista prędkość transferu pobieranego przez aplikację ze wszystkich aktywnych odtwarzaczy na żywo, odtwarzaczy archiwum oraz procesów pobierania nagrań.
-* **Wielowątkowość (Brak zacięć)**: Zbieranie danych o procesach i karcie GPU odbywa się na osobnym wątku systemowym (`StatsWorker`). Zapobiega to jakimkolwiek mikro-przycięciom w wyświetlaniu wideo (brak gubienia klatek).
-* **Funkcja Przypięcia**: Kliknięcie przycisku **„Nie chowaj”** (ikona pineski) blokuje panel w stanie rozwiniętym.
-* **Estetyka**: Wykresy posiadają jasne, neonowo-zielone obwódki, wypełnienie gradientowe pod krzywą wykresu oraz tło o zrównoważonej przezroczystości 35% zapewniające czytelność tekstu.
+* **Dwu-liniowe wykresy (Cały system vs KVision)**:
+  * **CPU**: Całkowite zużycie procesora w systemie oraz osobna linia zużycia przez proces `kvision` i jego podprocesy.
+  * **GPU / VRAM**: Obciążenie karty graficznej oraz zajęta pamięć VRAM (cały system vs KVision), wraz ze wskaźnikiem aktywnych slotów GPU. Obsługuje karty dedykowane (np. NVIDIA NVML / `nvidia-smi`, AMD, Windows DXGI) oraz **zintegrowane układy graficzne** (Intel `i915`/`xe`, AMD APU oraz współdzielona pamięć GPU w Windows).
+  * **RAM**: Zużycie pamięci operacyjnej przez proces `kvision` i powiązane procesy.
+  * **SIEĆ (Network)**: Rzeczywista prędkość transferu ze wszystkich aktywnych odtwarzaczy na żywo, archiwum i procesów pobierania.
+* **Wielowątkowość (Brak zacięć)**: Zbieranie statystyk odbywa się na osobnym wątku (`StatsWorker`), co zapobiega mikro-przycięciom wideo.
+* **Funkcja Przypięcia**: Przycisk **„Nie chowaj”** (ikona pinezki) blokuje panel w stanie rozwiniętym.
 
 ---
 
 ## 7. Odtwarzacz Archiwum Nagrań (Playback Archive)
 
-Dostępny po kliknięciu ikony zegara/odtwarzania przy danej kamerze lub rejestratorze. Pozwala na jednoczesne przeglądanie nagrań archiwalnych z wielu kamer Hikvision w pełnej synchronizacji czasowej.
+Dostępny po kliknięciu ikony odtwarzania przy danej kamerze lub rejestratorze. Pozwala na jednoczesne przeglądanie nagrań archiwalnych z wielu kamer Hikvision w pełnej synchronizacji czasowej.
 
 ### Oś Czasu (Timeline) i sterowanie:
-* **Szybki start (15 minut wstecz)**: Przy otwarciu archiwum z widoku live, odtwarzacz automatycznie startuje od momentu wypadającego **dokładnie 15 minut przed aktualnym czasem systemowym** (zamiast od północy). Pozwala to na natychmiastowy podgląd zdarzenia, które przed chwilą miało miejsce.
-* **Nawigacja**: Oś czasu można przesuwać w lewo i w prawo poprzez przeciąganie jej lewym klawiszem myszy.
-* **Zoom (Skalowanie)**: Kółkiem myszy (lub przyciskami Zoom) można płynnie zmieniać skalę osi czasu – od widoku całego dnia do precyzyjnego podglądu z dokładnością do 10 minut.
-* **Skróty szybkiego zoomu**: Na dolnym pasku kontrolnym znajdują się dedykowane okrągłe przyciski ikonowe pozwalające na błyskawiczne przeskalowanie widoku:
-  * **Ikona „1h”**: Skaluje widok osi czasu do szczegółowego podglądu z rozdzielczością 1 godziny.
-  * **Ikona „8h”**: Skaluje oś czasu do wycinka 8-godzinnego.
-  * **Ikona „24h”**: Resetuje zbliżenie i pokazuje pełne 24 godziny na jednym ekranie.
-  * **Ikona Centrowania (celownik)**: Natychmiast przesuwa oś czasu tak, aby czerwona linia odtwarzania znalazła się dokładnie na środku ekranu (zastępuje dawny przycisk tekstowy).
-* **Nawigacja datami (Kalendarz i Dni)**: Obok wyświetlanej daty znajdują się przyciski sterujące:
-  * **Przyciski „<” (Poprzedni dzień)** oraz **„>” (Następny dzień)**: Pozwalają na szybkie przeskoczenie o 24 godziny wstecz lub w przód bez otwierania kalendarza.
-  * **Ikona kalendarza**: Otwiera wyskakujące okno kalendarza w celu wyboru konkretnej daty.
-  * **Ikona odświeżenia**: Wymusza ponowne wyszukiwanie nagrań. Czyści lokalną pamięć podręczną (cache) i wysyła nowe zapytania do rejestratora (zastępuje dawny przycisk tekstowy „Odśwież”).
-  * **Ikona dzisiejszego dnia (numer dnia)**: Natychmiast przestawia aktywną datę i kalendarz na bieżący dzień dzisiejszy (zastępuje dawny przycisk tekstowy „Dzisiaj”).
-* **Skróty prędkości odtwarzania**:
-  * **Ikony „1x”, „2x” oraz „4x”**: Pozwalają na natychmiastową zmianę mnożnika prędkości odtwarzania (zastępują dawne przyciski tekstowe).
-* **Przyciski skoku VCR**:
-  * **Ikony ze strzałkami „15”, „45” oraz „60” sekund**: Pozwalają na szybkie cofnięcie lub przewinięcie nagrania o wskazaną liczbę sekund.
-* **Paski Dostępności Nagrań**: Pod osią czasu renderowane są kolorowe paski reprezentujące znalezione segmenty wideo na dysku rejestratora. System cache zapobiega ich migotaniu podczas przesuwania osi.
-* **Auto-follow (Śledzenie wskaźnika)**: Wskaźnik odtwarzania (pionowa czerwona linia) is stale monitorowany. Jeśli wskaźnik wyjdzie poza widoczny zakres osi czasu, widok automatycznie się przesunie i wyśrodkuje. Opcja ta jest inteligentnie blokowana na czas ręcznego przeciągania wskaźnika przez użytkownika.
+* **Szybki start z konfigurowalnym cofnięciem**: Po otwarciu archiwum z widoku na żywo odtwarzacz automatycznie cofa się o czas ustawiony w *Ustawienia → Odtwarzanie* (`playbackOffsetSeconds`).
+* **Domyślny zakres osi czasu**: Początkowy widoczny przedział godzin na osi czasu można skonfigurować w *Ustawienia → Odtwarzanie* (`playbackTimelineHours`).
+* **Wstrzymywanie dużych siatek na żywo**: Opcja **Wstrzymuj podgląd na żywo na dużych siatkach przy otwartym archiwum** (`pauseLargeGridsOnArchive` wraz z progiem liczby kamer) pozwala odciążyć CPU/sieć podczas przeglądania nagrań.
+* **Nawigacja**: Przeciąganie osi lewym przyciskiem myszy oraz płynne skalowanie (Zoom) kółkiem myszy.
+* **Skróty szybkiego zoomu**: Przyciski **„1h”**, **„8h”**, **„24h”** oraz **ikona centrowania (celownik)**.
+* **Nawigacja datami**: Przyciski **„<”**, **„>”**, **kalendarz**, **odświeżenie** (czyści cache i odpytuje rejestrator) oraz **dzisiejszy dzień**.
+* **Prędkość i skoki VCR**: Prędkości **„1x”**, **„2x”**, **„4x”** oraz skoki wstecz/w przód o **15**, **45** i **60** sekund.
+* **Paski Dostępności Nagrań i Auto-follow**: Kolorowe segmenty pod osią pokazują dostępne nagrania; wskaźnik odtwarzania (czerwona linia) jest stale monitorowany i automatycznie przesuwa widok osi po wyjściu poza zakres (blokowane podczas ręcznego przeciągania).
 
 ### Panel boczny kamer w oknie archiwum
-W prawej części okna odtwarzacza archiwum znajduje się pionowa lista zawierająca wszystkie dodane do programu rejestratory NVR wraz z ich kamerami:
-* **Dodawanie i przestawianie kamer (Drag & Drop i kliknięcie)**: Kliknij kanał na liście bocznej (albo jego ikonę **„+”**), aby dodać go do aktywnego pola na siatce, lub chwyć kamerę z listy bocznej i przeciągnij ją na dowolne pole odtwarzacza — w tym na puste miejsca — bez przerywania i przeładowywania już odtwarzanych kamer. Możesz też przeciągać odtwarzacze między sobą bezpośrednio na siatce archiwum, aby zamieniać je miejscami; ponowne kliknięcie aktywnej kamery na liście bocznej usuwa ją z siatki.
-* **Menu podręczne kanałów**: Kliknięcie prawym przyciskiem myszy na aktywnym slocie wideo w oknie archiwum pozwala na:
-  * Przełączanie jakości odtwarzanego wideo (Main Stream / Sub Stream).
-  * Całkowite zamknięcie (usunięcie) danego odtwarzacza z siatki archiwalnej.
+Lista boczna prezentuje wszystkie aktywne (niewyłączone) kanały skonfigurowanych rejestratorów:
+* **Dodawanie i przestawianie kamer (Drag & Drop i kliknięcie)**: Kliknij kanał na liście bocznej (albo ikonę **„+”**) lub przeciągnij go na dowolny slot odtwarzacza — bez przerywania pozostałych kamer. Możesz też przeciągać odtwarzacze między sobą na siatce, aby zamieniać je miejscami.
+* **Menu podręczne kanałów**: Prawy przycisk myszy na slocie pozwala przełączać jakość (Main / Sub Stream) oraz zamknąć dany odtwarzacz.
 
 ---
 
@@ -420,62 +455,101 @@ Z poziomu okna Playback Archive możesz pobierać wybrane fragmenty nagrań bezp
 4. Kliknij **Pobierz**.
 
 ### Zaawansowane Funkcje Pobierania:
-* **Sekwencyjne pobieranie części (1GB)**: Program automatycznie dzieli zapytanie na fizyczne części (o rozmiarze ok. 1GB na dysku rejestratora) i pobiera oraz konwertuje je po kolei (jeden plik po drugim, za pomocą tymczasowych plików `.pspart` konwertowanych natychmiast na format `.mp4`). Pozwala to na stabilne pobieranie bardzo długich zakresów czasu bez ryzyka przepełnienia pamięci RAM lub zawieszenia konwersji FFmpeg.
-* **Wizualizacja postępu całkowitego**: Pasek postępu (w kolorze jasnoturkusowym) prezentuje całkowity postęp pobierania dla danej kamery (dla wszystkich części łącznie). Status opisowy nałożony na pasek wskazuje aktualną część, np. `Pobieranie części 1 z 3... 45% (Całkowity: 15%)`, a specjalna czcionka z obrysem zapewnia pełną czytelność tekstu.
-* **Oczyszczanie nazw plików**: Nazwy pobieranych plików wideo (oraz zrzutów ekranu) są automatycznie oczyszczane z adresów IP rejestratorów, pozostawiając czytelną nazwę i datę (np. `4_Wejscie_glowne_2026-06-15.mp4` zamiast `<IP_REJESTRATORA>_4_Wejscie...`).
+* **Sekwencyjne pobieranie części (1 GB)**: Program automatycznie dzieli długi zakres czasu na segmenty (ok. 1 GB na dysku rejestratora) i pobiera oraz konwertuje je po kolei (tymczasowe pliki `.pspart` remuxowane do `.mp4`).
+* **Odszyfrowywanie w locie (Stream Encryption BETA)**: Dla rejestratorów z ustawionym kluczem `streamKey` program automatycznie odszyfrowuje nagrania i zapisuje gotowy plik `.mp4`.
+* **Własny folder tymczasowy (`Default` / `Custom`)**: W *Ustawienia → Zapis* możesz wskazać osobny folder dla tymczasowych plików `.pspart` — przyspiesza to i porządkuje eksport np. na pendrive'y, dyski sieciowe NAS czy foldery synchronizowane w chmurze.
+* **Wizualizacja postępu całkowitego**: Pasek postępu prezentuje postęp bieżącej części oraz łączny dla wszystkich segmentów.
+* **Oczyszczanie nazw plików**: Nazwy pobieranych plików wideo (i stopklatek) są automatycznie oczyszczane z adresów IP rejestratorów (np. `4_Wejscie_glowne_2026-06-15.mp4`).
 
 ---
 
-## 9. Zaawansowane Ustawienia i Personalizacja w Oknie Opcji
+## 9. Zaawansowane Ustawienia i Personalizacja w Panelu Opcji
 
-Dedykowane okno opcji i ustawień (`SideBar`) dzieli się na sześć sekcji konfiguracji:
+Panel boczny opcji podzielony jest na czytelne zakładki główne i podzakładki (*Szczegóły viewportu* oraz *Narzędzia układu i siatki* otwierają się kontekstowo z menu prawego przycisku myszy lub menu hamburgera):
 
-### 1. Szczegóły Viewportu (Viewport Details - ikona monitora)
-Wyświetla zaawansowane parametry wybranego kafelka siatki. Umożliwia:
-* Wpisanie własnego adresu **głównego strumienia RTSP** (Primary Stream URL) oraz **strumienia zapasowego** (Secondary Backup URL).
-* Włączenie/wyłączenie wyciszenia audio dla wybranej kamery.
-* Wprowadzenie zaawansowanych parametrów dekodowania za pomocą pola **Nadpisanie parametrów FFmpeg** (FFmpeg Options Override).
-  > [!TIP]
-  > Dla najszybszego łączenia ze strumieniem i maksymalnej stabilności dla protokołu RTSP, zalecane parametry to:
-  > ```ini
-  > -analyzeduration 0 -probesize 500000 -fflags nobuffer -flags low_delay -rtsp_transport tcp
-  > ```
+### 1. Rejestratory (ikona serwera)
+Pełny menedżer połączeń z rejestratorami Hikvision NVR/DVR, w tym porty SDK/HTTP/RTSP, klucz strumienia (`Stream key`), wyłączanie PTZ, przywracanie układu oraz lista kamer z kontrolą nieaktywnych kanałów (szczegóły w Sekcji 3).
 
-### 2. Układy i Siatka (Layout & Grid Tools - ikona suwaków)
-Zaawansowane opcje manipulacji siatką ekranu:
-* Szybkie przełączanie pełnego ekranu.
-* **Asymetryczne Scalanie Komórek (Merge Highlighted Cells)**: Jedna z najbardziej zaawansowanych funkcji aplikacji. Umożliwia użytkownikowi zaznaczenie kilku sąsiadujących kafelków w siatce (poprzez kliknięcie z przytrzymanym klawiszem **Ctrl** lub **Shift**, bądź za pomocą klawiatury trzymając **Shift** i nawigując strzałkami), a następnie scalenie ich w jedną, dużą komórkę. Pozwala to na projektowanie dowolnych asymetrycznych układów, gdzie np. jedna ważna kamera jest ogromna, a poboczne są mniejsze.
+### 2. Układy / Presety (ikona gwiazdki)
+Zarządzanie zapisanymi siatkami kamer: tworzenie presetów, zmiana kolejności metodą **przeciągnij i upuść**, przełącznik widoczności na pasku górnym, wybór **koloru plakietki** oraz indywidualne nadpisanie **dekodowania wideo (`Domyślny` / `GPU` / `CPU`)** dla każdego układu.
 
-### 3. Rejestrator (Recorders - ikona serwera)
-Pełny menedżer konfiguracji połączeń z urządzeniami NVR/DVR Hikvision (szczegółowo opisany w Sekcji 3).
+#### 2a. Grupy układów (pod Układami)
+Dwukolumnowy edytor z podglądem paska górnego na żywo: grupowanie widoków w zwijane ramki, tryb **Domyślnie zwinięta** / pinezka, separatory **Nowa linia** (`↵`), tryby *Ukryty / Tylko w grupie / Na pasku* oraz sortowanie przeciąganiem (szczegóły w Sekcji 5).
 
-### 4. Presety (Presets - ikona gwiazdki)
-Zarządzanie zapisanymi siatkami i konfiguracjami kamer. Umożliwia tworzenie pustych presetów o zadanym rozmiarze siatki, zmianę ich kolejności **metodą przeciągnij i upuść**, ukrywanie ich na pasku górnym (przełącznik „Visible”) oraz ich aktywowanie w bieżącym oknie.
+### 3. Ustawienia (ikona koła zębatego)
+* **Ogólne**:
+  * **Zezwalaj na uruchamianie wielu instancji aplikacji** (domyślnie tryb jednej instancji).
+  * **Limit okien pomocniczych** (`0–3`).
+  * **Pamiętaj położenie, monitory i otwarte okna po restarcie** (`rememberWindowPlacement`).
+  * **Pamiętaj załadowany widok w oknach pomocniczych po restarcie** (`rememberAuxiliaryLayouts`).
+  * **Przywróć domyślne położenie okien** — przenosi okno główne i wszystkie otwarte okna pomocnicze na główny monitor bez przerywania strumieni.
+  * **Twórz pełne logi diagnostyczne** (`kvision_diagnostic.log`) — przełączane również na żywo (bez restartu) z poziomu WebUI.
+  * **Automatyczne sprawdzanie aktualizacji** (co 12 godzin), **Wycisz pulsującą poświatę aktualizacji** oraz **Własny kanał aktualizacji** (`updateChannel`).
+* **Stacja monitoringu (`Camera station`)**:
+  * **Wyłącz usypianie komputera podczas pracy KVision** (domyślnie włączone).
+  * **Wyłącz wygaszanie ekranu i wygaszacz podczas pracy KVision** (domyślnie włączone; na Linuksie automatycznie odnawia blokadę D-Bus, jeśli usługa wygaszacza lub powłoka pulpitu wystartuje później albo zostanie zrestartowana).
+  * **Uruchamiaj KVision na pełnym ekranie po zalogowaniu** (Linux poza Flatpakiem przez autostart XDG oraz Windows przez rejestr `HKCU\...\Run`; domyślnie wyłączone).
+* **Audio**:
+  * **Wyłącz obsługę audio całkowicie**.
+  * **Powiększenie kamery do pełnego ekranu nie wyłącza wyciszenia**.
+* **Monitorowanie statusu rejestratorów (`NvrMonitoring`)**:
+  * Niezależne przełączniki dla: stanu offline i błędów logowania, przeciążenia CPU (>85%), błędów sprzętowych, uszkodzeń dysków HDD, niesformatowanych dysków HDD oraz przepełnionych dysków HDD (bez nadpisywania).
+* **Odtwarzanie**:
+  * Domyślne cofnięcie czasu przy otwieraniu archiwum (`playbackOffsetSeconds`), domyślny zakres osi czasu (`playbackTimelineHours`) oraz wstrzymywanie dużych siatek na żywo przy otwartym archiwum (`pauseLargeGridsOnArchive` + próg liczby kamer).
+* **Zapis**:
+  * Domyślna ścieżka stopklatek, domyślna ścieżka nagrań oraz **folder tymczasowy pobierania (`Domyślny` / `Własny`)** dla plików `.pspart`.
+* **Konfiguracja multimediów systemowych (FFmpeg)**:
+  * Edycja globalnych opcji FFmpeg dla nowych kamer (zalecane: `-analyzeduration 100000 -probesize 500000 -fflags nobuffer -flags low_delay`) oraz przycisk **Zaktualizuj wszystkie kamery**.
+  * > [!TIP]
+  * > W starszych konfiguracjach zmień `-analyzeduration 0` na `-analyzeduration 100000` (0.1 s), aby kamery bez ścieżki audio nie czekały na 5-sekundowy timeout FFmpeg.
+  * `-fflags nobuffer` zmniejsza opóźnienie kosztem większej wrażliwości na straty pakietów; `-flags low_delay` przyspiesza renderowanie, ale może powodować artefakty na strumieniach z B-frames.
+  * Pole **„Nie uwzględniaj zmian w globalnych ustawieniach FFmpeg”** w ustawieniach pojedynczego viewportu wyłącza go z masowej aktualizacji.
+* **Język**: Wybór języka interfejsu — domyślny systemowy oraz **22 dodatkowe języki** (łącznie 23 lokalizacje).
 
-### 4a. Grupy układów (ikona grup pod Układami)
-Dedykowany panel pozwalający grupować własne układy, widoki NVR i siatki NVR w zwijane ramki na pasku górnym, ustawiać tryb **Domyślnie zwinięta** / przypięcie pinezką, wstawiać separatory **Nowa linia** (`↵`), włączać przełącznik **Pokaż też jako nieprzypisany** oraz układać kolejność paska górnego przez przeciąganie (szczegółowa instrukcja krok po kroku w Sekcji 5).
+#### 3a. Interfejs użytkownika (pod Ustawieniami)
+* **Ustawienia menu podręcznego (9 przełączników)**: Włącz menu podręczne prawego przycisku myszy, Zezwalaj na zamianę miejsc viewportów, Włącz „Usuń kamerę”, Włącz „Zmień nazwę”, Zezwalaj na zmianę ustawień viewportów, Włącz „Wybór strumienia”, Zezwalaj na zmianę proporcji okna (Video fit), Włącz łączenie i rozłączanie viewportów oraz Włącz „Dodaj kamerę”.
+* **Dopasowanie obrazu (`Video fit`)**: Globalny tryb `Stretch` / `Fit` / `Fill` oraz przycisk **Resetuj viewporty**.
+* **Nakładki viewportów**: Status kanału (lewy górny róg), informacja o kamerze (lewy dolny róg), **szczegóły dekodowania w plakietce**, ikony sterowania tylko po najechaniu, pola informacyjne tylko po najechaniu, **rozmiar czcionki plakietek viewportów (`viewportBadgeFontSize`)** oraz **przezroczystość tła paska akcji i głośności (`0%–100%`)**.
+* **Pasek górny i zachowanie okna**: Domyślnie pokazuj pasek górny, **wysokość obszaru aktywacji najechaniem (px)**, **opóźnienie ukrywania (ms)**, **przezroczystość tła paska górnego (`0%–100%`)**, ukryj kursor w trybie pełnoekranowym oraz **wyłącz animację powiększania viewportu**.
 
-### 5. Ustawienia Systemowe (Settings - ikona koła zębatego)
-Pozwala dostosować parametry globalne programu:
-* **Uruchamianie wielu instancji**: Opcja *„Zezwalaj na uruchamianie wielu instancji aplikacji”* pozwala na jednoczesne otwarcie wielu kopii programu (domyślnie program działa w trybie pojedynczej instancji).
-* **Automatyczne zwijanie i przezroczystość paska górnego**: Opcje regulacji zachowania autozwijania paska górnego oraz panelu statystyk, a także suwak **Przezroczystość tła paska górnego (`0%–100%`)** (zsynchronizowany na żywo między oknami; `0%` = pełne tło, `100%` = całkowicie przezroczyste).
-* **Zamiana kafelków miejscami**: Opcja *„Zezwalaj na zamianę kafelków miejscami”* pozwala na intuicyjne przestawianie układu kamer w siatce (klikasz prawym na kafelek źródłowy -> Wybierasz "Zamień miejscami" -> Klikasz lewym na kafelek docelowy).
-* **Zezwolenia menu podręcznego**: Zestaw przełączników pozwalający zablokować lub odblokować funkcje dostępne pod prawym przyciskiem myszy na kafelku (Włącz menu podręczne, Zezwalaj na zamianę kafelków miejscami, Włącz usuwanie kamer z siatki, Zezwalaj na edycję parametrów strumieni, Włącz szybką jakość Main/Sub).
-* **Automatyczne odciszanie**: Funkcja automatycznie odciszająca audio kamery po wejściu w tryb pełnoekranowy.
-* **Ukrywanie kursora w trybie pełnoekranowym**: Opcja *„Ukryj kursor w trybie pełnoekranowym”* automatycznie ukrywa kursor myszy po okresie bezczynności, gdy obraz jest wyświetlany w trybie pełnoekranowym, aby nie przesłaniać monitorowanego kadru.
-* **Wybór Języka (Language)**: Pozwala na natychmiastową zmianę języka aplikacji (Domyślny systemowy, Polski, Angielski).
-* **Ustawienia Interfejsu (UI)**: Opisane w Sekcji 11 opcje dostosowania widoczności nakładek informacyjnych na viewportach (np. ukrywanie kontrolek w prawym dolnym rogu viewportu tylko po najechaniu kursorem).
-* **Domyślne opcje FFmpeg i masowa aktualizacja**: Umożliwia edycję globalnych parametrów FFmpeg dla nowych kamer (zalecane: `-analyzeduration 100000 -probesize 500000 -fflags nobuffer -flags low_delay`).
-  * > **[ZALECENIE]** Jeśli używasz starszej konfiguracji KVision (sprzed wersji 2.4.5), zdecydowanie zalecamy zmianę parametru `-analyzeduration 0` na `-analyzeduration 100000` i kliknięcie przycisku "Zaktualizuj wszystkie kamery". Ustawienie wartości "0" na kamerach pozbawionych strumienia audio powoduje opóźnienia przy przełączaniu, gdyż FFmpeg bezskutecznie próbuje "wyszukać" niedostępne pakiety dźwiękowe aż do upłynięcia sztywnego, pięciosekundowego limitu czasowego. Ustawienie bardzo niskiej wartości (np. 100000 mikrosekund = 0.1 sekundy) niweluje ten błąd i zapewnia błyskawiczne wczytywanie strumieni RTSP.
-  * **Przycisk Zaktualizuj wszystkie kamery**: Pozwala na natychmiastowe przepisanie tych globalnych opcji do wszystkich wcześniej skonfigurowanych kamer.
-  * **Działanie flag niskiego opóźnienia (`nobuffer`, `low_delay`)**:
-    * `-fflags nobuffer` wyłącza buforowanie demuxera, dzięki czemu strumień LIVE nie "rozjeżdża się" w czasie, ale na niestabilnych sieciach może powodować drobne przycięcia.
-    * `-flags low_delay` zmusza dekoder do natychmiastowego renderowania klatek, ale na kamerach ze specyficzną kompresją B-frames przy szybkim ruchu może wywoływać drobne artefakty (smużenie).
-  * **Pominięcie aktualizacji**: Zaznaczenie pola **"Nie uwzględniaj zmian w globalnych ustawieniach FFMpeg"** w ustawieniach pojedynczej kamery zabezpiecza ją przed nadpisaniem opcji i dynamicznym nakładaniem wartości domyślnych na żywo.
+#### 3b. Dekodowanie i jakość (pod Ustawieniami)
+Wszystkie funkcje sprzętowe są **opcjonalne (opt-in)** — domyślnie KVision korzysta z dekodowania CPU:
+* **Dekodowanie wideo (GPU / CPU)**:
+  * Przełącznik globalny: `CPU` (domyślnie) lub `Auto (GPU)`.
+  * Próg kamer dla trybu Auto (`maxGpuStreams`) oraz wspólny **limit równoczesnych slotów GPU (`1–64`, `maxGpuSlots`)** współdzielony między oknem głównym i pomocniczymi (zmiana w trakcie pracy płynnie rebalansuje aktywne kamery po 300 ms).
+  * **Priorytet pełnego ekranu** oraz automatyczna **ochrona pamięci VRAM / RAM** (NVML, Linux DRM sysfs, Windows DXGI) z 30-sekundowym bezpiecznikiem sterownika i wyraźnym wskaźnikiem `VRAM limit`.
+  * **Zezwalaj na dekodowanie GPU w oknach pomocniczych** oraz **Pokazuj szczegóły dekodowania w plakietce**.
+  * Możliwość nadpisania trybu dla każdego układu osobno (*Domyślny / GPU / CPU*).
+* **Profil wydajności (słabszy sprzęt)** (niezależny od CPU/GPU):
+  * **Normal (Full)** — pełna natywna rozdzielczość, płynne skalowanie, brak limitu FPS (domyślny).
+  * **Eco (Smooth)** — limit FPS w siatce (`5 / 8 / 10 / 12 / 15`), pomijanie B-frames, inteligentne skalowanie strumieni szerszych niż `960 px` do `640 px` (bez ruszania zwykłych sub-streamów) i wyłączone wygładzanie w siatce.
+  * **Ultra-Eco (Keyframes)** — dekodowanie samych klatek kluczowych na siatkach powyżej 4 kamer.
+  * Po wejściu w pełny ekran, tryb 1:1 lub szybki podgląd automatycznie przywracana jest pełna jakość i FPS.
+* **Wstrzymaj dekodowanie i renderowanie wideo po zminimalizowaniu okna**: Niezależnie dla każdego okna (Windows, X11, Wayland/KWin) — utrzymuje połączenia RTSP przy niemal zerowym zużyciu CPU/GPU.
+* **Globalny wybór strumienia kamer**: Jednym kliknięciem przełącza wszystkie kamery ustawione na *Auto* między `Auto`, `Main stream` i `Sub-stream` (kamery przypięte ręcznie zachowują swój wybór).
 
+#### 3c. Zarządzanie zdalne — WebUI LAN (pod Ustawieniami)
+Wbudowany panel zdalnego sterowania w przeglądarce dla sieci lokalnej (domyślnie **wyłączony**):
+* **Protokół i zabezpieczenia**: Domyślnie **HTTPS (TLS 1.2+)** z automatycznie generowanym certyfikatem self-signed (lub własnymi plikami `.crt`/`.key`), uwierzytelnianie HTTP Digest, własna nazwa stacji roboczej oraz port (domyślnie `8787`).
+* **Funkcje panelu WebUI**:
+  * Sterowanie oknem głównym i każdym oknem pomocniczym (zmiana układu, pełny ekran, otwieranie/zamykanie okien pomocniczych, 3-sekundowe **Identyfikuj monitory**, przełączniki zapamiętywania położenia/widoków oraz reset położenia okien).
+  * **Podgląd siatki na żywo (`Live Grid Preview`)**: obsługuje gęste siatki do `9×9` (81 kamer), migawki na żądanie z zachowaniem proporcji i trybu `Video fit` oraz przełącznik ukrywania plakietek.
+  * Zdalna konfiguracja GPU/CPU, slotów, profili wydajności, rozmiaru czcionki plakietek, nakładek oraz menu kontekstowego.
+  * Dwu-liniowe wykresy statystyk (CPU/GPU/VRAM/RAM/sieć).
+  * Okno **Status NVR** (szczegóły błędów, wyciszanie alertów, *Sprawdź teraz*).
+  * **Menedżer kopii zapasowych (`ConfigBackup`) oraz Eksport/Import**: automatyczne wykrywanie kopii z `backups/` oraz `KVision.conf.bak`, tworzenie nowych kopii (`0600`), lokalne przywracanie i import z **obowiązkową kopią bezpieczeństwa** i **podwójnym potwierdzeniem**. Pobieranie kopii/konfiguracji jest dozwolone wyłącznie przez **HTTPS** i oferuje tryb **bez haseł** (redakcja haseł WebUI, NVR, `streamKey` i danych z URL RTSP) lub **pełny** (po ostrzeżeniu).
+  * Dynamiczne włączanie/wyłączanie **logów diagnostycznych** i pobieranie `kvision_diagnostic.log`, podgląd **dziennika audytu** (tylko do odczytu), sprawdzanie aktualizacji i zdalny restart.
+* **Kontrola dostępu IP (tylko desktop/CLI, domyślnie blokuj wszystko)**: Domyślnie dozwolone są wyłącznie sieci prywatne LAN (RFC 1918) i localhost. Obsługuje pojedyncze IP, CIDR i zakresy IPv4 (lista blokowanych zawsze wygrywa), live tester IP, ostrzeżenia dla adresów publicznych/wildcard oraz listę ostatnio zablokowanych adresów z przyciskiem *+ Zezwól*.
+* **30-dniowy dziennik audytu (`remote_audit.jsonl`)**: Trwały rejestr logowań, blokad, operacji serwera i akcji z WebUI z filtrami (*Wszystkie / Logowania / Akcje / Zablokowane*) i wyszukiwaniem. Retencja (domyślnie `30` dni, zakres `1–3650`) jest celowo konfigurowalna wyłącznie w `KVision.conf` lub przez CLI.
 
-### 6. Changelog (Dziennik zmian - ikona dokumentu z zegarem)
-Prezentuje interaktywny i uporządkowany rejestr historycznych oraz bieżących aktualizacji, poprawek błędów i nowych funkcji aplikacji, dzięki czemu użytkownik ma zawsze pod ręką pełną wiedzę o zmianach w programie.
+### 4. Import / Eksport (ikona kopii zapasowej)
+Pozwala przenosić całą konfigurację (`KVision.conf` / `KVision.ini`) pomiędzy systemami Linux i Windows, z automatycznym czyszczeniem niekompatybilnych ścieżek folderów i certyfikatów TLS, kopią bezpieczeństwa przed importem oraz podglądem ścieżki aktywnego pliku konfiguracyjnego.
+
+### 5. Lista zmian / Changelog (ikona dokumentu z zegarem)
+Interaktywny rejestr historii wydań, nowych funkcji i poprawek błędów.
+
+### 6. O programie / About (ikona informacji)
+Wersja aplikacji, informacje o autorze i projekcie bazowym `cctv-viewer`, linki do repozytorium GitHub i wsparcia oraz odnośniki do przydatnych skryptów w katalogu `tools/`.
 
 ---
 
@@ -492,20 +566,23 @@ Prezentuje interaktywny i uporządkowany rejestr historycznych oraz bieżących 
 | **Alt + Strzałka w prawo** | Szybkie przełączenie na kolejny preset/układ w kolekcji. |
 | **Strzałki (Góra/Dół/Lewo/Prawo)** | Nawigacja i przenoszenie aktywnego zaznaczenia (focusa) pomiędzy kafelkami kamer (viewportami). |
 | **Shift + Strzałki** | Zaznaczanie wielu sąsiadujących kafelków kamer jednocześnie (używane m.in. do scalania komórek). |
+| **Ctrl + F** / **Ctrl + S** | Otwarcie / zamknięcie wyszukiwarki kamer. |
 | **Ctrl + N** | Otwarcie nowego, niezależnego okna pomocniczego (Auxiliary Window). |
+| **Ctrl + Q** | Zamykanie programu z oknem potwierdzenia. |
+| **F2** | Edycja niestandardowego podziału siatki w oknie *Narzędzia układu i siatki*. |
 | **+** / **-** | Zbliżenie / Oddalenie (kamery Hikvision obsługujące PTZ). |
-| **Klawisze strzałek** (pełny ekran / układ 1x1 / otwarty panel PTZ) | Obrót/pochylenie (pan/tilt) kamer Hikvision obsługujących PTZ przy przytrzymaniu; zwolnij, aby zatrzymać (`Esc` zamyka panel PTZ). |
+| **Klawisze strzałek** (pełny ekran / układ 1x1 / otwarty panel PTZ) | Obrót/pochylenie (pan/tilt) kamer Hikvision obsługujących PTZ przy przytrzymaniu; zwolnij, aby zatrzymać. |
 | **Shift** (podczas zaznaczania) | Wymusza proporcje zaznaczenia 16:9 podczas interaktywnego przybliżania (lupy). |
-| **Esc** | Wyjście z trybu pełnoekranowego / anulowanie aktywnego zaznaczenia kafelka. |
+| **Esc** | Wyjście z trybu pełnoekranowego / zamknięcie aktywnych dialogów, panelu PTZ oraz okien *Opcje/Ustawienia*, *Kamery rejestratora* i *Narzędzia układu i siatki*. |
 
 ### Interakcja myszą:
 * **Lewy przycisk myszy**:
   * **Dwukrotne kliknięcie (Double-Click)** na kafelek kamery w siatce powiększa go na pełny ekran. Kolejne dwukrotne kliknięcie przywraca widok siatki.
-  * Przeciąganie osi czasu w oknie Playback w celu nauki i nawigacji.
+  * Przeciąganie osi czasu w oknie Playback w celu płynnej nawigacji.
 * **Środkowy przycisk myszy (kliknięcie i przeciągnięcie kółka)**:
   * Przeciągaj, aby przesuwać i kadrować cyfrowo powiększony obraz (Pan Zoom) wewnątrz viewportu (działa na żywo, w archiwum i w mini-odtwarzaczu).
 * **Prawy przycisk myszy (Context Menu)**:
-  * Otwiera podręczne menu ustawień dla wybranego kafelka (umożliwia usuwanie kamery z siatki, zmianę strumienia Main/Sub czy wejście w indywidualne parametry wyświetlania).
+  * Otwiera podręczne menu ustawień dla wybranego kafelka (usuwanie, zmiana nazwy, dodawanie kamery, zmiana strumienia Main/Sub, proporcje obrazu, łączenie/rozłączanie, indywidualne parametry).
 * **Kółko myszy (Scroll Wheel)**:
   * Regulacja skali (Zoom) osi czasu w oknie odtwarzacza archiwum.
 
@@ -517,25 +594,28 @@ Aplikacja umożliwia szybkie wykonywanie wysokiej jakości stopklatek z dowolneg
 
 ### Wykonywanie Stopklatek:
 1. W prawym dolnym rogu każdego kafelka kamery znajduje się ikona aparatu (szczegółowo opisana w Sekcji 4).
-2. Kliknięcie ikony aparatu powoduje wykonanie zrzutu ekranu i zapisanie go jako obraz JPEG (jakość 98 - praktycznie bezstratna).
-3. Pomyślne wykonanie zrzutu jest potwierdzane podświetleniem ikony aparatu na kolor pomarańczowy (`#ff7a00`) przez dokładnie 1 sekundę.
-4. **Pełna rozdzielczość**: W trybie odtwarzania archiwum stopklatki są zapisywane w pełnej, natywnej rozdzielczości strumienia z pamięci podręcznej dekodera, bez względu na aktualną wielkość kafelka na ekranie i skalowanie okna.
+2. Kliknięcie ikony aparatu zapisuje zrzut ekranu jako obraz JPEG (jakość 98 — praktycznie bezstratna).
+3. Pomyślne wykonanie zrzutu jest potwierdzane podświetleniem ikony aparatu na kolor pomarańczowy (`#ff7a00`) przez 1 sekundę.
+4. **Pełna rozdzielczość**: W trybie odtwarzania archiwum stopklatki są zapisywane w pełnej, natywnej rozdzielczości strumienia z pamięci podręcznej dekodera, bez względu na wielkość kafelka i skalowanie okna.
 
 ### Konfiguracja Ścieżek Zapisu:
 1. Przejdź do zakładki **Ustawienia** (ikona koła zębatego w panelu bocznym).
-2. W sekcji **Zapis** znajdziesz pola tekstowe umożliwiające konfigurację domyślnych ścieżek zapisu:
-   * **Domyślna ścieżka stopklatek**: Miejsce zapisu zrzutów (domyślnie `~/Obrazy/CCTV`).
-   * **Domyślna ścieżka nagrań**: Miejsce zapisu pobieranych wideo (domyślnie `~/Wideo/CCTV`).
-3. Kliknięcie przycisku `...` obok pola tekstowego otwiera natywne okno wyboru folderu systemu operacyjnego (Breeze w KDE).
-4. **Działanie przycisku przeglądania**: Okno wyboru katalogu otwiera się bezpośrednio w katalogu wpisanym w polu tekstowym (jeśli istnieje). W przypadku braku wpisanej ścieżki, jej nieistnienia lub braku uprawnień, okno automatycznie startuje w katalogu domowym użytkownika (`~/`).
+2. W sekcji **Zapis** znajdziesz pola tekstowe umożliwiające konfigurację domyślnych ścieżek:
+   * **Domyślna ścieżka stopklatek**: Miejsce zapisu zrzutów (domyślnie systemowy folder Obrazy, np. `~/Obrazy/CCTV`).
+   * **Domyślna ścieżka nagrań**: Miejsce zapisu pobieranych wideo (domyślnie systemowy folder Wideo, np. `~/Wideo/CCTV`).
+   * **Folder tymczasowy pobierania (`Default` / `Custom`)**: Lokalizacja dla tymczasowych plików `.pspart` podczas eksportu nagrań.
+3. Kliknięcie przycisku `...` obok pola tekstowego otwiera natywne okno wyboru folderu systemu operacyjnego.
+4. **Działanie przycisku przeglądania**: Okno otwiera się w katalogu wpisanym w polu tekstowym (jeśli istnieje), a w przeciwnym razie w katalogu domowym użytkownika.
 
 ### Ustawienia Interfejsu Użytkownika (UI):
-1. Przejdź do zakładki **Ustawienia** (ikona koła zębatego w panelu bocznym) lub otwórz okno **Opcje** u góry ekranu.
-2. W nowo dodanej sekcji **Ustawienia interfejsu użytkownika** możesz dostosować widoczność elementów nakładanych na kafelki kamer (viewporty):
-   * **Pokazuj status kanału w lewym górnym rogu viewportu** (domyślnie włączony) — wyświetla informacje o ładowaniu, odtwarzaniu i statusie połączenia strumienia.
-   * **Pokazuj informację o kamerze w dolnym lewym rogu viewportu** (domyślnie włączony) — wyświetla nazwę kamery pobraną z rejestratora Hikvision.
-   * **Pokazuj ikony sterowania w dolnym prawym rogu viewportu tylko po najechaniu kursorem na viewport** (domyślnie włączony) — automatycznie ukrywa panel przycisków sterujących (stopklatka, archiwum, tryb 1:1, powiększenie regionu), gdy kursor myszy znajduje się poza danym kafelkiem kamery. Ikony pokazują się natychmiast po przesunięciu wskaźnika myszy nad dany viewport (bez konieczności klikania), co zwiększa estetykę podglądu i nie przesłania detali obrazu. Po opuszczeniu kafelka ikony natychmiast znikają.
-   * **Pokazuj pola informacyjne tylko po najechaniu kursorem na viewport** (domyślnie wyłączony) — analogiczna funkcja ukrywająca status w lewym górnym rogu oraz nazwę w lewym dolnym rogu viewportu, pozostawiając czysty kadr kamery, dopóki kursor myszy nie znajdzie się nad danym kafelkiem.
+1. Przejdź do podzakładki **Ustawienia → Interfejs użytkownika**.
+2. Możesz dostosować widoczność i styl elementów nakładanych na kafelki kamer:
+   * **Pokazuj status kanału w lewym górnym rogu viewportu** (domyślnie włączony).
+   * **Pokazuj informację o kamerze w dolnym lewym rogu viewportu** (domyślnie włączony).
+   * **Pokazuj szczegóły dekodowania w plakietce** (domyślnie wyłączony) — wyświetla sterownik GPU/CPU i szacowane użycie VRAM.
+   * **Pokazuj ikony sterowania tylko po najechaniu kursorem** (domyślnie włączony).
+   * **Pokazuj pola informacyjne tylko po najechaniu kursorem** (domyślnie wyłączony).
+   * **Rozmiar czcionki plakietek** oraz **Przezroczystość tła pasków akcji/głośności** (`0%–100%`).
 
 ---
 
@@ -592,6 +672,6 @@ kvision remote disable
 ### Tryb offline i bezpieczeństwo
 
 * **Gdy KVision nie działa**, polecenia `kvision remote enable|config|disable` walidują ustawienia i zapisują je bezpośrednio do `KVision.conf` (wraz z poprawnym `passwordHash`) — wejdą w życie przy następnym uruchomieniu. W skryptach możesz dodać `--require-running`, aby wymagać działającego procesu.
-* **Gdy KVision działa**, zmiany są stosowane natychmiast i od razu synchronizują się z otwartą zakładką *Ustawienia → Zdalne sterowanie*.
+* **Gdy KVision działa**, zmiany są stosowane natychmiast i od razu synchronizują się z otwartą zakładką *Ustawienia → Zarządzanie zdalne*.
 * **Uprawnienia użytkownika**: socket IPC jest dostępny wyłącznie dla użytkownika systemu, na którym działa KVision. Jeśli logujesz się przez SSH jako `root`, wywołaj komendę przez `sudo -u <użytkownik> kvision remote ...`.
 * Działa tak samo dla paczek systemowych i pliku `.AppImage` (jeśli `.AppImage` nie jest w `$PATH`, podaj jego pełną ścieżkę).

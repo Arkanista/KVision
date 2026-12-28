@@ -3,9 +3,9 @@
 <a href="https://buymeacoffee.com/arkanis" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="42" style="height: 42px !important; width: auto !important;"></a>
 
 > [!TIP]
-> **Tue projektia:** Jos pidät KVisionia hyödyllisenä ja pidät ohjelmistosta, voit tukea sen kehitystä [ostamalla minulle kahvin](https://buymeacoffee.com/arkanis)! ☕
+> **Tue KVisionia:** Jos tämä ohjelmisto on mielestäsi hyödyllinen ja nautit sen käytöstä, voit tukea sen kehitystä [ostamalla minulle kahvia](https://buymeacoffee.com/arkanis)! ☕
 
-> [!HUOM]
+> [!NOTE]
 > Tämä käyttöohje on käännetty ja muotoiltu automaattisesti tekoälyn (AI) avulla.
 
 **KVision** on edistynyt VMS (Video Management System) -luokan työpöytäsovellus, joka on suunniteltu live-videostriimien (RTSP/ONVIF) samanaikaiseen katseluun ja integrointiin Hikvision NVR/DVR -tallentimien kanssa (sekä live-tilassa että toisto-arkistotilassa).
@@ -18,122 +18,158 @@ Ohjelma on optimoitu vakautta, sujuvaa toimintaa (60 FPS) ja minimaalista järje
 1. [Painikkeiden toimintojen kuvaus](#1-description-of-button-actions)
 2. [Asennus ja julkaisu](#2-installation-and-launching)
 3. [NVR/DVR-tallentimien hallinta](#3-managing-nvrdvr-recorders)
-4. [Live-näkymän ja näkymän peittokuvat](#4-live-view-and-viewport-overlays)
+4. [Live View ja Viewport Overlays](#4-live-view-and-viewport-overlays)
 5. [Näytön asettelut, esiasetukset ja työkalupalkki](#5-screen-layouts-presets-and-toolbar)
 6. [Järjestelmätilastot-paneeli (Järjestelmätilastot)](#6-system-statistics-panel-system-stats)
 7. [Toisto-arkistosoitin](#7-playback-archive-player)
 8. [Ladataan tallenteita (latausohjelma)](#8-downloading-recordings-downloader)
-9. [Lisäasetukset ja mukauttaminen Asetukset-ikkunassa](#9-advanced-settings-and-customization-in-options-window)
+9. [Lisäasetukset ja mukauttaminen asetusikkunassa](#9-advanced-settings-and-customization-in-options-window)
 10. [Pikanäppäimet ja hiiren säätimet](#10-keyboard-shortcuts-and-mouse-controls)
-11. [Otetaan tilannekuvia ja määritetään polku](#11-taking-snapshots-and-path-configuration)
+11. [Snapshotsin ottaminen ja polun määrittäminen](#11-taking-snapshots-and-path-configuration)
+12. [Headless CLI-kaukosäädin ja -version tarkastus (SSH / konsoli)](#12-headless-cli-remote-control--version-inspection-ssh--console)
 
 ---
 
 ## 1. Painikkeiden toimintojen kuvaus
 
-Tässä osiossa kuvataan kaikkien sovelluksessa käytettyjen graafisten kuvakkeiden ja painikkeiden merkitys.
+Tässä osiossa kuvataan kaikkien sovelluksessa käytettyjen kuvakkeiden ja painikkeiden merkitys.
 
 ### Ylätyökalupalkki
-* {ICON:quit} **Sulje ikkuna**: pyytää vahvistusta ja sulkee aktiivisen ikkunan tai sovelluksen.
-* {ICON:pin} **Kiinnityspalkki**: Lukitsee yläpalkin laajennettuun tilaan tai ottaa käyttöön automaattisen tiivistyksen.
-* {ICON:fullscreen} **Koko näyttö**: Vaihtaa aktiivisen ikkunan koko näytön tilaan.
-* {ICON:minimize} **Pienennä**: Pienentää sovellusikkunan järjestelmän tehtäväpalkkiin.
-* {ICON:options} **Asetukset**: Avaa tai sulkee asetusten ikkunan (asetukset ja tallentimet).
-* {ICON:new_window} **Uusi ikkuna**: Avaa uuden, itsenäisen lisäikkunan kameravirroille.
-* {ICON:archive} **Arkisto**: Avaa toistotallenteiden arkistoikkunan (aikajana ja kalenteri).
-* {ICON:instructions} **Ohjeet**: Avaa tämän käyttöoppaan ja teknisen tuen ikkunan.
-* {ICON:stats} **Tilastot**: Vaihtaa liukuvaa järjestelmätilastopaneelia (CPU, RAM, GPU, Net).
-* {ICON:lock} **Ruudukon lukitus**: Poistaa käytöstä ruudukon jaon säädöt aktiivisen asettelun suojaamiseksi.
-* {ICON:hamburger} **Lisää vaihtoehtoja**: Avaa liukuvan työkalulaatikon lisäjakokokoja, -suhteita ja solujen yhdistämistä varten.
+* {ICON:quit} **Sulje ikkuna**: pyytää vahvistusta ja sulkee sovelluksen selkeästi.
+* {ICON:pin} **Pin Bar**: Lukitsee yläpalkin laajennettuna tai sallii sen piilottaa automaattisesti, kun osoitin poistuu.
+* {ICON:fullscreen} **Koko näyttö**: Vaihtaa koko näytön tilan aktiiviselle ikkunalle.
+* {ICON:minimize} **Minimoi**: Pienennä ikkunan järjestelmän tehtäväpalkkiin.
+* {ICON:options} **Asetukset**: Avaa tai sulkee sivupaneelin, jossa on tallentimia, asetteluja, asetuksia ja työkaluja.
+* {ICON:new_window} **Uusi ikkuna**: Avaa itsenäisen lisäikkunan usean näytön kameran katseluun.
+* {ICON:search} **Kamerahaku (`Ctrl+F` / `Ctrl+S`)**: Avaa nopean kamerahaun nimen tai IP-osoitteen perusteella kaikissa tallentimissa ja asetteluissa.
+* {ICON:nvr_status} **NVR Health Status**: Vihreä (OK) tai vilkkuva punainen (virhe) valvontailmaisin – napsauta avataksesi `NvrStatusDialog`.
+* {ICON:archive} **Arkisto**: Avaa Toistoarkisto-ikkunan.
+* {ICON:instructions} **Manuaalinen**: Avaa tämän käyttöopasikkunan.
+* {ICON:stats} **Tilastot**: Vaihtaa järjestelmän vasemmanpuoleista valvontapaneelia (CPU, RAM, GPU, VRAM, verkko).
+* {ICON:lock} **Lukitusristikko**: Estää kameraruudukon tahattoman muokkaamisen tai koon muuttamisen.
+* {ICON:hamburger} **Lisäasetukset**: Avaa edistyneet asettelu- ja ruudukkotyökalut (kuvasuhde, dekoodaus, epäsymmetrinen solujen yhdistäminen).
 
 ### Näkymän peittokuvat (kamerat)
-* {ICON:snapshot} **Snapshot**: ottaa häviöttömän täyden resoluution kuvan ja tallentaa sen JPEG-tiedostona.
-* {ICON:play} **Kameran arkisto**: käynnistää tämän kameran aikajanan toistoikkunan (15 minuuttia taaksepäin).
-* {ICON:quick_play} **Pikatoisto (minisoitin)**: Aloittaa viimeisten 30 minuutin toiston katseluportissa, jolloin voit nopeasti tarkastella viimeisintä materiaalia suoraan kameraruudusta poistumatta suoranäkymästä.
-* {ICON:grid_1x1} **Kokeile 1:1**: Näyttää videovirran alkuperäisessä, alkuperäisessä resoluutiossaan ilman venytystä.
-* {ICON:zoom_in} **Interaktiivinen zoomaus**: Vaihtaa klikkaa ja vedä -suurennusta valitulle valintakehysalueelle.
-* {ICON:zoom_out} **Palauta zoomaus**: Nollaa digitaalisen suurennuksen ja palauttaa kameran koko näkökentän.
-* {ICON:speaker_unmute} **Mykistä ääni**: Edustaa mykistettyä äänivirtaa; sen napsauttaminen mykistää streamin.
-* {ICON:speaker_mute} **Poista äänen mykistys**: Edustaa mykistettyä äänivirtaa; sen napsauttaminen poistaa streamin mykistyksen.
+* {ICON:snapshot} **Snapshot**: Kaappaa täyden resoluution JPEG-kehyksen suoraan dekooderista.
+* {ICON:play} **Kameran arkisto**: Avaa arkiston toiston kyseiselle kameralle määritetyllä kelaussiirrolla.
+* {ICON:quick_play} **Pikatoisto (minisoitin)**: Toistaa viimeiset 30 minuuttia suoraan kameraruudun sisällä poistumatta Live View'sta tai avaamatta koko arkistoikkunaa.
+* {ICON:grid_1x1} **1:1-tila**: Näyttää videon alkuperäisellä pikseliresoluutiolla ilman venytystä.
+* {ICON:zoom_in} **Zoomaa sisään**: Ottaa käyttöön interaktiivisen valintakehyksen zoomauksen. Pidä `Shift` painettuna samalla kun vedät lukitaksesi 16:9-suhteen. Paina ja vedä hiiren keskipainiketta panoroidaksesi zoomattua näkymää.
+* {ICON:zoom_out} **Palauta zoomaus**: Poistuu digitaalisesta zoomista ja palauttaa kameran koko ruudun.
+* {ICON:ptz} **PTZ-ohjaus**: Avaa näytöllä 8-suuntaisen D-levyn, nopeudenvalitsimen (`1–7`), optisen zoomin (`+` / `−`), vetokahvan ja sulkemispainikkeen (`×`) PTZ-yhteensopiville Hikvision-kameroille.
+* {ICON:speaker_unmute} **Mykistä ääni**: Osoittaa aktiivisen äänen; napsauta mykistääksesi.
+* {ICON:speaker_mute} **Poista äänen mykistys**: Ilmaisee mykistettyä ääntä; poista mykistys napsauttamalla.
 
-### Toistoikkunan säätimet
+### Toisto-arkistoikkuna
 
-**Yläpalkin säätimet:**
-* {ICON:close} **Sulje**: Sulkee toistoarkistosoitinikkunan.
-* {ICON:pin} **Kiinnityspalkki**: Lukitsee yläpalkin laajennettuun tilaan tai ottaa käyttöön automaattisen tiivistyksen.
-* {ICON:fullscreen} **Koko näyttö**: Vaihtaa toistoikkunan koko näytön tilaan.
-* {ICON:sidebar} **Näytä/piilota sivupalkki**: Vaihtaa kamerat ja tallentimet sisältävän vasemman sivupalkin näkyvyyden.
-* {ICON:timeline_show} / {ICON:timeline_hide} **Näytä/piilota aikajana**: Näyttää tai piilottaa aikajanan ja toistosäätimet sisältävän alapaneelin.
-* {ICON:video_folder} **Videokansio**: Avaa paikallisen järjestelmäkansion, joka sisältää ladatut videoleikkeet.
-* {ICON:photo_folder} **Snapshot-kansio**: Avaa paikallisen järjestelmäkansion, joka sisältää kaapattuja tilannekuvia.
-* ruudukkopainikkeet `1x1`, `1x2`, `2x1`, `2x2`: Vaihtaa toistoikkunan kameran näytön asettelun 1, 2 (pysty/vaaka) tai 4 samanaikaiseen näkymään.
+**Yläpalkki:**
+* {ICON:close} **Sulje**: Sulkee Toisto-arkisto-ikkunan.
+* {ICON:pin} **Pin Bar**: Lukitsee yläpalkin laajennettuna tai sallii automaattisen piilotuksen.
+* {ICON:fullscreen} **Koko näyttö**: Vaihtaa koko näytön tilan.
+* {ICON:sidebar} **Näytä/piilota sivupalkki**: Vaihtaa kameran ja tallentimen luettelosivupalkin.
+* {ICON:timeline_show} / {ICON:timeline_hide} **Näytä/piilota aikajana**: Vaihtaa alimman aikajanan ja navigointisäätimet.
+* {ICON:video_folder} **Videoskansio**: Avaa järjestelmäkansion, joka sisältää ladatut MP4-leikkeet.
+* {ICON:photo_folder} **Snapshots-kansio**: Avaa järjestelmäkansion, joka sisältää tallennettuja tilannekuvia.
+* Ruudukkopainikkeet `1x1`, `1x2`, `2x1`, `2x2`: Vaihda samanaikaista toistoa 1, 2 (vaaka/pysty) tai 4 kameran välillä.
 
-**Alarivin ja aikajanan säätimet:**
-* {ICON:prev_day} **Edellinen päivä**: Siirtyy edellisen kalenteripäivän tallenteisiin.
-* {ICON:calendar_select} **Päivämäärän valitsin**: Avaa kalenterin valintaikkunan, jossa voit valita tietyn päivämäärän toistoa varten.
-* {ICON:next_day} **Seuraava päivä**: siirtyy seuraavan kalenteripäivän tallenteisiin.
-* {ICON:today} **Tänään**: Siirtää välittömästi toiston painopisteen nykyiseen kalenteripäivään.
-* {ICON:refresh_recordings} **Päivitä tallenteet**: Päivittää ja kysyy uudelleen käytettävissä olevia tallennussegmenttejä laitteesta.
-* {ICON:zoom_1h} / {ICON:zoom_8h} / {ICON:zoom_24h} **Aikajanan zoomauksen esiasetukset**: Skaalaa aikajanan näkyvän ikkunan (1 tuntiin, 8 tuntiin tai 24 tuntiin) erittäin tarkkaa navigointia varten.
-* {ICON:timeline_center} **Keskiaikajana**: Keskittää aikajananäkymän tarkasti nykyisen toiston aikaleiman ympärille.
-* {ICON:speed_1x} / {ICON:speed_2x} / {ICON:speed_4x} **Toistonopeus**: Säätää videon toistokerrointa (normaali 1x nopeus, 2x kiihdytetty tai 4x nopea toisto).
-* {ICON:download} **Lataa**: Avaa lataustyökalun määritetyn videosegmentin viemiseksi laitteesta.
-* {ICON:jump_back_60} / {ICON:jump_back_45} / {ICON:jump_back_15} **Siirry taaksepäin**: Kelaa toiston aikaleimaa 60, 45 tai 15 sekuntia taaksepäin.
-* {ICON:play} / {ICON:pause} **Toista / Keskeytä**: Aloittaa tai keskeyttää arkiston videovirran toiston.
-* {ICON:jump_forward_15} / {ICON:jump_forward_45} / {ICON:jump_forward_60} **Siirry eteenpäin**: Siirtää toiston aikaleimaa eteenpäin 15, 45 tai 60 sekuntia.
+**Pohjapalkki ja aikajana:**
+* {ICON:prev_day} **Edellinen päivä**: Siirtyy edellisen päivän tallenteisiin.
+* {ICON:calendar_select} **Päivämäärän valitsin (kalenteri)**: Avaa interaktiivisen kalenterin päivämäärän valitsemista varten.
+* {ICON:next_day} **Seuraava päivä**: Siirtyy seuraavan päivän tallenteisiin.
+* {ICON:today} **Tänään**: Hyppää suoraan takaisin tämän päivän tallenteisiin.
+* {ICON:refresh_recordings} **Päivitä tallenteet**: Tyhjentää välimuistin ja kysyy uudelleen tallentimelta käytettävissä olevia segmenttejä.
+* {ICON:zoom_1h} / {ICON:zoom_8h} / {ICON:zoom_24h} **Aikajanan zoomaus**: Asettaa näkyvän aikajanan ajanjaksoksi 1 tunti, 8 tuntia tai 24 tuntia.
+* {ICON:timeline_center} **Keskiaikajana**: Keskittää aikajananäkymän nykyiseen toistopaikkaan.
+* {ICON:speed_1x} / {ICON:speed_2x} / {ICON:speed_4x} **Toistonopeus**: Vaihtaa nopeuden 1x, 2x ja 4x välillä.
+* {ICON:download} **Lataa**: Avaa tallenteen vientityökalun ja tallentaa leikkeen levylle.
+* {ICON:jump_back_60} / {ICON:jump_back_45} / {ICON:jump_back_15} **Siirry taaksepäin**: Kelaa taaksepäin 60, 45 tai 15 sekuntia.
+* {ICON:play} / {ICON:pause} **Toista / Tauko**: Aloittaa tai keskeyttää arkiston toiston.
+* {ICON:jump_forward_15} / {ICON:jump_forward_45} / {ICON:jump_forward_60} **Siirry eteenpäin**: Hyppää eteenpäin 15, 45 tai 60 sekuntia.
 
-**Muut diagnostiikka- ja yleiskuvakkeet:**
-* {ICON:calendar} **Kalenteri**: Edustaa kalenterin/aikataulun määrityksiä.
-* {ICON:clock} **Aika**: Ilmoittaa kellon tai ajan tilailmaisimia.
-* {ICON:zoom} **Zoomaus**: Edustaa skaalaus- tai digitaalizoomausasetuksia.
-* {ICON:timeline_toggle} **Aikajanan vaihto**: Ilmoittaa kronologisten näkymien vaihtamista tai päivittämistä.
-* {ICON:trash} **Poista**: Poistaa määritetyt tallentimet tai asettelut turvallisesti vahvistuksen kanssa.
-* {ICON:warning} **Varoitus**: Näytetään valintaikkunoissa peruuttamattomien toimintojen tai poistovaroitusten varalta.
+**Muut diagnostiikka- ja ohjauskuvakkeet:**
+* {ICON:calendar} **Kalenteri**: Kalenteriin liittyvät toiminnot.
+* {ICON:clock} **Aika**: Aikanavigointi ja alueen valinta.
+* {ICON:zoom} **Skaalaus**: Näkymien ja aikajanan zoomaus.
+* {ICON:timeline_toggle} **Aikajanan vaihto**: Aikajanan näkyvyys ja päivitys.
+* {ICON:trash} **Poista**: Poistaa määritetyt tallentimet tai asettelut turvallisesti.
+* {ICON:warning} **Varoitus**: Tärkeät järjestelmäilmoitukset ja vahvistusikkunat.
 
 ---
 
 ## 2. Asennus ja käynnistys
 
-### Asennus Arch Linuxiin (Pacman)
-Asenna ohjelma valmiista binaaripaketista siirtymällä hakemistoon `packaging/arch/` ja suorittamalla:
+Valmiiksi rakennetut paketit kaikille tuetuille alustoille on julkaistu [GitHub Releases] -sivustolla (https://github.com/Arkanista/KVision/releases).
+
+### Windows (x64)
+* **Asennusohjelma:** Lataa ja suorita `KVision-windows-x64-setup.exe`.
+* **Kannettava:** Pura `KVision-windows-x64.zip` mihin tahansa kansioon ja suorita `kvision.exe`.
+
+### Arch Linux / CachyOS / Manjaro (Pacman)
+Asenna valmiiksi rakennetusta paketista:
 ```bash
-sudo pacman -U kvision-2.8.5-1-x86_64.pkg.tar.zst
+sudo pacman -U kvision-<version>-1-x86_64.pkg.tar.zst
 ```
-Paketti asentaa automaattisesti ohjelman, aktivointitiedoston `.desktop` ja tarvittavat Hikvision SDK -kirjastot järjestelmäpolkuun `/usr/lib/kvision`.
+Tämä asentaa sovelluksen, `.desktop`-käynnistimen ja Hikvision SDK -kirjastot hakemistoon `/usr/lib/kvision`.
 
-### Manuaalinen käännös (lähdekoodista)
-Jos haluat kääntää ohjelman manuaalisesti (esim. toisessa Linux-jakelussa) valmiin paketin käyttämisen sijaan:
+### Debian / Ubuntu (valmiiksi rakennettu `.deb`)
+```bash
+sudo apt install ./kvision_<version>_*_amd64.deb
+```
 
-1. Asenna tarvittavat koontiversiot ja ajonaikaiset riippuvuudet paketinhallinnan avulla. Arch Linux / CachyOS:
+### Fedora / RHEL (`.rpm`)
+```bash
+sudo dnf install ./kvision-<version>.*.rpm
+```
+
+### Kannettava Linux (AppImage)
+Tee suoritettavaksi ja suorita (deltapäivityksiä tuetaan mukana tulevan `.zsync`-tiedoston kautta):
+```bash
+chmod +x KVision-<version>-x86_64.AppImage
+./KVision-<version>-x86_64.AppImage
+```
+
+### Linux Flatpak
+```bash
+flatpak install --user KVision-<version>-x86_64.flatpak
+flatpak run io.github.arkanista.KVision
+```
+
+### NixOS / Nix Flakes (`x86_64-linux`)
+```bash
+nix run github:Arkanista/KVision
+```
+
+### Rakentaminen lähteestä (Linux)
+Jos haluat rakentaa mieluummin käsin:
+
+1. Asenna koontiversiot ja ajonaikaiset riippuvuudet. Arch Linux / CachyOS:
    ```bash
    sudo pacman -S base-devel cmake qt5-declarative qt5-multimedia qt5-quickcontrols qt5-quickcontrols2 qt5-svg qt5-graphicaleffects qt5-tools ffmpeg git qt5-wayland
    ```
-2. Määritä projekti CMakella:
+2. Määritä CMakella:
    ```bash
    cmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
    ```
-3. Kokoa koodi:
+3. Koota:
    ```bash
    cmake --build build -j$(nproc)
    ```
-4. Asenna sovellus järjestelmään:
+4. Asentaa:
    ```bash
    sudo cmake --install build
    ```
 
+### Ubuntun/Debianin (ja johdannaisten) pohjalta
 
-### Asennus Ubuntuun / Debianiin (ja johdannaisiin)
-
-#### Vaihtoehto A: Nopea automaattinen asennusohjelma (Suositus)
-Voit kääntää ja asentaa KVisionin kaikkine riippuvuuksineen yhdessä vaiheessa mukana toimitetulla komentosarjalla:
+#### Vaihtoehto A: Pika-asennusohjelma (suositus)
 ```bash
 git clone --recurse-submodules https://github.com/Arkanista/KVision.git
 cd KVision
 ./tools/install_ubuntu.sh
 ```
 
-#### Vaihtoehto B: Manuaalinen vaiheittainen asennus
-1. Ota `universe`-pakettilähde käyttöön (vaaditaan Ubuntu 22.04 / 24.04:ssä Qt5-multimediapaketeille) ja asenna riippuvuudet:
+#### Vaihtoehto B: Manuaalinen rakentaminen vaiheittain
+1. Ota käyttöön `universe`-arkisto (vaatii Ubuntu 22.04 / 24.04 Qt5-multimediapaketteja varten) ja asenna riippuvuudet:
    ```bash
    sudo add-apt-repository -y universe
    sudo apt update
@@ -148,335 +184,346 @@ cd KVision
      qml-module-qtquick-shapes \
      qtwayland5
    ```
-2. Määritä ja käännä projekti:
+2. Konfiguroi ja rakenna:
    ```bash
    cmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
    cmake --build build -j$(nproc)
    ```
-3. Asenna järjestelmään:
+3. Asentaa:
    ```bash
    sudo cmake --install build
    ```
 
-### Käynnistäminen
-Ohjelma voidaan käynnistää järjestelmävalikosta tai kirjoittamalla päätteeseen:
+### Käynnistetään ja hyödyllisiä CLI-lippuja
+Käynnistä KVision sovellusvalikosta tai suorittamalla:
 ```bash
 kvision
 ```
 
-### 🔧 Vianmääritys: Videovirrat ja Ubuntu-asennus
+Yleiset käynnistysmerkit:
+* `--full-screen` — aloita heti koko näytön tilassa (käytetään myös sisäänkirjautumisen automaattisessa käynnistyksessä).
+* `-c, --config <path>` — käytä mukautettua `KVision.conf` / `KVision.ini` asetustiedostoa.
+* `--verbose` — tulosta yksityiskohtaiset diagnostiikkalokit konsoliin (`[PTZ]`, GPU, WebUI jne.).
+* `--demo` — käynnistä eristetty esittelytila virtuaalikameroilla ja PTZ-simulaatiolla (ei koske todellista kokoonpanoasi).
+* `--auxiliary` — sisäinen lippu, jota käytetään luotaessa ylimääräisiä monen näytön ikkunoita.
 
-#### Kamerat havaitaan, mutta Live View näyttää mustan ruudun tai huutomerkin
-Jos KVision muodostaa yhteyden NVR-laitteeseen ja hakee kameroiden nimet, mutta videovirrat eivät toistu:
+Päättömät CLI-komennot (`kvision version`, `kvision status`, `kvision remote ...`), jotka suoritetaan ilman näyttöpalvelinta, on dokumentoitu [osiossa 12] (#12-headless-cli-remote-control--version-inspection-ssh--console).
 
-1. **Puuttuvat QtMultimedia-ajonaikaiset laajennukset (Ubuntu/Debian):**
-   Varmista, että ajonaikaiset multimedialaajennukset on asennettu:
+### Vianetsintä: Live View ja videostreamit (Ubuntu / Debian)
+
+#### Kamerat tunnistetaan, mutta ruuduissa näkyy musta näyttö tai huutomerkki
+1. **Puuttuvat QtMultimedia-laajennukset Ubuntusta:**
    ```bash
    sudo apt update
    sudo apt install -y libqt5multimedia5-plugins qml-module-qtmultimedia
    ```
-   Ilman `libqt5multimedia5-plugins`-pakettia Qt Quickin `VideoOutput`-moottori ei pysty piirtämään purettuja videoruutuja näytölle.
+   Ilman `libqt5multimedia5-plugins` Qt Quick `VideoOutput` ei voi renderöidä dekoodattuja kehyksiä.
 
-2. **RTSP-siirtoprotokolla (UDP-pakettihäviö):**
-   Oletusarvoisesti RTSP-neuvottelu voi kokeilla UDP-protokollaa. Useimmat palomuurit, reitittimet portinohjauksella (NAT) ja Hikvision-laitteet pudottavat UDP-paketit.
-   * Avaa KVisionissa **NVR-asetukset** (hammasrataskuvake) ja muokkaa tallennintasi.
-   * Aseta **RTSP Transport** -asetukseksi **`TCP`** (Auton tai UDP:n sijaan).
+2. **RTSP-siirtoprotokolla (UDP estetty):**
+   Useimmat reitittimet (etenkin NAT/porttiohjauksella) ja monet Hikvision-tallentimet estävät UDP-paketit. Avaa **Tallentimet**, muokkaa tallenninta ja vaihda **RTSP Transport** arvosta `Auto` tai `UDP` arvoon **`TCP`**.
 
-3. **Varmista täydellinen asennus (`sudo cmake --install build`):**
-   Älä suorita binaaritiedostoa suoraan `build/`-kansiosta ilman asennusta. Komennon `sudo cmake --install build` suorittaminen asentaa Hikvision SDK -komponentit järjestelmän multi-arch-polkuun (`/usr/lib/x86_64-linux-gnu/kvision`), jota toistotoiminnot tarvitsevat.
+3. **Täydellinen asennus vaaditaan (`sudo cmake --install build`):**
+   Älä suorita KVisionia suoraan `build/`:sta ilman asennusta. `sudo cmake --install build` kopioi Hikvision SDK -kirjastot tiedostoon `/usr/lib/x86_64-linux-gnu/kvision`, jota tarvitaan arkiston toistoon.
 
-4. **Tarkista RTSP-virta KVisionin ulkopuolella:**
-   Voit tarkistaa kamerasi RTSP-syötteen toimivuuden suorittamalla:
+4. **Testaa RTSP-virtaa KVisionin ulkopuolella:**
    ```bash
-   ffplay -rtsp_transport tcp "rtsp://KÄYTTÄJÄ:SALASANA@IP:PORTTI/Streaming/Channels/101"
+   ffplay -rtsp_transport tcp "rtsp://USER:PASSWORD@IP:PORT/Streaming/Channels/101"
    ```
-   Jos `ffplay` toistaa videon oikein parametrilla `-rtsp_transport tcp`, mutta KVision näyttää mustaa ruutua, varmista, että `libqt5multimedia5-plugins` on asennettu.
+   Jos `ffplay` toistaa oikein `-rtsp_transport tcp`:n kanssa, kun KVision näyttää mustan näytön, asenna `libqt5multimedia5-plugins`.
 
-5. **Eristä verkko-/reititinongelmat Mock NVR -palvelimella:**
-   Voit suorittaa paikallisen simuloidun Hikvision NVR:n testataksesi suoratoistoa ja mukautettuja portteja täysin eristetyssä ympäristössä:
+5. **Testaa paikallisesti sisäänrakennetulla NVR-simulaattorilla:**
    ```bash
    python3 tools/mock_hikvision_server.py --http-port 17080 --rtsp-port 17554
    ```
-   Lisää sitten KVisioniin uusi NVR seuraavilla tiedoilla:
-   * **IP:** `127.0.0.1`
-   * **HTTP-portti:** `17080`
-   * **RTSP-portti:** `17554`
-   * **Käyttäjänimi:** `admin`
-   * **Salasana:** `12345`
-   * **RTSP Transport:** `TCP`
-   
-   Napsauta **"Havaitse kamerat"** ja tallenna. Jos video toistuu testisovelluksella, KVision toimii oikein ja ongelma johtuu verkosta/NATista/palomuurista tai fyysisestä laitteesta.
+   Add a recorder in KVision using IP `127.0.0.1`, HTTP port `17080`, RTSP port `17554`, user `admin`, password `12345`, and transport `TCP`, then click **Detect cameras** and save. Jos näyttöön tulee reaaliaikaisia ​​kelloja sisältäviä testikaavioita, KVision toimii oikein ja ongelma on verkon tai fyysisen NVR:n asetuksissa.
 
-### Järjestelmän skaalauksen vianmääritys (KDE Plasma)
+### Näytön skaalauksen vianmääritys (KDE Plasma)
 
-Versiosta 2.4.4 alkaen KVision tunnistaa automaattisesti ja käyttää oikein murto-osaa työpöydän skaalausta (esim. 125%, 145%, 150%), joka on määritetty KDE Plasma -asetuksissa pakottamalla natiivit High DPI -läpivientikäytännöt Qt:ssä. Käyttöliittymän pitäisi nyt skaalautua oikein heti käyttövalmiiksi ilman manuaalisia toimenpiteitä.
+Vuodesta 2.4.4 lähtien KVision tunnistaa ja käyttää automaattisesti KDE Plasmassa määritettyä osittaista työpöydän skaalausta (125%, 145%, 150%).
 
 #### Native Wayland -tuki
-
-Varmistaaksesi parhaan skaalauskokemuksen ja suorituskyvyn Waylandissa, varmista, että valinnainen `qt5-wayland`-paketti on asennettu järjestelmääsi. Tämä sallii KVisionin toimia alkuperäisesti Waylandissa sen sijaan, että se palaisi XWaylandiin.
-
-Arch Linux / Manjaro / CachyOS:
+Optimaalista skaalausta ja suorituskykyä varten Waylandissa asenna `qt5-wayland` (Arch / Manjaro / CachyOS) tai `qtwayland5` (Debian / Ubuntu / Linux Mint):
 ```bash
 sudo pacman -S qt5-wayland
-```
-
-Debian / Ubuntu / Linux Mint:
-```bash
+# or
 sudo apt install qtwayland5
 ```
 
-#### Manuaalinen skaalauksen ohitus (vanha/vara)
-
-Jos käytät vanhempaa versiota, epätavallista kokoonpanoa tai haluat yksinkertaisesti pakottaa manuaalisesti erilaisen skaalaustekijän kuin muualla järjestelmässä, voit silti ohittaa sovelluksen skaalauksen käyttämällä ympäristömuuttujia.
-
-Esimerkiksi, jos haluat pakottaa **150 %** skaalauksen, käynnistä sovellus päätteestä seuraavasti:
+#### Manuaalinen skaalaus ohitus
+Tietyn skaalaustekijän (esim. **150 %**) pakottaminen:
 ```bash
 env QT_FONT_DPI=96 QT_SCALE_FACTOR=1.5 kvision
 ```
-
-*(Voit ottaa tämän käyttöön pysyvästi muokkaamalla sovellusten käynnistysohjelmaa `kvision.desktop` KDE-valikkoeditorissa ja lisäämällä nämä muuttujat "Ympäristömuuttujat" -kenttään).*
 
 ---
 
 ## 3. NVR/DVR-tallentimien hallinta
 
-Yhteyden määrittäminen Hikvision-tallentimeen:
-1. Avaa asetusikkuna ja siirry **Tallentimet**-välilehteen (palvelinkuvake).
-2. Anna laitteen käyttöoikeustiedot:
-   * **IP-osoite**: tallentimen verkko-osoite.
-   * **Portti**: SDK-verkkoportti (oletus on `8000`).
-   * **Käyttäjänimi**: Käyttäjänimi (esim. `admin`).
-   * **Salasana**: Salasana tallentimen käyttöön.
-3. Napsauta **Yhdistä ja löydä** (tai **Tallenna ja päivitä**).
-4. Kun yhteys on onnistunut, sovellus tunnistaa automaattisesti kaikki aktiiviset kamerat (kanavat), jotka on liitetty NVR/DVR:ään ja lisää ne luetteloon.
-5. Napsauttamalla **Luo ruudukko** -painiketta luodaan automaattisesti näkymän asettelu (esiasetus), joka sisältää kaikki kyseisen NVR:n aktiiviset kamerat optimaalisessa ruudukkoasettelussa.
-6. **Kameraluetteloiden näyttäminen (NvrCamerasWindow)**: Napsauttamalla tietokoneen näyttökuvakepainiketta minkä tahansa tallentimen kortilla avaa erillinen ikkuna, jossa näkyvät kaikki havaitut kamerakanavat interaktiivisina ruutuina.
-7. **Pikkukuvien luominen (Luo pikkukuvat)**: NVR-kameraluetteloikkunassa on *"Luo pikkukuvat"* -painike. Napsauttamalla sitä komento sovellus vetää yksittäisiä kehyksiä kunkin kanavan alivirrasta taustalla ja asettaa ne ruudun taustan miniatyyreiksi. Tämä tarjoaa nopean visuaalisen esikatselun jokaisesta kamerasta käynnistämättä täysiä live-syötteitä.
-8. **Kameroiden määrittäminen näyttöportteihin (vedä ja pudota tai napsauta ja lisää)**: Voit napata minkä tahansa kameraruudun NVR-kameraluetteloikkunassa (tai tulosrivillä **Kamerahaussa**) ja vetää ja pudottaa sen suoraan mihin tahansa näkymäruutuun Live View -ruudukossa. Vaihtoehtoisesti napsauta hiiren vasemmalla painikkeella katseluporttiruutua pääruudukossa sen valitsemiseksi ja napsauta sitten vihreää **"+" (Assign to active viewport)** -painiketta halutussa kamerassa – stream latautuu välittömästi kyseiseen paikkaan.
-9. **SDK-istunnon tila (pisteilmaisin)**: jokaisen luettelossa olevan tallentimen IP-osoitteen vieressä on värillinen tilapiste:
-   * **Vihreä (KIRJUNUT SISÄÄN)**: Edustaa aktiivista Hikvision SDK -istuntoa, jota tarvitaan PTZ-ohjaukseen, aikajanan arkistointipyyntöihin ja lataamiseen.
-   * **Punainen (EI KIRJUNUT SISÄÄN)**: Aktiivista SDK-istuntoa ei ole tällä hetkellä muodostettu (esim. ennen ensimmäistä SDK-pyyntöä tai manuaalisen/automaattisen uloskirjautumisen jälkeen). Huomaa, että kameran RTSP-live-syötteet toistetaan edelleen SDK-istunnon tilasta riippumatta.
-10. **Paikallisen kameran uudelleennimeäminen**: napsauta missä tahansa NVR-kameraluettelon kameraruudussa **Muokkaa** (kynä) -kuvaketta. Tämä avaa valintaikkunan, jossa voit määrittää mukautetun nimen kameralle. Tämä nimi tallennetaan paikallisesti, ja se päivitetään välittömästi live-soittimissa, aikajanalla ja ruutunäkymissä muuttamatta fyysistä NVR-laitetta. Voit palauttaa sen oletusnimeen milloin tahansa.
-11. **Tallentimen poistaminen luettelosta**: Jokaisen luettelossa määritetyn tallentimen vieressä on punainen roskakoripainike. Sen napsauttaminen käynnistää kaksivaiheisen suojausprotokollan, joka on suunniteltu estämään tahaton poistaminen:
-    * **Vaihe 1 (vahvistus)**: Näyttöön tulee valintaikkuna, jonka otsikko on *"Confirm NVR Deletion"* ja kysyy, haluatko varmasti poistaa tallentimen.
-    * **Vaihe 2 (Varoitus)**: Toinen varoitusikkuna, jonka otsikko on *"Varoitus!"*, tulee näkyviin ja kysyy, oletko täysin varma ja tietoinen tekemästäsi.
-    * **Poistamisen vaikutus**: Hyväksyessään toisen varoituksen ohjelma kirjautuu ulos kyseisestä NVR:stä taustalla, poistaa merkinnän sovelluksen määrityksistä ja **pyyhkäisee automaattisesti esiaseteltujen asettelujen luettelon** ja poistaa kaikki tälle NVR-laitteelle luodut dynaamiset ruudukot.
+Hikvision-tallentimen määrittäminen:
+1. Avaa sivuasetuspaneeli ja valitse **Tallentimet**-välilehti (palvelinkuvake).
+2. Anna laitteen yhteysasetukset:
+   * **IP-osoite**: Tallentimen verkko-osoite.
+   * **SDK-portti**: Hikvision SDK -portti (oletus `8000`).
+   * **HTTP / ISAPI-portti**: HTTP/ISAPI-portti kameran etsintään ja PTZ-ominaisuuksien tarkistuksiin (oletus `80`).
+   * **RTSP-portti**: RTSP-videon suoratoistoportti (oletus `554`).
+   * **RTSP-siirto**: `TCP`, `UDP` tai `Auto` (`TCP` on suositeltavaa).
+   * **Käyttäjänimi**: Tallentimen käyttäjätunnus (esim. `admin`).
+   * **Salasana**: Tallentimen salasana.
+   * **Stream Key (BETA, valinnainen)**: Tallentimissa, joissa on Hikvisionin *Stream Encryption* käytössä, syötä kirjainkoolla erottuva vahvistuskoodi (sisältää näytä/piilota-kytkimen). Mahdollistaa AES-128-salauksen purkamisen live-näkymässä (SDK:n kautta), arkistointitoistossa, pikkukuvien ja lennossa purettujen MP4-latausten yhteydessä. Koska salattu video dekoodataan CPU:ssa GPU:n sijaan, jätä tämä kenttä tyhjäksi salaamattomille tallentimille.
+   * **Poista PTZ-vaihto käytöstä**: Piilottaa PTZ-säätimet tämän tallentimen kaikkien kanavien osalta (hyödyllinen analogisille DVR-laitteille, joissa on kiinteä kamera).
+3. Napsauta **Yhdistä** (tai **Tallenna**).
+4. KVision tunnistaa automaattisesti aktiiviset kamerat (kanavat) ja lisää ne tallentimen luetteloon.
+5. **Värikoodatut toiminnot ja Palauta NVR-asettelu**: Tallenninkortin toimintopainikkeet on värikoodattu nopeaa skannausta varten. Jos tallentimen esiasetettu ruudukkoasettelu poistettiin, luo se uudelleen napsauttamalla **Palauta NVR-asettelu** (poistetaan automaattisesti, kun asettelu on jo olemassa, myös piilotetut).
+6. **Kameraluetteloikkuna (`NvrCamerasWindow`)**: Napsauta tallenninkortilla olevaa näyttökuvaketta avataksesi ositetun kameraluettelon. Täältä voit:
+   * **Luo pikkukuvia**: Hakee taustakuvia alivirroista, jotta voit tunnistaa kamerat nopeasti.
+   * **Poista ei-aktiiviset NVR/DVR-kanavat**: Käytä kanavakohtaisia tai joukkovalintoja (*Valitse / poista kaikki valinnat*, *Näytä käytöstä poistetut kanavat*). Pois käytöstä poistetut kanavat jätetään pois arkiston sivupalkista (tarpeettomat säilytys- ja liikekyselyt ohittaen), kamerahaku, sarjapikkukuvan luominen, *Lisää kaikki kanavat* ja NVR-esiasetettu ruudukon koko, mutta samalla säilytetään mukautetut nimet uudelleen löydettäessä.
+   * **Poista PTZ käytöstä kameraa kohden**: Pikakytkin piilottaa yksittäisen kanavan PTZ-ohjaimet.
+   * **Kamerakohtainen videon sovitus (`Fill` / `Fit` / `Stretch`)**: Yhden ruudun vaihtokuvake ja joukkotoiminto valituille kameroille.
+   * **Kameroiden määrittäminen (vedä ja pudota tai napsauta ja määritä)**: Vedä mikä tahansa kameraruutu suoraan katseluporttiin tai valitse näkymä ja napsauta vihreää **+**-painiketta.
+   * **Nimeä kamerat uudelleen paikallisesti**: Napsauta kynäkuvaketta määrittääksesi paikallisen aliaksen muuttamatta itse NVR:ää (palauta oletusnimi napsauttamalla **Palauta**).
+7. **SDK-kirjautumistilan piste**:
+   * **Vihreä (KIRJUNUT SISÄÄN)**: Aktiivinen Hikvision SDK -istunto (tarvitaan PTZ:lle, arkiston toistolle ja latauksille).
+   * **Punainen (EI KIRJUNUT SISÄÄN)**: Ei aktiivista SDK-istuntoa. Salaamattomat RTSP-suoratoistot toimivat edelleen itsenäisesti (salatut `streamKey`-kanavat vaativat SDK:n).
+8. **NVR Health Status Monitoring (`NvrStatusDialog`)**: KVision kysyy tallentimista taustalla offline-/kirjautumisvirheiden, suorittimen ylikuormituksen (>85 %), laitteistovikojen, HDD/S.M.A.R.T. virheet, alustamattomat asemat ja täydet asemat ilman silmukan päällekirjoitusta. Tila on käytettävissä yläpalkista ja WebUI:sta, tallentimen hälytysten mykistyksen ja manuaalisen **Tarkista nyt** avulla.
+9. **Tallentimen poistaminen**: Napsauta punaista roskakorikuvaketta ja suorita kaksivaiheinen vahvistus (*Vahvista NVR-poisto* -> *Varoitus!*). KVision kirjautuu ulos, poistaa tallentimen kokoonpanosta ja puhdistaa sen automaattisesti luodut esiasetetut ruudukot.
 
 ---
 
 ## 4. Live View ja Viewport Overlays
 
-Ohjelman pääikkuna näyttää live-syötteen:
-* **Kameraruudukko**: Näyttää RTSP-suorat tai syötteet suoraan Hikvision SDK:sta.
-* **Virran laadun valinta**: Napsauta hiiren kakkospainikkeella kameran kuvaporttia, voit valita **Päävirran** korkeimman resoluution tai **Alivirran** vähentääksesi verkon ja näytönohjaimen kuormitusta.
-* **Kaksoisnapsautuksen koko näytön vaihto**: Kaksoisnapsauttaminen hiiren vasemmalla painikkeella mitä tahansa kameran näkymää maksimoi sen välittömästi täyttämään koko aktiivisen ikkuna-alueen (yhden näkymän koko näyttö). Kaksoisnapsauttaminen uudelleen palauttaa alkuperäisen usean kameran ruudukkoasettelun.
-* **Yläpalkin automaattinen piilottaminen**: Ylävalikon työkalupalkki (topToolBar) voi tiivistyä automaattisesti näytön yläreunaan, kun hiiren osoitin poistuu alueelta (tämä vaihtoehto on määritettävissä kohdassa Asetukset -> *"Supista yläpalkki automaattisesti"* tai suoraan yläpalkin nastakuvakkeella).
-* **Monimonitori ja apuikkunat**: Voit avata itsenäisiä lisäikkunoita (apu)ikkunoita ajaaksesi erilaisia ​​ruudukkoasetteluja samanaikaisesti useilla näytöillä tai näytöillä. Voit avata uuden ikkunan käyttämällä `Ctrl+N`-pikanäppäintä tai napsauttamalla **Uusi ikkuna** -painiketta liukuvan ylätyökalupalkin päällä. Jokaiselle ikkunalle voidaan määrittää oma ruudukkokoko ja valittu esiasetettu asettelu. Maksimaalisen vakauden varmistamiseksi usean näytön kokoonpanoissa kaikki ikkunat käynnistyvät tiukasti ensisijaisen näytön keskellä 90 prosentin resoluutiolla.
+Pääikkuna näyttää suorat videostreamit:
+* **Kameran ruudukko**: Näyttää RTSP-suorat tai suorat Hikvision SDK -streamit samanaikaisesti.
+* **Stream Quality Selection**: Napsauta hiiren kakkospainikkeella ruutua valitaksesi **Päävirta** (korkein laatu) tai **Alivirta** (pienempi kaistanleveys ja kuormitus). Voit myös vaihtaa kaikkia *Automaattisia* kameroita maailmanlaajuisesti kohdassa *Asetukset → Dekoodaus ja laatu*.
+* **Videon sovitus ja kuvasuhde (`Stretch` / `Fit` / `Fill`)**: Hallitse, kuinka kameran syötteet täyttävät ruudut kolmella tasolla:
+  * **Maailmanlaajuisesti** kohdassa *Asetukset → Käyttöliittymä* ja *Layout & Grid Tools*.
+  * **Kameroita kohden** *Tallennuskameroissa*.
+  * **Katseluporttia kohden** napsauttamalla hiiren kakkospainikkeella **Kuvasuhde**-alivalikkoa, *Näkymän asetukset* tai *Asettelu- ja ruudukkotyökalut* (**Nollaa näyttöportit** -painike poistaaksesi manuaaliset näkymän ohitukset vaikuttamatta tallennintason kameran asetuksiin).
+* **Kamerahaku (`Ctrl+F` / `Ctrl+S`)**: Hae kaikista tallentimista ja asetteluista nimen tai IP-osoitteen perusteella. Tuloksen napsauttaminen hyppää sen näkymään ja korostaa ruudun; Voit myös vetää tuloksen suoraan mihin tahansa näyttöporttiin.
+* **Nopea koko näytön vaihto (kaksoisnapsautus)**: Kaksoisnapsauta mitä tahansa kameraruutua suurentaaksesi sen koko näytön kokoiseksi; kaksoisnapsauta uudelleen palauttaaksesi ruudukon.
+* **Yläpalkin automaattinen piilotus**: Kiinnitä tai piilota yläpalkki automaattisesti (määritettävä liipaisukorkeus pikselinä, piiloviive ms ja taustan läpinäkyvyys kohdassa *Asetukset → Käyttöliittymä*).
+* **Monimonitori ja apuikkunat**: Avaa itsenäiset lisäikkunat `Ctrl+N`- tai **Uusi ikkuna** -toiminnolla (rajoitus `0–3`). KVision muistaa jokaisen ikkunan kohdemonitorin (sovitettu sarjanumeron, tulosteen nimen, mallin tai indeksin mukaan – mukaan lukien Linux Wayland / KDE KWin / GNOME), normaalit mitat, sijainnin, tilan (`windowed`/`maximized`/`fullscreen`), luettelon avoimista apuikkunoista ja jokaisen apuikkunan asettelun viimeksi ladatun uudelleenkäynnistyksen aikana. Napsauttaminen **Palauta ikkunoiden sijainnit oletusarvoihin** siirtää pääikkunan ja kaikki avoimet lisäikkunat takaisin ensisijaiseen näyttöön samanaikaisesti keskeyttämättä suoratoistoa.
 
-### Näkymän peittopainikkeet
-Kunkin kameraruudun/näkymäportin oikeassa alakulmassa näkyy ohjauspaneeli, jossa on viisi toiminnallista kuvaketta, kun hiiren osoitin viedään sen päälle (käyttöliittymän asetuksista riippuen):
-1. **Kamerakuvake (Snapshot)**: Voit ottaa kuvakaappauksen kameran syötteestä. Tilannekuva tallennetaan virran täydellä alkuperäisellä resoluutiolla suoraan dekooderin kehyspuskurista, jolloin vältetään näkymän nykyisestä koosta tai näytön resoluution skaalauksesta johtuvat häviöt. Onnistuneen valokuvan tallennuksen vahvistaa kamerakuvake, joka vilkkuu oranssina (`#ff7a00`) tasan 1 sekunnin ajan.
-2. **Toistokuvake (arkisto)**: Käytetään tallenteiden arkiston nopeaan avaamiseen. Tämän painikkeen napsauttaminen käynnistää automaattisesti aikajanan `PlaybackWindow` tälle tietylle kameralle ja aloittaa toiston **täsmälleen 15 minuuttia ennen nykyistä järjestelmäaikaa** (kätevä nopea siirtymä taaksepäin).
-3. **Pyöreä nuolikuvake (pikatoisto / minisoitin)**: Aktivoi viimeisen 30 minuutin kamera-arkistotallenteiden nopean toiston näkymäportissa suoraan kameraruudun sisällä poistumatta live-ruudukosta tai käynnistämättä koko arkistoikkunaa.
-   * **Ohjauspaneeli**: Kun aktiivinen, näkymän alaosaan tulee liukuva ohjauspaneeli, joka sisältää:
-     * **Toista/tauko**: keskeyttää toiston tai jatkaa sitä.
-     * **Aika- ja siirtymänäyttö**: Näyttää nykyisen toiston aikaleiman ja sen suhteellisen iän verrattuna reaaliaikaan (esim. `-12:34` edustaa 12 minuuttia ja 34 sekuntia sitten).
-     * **Interaktiivinen aikajanan liukusäädin**: Mahdollistaa napsauttamalla tai vetämällä hakeaksesi minne tahansa 30 minuutin puskurissa. Käytettävissä olevat tallennussegmentit on korostettu sinivihreällä taustalla, ja punainen toistopaikka osoittaa nykyisen sijainnin.
-     * **Nopeuskerroin**: Vaihtaa toistonopeuksia (`1x`, `2x` ja `4x`) skannatakseen materiaalia nopeasti.
-     * **Sulje (✕)**: sulkee minisoittimen ja palauttaa näkymän välittömästi live-syötteeseen.
-   * **Pannutettavan zoomauksen tuki**: Aivan kuten live-näkymässä, voit käyttää suurennuslasityökalua lähentääksesi minisoittimen tiettyä aluetta tai panoroidaksesi vetämällä hiiren keskipainiketta.
-4. **1:1-kuvake (alkuperäinen mittakaava)**: Vaihtaa pikselien välisen videon näyttötilan. Kun tämä on käytössä, videota ei venytetä tai vääristetä täyttämään ruudun rajoja, vaan se keskitetään ja näytetään alkuperäisessä alkuperäisessä resoluutiossaan. Kun tämä tila on aktiivinen, painikkeen tausta ja "1:1"-teksti on korostettu kirkkaan neon vaalean turkoosin värisenä.
-5. **Suurennuslasikuvake (interaktiivinen zoomaus)**: Voit suurentaa mitä tahansa videosyötteen aluetta:
-   * **Aktivointi**: kuvakkeen napsauttaminen vaihtaa sen aktiiviseen tilaan (turkoosi korostus). Kohdistin muuttaa muotoa, ja työkaluvihje neuvoo: *"Zoomaa napsauttamalla ja vetämällä kameran syötettä"*.
-   * **Toiminta**: Napsauta hiiren kakkospainikkeella ja vedä suorakaiteen muotoinen valintakehys live-syötteen päälle. Näkymä rajaa ja skaalaa valitun alueen automaattisesti täyttämään koko ruudun.
-     * **Suhteellinen zoomaus**: Pidä **Vaihto**-näppäintä painettuna samalla kun piirrät zoomaussuorakulmiota pakottaaksesi valinnan lukittumaan 16:9-kuvasuhteeseen, joka on tiukasti rajoitettu kuvaportin rajoihin.
-     * **Zoomatun kuvan panorointi (Pan Zoom)**: Kun olet zoomannut, voit pitää **hiiren keskipainiketta (vierityspyörää)** painettuna ja vetämällä osoitinta panoroidaksesi suurennettua näkymää vapaasti videon näkökentän ympärillä. Tämä toimii suorassa näkymässä, toistoarkistossa ja minisoittimessa.
-   * **Nollaa**: Kun zoomataan, suurennuslasikuvake vaihtaa kuvaketta (punainen reunus miinusmerkillä). Sen napsauttaminen nollaa zoomauksen välittömästi ja palaa kameran täyteen syötteeseen.
-6. **Neljän nuolen kuvake (PTZ-ohjaus)**: Näkyy vain kanavilla, joiden tallennin ilmoittaa olevan PTZ-yhteensopiva (tunnistetaan automaattisesti ISAPI `PTZCtrlProxy` / `PTZCtrl`-ominaisuuksien kautta; jos ominaisuutta ei voida määrittää, kuvake näkyy joka tapauksessa). Napsauttaminen vaihtaa näytöllä näkyvää PTZ-levyä näkymän vasemmalla puolella:
-   * **Suuntapainikkeet**: Paina ja pidä painettuna mitä tahansa kahdeksasta nuolesta (ylös, alas, vasen, oikea ja diagonaalit) siirtääksesi kameraa; se pysähtyy heti, kun painike vapautetaan.
-   * **Speed ​​(keskellä)**: Näyttää PTZ-nopeuden (`1–7`, oletus `4`). Vasen napsautus lisää sitä, oikea napsautus vähentää sitä.
+### Näkymän ohjauspeittokuvat
+Jokaisen kameraruudun oikeassa alakulmassa (aina näkyvissä tai päällä, käyttöliittymän asetuksista riippuen) on **yhtenäinen segmentoitu toimintopalkki** (säädettävällä taustan läpinäkyvyydellä), joka sisältää enintään kuusi säädintä. Vasemmassa yläkulmassa voi myös näyttää yhteyden tilan ja **GPU/CPU-dekoodausmerkin** (valinnainen ohjain ja arvioidut VRAM-tiedot).
+
+1. **Kamerakuvake (Snapshot)**: Tallentaa alkuperäisen resoluution JPEG-kehyksen (laatu 98) suoraan dekooderista ja vilkkuu oranssina (`#ff7a00`) 1 sekunnin ajan.
+2. **Toistokuvake (Arkisto)**: Avaa `PlaybackWindow` kyseiselle kameralle alkaen määritetystä kelaussiirrosta (*Asetukset → Toisto*).
+3. **Kaareva nuolikuvake (pikatoisto / minisoitin)**: Toistaa viimeiset 30 minuuttia suoraan kameraruudun sisällä poistumatta Live View -näkymästä.
+   * **Säätimet**: Toisto/Tauko, aikaleima ja suhteellinen siirtymä (esim. `-12:34`), interaktiivinen aikajanan liukusäädin sinivihreillä tallennussegmenteillä, nopeuden vaihto (`1x`, `2x`, `4x`) ja sulkemispainike (`✕`).
+   * **Zoom & Pan**: Täysi interaktiivinen telttazoom ja keskinapsautus panorointi toimivat minisoittimen sisällä.
+4. **1:1-kuvake (alkuperäinen mittakaava)**: Näyttää videon pikselikohtaisesti alkuperäisellä resoluutiollaan ilman venytystä (korostettu kirkkaan sinivihreällä, kun se on aktiivinen).
+5. **Suurennuskuvake (interaktiivinen zoomaus)**: Vedä suorakulmio zoomataksesi alueelle digitaalisesti:
+   * **Suhteellinen zoom**: Pidä **Shift**-painiketta painettuna samalla kun vedät lukitaksesi 16:9-kuvasuhteen.
+   * **Panoi zoomausta**: Pidä **hiiren keskipainiketta** painettuna ja vedä panoroidaksesi zoomattua kuvaa (Live, Arkisto ja Mini-soitin).
+   * **Nollaa**: Napsauta punareunaista miinussuurennusta palataksesi koko ruutuun.
+6. **Neljän nuolen kuvake (PTZ-ohjaus)**: Näytetään vain PTZ-yhteensopivilla kanavilla (automaattinen ISAPI `PTZCtrlProxy` / `PTZCtrl`:n kautta; pysyy näkyvissä, jos ominaisuuksia ei voida määrittää). Voidaan poistaa käytöstä tallenninta tai kameraa kohti. Napsauta vaihtaaksesi näytön PTZ-levyä:
+   * **8-suuntainen D-pad**: Paina ja pidä painettuna panoroidaksesi/kallistaaksesi/siirtääksesi vinosti; vapauta pysähtyäksesi.
+   * **Nopeuden valitsin (keskellä)**: `1–7` (oletus `4`). Napsauta vasenta painiketta nopeammin, napsauta hiiren kakkospainiketta hitaammin.
    * **+ / −**: Optinen zoomaus pidennettynä.
-   * **Näppäimistö**: Koko näytössä (tai 1x1-asettelussa) nuolinäppäimet panoroivat ja kallistavat kameraa, kun niitä pidetään painettuna. Liike pysähtyy myös automaattisesti, kun poistut koko näytöstä, vaihdat kameraa tai menetät tarkennusta.
+   * **Vedä kahva ja Sulje-painike**: Vedä kulmakahvan kahvaa asettaaksesi tyynyn uudelleen (nollaa kaksoisnapsauttamalla). Napsauta pyöreää sulkemispainiketta (`×`) oikeassa yläkulmassa pysäyttääksesi liikkeen, piilottaaksesi tyynyn ja palauttaaksesi näppäimistön tarkennuksen kuvaporttiin.
+   * **Näppäimistö**: Nuolinäppäimet panoroivat/kallistavat, kun niitä pidetään koko näytön tilassa, 1x1-asettelussa tai kun PTZ-levy on auki (`Esc` sulkee näppäimistön ruudukkonäkymässä). Liike pysähtyy automaattisesti tarkennuksen häviämisen, lähteen vaihtamisen tai koko näytön tilasta poistumisen yhteydessä.
 
 ---
 
 ## 5. Näytön asettelut, esiasetukset ja työkalupalkki
 
-Asettelujen avulla voit järjestää kameroiden sijoittelun näytölle. **Esiasetukset**-välilehdellä (tähtikuvake) voit:
-* **Luo uusia esiasetuksia**: Lisää oma asettelusi millä tahansa sarake- ja rivimäärityksellä (esim. 2x2, 3x3, 4x4).
-* **Kameroiden määrittäminen ja vaihtaminen**: Vedä mikä tahansa kamera NVR-kameraluettelosta tai kamerahakuikkunasta ja pudota se suoraan pääruudukon näyttöporttiin (tai valitse kuvaportti ja napsauta vihreää **"+"**-painiketta). Jos haluat vaihtaa kahta kameraa suorassa näkymässä, tartu ruutuun ja vedä se suoraan toiseen paikkaan ruudukossa – kohdistin muuttuu tarttuvaksi kädeksi ja korostaa kohdesolun selkeästi. hiiren kakkospainikkeella oleva kontekstivalikon vaihtoehto **Vaihda kuvaportteja** on myös käytettävissä.
+Hallinnoi tallennettuja asetteluja **Esiasetukset**-välilehdellä (tähtikuvake):
+* **Luo uusia esiasetuksia**: Lisää mukautettuja asetteluja millä tahansa sarakkeiden/rivien määrällä (esim. 2x2, 3x3, 4x4).
+* **Muokattu tunnuksen väri ja dekoodaustila**: Määritä mukautettu tunnuksen väri ja ohita **Videon dekoodaus (`Default` / `GPU` / `CPU`)** asettelua kohti.
+* **Kameroiden määrittäminen ja vaihtaminen**: Vedä kameroita *Tallennuskameroista* tai *Kamerahausta* mihin tahansa kuvaporttiin (tai valitse ruutu ja napsauta **+**). Vedä yksi kuvaportti toiseen vaihtaaksesi niitä tai napsauta hiiren kakkospainikkeella **Vaihda näkymäportteja**.
 
-### Yläpalkin painikkeet (ylätyökalupalkki)
-Ylhäällä oleva liukuva työkalupalkki tarjoaa kattavan joukon navigointi- ja sovellusten ohjauspainikkeita:
-1. **Sulje ikkuna (punainen ✕-painike)**: Sulkee aktiivisen ikkunan. Vahingon napsautuksen estämiseksi se sieppaa sulkemistapahtuman ja kehottaa sinua vahvistamaan sovelluksesta poistumisen valintaikkunassa.
-2. **Kiinnityspainike**: Ohjaa ylätyökalupalkin automaattista piilottamista. Kun tappi osoittaa pystysuoraan (kiinnitetty tila), palkki lukittuu paikalleen ja pysyy jatkuvasti näkyvissä. Kun nastaa käännetään -45 astetta (kiinnittämätön tila), palkki liukuu automaattisesti ylöspäin pois näkyvistä, kun hiiri poistuu alueelta.
-3. **Koko näyttö (vihreä nuolikuvake)**: vaihtaa aktiivisen ikkunan välittömästi koko näytön tilaan ja takaisin. Koko näytön tilassa nuolet osoittavat sisäänpäin (tiivistää), ja ikkunatilassa ne osoittavat ulospäin (laajenna).
-4. **Minimoi (syaanin pienennyskuvake)**: Pienennä sovellusikkunan tehtäväpalkkiin. Sen palauttaminen palauttaa ikkunan tarkalleen edelliseen tilaan (esim. maksimoitu tai koko näyttö).
-5. **⚙️ ASETUKSET (OPCJE)**: Vaihtaa asetusten ikkunan. Jos ikkuna on jo auki, tämän painikkeen napsauttaminen sulkee sen.
-6. **📺 UUSI IKKUNA (NYT OKNO)**: Avaa uuden, itsenäisen ja täysin konfiguroitavan `Auxiliary Window`, joka on täydellinen kamera-asettelujen laajentamiseen useiden näyttöasetusten välillä.
-7. **ARKISTO**: Avaa tyhjän `PlaybackWindow` (tallennussoittimen), jossa on aktiivinen aikajana ja kalenteri, mikä mahdollistaa manuaalisen suoratoiston ja kamerakanavan valinnan mistä tahansa määritetystä NVR:stä sivupalkkiluettelon kautta.
-8. **OHJEET (INSTRUKCJA)**: Avaa tämän käsikirja-ikkunan ja lataa täydelliset käyttöoppaat englanniksi tai puolaksi aktiivisen maa-asetuksen mukaan.
-9. **📊 STATS (STATYSTYKI) -kytkin**: Liu'uta System Statistics -valvontapaneeli ulos näytön vasemmasta reunasta vaihtokytkimellä.
-10. **Ruudukon lukituskytkin (riippulukko)**: Kytkin, joka, kun se on PÄÄLLÄ (korostettu kirkkaan oranssilla), poistaa käytöstä viereisten ruudukon painikkeiden ruudukon koon muutostoiminnot ja suojaa aktiivisen kameran asettelua vahingossa tapahtuvilta muutoksilta.
-11. **Ruudukon koon valitsimet (1x1 - 9x9)**: yhdeksän painikkeen rivi, jonka avulla voit määrittää välittömästi näkymän rivi- ja sarakerakenteen (yhdestä kameran 1x1-näkymästä 81 samanaikaiseen kameran syöttöön 9x9-asettelussa). Tällä hetkellä aktiivinen koko korostuu kirkkaan oranssilla.
-12. **Lisävaihtoehtoja (Hampurilaisvalikko kolmella rivillä)**: Painike, joka avaa liukuvan `Layout & Grid Tools`-työkalulaatikon ruudukon edistyneille virityksille, geometrian säädöille ja virheenkorjausvaihtoehdoille (yksityiskohtaiset tiedot alla).
-13. **Esiasetus-/Näytä-painikkeet**: Työkalupalkin oikealla puolella olevat dynaamisesti renderoidut painikkeet, jotka edustavat määritettyjä ja näkyviä esiaseteltuja asettelujasi (esim. *📹 NVR*, *Näytä 1* jne.). Painikkeen napsauttaminen vaihtaa ruudukkoa välittömästi. Aktiivinen näkymä korostuu kirkkaan vaalean turkoosin värisenä.
+### Ylin työkalupalkin säätimet
+1. **Sulje ikkuna (punainen ✕)**: Kehottaa poistumisen vahvistusta.
+2. **Pin Bar**: Lukitsee yläpalkin näkyviin tai ottaa käyttöön automaattisen piilotuksen.
+3. **Koko näyttö**: Vaihtaa koko näytön tilan.
+4. **Minimoi**: Pienentää ikkunan ja palauttaa sen edellisen tilan.
+5. **OPTIONS**: Avaa vasemman sivupaneelin (tallentimet, asettelut, ryhmät, asetukset, tuonti/vienti, muutosloki, tietoja).
+6. **UUSI IKKUNA**: Avaa ylimääräisen usean näytön ikkunan.
+7. **SEARCH**: Avaa kamerahaun (`Ctrl+F` / `Ctrl+S`).
+8. **NVR-TILA**: Vihreä tai vilkkuva punainen terveysilmaisin avautuu `NvrStatusDialog`.
+9. **ARKISTO**: Avaa Toistoarkisto-ikkunan.
+10. **MANUAL**: Avaa tämän dokumentaatioikkunan.
+11. **STATS**: Vaihtaa vasempaan Järjestelmätilastot-paneeliin.
+12. **Lukitusristikko (riippulukko)**: Lukitsee ristikon mitat vahingossa tapahtuvia muutoksia vastaan.
+13. **Ruudukon kokopainikkeet (1x1 - 9x9)**: Vaihtaa 1 - 81 samanaikaisen ruudun välillä.
+14. **Lisävaihtoehtoja (Hampurilaisvalikko)**: Avaa `Layout & Grid Tools`.
+15. **Esiasetukset / Näytä & Ryhmäpainikkeet**: Dynaamisesti renderöidyt asettelu- ja ryhmäpainikkeet.
 
-### Kehittynyt ruudukon mukauttaminen ja suhteet (asettelu- ja ruudukkotyökalut)
-Hampurilainen (More Options) -valikon avaaminen tuo esiin erikoisen asettelutyökalulaatikon. Voit aktivoida sen säätimet seuraavasti:
-1. **Työkalupaneelin lukituksen avaaminen**: Vaihda yläreunassa olevaa Avaa työkalupaneeli -kytkintä. Tämä on selkeä turvatoimenpide, jolla estetään tahattomat muutokset monimutkaisiin asetteluihin.
-2. **Mukautettu ikkunan jako (F2 tai paina ja pidä)**: Työkalulaatikossa näkyy ruudukon jakopainikkeet 1x1 - 9x9. Erittäin kehittynyt ominaisuus on kyky **ohita ja muokata jakokokoja**. Jos napsautat ja pidät painettuna mitä tahansa ruudukkopainiketta hiiren vasemmalla painikkeella (tai tarkennat sitä ja painat **F2**), tekstiruutu tulee näkyviin. Voit kirjoittaa minkä tahansa mukautetun tai epäsymmetrisen jaon (kuten `2x3`, `1x4` jne.) ja paina Enter. Painike ohjelmoidaan välittömästi uudelleen, ja sen napsauttaminen ottaa mukautetun asettelun käyttöön päänäkymässä.
-3. **Geometriasuhteet**: Mahdollistaa ruudukon näytön pakottamisen tiettyihin kuvasuhteisiin:
-   * **16:9-kuvasuhde**: Lukitsee ja skaalaa ruudukon 16:9-laajakuvamuotoon (standardi nykyaikaisille IP-kameroille).
-   * **4:3-kuvasuhde**: mukauttaa ruudukkosäiliön perinteiseen 4:3-kuvasuhteeseen (yleinen vanhoissa analogisissa/IP-kameroissa).
-4. **Ruudukkotoiminnot (Yhdistä korostetut solut)**: Käytä epäsymmetristä solujen yhdistämisominaisuutta (yksityiskohtaisesti kohdassa 9.2).
+### Asettelu- ja ruudukkotyökalut (`ToolsWindow`)
+Päivitetty `ToolsWindow` näyttää aktiivisen näkymän otsikon, tukee koko näytön lisäikkunoita ja sulkeutuu `Esc`:lla:
+1. **Avaa työkalupaneeli**: Turvakytkin estää tahattomat muokkaukset.
+2. **Muokattu ruudukon jako (`F2` / Hold)**: Pidä ruudukon kokopainiketta painettuna tai valitse se ja paina **`F2`** ohjelmoidaksesi sen uudelleen mukautetulla epäsymmetrisellä jaolla (esim. `2x3`, `1x4`).
+3. **Geometriasuhde**: voima **16:9** tai **4:3** ruudukkogeometria.
+4. **Videon sovitus ja nollausnäkymät**: Integroitu `Stretch` / `Fit` / `Fill` -valitsin ja **Nollaa näyttöportit** -painike.
+5. **Asettelukohtainen dekoodaustila**: Vaihda aktiivisen asettelun välillä *Oletus*, *GPU* ja *CPU*.
+6. **Grid Lock & Cell Operations**: Synkronoitu ruudukon lukitus, **Yhdistä korostetut solut** ja **Jaa valittu solu**.
 
-
-### Näytä ryhmät, kokoontaitettavat telakointilaatikot ja vedä ja pudota -organisaatio
-Kun hallitset useita kamera-asetteluja, **Asetteluryhmät** pitävät yläpalkin puhtaana niputtamalla niihin liittyvät **Muokatut asettelut**, **NVR-näkymät** ja **NVR-ruudukot** merkittyihin, kokoontaitettaviin kehyksiin keskeyttämättä suoraa videolähetystä tai vaihtamatta asettelua ennenaikaisesti.
+### Asetteluryhmät, kokoontaitettavat telakointilaatikot ja vedä ja pudota -tilaus
+Uudelleensuunnitellussa **Layout Groups** -editorissa on kaksisarakkeinen asettelu, jossa on **live yläpalkin esikatselu**, vedä ja pudota -järjestys, erottimet ja selkeät **Piilotettu / Vain ryhmä / Palkin päällä** -kytkimet.
 
 #### Ryhmien luominen, uudelleennimeäminen ja poistaminen
-1. Avaa Asetukset-paneeli (**{ICON:options}**) ja valitse **Asetteluryhmät** (neljäs välilehti **Esiasetukset** alla).
-2. Kirjoita nimi **Uuden ryhmän nimi...** -kenttään ja napsauta **Luo ryhmä** (tai paina **Enter**).
-3. Napsauta mitä tahansa ryhmän otsikkokenttää luettelossa muokataksesi sen nimeä suoraan ja paina **Enter** tallentaaksesi.
-4. Poista ryhmäsäilö napsauttamalla ryhmän vieressä olevaa roskakorikuvaketta – kaikki sisällä olevat asettelut pysyvät turvassa ja vahingoittumattomina. **Poista kaikki** -toiminnon käyttäminen hajottaa kaikki ryhmät ja säilyttää kaikki asettelut ennallaan.
+1. Avaa Options (**{ICON:options}**) ja valitse **Layout Groups** (**Esiasetukset** alla).
+2. Kirjoita nimi kohtaan **Uusi ryhmän nimi...** ja napsauta **Luo ryhmä** (tai paina **Enter**).
+3. Napsauta ryhmän nimikenttää nimetäksesi sen uudelleen ja vahvista painamalla **Enter**.
+4. Roskakorikuvake poistaa vain ryhmän (asettelut säilyvät ennallaan). **Poista ryhmä** poistaa kaikki ryhmät kerralla.
 
 #### Asettelujen ja "Näytä myös ryhmittämättömänä" määrittäminen
-* Laajenna alareunaa **Kaikki asettelut** / **Ryhmittelemätön** pool tai mikä tahansa ryhmäkortti vaihtaaksesi jäsenyyden.
-* Mikä tahansa asettelu (**Layout**, **NVR View**, **NVR Grid**) voi kuulua yhteen tai useampaan ryhmään samanaikaisesti.
-* Vaikka asettelu kuuluisi ryhmään, voit ottaa käyttöön **Näytä myös ryhmittämättömänä** asettelun viereen, jolloin ylimääräinen erillinen pikanäppäin pysyy myös yläpalkissa ryhmien ulkopuolella.
+* Mikä tahansa asettelu (**Muokattu**, **NVR-näkymä** tai **NVR-ruudukko**) voi kuulua yhteen tai useampaan ryhmään.
+* Jos otat käyttöön **Näytä myös ryhmittämättömänä**, yläpalkissa säilyy riippumaton painike kyseiselle asetteelle sen ryhmän jäsenyyden lisäksi.
 
-#### Tiivistetty pilleri vs. laajennettu ryhmäkehys
-* **Tiivistetty tila**: Näkyy kompaktina pillerinä, jonka korkeus on täsmälleen sama kuin vakionäkymäpainike, jossa näkyy NVR-verkkokuvake ja ryhmän nimi isoilla kirjaimilla. Jos ryhmän sisällä oleva asettelu on tällä hetkellä aktiivinen, tiivistetty painike muuttuu syaaniksi ja näyttää **aktiivisen näkymän nimen pienempänä tekstityksenä** suoraan ryhmän nimen alla. Laajenna ryhmää sujuvasti napsauttamalla tiivistettyä pilleriä.
-* **Laajennettu tila**: Animoidaan sujuvasti avautuvaksi kehystettyyn telakointilaatikkoon, jossa näkyy NVR-verkkokuvake, isoilla kirjaimilla oleva otsikko, Pin-kytkin ja kaikki sisällä olevat jäsennäkymän painikkeet. Click the collapse chevron (`▾`) on the left of the group header to fold it back manually.
+#### Tiivistetty painike vs. laajennettu laatikko
+* **Tiivistetty**: Vastaa vakionäkymäpainikkeen korkeutta ja näyttää ryhmän nimen isoilla kirjaimilla (sekä aktiivisen näkymän nimen alla, kun jäsennäkymä on aktiivinen).
+* **Laajennettu**: Animoi sujuvasti reunustettuun säilöön, jossa on nastakuvake, tiivistysnuoli (`▾`) ja painikkeita kaikille määritetyille näkymille.
 
-#### Kiinnitys- ja automaattinen tiivistystoiminta ({ICON:pin})
-Jokaisella ryhmällä on **Layout Groups** -kohdassa **Oletusarvoisesti tiivistetty** -kytkin, joka pysyy synkronoituna reaaliajassa yläpalkin otsikkorivillä olevan **{ICON:pin} Pin** -kuvakkeen kanssa:
-* **Kiinnitetty auki (pysty syaani nasta / "oletusarvoisesti tiivistetty" POIS)**: Ryhmä pysyy laajennettuna pysyvästi, kunnes kutistat sen manuaalisesti tai otat nastan pois päältä.
-* **Oletustiivistetty (kallistutettu harmaa nasta / "Pieni oletuksena" PÄÄLLÄ)**: Oletustiivistetyn ryhmän laajentaminen antaa sinun selata sen näkymiä tilapäisesti, minkä jälkeen se **kutistuu automaattisesti** heti, kun napsautat mitä tahansa ryhmän ulkopuolella, siirrät hiiren osoittimen pois yläpalkin alueelta, kutistat itse yläpalkin tai avaat toisen oletusryhmän. Jo avoimen ryhmän irrottaminen merkitsee sen oletusarvoisesti kutistetuksi välittömästi ja jättää sen auki, kunnes napsautat muuta kohtaa tai poistut yläpalkista.
+#### Kiinnitys ja "tiivistetty oletuksena" ({ICON:pin})
+* **Kiinnitetty pystysuunnassa (pois päältä)**: pysyy laajennettuna, kunnes se tiivistetään manuaalisesti.
+* **Tiivistetty oletuksena (päällä)**: Tiivistyy automaattisesti, kun klikataan ulkopuolelle, siirrytään pois yläpalkista, piilotetaan yläpalkki tai laajennetaan toista automaattisesti kutistuvaa ryhmää.
 
-#### Vedä ja pudota -järjestys ja rivinvaihtoerottimet (`↵`)
-* **Yläpalkin pääjärjestys**: Vedä **Asetukset → Asetteluryhmät** -kohdan yläreunassa olevia siruja vaakasuunnassa **Yläpalkin pääsarja** -ruudun sisällä, jos haluat määrittää itsenäisten näkymäpainikkeiden, ryhmien ja erottimien tarkan vasemmalta oikealle näyttöjärjestyksen.
-* **Ryhmien ja sisänäkymien uudelleenjärjestäminen**: Järjestä ryhmäluettelo uudelleen vetämällä ryhmäkortteja pystysuunnassa (tai käytä ylä-/alasnuolia) ja laajenna mitä tahansa ryhmäkorttia asetuksissa vetääksesi sen jäsenasettelut haluamaasi järjestykseen. **Esiasetuksissa** asetteluja voidaan myös järjestää uudelleen vetämällä ja pudottamalla.
-* **Line-Break-erottimien lisääminen (`Add separator`)**: Napsauta **Lisää erotin** lisätäksesi violetin `↵ Line break`-sirun mihin tahansa yläpalkin sekvenssiin (poista napsauttamalla sen `×`-kuvaketta).
-* **Älykkään erottimen sääntö**: Kun erottimen vieressä olevat viereiset ryhmät **tiivistetään**, tiivistetyn ryhmän painikkeet pysyvät yhdessä samalla rivillä tarkasti määritetyssä järjestyksessä. kun erottimen jommallakummalla puolella on **laajennettu** ryhmä, erotin katkaisee rivit automaattisesti ennen ja/tai jälkeen laajennetun ryhmän, jotta moniriviset työkalurivit pysyvät siististi kohdistettuina.
-* Kaikki yläpalkin ja ryhmien muutokset päivittyvät reaaliajassa pää- ja lisänäytöissä (`New Window`) samalla kun nykyiset RTSP/NVR-kameravirrat toimivat sujuvasti.
+#### Vedä ja pudota järjestys- ja rivinvaihtoerottimet (`↵`)
+* Järjestä ryhmittelemättömiä näkymiä, ryhmiä ja erottimia vetämällä laattoja vaakasuunnassa **Yläpalkin järjestyksessä**.
+* Napsauta **Lisää erotin** lisätäksesi `↵ New line`-merkin (jakaa rivit, kun viereisiä ryhmiä laajennetaan).
+* Kaikki muutokset synkronoidaan reaaliajassa pää- ja lisäikkunoiden välillä keskeyttämättä videovirtaa.
 
 ---
 
 ## 6. Järjestelmätilastot-paneeli (Järjestelmätilastot)
 
-Tämä paneeli liukuu ulos Live View -näytön vasemmasta reunasta ja valvoo tietokoneen tilaa ja sovelluksen tuottamaa kuormitusta:
-* **Valvotut parametrit**:
-  * **CPU / RAM**: Pääprosessorin käyttö (% kaikista ytimistä) ja `kvision`-prosessin ja siihen liittyvien latausaliprosessien suoraan käyttämän RAM-muistin käyttö.
-  * **GPU / VRAM**: Näytönohjaimen ytimen käyttöaste (%) ja VRAM-grafiikkamuistin määrä, jonka renderöinti ja laitteistodekoodaus käyttävät (tukee GPU-prosessien täydellistä luetteloa käyttämällä XML-jäsennintä osoitteesta `nvidia-smi`).
-  * **VERKKO (verkko)**: Sovelluksen todellinen latausnopeus kaikista aktiivisista live-soittimista, arkistosoittimista ja tallenteiden latausprosesseista.
-* **Monisäikeinen (äänitön)**: Prosessin ja GPU:n tiedonkeruu suoritetaan erillisessä järjestelmäsäikeessä (`StatsWorker`). Tämä estää mikropäkimisen videon renderöinnissä (ei kehysten putoamista).
-* **Kiinnitysominaisuus**: **Kiinnitä**-painikkeen (pin-kuvake) napsauttaminen lukitsee paneelin laajennettuun tilaan.
-* **Estetiikka**: Kaavioissa on kirkkaat, neonvihreät reunat, kaltevuustäyttö kaaviokäyrän alla ja tasapainoinen 35 %:n taustan läpinäkyvyys tekstin luettavuuden varmistamiseksi.
+Liukuu ulos Live View'n vasemmasta reunasta tietokoneen kunnon ja sovellusten kuormituksen seuraamiseksi:
+* **Kaksiviivaiset kaaviot (koko järjestelmä vs. KVision)**:
+  * **CPU**: Koko järjestelmän suorittimen käyttö KVisionin oman prosessiprosessorin käytön ohella.
+  * **GPU / VRAM**: Grafiikkakortin ytimen kuormitus ja VRAM-käyttö (koko järjestelmä vs. KVision) sekä aktiiviset GPU-paikat. Tukee omistettuja GPU:ita (NVIDIA NVML / `nvidia-smi`, AMD, Windows DXGI) ja **integroituja GPU:ita** (Intel `i915`/`xe`, AMD APU, Windowsin jaettu GPU-muisti).
+  * **RAM**: `kvision`:n ja lapsiprosessien muistin käyttö.
+  * **Verkko**: Todellinen saapuva bittinopeus kaikissa aktiivisissa live-, arkistointi- ja latausistunnoissa.
+* **Monisäikeinen (`StatsWorker`)**: Tiedonkeruu suoritetaan erillisessä säikeessä, jotta vältetään videokuvan putoaminen.
+* **Kiinnityksen vaihto**: Napsauta **Pidä auki** (nastakuvake) lukitaksesi paneelin laajennettuna.
 
 ---
 
 ## 7. Toisto-arkistosoitin
 
-Saatavilla napsauttamalla kello/toistokuvaketta tietyn kameran tai tallentimen vieressä. Se mahdollistaa useiden Hikvision-kameroiden arkistoitujen tallenteiden samanaikaisen katselun täysiaikaisesti synkronoituna.
+Avaa minkä tahansa kameran tai tallentimen toisto-/arkistointikuvakkeen kautta, jotta voit tarkastella synkronoituja Hikvision-tallenteita useilta kanavilta.
 
 ### Aikajana ja säätimet:
-* **Pikakäynnistys (15 minuuttia taaksepäin)**: Kun avaat arkiston live-näkymästä, soitin aloittaa automaattisesti hetkestä, joka putoaa **täsmälleen 15 minuuttia ennen nykyistä järjestelmän aikaa** (sen sijaan, että se alkaisi keskiyöllä). Tämä mahdollistaa juuri tapahtuneen tapahtuman välittömän katselun.
-* **Navigointi**: Aikajanaa voidaan vierittää vasemmalle ja oikealle vetämällä sitä hiiren vasemmalla painikkeella.
-* **Zoomaus (skaalaus)**: Voit vaihtaa aikajanan skaalaa sujuvasti hiiren vierityspyörällä (tai zoomauspainikkeilla) – koko päivän katselusta aina 10 minuutin tarkkuuteen.
-* **Pikazoomauksen pikanäppäimet**: Alaohjauspalkissa on omat pyöreät kuvakepainikkeet, jotka skaalaavat aikajananäkymää välittömästi:
-  * **"1h"-kuvake**: Lähentää aikajanaa tarkastaakseen yksityiskohtaisesti 1 tunnin ajanjaksolla.
-  * **8h-kuvake**: zoomaa aikajanaa näyttämään 8 tunnin ajanjakson.
-  * **"24h"-kuvake**: Nollaa zoomauksen niin, että se mahtuu koko 24 tunnin vuorokausi yhdelle näytölle.
-  * **Keski (kohde) -kuvake**: Keskittää aikajanan välittömästi siten, että punainen toiston ilmaisin on täsmälleen näytön keskellä (korvaa vanhan tekstipainikkeen).
-* **Päivämäärän navigointi (kalenteri ja päivät)**: Näytetyn päivämäärän vieressä olevat säätimet mahdollistavat nopeat hypyt:
-  * **„<” (Edellinen päivä)**- ja **„>” (Seuraava päivä)** -painikkeet: Voit hypätä 24 tuntia taaksepäin tai eteenpäin välittömästi avaamatta kalenterivalintaikkunaa.
-  * **Kalenterikuvake**: Avaa kalenterin ponnahdusikkunan ja valitsee tietyn päivämäärän.
-  * **Päivityskuvake**: Pakottaa tallenteiden uuden haun. Napsauttaminen pyyhkäisee kaikkien aktiivisten kanavien tallennussegmenttien paikallisen välimuistin ja lähettää uusia kyselyitä NVR:lle, mikä on erittäin hyödyllistä ladata vain muutama hetki sitten tallennettuja tiedostoja (korvaa vanhan tekstipainikkeen).
-  * **Tänään (tämän päivän päivämäärä/numero) -kuvake**: hyppää välittömästi takaisin nykyiseen päivään (korvaa vanhan tekstipainikkeen).
-* **Toistonopeuden pikanäppäimet**:
-  * **1x-, 2x- ja 4x-kuvakkeet**: Muuta toistonopeuden kerrointa välittömästi.
-* **VCR-hyppypainikkeet**:
-  * **"15", "45" ja "60" kuvakkeet pyöreillä nuolilla**: Voit siirtyä nopeasti taaksepäin tai eteenpäin määritetyn sekuntimäärän verran.
-* **Tallennuksen saatavuuspalkit**: Värilliset palkit, jotka edustavat tallentimen levyltä löydettyjä videosegmenttejä, esitetään aikajanan alapuolella. Välimuistijärjestelmä estää niitä välkkymästä vedettäessä.
-* **Automaattinen seuranta (ilmaisimen seuranta)**: Toiston ilmaisinta (pystysuora punainen viiva) valvotaan jatkuvasti. Jos osoitin menee aikajanan näkyvän alueen ulkopuolelle, näkymä siirtyy automaattisesti keskelle. Tämä vaihtoehto lukitaan älykkäästi, kun käyttäjä vetää ilmaisinta manuaalisesti.
+* **Määritettävä taaksepäinkelaussiirto**: Arkiston toiston avaaminen Live View -näkymästä hyppää taaksepäin siirtymällä, joka on määritetty kohdassa *Asetukset → Toisto* (`playbackOffsetSeconds`).
+* **Määritettävä oletusaikajanan kesto**: Aseta näkyvän aikajanan oletuskesto (`playbackTimelineHours`) kohdassa *Asetukset → Toisto*.
+* **Keskeytä suuret ruudukot arkistossa**: Ota `pauseLargeGridsOnArchive` käyttöön (kameran kynnyksellä) keskeyttääksesi raskaat live-ruudukot tarkastellessasi arkistomateriaalia.
+* **Navigointi ja zoomaus**: Vedä aikajanaa vasemmalle/oikealle hiirellä ja zoomaa sujuvasti vierityspyörällä.
+* **Pikazoomauksen pikanäppäimet**: Pyöreät **1h**-, **8h**- ja **24h**-painikkeet sekä **Keski (ristikko)** -kuvake.
+* **Päivämäärän navigointi**: **<** (previous day), **>** (seuraava päivä), **Kalenteri**, **Päivitä** (tyhjentää välimuistin ja kyselyt uudelleen) ja **Tänään**.
+* **Nopeus- ja videonauhurihypyt**: **1x**, **2x**, **4x** toistonopeudet ja **15**, **45**, **60** sekunnin hyppypainikkeet.
+* **Saatavuuspalkit ja automaattinen seuranta**: Värilliset palkit näyttävät levylle tallennetut segmentit. Punaista toistopaikkaa seurataan jatkuvasti ja se keskittää automaattisesti, kun poistutaan näkymästä (pysäytetään vedettäessä manuaalisesti).
 
-### Kameran sivupaneeli toistoikkunassa
-Soittimen oikeassa reunassa oleva pystysuora sivuluettelo listaa kaikki määritetyt NVR:t ja niiden kamerakanavat:
-* **Kanavien lisääminen ja järjestäminen (vedä ja pudota ja napsauta)**: Lisää se aktiiviseen paikkaan napsauttamalla kanavaa (tai sen **"+"**-painiketta) sivupalkissa tai vedä mikä tahansa kamera suoraan mihin tahansa pelaajapaikkaan (myös tyhjät paikat) keskeyttämättä tai lataamatta jo toistettavia kameroita. Voit myös vetää pelaajapaikkoja suoraan toistensa välillä arkistoruudukossa vaihtaaksesi paikkoja. aktiivisen kameran napsauttaminen uudelleen sivupalkissa poistaa sen ruudukosta.
-* **Kanavan kontekstivalikko**: Aktiivisen videopaikan napsauttaminen hiiren kakkospainikkeella toistoruudukossa avaa valikon, jossa voit
-  * Vaihda videon laatua (päävirta / alivirta).
-  * Sulje/poista aktiivinen soitin arkiston toistosta.
+### Arkistoi kameran sivupalkki
+Luetteloi kaikki aktiiviset (ei-käytöstä poistetut) kanavat määritettyjen tallentimien välillä:
+* **Lisää ja vaihda (vedä ja pudota tai napsauta)**: Napsauta kanavaa (tai sen **+**-painiketta) tai vedä se mihin tahansa pelaajapaikkaan keskeyttämättä käynnissä olevia pelaajia. Vedä pelaajia kolikkopelien välillä vaihtaaksesi niitä.
+* **Kontekstivalikko**: Napsauta paikkaa hiiren kakkospainikkeella vaihtaaksesi pää-/alistreamia tai sulkeaksesi soittimen.
 
 ---
 
 ## 8. Tallenteiden lataaminen (latausohjelma)
 
-Toistoarkisto-ikkunasta voit ladata valitut tallenteiden segmentit suoraan tietokoneesi asemalle MP4-tiedostoina:
-1. Napsauta latauskuvaketta (alaspäin osoittava nuoli) valitun kameran vieressä.
-2. Valitse aikaväli (nauhoituksen alku ja loppu).
-3. Valitse kohdetiedoston tallennuspaikka.
+Vie valitut tallennusalueet suoraan MP4:ään Toistoarkisto-ikkunasta:
+1. Napsauta kameran latauskuvaketta (alasnuoli).
+2. Valitse alkamis- ja lopetusaikaväli.
+3. Valitse määränpään polku.
 4. Napsauta **Lataa**.
 
 ### Latauksen lisäominaisuudet:
-* **Jaksottainen osien lataaminen (1 Gt:n osat)**: Ohjelma jakaa aikavälikyselysi automaattisesti fyysisiin tiedostosegmentteihin (kukin noin 1 Gt NVR-asemassa) ja lataa ja muuntaa ne yksitellen (käyttäen väliaikaisia ​​`.pspart`-tiedostoja, jotka muunnetaan suoraan `.mp4`-muotoon). Tämä varmistaa erittäin vakaat lataukset pitkillä aikavälillä ilman muistin ylivuotoa tai FFmpeg-muunnosten jumiutumista.
-* **Yleinen edistymisen visualisointi**: edistymispalkki (kirkas sinivihreä väri) näyttää kameran latauksen yleisen edistymisen kaikissa segmenteissä. Edistymispalkin päällä oleva tilateksti näyttää nykyisen osan ja prosenttiosuudet, esim. `Downloading part 1 of 3... 45% (Overall: 15%)`, ääriviivatyylillä, joka takaa luettavuuden millä tahansa taustalla.
-* **Tiedoston IP-osoitteen puhdistus**: Videotiedostojen nimistä (ja reaaliaikaisista/arkistoiduista tilannekuvista) poistetaan automaattisesti NVR/DVR-IP-osoitteet, jotta ne pysyvät puhtaina ja luettavissa (esim. `4_Wejscie_glowne_2026-06-15.mp4` koodin `<RECORDER_IP>_4_Wejscie...` sijaan).
+* **Sekventiaalinen osien lataus (1 Gt:n osat)**: Jakaa pitkät alueet automaattisesti ~1 Gt:n segmentteihin ja lataa/muksaa ne peräkkäin väliaikaisten `.pspart`-tiedostojen kautta `.mp4`:ksi.
+* **On-the-fly-salauksenpurku (Stream Encryption BETA)**: Tallentimet, joissa on määritetty `streamKey`, purkaa salauksen automaattisesti ja lähettää toistettavia `.mp4`-tiedostoja.
+* **Muokattu väliaikainen latauskansio (`Default` / `Custom`)**: Valitse oma hakemisto väliaikaisille `.pspart`-tiedostoille kohdassa *Asetukset → Tallennus* – ihanteellinen USB-asemille, NAS-osuuksille tai pilvisynkronoiduille kansioille.
+* **Yleisen edistymisen visualisointi**: Näyttää sekä nykyisen osan edistymisen että kokonaisprosentin kaikissa segmenteissä.
+* **Filename IP Cleaning**: Poistaa automaattisesti tallentimen IP-osoitteet video- ja tilannekuvatiedostojen nimistä (esim. `4_Main_Entrance_2026-06-15.mp4`).
 
 ---
 
 ## 9. Lisäasetukset ja mukauttaminen Asetukset-ikkunassa
 
-Vaihtoehdot ja määritysikkuna (`SideBar`) koostuu kuudesta erillisestä välilehdestä:
+Asetukset-sivupalkki on järjestetty selkeisiin pää- ja alivälilehtiin (*Viewport Details* ja *Layout & Grid Tools* avautuvat kontekstin mukaan hiiren kakkospainikkeella tai hampurilaisvalikon kautta):
 
-### 1. Näkymäikkunan tiedot (näyttökuvake)
-Näyttää valitun ruudukkoruudun lisäparametrit. Mahdollistaa:
-* Kirjoita mukautettu **ensisijaisen virran URL-osoite** (RTSP/ONVIF) ja **toissijainen vara-URL-osoite** manuaalisia määrityksiä varten.
-* Valitse valitun kamerasyötteen äänikanavan mykistys/poista mykistys.
-* Syötä edistyneet dekooderin ohitukset **FFmpeg Options Override** -tekstiruutuun.
-> [!VINKKI]
-> Nopeimman suoratoistoyhteyden ja RTSP:n maksimaalisen vakauden saavuttamiseksi suositellut parametrit ovat:
-> ```ini
-> -analyzeduration 0 -koetin 500000 -fflags nobuffer -flags low_delay -rtsp_transport tcp
-> ```
+### 1. Tallentimet (palvelinkuvake)
+Täysi Hikvision NVR/DVR-yhteydenhallinta, mukaan lukien SDK/HTTP/RTSP-portit, Stream Key, PTZ-vaihto, asettelun palautus ja kameran hallinta passiivisten kanavien vaihtamisella (katso osa 3).
 
-### 2. Asettelu- ja ruudukkotyökalut (liukusäädinkuvake)
-Lisäasetukset näytön ruudukon mukauttamiseen:
-* Pikavalinta koko näytön tilaan.
-* **Epäsymmetrinen solujen yhdistäminen (yhdistä korostetut solut)**: erittäin kehittynyt asettelueditori. Pidä **Ctrl** tai **Vaihto** painettuna ja napsauta valitaksesi useita vierekkäisiä ruutuja ruudukosta tai käytä näppäimistöä pitämällä **Vaihto** painettuna ja navigoimalla **nuolinäppäimillä**. Napsauta sitten "Yhdistä korostetut solut" yhdistääksesi ne yhdeksi suuremmaksi näkymäksi. Tämän avulla voit luoda täysin mukautettuja epäsymmetrisiä ruudukkomalleja (esim. yksi valtava kamerapaneeli, jonka ympärillä on pienempiä syötteitä).
+### 2. Esiasetukset/näkymät (tähtikuvake)
+Luo tallennettuja ruudukkoasetteluja, järjestä uudelleen **vetämällä ja pudottamalla**, vaihda yläpalkin näkyvyyttä, valitse **tunnuksen väri** ja ohita **Videon dekoodaus (`Default` / `GPU` / `CPU`)** asettelua kohti.
 
-### 3. Tallentimet (palvelinkuvake)
-Täydellinen konfigurointihallinta Hikvision NVR/DVR -laitteiden yhteyksiä varten (kuvattu yksityiskohtaisesti osiossa 3).
+#### 2a. Asetteluryhmät (esiasetusten alla)
+Kaksisarakkeinen editori live-yläpalkin esikatselulla: kokoontaitettavat kehystetyt ryhmät, **Oletusarvoisesti kutistettu** / nasta-oletusarvot, **Rivinvaihdon** (`↵`) erottimet, *Piilotettu / Vain ryhmä / Palkin päällä* -vaihtimet ja vedä ja pudota -järjestys (katso osio 5).
 
-### 4. Esiasetukset (tähtikuvake)
-Tallennettujen ruudukkoasettelujen ja kameratehtävien hallinta. Mahdollistaa tyhjien ruudukkomallien luomisen, niiden järjestyksen muuttamisen, yläpalkin näkyvyyden vaihtamisen ("Näkyvä"-kytkimen kautta) tai niiden aktivoimisen nykyisessä ikkunassa.
+### 3. Asetukset (rataskuvake)
+* **Yleinen**:
+  * **Salli useiden sovellusesiintymien suorittaminen** (oletuksena yhden ilmentymän tila).
+  * **Apuikkunan raja** (`0–3`).
+  * **Muista ikkunoiden sijainnit, näytöt ja avoimet ikkunat uudelleenkäynnistyksen jälkeen** (`rememberWindowPlacement`).
+  * **Muista ladattu näkymä lisäikkunoissa uudelleenkäynnistyksen jälkeen** (`rememberAuxiliaryLayouts`).
+  * **Palauta ikkunoiden sijainnit oletusasetuksiin** — siirtää pääikkunan ja kaikki avoimet lisäikkunat takaisin ensisijaiseen näyttöön keskeyttämättä suoratoistoa.
+  * **Luo täydelliset diagnostiikkalokit** (`kvision_diagnostic.log`) – myös vaihdettavissa livenä ilman uudelleenkäynnistystä WebUI:sta.
+  * **Tarkista päivitykset automaattisesti** (12 tunnin välein), **Mykistä sykkivä päivityksen hehku** ja **Muokattu päivityskanava** (`updateChannel`).
+* **Kamera-asema**:
+  * **Estä tietokoneen lepotila, kun KVision on auki** (oletusarvoisesti käytössä).
+  * **Estä näytön sammuminen ja näytönsäästäjä KVisionin ollessa auki** (oletusarvoisesti käytössä; Linuxissa hankkii automaattisesti uudelleen D-Bus-estäjät, jos työpöytäpalvelut alkavat myöhässä tai käynnistyvät uudelleen).
+  * **Käynnistä KVision koko näytöllä, kun kirjaudun sisään** (Linux XDG:n automaattinen käynnistys Flatpakin ulkopuolella; Windowsin `HKCU\...\Run`-rekisteriavain; oletusarvoisesti poissa käytöstä).
+* **Ääni**:
+  * **Poista ääni kokonaan käytöstä**.
+  * **Kameran maksimoiminen koko näytön tilaan ei poista mykistystä**.
+* **NVR-tilan valvonta (`NvrMonitoring`)**:
+  * Yksittäiset vaihdot offline-/kirjautumisvirheille, suorittimen ylikuormitukselle (> 85 %), tallentimen laitteistovirheille, HDD-virheille, alustamattomille asemille ja täydelle asemalle ilman silmukan päällekirjoitusta.
+* **Toisto**:
+  * Oletuskelauksen siirtymä (`playbackOffsetSeconds`), oletusaikajanan pituus (`playbackTimelineHours`) ja **keskeytä reaaliaikainen näkymä suurilla ruudukoilla, kun arkisto on auki** (`pauseLargeGridsOnArchive` + kynnys).
+* **Säästetään**:
+  * Tilannekuvien oletuspolku, oletustallennusten polku ja **väliaikainen latauskansio (`Default` / `Custom`)** `.pspart`-tiedostoille.
+* **Järjestelmämedian määritys (FFmpeg)**:
+  * Yleiset FFmpeg-oletusasetukset uusille kameroille (suositus: `-analyzeduration 100000 -probesize 500000 -fflags nobuffer -flags low_delay`) ja **Päivitä kaikki kamerat** -painike.
+  * > [!VINKKI]
+  * > Vaihda vanhemmissa kokoonpanoissa `-analyzeduration 0` arvoon `-analyzeduration 100000` (0,1 s), jotta kamerat, joissa ei ole ääniraitaa, eivät jumiudu FFmpegin 5 sekunnin aikakatkaisuun.
+  * `-fflags nobuffer` alentaa latenssia, mutta voi pätkiä epävakaissa linkeissä; `-flags low_delay` nopeuttaa renderöintiä, mutta saattaa tahriintua B-frame-virrat nopean liikkeen aikana.
+  * Valitse **"Ohita yleiset FFmpeg-asetukset"** yksittäisessä Viewport Settings -valintaikkunassa, jos haluat sulkea kyseisen ruudun pois joukkopäivityksistä.
+* **Kieli**: Järjestelmän oletusasetus plus **22 muuta kieltä** (yhteensä 23 aluetta).
 
-### 4a. Asetteluryhmät (ryhmäkuvake)
-Erillinen työtila alla **Esiasetukset** mukautettujen asettelujen, NVR-näkymien ja NVR-ruudukoiden ryhmittelyä varten yläpalkin kokoontaitettaviksi kehystetyiksi telakoiksi, esiasetusten ja ryhmien uudelleenjärjestäminen vetämällä ja pudottamalla, **Tiivistetty oletuksena** / Kiinnitä oletusasetukset, **Rivinvaihto**-erottimien (`↵`) lisääminen ja **Näytä myös ryhmittämättömänä** -asetuksen vaihtaminen (kuvattu vaihe vaiheelta osiossa 5).
+#### 3a. Käyttöliittymä (Asetukset-kohdassa)
+* **Kontekstivalikon asetukset (9 vaihtoa)**: Ota käyttöön hiiren kakkospainikkeen valikko, Salli kuvaporttien vaihtaminen, Ota käyttöön *Poista kamera*, Ota käyttöön *Nimeä uudelleen*, Salli näkymän asetusten muuttaminen, Ota *Stream-valinta* käyttöön, Salli kuvaportin kuvasuhteen muuttaminen (*Videon sovitus*), Ota käyttöön näkymäporttien yhdistäminen ja jakaminen* ja *Lisää käyttöön.
+* **Video Fit**: Yleinen `Stretch` / `Fit` / `Fill` -tila ja **Nollaa näyttöportit** -painike.
+* **Näkymän peittokuvat**: kanavan tila (ylävasemmalla), kameran tiedot (alhaalla vasemmalla), **dekoodaustiedot merkissä**, ohjauskuvakkeet vain osoitin, tietokentät vain osoitin, **näkymän merkin fonttikoko (`viewportBadgeFontSize`)** ja **toiminto- ja äänenvoimakkuuspalkin taustan läpinäkyvyys (`0%–100%`)**
+* **Yläpalkin ja ikkunoiden toiminta**: Näytä yläpalkki oletuksena, **osoittimen liipaisimen korkeus (px)**, **piilotusviive (ms)**, **yläpalkin taustan läpinäkyvyys (`0%–100%`)**, piilota hiiren osoitin koko näytössä ja **poista näkymän zoomausanimaatio käytöstä**.
 
-### 5. Asetukset (rataskuvake)
-Mahdollistaa yleisten sovellusasetusten säätämisen:
-* **Salli useiden ilmentymien suorittaminen**: Tämän valintaruudun valitseminen sallii useiden rinnakkaisten kopioiden käynnistämisen KVision-prosessista (oletusarvoisesti se rajoittaa suoritukset yhteen aktiiviseen ilmentymään).
-* **Automaattisen tiivistyksen asetukset**: Muokkaa yläpalkin ja tilastopaneelin liukuvan animaation ajoitusta.
-* **Yläpalkin taustan läpinäkyvyys**: Säätää yläpalkin taustan peittävyyttä (`0%` = kiinteä läpinäkymätön tumma pinta, `100%` = täysin läpinäkyvä tausta), synkronoidaan livenä ikkunoiden välillä.
-* **Salli kuvaporttien vaihtaminen**: valintaruudun *"Salli näkymän paikkojen vaihtaminen"* avulla voit järjestää uudelleen kameran paikkoja ruudukossa lennossa (napsauta lähderuutua hiiren kakkospainikkeella -> Valitse "Vaihda kuvaportteja" -> napsauta hiiren vasemmalla painikkeella kohderuutua).
-* **Kakkospainikkeen käyttöoikeudet**: Vaihtaa interaktiivisten ohjainten lukitsemiseen/aukaisemiseen hiiren kakkospainikkeen kontekstivalikossa (Ota käyttöön kontekstivalikko, Salli kuvaporttien vaihtaminen, Ota käyttöön Poista kamera -vaihtoehto, Salli näkymän asetusten muuttaminen, Ota käyttöön streamin pää-/alilaadun valinta).
-* **Automaattinen mykistyksen poistaminen**: Poistaa automaattisesti aktiivisen näkymän äänivirran mykistyksen siirtyessään koko näytön tilaan.
-* **Piilota kohdistin koko näytössä**: Valintaruutu *"Piilota kohdistin koko näytön tilassa"* piilottaa hiiren kohdistimen automaattisesti hetken käyttämättömyyden jälkeen koko näytön katselun aikana esteettömän näkymän varmistamiseksi.
-* **Kielen valinta**: vaihtaa välittömästi käyttöliittymäkäännöksen (järjestelmän oletusarvo, puola, englanti).
-* **Käyttöliittymän asetukset**: Piilota/näytä näkymän tilatunnisteet tai ohjausmerkit (kuten piilottaa automaattisesti ohjauspeittokuvat laattojen oikeasta alakulmasta, ellei osoita vie hiiren osoitinta).
-* **FFmpeg-oletusasetukset ja joukkopäivitys**: Mahdollistaa uusiin näkymäportteihin sovellettavien yleisten FFmpeg-asetusten määrittämisen (suositus: `-analyzeduration 100000 -probesize 500000 -fflags nobuffer -flags low_delay`).
-  * > **[SUOSITUS]** Jos olet siirtymässä KVisionin vanhemmasta versiosta (ennen versiota 2.4.5), on erittäin suositeltavaa muuttaa `-analyzeduration 0` arvoksi `-analyzeduration 100000` yleisissä asetuksissa ja klikata "Päivitä kaikki kamerat". Koodin `0` asettaminen virroille ilman ääniraitaa aiheuttaa viiveitä vaihdossa, koska FFmpeg estää kovakoodatun 5 sekunnin aikakatkaisun, joka odottaa äänipaketteja. Erittäin alhaisen arvon asettaminen (esim. 100 000 mikrosekuntia = 0,1 s) ratkaisee tämän ongelman kokonaan ja säilyttää välittömän vaihdon.
-  * **Päivitä kaikki kamerat -painike**: painike *"Zaktualizuj wszystkie kamery"* käyttää näitä yleisiä asetuksia kaikkiin määritettyihin näyttöportteihin.
-  * **Matalan viiveen liput (`nobuffer`, `low_delay`)**:
-    * `-fflags nobuffer` poistaa käytöstä sisäisen demuxer-pakettien puskuroinnin poistaakseen suoratoistoviiveen ajan myötä, mutta saattaa aiheuttaa pätkimistä, jos verkkoyhteytesi kameraan on epävakaa.
-    * `-flags low_delay` käskee dekooderia tulostamaan kehykset välittömästi, mutta voi aiheuttaa lyhyitä artefakteja/tahroja virroissa, jotka käyttävät B-kehyksiä nopeiden liikkeiden aikana.
-  * **Ohita valintaruutu**: Voit sulkea tiettyjä näkymäportteja pois yleisistä päivityksistä tai dynaamisista oletusasetuksista valitsemalla **"Nie uwzględniaj zmian w globalnych ustawieniach FFMpeg"** yksittäisen näkymän asetukset -valintaikkunassa. Hyödyllinen pätkivien kameroiden vianmäärityksessä.
+#### 3b. Dekoodaus ja laatu (asetuksissa)
+Laitteistokiihdytys on **tarkan valinnanvarainen** — KVision käyttää oletuksena CPU-dekoodausta:
+* **Videon dekoodaus (GPU / CPU)**:
+  * Yleinen tila: `CPU` (oletus) tai `Auto (GPU)`.
+  * Automaattisen asettelun kameran kynnys (`maxGpuStreams`) ja jaettu samanaikainen **GPU-paikan raja (`1–64`, `maxGpuSlots`)** kaikissa ikkunoissa (live-muutokset tasapainottavat tasaisesti 300 ms:n jälkeen).
+  * **Koko näytön prioriteetti** ja automaattinen **VRAM / RAM-turvavahti** (NVML, Linux DRM sysfs, Windows DXGI) 30 sekunnin ajurin katkaisijalla ja `VRAM limit`-tilan ilmaisulla.
+  * **Salli GPU-dekoodaus lisäikkunoissa** ja **Näytä dekoodaustiedot näkymän merkissä**.
+  * Asettelukohtaiset ohitukset (*Oletus / GPU / CPU*).
+* **Suorituskykyprofiili (heikko laitteisto)** (CPU/GPU-dekoodauksesta riippumaton):
+  * **Normaali (täysi)**: alkuperäinen resoluutio, tasainen skaalaus, rajaamaton FPS (oletus).
+  * **Eko (Smooth)**: Muokattava ruudukon FPS-rajoitus (`5 / 8 / 10 / 12 / 15`), B-kehyksen ohitus, `960 px`:tä leveämpien streamien älykäs skaalaus `640 px`:ksi (jättäen tavalliset alivirrat koskemattomiksi) ja estetty ruudukon tasoitus.
+  * **Ultra-Eco (Keyframes)**: Avainkehykset vain ruudukoissa, joissa on yli 4 kameraa.
+  * Täysi alkuperäinen laatu ja FPS palautuvat automaattisesti koko näytön tilassa, 1:1-tilassa ja nopeassa toistossa.
+* **Keskeytä videon dekoodaus ja renderöinti, kun ikkuna on pienennetty**: Ikkunakohtainen tauko Windowsissa, X11:ssä ja Wayland/KWinissä pitäen samalla RTSP-yhteydet elossa.
+* **Global Camera Stream**: Vaihda kaikkia *Automaattisia* kameroita maailmanlaajuisesti välillä `Auto`, `Main stream` ja `Sub-stream` (manuaalisesti kiinnitetyt kamerat pitävät valintansa).
 
+#### 3c. Kaukosäädin — LAN WebUI (Asetukset-kohdassa)
+Sisäänrakennettu paikallisen verkon web-ohjauspaneeli (**oletuksena pois käytöstä**):
+* **Protokolla ja suojaus**: Oletuksena on **HTTPS (TLS 1.2+)** automaattisesti luodulla itseallekirjoitetulla varmenteella (tai mukautetulla `.crt`/`.key`), HTTP Digest -todennus, määritettävä työaseman nimi ja portti (oletus `8787`).
+* **WebUI-ominaisuudet**:
+  * Ikkunakohtaiset ohjaimet pää- ja lisäikkunalle (asetelmakytkin, koko näyttö, lisäikkunoiden avaaminen/sulkeminen, 3 sekunnin **Tunnista monitorit** peittokuva, sijoittelun/näkymän pysyvyyskytkimet, ikkunoiden paikkojen nollaaminen).
+  * **Live Grid Preview**: Tukee jopa `9×9` (81 kameraa), on-demand tilannekuvia säilyttäen kuvasuhteen ja `Video fit`, ja **Piilota merkit** -kytkintä.
+  * Etä GPU/CPU, paikkarajoitukset, suorituskykyprofiili, tunnuksen kirjasinkoko, peittokuva ja kontekstivalikon säätimet.
+  * Reaaliaikaiset kaksiriviset tilastokaaviot (CPU/GPU/VRAM/RAM/verkko).
+  * **NVR Status modal** (virhetiedot, tallenninkohtainen mykistys, *Tarkista nyt*).
+  * **Varmuuskopioiden hallinta (`ConfigBackup`) ja vienti/tuonti**: Löytää `backups/`:n ja `KVision.conf.bak`:n, luo uusia varmuuskopioita (`0600`), tukee paikallista isäntäpuolen palautusta ja tuontia **pakollisella turvavarmuuskopiolla** ja **kaksoisvahvistuksella**. Lataukset vaativat **HTTPS:n** ja tarjoavat **ei salasanoja** (muistaa WebUI-salasanat/tiivisteet, NVR-salasanat, `streamKey`- ja RTSP-URL-tunnisteet) tai **täysi** (turvavaroituksen jälkeen).
+  * Live **Diagnostic Logging -kytkin** ja lokin lataus, vain luku -muotoinen **tarkastuslokin katseluohjelma**, päivitysten tarkistus ja etäkäynnistys.
+* **IP-pääsyn valvonta (vain työpöytä/CLI, oletuskielto)**: Sallii oletuksena yksityiset LAN-verkot (RFC 1918) ja paikallisen isännän. Tukee yksittäisiä IP-osoitteita, CIDR-aliverkkoja ja IPv4-alueita (estolista ohittaa aina sallittujen listan), live-IP-testaajaa, julkisia/jokerimerkkejä varoituksia ja äskettäin estettyjä IP-osoitteita yhdellä napsautuksella *+ Salli*.
+* **30 päivän tarkastusloki (`remote_audit.jsonl`)**: Jatkuva vain omistajien loki kirjautumisista, lukituksista, estetyistä IP-osoitteista, palvelintapahtumista ja WebUI-toiminnoista luokkasuodatuksella (*Kaikki / Kirjautumiset / Toiminnot / Estetty*) ja haulla. Säilytys (oletus `30` päivää, alue `1–3650`) on tarkoituksellisesti muokattavissa vain `KVision.conf`:n tai CLI:n kautta.
 
-### 6. Muutosloki (kello/asiakirjakuvake)
-Esittelee interaktiivisen aikajanan, joka näyttää KVisionin täydellisen julkaisuhistorian, päivitykset, virheenkorjaukset ja ominaisuuksien lisäykset, mikä varmistaa, että sinulla on suora pääsy ohjelmapäivitystietoihin.
+### 4. Tuo / Vie (varmuuskopiokuvake)
+Siirrä täydelliset kokoonpanot (`KVision.conf` / `KVision.ini`) Linuxin ja Windowsin välillä automaattisella polun puhdistamisella, yhteensopimattoman kansion/TLS-sertifikaattipolun puhdistuksella, turvavarmuuskopiolla ennen tuontia ja aktiivisen konfigurointitiedoston polkutiedoilla.
+
+### 5. Muutosloki (asiakirja/kellokuvake)
+KVision-versioiden interaktiivinen julkaisuhistoria, uudet ominaisuudet ja virheenkorjaukset.
+
+### 6. Tietoja (tietokuvake)
+Versiotiedot, tekijän tiedot, alkuperäinen `cctv-viewer` -teksti, GitHub-/tukilinkit ja linkit hyödyllisiin arkiston komentosarjoihin kohdassa `tools/`.
 
 ---
 
@@ -486,54 +533,118 @@ Esittelee interaktiivisen aikajanan, joka näyttää KVisionin täydellisen julk
 | Näppäin / pikanäppäin | Toiminta |
 |---|---|
 | **F** / **F11** | Vaihda koko näyttötilaa. |
-| **M** | Mykistä / poista mykistys (toimii aktiiviselle kameralle äänen kanssa). |
-| **Avaruus** | Toista / Keskeytä toisto Playback Archive -ikkunassa. |
-| **Alt + 1** - **Alt + 9** | Pikavaihto esiasetukseen/asetteluun indekseissä 1 - 9. |
-| **Alt + vasen nuoli** | Vaihda nopeasti kokoelman edelliseen esiasetukseen/asetteluun. |
-| **Alt + oikea nuoli** | Vaihda nopeasti kokoelman seuraavaan esiasetukseen/asetteluun. |
-| **Nuolinäppäimet (ylös/alas/vasen/oikea)** | Navigoi ja siirrä aktiivista tarkennusta/valintaa kameran kuvaporttien välillä. |
-| **Vaihto + nuolinäppäimet** | Valitse useita vierekkäisiä kameran kuvaportteja samanaikaisesti (käytetään solujen yhdistämiseen jne.). |
-| **Ctrl + N** | Avaa uusi, itsenäinen apuikkuna. |
-| **+** / **-** | Lähennä / loitonna (PTZ-yhteensopivat Hikvision-kamerat). |
-| **Nuolinäppäimet** (koko näyttö / 1x1-asettelu) | Panoroi / kallista PTZ-yhteensopivat Hikvision-kamerat, kun niitä pidetään; vapauta pysähtyäksesi. |
-| **Vaihto** (vedä valintakehys) | Pakota valintakehys lukittumaan 16:9-kuvasuhteeseen interaktiivisen zoomauksen aikana. |
-| **Esc** | Poistu koko näytön tilasta / peruuta aktiivisen näkymän valinta. |
+| **M** | Mykistä / poista mykistys (aktiivinen kamera äänellä). |
+| **Avaruus** | Toista/Tauko Toisto-arkisto-ikkunassa. |
+| **Alt + 1** - **Alt + 9** | Vaihda esiasetus-/asetteluindeksiin 1–9. |
+| **Alt + vasen nuoli** | Vaihda edelliseen esiasetukseen/asetteluun. |
+| **Alt + oikea nuoli** | Vaihda seuraavaan esiasetukseen/asetteluun. |
+| **Nuolinäppäimet (ylös/alas/vasen/oikea)** | Navigoi aktiivisessa valinnassa kameran kuvaporttien välillä. |
+| **Vaihto + nuolinäppäimet** | Valitse useita vierekkäisiä näkymäportteja (esim. solujen yhdistämistä varten). |
+| **Ctrl + F** / **Ctrl + S** | Avaa / vaihda kamerahakua. |
+| **Ctrl + N** | Avaa uusi lisäikkuna. |
+| **Ctrl + Q** | Lopeta KVision (vahvistuskehote). |
+| **F2** | Muokkaa mukautettua ruudukkojakoa *Layout & Grid Toolsissa*. |
+| **+** / **-** | Optinen zoomaus sisään/ulos (PTZ-yhteensopivat Hikvision-kamerat). |
+| **Nuolinäppäimet** (koko näyttö / 1x1 / PTZ-levy auki) | Panoroi / kallista PTZ-yhteensopivat Hikvision-kamerat, kun niitä pidetään; vapauta pysähtyäksesi. |
+| **Vaihto** (vetoteltta) | Lukitse 16:9-kuvasuhde interaktiivisen zoomauksen aikana. |
+| **Esc** | Poistu koko näytön tilasta / hylkää aktiiviset valintaikkunat, sulje PTZ-näppäimistö, *Asetukset/Asetukset*, *Tallennuskamerat* tai *Asettelu- ja ruudukkotyökalut*. |
 
 ### Hiiren vuorovaikutus:
 * **Hiiren vasen painike**:
-  * **Kaksoisnapsauttamalla** kameran kuvaportti ruudukossa maksimoi sen koko näytön kokoiseksi. Toinen kaksoisnapsautus palauttaa ruudukkonäkymän.
-  * Vedä aikajanaa Toisto-ikkunassa navigoidaksesi.
-* **Hiiren keskipainike (vierityspyörän napsautus ja vetäminen)**:
-  * Panoroi vetämällä ja siirrä digitaalisesti zoomattua/suurennettua kuvaa kuvaportin näkökentän ympäri (toimii Live-, Archive- ja Mini-soittimessa).
+  * **Kaksoisnapsauta** kameraruutua suurentaaksesi sen koko näytön kokoiseksi. kaksoisnapsauta uudelleen palauttaaksesi ruudukon.
+  * Vedä aikajanaa toistoarkistossa sujuvaa navigointia varten.
+* **Hiiren keskipainike (pyörän napsautus ja vetäminen)**:
+  * Panoroi digitaalisesti zoomattua videota (live-, arkistointi- ja minisoitin).
 * **Hiiren oikea painike (kontekstivalikko)**:
-  * Avaa pika-asetusvalikon valitulle näkymälle (sallii kameran poistamisen ruudukosta, vaihtamisen pää-/alivirtojen välillä tai pääsyn yksittäisiin näyttöparametreihin).
-* **Hiiren vierityspyörä**:
-  * Säätää aikajanan mittakaavaa (Zoom) toistoarkistosoittimessa.
+  * Avaa klikatun ruudun nopeat toiminnot (poista, nimeä uudelleen, lisää kamera, pää-/alistreamin valinta, kuvasuhde, yhdistäminen/jakaminen, näkymän asetukset).
+* **Hiiren vieritysrulla**:
+  * Zoomaa aikajanaa toistoarkistossa.
 
 ---
 
 ## 11. Tilannekuvien ottaminen ja polun määrittäminen
 
-Sovelluksen avulla voit nopeasti kaapata korkealaatuisia tilannekuvia mistä tahansa kameran katseluportista sekä Live View- että Playback Archive -tilassa.
+Ota korkealaatuisia tilannekuvia mistä tahansa Live View- tai Playback Archive -näkymästä.
 
 ### Tilannekuvien ottaminen:
-1. Kamerakuvakkeen peittopainike on käytettävissä kunkin kuvaportin oikeassa alakulmassa (yksityiskohtaiset tiedot osiossa 4).
-2. Kamerakuvakkeen napsauttaminen kaappaa kehyksen ja tallentaa sen JPEG-kuvana (laatu 98 - käytännössä häviötön).
-3. Onnistuneen kaappauksen vahvistaa kamerakuvake, joka vilkkuu oranssina (`#ff7a00`) tasan 1 sekunnin ajan.
-4. **Täysi resoluutio**: Toistoarkistotilassa tilannekuvat tallennetaan virran täydellä alkuperäisen lähteen resoluutiolla suoraan dekooderin kehyspuskurista riippumatta aktiivisen näkymän koosta näytöllä tai näytön skaalauksesta.
+1. Napsauta kamerakuvakkeen peittokuvaa minkä tahansa näkymän oikeassa alakulmassa.
+2. Kehys tallennetaan JPEG-muodossa (laatu 98 – käytännössä häviötön).
+3. Kamerakuvake vilkkuu oranssina (`#ff7a00`) 1 sekunnin ajan vahvistuksena.
+4. **Täysi resoluutio**: Arkiston tilannekuvat tallennetaan streamin täydellä alkuperäisellä dekooderin resoluutiolla ruudun koosta tai näytön skaalauksesta riippumatta.
 
 ### Polkuasetusten tallentaminen:
-1. Siirry **Asetukset**-välilehteen (rataskuvake asetusikkunassa).
-2. **Tallenna** ("Zapis") -osiossa voit määrittää oletuspolut:
-   * **Oletuskuvien polku**: Kansio, johon tilannekuvat tallennetaan (oletus on `~/Obrazy/CCTV`).
-   * **Tallennusten oletuspolku**: Kansio, johon ladatut MP4-videot tallennetaan (oletus on `~/Wideo/CCTV`).
-3. Selainpainikkeen `...` napsauttaminen avaa käyttöjärjestelmäsi alkuperäisen kansion valitsimen (Breeze KDE:ssä).
-4. **Selainpainikkeen toiminta**: Hakemistovalitsin avautuu tarkasti tekstikenttään kirjoitetussa polussa (jos sellainen on). Jos kenttä on tyhjä, virheellinen tai osoittaa kansioon, johon sinulla ei ole pääsyä, valintaikkuna palautuu ja avautuu kotihakemistoosi (`~/`).
+1. Siirry kohtaan **Asetukset** (rataskuvake).
+2. Määritä kohdassa **Tallenna**:
+   * **Oletuskuvien polku**: tilannekuvien kansio (oletus on OS Pictures -kansio, esim. `Pictures/CCTV`).
+   * **Tallennusten oletuspolku**: Ladattujen MP4-leikkeiden kansio (oletus on OS Videos -kansio, esim. `Videos/CCTV`).
+   * **Väliaikainen latauskansio (`Default` / `Custom`)**: MP4-viennin aikana luotujen väliaikaisten `.pspart`-tiedostojen kansio.
+3. Napsauttamalla `...` avaa alkuperäisen käyttöjärjestelmän kansiovalitsin.
+4. **Selainpainikkeen toiminta**: Avautuu määritettyyn polkuun, jos se on olemassa; muussa tapauksessa palaa kotihakemistoosi.
 
 ### Käyttöliittymäasetukset (UI):
-1. Siirry **Asetukset**-välilehteen (rataskuvake asetusikkunassa) tai avaa **Asetukset** ("Opcje") -ikkuna.
-2. **Käyttöliittymäasetukset**-osiossa voit mukauttaa kameran kafelkien/näkymäporttien päällä olevien elementtien näkyvyyttä:
-   * **Näytä kanavan tila näkymän vasemmassa yläkulmassa** (oletus käytössä) – Näyttää streamin lataus-, toisto- ja yhteyden tilatiedot.
-   * **Näytä kameran tiedot kuvaportin vasemmassa alakulmassa** (oletus käytössä) – Näyttää Hikvision-tallentimesta haetun kameran nimen.
-   * **Näytä ohjauskuvakkeet kuvaportin oikeassa alakulmassa vain, kun osoitin liikkuu** (oletus käytössä) – Piilottaa automaattisesti ohjauspainikepaneelin (tilannekuva, arkisto, 1:1 pikselistä pikseliin, alueen zoomaus), kun hiiren osoitin on kyseisen kameran näkymän ulkopuolella. Kuvakkeet ilmestyvät heti, kun siirrät hiiren näkymän päälle (klikkausta ei vaadita), ja katoavat poistuessasi, mikä maksimoi kamerasi virtausten näkyvyyden.
-   * **Näytä tietokentät vain vietäessä hiiren osoitinta** (oletuksena pois käytöstä) – Analoginen vaihtoehto, joka piilottaa tilan näkymän vasemmassa yläkulmassa ja nimen vasemmassa alakulmassa ja näyttää täysin puhtaan kameravirran, ellei kohdistinta siirretä kyseisen kameraruudun päälle.
+1. Siirry kohtaan **Asetukset → Käyttöliittymä**.
+2. Mukauta laattojen peittokuvia ja luettavuutta:
+   * **Näytä kanavan tila vasemmassa yläkulmassa** (oletus käytössä).
+   * **Näytä kameran tiedot vasemmassa alakulmassa** (oletus käytössä).
+   * **Näytä dekoodauksen tiedot näyttöportin merkissä** (oletus poistettu käytöstä) — näyttää GPU/CPU-ohjaimen ja arvioidun VRAM-muistin.
+   * **Näytä ohjauskuvakkeet vain, kun osoitin liikkuu** (oletus käytössä).
+   * **Näytä tietokentät vain vietäessä hiiren osoitinta** (oletus poistettu käytöstä).
+   * **Näkymän merkin fonttikoko** ja **Toiminto- ja äänenvoimakkuuspalkin taustan läpinäkyvyys** (`0%–100%`).
+
+---
+
+## 12. Päätön CLI-kaukosäädin ja version tarkastus (SSH / konsoli)
+
+KVision sisältää päättömän konsolitilan, joka toimii **ilman työpöydän näyttöpalvelinta (`DISPLAY` / Wayland)**, mikä tekee siitä ihanteellisen kameratyöaseman hallintaan SSH:n kautta. Se kommunikoi käynnissä olevan työpöydän ilmentymän kanssa käyttäjän määrittämän paikallisen IPC-pistorasian (`kvision-ctl-<hash>`) kautta — Linuxissa `libPlayCtrl.so` on laiskalatattu, joten stdout- ja `--json`-lähtö ei sisällä `XOpenDisplay`-kohinaa.
+
+### Peruskomennot
+```bash
+# Check binary version and the running KVision instance version (PID, uptime)
+kvision version
+kvision version --running          # prints only the running version (exit 1 if stopped)
+kvision version --running --json
+
+# Show running instance status, station name, config file, and active WebUI URLs
+kvision status
+kvision status --json
+
+# Inspect WebUI Remote Control status (live or saved KVision.conf if stopped)
+kvision remote status
+kvision remote status --json
+
+# Interactive setup wizard in the terminal (hidden password prompt)
+kvision remote setup
+
+# Enable and configure WebUI in one command (recommended: --password-stdin)
+printf 'StrongPass123\n' | kvision remote enable --user admin --port 8787 --https --station-name "Gate" --password-stdin
+
+# Update IP access rules or regenerate the self-signed TLS certificate on the fly
+kvision remote config --allow-private true --allow-ip "10.0.0.0/24" --block-ip "192.168.1.99"
+kvision remote config --regen-cert
+
+# Disable WebUI immediately (version/status/remote CLI remains available)
+kvision remote disable
+```
+
+### Yleiset vaihtoehdot
+
+* `-c, --config <path>` — kohdistus mukautettuun `KVision.conf` / `KVision.ini`-tiedostoon.
+* `--demo` — kohdistus eristettyyn `--demo`-tilan ilmentymään.
+* `--json` — tulosta koneellisesti luettavasta JSON-tiedostosta (toimii siististi `jq`:n kanssa).
+* `--require-running` — poistu virheestä, jos vastaavaa KVision-instanssia ei ole käynnissä.
+* `-u, --user <name>` — HTTP Digest -käyttäjänimi.
+* `--password-prompt` / `--password-stdin` — syötä salasana turvallisesti jättämättä sitä komentotulkkihistoriaan tai `ps` (vähintään 8 merkkiä).
+* `-p, --port <1024-65535>` — WebUI-kuunteluportti (oletus `8787`).
+* `--https` / `--http` — palvele TLS 1.2+:n (oletus) tai tavallisen HTTP:n kautta.
+* `--cert <path>` / `--key <path>` / `--regen-cert` — käytä mukautettuja PEM-varmenne-/avaintiedostoja tai luo uudelleen automaattisesti itse allekirjoitettu varmenne.
+* `--station-name <name>` — mukautetun työaseman nimi, joka näkyy WebUI-otsikossa.
+* `--allow-private <true|false>` / `--allow-loopback <true|false>` — vaihda RFC 1918 LAN -verkko ja paikallisen isäntäpääsy.
+* `--allow-ip <rules>` / `--block-ip <rules>` — IP/CIDR/IPv4-alueen sallittujen luettelo ja estolista (estolista ohittaa aina sallittujen luettelon).
+* `--audit-retention <days>` — tarkastuslokin säilytysaika (`1–3650` päivää).
+
+### Offline-varaus- ja turvallisuushuomautukset
+
+* **Kun KVision ei ole käynnissä**, `kvision remote enable|config|disable` vahvistaa kaikki syötteet ja tallentaa ne offline-tilaan `KVision.conf`:een (mukaan lukien Digest `passwordHash`), jotta ne otetaan käyttöön automaattisesti seuraavassa käynnistyksessä. Ohita `--require-running` automaatiokomentosarjassa vaatiaksesi live-instanssia.
+* **Kun KVision on käynnissä**, päivitykset tulevat voimaan välittömästi ja synkronoidaan reaaliajassa *Asetukset → Kaukosäädin* kanssa, jos Asetukset-ikkuna on auki.
+* **Käyttäjän omistus**: Paikallinen IPC-liitäntä on rajoitettu samalle käyttöjärjestelmäkäyttäjälle, joka käyttää KVisionia työpöydällä. Jos muodostat yhteyden SSH:n kautta nimellä `root`, suorita `sudo -u <desktop-user> kvision remote ...`.
+* Toimii identtisesti pakattujen binäärien ja `.AppImage`-tiedostojen kanssa (käytä koko polkua `.AppImage`:een, jos se ei ole `$PATH`:ssa).

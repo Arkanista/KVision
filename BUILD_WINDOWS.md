@@ -29,6 +29,7 @@ The repository includes an automated CI workflow (`.github/workflows/build-windo
 3. **CMake** (>= 3.14) and **Ninja** (or Visual Studio generator).
 4. **FFmpeg (Windows x64 Shared Dev Build)**:
    - Download `ffmpeg-master-latest-win64-gpl-shared.zip` from [BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds/releases).
+   - The published CI packages use a smaller trimmed FFmpeg with only the parts KVision needs. To build the same one, run `bash tools/build_ffmpeg_windows.sh out` as root on Debian 13 (or in a `debian:trixie` container) and use its output folder instead.
    - Extract it (e.g. to `C:\ffmpeg`) so that `C:\ffmpeg\include`, `C:\ffmpeg\lib`, and `C:\ffmpeg\bin` exist.
 5. **Hikvision Windows x64 SDK (`EN-HCNetSDKV6.1.9.48_build20230410_win64`)**:
    - Copy the Windows `.lib` files (`HCNetSDK.lib`, `PlayCtrl.lib`, `HCCore.lib`, `GdiPlus.lib`) into `src/hikvision_sdk/lib/win64/`.

@@ -55,16 +55,21 @@ SystemIntegration::SystemIntegration(QObject *parent)
 {
 #ifdef KVISION_HAS_DBUS
     // Started at login, KVision can come up before the desktop's screensaver or power-management
-    // service, and a desktop shell restart forgets held inhibitors: re-acquire when a new owner appears.
+    // service, and a desktop shell restart (including in-place --replace) forgets held inhibitors:
+    // re-acquire whenever a service gets a new non-empty owner.
     auto *watcher = new QDBusServiceWatcher(this);
     watcher->setConnection(QDBusConnection::sessionBus());
-    watcher->setWatchMode(QDBusServiceWatcher::WatchForRegistration);
+    watcher->setWatchMode(QDBusServiceWatcher::WatchForOwnerChange);
     watcher->addWatchedService(QString::fromLatin1(kScreenSaverService));
     watcher->addWatchedService(QString::fromLatin1(kGnomeSessionService));
     watcher->addWatchedService(QString::fromLatin1(kPowerMgmtService));
-    connect(watcher, &QDBusServiceWatcher::serviceRegistered, this, [this](const QString &service) {
+    connect(watcher, &QDBusServiceWatcher::serviceOwnerChanged, this,
+            [this](const QString &service, const QString &, const QString &newOwner) {
+        if (newOwner.isEmpty()) {
+            return;
+        }
         if (service == QLatin1String(kScreenSaverService)) {
-            if (!m_preventScreenBlanking || (m_screenSaverCookie != 0 && dbusServiceOwner(service) == m_screenSaverOwner)) {
+            if (!m_preventScreenBlanking || (m_screenSaverCookie != 0 && newOwner == m_screenSaverOwner)) {
                 return;
             }
             m_screenSaverCookie = 0;
@@ -72,14 +77,14 @@ SystemIntegration::SystemIntegration(QObject *parent)
             m_screenSaverOwner.clear();
             scheduleApplyInhibitors();
         } else if (service == QLatin1String(kGnomeSessionService)) {
-            if ((!m_preventSleep && !m_preventScreenBlanking) || (m_gnomeCookie != 0 && dbusServiceOwner(service) == m_gnomeOwner)) {
+            if ((!m_preventSleep && !m_preventScreenBlanking) || (m_gnomeCookie != 0 && newOwner == m_gnomeOwner)) {
                 return;
             }
             m_gnomeCookie = 0;
             m_gnomeOwner.clear();
             scheduleApplyInhibitors();
         } else if (service == QLatin1String(kPowerMgmtService)) {
-            if (!m_preventSleep || (m_powerMgmtCookie != 0 && dbusServiceOwner(service) == m_powerMgmtOwner)) {
+            if (!m_preventSleep || (m_powerMgmtCookie != 0 && newOwner == m_powerMgmtOwner)) {
                 return;
             }
             m_powerMgmtCookie = 0;

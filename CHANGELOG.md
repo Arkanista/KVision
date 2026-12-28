@@ -2,6 +2,30 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.3.4-beta.1] - 2026-12-28
+
+> [!NOTE]
+> **This is Beta 1 of KVision VMS 3.3.4.** It builds directly on top of **[v3.3.3](https://github.com/Arkanista/KVision/releases/tag/v3.3.3)** and does not replace the stable release.
+
+### Smaller Windows Packages (Trimmed FFmpeg)
+
+* **Trimmed cross-compiled FFmpeg 8.1.4 (`tools/build_ffmpeg_windows.sh`)**: Windows builds now use a dedicated FFmpeg cross-compile keeping all native decoders, demuxers, parsers, protocols, `libdav1d` AV1 decoding, D3D11VA/DXVA2/NVDEC/CUVID GPU decoding, TLS (`schannel`), and MP4 export encoders/muxers/filters (`libx264`, `aac`, `mpeg4`, `mjpeg`, `mp4`, `mov`, `matroska`, `mpegts`, `avi`, etc.), shrinking the unpacked Windows package from ~304 MB to ~136 MB and bundling FFmpeg/x264/dav1d licenses. Cached in CI on `debian:trixie`.
+
+### Manual Window Rendering Fixes & Full 22-Language Documentation Refresh
+
+* **Fixed Markdown rendering in `InstructionsWindow.qml`**: Properly renders `> [!NOTE]` / `> [!TIP]` callouts, Markdown tables, and `####` headings; strips standalone raw HTML badge lines; opens `http://`/`https://` links in the system browser with a pointer cursor on hover; and sets left alignment so RTL/Arabic rich text is no longer clipped.
+* **Missing icons & localized Table of Contents jumps**: Added `{ICON:quick_play}`, `{ICON:ptz}`, `{ICON:search}`, and `{ICON:nvr_status}` SVGs and added a numbered-section fallback (`## N.`) in `findHeaderIndex()` so TOC links work across all 22 localized manuals.
+* **Updated all 22 language manuals (`INSTRUKCJA.md`, `INSTRUCTIONS.md`, `INSTRUCTIONS_*.md`)**: Documented all features and options added through v3.3.3 (GPU decoding, performance profiles, HTTPS LAN WebUI, IP ACL, 30-day audit log, `ConfigBackup`, headless CLI, PTZ controls, Stream Encryption BETA, Video Fit, Camera Search, NVR health monitoring, disabled NVR channels, multi-monitor Wayland placement, and all package formats). Added reusable `tools/translate_instructions.py`.
+
+### Linux D-Bus Keep-Awake & UI Polish
+
+* **Stronger D-Bus service watcher (`SystemIntegration`)**: Upgraded Linux keep-awake monitoring from `WatchForRegistration` to `QDBusServiceWatcher::WatchForOwnerChange` (`serviceOwnerChanged`) so screen-blanking and sleep inhibitors recover even after in-place desktop shell or compositor restarts (`--replace`).
+* **Fixed GitHub icon in *About* tab (`OptionsPanel.qml`)**: Replaced the squashed `180×50` wordmark SVG and `ColorOverlay` with a crisp `16×16` inline vector Octocat icon.
+
+### Thanks
+
+* Thanks to **cloudit24/KVision** for the trimmed Windows FFmpeg cross-compile script and the initial manual window rendering fixes.
+
 ## [3.3.3] - 2026-12-26
 
 KVision VMS **3.3.3** is a stability and quality-of-life update focused on reliable configuration import across Windows and Linux, improved multi-monitor window reset, Web Remote Control fixes, and smoother video decoding and UI behavior.

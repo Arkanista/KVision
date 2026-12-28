@@ -3,7 +3,7 @@
 <a href="https://buymeacoffee.com/arkanis" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="42" style="height: 42px !important; width: auto !important;"></a>
 
 > [!TIP]
-> **Ondersteun het project:** Als je KVision nuttig vindt en van de software geniet, kun je de ontwikkeling ondersteunen door [een kopje koffie voor me te kopen](https://buymeacoffee.com/arkanis)! ☕
+> **Ondersteun KVision:** Als u deze software nuttig vindt en deze graag gebruikt, kunt u de ontwikkeling ervan ondersteunen door [een kopje koffie voor mij te kopen](https://buymeacoffee.com/arkanis)! ☕
 
 > [!NOTE]
 > Deze handleiding is automatisch vertaald en opgemaakt met behulp van kunstmatige intelligentie (AI).
@@ -18,122 +18,158 @@ Het programma is geoptimaliseerd voor stabiliteit, soepele werking (60 FPS) en m
 1. [Beschrijving van knopacties](#1-description-of-button-actions)
 2. [Installatie en lancering](#2-installation-and-launching)
 3. [NVR/DVR-recorders beheren](#3-managing-nvrdvr-recorders)
-4. [Liveweergave en viewport-overlays](#4-live-view-and-viewport-overlays)
+4. [Liveweergave en Viewport-overlays](#4-live-view-and-viewport-overlays)
 5. [Schermindelingen, voorinstellingen en werkbalk](#5-screen-layouts-presets-and-toolbar)
 6. [Systeemstatistiekenpaneel (Systeemstatistieken)](#6-system-statistics-panel-system-stats)
-7. [Afspeelarchiefspeler](#7-playback-archive-player)
+7. [Archiefspeler afspelen](#7-playback-archive-player)
 8. [Opnames downloaden (Downloader)](#8-downloading-recordings-downloader)
 9. [Geavanceerde instellingen en aanpassingen in het optievenster](#9-advanced-settings-and-customization-in-options-window)
 10. [Sneltoetsen en muisbediening](#10-keyboard-shortcuts-and-mouse-controls)
-11. [Momentopnamen maken en padconfiguratie](#11-taking-snapshots-and-path-configuration)
+11. [Snapshots maken en padconfiguratie](#11-taking-snapshots-and-path-configuration)
+12. [Headless CLI afstandsbediening en versie-inspectie (SSH / console)](#12-headless-cli-remote-control--version-inspection-ssh--console)
 
 ---
 
 ## 1. Beschrijving van knopacties
 
-In dit gedeelte wordt de betekenis beschreven van alle grafische pictogrammen en knoppen die in de toepassing worden gebruikt.
+In dit gedeelte wordt de betekenis beschreven van alle pictogrammen en knoppen die in de applicatie worden gebruikt.
 
 ### Bovenste werkbalk
-* {ICON:quit} **Venster sluiten**: vraagt ​​om bevestiging en sluit het actieve venster of de actieve toepassing.
-* {ICON:pin} **Pin Bar**: Vergrendelt de bovenste balk in uitgevouwen toestand of maakt automatisch samenvouwen mogelijk.
-* {ICON:fullscreen} **Volledig scherm**: schakelt het actieve venster over naar de modus Volledig scherm.
-* {ICON:minimize} **Minimaliseren**: Minimaliseert het toepassingsvenster tot de systeemtaakbalk.
-* {ICON:options} **Opties**: Opent of sluit het venster met configuratieopties (instellingen en recorders).
-* {ICON:new_window} **Nieuw venster**: Opent een nieuw, onafhankelijk hulpvenster voor camerastreams.
-* {ICON:archive} **Archief**: Opent het archiefvenster voor afspeelopnamen (tijdlijn en kalender).
-* {ICON:instructions} **Instructies**: Opent deze gebruikershandleiding en het venster voor technische assistentie.
-* {ICON:stats} **Statistieken**: Schakelt het glijdende paneel met systeemstatistieken in of uit (CPU, RAM, GPU, Net).
-* {ICON:lock} **Rastervergrendeling**: schakelt aanpassingen van de rasterverdeling uit om uw actieve lay-out te beschermen.
-* {ICON:hamburger} **Meer opties**: Opent de schuifwerkset voor geavanceerde deelgroottes, verhoudingen en het samenvoegen van cellen.
+* {ICON:quit} **Venster sluiten**: vraagt om bevestiging en sluit de applicatie netjes af.
+* {ICON:pin} **Pin Bar**: Vergrendelt de bovenste balk uitgevouwen of zorgt ervoor dat deze automatisch wordt verborgen wanneer de aanwijzer weggaat.
+* {ICON:fullscreen} **Volledig scherm**: Schakelt over naar volledig scherm voor het actieve venster.
+* {ICON:minimize} **Minimaliseren**: Minimaliseert het venster naar de systeemtaakbalk.
+* {ICON:options} **Opties**: Opent of sluit het zijpaneel met recorders, lay-outs, instellingen en hulpmiddelen.
+* {ICON:new_window} **Nieuw venster**: Opent een onafhankelijk hulpvenster voor cameraweergave op meerdere monitoren.
+* {ICON:search} **Camera zoeken (`Ctrl+F` / `Ctrl+S`)**: Opent snel zoeken naar camera's op naam of IP in alle recorders en lay-outs.
+* {ICON:nvr_status} **NVR-status**: Groene (OK) of pulserend rode (fout) bewakingsindicator — klik om `NvrStatusDialog` te openen.
+* {ICON:archive} **Archief**: Opent het venster Afspeelarchief.
+* {ICON:instructions} **Handmatig**: Opent dit gebruikershandleidingvenster.
+* {ICON:stats} **Statistieken**: Schakelt het linkersysteembewakingspaneel in of uit (CPU, RAM, GPU, VRAM, Netwerk).
+* {ICON:lock} **Raster vergrendelen**: Voorkomt het per ongeluk bewerken of vergroten/verkleinen van het cameraraster.
+* {ICON:hamburger} **Meer opties**: Opent geavanceerde lay-out- en rasterhulpmiddelen (beeldverhouding, decodering, asymmetrische celsamenvoeging).
 
 ### Viewport-overlays (camera's)
-* {ICON:snapshot} **Momentopname**: legt een verliesvrije afbeelding met volledige resolutie vast en slaat deze op als een JPEG-bestand.
-* {ICON:play} **Camera-archief**: Start het tijdlijnafspeelvenster voor deze camera (15 minuten achteruit).
-* {ICON:quick_play} **Snel afspelen (minispeler)**: Start een archiefweergave in de viewport van de afgelopen 30 minuten, zodat u snel recente beelden rechtstreeks in de camerategel kunt bekijken zonder Live View te verlaten.
-* {ICON:grid_1x1} **Probeer 1:1**: geeft de videostream weer in de oorspronkelijke, native resolutie zonder uitrekken.
-* {ICON:zoom_in} **Interactief zoomen**: schakelt de vergroting door klikken en slepen in of uit voor een geselecteerd selectiekadergebied.
-* {ICON:zoom_out} **Zoom resetten**: reset de digitale vergroting en herstelt het volledige gezichtsveld van de camera.
-* {ICON:speaker_unmute} **Audio dempen**: vertegenwoordigt een niet-gedempte audiostream; Als u erop klikt, wordt de stream gedempt.
-* {ICON:speaker_mute} **Dempen van audio opheffen**: vertegenwoordigt een gedempte audiostream; Als u erop klikt, wordt het dempen van de stream opgeheven.
+* {ICON:snapshot} **Momentopname**: legt een JPEG-frame met volledige resolutie rechtstreeks vanaf de decoder vast.
+* {ICON:play} **Camera-archief**: Opent archiefweergave voor die camera met de geconfigureerde terugspoel-offset.
+* {ICON:quick_play} **Snel afspelen (minispeler)**: Speelt de laatste 30 minuten rechtstreeks af in de camerategel zonder Live View te verlaten of het volledige archiefvenster te openen.
+* {ICON:grid_1x1} **1:1-modus**: geeft de video weer met de oorspronkelijke pixelresolutie zonder uitrekken.
+* {ICON:zoom_in} **Inzoomen**: Schakelt interactief zoomen in het selectiekader in. Houd `Shift` ingedrukt terwijl u sleept om een ​​verhouding van 16:9 te vergrendelen. Houd de middelste muisknop ingedrukt en sleep deze om de ingezoomde weergave te verschuiven.
+* {ICON:zoom_out} **Zoom resetten**: Sluit de digitale zoom af en herstelt het volledige cameraframe.
+* {ICON:ptz} **PTZ-bediening**: Opent de 8-weg D-pad op het scherm, snelheidsselector (`1–7`), optische zoom (`+` / `−`), sleepgreep en sluitknop (`×`) voor PTZ-compatibele Hikvision-camera's.
+* {ICON:speaker_unmute} **Audio dempen**: Geeft actieve audio aan; klik om te dempen.
+* {ICON:speaker_mute} **Dempen van audio opheffen**: Geeft gedempte audio aan; klik om het dempen op te heffen.
 
-### Bedieningselementen voor het afspeelvenster
+### Afspeelarchiefvenster
 
-**Besturingselementen op de bovenste balk:**
-* {ICON:close} **Sluiten**: Sluit het afspeelarchiefspelervenster.
-* {ICON:pin} **Pin Bar**: Vergrendelt de bovenste balk in uitgevouwen toestand of maakt automatisch samenvouwen mogelijk.
-* {ICON:fullscreen} **Volledig scherm**: schakelt het afspeelvenster over naar de modus Volledig scherm.
-* {ICON:sidebar} **Zijbalk tonen/verbergen**: schakelt de zichtbaarheid van de linkerzijbalk met camera's en recorders in of uit.
-* {ICON:timeline_show} / {ICON:timeline_hide} **Tijdlijn tonen/verbergen**: Toont of verbergt het onderste paneel met de tijdlijn en afspeelknoppen.
-* {ICON:video_folder} **Videomap**: Opent de lokale systeemmap met gedownloade videoclips.
-* {ICON:photo_folder} **Map momentopnamen**: Opent de lokale systeemmap met vastgelegde momentopnamen.
-* rasterknoppen `1x1`, `1x2`, `2x1`, `2x2`: Schakelt de cameraweergave-indeling van het afspeelvenster naar 1, 2 (verticaal/horizontaal) of 4 gelijktijdige weergaven.
+**Bovenbalk:**
+* {ICON:close} **Sluiten**: Sluit het venster Afspeelarchief.
+* {ICON:pin} **Pin Bar**: Vergrendelt de bovenste balk uitgevouwen of maakt automatisch verbergen mogelijk.
+* {ICON:fullscreen} **Volledig scherm**: Schakelt over naar volledig scherm.
+* {ICON:sidebar} **Zijbalk tonen/verbergen**: Schakelt de zijbalk van de camera- en recorderlijst in of uit.
+* {ICON:timeline_show} / {ICON:timeline_hide} **Tijdlijn tonen/verbergen**: Schakelt tussen de onderste tijdlijn en navigatieknoppen.
+* {ICON:video_folder} **Videomap**: Opent de systeemmap met gedownloade MP4-clips.
+* {ICON:photo_folder} **Snapshotsmap**: Opent de systeemmap met opgeslagen snapshots.
+* Rasterknoppen `1x1`, `1x2`, `2x1`, `2x2`: Schakel gelijktijdig afspelen tussen 1, 2 (horizontaal/verticaal) of 4 camera's.
 
-**Besturingselementen onderbalk en tijdlijn:**
-* {ICON:prev_day} **Vorige dag**: navigeert naar opnamen van de vorige kalenderdag.
-* {ICON:calendar_select} **Datumkiezer**: Opent een kalenderdialoogvenster om een ​​specifieke datum voor afspelen te selecteren.
-* {ICON:next_day} **Volgende dag**: navigeert naar opnamen van de volgende kalenderdag.
-* {ICON:today} **Vandaag**: verschuift de afspeelfocus onmiddellijk naar de huidige kalenderdag.
-* {ICON:refresh_recordings} **Opnames vernieuwen**: vernieuwt en vraagt ​​beschikbare opnamesegmenten opnieuw op vanaf het apparaat.
-* {ICON:zoom_1h} / {ICON:zoom_8h} / {ICON:zoom_24h} **Voorinstellingen voor tijdlijnzoomen**: schaalt het zichtbare venster van de tijdlijn (naar 1 uur, 8 uur of 24 uur) voor uiterst nauwkeurige navigatie.
-* {ICON:timeline_center} **Tijdlijn centreren**: Centreert de tijdlijnweergave precies rond de huidige afspeeltijdstempel.
-* {ICON:speed_1x} / {ICON:speed_2x} / {ICON:speed_4x} **Afspeelsnelheid**: Past de multiplier voor het afspelen van video aan (standaard 1x snelheid, 2x versneld of 4x snel afspelen).
-* {ICON:download} **Download**: Opent de downloadtool om een ​​gedefinieerd videosegment vanaf het apparaat te exporteren.
-* {ICON:jump_back_60} / {ICON:jump_back_45} / {ICON:jump_back_15} **Spring achteruit**: spoelt de afspeeltijdstempel 60, 45 of 15 seconden terug.
-* {ICON:play} / {ICON:pause} **Afspelen / Pauze**: Start of pauzeert het afspelen van de archiefvideostream.
-* {ICON:jump_forward_15} / {ICON:jump_forward_45} / {ICON:jump_forward_60} **Spring vooruit**: Verschuift de afspeeltijdstempel met 15, 45 of 60 seconden.
+**Onderste balk en tijdlijn:**
+* {ICON:prev_day} **Vorige dag**: springt naar de opnamen van de vorige dag.
+* {ICON:calendar_select} **Datumkiezer (Kalender)**: Opent een interactieve kalender om een datum te kiezen.
+* {ICON:next_day} **Volgende dag**: springt naar de opnamen van de volgende dag.
+* {ICON:today} **Vandaag**: springt direct terug naar de opnames van vandaag.
+* {ICON:refresh_recordings} **Opnames vernieuwen**: wist de cache en vraagt de recorder opnieuw naar beschikbare segmenten.
+* {ICON:zoom_1h} / {ICON:zoom_8h} / {ICON:zoom_24h} **Tijdlijnzoom**: Stelt de zichtbare tijdlijn in op 1 uur, 8 uur of 24 uur.
+* {ICON:timeline_center} **Tijdlijn centreren**: Centreert de tijdlijnweergave op de huidige afspeelkop.
+* {ICON:speed_1x} / {ICON:speed_2x} / {ICON:speed_4x} **Afspeelsnelheid**: Schakelt tussen 1x, 2x en 4x snelheid.
+* {ICON:download} **Download**: Opent de opname-exporttool om een clip op schijf op te slaan.
+* {ICON:jump_back_60} / {ICON:jump_back_45} / {ICON:jump_back_15} **Spring terug**: Spoelt 60, 45 of 15 seconden terug.
+* {ICON:play} / {ICON:pause} **Afspelen / Pauzeren**: Start of pauzeert het afspelen van archief.
+* {ICON:jump_forward_15} / {ICON:jump_forward_45} / {ICON:jump_forward_60} **Spring vooruit**: springt 15, 45 of 60 seconden vooruit.
 
-**Andere diagnostische en algemene pictogrammen:**
-* {ICON:calendar} **Agenda**: vertegenwoordigt agenda-/planningsconfiguraties.
-* {ICON:clock} **Tijd**: vertegenwoordigt klok- of temporele statusindicatoren.
-* {ICON:zoom} **Zoom**: vertegenwoordigt schaal- of digitale zoomconfiguraties.
-* {ICON:timeline_toggle} **Tijdlijn wisselen**: vertegenwoordigt het wisselen of vernieuwen van chronologische weergaven.
-* {ICON:trash} **Verwijderen**: Verwijdert veilig geconfigureerde recorders of lay-outs met bevestiging.
-* {ICON:warning} **Waarschuwing**: weergegeven in dialoogvensters voor onomkeerbare acties of verwijderingswaarschuwingen.
+**Andere diagnostische en controlepictogrammen:**
+* {ICON:calendar} **Kalender**: Agendagerelateerde acties.
+* {ICON:clock} **Tijd**: tijdnavigatie en bereikselectie.
+* {ICON:zoom} **Schaal**: Zoomen van weergaven en tijdlijnen.
+* {ICON:timeline_toggle} **Tijdlijn wisselen**: zichtbaarheid en vernieuwing van de tijdlijn.
+* {ICON:trash} **Verwijderen**: Verwijdert veilig geconfigureerde recorders of lay-outs.
+* {ICON:warning} **Waarschuwing**: belangrijke systeemkennisgevingen en bevestigingsdialogen.
 
 ---
 
 ## 2. Installatie en lancering
 
-### Installeren op Arch Linux (Pacman)
-Om het programma vanuit het voorbereide binaire pakket te installeren, gaat u naar de map `packaging/arch/` en voert u het volgende uit:
+Vooraf gebouwde pakketten voor alle ondersteunde platforms worden gepubliceerd op [GitHub Releases](https://github.com/Arkanista/KVision/releases).
+
+### Vensters (x64)
+* **Installatieprogramma:** Download `KVision-windows-x64-setup.exe` en voer het uit.
+* **Draagbaar:** Pak `KVision-windows-x64.zip` uit naar een willekeurige map en voer `kvision.exe` uit.
+
+### Arch Linux / CachyOS / Manjaro (Pacman)
+Installeren vanuit het kant-en-klare pakket:
 ```bash
-sudo pacman -U kvision-2.8.5-1-x86_64.pkg.tar.zst
+sudo pacman -U kvision-<version>-1-x86_64.pkg.tar.zst
 ```
-Het pakket installeert automatisch het programma, het activeringsbestand `.desktop` en de vereiste Hikvision SDK-bibliotheken naar het systeempad `/usr/lib/kvision`.
+Hiermee worden de applicatie, het `.desktop`-opstartprogramma en de Hikvision SDK-bibliotheken onder `/usr/lib/kvision` geïnstalleerd.
 
-### Handmatige compilatie (van broncode)
-Als je het programma handmatig wilt compileren (bijvoorbeeld op een andere Linux-distributie) in plaats van het kant-en-klare pakket te gebruiken:
+### Debian / Ubuntu (vooraf gebouwd `.deb`)
+```bash
+sudo apt install ./kvision_<version>_*_amd64.deb
+```
 
-1. Installeer de vereiste build- en runtime-afhankelijkheden met behulp van uw pakketbeheerder. Voor Arch Linux / CachyOS:
+### Fedora / RHEL (`.rpm`)
+```bash
+sudo dnf install ./kvision-<version>.*.rpm
+```
+
+### Linux draagbaar (AppImage)
+Uitvoerbaar maken en uitvoeren (delta-updates ondersteund via het bijbehorende `.zsync`-bestand):
+```bash
+chmod +x KVision-<version>-x86_64.AppImage
+./KVision-<version>-x86_64.AppImage
+```
+
+### Linux Flatpak
+```bash
+flatpak install --user KVision-<version>-x86_64.flatpak
+flatpak run io.github.arkanista.KVision
+```
+
+### NixOS / Nix-vlokken (`x86_64-linux`)
+```bash
+nix run github:Arkanista/KVision
+```
+
+### Bouwen vanuit de bron (Linux)
+Als u liever handmatig bouwt:
+
+1. Installeer build- en runtime-afhankelijkheden. Op Arch Linux / CachyOS:
    ```bash
    sudo pacman -S base-devel cmake qt5-declarative qt5-multimedia qt5-quickcontrols qt5-quickcontrols2 qt5-svg qt5-graphicaleffects qt5-tools ffmpeg git qt5-wayland
    ```
-2. Configureer het project met CMake:
+2. Configureer met CMake:
    ```bash
    cmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
    ```
-3. Compileer de code:
+3. Compileren:
    ```bash
    cmake --build build -j$(nproc)
    ```
-4. Installeer de applicatie in het systeem:
+4. Installeren:
    ```bash
    sudo cmake --install build
    ```
 
+### Voortbouwen op Ubuntu / Debian (en derivaten)
 
-### Installeren op Ubuntu / Debian (en afgeleiden)
-
-#### Optie A: Snelle geautomatiseerde installatie (Aanbevolen)
-U kunt KVision met alle afhankelijkheden in één stap compileren en installeren met behulp van het meegeleverde script:
+#### Optie A: Snel installatiescript (aanbevolen)
 ```bash
 git clone --recurse-submodules https://github.com/Arkanista/KVision.git
 cd KVision
 ./tools/install_ubuntu.sh
 ```
 
-#### Optie B: Handmatige stapsgewijze installatie
-1. Schakel de `universe`-repository in (vereist op Ubuntu 22.04 / 24.04 voor Qt5-multimediapakketten) en installeer afhankelijkheden:
+#### Optie B: Handmatig bouwen, stap voor stap
+1. Schakel de `universe`-repository in (vereist op Ubuntu 22.04 / 24.04 voor Qt5 multimediapakketten) en installeer afhankelijkheden:
    ```bash
    sudo add-apt-repository -y universe
    sudo apt update
@@ -148,392 +184,467 @@ cd KVision
      qml-module-qtquick-shapes \
      qtwayland5
    ```
-2. Configureer en compileer het project:
+2. Configureren en bouwen:
    ```bash
    cmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
    cmake --build build -j$(nproc)
    ```
-3. Installeer in het systeem:
+3. Installeren:
    ```bash
    sudo cmake --install build
    ```
 
-### Starten
-Het programma kan worden gestart vanuit het systeemmenu of door in de terminal te typen:
+### Lancering en nuttige CLI-vlaggen
+Start KVision vanuit uw toepassingsmenu of door het volgende uit te voeren:
 ```bash
 kvision
 ```
 
-### 🔧 Probleemoplossing: Videostreams en Ubuntu-installatie
+Veel voorkomende opstartvlaggen:
+* `--full-screen` — start onmiddellijk in de modus Volledig scherm (ook gebruikt bij automatisch starten van inloggen).
+* `-c, --config <path>` — gebruik een aangepast `KVision.conf` / `KVision.ini` configuratiebestand.
+* `--verbose` — druk gedetailleerde diagnostische logbestanden af naar de console (`[PTZ]`, GPU, WebUI, etc.).
+* `--demo` — start de geïsoleerde demomodus met virtuele camera's en PTZ-simulatie (raakt niet aan uw echte configuratie).
+* `--auxiliary` — interne vlag die wordt gebruikt bij het genereren van aanvullende vensters met meerdere monitoren.
 
-#### Camera's worden gedetecteerd, maar Live View toont een zwart scherm of een uitroepteken
-Als KVision verbinding maakt met uw NVR en de cameranamen ophaalt, maar de videostreams niet worden afgespeeld:
+Headless CLI-opdrachten (`kvision version`, `kvision status`, `kvision remote ...`) die worden uitgevoerd zonder een weergaveserver zijn gedocumenteerd in [Sectie 12](#12-headless-cli-remote-control--version-inspection-ssh--console).
 
-1. **Ontbrekende QtMultimedia runtime-plug-ins (Ubuntu/Debian):**
-   Zorg ervoor dat de runtime multimedia-plug-ins zijn geïnstalleerd:
+### Probleemoplossing: liveweergave en videostreams (Ubuntu / Debian)
+
+#### Camera's worden gedetecteerd, maar tegels tonen een zwart scherm of uitroepteken
+1. **Ontbrekende QtMultimedia-plug-ins op Ubuntu:**
    ```bash
    sudo apt update
    sudo apt install -y libqt5multimedia5-plugins qml-module-qtmultimedia
    ```
-   Zonder `libqt5multimedia5-plugins` kan de `VideoOutput`-engine van Qt Quick gedecodeerde videoframes niet op het scherm renderen.
+   Zonder `libqt5multimedia5-plugins` kan Qt Quick `VideoOutput` geen gedecodeerde frames weergeven.
 
-2. **RTSP-transportprotocol (UDP-pakketverlies):**
-   Standaard kan RTSP-streamonderhandeling UDP proberen. De meeste firewalls, routers met poortdoorsturing (NAT) en veel Hikvision-apparaten negeren UDP-pakketten.
-   * Open in KVision **NVR-instellingen** (tandwielpictogram) en bewerk uw recorder.
-   * Stel **RTSP-transport** in op **`TCP`** (in plaats van Auto of UDP).
+2. **RTSP-transportprotocol (UDP geblokkeerd):**
+   De meeste routers (vooral met NAT/port forwarding) en veel Hikvision-recorders blokkeren UDP-pakketten. Open **Recorders**, bewerk de recorder en schakel **RTSP Transport** van `Auto` of `UDP` naar **`TCP`**.
 
-3. **Zorg voor volledige installatie (`sudo cmake --install build`):**
-   Voer het binaire bestand niet rechtstreeks uit de map `build/` uit zonder installatie. Door `sudo cmake --install build` uit te voeren, worden de Hikvision SDK-componenten geïnstalleerd in het multi-arch pad van het systeem (`/usr/lib/x86_64-linux-gnu/kvision`), wat vereist is voor het vinden van grafische bibliotheken.
+3. **Volledige installatie vereist (`sudo cmake --install build`):**
+   Voer KVision niet rechtstreeks vanuit `build/` uit zonder te installeren. `sudo cmake --install build` kopieert de Hikvision SDK-bibliotheken naar `/usr/lib/x86_64-linux-gnu/kvision`, wat nodig is voor het afspelen van archief.
 
-4. **Verifieer RTSP-stream buiten KVision:**
-   U kunt controleren of de RTSP-feed van uw camera bereikbaar is op uw systeem door het volgende uit te voeren:
+4. **Test de RTSP-stream buiten KVision:**
    ```bash
-   ffplay -rtsp_transport tcp "rtsp://GEBRUIKER:WACHTWOORD@IP:POORT/Streaming/Channels/101"
+   ffplay -rtsp_transport tcp "rtsp://USER:PASSWORD@IP:PORT/Streaming/Channels/101"
    ```
-   Als `ffplay` correct streamt met `-rtsp_transport tcp`, maar KVision een zwart scherm toont, controleer dan of `libqt5multimedia5-plugins` is geïnstalleerd.
+   Als `ffplay` goed speelt met `-rtsp_transport tcp` terwijl KVision een zwart scherm toont, installeer dan `libqt5multimedia5-plugins`.
 
-5. **Isoleer netwerk-/routerproblemen met behulp van de Mock NVR-server:**
-   U kunt een lokale gesimuleerde Hikvision NVR uitvoeren om streaming en aangepaste poorten te testen in een volledig geïsoleerde omgeving (geen extern netwerk, router of fysieke NVR vereist):
+5. **Test lokaal met de ingebouwde NVR-simulator:**
    ```bash
    python3 tools/mock_hikvision_server.py --http-port 17080 --rtsp-port 17554
    ```
-   Voeg vervolgens in KVision een nieuwe NVR toe met:
-   * **IP:** `127.0.0.1`
-   * **HTTP-poort:** `17080`
-   * **RTSP-poort:** `17554`
-   * **Gebruikersnaam:** `admin`
-   * **Wachtwoord:** `12345`
-   * **RTSP-transport:** `TCP`
-   
-   Klik op **"Camera's detecteren"** en sla op. Als video wordt afgespeeld met de testserver, werken KVision en poortafhandeling correct op uw systeem, en ligt het probleem bij de netwerk-/NAT-/firewallroutering of de configuratie van het fysieke apparaat.
+   Voeg een recorder toe in KVision met behulp van IP `127.0.0.1`, HTTP-poort `17080`, RTSP-poort `17554`, gebruiker `admin`, wachtwoord `12345` en transport `TCP`, klik vervolgens op **Camera's detecteren** en sla op. Als er testkaarten met live klokken verschijnen, werkt KVision correct en ligt het probleem in de netwerk- of fysieke NVR-instellingen.
 
-### Problemen met systeemschaling oplossen (KDE Plasma)
+### Problemen met schermschalen oplossen (KDE Plasma)
 
-Vanaf versie 2.4.4 detecteert KVision automatisch fractionele bureaubladschaling (bijvoorbeeld 125%, 145%, 150%), geconfigureerd in KDE Plasma-instellingen, en past deze correct toe door het afdwingen van native High DPI pass-through-beleid in Qt. De gebruikersinterface zou nu out-of-the-box correct moeten schalen zonder enige handmatige tussenkomst.
+Sinds v2.4.4 detecteert en past KVision automatisch fractionele bureaubladschaling toe (125%, 145%, 150%) geconfigureerd in KDE Plasma.
 
 #### Ondersteuning voor inheemse Wayland
-
-Om de beste schaalervaring en prestaties onder Wayland te garanderen, moet u ervoor zorgen dat het optionele `qt5-wayland` pakket op uw systeem is geïnstalleerd. Hierdoor kan KVision native op Wayland draaien in plaats van terug te vallen op XWayland.
-
-Voor Arch Linux / Manjaro / CachyOS:
+Voor optimale schaalbaarheid en prestaties onder Wayland installeert u `qt5-wayland` (Arch / Manjaro / CachyOS) of `qtwayland5` (Debian / Ubuntu / Linux Mint):
 ```bash
 sudo pacman -S qt5-wayland
-```
-
-Voor Debian/Ubuntu/Linux Mint:
-```bash
+# or
 sudo apt install qtwayland5
 ```
 
-#### Handmatige schaaloverschrijving (verouderd/terugval)
-
-Als u een oudere versie of een ongebruikelijke configuratie gebruikt, of eenvoudigweg handmatig een andere schaalfactor wilt forceren dan de rest van het systeem, kunt u de schaalbaarheid van de toepassing nog steeds overschrijven met behulp van omgevingsvariabelen.
-
-Als u bijvoorbeeld een schaling van **150%** wilt forceren, start u de applicatie vanaf de terminal met:
+#### Handmatige schaaloverschrijving
+Een specifieke schaalfactor forceren (bijvoorbeeld **150%**):
 ```bash
 env QT_FONT_DPI=96 QT_SCALE_FACTOR=1.5 kvision
 ```
-
-*(U kunt dit permanent toepassen door het programmastartprogramma `kvision.desktop` in de KDE-menu-editor te bewerken en deze variabelen toe te voegen aan het veld "Omgevingsvariabelen").*
 
 ---
 
 ## 3. NVR/DVR-recorders beheren
 
-Om de verbinding met een Hikvision-recorder te configureren:
-1. Open het optievenster en ga naar het tabblad **Recorders** (serverpictogram).
-2. Voer de toegangsgegevens van het apparaat in:
-   * **IP-adres**: het netwerkadres van de recorder.
-   * **Poort**: de SDK-netwerkpoort (standaard is `8000`).
-   * **Gebruikersnaam**: gebruikersnaam (bijvoorbeeld `admin`).
-   * **Wachtwoord**: Wachtwoord voor toegang tot de recorder.
-3. Klik op **Verbinden en ontdekken** (of **Opslaan en bijwerken**).
-4. Na een succesvolle verbinding zal de applicatie automatisch alle actieve camera's (kanalen) detecteren die op de NVR/DVR zijn aangesloten en deze aan de lijst toevoegen.
-5. Als u op de knop **Raster genereren** klikt, wordt automatisch een viewport-indeling (voorinstelling) gemaakt met alle actieve camera's van die NVR in een optimale rasterindeling.
-6. **Cameralijsten weergeven (NvrCamerasWindow)**: als u op de pictogramknop van de computermonitor op de kaart van een recorder klikt, wordt een speciaal venster geopend waarin alle gedetecteerde camerakanalen als interactieve tegels worden weergegeven.
-7. **Miniaturen genereren (Miniaturen genereren)**: In het lijstvenster van de NVR-camera's is een knop *„Miniaturen genereren”* beschikbaar. Als u erop klikt, krijgt de toepassing de opdracht om afzonderlijke frames uit de substream van elk kanaal op de achtergrond te halen en deze in te stellen als tegelachtergrondminiaturen. Dit biedt een snelle visuele preview van elke camera zonder volledige livefeeds te starten.
-8. **Camera's toewijzen aan weergavepoorten (slepen en neerzetten of klikken en toevoegen)**: u kunt elke camerategel in het NVR-cameralijstvenster (of een resultatenrij in **Camera zoeken**) pakken en deze rechtstreeks naar een weergavepoort in het Live View-raster slepen en neerzetten. U kunt ook met de linkermuisknop op een viewport-tegel in het hoofdraster klikken om deze te selecteren en vervolgens op de groene knop **"+" (Toewijzen aan actieve viewport)** op de gewenste camera klikken. De stream wordt onmiddellijk in dat slot geladen.
-9. **SDK-sessiestatus (puntindicator)**: naast het IP-adres van elke recorder in de lijst staat een gekleurde statuspunt:
-   * **Groen (INGELOGD)**: vertegenwoordigt een actieve Hikvision SDK-sessie, die vereist is voor PTZ-besturing, tijdlijnarchiefverzoeken en downloaden.
-   * **Rood (NIET INGELOGD)**: Er is momenteel geen actieve SDK-sessie tot stand gebracht (bijvoorbeeld vóór het eerste SDK-verzoek of na handmatig/automatisch uitloggen). Houd er rekening mee dat camera-RTSP-livefeeds onafhankelijk van de SDK-sessiestatus blijven spelen.
-10. **Lokale cameranaam wijzigen**: klik op een camerategel in de lijst met NVR-camera's op het pictogram **Bewerken** (potlood). Hierdoor wordt een dialoogvenster geopend waarin u een aangepaste naam voor de camera kunt instellen. Deze naam wordt lokaal opgeslagen en wordt onmiddellijk bijgewerkt in de live spelers, tijdlijn en tegelweergaven zonder het fysieke NVR-apparaat te wijzigen. U kunt deze op elk gewenst moment terugzetten naar de standaardnaam.
-11. **Een recorder uit de lijst verwijderen**: naast elke geconfigureerde recorder in de lijst staat een rode prullenbakknop. Als u erop klikt, wordt een beveiligingsprotocol in twee fasen gestart dat is ontworpen om onbedoelde verwijdering te voorkomen:
-    * **Stap 1 (Bevestiging)**: Er verschijnt een dialoogvenster met de titel *“Bevestig NVR-verwijdering”*, waarin u wordt gevraagd of u zeker weet dat u de recorder wilt verwijderen.
-    * **Stap 2 (Waarschuwing)**: Er verschijnt een tweede waarschuwingsvenster met de titel *“Waarschuwing!”*, waarin u wordt gevraagd of u absoluut zeker weet wat u doet.
-    * **Effect van verwijdering**: na acceptatie van de tweede waarschuwing logt het programma op de achtergrond uit bij die NVR, verwijdert de invoer ervan uit de applicatieconfiguratie en **veegt automatisch de lijst met vooraf ingestelde lay-outs**, waarbij alle dynamische rasters worden verwijderd die voor dit NVR-apparaat zijn gegenereerd.
+Een Hikvision-recorder configureren:
+1. Open het zijpaneel met opties en selecteer het tabblad **Recorders** (serverpictogram).
+2. Voer de verbindingsinstellingen van het apparaat in:
+   * **IP-adres**: Netwerkadres van de recorder.
+   * **SDK-poort**: Hikvision SDK-poort (standaard `8000`).
+   * **HTTP/ISAPI-poort**: HTTP/ISAPI-poort voor cameradetectie en controles van PTZ-mogelijkheden (standaard `80`).
+   * **RTSP-poort**: RTSP-videostreamingpoort (standaard `554`).
+   * **RTSP-transport**: `TCP`, `UDP` of `Auto` (`TCP` wordt aanbevolen).
+   * **Gebruikersnaam**: gebruikersnaam van de recorder (bijvoorbeeld `admin`).
+   * **Wachtwoord**: Recorderwachtwoord.
+   * **Streamsleutel (BÈTA, optioneel)**: Voor recorders waarop Hikvision *Stream Encryption* is ingeschakeld, voert u de hoofdlettergevoelige verificatiecode in (inclusief een schakelaar voor tonen/verbergen). Maakt AES-128-decodering mogelijk voor liveweergave (via SDK), archiefweergave, miniaturen en on-the-fly gedecodeerde MP4-downloads. Omdat gecodeerde video wordt gedecodeerd op de CPU in plaats van op de GPU, laat u dit veld leeg voor niet-gecodeerde recorders.
+   * **PTZ-schakelaar uitschakelen**: Verbergt PTZ-bedieningen voor alle kanalen op deze recorder (handig voor analoge DVR's met vaste camera's).
+3. Klik op **Verbinden** (of **Opslaan**).
+4. KVision detecteert automatisch actieve camera's (kanalen) en voegt deze toe aan de recorderlijst.
+5. **Kleurgecodeerde acties en NVR-indeling herstellen**: De actieknoppen van de recorderkaart zijn kleurgecodeerd voor snel scannen. Als de vooraf ingestelde rasterindeling van een recorder is verwijderd, klikt u op **NVR-indeling herstellen** om deze opnieuw te maken (automatisch uitgeschakeld als er al een indeling bestaat, inclusief verborgen).
+6. **Venster cameralijst (`NvrCamerasWindow`)**: Klik op het monitorpictogram op een recorderkaart om de betegelde cameralijst te openen. Vanaf hier kunt u:
+   * **Genereer thumbnails**: haalt achtergrondfoto's op uit substreams, zodat u camera's snel kunt herkennen.
+   * **Inactieve NVR/DVR-kanalen uitschakelen**: Gebruik schakelaars per kanaal of bulk (*Selecteer/deselecteer alles*, *Toon uitgeschakelde kanalen*). Uitgeschakelde kanalen worden weggelaten uit de zijbalk Archief (waarbij onnodige retentie- en bewegingsquery's worden overgeslagen), Camera Zoeken, het genereren van batchminiaturen, *Alle kanalen toevoegen* en NVR-vooraf ingestelde rastergroottes, terwijl aangepaste namen bij herontdekking behouden blijven.
+   * **PTZ per camera uitschakelen**: Snel schakelen om PTZ-bedieningen voor een individueel kanaal te verbergen.
+   * **Video-aanpassing per camera (`Fill` / `Fit` / `Stretch`)**: schakelpictogram met één tegel en bulkactie voor geselecteerde camera's.
+   * **Camera's toewijzen (Drag & Drop of Click & Assign)**: Sleep een camerategel rechtstreeks naar een kijkvenster, of selecteer een kijkvenster en klik op de groene **+** knop.
+   * **Camera's lokaal hernoemen**: klik op het potloodpictogram om een lokale alias toe te wijzen zonder de NVR zelf te wijzigen (klik op **Reset** om de standaardnaam te herstellen).
+7. **SDK-inlogstatuspunt**:
+   * **Groen (INGELOGD)**: Actieve Hikvision SDK-sessie (nodig voor PTZ, archief afspelen en downloaden).
+   * **Rood (NIET INGELOGD)**: Geen actieve SDK-sessie. Niet-gecodeerde RTSP-livestreams werken nog steeds onafhankelijk (gecodeerde `streamKey`-kanalen vereisen SDK).
+8. **NVR Health Status Monitoring (`NvrStatusDialog`)**: KVision controleert recorders op de achtergrond op offline-/inlogfouten, CPU-overbelasting (>85%), hardwarefouten, HDD/S.M.A.R.T. fouten, niet-geformatteerde schijven en volledige schijven zonder lusoverschrijving. De status is toegankelijk via de bovenste balk en de WebUI, met demping van waarschuwingen per recorder en handmatig **Check nu**.
+9. **Een recorder verwijderen**: Klik op het rode prullenbakpictogram en voltooi de bevestiging in twee stappen (*Bevestig NVR-verwijdering* -> *Waarschuwing!*). KVision logt uit, verwijdert de recorder uit de configuratie en ruimt de automatisch gegenereerde, vooraf ingestelde rasters op.
 
 ---
 
 ## 4. Liveweergave en Viewport-overlays
 
-Het hoofdvenster van het programma toont de livefeed:
-* **Cameraraster**: geeft RTSP-streams of feeds rechtstreeks vanuit de Hikvision SDK weer.
-* **Selectie van streamkwaliteit**: door met de rechtermuisknop op een cameraviewport te klikken, kunt u de **hoofdstream** selecteren voor de hoogste resolutie, of de **substream** om de netwerk- en grafische kaartbelasting te verminderen.
-* **Dubbelklikken op volledig scherm**: Dubbelklikken met de linkermuisknop op een cameravenster maximaliseert deze onmiddellijk om het volledige actieve venstergebied te vullen (volledig scherm met één weergavevenster). Als u nogmaals dubbelklikt, wordt de oorspronkelijke rasterindeling met meerdere camera's hersteld.
-* **Bovenste balk automatisch verbergen**: de bovenste optiewerkbalk (topToolBar) kan automatisch samenvouwen naar de bovenrand van het scherm wanneer de muiscursor het gebied verlaat (deze optie is configureerbaar in Instellingen -> *"Bovenste balk automatisch samenvouwen"* of rechtstreeks via het punaisepictogram op de bovenste balk).
-* **Multi-monitor- en hulpvensters**: u kunt onafhankelijke extra (hulp)vensters openen om verschillende rasterindelingen tegelijkertijd op meerdere schermen of monitoren uit te voeren. Als u een nieuw venster wilt openen, gebruikt u de sneltoets `Ctrl+N`, of klikt u op de knop **'Nieuw venster'** op de werkbalk met de muis en glijbaan. Elk venster kan worden geconfigureerd met zijn eigen rastergrootte en geselecteerde vooraf ingestelde lay-out. Om maximale stabiliteit bij configuraties met meerdere monitoren te garanderen, worden alle vensters strikt gecentreerd op het primaire beeldscherm gestart met 90% van de resolutie.
+Het hoofdvenster geeft live videostreams weer:
+* **Cameraraster**: Geeft tegelijkertijd RTSP-streams of directe Hikvision SDK-streams weer.
+* **Streamkwaliteitselectie**: klik met de rechtermuisknop op een tegel om **Hoofdstream** (hoogste kwaliteit) of **Substream** (lagere bandbreedte en belasting) te kiezen. U kunt ook alle *Auto* camera's globaal schakelen in *Instellingen → Decodering & Kwaliteit*.
+* **Videopasvorm en beeldverhouding (`Stretch` / `Fit` / `Fill`)**: bepaal hoe camerafeeds hun tegels op drie niveaus vullen:
+  * **Globaal** in *Instellingen → Gebruikersinterface* en *Indelings- en rasterhulpmiddelen*.
+  * **Per camera** in *Recordercamera's*.
+  * **Per viewport** via het met de rechtermuisknop klikbare submenu **Aspect Ratio**, *Viewport-instellingen* of *Layout- en rasterhulpmiddelen* (met een knop **Reset viewports** om handmatige viewport-overschrijvingen te wissen zonder de camera-instellingen op recorderniveau te beïnvloeden).
+* **Camera zoeken (`Ctrl+F` / `Ctrl+S`)**: Zoek in alle recorders en lay-outs op naam of IP. Als u op een resultaat klikt, springt u naar de weergave ervan en wordt de tegel gemarkeerd; u kunt een resultaat ook rechtstreeks naar een weergavevenster slepen.
+* **Snelle omschakeling naar volledig scherm (dubbelklikken)**: Dubbelklik op een camerategel om deze te maximaliseren naar volledig scherm; dubbelklik nogmaals om het raster te herstellen.
+* **Bovenbalk automatisch verbergen**: de bovenste balk vastzetten of automatisch verbergen (configureerbare triggerhoogte in px, vertraging in ms verbergen en achtergrondtransparantie in *Instellingen → Gebruikersinterface*).
+* **Multi-monitor en hulpvensters**: Open onafhankelijke hulpvensters via `Ctrl+N` of **Nieuw venster** (limiet `0–3`). KVision onthoudt de doelmonitor van elk venster (gekoppeld aan serienummer, uitvoernaam, model of index - inclusief Linux Wayland / KDE KWin / GNOME), normale afmetingen, positie, status (`windowed`/`maximized`/`fullscreen`), lijst met geopende hulpvensters en de laatst geladen lay-out van elk hulpvenster na opnieuw opstarten. Als u op **Reset vensterposities naar standaard** klikt, worden het hoofdvenster en alle geopende hulpvensters tegelijkertijd teruggezet naar de primaire monitor zonder livestreams te onderbreken.
 
-### Viewport-overlayknoppen
-In de rechterbenedenhoek van elke camerategel/viewport wordt een bedieningspaneel met vijf functionele pictogrammen weergegeven wanneer u de muiscursor erover beweegt (afhankelijk van de UI-voorkeuren):
-1. **Camerapictogram (momentopname)**: Hiermee kunt u een screenshot maken van de camerafeed. De momentopname wordt rechtstreeks vanuit de framebuffer van de decoder in de volledige oorspronkelijke resolutie van de stream opgeslagen, waardoor verliezen als gevolg van de huidige grootte van de viewport-tegel of schaalvergroting van de schermresolutie worden vermeden. Het succesvol opslaan van de momentopname wordt bevestigd doordat het camerapictogram precies 1 seconde oranje knippert (`#ff7a00`).
-2. **Afspeelpictogram (archief)**: wordt gebruikt om het opnamearchief snel te openen. Als u op deze knop klikt, wordt automatisch de tijdlijn `PlaybackWindow` voor deze specifieke camera gestart, waarbij het afspelen **exact 15 minuten vóór de huidige systeemtijd** begint (een handige snelle achterwaartse offset).
-3. **Circulair pijlpictogram (snel afspelen / minispeler)**: Activeert een snelle weergave in de viewport van camera-archiefopnamen van de afgelopen 30 minuten, rechtstreeks in de camerategel zonder het liveraster te verlaten of het volledige archiefvenster te openen.
-   * **Configuratiescherm**: Indien actief, verschijnt er onderaan de viewport een verschuifbaar bedieningspaneel met daarin:
-     * **Afspelen/pauzeren**: pauzeert of hervat de afspeelstream.
-     * **Tijd- en offsetweergave**: toont de huidige afspeeltijdstempel en de relatieve leeftijd ervan vergeleken met realtime (`-12:34` vertegenwoordigt bijvoorbeeld 12 minuten en 34 seconden geleden).
-     * **Interactieve tijdlijnschuifregelaar**: hiermee kunt u klikken of slepen om overal binnen de buffer van 30 minuten te zoeken. Beschikbare opnamesegmenten worden gemarkeerd met een groenblauw achtergrond, en een rode afspeelkop markeert de huidige positie.
-     * **Snelheidsvermenigvuldiger**: Bladert door afspeelsnelheden (`1x`, `2x` en `4x`) om beelden snel te scannen.
-     * **Sluiten (✕)**: Sluit de minispeler en keert de viewport onmiddellijk terug naar de live feed.
-   * **Ondersteuning voor panneerbare zoom**: net als in de liveweergave kunt u het vergrootglas gebruiken om in te zoomen op een gebied van de minispeler, of u kunt de middelste muisknop ingedrukt houden en slepen om rond te pannen.
-4. **1:1-pictogram (native schaal)**: schakelt de pixel-naar-pixel videoweergavemodus in. Indien ingeschakeld, wordt de video niet uitgerekt of vervormd om de tegelgrenzen te vullen, maar in plaats daarvan gecentreerd en weergegeven in de oorspronkelijke oorspronkelijke resolutie. Wanneer deze modus actief is, worden de knopachtergrond en de "1:1"-tekst gemarkeerd in helder neonlicht-turkoois.
-5. **Vergrootglaspictogram (interactieve zoom)**: Hiermee kunt u elk specifiek gedeelte van de videofeed vergroten:
-   * **Activering**: als u op het pictogram klikt, wordt het in een actieve status gezet (turquoise markering). De cursor verandert van vorm en een tooltip geeft instructies: *“Klik en sleep op de camerafeed om in te zoomen”*.
-   * **Bewerking**: klik met de linkermuisknop en sleep een rechthoekig selectiegebied over de live feed. De viewport zal het geselecteerde gebied automatisch bijsnijden en schalen om de hele tegel te vullen.
-     * **Proportionele zoom**: Houd de **Shift**-toets ingedrukt terwijl u de zoomrechthoek tekent om de selectie te dwingen te vergrendelen in een beeldverhouding van 16:9, strikt beperkt tot de grenzen van de viewport.
-     * **Het ingezoomde beeld pannen (Pan Zoom)**: Eenmaal ingezoomd, kunt u de **middelste muisknop (scrollwiel)** ingedrukt houden en de cursor slepen om de vergrote weergave vrij rond het videobeeldveld te pannen. Dit werkt in Live View, het Afspeelarchief en de Minispeler.
-   * **Resetten**: wanneer er wordt ingezoomd, verandert het vergrootglaspictogram van pictogram (rode rand met een minteken). Als u erop klikt, wordt de zoom onmiddellijk opnieuw ingesteld en keert u terug naar de volledige camerafeed.
-6. **Pictogram met vier pijlen (PTZ-bediening)**: Wordt alleen weergegeven op kanalen waarvan de recorder meldt dat ze geschikt zijn voor PTZ (automatisch gedetecteerd via ISAPI `PTZCtrlProxy`/`PTZCtrl`-mogelijkheden; als de mogelijkheid niet kan worden bepaald, wordt het pictogram toch weergegeven). Als u erop klikt, wordt er een PTZ-pad op het scherm aan de linkerkant van de viewport weergegeven:
-   * **Richtingsknoppen**: Houd een van de acht pijlen (omhoog, omlaag, links, rechts en diagonalen) ingedrukt om de camera te bewegen; het stopt zodra de knop wordt losgelaten.
-   * **Snelheid (midden)**: Toont de PTZ-snelheid (`1–7`, standaard `4`). Als u met de linkermuisknop klikt, wordt deze vergroot, als u met de rechtermuisknop klikt, wordt deze kleiner.
+### Viewport-besturingsoverlays
+In de rechterbenedenhoek van elke camerategel (altijd zichtbaar of bij zweven, afhankelijk van de UI-instellingen) bevindt zich een **uniforme gesegmenteerde actiebalk** (met aanpasbare achtergrondtransparantie) met maximaal zes bedieningselementen. In de linkerbovenhoek kunnen ook de verbindingsstatus en een **GPU/CPU-decoderingsbadge** worden weergegeven (met optioneel stuurprogramma en geschatte VRAM-details).
+
+1. **Camerapictogram (momentopname)**: legt een JPEG-frame met eigen resolutie (kwaliteit 98) rechtstreeks vanaf de decoder vast en knippert oranje (`#ff7a00`) gedurende 1 seconde.
+2. **Afspeelpictogram (archief)**: Opent `PlaybackWindow` voor die camera, beginnend bij de geconfigureerde terugspoelcompensatie (*Instellingen → Afspelen*).
+3. **Gebogen pijlpictogram (snel afspelen / minispeler)**: Speelt de laatste 30 minuten rechtstreeks in de camerategel af zonder Live View te verlaten.
+   * **Besturing**: Afspelen/pauzeren, tijdstempel en relatieve offset (bijv. `-12:34`), interactieve tijdlijnschuifregelaar met blauwgroen opnamesegmenten, snelheidsschakelaar (`1x`, `2x`, `4x`) en sluitknop (`✕`).
+   * **Zoomen en pannen**: volledige interactieve selectiekaderzoom en middelklik-pannen werken in de minispeler.
+4. **1:1-pictogram (native schaal)**: Geeft video pixel voor pixel weer in de oorspronkelijke resolutie zonder uitrekken (gemarkeerd in helder groenblauw indien actief).
+5. **Vergrootglaspictogram (interactief zoomen)**: Sleep een rechthoek om digitaal in te zoomen op een gebied:
+   * **Proportionele zoom**: Houd **Shift** ingedrukt tijdens het slepen om een beeldverhouding van 16:9 te vergrendelen.
+   * **Pan Zoom**: Houd de **middelste muisknop** ingedrukt en sleep om rond de ingezoomde afbeelding te pannen (Live, Archief en Minispeler).
+   * **Reset**: klik op het rood omrande min-vergrootglas om terug te keren naar het volledige frame.
+6. **Pictogram met vier pijlen (PTZ-bediening)**: wordt alleen weergegeven op kanalen die geschikt zijn voor PTZ (automatisch onderzocht via ISAPI `PTZCtrlProxy` / `PTZCtrl`; blijft zichtbaar als de mogelijkheden niet kunnen worden bepaald). Per recorder of per camera uit te zetten. Klik om het PTZ-pad op het scherm te schakelen:
+   * **8-weg D-pad**: ingedrukt houden om diagonaal te pannen/kantelen/bewegen; loslaten om te stoppen.
+   * **Snelheidskeuzeschakelaar (midden)**: `1–7` (standaard `4`). Klik met de linkermuisknop sneller, klik met de rechtermuisknop langzamer.
    * **+ / −**: Optische zoom in/uit terwijl ingedrukt.
-   * **Toetsenbord**: op volledig scherm (of in een 1x1-indeling) pannen en kantelen de pijltoetsen de camera terwijl ze worden vastgehouden. De beweging stopt ook automatisch bij het verlaten van het volledige scherm, het wisselen van camera of het verliezen van de focus.
+   * **Sleephandvat en knop Sluiten**: Sleep de hoekhandgreep om de pad te verplaatsen (dubbelklik om te resetten). Klik op de ronde sluitknop (`×`) in de rechterbovenhoek om de beweging te stoppen, de pad te verbergen en de toetsenbordfocus terug te brengen naar de viewport.
+   * **Toetsenbord**: Pijltoetsen pannen/kantelen terwijl ze worden vastgehouden in volledig scherm, 1x1-indeling, of wanneer het PTZ-pad open is (`Esc` sluit het pad in rasterweergave). De beweging stopt automatisch bij focusverlies, bronwisseling of het verlaten van het volledige scherm.
 
 ---
 
 ## 5. Schermindelingen, voorinstellingen en werkbalk
 
-Met lay-outs kunt u de plaatsing van camera's op het scherm organiseren. Op het tabblad **Voorinstellingen** (sterpictogram) kunt u:
-* **Nieuwe voorinstellingen maken**: voeg uw eigen lay-out toe met elke configuratie van kolommen en rijen (bijvoorbeeld 2x2, 3x3, 4x4).
-* **Camera's toewijzen en wisselen**: Sleep een camera uit de NVR-cameralijst of het camerazoekvenster en zet deze direct neer op een kijkvenster in het hoofdraster (of selecteer een kijkvenster en klik op de groene knop **"+"**). Om twee camera's in Live View te verwisselen, pak je een tegel en sleep je deze rechtstreeks naar een ander slot in het raster. De cursor verandert in een grijphand en markeert de doelcel netjes; de rechtermuisknop in het contextmenu **"Viewports wisselen"** blijft ook beschikbaar.
+Beheer opgeslagen lay-outs op het tabblad **Voorinstellingen** (sterpictogram):
+* **Maak nieuwe voorinstellingen**: voeg aangepaste lay-outs toe met elk aantal kolommen/rijen (bijvoorbeeld 2x2, 3x3, 4x4).
+* **Aangepaste badgekleur en decoderingsmodus**: Wijs een aangepaste badgekleur toe en overschrijf **Videodecodering (`Default` / `GPU` / `CPU`)** per lay-out.
+* **Camera's toewijzen en wisselen**: Sleep camera's van *Recordercamera's* of *Camera zoeken* naar een weergavevenster (of selecteer een tegel en klik op **+**). Sleep het ene zichtvenster naar het andere om ze te verwisselen, of klik met de rechtermuisknop op **Weergavevensters verwisselen**.
 
-### Knoppen op de bovenste balk (bovenste werkbalk)
-De bovenste schuifwerkbalk biedt een uitgebreide set navigatie- en applicatiebedieningsknoppen:
-1. **Venster sluiten (rode knop ✕)**: Sluit het actieve venster. Om onbedoelde klikken te voorkomen, onderschept het de afsluitende gebeurtenis en wordt u in een dialoogvenster gevraagd om het afsluiten van de toepassing te bevestigen.
-2. **Pin-knop**: regelt het automatisch verbergen van de bovenste werkbalk. Wanneer de pin verticaal wijst (vastgezette toestand), wordt de balk vergrendeld en blijft deze permanent zichtbaar. Wanneer de pin -45 graden wordt gedraaid (niet-vastgezette toestand), schuift de balk automatisch naar boven uit het zicht wanneer de muis zijn gebied verlaat.
-3. **Volledig scherm (pictogram met groene pijlen)**: schakelt het actieve venster onmiddellijk over naar de modus Volledig scherm en terug. In de modus Volledig scherm wijzen de pijlen naar binnen (samenvouwen), en in de venstermodus wijzen ze naar buiten (uitvouwen).
-4. **Minimaliseren (cyaan minimalisatiepictogram)**: Minimaliseert het toepassingsvenster tot de taakbalk. Als u het herstelt, keert het venster terug naar de exacte vorige staat (bijvoorbeeld gemaximaliseerd of volledig scherm).
-5. **⚙️ OPTIES (OPCJE)**: Schakelt het venster met configuratieopties in of uit. Als het venster al geopend is, wordt het door op deze knop te klikken gesloten.
-6. **📺 NIEUW VENSTER (NU OKNO)**: Opent een nieuwe, onafhankelijke en volledig configureerbare `Auxiliary Window`, perfect voor het uitbreiden van uw camera-indelingen over meerdere monitoropstellingen.
-7. **ARCHIEF**: Opent een lege `PlaybackWindow` (opnamespeler) met actieve tijdlijn en kalender, waardoor handmatige stream- en camerakanaalselecties mogelijk zijn vanaf elke geconfigureerde NVR via de zijbalklijst.
-8. **INSTRUCTIES (INSTRUKCJA)**: Opent dit handleidingvenster en laadt de volledige gebruikersdocumentatie in het Engels of Pools, afhankelijk van uw actieve landinstelling.
-9. **📊 STATS (STATYSTYKI)-schakelaar**: tuimelschakelaar om het controlepaneel voor systeemstatistieken vanaf de linkerrand van het scherm naar buiten te schuiven.
-10. **Grid Lock-schakelaar (hangslot)**: schakelaar die, wanneer ingeschakeld (gemarkeerd in fel oranje), acties voor het wijzigen van de rastergrootte op de aangrenzende rasterknoppen uitschakelt, waardoor uw actieve camera-indeling wordt beschermd tegen onbedoelde wijzigingen.
-11. **Kiezers voor rastergrootte (van 1x1 tot 9x9)**: een rij van negen knoppen waarmee u direct de rij- en kolomstructuur van uw viewport kunt definiëren (van een 1x1-weergave van een enkele camera tot 81 gelijktijdige camerafeeds in een 9x9-indeling). Het momenteel actieve formaat wordt fel oranje gemarkeerd.
-12. **Meer opties (Hamburgermenu met drie regels)**: knop die de glijdende `Layout & Grid Tools`-toolbox opent voor geavanceerde rasterafstemming, geometrie-aanpassingen en foutopsporingsopties (hieronder gedetailleerd beschreven).
-13. **Voorinstellingen/weergaveknoppen**: dynamisch weergegeven knoppen aan de rechterkant van de werkbalk die uw geconfigureerde en zichtbare vooraf ingestelde lay-outs vertegenwoordigen (bijv. *📹 NVR*, *View 1*, enz.). Als u op een knop klikt, wordt het raster onmiddellijk gewijzigd. De actieve weergave wordt benadrukt in helder lichtturkoois.
+### Bedieningselementen bovenste werkbalk
+1. **Venster sluiten (rood ✕)**: vraagt om bevestiging voor afsluiten.
+2. **Pin Bar**: Vergrendelt de bovenste balk zichtbaar of schakelt automatisch verbergen in.
+3. **Volledig scherm**: Schakelt over naar volledig scherm.
+4. **Minimaliseren**: Minimaliseert het venster en herstelt de vorige staat.
+5. **OPTIES**: Opent het linkerzijpaneel (recorders, lay-outs, groepen, instellingen, import/export, changelog, over).
+6. **NIEUW VENSTER**: Opent een extra venster met meerdere monitoren.
+7. **ZOEKEN**: Opent camera zoeken (`Ctrl+F` / `Ctrl+S`).
+8. **NVR STATUS**: Groene of pulserende rode gezondheidsindicator opent `NvrStatusDialog`.
+9. **ARCHIEF**: Opent het venster Afspeelarchief.
+10. **HANDLEIDING**: Opent dit documentatievenster.
+11. **STATS**: Schakelt naar het linkerpaneel Systeemstatistieken.
+12. **Vergrendelraster (hangslot)**: Vergrendelt rasterafmetingen tegen onbedoelde wijzigingen.
+13. **Rastergrootteknoppen (1x1 tot 9x9)**: Schakelt tussen 1 en 81 gelijktijdige tegels.
+14. **Meer opties (Hamburgermenu)**: Opent `Layout & Grid Tools`.
+15. **Vooraf ingestelde / weergave- en groepknoppen**: dynamisch weergegeven lay-out en groepsknoppen.
 
-### Geavanceerde rasteraanpassing en -verhoudingen (lay-out- en rasterhulpmiddelen)
-Als u het Hamburger-menu (Meer opties) opent, verschijnt een gespecialiseerde lay-outtoolbox. Om de bedieningselementen te activeren:
-1. **Hulpmiddelenvenster ontgrendelen**: schakel de schakelaar 'Hulpmiddelenvenster ontgrendelen' helemaal bovenaan in. Dit is een expliciete veiligheidsmaatregel om onbedoelde wijzigingen aan complexe lay-outs te voorkomen.
-2. **Aangepaste vensterverdeling (F2 of ingedrukt houden)**: de toolbox geeft knoppen voor rasterverdeling weer van 1x1 tot 9x9. Een uiterst geavanceerde functie is de mogelijkheid om **verdelingsgroottes te overschrijven en te bewerken**. Als u met de linkermuisknop op een rasterknop klikt en deze ingedrukt houdt (of de focus erop legt en op **F2** drukt), verschijnt er een tekstvak. U kunt elke aangepaste of asymmetrische verdeling typen (zoals `2x3`, `1x4`, enz.) en op Enter drukken. De knop wordt onmiddellijk opnieuw geprogrammeerd en als u erop klikt, wordt uw aangepaste lay-out toegepast op het hoofdvenster.
-3. **Geometrieverhoudingen**: Hiermee kunt u de rasterweergave forceren naar specifieke beeldverhoudingen:
-   * **16:9-beeldverhouding**: vergrendelt en schaalt de rastercontainer naar breedbeeldformaat 16:9 (standaard voor moderne IP-camera's).
-   * **4:3-beeldverhouding**: past de rastercontainer aan de traditionele 4:3-verhouding aan (gebruikelijk bij oudere analoge/IP-camera's).
-4. **Rasterbewerkingen (gemarkeerde cellen samenvoegen)**: toegang tot de asymmetrische functie voor het samenvoegen van cellen (gedetailleerd in paragraaf 9.2).
+### Hulpmiddelen voor lay-out en raster (`ToolsWindow`)
+De vernieuwde `ToolsWindow` toont de actieve weergavekop, ondersteunt volledig scherm voor hulpvensters en sluit met `Esc`:
+1. **Gereedschapspaneel ontgrendelen**: Veiligheidsschakelaar voorkomt onbedoelde bewerkingen.
+2. **Aangepaste rasterverdeling (`F2` / Vasthouden)**: Houd een knop voor de rastergrootte ingedrukt of selecteer deze en druk op **`F2`** om deze opnieuw te programmeren met een aangepaste asymmetrische splitsing (bijv. `2x3`, `1x4`).
+3. **Geometrieverhouding**: Forceer **16:9** of **4:3** rastergeometrie.
+4. **Video Fit & Reset-viewports**: Geïntegreerde `Stretch` / `Fit` / `Fill`-selector en **Reset viewports**-knop.
+5. **Decodeermodus per lay-out**: Schakel de actieve lay-out tussen *Standaard*, *GPU* en *CPU*.
+6. **Rastervergrendeling en celbewerkingen**: gesynchroniseerde rastervergrendelingsschakelaar, **Gemarkeerde cellen samenvoegen** en **Geselecteerde cel splitsen**.
 
-
-### Bekijk groepen, opvouwbare dockboxen en drag-and-drop-organisatie
-Bij het beheren van veel camera-indelingen houden **Lay-outgroepen** de bovenste balk overzichtelijk door gerelateerde **Aangepaste lay-outs**, **NVR-weergaven** en **NVR-rasters** te bundelen in gelabelde, samenvouwbare frames zonder live videostreams te onderbreken of voortijdig van lay-out te wisselen.
+### Lay-outgroepen, opvouwbare dockboxen en volgorde via slepen en neerzetten
+De opnieuw ontworpen editor voor **Lay-outgroepen** heeft een lay-out met twee kolommen met een **live voorbeeld in de bovenste balk**, volgorde via slepen en neerzetten, scheidingstekens en duidelijke **Verborgen / Alleen groeperen / Op balk**-schakelaars.
 
 #### Groepen maken, hernoemen en verwijderen
-1. Open het paneel Opties (**{ICON:options}**) en selecteer **Lay-outgroepen** (het vierde tabblad onder **Voorinstellingen**).
-2. Typ een naam in het veld **Nieuwe groepsnaam...** en klik op **Groep maken** (of druk op **Enter**).
-3. Klik op een groepskopveld in de lijst om de naam inline te bewerken en druk op **Enter** om op te slaan.
-4. Klik op het prullenbakpictogram naast een groep om de groepscontainer te verwijderen; alle lay-outs binnenin blijven veilig en ongedeerd. Door **Alles degroeperen** te gebruiken, wordt elke groep opgeheven, terwijl alle lay-outs intact blijven.
+1. Open Opties (**{ICON:options}**) en selecteer **Lay-outgroepen** (onder **Voorinstellingen**).
+2. Typ een naam in **Nieuwe groepsnaam...** en klik op **Groep maken** (of druk op **Enter**).
+3. Klik op het groepsnaamveld om de naam ervan te wijzigen en bevestig met **Enter**.
+4. Het prullenbakpictogram verwijdert alleen de groep (lay-outs blijven intact). **Groep oplossen** verwijdert alle groepen in één keer.
 
-#### Lay-outs toewijzen en "Ook weergeven als niet-gegroepeerd"
-* Vouw de onderste pool **Alle lay-outs** / **Niet-gegroepeerde** of een groepskaart uit om het lidmaatschap in of uit te schakelen.
-* Elke lay-out (**Lay-out**, **NVR-weergave**, **NVR-raster**) kan tegelijkertijd tot één of meerdere groepen behoren.
-* Zelfs als een layout bij een groep hoort, kun je **Toon ook als niet-gegroepeerd** naast die layout aanzetten, zodat er ook buiten de groepen een extra zelfstandige snelknop zichtbaar blijft op de bovenste balk.
+#### Lay-outs toewijzen & "Ook weergeven als niet-gegroepeerd"
+* Elke lay-out (**Aangepast**, **NVR-weergave** of **NVR-raster**) kan tot een of meer groepen behoren.
+* Als u **Ook weergeven als niet-gegroepeerd** inschakelt, blijft er naast het groepslidmaatschap een onafhankelijke knop voor die lay-out op de bovenste balk staan.
 
-#### Ingestorte pil versus uitgebreid groepsframe
-* **Samengevouwen status**: wordt weergegeven als een compacte pil met exact dezelfde hoogte als een standaardweergaveknop, waarbij het NVR-netwerkpictogram en de groepsnaam in hoofdletters worden weergegeven. Als er momenteel een lay-out binnen die groep actief is, wordt de samengevouwen knop cyaan en wordt de **naam van de actieve weergave weergegeven als een kleinere ondertitel** direct onder de groepsnaam. Klik op de samengevouwen pil om de groep soepel uit te vouwen.
-* **Uitgebreide status**: Geanimeerd openen in een ingelijste dockbox met daarin het NVR-netwerkpictogram, de titel in hoofdletters, de pin-schakelaar en alle ledenweergaveknoppen. Klik op de samengevouwen chevron (`▾`) links van de groepskop om deze handmatig terug te vouwen.
+#### Samengevouwen knop versus uitgevouwen vak
+* **Samengevouwen**: komt overeen met de hoogte van een standaardweergaveknop, waarbij de groepsnaam in hoofdletters wordt weergegeven (plus de naam van de actieve weergave eronder als een ledenweergave actief is).
+* **Uitgevouwen**: animaties verlopen vloeiend naar een container met rand, met een punaisepictogram, een samenvouwpijl (`▾`) en knoppen voor alle toegewezen weergaven.
 
-#### Gedrag bij openen en automatisch samenvouwen vastzetten ({ICON:pin})
-Elke groep heeft een schakelaar **Standaard samengevouwen** in **Lay-outgroepen** die in realtime gesynchroniseerd blijft met het pictogram **{ICON:pin} Pin** op de titelbalk bovenaan:
-* **Opengezet (verticale cyaan pin / "Standaard samengevouwen" UIT)**: de groep blijft permanent uitgevouwen totdat u deze handmatig samenvouwt of de pin uitschakelt.
-* **Standaard samengevouwen (gekantelde grijze punaise / "Standaard samengevouwen" AAN)**: als u een standaard samengevouwen groep uitbreidt, kunt u tijdelijk door de weergaven bladeren, waarna deze **automatisch samenvouwt** zodra u ergens buiten de groep klikt, de muiscursor uit het bovenste balkgebied beweegt, de bovenste balk zelf samenvouwt of een andere standaard samengevouwen groep opent. Als u een reeds geopende groep losmaakt, wordt deze onmiddellijk als standaard samengevouwen gemarkeerd, terwijl deze open blijft totdat u ergens anders klikt of de bovenste balk verlaat.
+#### Vastzetten en "Standaard samengevouwen" ({ICON:pin})
+* **Verticaal vastgezet (uit)**: blijft uitgevouwen totdat het handmatig wordt samengevouwen.
+* **Standaard samengevouwen (aan)**: wordt automatisch samengevouwen wanneer u buiten klikt, van de bovenste balk afgaat, de bovenste balk verbergt of een andere automatisch samenvouwende groep uitvouwt.
 
-#### Bestellen via slepen en neerzetten en scheidingstekens voor regeleinden (`↵`)
-* **Hoofdreeks bovenaan **: Sleep bovenaan **Instellingen → Indelingsgroepen** de chips horizontaal in het vak **Hoofdreeks bovenaan de balk** om de exacte weergavevolgorde van links naar rechts in te stellen van zelfstandige weergaveknoppen, groepen en scheidingstekens.
-* **Groepen en innerlijke weergaven opnieuw ordenen**: Sleep groepskaarten verticaal (of gebruik de pijlen omhoog/omlaag) om de groepslijst opnieuw te ordenen, en vouw elke groepskaart uit in Instellingen om de ledenlay-outs naar de gewenste volgorde te slepen. In **Voorinstellingen** kunnen lay-outs ook opnieuw worden gerangschikt via slepen en neerzetten.
-* **Lijnscheidingstekens toevoegen (`Add separator`)**: Klik op **Scheidingstekens toevoegen** om een ​​violette `↵ Line break`-chip ergens in de bovenste balkreeks in te voegen (klik op het `×`-pictogram om te verwijderen).
-* **Slimme scheidingsregel**: wanneer aangrenzende groepen naast een scheidingsteken **samengevouwen** zijn, blijven de samengevouwen groepsknoppen bij elkaar in dezelfde rij in de exact geconfigureerde volgorde; Zodra een van de zijden rond het scheidingsteken een **uitgebreide** groep bevat, breekt het scheidingsteken automatisch de lijnen netjes af voor en/of na de uitgevouwen groep, zodat werkbalken met meerdere rijen netjes uitgelijnd blijven.
-* Alle wijzigingen in de bovenste balk en groepen worden live bijgewerkt op het hoofd- en hulpscherm (`New Window`), terwijl bestaande RTSP/NVR-camerastreams soepel blijven werken.
+#### Ordening via slepen en neerzetten en scheidingstekens voor regeleinden (`↵`)
+* Sleep tegels horizontaal in **Bovenste balkvolgorde** om niet-gegroepeerde weergaven, groepen en scheidingstekens te rangschikken.
+* Klik op **Scheidingsteken toevoegen** om een `↵ New line`-markering in te voegen (splitst rijen wanneer aangrenzende groepen worden uitgevouwen).
+* Alle wijzigingen worden live gesynchroniseerd tussen hoofd- en hulpvensters zonder videostreams te onderbreken.
 
 ---
 
 ## 6. Paneel Systeemstatistieken (Systeemstatistieken)
 
-Dit paneel schuift vanaf de linkerrand van het Live View-scherm naar buiten en bewaakt de gezondheid van de computer en de belasting die door de applicatie wordt gegenereerd:
-* **Bewaakte parameters**:
-  * **CPU/RAM**: gebruik van de hoofdprocessor (in % van alle kernen) en het RAM-geheugen dat rechtstreeks wordt gebruikt door het `kvision`-proces en de bijbehorende downloader-subprocessen.
-  * **GPU/VRAM**: kerngebruik van grafische kaart (in %) en de hoeveelheid grafisch VRAM-geheugen die wordt ingenomen door rendering en hardwaredecodering (ondersteunt een volledige lijst van GPU-processen met behulp van de XML-parser van `nvidia-smi`).
-  * **NETWERK (Net)**: werkelijke downloadoverdrachtsnelheid van de applicatie van alle actieve livespelers, archiefspelers en downloadprocessen voor opnames.
-* **Multithreading (stottervrij)**: de verzameling van proces- en GPU-gegevens wordt uitgevoerd op een afzonderlijke systeemthread (`StatsWorker`). Dit voorkomt micro-stuttering bij videoweergave (geen framedrops).
-* **Pinfunctie**: als u op de knop **'Pin'** (pinpictogram) klikt, wordt het paneel in de uitgevouwen toestand vergrendeld.
-* **Esthetiek**: de diagrammen hebben heldere, neongroene randen, een verloopvulling onder de diagramcurve en een uitgebalanceerde achtergrondtransparantie van 35% om de leesbaarheid van de tekst te garanderen.
+Schuift uit vanaf de linkerrand van Live View om de computerstatus en applicatiebelasting te controleren:
+* **Dual-Line-diagrammen (totaal systeem vs. KVision)**:
+  * **CPU**: Algeheel CPU-gebruik van het systeem naast KVision's eigen proces-CPU-gebruik.
+  * **GPU / VRAM**: kernbelasting van grafische kaart en VRAM-gebruik (totaal systeem vs. KVision), plus actieve GPU-slots. Ondersteunt speciale GPU's (NVIDIA NVML / `nvidia-smi`, AMD, Windows DXGI) en **geïntegreerde GPU's** (Intel `i915`/`xe`, AMD APU, Windows gedeeld GPU-geheugen).
+  * **RAM**: geheugengebruik van `kvision` en onderliggende processen.
+  * **Netwerk**: werkelijke inkomende bitsnelheid voor alle actieve live-, archief- en downloadsessies.
+* **Multithreaded (`StatsWorker`)**: de gegevensverzameling wordt uitgevoerd via een speciale thread om te voorkomen dat videoframes wegvallen.
+* **Pin wisselen**: Klik op **Openhouden** (pinpictogram) om het paneel uitgevouwen te vergrendelen.
 
 ---
 
 ## 7. Archiefspeler afspelen
 
-Beschikbaar door op het klok-/afspeelpictogram naast een specifieke camera of recorder te klikken. Het maakt het gelijktijdig bekijken van gearchiveerde opnames van meerdere Hikvision-camera's mogelijk, in fulltime synchronisatie.
+Open via het afspeel-/archiefpictogram op elke camera of recorder om gesynchroniseerde Hikvision-opnamen via meerdere kanalen te bekijken.
 
 ### Tijdlijn en bediening:
-* **Snelle start (15 minuten terug)**: bij het openen van het archief vanuit de liveweergave start de speler automatisch vanaf een moment dat **precies 15 minuten vóór de huidige systeemtijd** valt (in plaats van te beginnen om middernacht). Hierdoor kunt u onmiddellijk een gebeurtenis bekijken die zojuist heeft plaatsgevonden.
-* **Navigatie**: de tijdlijn kan naar links en rechts worden gescrolld door deze met de linkermuisknop te slepen.
-* **Zoom (schalen)**: u kunt de schaal van de tijdlijn soepel wijzigen met het muiswiel (of de zoomknoppen) – van weergave van de hele dag tot een nauwkeurige weergave van 10 minuten.
-* **Snelle zoomsnelkoppelingen**: de onderste bedieningsbalk bevat speciale ronde pictogramknoppen om de tijdlijnweergave onmiddellijk te schalen:
-  * **pictogram '1 uur'**: zoomt in op de tijdlijn voor gedetailleerde inspectie over een periode van 1 uur.
-  * **pictogram '8 uur'**: zoomt in op de tijdlijn om een ​​periode van 8 uur weer te geven.
-  * **pictogram '24 uur'**: reset de zoom zodat de volledige dag van 24 uur op één scherm wordt weergegeven.
-  * **Centreerpictogram (doel)**: centreert de tijdlijn onmiddellijk zodat de rode afspeelindicator zich precies in het midden van het scherm bevindt (ter vervanging van de oude tekstknop).
-* **Datumnavigatie (kalender en dagen)**: met de bedieningselementen naast de weergegeven datum kunt u snel springen:
-  * Knoppen **„<” (Vorige dag)** en **„>” (Volgende dag)**: Hiermee kunt u direct 24 uur terug of vooruit springen zonder het kalenderdialoogvenster te openen.
-  * **Kalenderpictogram**: Opent de kalenderpop-up om een ​​specifieke datum te selecteren.
-  * **Vernieuwingspictogram**: Forceert een nieuwe zoekactie naar opnamen. Als u erop klikt, wordt de lokale cache van opnamebeschikbaarheidssegmenten voor alle actieve kanalen leeggemaakt en worden nieuwe zoekopdrachten naar de NVR verzonden, wat zeer handig is om bestanden te laden die zojuist zijn opgenomen (ter vervanging van de oude tekstknop).
-  * **Pictogram Vandaag (datum/nummer van vandaag)**: springt onmiddellijk terug naar de huidige dag (ter vervanging van de oude tekstknop).
-* **Snelkoppelingen voor afspeelsnelheid**:
-  * **pictogrammen '1x', '2x' en '4x'**: verander onmiddellijk de vermenigvuldiger van de afspeelsnelheid.
-* **VCR-springknoppen**:
-  * **pictogrammen '15', '45' en '60' met ronde pijlen**: hiermee kunt u snel het opgegeven aantal seconden achteruit of vooruit springen.
-* **Beschikbaarheidsbalken voor opnames**: gekleurde balken die de gevonden videosegmenten op de schijf van de recorder vertegenwoordigen, worden onder de tijdlijn weergegeven. Een cachingsysteem voorkomt dat ze flikkeren tijdens het slepen.
-* **Automatisch volgen (indicatortracking)**: de afspeelindicator (verticale rode lijn) wordt voortdurend gecontroleerd. Als de indicator buiten het zichtbare bereik van de tijdlijn komt, scrollt de weergave automatisch om deze te centreren. Deze optie wordt op intelligente wijze vergrendeld tijdens het handmatig slepen van indicatoren door de gebruiker.
+* **Configureerbare terugspoel-offset**: bij het openen van archiefweergave vanuit Live View springt u terug met de offset die is geconfigureerd in *Instellingen → Afspelen* (`playbackOffsetSeconds`).
+* **Configureerbare standaard tijdlijnduur**: stel de standaard zichtbare tijdlijnduur in (`playbackTimelineHours`) in *Instellingen → Afspelen*.
+* **Grote rasters in archief pauzeren**: schakel `pauseLargeGridsOnArchive` in (met een cameradrempel) om zware live rasters te pauzeren terwijl u archiefbeelden bekijkt.
+* **Navigatie en zoom**: Sleep de tijdlijn naar links/rechts met de muis en zoom soepel in met het scrollwiel.
+* **Snelle zoomsnelkoppelingen**: ronde knoppen **1h**, **8h** en **24h** plus het pictogram **Midden (draadkruis)**.
+* **Datumnavigatie**: **<** (previous day), **>** (volgende dag), **Kalender**, **Vernieuwen** (wist cache en nieuwe zoekopdrachten) en **Vandaag**.
+* **Snelheids- en videorecordsprongen**: **1x**, **2x**, **4x** afspeelsnelheden en **15**, **45**, **60** seconden springknoppen.
+* **Beschikbaarheidsbalken en automatisch volgen**: Gekleurde balken tonen opgenomen segmenten op schijf. De rode afspeelkop wordt continu gevolgd en wordt automatisch gecentreerd wanneer de weergave wordt verlaten (gepauzeerd tijdens handmatig slepen).
 
-### Camerazijpaneel in afspeelvenster
-Een verticale zijlijst aan de rechterrand van de speler vermeldt alle geconfigureerde NVR's en hun camerakanalen:
-* **Kanalen toevoegen en herschikken (slepen en neerzetten en klikken)**: klik op een kanaal (of de **"+"**-knop) in de zijbalk om het toe te voegen aan het actieve slot, of sleep een camera rechtstreeks naar een spelersslot (inclusief lege slots) zonder de reeds spelende camera's te onderbreken of opnieuw te laden. Je kunt spelersposities ook rechtstreeks tussen elkaar slepen op het archiefraster om van positie te wisselen; Als u nogmaals op een actieve camera in de zijbalk klikt, wordt deze uit het raster verwijderd.
-* **Kanaalcontextmenu**: als u met de rechtermuisknop op een actieve videoslot in het afspeelraster klikt, wordt een menu geopend waarin u:
-  * Schakel tussen videokwaliteit (hoofdstream / substream).
-  * Sluit/verwijder de actieve speler uit de archiefweergave.
+### Camerazijbalk archiveren
+Geeft een overzicht van alle actieve (niet-uitgeschakelde) kanalen op geconfigureerde recorders:
+* **Toevoegen en wisselen (slepen en neerzetten of klikken)**: klik op een kanaal (of de **+**-knop ervan) of sleep het naar een spelersslot zonder actieve spelers te onderbreken. Sleep spelers tussen slots om ze te wisselen.
+* **Contextmenu**: Klik met de rechtermuisknop op een slot om de hoofd-/substream te wisselen of de speler te sluiten.
 
 ---
 
 ## 8. Opnames downloaden (Downloader)
 
-Vanuit het venster Afspeelarchief kunt u geselecteerde segmenten van opnamen rechtstreeks naar de schijf van uw computer downloaden als MP4-bestanden:
-1. Klik op het downloadpictogram (pijl omlaag) naast de geselecteerde camera.
-2. Selecteer het tijdsbereik (begin en einde van de opname).
-3. Selecteer de opslaglocatie voor het doelbestand.
+Exporteer geselecteerde opnamebereiken rechtstreeks naar MP4 vanuit het venster Afspeelarchief:
+1. Klik op het downloadpictogram (pijl omlaag) voor de camera.
+2. Selecteer het begin- en eindtijdbereik.
+3. Kies het bestemmingspad.
 4. Klik op **Downloaden**.
 
 ### Geavanceerde downloadfuncties:
-* **Sequentieel segment downloaden (delen van 1 GB)**: het programma splitst uw tijdsbereikquery automatisch op in fysieke bestandssegmenten (elk ongeveer 1 GB op de NVR-schijf) en downloadt en converteert deze één voor één (met behulp van tijdelijke `.pspart`-bestanden die rechtstreeks worden geconverteerd naar het `.mp4`-formaat). Dit zorgt voor zeer stabiele downloads van lange duur zonder geheugenoverloop of vastlopen van FFmpeg-conversie.
-* **Algemene voortgangsvisualisatie**: de voortgangsbalk (heldere blauwgroen kleur) geeft de algehele downloadvoortgang voor de camera in alle segmenten weer. De statustekst op de voortgangsbalk toont het huidige onderdeel en de percentages, bijvoorbeeld `Downloading part 1 of 3... 45% (Overall: 15%)`, met een contourstijl om de leesbaarheid op elke achtergrond te garanderen.
-* **IP-opschoning van bestandsnamen**: videobestandsnamen (en live/archief-snapshots) worden automatisch ontdaan van de NVR/DVR-IP-adressen om ze schoon en leesbaar voor mensen te houden (bijvoorbeeld `4_Wejscie_glowne_2026-06-15.mp4` in plaats van `<RECORDER_IP>_4_Wejscie...`).
+* **Sequentieel segment downloaden (delen van 1 GB)**: Splitst automatisch grote bereiken in segmenten van ~1 GB en downloadt/remuxeert deze opeenvolgend via tijdelijke `.pspart`-bestanden in `.mp4`.
+* **On-the-fly decryptie (Stream Encryption BETA)**: Recorders met een geconfigureerde `streamKey` decoderen automatisch en voeren afspeelbare `.mp4` bestanden uit.
+* **Aangepaste tijdelijke downloadmap (`Default` / `Custom`)**: Kies een speciale map voor tijdelijke `.pspart`-bestanden in *Instellingen → Opslaan* — ideaal voor USB-drives, NAS-shares of in de cloud gesynchroniseerde mappen.
+* **Algemene voortgangsvisualisatie**: geeft zowel de voortgang van het huidige onderdeel als het algehele percentage voor alle segmenten weer.
+* **Filename IP Cleaning**: Verwijdert automatisch de IP-adressen van de recorder van video- en snapshotbestandsnamen (bijv. `4_Main_Entrance_2026-06-15.mp4`).
 
 ---
 
 ## 9. Geavanceerde instellingen en aanpassingen in het optievenster
 
-Het opties- en configuratievenster (`SideBar`) bestaat uit zes speciale tabbladen:
+De zijbalk Opties is georganiseerd in duidelijke hoofdtabbladen en subtabbladen (*Viewport Details* en *Layout & Grid Tools* openen contextueel via rechtsklikken of via het hamburgermenu):
 
-### 1. Viewport-details (monitorpictogram)
-Toont geavanceerde parameters van de momenteel geselecteerde rastertegel. Hiermee kunt u:
-* Typ een aangepaste **primaire stream-URL** (RTSP/ONVIF) en een **secundaire back-up-URL** voor handmatige configuraties.
-* Schakel het dempen/dempen van het audiokanaal van de geselecteerde camerafeed in of uit.
-* Voer geavanceerde decoderoverschrijvingen in het tekstvak **FFmpeg Opties overschrijven** in.
-> [!TIP]
-> Voor de snelste streamverbinding en maximale stabiliteit via RTSP zijn de aanbevolen parameters:
-> ```ini
-> -analyseduur 0 -probesize 500000 -fflags nobuffer -flags low_delay -rtsp_transport tcp
-> ```
+### 1. Recorders (serverpictogram)
+Volledige Hikvision NVR/DVR-verbindingsmanager inclusief SDK/HTTP/RTSP-poorten, Stream Key, PTZ-schakelaar, lay-outherstel en camerabeheer met inactieve kanaalwisseling (zie sectie 3).
 
-### 2. Lay-out- en rasterhulpmiddelen (schuifregelaarspictogram)
-Geavanceerde aanpassingsopties voor het schermraster:
-* Snel schakelen naar de modus Volledig scherm.
-* **Asymmetrische cellen samenvoegen (gemarkeerde cellen samenvoegen)**: een zeer geavanceerde lay-outeditor. Houd **Ctrl** of **Shift** ingedrukt en klik om meerdere aangrenzende tegels op het raster te selecteren, of gebruik uw toetsenbord door **Shift** ingedrukt te houden en te navigeren met de **pijltoetsen**. Klik vervolgens op 'Gemarkeerde cellen samenvoegen' om ze samen te voegen tot één groter venster. Hierdoor kunt u volledig aangepaste asymmetrische rasterontwerpen maken (bijvoorbeeld één enorm camerapaneel met kleinere feeds eromheen).
+### 2. Voorinstellingen / weergaven (sterpictogram)
+Maak opgeslagen rasterlay-outs, herschik ze via **slepen en neerzetten**, schakel de zichtbaarheid van de bovenste balk in, kies een **badgekleur** en overschrijf **Videodecodering (`Default` / `GPU` / `CPU`)** per lay-out.
 
-### 3. Recorders (serverpictogram)
-Volledige configuratiemanager voor verbindingen met Hikvision NVR/DVR-apparaten (in detail beschreven in hoofdstuk 3).
+#### 2a. Lay-outgroepen (onder Voorinstellingen)
+Editor met twee kolommen en live voorbeeld in de bovenste balk: inklapbare ingekaderde groepen, **Standaard samengevouwen** / standaardinstellingen voor vastzetten, **Regeleinde** (`↵`) scheidingstekens, *Verborgen / Alleen groep / Op balk* schakelt, en volgorde slepen en neerzetten (zie sectie 5).
 
-### 4. Voorinstellingen (sterpictogram)
-Manager voor uw opgeslagen rasterindelingen en cameratoewijzingen. Maakt het mogelijk om lege rastersjablonen te maken, de volgorde ervan te wijzigen, de zichtbaarheid in de bovenste balk te wijzigen (via de schakelaar "Zichtbaar") of ze in het huidige venster te activeren.
+### 3. Instellingen (tandwielpictogram)
+* **Algemeen**:
+  * **Sta het uitvoeren van meerdere applicatie-instanties toe** (standaard met één exemplaar).
+  * **Extra vensterlimiet** (`0–3`).
+  * **Onthoud vensterposities, monitoren en geopende vensters na opnieuw opstarten** (`rememberWindowPlacement`).
+  * **Onthoud de geladen weergave in hulpvensters na opnieuw opstarten** (`rememberAuxiliaryLayouts`).
+  * **Vensterposities opnieuw instellen op standaard** — verplaatst het hoofdvenster en alle geopende hulpvensters terug naar de primaire monitor zonder livestreams te onderbreken.
+  * **Genereer volledige diagnostische logbestanden** (`kvision_diagnostic.log`) — ook live schakelbaar zonder opnieuw opstarten vanaf de WebUI.
+  * **Automatisch controleren op updates** (elke 12 uur), **Pulserende updategloed dempen** en **Aangepast updatekanaal** (`updateChannel`).
+* **Camerastation**:
+  * **Voorkom dat de computer in slaap valt terwijl KVision open is** (standaard ingeschakeld).
+  * **Voorkom leeglopen van het scherm en screensaver terwijl KVision open is** (standaard ingeschakeld; onder Linux worden D-Bus-remmers automatisch opnieuw opgehaald als desktopservices te laat starten of opnieuw opstarten).
+  * **Start KVision op volledig scherm wanneer ik inlog** (Linux XDG automatisch starten buiten Flatpak; Windows `HKCU\...\Run` registersleutel; standaard uitgeschakeld).
+* **Audio**:
+  * **Audio volledig uitschakelen**.
+  * **Het maximaliseren van de camera naar volledig scherm heft het dempen niet op**.
+* **NVR-statusbewaking (`NvrMonitoring`)**:
+  * Individuele schakelaars voor offline/inlogfouten, CPU-overbelasting (>85%), hardwarefouten van de recorder, HDD-fouten, niet-geformatteerde schijven en volledige schijven zonder lusoverschrijving.
+* **Afspelen**:
+  * Standaard terugspoel-offset (`playbackOffsetSeconds`), standaard tijdlijnbereik (`playbackTimelineHours`) en **Pauzeer liveweergave op grote rasters wanneer archief geopend is** (`pauseLargeGridsOnArchive` + drempel).
+* **Opslaan**:
+  * Standaardpad voor snapshots, standaardopnamepad en **Tijdelijke downloadmap (`Default` / `Custom`)** voor `.pspart`-bestanden.
+* **Systeemmediaconfiguratie (FFmpeg)**:
+  * Algemene standaard FFmpeg-opties voor nieuwe camera's (aanbevolen: `-analyzeduration 100000 -probesize 500000 -fflags nobuffer -flags low_delay`) en de knop **Alle camera's bijwerken**.
+  * > [!TIP]
+  * > Wijzig bij oudere configuraties `-analyzeduration 0` in `-analyzeduration 100000` (0,1s), zodat camera's zonder audiotracks niet blijven hangen vanwege de time-out van 5 seconden van FFmpeg.
+  * `-fflags nobuffer` verlaagt de latentie, maar kan haperen bij onstabiele verbindingen; `-flags low_delay` versnelt het renderen, maar kan B-framestreams bij snelle beweging uitsmeren.
+  * Vink **"Algemene FFmpeg-instellingen negeren"** aan in een afzonderlijk dialoogvenster Viewport-instellingen om die tegel uit te sluiten van bulkupdates.
+* **Taal**: Systeemstandaard plus **22 extra talen** (totaal 23 landinstellingen).
 
-### 4a. Lay-outgroepen (groepspictogram)
-Speciale werkruimte onder **Voorinstellingen** voor het groeperen van aangepaste lay-outs, NVR-weergaven en NVR-rasters in inklapbare dockboxen met frame op de bovenste balk, het opnieuw ordenen van voorinstellingen en groepen via slepen en neerzetten, het configureren van **Standaard samengevouwen** / standaardinstellingen voor vastzetten, het invoegen van **Lijneinde**-scheidingstekens (`↵`) en het in- en uitschakelen van **Ook weergeven als niet-gegroepeerd** (stapsgewijs beschreven in sectie 5).
+#### 3a. Gebruikersinterface (onder Instellingen)
+* **Contextmenu-instellingen (9 schakelaars)**: Rechtsklikmenu inschakelen, Verwisselen van kijkvensters toestaan, Inschakelen *Camera verwijderen*, Inschakelen *Hernoemen*, Wijzigen van kijkvensterinstellingen toestaan, Schakel *Streamselectie* in, Sta wijzigen van de beeldvensterverhouding toe (*Video passend*), Schakel het samenvoegen en splitsen van kijkvensters in en Schakel *Camera toevoegen* in.
+* **Video Fit**: Algemene `Stretch` / `Fit` / `Fill` modus en **Reset viewports** knop.
+* **Viewport-overlays**: Kanaalstatus (linksboven), camera-info (linksonder), **decoderingsdetails in badge**, besturingspictogrammen alleen bij aanwijzen, alleen informatievelden bij aanwijzen, **tekengrootte van viewport-badge (`viewportBadgeFontSize`)** en **achtergrondtransparantie van actie- en volumebalk (`0%–100%`)**.
+* **Bovenbalk- en venstergedrag**: toon standaard de bovenste balk, **Hover triggerhoogte (px)**, **verberg vertraging (ms)**, **achtergrondtransparantie bovenbalk (`0%–100%`)**, verberg de muiscursor op volledig scherm en **schakel de zoomanimatie van de viewport uit**.
 
-### 5. Instellingen (tandwielpictogram)
-Maakt het mogelijk om algemene applicatie-instellingen aan te passen:
-* **Sta het uitvoeren van meerdere exemplaren toe**: Door dit vakje aan te vinken kunt u meerdere parallelle kopieën van het KVision-proces starten (standaard beperkt dit de uitvoering tot één enkel actief exemplaar).
-* **Instellingen voor automatisch samenvouwen**: past de timing van de glijdende animatie aan voor de bovenste balk en het statistiekenpaneel.
-* **Achtergrondtransparantie bovenbalk**: Past de achtergronddekking van de bovenste balk aan (`0%` = effen ondoorzichtig donker oppervlak, `100%` = volledig transparante achtergrond), live gesynchroniseerd tussen vensters.
-* **Sta het wisselen van kijkvensters toe**: Met het selectievakje *"Sta het wisselen van kijkvensterplaatsen toe"* kunt u de cameraposities op het raster direct herschikken (klik met de rechtermuisknop op de brontegel -> Kies 'Weergavevensters wisselen' -> klik met de linkermuisknop op de doeltegel).
-* **Rechtsklikrechten**: Schakelt over naar het vergrendelen/ontgrendelen van interactieve besturingselementen in het rechtermuisknop-contextmenu (Contextmenu inschakelen, Verwisselen van weergavepoorten toestaan, 'Camera verwijderen'-optie inschakelen, Wijzigen van weergavepoortinstellingen toestaan, Selectie van stream-hoofd-/subkwaliteit inschakelen).
-* **Automatisch dempen opheffen**: schakelt automatisch de audiostream van de actieve viewport uit wanneer de modus Volledig scherm wordt geopend.
-* **Cursor op volledig scherm verbergen**: het selectievakje *"Cursor op volledig scherm verbergen"* verbergt automatisch de muiscursor na een korte periode van inactiviteit tijdens weergave op volledig scherm om een ​​onbelemmerd zicht te garanderen.
-* **Taalselectie**: schakelt onmiddellijk over naar de vertaling van de interface (Systeemstandaard, Pools, Engels).
-* **UI-voorkeuren**: statuslabels van viewports of controlebadges verbergen/tonen (zoals het automatisch verbergen van de controle-overlays in de rechterbenedenhoek van tegels, tenzij u de muisaanwijzer erop plaatst).
-* **Standaard FFmpeg-opties en bulkupdate**: Maakt het configureren van algemene FFmpeg-opties mogelijk die worden toegepast op nieuwe viewports (aanbevolen: `-analyzeduration 100000 -probesize 500000 -fflags nobuffer -flags low_delay`).
-  * > **[AANBEVELING]** Als u migreert van een oudere versie van KVision (vóór v2.4.5), wordt het ten zeerste aanbevolen om `-analyzeduration 0` in `-analyzeduration 100000` te veranderen in de algemene instellingen en op "Alle camera's bijwerken" te klikken. Het instellen van `0` op streams zonder audiotrack veroorzaakt vertragingen bij het schakelen omdat FFmpeg blokkeert gedurende een hardgecodeerde time-out van 5 seconden tijdens het wachten op audiopakketten. Het instellen van een zeer lage waarde (bijvoorbeeld 100.000 microseconden = 0,1s) lost dit probleem volledig op, terwijl het onmiddellijk schakelen behouden blijft.
-  * **Knop Alle camera's bijwerken**: De knop *„Zaktualizuj wszystkie kamery”* past deze algemene opties toe op alle geconfigureerde viewports.
-  * **Lage latentievlaggen (`nobuffer`, `low_delay`)**:
-    * `-fflags nobuffer` schakelt de interne demuxer-pakketbuffering uit om streamingvertraging in de loop van de tijd te elimineren, maar kan haperingen veroorzaken als uw netwerkverbinding met de camera instabiel is.
-    * `-flags low_delay` vertelt de decoder om frames onmiddellijk uit te voeren, maar kan korte artefacten/smering veroorzaken in streams die B-frames gebruiken bij snelle bewegingen.
-  * **Selectievakje negeren**: u kunt specifieke viewports uitsluiten van algemene updates of dynamische standaardinstellingen door **"Nie uwzględniaj zmian w globalnych ustawieniach FFMpeg"** aan te vinken in het individuele dialoogvenster Viewport-instellingen. Handig voor het oplossen van problemen met stotterende camera's.
+#### 3b. Decodering en kwaliteit (onder Instellingen)
+Hardwareversnelling is **strikt opt-in** — KVision gebruikt standaard CPU-decodering:
+* **Videodecodering (GPU / CPU)**:
+  * Globale modus: `CPU` (standaard) of `Auto (GPU)`.
+  * Automatische layout cameradrempel (`maxGpuStreams`) en gedeelde gelijktijdige **GPU-slotlimiet (`1–64`, `maxGpuSlots`)** in alle vensters (live veranderingen worden soepel opnieuw in balans gebracht na 300 ms).
+  * **Volledige schermprioriteit** en automatische **VRAM/RAM-beveiliging** (NVML, Linux DRM sysfs, Windows DXGI) met een driver-stroomonderbreker van 30 seconden en `VRAM limit` statusindicator.
+  * **Sta GPU-decodering toe in hulpvensters** en **Toon decoderingsdetails in viewport-badge**.
+  * Overschrijvingen per lay-out (*Standaard / GPU / CPU*).
+* **Prestatieprofiel (zwakke hardware)** (onafhankelijk van CPU/GPU-decodering):
+  * **Normaal (volledig)**: oorspronkelijke resolutie, vloeiende schaling, onbeperkte FPS (standaard).
+  * **Eco (Smooth)**: configureerbare raster-FPS-limiet (`5 / 8 / 10 / 12 / 15`), B-frame overslaan, slim terugschalen van streams breder dan `960 px` naar `640 px` (waarbij reguliere substreams onaangeroerd blijven) en uitgeschakelde rasterafvlakking.
+  * **Ultra-Eco (Keyframes)**: Keyframes alleen op rasters met meer dan 4 camera's.
+  * Volledige native kwaliteit en FPS worden automatisch hersteld op volledig scherm, 1:1-modus en snel afspelen.
+* **Pauzeer videodecodering en -weergave wanneer het venster is geminimaliseerd**: pauzeer per venster in Windows, X11 en Wayland/KWin terwijl de RTSP-verbindingen actief blijven.
+* **Algemene camerastream**: schakel alle *Auto* camera's globaal tussen `Auto`, `Main stream` en `Sub-stream` (handmatig vastgezette camera's behouden hun keuze).
 
+#### 3c. Afstandsbediening — LAN WebUI (onder Instellingen)
+Ingebouwd webconfiguratiescherm voor het lokale netwerk (**standaard uitgeschakeld**):
+* **Protocol en beveiliging**: standaard ingesteld op **HTTPS (TLS 1.2+)** met een automatisch gegenereerd, zelfondertekend certificaat (of aangepast `.crt`/`.key`), HTTP Digest-authenticatie, configureerbare werkstationnaam en poort (standaard `8787`).
+* **WebUI-mogelijkheden**:
+  * Bediening per venster voor het hoofd- en elk hulpvenster (indelingsschakelaar, volledig scherm, hulpvensters openen/sluiten, **Identificeer monitoren**-overlay van 3 seconden, persistentieschakelaars voor plaatsing/weergave, vensterposities opnieuw instellen).
+  * **Live Grid Preview**: Ondersteunt maximaal `9×9` (81 camera's), on-demand snapshots met behoud van de beeldverhouding en `Video fit`, en een schakelaar **Badges verbergen**.
+  * Externe GPU/CPU, slotlimieten, prestatieprofiel, badge-lettergrootte, overlay en contextmenubediening.
+  * Realtime tweeregelige statistiekengrafieken (CPU/GPU/VRAM/RAM/netwerk).
+  * **NVR-status modaal** (foutdetails, mute per recorder, *Controleer nu*).
+  * **Backup Manager (`ConfigBackup`) & Export/Import**: Ontdekt `backups/` en `KVision.conf.bak`, maakt nieuwe back-ups (`0600`), ondersteunt lokaal herstel en import aan de hostzijde met een **verplichte veiligheidsback-up** en **dubbele bevestiging**. Downloads vereisen **HTTPS** en bieden **geen wachtwoorden** (redactie van WebUI-wachtwoorden/-hashes, NVR-wachtwoorden, `streamKey` en RTSP-URL-referenties) of **volledig** (na een beveiligingswaarschuwing).
+  * Live **Diagnostische logboekregistratie** en logdownload, alleen-lezen **Auditlogviewer**, updatecontrole en opnieuw opstarten op afstand.
+* **IP-toegangsbeheer (alleen desktop/CLI, standaard weigeren)**: staat standaard particuliere LAN-netwerken (RFC 1918) en localhost toe. Ondersteunt individuele IP's, CIDR-subnetten en IPv4-bereiken (blokkeerlijst heeft altijd voorrang op de toelatingslijst), een live IP-tester, openbare/wildcard-waarschuwingen en onlangs geblokkeerde IP's met één klik *+ Toestaan*.
+* **30 dagen auditlogboek (`remote_audit.jsonl`)**: Aanhoudend logboek van logins, lockouts, geblokkeerde IP's, servergebeurtenissen en WebUI-acties, alleen voor de eigenaar, met categoriefiltering (*Alles / Logins / Acties / Geblokkeerd*) en zoeken. Retentie (standaard `30` dagen, bereik `1–3650`) kan opzettelijk alleen worden bewerkt via `KVision.conf` of CLI.
 
-### 6. Changelog (klok/documentpictogram)
-Presenteert een interactieve tijdlijn die de volledige releasegeschiedenis, updates, bugfixes en functietoevoegingen van KVision toont, zodat u direct toegang heeft tot de details van programma-updates.
+### 4. Importeren / exporteren (back-uppictogram)
+Breng volledige configuraties (`KVision.conf` / `KVision.ini`) over tussen Linux en Windows met automatische padopschoning, opschoning van incompatibele map-/TLS-certificaatpaden, een veiligheidsback-up vóór import en actieve configuratiebestandspadinformatie.
+
+### 5. Changelog (document-/klokpictogram)
+Interactieve releasegeschiedenis van KVision-versies, nieuwe functies en bugfixes.
+
+### 6. Over (infopictogram)
+Versie-informatie, auteurscredits, originele `cctv-viewer`-credits, GitHub/support-links en links naar nuttige repository-scripts onder `tools/`.
 
 ---
 
 ## 10. Sneltoetsen en muisbediening
 
 ### Sneltoetsen:
-| Toets / sneltoets | Actie |
+| Toets / snelkoppeling | Actie |
 |---|---|
 | **F** / **F11** | Schakel de modus Volledig scherm in. |
-| **M** | Audio dempen/opheffen (werkt voor de actieve camera met audio). |
+| **M** | Audio dempen/hervatten (actieve camera met audio). |
 | **Ruimte** | Afspelen/pauzeren in het venster Afspeelarchief. |
-| **Alt + 1** tot **Alt + 9** | Snel schakelen naar een preset/lay-out op indexen 1 t/m 9. |
-| **Alt + pijl-links** | Snel schakelen naar de vorige preset/lay-out in de collectie. |
-| **Alt + pijl-rechts** | Snel schakelen naar de volgende preset/lay-out in de collectie. |
-| **Pijltoetsen (omhoog/omlaag/links/rechts)** | Navigeer en verplaats de actieve focus/selectie tussen camerazichtvensters. |
-| **Shift + pijltjestoetsen** | Selecteer meerdere aangrenzende cameravensters tegelijk (gebruikt voor het samenvoegen van cellen, enz.). |
-| **Ctrl + N** | Open een nieuw, onafhankelijk hulpvenster. |
-| **+** / **-** | Inzoomen / Uitzoomen (PTZ-compatibele Hikvision-camera's). |
-| **Pijltjestoetsen** (volledig scherm / 1x1-indeling) | Pan/tilt PTZ-compatibele Hikvision-camera's terwijl deze worden vastgehouden; loslaten om te stoppen. |
-| **Shift** (selectiekader slepen) | Forceer selectiekader om een ​​beeldverhouding van 16:9 vast te leggen tijdens interactief zoomen. |
-| **Esc** | Verlaat de modus Volledig scherm / annuleer actieve viewport-selectie. |
+| **Alt + 1** tot **Alt + 9** | Schakel over naar preset/lay-outindex 1 tot en met 9. |
+| **Alt + Pijl-links** | Schakel over naar de vorige preset/lay-out. |
+| **Alt + Pijl-rechts** | Ga naar de volgende preset/lay-out. |
+| **Pijltoetsen (omhoog/omlaag/links/rechts)** | Navigeer door actieve selectie tussen camerazichtvensters. |
+| **Shift + pijltjestoetsen** | Selecteer meerdere aangrenzende vensters (bijvoorbeeld voor het samenvoegen van cellen). |
+| **Ctrl + F** / **Ctrl + S** | Camera zoeken openen/wisselen. |
+| **Ctrl + N** | Open een nieuw hulpvenster. |
+| **Ctrl + Q** | Sluit KVision af (met bevestigingsvraag). |
+| **F2** | Bewerk de aangepaste rasterindeling in *Layout- en rasterhulpmiddelen*. |
+| **+** / **-** | Optische zoom in/uit (PTZ-compatibele Hikvision-camera's). |
+| **Pijltoetsen** (volledig scherm / 1x1 / PTZ-pad open) | Pan/tilt PTZ-compatibele Hikvision-camera's terwijl deze worden vastgehouden; loslaten om te stoppen. |
+| **Shift** (selectiekader slepen) | Vergrendel de beeldverhouding van 16:9 tijdens interactieve zoom. |
+| **Esc** | Verlaat het volledige scherm / sluit actieve dialogen, sluit het PTZ-pad, *Opties/Instellingen*, *Recordercamera's* of *Lay-out- en rasterhulpmiddelen*. |
 
 ### Muisinteractie:
 * **Linkermuisknop**:
-  * **Dubbelklikken** op een cameravenster in het raster maximaliseert het tot volledig scherm. Nog een keer dubbelklikken herstelt de rasterweergave.
-  * Sleep de tijdlijn in het afspeelvenster om te navigeren.
-* **Middelmuisknop (klik en sleep met het scrollwiel)**:
-  * Sleep om de digitaal ingezoomde/vergrote afbeelding te pannen en verplaatsen rond het gezichtsveld van de viewport (werkt in Live, Archief en Minispeler).
-* **Rechtermuisknop (contextmenu)**:
-  * Opent een menu met snelle instellingen voor de geselecteerde viewport (maakt het mogelijk de camera uit het raster te verwijderen, te wisselen tussen hoofd-/substreams of toegang te krijgen tot individuele weergaveparameters).
+  * **Dubbelklik** op een camerategel om deze te maximaliseren tot volledig scherm; dubbelklik nogmaals om het raster te herstellen.
+  * Versleep de tijdlijn in het afspeelarchief voor soepele navigatie.
+* **Middelmuisknop (wielklikken en slepen)**:
+  * Digitaal ingezoomde video verschuiven (Live, Archief en Minispeler).
+* **Rechtsmuisknop (Contextmenu)**:
+  * Opent snelle acties voor de tegel waarop is geklikt (verwijderen, hernoemen, camera toevoegen, hoofd-/substreamselectie, beeldverhouding, samenvoegen/splitsen, viewport-instellingen).
 * **Muisscrollwiel**:
-  * Past de schaal (zoom) van de tijdlijn in de afspeelarchiefspeler aan.
+  * Zoom in op de tijdlijn in het afspeelarchief.
 
 ---
 
 ## 11. Momentopnamen maken en padconfiguratie
 
-Met de applicatie kunt u snel snapshots van hoge kwaliteit maken vanuit elke cameraviewport, zowel in de Live View- als de Playback Archive-modus.
+Maak snapshots van hoge kwaliteit vanuit elke viewport in Live View of Playback Archive.
 
 ### Momentopnamen maken:
-1. In de rechterbenedenhoek van elke viewport is een overlayknop voor het camerapictogram beschikbaar (gedetailleerd in Hoofdstuk 4).
-2. Als u op het camerapictogram klikt, wordt het frame vastgelegd en opgeslagen als een JPEG-afbeelding (kwaliteit 98 - vrijwel verliesvrij).
-3. Een succesvolle opname wordt bevestigd doordat het camerapictogram precies 1 seconde oranje knippert (`#ff7a00`).
-4. **Volledige resolutie**: in de Playback Archive-modus worden momentopnamen opgeslagen met de volledige oorspronkelijke bronresolutie van de stream, rechtstreeks vanuit de framebuffer van de decoder, ongeacht de actieve viewport-grootte op het scherm of de schermschaal.
+1. Klik op de overlay van het camerapictogram in de rechterbenedenhoek van een weergavevenster.
+2. Het frame wordt opgeslagen als JPEG (kwaliteit 98 – vrijwel verliesvrij).
+3. Het camerapictogram knippert gedurende 1 seconde oranje (`#ff7a00`) ter bevestiging.
+4. **Volledige resolutie**: archiefmomentopnamen worden vastgelegd met de volledige native decoderresolutie van de stream, ongeacht de tegelgrootte of schermschaal.
 
 ### Padconfiguraties opslaan:
-1. Ga naar het tabblad **Instellingen** (tandwielpictogram in het optievenster).
-2. In het gedeelte **Opslaan** ("Zapis") kunt u de standaardpaden configureren:
-   * **Standaardpad voor momentopnamen**: map waarin momentopnamen worden opgeslagen (standaard is dit `~/Obrazy/CCTV`).
-   * **Standaard opnamepad**: map waarin gedownloade MP4-video's worden opgeslagen (standaard `~/Wideo/CCTV`).
-3. Als u op de browserknop `...` klikt, wordt de eigen mappenkiezer van uw besturingssysteem geopend (Breeze in KDE).
-4. **Gedrag van browserknoppen**: de mapkiezer wordt precies geopend op het pad dat in het tekstveld is getypt (als dit bestaat). Als het veld leeg of ongeldig is, of verwijst naar een map waartoe u geen toegang heeft, valt het dialoogvenster terug en wordt het geopend in uw thuismap (`~/`).
+1. Ga naar **Instellingen** (tandwielpictogram).
+2. Configureer onder **Opslaan**:
+   * **Standaardpad voor snapshots**: map voor snapshots (standaard de map OS Pictures, bijvoorbeeld `Pictures/CCTV`).
+   * **Standaard opnamepad**: map voor gedownloade MP4-clips (standaard de map OS Videos, bijvoorbeeld `Videos/CCTV`).
+   * **Tijdelijke downloadmap (`Default` / `Custom`)**: map voor tijdelijke `.pspart`-bestanden die zijn gemaakt tijdens MP4-exports.
+3. Als u op `...` klikt, wordt de systeemeigen mapkiezer van het besturingssysteem geopend.
+4. **Browserknopgedrag**: wordt geopend op het geconfigureerde pad als dit bestaat; anders valt u terug naar uw thuismap.
 
 ### Instellingen gebruikersinterface (UI):
-1. Ga naar het tabblad **Instellingen** (tandwielpictogram in het optievenster) of open het venster **Opties** ("Opcje").
-2. In het gedeelte **Gebruikersinterface-instellingen** kunt u de zichtbaarheid van elementen op de camerakafelki/viewports aanpassen:
-   * **Kanaalstatus weergeven in de linkerbovenhoek van de viewport** (standaard ingeschakeld) — Geeft informatie over het laden, afspelen en verbindingsstatus van de stream weer.
-   * **Toon camera-informatie in de linkerbenedenhoek van de viewport** (standaard ingeschakeld) — Toont de cameranaam die is opgehaald uit de Hikvision-recorder.
-   * **Besturingspictogrammen alleen in de rechterbenedenhoek van het kijkvenster weergeven als u erover zweeft** (standaard ingeschakeld) — Verbergt automatisch het bedieningsknoppenpaneel (momentopname, archief, 1:1 pixel-naar-pixel, regiozoom) wanneer de muiscursor zich buiten dat specifieke cameravenster bevindt. De pictogrammen verschijnen onmiddellijk zodra u uw muis over de viewport beweegt (geen klik vereist) en verdwijnen wanneer u deze verlaat, waardoor de zichtbaarheid van uw camerastreams wordt gemaximaliseerd.
-   * **Alleen informatievelden weergeven als u erover zweeft** (standaard uitgeschakeld) — Analoge optie die de status linksboven en de naam linksonder in de weergavevensters verbergt, waardoor een volledig schone camerastream wordt weergegeven, tenzij de cursor over die specifieke camerategel wordt bewogen.
+1. Ga naar **Instellingen → Gebruikersinterface**.
+2. Pas tegeloverlays en leesbaarheid aan:
+   * **Toon kanaalstatus in de linkerbovenhoek** (standaard ingeschakeld).
+   * **Toon camera-informatie in de linkerbenedenhoek** (standaard ingeschakeld).
+   * **Toon decoderingsdetails in viewport-badge** (standaard uitgeschakeld) — toont GPU/CPU-stuurprogramma en geschatte VRAM.
+   * **Besturingspictogrammen alleen weergeven als u zweeft** (standaard ingeschakeld).
+   * **Infovelden alleen weergeven als u erover zweeft** (standaard uitgeschakeld).
+   * **Lettergrootte van Viewport-badge** en **Actie- en volumebalkachtergrondtransparantie** (`0%–100%`).
+
+---
+
+## 12. Headless CLI-afstandsbediening en versie-inspectie (SSH / console)
+
+KVision bevat een headless consolemodus die **zonder een desktopweergaveserver (`DISPLAY` / Wayland)** draait, waardoor het ideaal is voor het beheren van een camerawerkstation via SSH. Het communiceert met de actieve desktopinstantie via een door de gebruiker gedefinieerde lokale IPC-socket (`kvision-ctl-<hash>`) - op Linux is `libPlayCtrl.so` lui geladen, dus stdout- en `--json`-uitvoer bevatten geen `XOpenDisplay`-ruis.
+
+### Basiscommando's
+```bash
+# Check binary version and the running KVision instance version (PID, uptime)
+kvision version
+kvision version --running          # prints only the running version (exit 1 if stopped)
+kvision version --running --json
+
+# Show running instance status, station name, config file, and active WebUI URLs
+kvision status
+kvision status --json
+
+# Inspect WebUI Remote Control status (live or saved KVision.conf if stopped)
+kvision remote status
+kvision remote status --json
+
+# Interactive setup wizard in the terminal (hidden password prompt)
+kvision remote setup
+
+# Enable and configure WebUI in one command (recommended: --password-stdin)
+printf 'StrongPass123\n' | kvision remote enable --user admin --port 8787 --https --station-name "Gate" --password-stdin
+
+# Update IP access rules or regenerate the self-signed TLS certificate on the fly
+kvision remote config --allow-private true --allow-ip "10.0.0.0/24" --block-ip "192.168.1.99"
+kvision remote config --regen-cert
+
+# Disable WebUI immediately (version/status/remote CLI remains available)
+kvision remote disable
+```
+
+### Algemene opties
+
+* `-c, --config <path>` — target een aangepast `KVision.conf`/`KVision.ini`-bestand.
+* `--demo` — richt zich op een geïsoleerde `--demo`-modusinstantie.
+* `--json` — voert machineleesbare JSON uit (werkt netjes met `jq`).
+* `--require-running` — sluit af met een fout als er geen overeenkomende KVision-instantie actief is.
+* `-u, --user <name>` — HTTP Digest-gebruikersnaam.
+* `--password-prompt` / `--password-stdin` — voer het wachtwoord veilig in zonder het in de shell-geschiedenis of `ps` achter te laten (min. 8 tekens).
+* `-p, --port <1024-65535>` — WebUI-luisterpoort (standaard `8787`).
+* `--https` / `--http` — serveren via TLS 1.2+ (standaard) of gewone HTTP.
+* `--cert <path>` / `--key <path>` / `--regen-cert` — gebruik aangepaste PEM-certificaat/sleutelbestanden of genereer het automatisch zelfondertekende certificaat opnieuw.
+* `--station-name <name>` — aangepaste werkstationnaam weergegeven in de WebUI-header.
+* `--allow-private <true|false>` / `--allow-loopback <true|false>` — schakel RFC 1918 LAN en localhost-toegang in.
+* `--allow-ip <rules>` / `--block-ip <rules>` — Toelatingslijst en blokkeerlijst voor IP/CIDR/IPv4-bereik (de blokkeerlijst heeft altijd voorrang op de toelatingslijst).
+* `--audit-retention <days>` — Bewaartermijn auditlogboek (`1–3650` dagen).
+
+### Offline terugval- en beveiligingsopmerkingen
+
+* **Als KVision niet actief is**, valideert `kvision remote enable|config|disable` alle invoer en slaat deze offline op in `KVision.conf` (inclusief de Digest `passwordHash`), zodat ze automatisch van toepassing zijn bij de volgende keer opstarten. Geef `--require-running` door in automatiseringsscripts om een ​​live exemplaar te vereisen.
+* **Als KVision actief is**, zijn updates onmiddellijk van toepassing en worden ze live gesynchroniseerd met *Instellingen → Afstandsbediening* als het venster Instellingen geopend is.
+* **Gebruikerseigendom**: De lokale IPC-socket is beperkt tot dezelfde OS-gebruiker die KVision op het bureaublad draait. Als u verbinding maakt via SSH als `root`, voert u `sudo -u <desktop-user> kvision remote ...` uit.
+* Werkt op dezelfde manier met verpakte binaire bestanden en `.AppImage`-bestanden (gebruik het volledige pad naar `.AppImage` als dit niet in `$PATH` staat).

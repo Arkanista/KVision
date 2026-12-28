@@ -3,10 +3,10 @@
 <a href="https://buymeacoffee.com/arkanis" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="42" style="height: 42px !important; width: auto !important;"></a>
 
 > [!TIP]
-> **Projeyi Destekleyin:** KVision'ı faydalı buluyor ve yazılımı beğeniyorsanız, [bana bir kahve ısmarlayarak](https://buymeacoffee.com/arkanis) gelişimini destekleyebilirsiniz! ☕
+> **KVision'ı destekleyin:** Bu yazılımı yararlı buluyorsanız ve kullanmaktan keyif alıyorsanız, [bana bir kahve satın alarak](https://buymeacoffee.com/arkanis) gelişimini destekleyebilirsiniz! ☕
 
-> [!NOT]
-> Bu kullanım kılavuzu Yapay Zeka (AI) yardımıyla otomatik olarak tercüme edilmiş ve formatlanmıştır.
+> [!NOTE]
+> Bu kullanım kılavuzu Yapay Zeka (AI) yardımıyla otomatik olarak çevrilmiş ve biçimlendirilmiştir.
 
 **KVision**, canlı video akışlarının (RTSP/ONVIF) eşzamanlı olarak görüntülenmesi ve Hikvision NVR/DVR kayıt cihazlarıyla (hem Canlı modda hem de Oynatma arşiv modunda) entegrasyon için tasarlanmış gelişmiş bir VMS (Video Yönetim Sistemi) sınıfı masaüstü uygulamasıdır.
 
@@ -18,122 +18,158 @@ Program kararlılık, sorunsuz çalışma (60 FPS) ve minimum sistem kaynağı t
 1. [Düğme Eylemlerinin Açıklaması](#1-description-of-button-actions)
 2. [Kurulum ve Başlatma](#2-installation-and-launching)
 3. [NVR/DVR Kayıt Cihazlarını Yönetme](#3-managing-nvrdvr-recorders)
-4. [Canlı Görüntü ve Görüntü Alanı Yer Paylaşımları](#4-live-view-and-viewport-overlays)
+4. [Canlı Görüntü ve Görüntü Alanı Katmanları](#4-live-view-and-viewport-overlays)
 5. [Ekran Düzenleri, Ön Ayarlar ve Araç Çubuğu](#5-screen-layouts-presets-and-toolbar)
 6. [Sistem İstatistikleri Paneli (Sistem İstatistikleri)](#6-system-statistics-panel-system-stats)
 7. [Oynatma Arşiv Oynatıcısı](#7-playback-archive-player)
-8. [Kayıtları İndirme (İndirici)](#8-downloading-recordings-downloader)
+8. [Kayıtlar İndiriliyor (İndirici)](#8-downloading-recordings-downloader)
 9. [Seçenekler Penceresinde Gelişmiş Ayarlar ve Özelleştirme](#9-advanced-settings-and-customization-in-options-window)
 10. [Klavye Kısayolları ve Fare Kontrolleri](#10-keyboard-shortcuts-and-mouse-controls)
 11. [Anlık Görüntü Alma ve Yol Yapılandırması](#11-taking-snapshots-and-path-configuration)
+12. [Başsız CLI Uzaktan Kumanda ve Sürüm Denetimi (SSH / Konsol)](#12-headless-cli-remote-control--version-inspection-ssh--console)
 
 ---
 
 ## 1. Düğme Eylemlerinin Açıklaması
 
-Bu bölümde uygulamada kullanılan tüm grafik simgelerin ve düğmelerin anlamları açıklanmaktadır.
+Bu bölümde uygulamada kullanılan tüm simge ve düğmelerin anlamları açıklanmaktadır.
 
 ### Üst Araç Çubuğu
-* {ICON:quit} **Pencereyi Kapat**: Onay ister ve etkin pencereyi veya uygulamayı kapatır.
-* {ICON:pin} **Sabitleme Çubuğu**: Üst çubuğu genişletilmiş durumda kilitler veya otomatik daraltmayı etkinleştirir.
-* {ICON:fullscreen} **Tam Ekran**: Etkin pencereyi tam ekran moduna geçirir.
-* {ICON:minimize} **Küçült**: Uygulama penceresini sistem görev çubuğuna küçültür.
-* {ICON:options} **Seçenekler**: Yapılandırma seçenekleri penceresini (ayarlar ve kaydediciler) açar veya kapatır.
-* {ICON:new_window} **Yeni Pencere**: Kamera akışları için yeni, bağımsız bir yardımcı pencere açar.
-* {ICON:archive} **Arşiv**: Oynatma kayıtları arşiv penceresini (zaman çizelgesi ve takvim) açar.
-* {ICON:instructions} **Talimatlar**: Bu kullanım kılavuzunu ve teknik yardım penceresini açar.
-* {ICON:stats} **İstatistikler**: Kayan sistem istatistik panelini (CPU, RAM, GPU, Net) değiştirir.
-* {ICON:lock} **Izgara Kilidi**: Etkin düzeninizi korumak için ızgara bölümü ayarlarını devre dışı bırakır.
-* {ICON:hamburger} **Diğer Seçenekler**: Gelişmiş bölme boyutları, oranları ve hücre birleştirme için kayan araç kutusunu açar.
+* {ICON:quit} **Pencereyi Kapat**: Onay ister ve uygulamadan temiz bir şekilde çıkar.
+* {ICON:pin} **Sabitleme Çubuğu**: Üst çubuğu genişletilmiş olarak kilitler veya işaretçi ayrıldığında otomatik olarak gizlenmesine olanak tanır.
+* {ICON:fullscreen} **Tam Ekran**: Etkin pencere için tam ekran moduna geçiş yapar.
+* {ICON:minimize} **Küçült**: Sistem görev çubuğu penceresini küçültür.
+* {ICON:options} **Seçenekler**: Kaydedicilerin, düzenlerin, ayarların ve araçların bulunduğu yan paneli açar veya kapatır.
+* {ICON:new_window} **Yeni Pencere**: Çoklu monitör kamera görüntülemesi için bağımsız bir yardımcı pencere açar.
+* {ICON:search} **Kamera Arama (`Ctrl+F` / `Ctrl+S`)**: Tüm kayıt cihazları ve düzenlerde ada veya IP'ye göre hızlı kamera aramasını açar.
+* {ICON:nvr_status} **NVR Sağlık Durumu**: Yeşil (Tamam) veya yanıp sönen kırmızı (hata) izleme göstergesi — `NvrStatusDialog`'ı açmak için tıklayın.
+* {ICON:archive} **Arşiv**: Oynatma Arşivi penceresini açar.
+* {ICON:instructions} **Manuel**: Bu kullanım kılavuzu penceresini açar.
+* {ICON:stats} **İstatistikler**: Sol sistem izleme paneline (CPU, RAM, GPU, VRAM, Ağ) geçiş yapar.
+* {ICON:lock} **Izgarayı Kilitle**: Kamera ızgarasının yanlışlıkla düzenlenmesini veya yeniden boyutlandırılmasını önler.
+* {ICON:hamburger} **Daha Fazla Seçenek**: Gelişmiş Düzen ve Izgara Araçlarını açar (en boy oranı, kod çözme, asimetrik hücre birleştirme).
 
 ### Görüntü Alanı Kaplamaları (Kameralar)
-* {ICON:snapshot} **Anlık Görüntü**: Kayıpsız, tam çözünürlüklü bir görüntü yakalar ve onu JPEG dosyası olarak kaydeder.
-* {ICON:play} **Kamera Arşivi**: Bu kamera için zaman çizelgesi oynatma penceresini başlatır (15 dakika geriye doğru).
-* {ICON:quick_play} **Hızlı Oynatma (Mini Oynatıcı)**: Son 30 dakikanın görünüm içi arşiv oynatmasını başlatarak, Canlı görünümden ayrılmadan en son görüntüleri doğrudan kamera döşemesinde hızlı bir şekilde incelemenize olanak tanır.
-* {ICON:grid_1x1} **1:1'i deneyin**: Video akışını uzatmadan orijinal, doğal çözünürlüğünde görüntüler.
-* {ICON:zoom_in} **Etkileşimli Yakınlaştırma**: Seçilen bir seçim çerçevesi bölgesi için tıklayıp sürükleyerek büyütmeyi açar veya kapatır.
-* {ICON:zoom_out} **Yakınlaştırmayı Sıfırla**: Dijital büyütmeyi sıfırlar ve kameranın tam görüş alanını geri yükler.
-* {ICON:speaker_unmute} **Sesi Kapat**: Sesi kapatılmamış bir ses akışını temsil eder; tıklandığında akışın sesi kapatılır.
-* {ICON:speaker_mute} **Sesin Sesini Aç**: Sessize alınmış bir ses akışını temsil eder; tıklandığında akışın sesi açılır.
+* {ICON:snapshot} **Anlık görüntü**: Doğrudan kod çözücüden tam çözünürlüklü bir JPEG karesi yakalar.
+* {ICON:play} **Kamera Arşivi**: Yapılandırılmış geri sarma ofsetine sahip kamera için arşiv oynatmayı açar.
+* {ICON:quick_play} **Hızlı Oynatma (Mini oynatıcı)**: Son 30 dakikayı, Canlı Görünüm'den çıkmadan veya tam arşiv penceresini açmadan doğrudan kamera döşemesi içinde oynatır.
+* {ICON:grid_1x1} **1:1 Modu**: Videoyu uzatmadan yerel piksel çözünürlüğünde görüntüler.
+* {ICON:zoom_in} **Yakınlaştır**: Etkileşimli çerçeve yakınlaştırmayı etkinleştirir. 16:9 oranını kilitlemek için sürüklerken `Shift` tuşunu basılı tutun. Yakınlaştırılmış görünümü kaydırmak için orta fare düğmesini basılı tutun ve sürükleyin.
+* {ICON:zoom_out} **Yakınlaştırmayı Sıfırla**: Dijital yakınlaştırmadan çıkar ve tüm kamera çerçevesini geri yükler.
+* {ICON:ptz} **PTZ Kontrolü**: PTZ özellikli Hikvision kameralar için ekrandaki 8 yönlü D-pad'i, hız seçiciyi (`1–7`), optik yakınlaştırmayı (`+` / `−`), sürükleme tutamacını ve kapatma düğmesini (`×`) açar.
+* {ICON:speaker_unmute} **Sesi Kapat**: Aktif sesi belirtir; sessize almak için tıklayın.
+* {ICON:speaker_mute} **Sesin Sesini Aç**: Sesi kapatıldığını gösterir; Sesi açmak için tıklayın.
 
-### Oynatma Penceresi Kontrolleri
+### İzleme Arşivi Penceresi
 
-**Üst Çubuk Kontrolleri:**
-* {ICON:close} **Kapat**: Kayıttan yürütme arşiv oynatıcısı penceresini kapatır.
-* {ICON:pin} **Sabitleme Çubuğu**: Üst çubuğu genişletilmiş durumda kilitler veya otomatik daraltmayı etkinleştirir.
-* {ICON:fullscreen} **Tam Ekran**: Oynatma penceresini tam ekran moduna geçirir.
-* {ICON:sidebar} **Kenar Çubuğunu Göster/Gizle**: Kameraları ve kaydedicileri içeren sol kenar çubuğunun görünürlüğünü değiştirir.
-* {ICON:timeline_show} / {ICON:timeline_hide} **Zaman Çizelgesini Göster/Gizle**: Zaman çizelgesini ve oynatma kontrollerini içeren alt paneli gösterir veya gizler.
-* {ICON:video_folder} **Video Klasörü**: İndirilen video klipleri içeren yerel sistem klasörünü açar.
-* {ICON:photo_folder} **Anlık Görüntü Klasörü**: Yakalanan anlık görüntüleri içeren yerel sistem klasörünü açar.
-* ızgara düğmeleri `1x1`, `1x2`, `2x1`, `2x2`: Oynatma penceresinin kamera ekranı düzenini 1, 2 (dikey/yatay) veya 4 eşzamanlı görünüme değiştirir.
+**Üst Çubuk:**
+* {ICON:close} **Kapat**: Oynatma Arşivi penceresini kapatır.
+* {ICON:pin} **Sabitleme Çubuğu**: Üst çubuğu genişletilmiş olarak kilitler veya otomatik gizlemeye izin verir.
+* {ICON:fullscreen} **Tam Ekran**: Tam ekran moduna geçiş yapar.
+* {ICON:sidebar} **Kenar Çubuğunu Göster/Gizle**: Kamera ve kaydedici listesi kenar çubuğunu değiştirir.
+* {ICON:timeline_show} / {ICON:timeline_hide} **Zaman Çizelgesini Göster/Gizle**: Alttaki zaman çizelgesini ve gezinme kontrollerini değiştirir.
+* {ICON:video_folder} **Videolar Klasörü**: İndirilen MP4 kliplerini içeren sistem klasörünü açar.
+* {ICON:photo_folder} **Anlık Görüntüler Klasörü**: Kaydedilen anlık görüntüleri içeren sistem klasörünü açar.
+* Izgara düğmeleri `1x1`, `1x2`, `2x1`, `2x2`: Eş zamanlı oynatmayı 1, 2 (yatay/dikey) veya 4 kamera arasında değiştirin.
 
-**Alt Çubuk ve Zaman Çizelgesi Kontrolleri:**
-* {ICON:prev_day} **Önceki Gün**: Önceki takvim gününün kayıtlarına gider.
-* {ICON:calendar_select} **Tarih Seçici**: Oynatma için belirli bir tarihi seçmek üzere bir takvim iletişim kutusu açar.
-* {ICON:next_day} **Sonraki Gün**: Bir sonraki takvim gününün kayıtlarına gider.
-* {ICON:today} **Bugün**: Oynatma odağını anında geçerli takvim gününe kaydırır.
-* {ICON:refresh_recordings} **Kayıtları yenile**: Cihazdaki mevcut kayıt bölümlerini yeniler ve yeniden sorgular.
-* {ICON:zoom_1h} / {ICON:zoom_8h} / {ICON:zoom_24h} **Zaman Çizelgesi Yakınlaştırma Ön Ayarları**: Yüksek hassasiyetli gezinme için zaman çizelgesinin görünür penceresini (1 saat, 8 saat veya 24 saate) ölçeklendirir.
-* {ICON:timeline_center} **Zaman Çizelgesini Ortala**: Zaman çizelgesi görünümünü tam olarak mevcut oynatma zaman damgasının etrafında ortalar.
-* {ICON:speed_1x} / {ICON:speed_2x} / {ICON:speed_4x} **Oynatma Hızı**: Video oynatma çarpanını ayarlar (standart 1x hız, 2x hızlandırılmış veya 4x hızlı oynatma).
-* {ICON:download} **İndir**: Tanımlı bir video segmentini cihazdan dışa aktarmak için indirme aracını açar.
-* {ICON:jump_back_60} / {ICON:jump_back_45} / {ICON:jump_back_15} **Geri Atla**: Oynatma zaman damgasını 60, 45 veya 15 saniye geri sarar.
-* {ICON:play} / {ICON:pause} **Oynat / Duraklat**: Arşiv video akışı oynatımını başlatır veya duraklatır.
-* {ICON:jump_forward_15} / {ICON:jump_forward_45} / {ICON:jump_forward_60} **İleriye Atla**: Oynatma zaman damgasını 15, 45 veya 60 saniye ilerletir.
+**Alt Çubuk ve Zaman Çizelgesi:**
+* {ICON:prev_day} **Önceki Gün**: Önceki günün kayıtlarına atlar.
+* {ICON:calendar_select} **Tarih Seçici (Takvim)**: Tarih seçmek için etkileşimli bir takvim açar.
+* {ICON:next_day} **Sonraki Gün**: Bir sonraki günün kayıtlarına atlar.
+* {ICON:today} **Bugün**: Doğrudan bugünün kayıtlarına geri döner.
+* {ICON:refresh_recordings} **Kayıtları Yenile**: Önbelleği temizler ve mevcut bölümler için kaydediciyi yeniden sorgular.
+* {ICON:zoom_1h} / {ICON:zoom_8h} / {ICON:zoom_24h} **Zaman Çizelgesi Yakınlaştırma**: Görünür zaman çizelgesi aralığını 1 saat, 8 saat veya 24 saat olarak ayarlar.
+* {ICON:timeline_center} **Zaman Çizelgesini Ortala**: Zaman çizelgesi görünümünü geçerli oynatma kafasına ortalar.
+* {ICON:speed_1x} / {ICON:speed_2x} / {ICON:speed_4x} **Oynatma Hızı**: 1x, 2x ve 4x hız arasında geçiş yapar.
+* {ICON:download} **İndir**: Bir klibi diske kaydetmek için kayıt dışa aktarma aracını açar.
+* {ICON:jump_back_60} / {ICON:jump_back_45} / {ICON:jump_back_15} **Geri Git**: 60, 45 veya 15 saniye geri sarar.
+* {ICON:play} / {ICON:pause} **Oynat / Duraklat**: Arşiv oynatmayı başlatır veya duraklatır.
+* {ICON:jump_forward_15} / {ICON:jump_forward_45} / {ICON:jump_forward_60} **İleri Atla**: 15, 45 veya 60 saniye ileri atlar.
 
-**Diğer Teşhis ve Genel Simgeler:**
-* {ICON:calendar} **Takvim**: Takvim/zamanlama yapılandırmalarını temsil eder.
-* {ICON:clock} **Zaman**: Saati veya zamansal durum göstergelerini temsil eder.
-* {ICON:zoom} **Yakınlaştırma**: Ölçeklendirmeyi veya dijital yakınlaştırma yapılandırmalarını temsil eder.
-* {ICON:timeline_toggle} **Zaman Çizelgesi Geçişi**: Kronolojik görünümlerin değiştirilmesini veya yenilenmesini temsil eder.
-* {ICON:trash} **Sil**: Yapılandırılmış kaydedicileri veya düzenleri onayla güvenli bir şekilde kaldırır.
-* {ICON:warning} **Uyarı**: Geri dönüşü olmayan eylemler veya silme uyarıları için iletişim kutularında görüntülenir.
+**Diğer Tanılama ve Kontrol Simgeleri:**
+* {ICON:calendar} **Takvim**: Takvimle ilgili işlemler.
+* {ICON:clock} **Zaman**: Zamanda gezinme ve aralık seçimi.
+* {ICON:zoom} **Ölçeklendirme**: Görünümleri ve zaman çizelgelerini yakınlaştırma.
+* {ICON:timeline_toggle} **Zaman Çizelgesi Geçişi**: Zaman çizelgesi görünürlüğü ve yenileme.
+* {ICON:trash} **Sil**: Yapılandırılmış kaydedicileri veya düzenleri güvenli bir şekilde kaldırır.
+* {ICON:warning} **Uyarı**: Önemli sistem bildirimleri ve onay iletişim kutuları.
 
 ---
 
 ## 2. Kurulum ve Başlatma
 
-### Arch Linux'a (Pacman) Kurulum
-Programı hazırlanan ikili paketten kurmak için `packaging/arch/` dizinine gidin ve şunu çalıştırın:
+Desteklenen tüm platformlar için önceden oluşturulmuş paketler [GitHub Sürümleri](https://github.com/Arkanista/KVision/releases) adresinde yayınlanır.
+
+### Windows (x64)
+* **Yükleyici:** `KVision-windows-x64-setup.exe`'ı indirin ve çalıştırın.
+* **Taşınabilir:** `KVision-windows-x64.zip` dosyasını herhangi bir klasöre çıkarın ve `kvision.exe` dosyasını çalıştırın.
+
+### Arch Linux / CachyOS / Manjaro (Pacman)
+Önceden oluşturulmuş paketten yüklemek için:
 ```bash
-sudo pacman -U kvision-2.8.5-1-x86_64.pkg.tar.zst
+sudo pacman -U kvision-<version>-1-x86_64.pkg.tar.zst
 ```
-Paket, programı, `.desktop` etkinleştirme dosyasını ve gerekli Hikvision SDK kitaplıklarını `/usr/lib/kvision` sistem yoluna otomatik olarak yükleyecektir.
+Bu, uygulamayı, `.desktop` başlatıcıyı ve Hikvision SDK kitaplıklarını `/usr/lib/kvision` altına yükler.
 
-### Manuel Derleme (kaynak kodundan)
-Programı hazır paketi kullanmak yerine manuel olarak (örneğin başka bir Linux dağıtımında) derlemek istiyorsanız:
+### Debian / Ubuntu (önceden oluşturulmuş `.deb`)
+```bash
+sudo apt install ./kvision_<version>_*_amd64.deb
+```
 
-1. Paket yöneticinizi kullanarak gerekli derleme ve çalışma zamanı bağımlılıklarını yükleyin. Arch Linux / CachyOS için:
+### Fedora / RHEL (`.rpm`)
+```bash
+sudo dnf install ./kvision-<version>.*.rpm
+```
+
+### Linux Taşınabilir (AppImage)
+Yürütülebilir hale getirin ve çalıştırın (delta güncellemeleri, eşlik eden `.zsync` dosyası aracılığıyla desteklenir):
+```bash
+chmod +x KVision-<version>-x86_64.AppImage
+./KVision-<version>-x86_64.AppImage
+```
+
+### Linux Flatpak'ı
+```bash
+flatpak install --user KVision-<version>-x86_64.flatpak
+flatpak run io.github.arkanista.KVision
+```
+
+### NixOS / Nix Flakes (`x86_64-linux`)
+```bash
+nix run github:Arkanista/KVision
+```
+
+### Kaynaktan Oluşturma (Linux)
+Manuel olarak oluşturmayı tercih ederseniz:
+
+1. Derleme ve çalışma zamanı bağımlılıklarını yükleyin. Arch Linux/CachyOS'ta:
    ```bash
    sudo pacman -S base-devel cmake qt5-declarative qt5-multimedia qt5-quickcontrols qt5-quickcontrols2 qt5-svg qt5-graphicaleffects qt5-tools ffmpeg git qt5-wayland
    ```
-2. Projeyi CMake kullanarak yapılandırın:
+2. CMake ile yapılandırın:
    ```bash
    cmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
    ```
-3. Kodu derleyin:
+3. Derle:
    ```bash
    cmake --build build -j$(nproc)
    ```
-4. Uygulamayı sisteme yükleyin:
+4. Düzenlemek:
    ```bash
    sudo cmake --install build
    ```
 
+### Ubuntu / Debian (ve Türevleri) üzerine inşa etmek
 
-### Ubuntu / Debian (ve türevleri) Üzerinde Kurulum
-
-#### Seçenek A: Hızlı Otomatik Kurulum (Önerilen)
-Sağlanan kurulum betiğini kullanarak KVision'ı tüm bağımlılıklarıyla birlikte tek adımda derleyip kurabilirsiniz:
+#### Seçenek A: Hızlı Kurulum Komut Dosyası (Önerilir)
 ```bash
 git clone --recurse-submodules https://github.com/Arkanista/KVision.git
 cd KVision
 ./tools/install_ubuntu.sh
 ```
 
-#### Seçenek B: Adım Adım Manuel Kurulum
-1. `universe` deposunu etkinleştirin (Ubuntu 22.04 / 24.04'te Qt5 multimedya paketleri için gereklidir) ve bağımlılıkları kurun:
+#### Seçenek B: Adım Adım Manuel Oluşturma
+1. `universe` deposunu etkinleştirin (Qt5 multimedya paketleri için Ubuntu 22.04 / 24.04'te gereklidir) ve bağımlılıkları yükleyin:
    ```bash
    sudo add-apt-repository -y universe
    sudo apt update
@@ -148,392 +184,467 @@ cd KVision
      qml-module-qtquick-shapes \
      qtwayland5
    ```
-2. Projeyi yapılandırın ve derleyin:
+2. Yapılandırın ve oluşturun:
    ```bash
    cmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
    cmake --build build -j$(nproc)
    ```
-3. Sisteme kurun:
+3. Düzenlemek:
    ```bash
    sudo cmake --install build
    ```
 
-### Başlatma
-Program, sistem menüsünden veya terminale yazılarak başlatılabilir:
+### Başlatma ve Faydalı CLI Bayrakları
+KVision'ı uygulama menünüzden veya çalıştırarak başlatın:
 ```bash
 kvision
 ```
 
-### 🔧 Sorun Giderme: Video Akışları ve Ubuntu Kurulumu
+Yaygın başlangıç işaretleri:
+* `--full-screen` — hemen tam ekran modunda başlar (aynı zamanda oturum açmanın otomatik başlatılması tarafından da kullanılır).
+* `-c, --config <path>` — özel bir `KVision.conf` / `KVision.ini` yapılandırma dosyası kullanın.
+* `--verbose` — ayrıntılı tanılama günlüklerini konsola (`[PTZ]`, GPU, WebUI vb.) yazdırır.
+* `--demo` — sanal kameralar ve PTZ simülasyonu ile izole Demo Modunu başlatın (gerçek yapılandırmanıza dokunmaz).
+* `--auxiliary` — yardımcı çoklu monitör pencerelerini oluştururken kullanılan dahili bayrak.
 
-#### Kameralar algılanıyor ancak Canlı İzlemede siyah ekran veya ünlem işareti görünüyor
-KVision NVR'ınıza bağlanıp kamera adlarını alıyor ancak video akışları oynamıyorsa:
+Görüntü sunucusu olmadan çalışan başsız CLI komutları (`kvision version`, `kvision status`, `kvision remote ...`), [Bölüm 12](#12-headless-cli-remote-control--version-inspection-ssh--console)'de belgelenmiştir.
 
-1. **Eksik QtMultimedia Çalışma Zamanı Eklentileri (Ubuntu/Debian):**
-   Multimedya çalışma zamanı eklentilerinin kurulu olduğundan emin olun:
+### Sorun Giderme: Canlı Görüntü ve Video Akışları (Ubuntu / Debian)
+
+#### Kameralar algılanıyor ancak döşemelerde siyah ekran veya ünlem işareti görünüyor
+1. **Ubuntu'da eksik QtMultimedia eklentileri:**
    ```bash
    sudo apt update
    sudo apt install -y libqt5multimedia5-plugins qml-module-qtmultimedia
    ```
-   `libqt5multimedia5-plugins` olmadan Qt Quick'in `VideoOutput` motoru kodu çözülmüş video karelerini ekrana çizemez.
+   `libqt5multimedia5-plugins` olmadan, Qt Quick `VideoOutput` kodu çözülmüş kareleri oluşturamaz.
 
-2. **RTSP Taşıma Protokolü (UDP Paket Kaybı):**
-   Varsayılan olarak RTSP akış anlaşması UDP'yi deneyebilir. Çoğu güvenlik duvarı, bağlantı noktası yönlendirmeli (NAT) yönlendirici ve Hikvision cihazı UDP paketlerini engeller.
-   * KVision'da **NVR Ayarları**'nı (dişli simgesi) açın ve kaydedicinizi düzenleyin.
-   * **RTSP Taşıma** seçeneğini `Auto` veya UDP yerine **`TCP`** olarak ayarlayın.
+2. **RTSP aktarım protokolü (UDP engellendi):**
+   Çoğu yönlendirici (özellikle NAT/bağlantı noktası yönlendirmeli) ve birçok Hikvision kaydedici, UDP paketlerini engeller. **Kaydedicileri** açın, kaydediciyi düzenleyin ve **RTSP Aktarımı**'nı `Auto` veya `UDP` yerine **`TCP`** olarak değiştirin.
 
-3. **Tam Kurulum Yapıldığından Emin Olun (`sudo cmake --install build`):**
-   İkili dosyayı kurmadan doğrudan `build/` klasöründen çalıştırmayın. `sudo cmake --install build` komutunun çalıştırılması, oynatma ve arşiv özelliklerinin yardımcı kitaplıkları bulabilmesi için Hikvision SDK bileşenlerini sistem çoklu mimari yoluna (`/usr/lib/x86_64-linux-gnu/kvision`) yükler.
+3. **Tam kurulum gerekli (`sudo cmake --install build`):**
+   KVision'ı yüklemeden doğrudan `build/`'dan çalıştırmayın. `sudo cmake --install build`, Hikvision SDK kitaplıklarını arşiv oynatma için gerekli olan `/usr/lib/x86_64-linux-gnu/kvision`'ye kopyalar.
 
-4. **RTSP Akışını KVision Dışında Doğrulayın:**
-   Kameranızın RTSP akışının erişilebilir olup olmadığını terminalde test edebilirsiniz:
+4. **RTSP akışını KVision dışında test edin:**
    ```bash
-   ffplay -rtsp_transport tcp "rtsp://KULLANICI:SIFRE@IP:PORT/Streaming/Channels/101"
+   ffplay -rtsp_transport tcp "rtsp://USER:PASSWORD@IP:PORT/Streaming/Channels/101"
    ```
-   `ffplay` `-rtsp_transport tcp` ile videoyu sorunsuz oynatıyor ancak KVision siyah ekran gösteriyorsa, `libqt5multimedia5-plugins` paketinin kurulu olduğunu doğrulayın.
+   KVision siyah ekran gösterirken `ffplay`, `-rtsp_transport tcp` ile düzgün şekilde oynatılıyorsa, `libqt5multimedia5-plugins`'yi yükleyin.
 
-5. **Mock NVR Sunucusu ile Ağ/Yönlendirici Sorunlarını İzole Edin:**
-   Akışı ve özel bağlantı noktalarını tamamen yalıtılmış bir ortamda test etmek için yerel bir simüle edilmiş Hikvision NVR çalıştırabilirsiniz:
+5. **Yerleşik NVR simülatörüyle yerel olarak test edin:**
    ```bash
    python3 tools/mock_hikvision_server.py --http-port 17080 --rtsp-port 17554
    ```
-   Ardından KVision'da şu bilgilerle yeni bir NVR ekleyin:
-   * **IP:** `127.0.0.1`
-   * **HTTP Portu:** `17080`
-   * **RTSP Portu:** `17554`
-   * **Kullanıcı Adı:** `admin`
-   * **Şifre:** `12345`
-   * **RTSP Taşıma:** `TCP`
-   
-   **"Kameraları Bul"** düğmesine tıklayın ve kaydedin. Test sunucusuyla video oynatılıyorsa KVision sisteminizde düzgün çalışıyordur ve sorun ağınızdan, yönlendiricinizden veya fiziksel cihazdan kaynaklanmaktadır.
+   IP `127.0.0.1`, HTTP bağlantı noktası `17080`, RTSP bağlantı noktası `17554`, kullanıcı `admin`, şifre `12345` ve aktarım `TCP` kullanarak KVision'a bir kaydedici ekleyin, ardından **Kameraları algıla** seçeneğine tıklayın ve kaydedin. Canlı saatleri içeren test grafikleri görünürse, KVision düzgün çalışıyor demektir ve sorun ağda veya fiziksel NVR ayarlarındadır.
 
-### Sistem Ölçeklendirme Sorunlarını Giderme (KDE Plazma)
+### Ekran Ölçeklendirme Sorunlarını Giderme (KDE Plazma)
 
-Sürüm 2.4.4'ten itibaren KVision, Qt'de yerel Yüksek DPI geçiş politikalarını zorlayarak KDE Plazma ayarlarında yapılandırılmış kesirli masaüstü ölçeklendirmesini (örneğin %125, %145, %150) otomatik olarak algılar ve doğru şekilde uygular. Kullanıcı arayüzü artık herhangi bir manuel müdahaleye gerek kalmadan, kullanıma hazır olarak doğru bir şekilde ölçeklendirilmelidir.
+v2.4.4'ten bu yana KVision, KDE Plazma'da yapılandırılmış kesirli masaüstü ölçeklendirmesini (%125, %145, %150) otomatik olarak algılar ve uygular.
 
 #### Yerel Wayland Desteği
-
-Wayland altında en iyi ölçeklendirme deneyimini ve performansını sağlamak için sisteminizde isteğe bağlı `qt5-wayland` paketinin kurulu olduğundan emin olun. Bu, KVision'ın XWayland'e geri dönmek yerine Wayland'de yerel olarak çalışmasına olanak tanır.
-
-Arch Linux/Manjaro/CachyOS için:
+Wayland altında optimum ölçeklendirme ve performans için `qt5-wayland` (Arch / Manjaro / CachyOS) veya `qtwayland5` (Debian / Ubuntu / Linux Mint) yükleyin:
 ```bash
 sudo pacman -S qt5-wayland
-```
-
-Debian / Ubuntu / Linux Mint için:
-```bash
+# or
 sudo apt install qtwayland5
 ```
 
-#### Manuel Ölçeklendirmeyi Geçersiz Kılma (Eski/Geri Dönüş)
-
-Daha eski bir sürümü, alışılmadık bir yapılandırmayı çalıştırıyorsanız veya yalnızca sistemin geri kalanından farklı bir ölçeklendirme faktörünü manuel olarak zorlamak istiyorsanız, ortam değişkenlerini kullanarak uygulama ölçeklendirmesini yine de geçersiz kılabilirsiniz.
-
-Örneğin, **%150** ölçeklendirmeyi zorlamak için uygulamayı terminalden şununla başlatın:
+#### Manuel Ölçeklendirmeyi Geçersiz Kılma
+Belirli bir ölçek faktörünü zorlamak için (ör. **%150**):
 ```bash
 env QT_FONT_DPI=96 QT_SCALE_FACTOR=1.5 kvision
 ```
-
-*(KDE menü düzenleyicisinde `kvision.desktop` uygulama başlatıcısını düzenleyerek ve bu değişkenleri "Ortam değişkenleri" alanına ekleyerek bunu kalıcı olarak uygulayabilirsiniz).*
 
 ---
 
 ## 3. NVR/DVR Kayıt Cihazlarını Yönetme
 
-Hikvision kayıt cihazına bağlantıyı yapılandırmak için:
-1. Seçenekler penceresini açın ve **Kayıt Cihazları** sekmesine (sunucu simgesi) gidin.
-2. Cihaz erişim ayrıntılarını girin:
-   * **IP Adresi**: Kaydedicinin ağ adresi.
-   * **Bağlantı Noktası**: SDK ağ bağlantı noktası (varsayılan: `8000`).
-   * **Kullanıcı adı**: Kullanıcı adı (ör. `admin`).
-   * **Şifre**: Kaydediciye erişim şifresi.
-3. **Bağlan ve Keşfet**'i (veya **Kaydet ve Güncelle**) tıklayın.
-4. Başarılı bağlantı sonrasında uygulama, NVR/DVR'ye bağlı tüm aktif kameraları (kanalları) otomatik olarak algılayacak ve bunları listeye ekleyecektir.
-5. **Izgara Oluştur** düğmesini tıklattığınızda, otomatik olarak o NVR'deki tüm aktif kameraları optimum ızgara düzeninde içeren bir görünüm düzeni (ön ayar) oluşturulur.
-6. **Kamera Listelerini Görüntüleme (NvrCamerasWindow)**: Herhangi bir kayıt cihazının kartındaki bilgisayar monitörü simgesi düğmesine tıklamak, algılanan tüm kamera kanallarını etkileşimli döşemeler halinde gösteren özel bir pencere açar.
-7. **Küçük Resimler Oluşturma (Küçük resimler oluştur)**: NVR kameralar listesi penceresinde bir *"Küçük resimler oluştur"* düğmesi mevcuttur. Buna tıklandığında, uygulamaya arka planda her kanalın Alt Akışından tek kareler çekmesi ve bunları döşeme arka planı küçük resimleri olarak ayarlaması komutu verilir. Bu, tam canlı yayınları başlatmadan her kameranın hızlı bir görsel önizlemesini sağlar.
-8. **Kameraları Görüntüleme Alanlarına Atama (Sürükle ve Bırak veya Tıkla ve Ekle)**: NVR kamera listesi penceresindeki herhangi bir kamera döşemesini (veya **Kamera Arama**'daki bir sonuç satırını) yakalayabilir ve bunu doğrudan Canlı Görünüm ızgarasındaki herhangi bir görüntü kapısına sürükleyip bırakabilirsiniz. Alternatif olarak, ana kılavuzdaki bir görüntü alanı döşemesine sol tıklayarak seçin ve ardından istediğiniz kameradaki yeşil **"+" (Aktif görüntü alanına ata)** düğmesini tıklayın; akış o yuvaya anında yüklenecektir.
-9. **SDK Oturum Durumu (Nokta göstergesi)**: Listedeki her kaydedicinin IP'sinin yanında renkli bir durum noktası vardır:
-   * **Yeşil (OTURUM AÇIK)**: PTZ kontrolü, zaman çizelgesi arşiv istekleri ve indirme için gerekli olan aktif bir Hikvision SDK oturumunu temsil eder.
-   * **Kırmızı (OTURUM AÇILMADI)**: Şu anda etkin bir SDK oturumu kurulmadı (örneğin, ilk SDK talebinden önce veya manuel/otomatik oturum kapatma sonrasında). Kamera RTSP canlı yayınlarının, SDK oturum durumundan bağımsız olarak oynatılmaya devam edeceğini unutmayın.
-10. **Yerel Kamerayı Yeniden Adlandırma**: NVR kameralar listesindeki herhangi bir kamera döşemesinde **Düzenle** (kalem) simgesini tıklayın. Bu, kamera için özel bir ad ayarlamanıza olanak tanıyan bir iletişim kutusu açar. Bu ad yerel olarak kaydedilir ve fiziksel NVR cihazında değişiklik yapılmadan canlı oynatıcılar, zaman çizelgesi ve döşeme görünümleri genelinde anında güncellenir. İstediğiniz zaman varsayılan isme sıfırlayabilirsiniz.
-11. **Listeden Kaydediciyi Kaldırma**: Listedeki yapılandırılmış her kaydedicinin yanında kırmızı bir çöp kutusu düğmesi bulunur. Tıklandığında, yanlışlıkla silinmeyi önlemek için tasarlanmış iki aşamalı bir güvenlik protokolü başlatılır:
-    * **1. Adım (Onay)**: *“NVR Silmeyi Onayla”* başlıklı bir iletişim kutusu görünür ve kaydediciyi silmek istediğinizden emin olup olmadığınızı sorar.
-    * **2. Adım (Uyarı)**: *“Uyarı!”* başlıklı ikinci bir uyarı iletişim kutusu görünür ve ne yaptığınızdan kesinlikle emin olup olmadığınızı ve ne yaptığınızın farkında olup olmadığınızı sorar.
-    * **Silme Etkisi**: İkinci uyarının kabul edilmesi üzerine, program arka planda söz konusu NVR'deki oturumu kapatır, uygulama konfigürasyonundaki girişini siler ve bu NVR cihazı için oluşturulan tüm dinamik ızgaraları kaldırarak **önceden ayarlanmış düzen listesini otomatik olarak tarar**.
+Hikvision kayıt cihazını yapılandırmak için:
+1. Yan seçenekler panelini açın ve **Kayıt Cihazları** sekmesini (sunucu simgesi) seçin.
+2. Cihaz bağlantı ayarlarını girin:
+   * **IP Adresi**: Kaydedici ağ adresi.
+   * **SDK Bağlantı Noktası**: Hikvision SDK bağlantı noktası (varsayılan `8000`).
+   * **HTTP / ISAPI Bağlantı Noktası**: Kamera keşfi ve PTZ yetenek kontrolleri için HTTP/ISAPI bağlantı noktası (varsayılan `80`).
+   * **RTSP Bağlantı Noktası**: RTSP video akışı bağlantı noktası (varsayılan `554`).
+   * **RTSP Aktarımı**: `TCP`, `UDP` veya `Auto` (`TCP` önerilir).
+   * **Kullanıcı adı**: Kaydedici kullanıcı adı (ör. `admin`).
+   * **Şifre**: Kaydedici şifresi.
+   * **Yayın Anahtarı (BETA, isteğe bağlı)**: Hikvision *Akış Şifrelemesi* etkinleştirilmiş kayıt cihazları için, büyük/küçük harfe duyarlı doğrulama kodunu girin (göster/gizle geçişi içerir). Canlı görüntüleme (SDK aracılığıyla), arşiv oynatma, küçük resimler ve anında şifresi çözülmüş MP4 indirmeleri için AES-128 şifre çözmeyi etkinleştirir. Şifrelenmiş videonun kodu GPU yerine CPU üzerinde çözüldüğünden, şifrelenmemiş kaydediciler için bu alanı boş bırakın.
+   * **PTZ geçişini devre dışı bırak**: Bu kaydedicideki tüm kanallar için PTZ kontrollerini gizler (sabit kameralı analog DVR'ler için kullanışlıdır).
+3. **Bağlan**'ı (veya **Kaydet**) tıklayın.
+4. KVision, aktif kameraları (kanalları) otomatik olarak algılar ve bunları kayıt cihazı listesine ekler.
+5. **Renk kodlu eylemler ve NVR'yi Geri Yükleme düzeni**: Kaydedici kartı eylem düğmeleri, hızlı tarama için renk kodludur. Kayıt cihazının önceden ayarlanmış ızgara düzeni silinmişse, yeniden oluşturmak için **NVR düzenini geri yükle** seçeneğine tıklayın (gizli olanlar da dahil olmak üzere bir düzen zaten mevcut olduğunda otomatik olarak devre dışı bırakılır).
+6. **Kamera Listesi Penceresi (`NvrCamerasWindow`)**: Döşenmiş kamera listesini açmak için kayıt cihazı kartındaki monitör simgesine tıklayın. Buradan şunları yapabilirsiniz:
+   * **Küçük resimler oluştur**: Kameraları hızlı bir şekilde tanıyabilmeniz için alt akışlardan arka plan anlık görüntülerini getirir.
+   * **Etkin olmayan NVR/DVR kanallarını devre dışı bırak**: Kanal başına veya toplu geçişleri kullanın (*Tümünü seç/seçimi kaldır*, *Devre dışı kanalları göster*). Devre dışı bırakılan kanallar Arşiv kenar çubuğundan çıkarılır (gereksiz saklama ve hareket sorguları atlanır), Kamera Arama, toplu küçük resim oluşturma, *Tüm kanalları ekleme* ve NVR ön ayarlı ızgara boyutlandırma, yeniden keşfetme sırasında özel adlar korunur.
+   * **Kamera başına PTZ'yi devre dışı bırak**: Tek bir kanal için PTZ kontrollerini gizlemek için hızlı geçiş.
+   * **Kamera başına Video Sığdırma (`Fill` / `Fit` / `Stretch`)**: Seçilen kameralar için tek döşemeli geçiş simgesi ve toplu işlem.
+   * **Kameraları atayın (Sürükle ve Bırak veya Tıkla ve Ata)**: Herhangi bir kamera döşemesini doğrudan bir görünüm alanına sürükleyin veya bir görünüm alanı seçip yeşil **+** düğmesini tıklayın.
+   * **Kameraları yerel olarak yeniden adlandırın**: NVR'nin kendisini değiştirmeden yerel bir takma ad atamak için kalem simgesini tıklayın (varsayılan adı geri yüklemek için **Sıfırla** seçeneğini tıklayın).
+7. **SDK Giriş Durumu Noktası**:
+   * **Yeşil (OTURUM AÇIK)**: Aktif Hikvision SDK oturumu (PTZ, arşiv oynatma ve indirmeler için gereklidir).
+   * **Kırmızı (OTURUM AÇILMADI)**: Aktif SDK oturumu yok. Şifrelenmemiş RTSP canlı yayınları bağımsız olarak çalışmaya devam eder (şifrelenmiş `streamKey` kanallar SDK gerektirir).
+8. **NVR Sağlık Durumu İzleme (`NvrStatusDialog`)**: KVision, çevrimdışı/oturum açma hataları, CPU aşırı yükü (>%85), donanım hataları, HDD/S.M.A.R.T. için arka planda kaydedicileri yoklar. hatalar, biçimlendirilmemiş sürücüler ve döngü üzerine yazma özelliği olmayan tam sürücüler. Duruma üst çubuktan ve WebUI'dan, kaydedici başına uyarı sesini kapatma ve manuel **Şimdi kontrol et** ile erişilebilir.
+9. **Kaydediciyi kaldırma**: Kırmızı çöp kutusu simgesine tıklayın ve iki adımlı onayı tamamlayın (*NVR Silmeyi Onayla* -> *Uyarı!*). KVision oturumu kapatır, kayıt cihazını yapılandırmadan kaldırır ve otomatik olarak oluşturulan önceden ayarlanmış ızgaraları temizler.
 
 ---
 
 ## 4. Canlı Görünüm ve Görünüm Penceresi Kaplamaları
 
-Programın ana penceresi canlı yayını görüntüler:
-* **Kamera Izgarası**: RTSP akışlarını veya akışlarını doğrudan Hikvision SDK'dan görüntüler.
-* **Akış Kalitesi Seçimi**: Bir kamera görüntü portuna sağ tıklayarak, en yüksek çözünürlük için **Ana Akış**'ı veya ağ ve grafik kartı yükünü azaltmak için **Alt Akış**'ı seçebilirsiniz.
-* **Çift Tıklamayla Tam Ekran Geçişi**: Herhangi bir kamera görüntü portu üzerinde farenin sol düğmesiyle çift tıklamak, onu tüm aktif pencere alanını dolduracak şekilde anında büyütür (tek görüntü portlu tam ekran). Tekrar çift tıklamak, orijinal çoklu kamera ızgara düzenini geri yükler.
-* **Üst Çubuğu Otomatik Gizleme**: Üst seçenekler araç çubuğu (topToolBar), fare imleci alanından çıktığında otomatik olarak ekranın üst kenarına daraltılabilir (bu seçenek Ayarlar -> *"Üst çubuğu otomatik olarak daralt"* bölümünden veya doğrudan üst çubuktaki raptiye simgesi kullanılarak yapılandırılabilir).
-* **Çoklu Monitör ve Yardımcı Pencereler**: Farklı ızgara düzenlerini birden fazla ekran veya monitörde aynı anda çalıştırmak için bağımsız ek (yardımcı) pencereler açabilirsiniz. Yeni bir pencere açmak için `Ctrl+N` klavye kısayolunu kullanın veya fareyle üzerine gelindiğinde kayan üst araç çubuğundaki **"Yeni Pencere"** düğmesini tıklayın. Her pencere kendi ızgara boyutu ve seçilmiş ön ayar düzeniyle yapılandırılabilir. Çoklu monitör yapılandırmalarında maksimum kararlılığı sağlamak için, tüm pencereler kesinlikle birincil ekranın %90 çözünürlüğünde ortalanmış olarak başlatılır.
+Ana pencere canlı video akışlarını işler:
+* **Kamera Izgarası**: RTSP akışlarını veya doğrudan Hikvision SDK akışlarını aynı anda görüntüler.
+* **Akış Kalitesi Seçimi**: **Ana Akış** (en yüksek kalite) veya **Alt Akış** (daha düşük bant genişliği ve yük) seçimini yapmak için bir kutucuğa sağ tıklayın. Ayrıca tüm *Otomatik* kameraları *Ayarlar → Kod Çözme ve Kalite* bölümünden genel olarak değiştirebilirsiniz.
+* **Video Sığdırması ve En Boy Oranı (`Stretch` / `Fit` / `Fill`)**: Kamera yayınlarının döşemelerini nasıl doldurduğunu üç düzeyde kontrol edin:
+  * **Genel olarak** *Ayarlar → Kullanıcı Arayüzü* ve *Yerleşim ve Izgara Araçları*'nda.
+  * **Kamera başına**, *Kaydedici Kameralar*'da.
+  * **Görüntüleme alanı başına** sağ tıklama **En-Boy Oranı** alt menüsü, *Görüntüleme Ayarları* veya *Yerleşim ve Izgara Araçları* aracılığıyla (kaydedici düzeyindeki kamera ayarlarını etkilemeden manuel görüntüleme alanı geçersiz kılmalarını temizlemek için **Görünüm pencerelerini sıfırla** düğmesiyle).
+* **Kamera Arama (`Ctrl+F` / `Ctrl+S`)**: Tüm kayıt cihazlarında ve düzenlerde ada veya IP'ye göre arama yapın. Bir sonuca tıklamak, o sonucun görünümüne atlar ve kutucuğu vurgular; ayrıca bir sonucu doğrudan herhangi bir görünüm alanına da sürükleyebilirsiniz.
+* **Hızlı Tam Ekran Geçişi (Çift Tıklama)**: Herhangi bir kamera döşemesini tam ekran boyutuna getirmek için çift tıklayın; ızgarayı geri yüklemek için tekrar çift tıklayın.
+* **Üst Çubuk Otomatik Gizleme**: Üst çubuğu sabitleyin veya otomatik olarak gizleyin (piksel cinsinden yapılandırılabilir tetik yüksekliği, ms cinsinden gecikmeyi gizleme ve *Ayarlar → Kullanıcı Arayüzü*'nde arka plan şeffaflığı).
+* **Çoklu Monitör ve Yardımcı Pencereler**: Bağımsız yardımcı pencereleri `Ctrl+N` veya **Yeni Pencere** (sınır `0–3`) aracılığıyla açın. KVision, her pencerenin hedef monitörünü (seri numarası, çıkış adı, model veya dizin ile eşleştirilir - Linux Wayland / KDE KWin / GNOME dahil), normal boyutları, konumu, durumu (`windowed`/`maximized`/`fullscreen`), açık yardımcı pencerelerin listesini ve yeniden başlatmalar sırasında her yardımcı pencerenin son yüklenen düzenini hatırlar. **Pencere konumlarını varsayılana sıfırla** seçeneğine tıklamak, canlı akışları kesintiye uğratmadan ana pencereyi ve tüm açık yardımcı pencereleri aynı anda birincil monitöre geri taşır.
 
-### Görünüm Penceresi Yer Paylaşımı Düğmeleri
-Her kamera döşemesinin/görüntü alanının sağ alt köşesinde, fare imleci üzerine getirildiğinde beş işlevsel simge içeren bir kontrol paneli görüntülenir (kullanıcı arayüzü tercihlerine bağlı olarak):
-1. **Kamera Simgesi (Anlık Görüntü)**: Kamera akışından ekran görüntüsü almanızı sağlar. Anlık görüntü, doğrudan kod çözücü çerçeve arabelleğinden akışın tam, doğal çözünürlüğünde kaydedilir; böylece görüntü alanı döşemesinin mevcut boyutundan veya ekran çözünürlüğü ölçeklendirmesinden kaynaklanan herhangi bir kayıp önlenir. Anlık görüntünün başarıyla kaydedildiği, kamera simgesinin tam olarak 1 saniye boyunca turuncu renkte (`#ff7a00`) yanıp sönmesiyle onaylanır.
-2. **Oynat Simgesi (Arşiv)**: Kayıt arşivini hızlı bir şekilde açmak için kullanılır. Bu düğmeye tıklamak, bu belirli kamera için otomatik olarak `PlaybackWindow` zaman çizelgesini başlatır ve oynatmayı **geçerli sistem saatinden tam olarak 15 dakika önce** başlatır (kullanışlı, hızlı bir geriye doğru kaydırma).
-3. **Dairesel Ok Simgesi (Hızlı Oynatma / Mini Oynatıcı)**: Son 30 dakikadaki kamera arşiv kayıtlarının, canlı ızgaradan ayrılmadan veya tam arşiv penceresini başlatmadan, doğrudan kamera döşemesinin içinde hızlı bir şekilde görüntüleme alanında oynatılmasını etkinleştirir.
-   * **Kontrol Paneli**: Etkin olduğunda, görünümün alt kısmında aşağıdakileri içeren kayan bir kontrol paneli görünür:
-     * **Oynat/Duraklat**: Oynatma akışını duraklatır veya devam ettirir.
-     * **Zaman ve Ofset Gösterimi**: Geçerli oynatma zaman damgasını ve gerçek zamana göre göreceli yaşını görüntüler (örneğin, `-12:34` 12 dakika 34 saniye öncesini temsil eder).
-     * **Etkileşimli Zaman Çizelgesi Kaydırıcısı**: 30 dakikalık arabellek içinde herhangi bir yeri aramak için tıklamaya veya sürüklemeye olanak tanır. Mevcut kayıt bölümleri deniz mavisi bir arka planla vurgulanır ve kırmızı oynatma kafası geçerli konumu işaretler.
-     * **Hız Çarpanı**: Görüntüyü hızla taramak için oynatma hızları (`1x`, `2x` ve `4x`) arasında geçiş yapar.
-     * **Kapat (✕)**: Mini oynatıcıyı kapatır ve görüntü penceresini anında canlı yayına geri döndürür.
-   * **Kaydırılabilir Yakınlaştırma desteği**: Canlı görünümde olduğu gibi, mini oynatıcının bir bölgesini yakınlaştırmak için büyüteç aracını kullanabilir veya orta fare düğmesini basılı tutup sürükleyerek etrafta gezinebilirsiniz.
-4. **1:1 Simgesi (Yerel Ölçek)**: Pikselden piksele video görüntüleme modunu değiştirir. Etkinleştirildiğinde video, döşeme sınırlarını dolduracak şekilde uzatılmaz veya deforme edilmez; bunun yerine ortalanır ve orijinal doğal çözünürlüğünde gösterilir. Bu mod etkin olduğunda, düğme arka planı ve "1:1" metni parlak neon ışık-turkuaz renkte vurgulanır.
-5. **Büyüteç Simgesi (Etkileşimli Yakınlaştırma)**: Video akışının belirli herhangi bir bölgesini büyütmenize olanak tanır:
-   * **Etkinleştirme**: Simgeyi tıklamak onu etkin duruma (turkuaz vurgu) geçirir. İmlecin şekli değişir ve bir araç ipucu şu talimatı verir: *“Yakınlaştırmak için kamera akışına tıklayın ve sürükleyin”*.
-   * **İşlem**: Sol tıklayın ve dikdörtgen bir seçim çerçevesi bölgesini canlı yayının üzerine sürükleyin. Görünüm penceresi, tüm döşemeyi dolduracak şekilde seçilen alanı otomatik olarak kırpacak ve ölçeklendirecektir.
-     * **Orantılı Yakınlaştırma**: Yakınlaştırma dikdörtgenini çizerken **Shift** tuşunu basılı tutarak seçimi, görünüm alanı sınırlarıyla sıkı bir şekilde sınırlandırılmış 16:9 en boy oranına kilitlemeye zorlayın.
-     * **Yakınlaştırılmış Görüntüyü Kaydırma (Pan Zoom)**: Yakınlaştırdıktan sonra, **orta fare düğmesini (kaydırma tekerleği)** basılı tutabilir ve büyütülmüş görünümü video görüş alanı çevresinde serbestçe kaydırmak için imleci sürükleyebilirsiniz. Bu, Canlı görünümde, Oynatma Arşivinde ve Mini oynatıcıda çalışır.
-   * **Sıfırla**: Büyüteç simgesi yakınlaştırıldığında simgesini değiştirir (eksi işaretli kırmızı kenarlık). Tıklandığında yakınlaştırma hemen sıfırlanır ve tam kamera yayınına geri dönülür.
-6. **Dört Ok Simgesi (PTZ Kontrolü)**: Yalnızca kaydedicinin PTZ özellikli olarak rapor ettiği kanallarda gösterilir (ISAPI `PTZCtrlProxy` / `PTZCtrl` yetenekleri aracılığıyla otomatik olarak algılanır; yetenek belirlenemezse simge yine de gösterilir). Buna tıklamak, görünüm alanının sol tarafındaki ekrandaki PTZ pedini değiştirir:
-   * **Yön Düğmeleri**: Kamerayı hareket ettirmek için sekiz oktan (yukarı, aşağı, sol, sağ ve çapraz) herhangi birini basılı tutun; düğme bırakıldığı anda durur.
-   * **Hız (orta)**: PTZ hızını gösterir (`1–7`, varsayılan `4`). Sol tıklama onu artırır, sağ tıklama ise azaltır.
+### Görünüm Penceresi Kontrol Kaplamaları
+Her kamera döşemesinin sağ alt köşesinde (kullanıcı arayüzü ayarlarına bağlı olarak her zaman görünür veya fareyle üzerine gelindiğinde), altı adede kadar kontrol içeren **birleşik bölümlere ayrılmış eylem çubuğu** (arka plan şeffaflığı ayarlanabilir) bulunur. Sol üst köşede ayrıca bağlantı durumu ve **GPU/CPU kod çözme etiketi** (isteğe bağlı sürücü ve tahmini VRAM ayrıntılarıyla birlikte) görüntülenebilir.
+
+1. **Kamera Simgesi (Anlık Görüntü)**: Doğrudan kod çözücüden yerel çözünürlükte bir JPEG karesi (kalite 98) çeker ve 1 saniye boyunca turuncu renkte (`#ff7a00`) yanıp söner.
+2. **Oynat Simgesi (Arşiv)**: Yapılandırılmış geri sarma dengesinden başlayarak söz konusu kamera için `PlaybackWindow` öğesini açar (*Ayarlar → Oynatma*).
+3. **Eğimli Ok Simgesi (Hızlı Oynatma / Mini oynatıcı)**: Son 30 dakikayı, Canlı Görünüm'den ayrılmadan doğrudan kamera döşemesi içinde oynatır.
+   * **Kontroller**: Oynat/Duraklat, zaman damgası ve göreli dengeleme (ör. `-12:34`), deniz mavisi kayıt bölümlerine sahip etkileşimli zaman çizelgesi kaydırıcısı, hız geçişi (`1x`, `2x`, `4x`) ve kapatma düğmesi (`✕`).
+   * **Yakınlaştırma ve Kaydırma**: Mini oynatıcının içinde tam etkileşimli çerçeve yakınlaştırma ve orta tıklatmayla kaydırma çalışması.
+4. **1:1 Simge (Yerel Ölçek)**: Videoyu piksel piksel, esnemeden kendi doğal çözünürlüğünde görüntüler (etkin olduğunda parlak deniz mavisi renkle vurgulanır).
+5. **Büyüteç Simgesi (Etkileşimli Yakınlaştırma)**: Bir bölgeyi dijital olarak yakınlaştırmak için bir dikdörtgeni sürükleyin:
+   * **Orantılı yakınlaştırma**: 16:9 en boy oranını kilitlemek için sürüklerken **Shift** tuşunu basılı tutun.
+   * **Pan Zoom**: **orta fare düğmesini** basılı tutun ve yakınlaştırılan görüntünün (Canlı, Arşiv ve Mini oynatıcı) etrafında kaydırma yapmak için sürükleyin.
+   * **Sıfırla**: Tam çerçeveye dönmek için kırmızı kenarlı eksi büyüteci tıklayın.
+6. **Dört Ok Simgesi (PTZ Kontrolü)**: Yalnızca PTZ özellikli kanallarda gösterilir (ISAPI `PTZCtrlProxy` / `PTZCtrl` aracılığıyla otomatik olarak incelenir; yetenekler belirlenemezse görünür kalır). Kaydedici veya kamera başına devre dışı bırakılabilir. Ekrandaki PTZ pedini değiştirmek için tıklayın:
+   * **8 yönlü D-pad**: Çapraz olarak kaydırmak/eğmek/hareket ettirmek için basılı tutun; durdurmak için bırakın.
+   * **Hız seçici (orta)**: `1–7` (varsayılan `4`). Daha hızlı sol tıklayın, daha yavaş sağ tıklayın.
    * **+ / −**: Basılı tutulduğunda optik yakınlaştırma/uzaklaştırma.
-   * **Klavye**: Tam ekranda (veya 1x1 düzende), ok tuşları basılı tutulduğunda kamerayı kaydırır ve eğebilir. Tam ekrandan çıkıldığında, kamera değiştirildiğinde veya odak kaybolduğunda da hareket otomatik olarak durur.
+   * **Sürükleme kolu ve Kapatma düğmesi**: Pedi yeniden konumlandırmak için köşedeki tutma tutamacını sürükleyin (sıfırlamak için çift tıklayın). Hareketi durdurmak, pedi gizlemek ve klavye odağını görünüm portuna döndürmek için sağ üst köşedeki dairesel kapatma (`×`) düğmesine tıklayın.
+   * **Klavye**: Tam ekranda, 1x1 düzende veya PTZ paneli açıkken ok tuşları pan/tilt yapar (`Esc` paneli ızgara görünümünde kapatır). Odak kaybolduğunda, kaynak değiştirildiğinde veya tam ekrandan çıkıldığında hareket otomatik olarak durur.
 
 ---
 
 ## 5. Ekran Düzenleri, Ön Ayarlar ve Araç Çubuğu
 
-Düzenler, ekrandaki kameraların düzenini düzenlemenize olanak tanır. **Ön Ayarlar** sekmesinden (yıldız simgesi) şunları yapabilirsiniz:
-* **Yeni Ön Ayarlar Oluşturun**: İstediğiniz sütun ve satır yapılandırmasıyla (ör. 2x2, 3x3, 4x4) kendi düzeninizi ekleyin.
-* **Kameraları Atama ve Değiştirme**: NVR kamera listesinden veya Kamera Arama penceresinden herhangi bir kamerayı sürükleyin ve doğrudan ana kılavuzdaki bir görünüm alanına bırakın (veya bir görünüm alanı seçin ve yeşil **"+"** düğmesini tıklayın). Canlı Görünüm'de iki kamerayı değiştirmek için, bir döşemeyi alın ve doğrudan ızgaradaki başka bir yuvaya sürükleyin; imleç kavrayan bir ele dönüşür ve hedef hücreyi temiz bir şekilde vurgular; sağ tıklama bağlam menüsü seçeneği **"Görünüm pencerelerini değiştir"** de kullanılabilir durumda kalır.
+**Ön Ayarlar** sekmesinde (yıldız simgesi) kayıtlı düzenleri yönetin:
+* **Yeni hazır ayarlar oluşturun**: İstediğiniz sütun/satır sayısına sahip (ör. 2x2, 3x3, 4x4) özel düzenler ekleyin.
+* **Özel rozet rengi ve kod çözme modu**: Özel bir rozet rengi atayın ve düzen başına **Video Kod Çözme (`Default` / `GPU` / `CPU`)**'yi geçersiz kılın.
+* **Kameraları atama ve değiştirme**: Kameraları *Kaydedici Kameralar* veya *Kamera Arama*'dan herhangi bir görünüm alanına sürükleyin (veya bir kutucuk seçip **+** öğesine tıklayın). Değiştirmek için bir görünüm penceresini diğerine sürükleyin veya **Görünüm pencerelerini değiştir** seçeneğini sağ tıklayın.
 
-### Üst Çubuk Düğmeleri (Üst Araç Çubuğu)
-Üstteki kayan araç çubuğu kapsamlı bir gezinme ve uygulama kontrol düğmeleri seti sağlar:
-1. **Pencereyi Kapat (Kırmızı ✕ Düğmesi)**: Etkin pencereyi kapatır. Yanlışlıkla yapılan tıklamaları önlemek için kapanış olayını durdurur ve uygulamadan çıkmayı onaylamanız için bir iletişim kutusu görüntüler.
-2. **Sabitleme Düğmesi**: Üst araç çubuğunun otomatik gizleme davranışını kontrol eder. Pim dikey olarak işaretlendiğinde (sabitlenmiş durum), çubuk yerine kilitlenir ve kalıcı olarak görünür kalır. Pim -45 derece döndürüldüğünde (sabitlenmemiş durum), fare alanı terk ettiğinde çubuk otomatik olarak yukarı doğru kayar ve görüş alanının dışına çıkar.
-3. **Tam Ekran (Yeşil Ok Simgesi)**: Etkin pencereyi anında tam ekran moduna geçirir ve geri döndürür. Tam ekran modunda oklar içe doğru işaret eder (daralır), pencereli modda ise dışarı doğru işaret eder (genişler).
-4. **Küçült (Cyan Minimizasyon Simgesi)**: Uygulama penceresini görev çubuğuna küçültür. Geri yüklemek, pencereyi tam olarak önceki durumuna döndürür (ör. büyütülmüş veya tam ekran).
-5. **⚙️ SEÇENEKLER (OPCJE)**: Yapılandırma seçenekleri penceresini açar/kapatır. Pencere zaten açıksa bu düğmeye basıldığında pencere kapanır.
-6. **📺 YENİ PENCERE (ŞİMDİ OKNO)**: Kamera düzenlerinizi birden fazla monitör kurulumuna genişletmek için mükemmel olan yeni, bağımsız ve tamamen yapılandırılabilir bir `Auxiliary Window` açar.
-7. **ARŞİV**: Etkin zaman çizelgesi ve takvime sahip boş bir `PlaybackWindow` (kayıt oynatıcısı) açar ve kenar çubuğu listesi aracılığıyla herhangi bir yapılandırılmış NVR'den manuel akış ve kamera kanalı seçimlerine olanak tanır.
-8. **TALİMATLAR (INSTRUKCJA)**: Etkin yerel ayarınıza bağlı olarak tüm kullanıcı dokümantasyonunu İngilizce veya Lehçe olarak yükleyen bu kılavuz penceresini açar.
-9. **📊 STATS (STATYSTYKI) Anahtarı**: Sistem İstatistikleri izleme panelini ekranın sol kenarından dışarı kaydırmak için geçiş anahtarı.
-10. **Izgara Kilit Anahtarı (Asma Kilit)**: AÇIK konuma getirildiğinde (parlak turuncu renkle vurgulanır), bitişik ızgara düğmelerinde ızgarayı yeniden boyutlandırma işlemlerini devre dışı bırakarak aktif kamera düzeninizi kazara yapılan değişikliklerden korur.
-11. **Izgara Boyutu Seçicileri (1x1'den 9x9'a kadar)**: Görüntü alanınızın satır ve sütun yapısını anında tanımlamanıza olanak tanıyan dokuz düğmeden oluşan bir satır (tek bir kamera 1x1 görünümünden 9x9 düzeninde 81 eşzamanlı kamera beslemesine kadar). Şu anda aktif olan boyut parlak turuncu renkte vurgulanır.
-12. **Daha Fazla Seçenek (Üç satırlı Hamburger Menüsü)**: Gelişmiş ızgara ayarı, geometri ayarları ve hata ayıklama seçenekleri için kayan `Layout & Grid Tools` araç kutusunu açan düğme (aşağıda ayrıntılı olarak açıklanmıştır).
-13. **Ön Ayar/Görüntüleme Düğmeleri**: Araç çubuğunun sağ tarafında, yapılandırılmış ve görünür ön ayar düzenlerinizi temsil eden dinamik olarak oluşturulmuş düğmeler (ör. *📹 NVR*, *Görüntüleme 1*, vb.). Bir düğmeye tıklamak hemen ızgarayı değiştirir. Aktif görünüm parlak ışık-turkuaz renkte vurgulanır.
+### Üst Araç Çubuğu Kontrolleri
+1. **Pencereyi Kapat (kırmızı ✕)**: Çıkış onayı ister.
+2. **Sabitleme Çubuğu**: Üst çubuğu görünür şekilde kilitler veya otomatik gizlemeyi etkinleştirir.
+3. **Tam Ekran**: Tam ekran moduna geçiş yapar.
+4. **Küçült**: Pencereyi simge durumuna küçültür ve önceki durumuna geri yükler.
+5. **SEÇENEKLER**: Sol taraftaki paneli açar (kaydediciler, düzenler, gruplar, ayarlar, içe/dışa aktarma, değişiklik günlüğü, hakkında).
+6. **YENİ PENCERE**: Yardımcı bir çoklu monitör penceresi açar.
+7. **SEARCH**: Kamera Aramayı açar (`Ctrl+F` / `Ctrl+S`).
+8. **NVR DURUMU**: Yeşil veya yanıp sönen kırmızı sağlık göstergesi açılıyor `NvrStatusDialog`.
+9. **ARŞİV**: Oynatma Arşivi penceresini açar.
+10. **MANUEL**: Bu dokümantasyon penceresini açar.
+11. **İSTATİSTİKLER**: Sol Sistem İstatistikleri paneline geçiş yapar.
+12. **Izgarayı Kilitle (Asma Kilit)**: Izgara boyutlarını yanlışlıkla yapılan değişikliklere karşı kilitler.
+13. **Izgara Boyutu Düğmeleri (1x1 - 9x9)**: 1 ile 81 eşzamanlı döşeme arasında geçiş yapar.
+14. **Diğer Seçenekler (Hamburger Menüsü)**: `Layout & Grid Tools` öğesini açar.
+15. **Ön Ayar / Görünüm ve Grup Düğmeleri**: Dinamik olarak oluşturulmuş düzen ve grup düğmeleri.
 
-### Gelişmiş Izgara Özelleştirmesi ve Oranları (Yerleşim ve Izgara Araçları)
-Hamburger (Daha Fazla Seçenek) menüsünü açmak, özel bir düzen araç kutusunu getirir. Kontrollerini etkinleştirmek için:
-1. **Araçlar bölmesinin kilidini aç**: En üstteki "Araçlar bölmesinin kilidini aç" anahtarını açın. Bu, karmaşık düzenlerde kazara değişiklik yapılmasını önlemeye yönelik açık bir güvenlik önlemidir.
-2. **Özel Pencere Bölme (F2 veya Basılı Tut)**: Araç kutusu, 1x1'den 9x9'a kadar ızgara bölme düğmelerini görüntüler. Son derece gelişmiş bir özellik, **bölüm boyutlarını geçersiz kılma ve düzenleme** yeteneğidir. Farenin sol tuşuyla herhangi bir ızgara düğmesini tıklayıp basılı tutarsanız (veya odaklanıp **F2**'ye basarsanız), bir metin kutusu görünür. Herhangi bir özel veya asimetrik bölümü (`2x3`, `1x4` vb. gibi) yazıp Enter tuşuna basabilirsiniz. Düğme anında yeniden programlanır ve tıklandığında özel düzeniniz ana görünüm penceresine uygulanır.
-3. **Geometri Oranları**: Izgara görüntüsünün belirli en boy oranlarına zorlanmasına olanak tanır:
-   * **16:9 En Boy Oranı**: Izgara kapsayıcısını geniş ekran 16:9 formatına (modern IP kameralar için standart) kilitler ve ölçeklendirir.
-   * **4:3 En Boy Oranı**: Izgara kabını geleneksel 4:3 oranına (eski analog/IP kameralarda yaygındır) uyarlar.
-4. **Izgara İşlemleri (Vurgulanan Hücreleri Birleştir)**: Asimetrik hücre birleştirme özelliğine erişin (Bölüm 9.2'de ayrıntılı olarak açıklanmıştır).
+### Düzen ve Izgara Araçları (`ToolsWindow`)
+Yenilenen `ToolsWindow` aktif görünüm başlığını gösterir, yardımcı pencereler için tam ekranı destekler ve `Esc` ile kapanır:
+1. **Araçlar bölmesinin kilidini açın**: Yanlışlıkla yapılan düzenlemeleri önleyen güvenlik düğmesi.
+2. **Özel Izgara Bölümü (`F2` / Basılı tutun)**: Özel bir asimetrik bölmeyle yeniden programlamak için bir ızgara boyutu düğmesini basılı tutun veya seçin ve **`F2`** tuşuna basın (örn. `2x3`, `1x4`).
+3. **Geometri Oranı**: Kuvvet **16:9** veya **4:3** ızgara geometrisi.
+4. **Video Sığdır ve Görüntü Alanlarını Sıfırla**: Entegre `Stretch` / `Fit` / `Fill` seçici ve **Görüntü pencerelerini sıfırla** düğmesi.
+5. **Yerleşim Başına Kod Çözme Modu**: Etkin düzeni *Varsayılan*, *GPU* ve *CPU* arasında değiştirin.
+6. **Izgara Kilidi ve Hücre İşlemleri**: Senkronize ızgara kilidi geçişi, **Vurgulanan Hücreleri Birleştir** ve **Seçili Hücreyi Böl**.
 
-
-### Grupları, Katlanabilir Bağlantı Kutularını ve Sürükle ve Bırak Organizasyonunu Görüntüle
-**Düzen Grupları**, çok sayıda kamera düzenini yönetirken, ilgili **Özel Düzenleri**, **NVR Görünümlerini** ve **NVR Izgaralarını** canlı video akışlarını kesmeden veya düzenleri zamanından önce değiştirmeden etiketli, daraltılabilir çerçeveler içinde paketleyerek üst çubuğu temiz tutar.
+### Düzen Grupları, Katlanabilir Bağlantı Kutuları ve Sürükle ve Bırak Siparişi
+Yeniden tasarlanan **Düzen Grupları** düzenleyicisi, **canlı üst çubuk önizlemesi**, sürükle ve bırak sıralaması, ayırıcılar ve temiz **Gizli / Yalnızca grup / Çubukta** geçişlerini içeren iki sütunlu bir düzene sahiptir.
 
 #### Grup Oluşturma, Yeniden Adlandırma ve Silme
-1. Seçenekler panelini (**{ICON:options}**) açın ve **Düzen Grupları**'nı seçin (**Ön Ayarlar** altındaki dördüncü sekme).
-2. **Yeni grup adı...** alanına bir ad yazın ve **Grup oluştur**'u tıklayın (veya **Enter** tuşuna basın).
-3. Adını satır içinde düzenlemek için listedeki herhangi bir grup başlığı alanına tıklayın ve kaydetmek için **Enter** tuşuna basın.
-4. Grup kapsayıcısını silmek için grubun yanındaki çöp kutusu simgesini tıklayın; içindeki tüm düzenler güvende ve zarar görmeden kalır. **Tüm grubu çöz** seçeneğini kullanmak, tüm düzenleri olduğu gibi korurken her grubu çözer.
+1. Seçenekler'i (**{ICON:options}**) açın ve **Düzen Grupları**'nı seçin (**Ön Ayarlar**'ın altında).
+2. **Yeni grup adı...** alanına bir ad yazın ve **Grup oluştur**'a tıklayın (veya **Enter** tuşuna basın).
+3. Yeniden adlandırmak için grup adı alanını tıklayın ve **Enter** ile onaylayın.
+4. Çöp kutusu simgesi yalnızca grubu siler (düzenler bozulmadan kalır). **Grubu dağıtma** tüm grupları aynı anda kaldırır.
 
 #### Düzenleri Atama ve "Gruplanmamış olarak da göster"
-* Üyeliği değiştirmek için alttaki **Tüm Düzenler** / **Gruplanmamış** havuzu veya herhangi bir grup kartını genişletin.
-* Herhangi bir düzen (**Düzen**, **NVR Görünümü**, **NVR Izgarası**) aynı anda bir veya daha fazla gruba ait olabilir.
-* Bir düzen bir gruba ait olsa bile, bu düzenin yanında **Gruplanmamış olarak da göster** seçeneğini açabilirsiniz, böylece grupların dışındaki üst çubukta ekstra bağımsız bir kısayol düğmesi görünür kalır.
+* Herhangi bir düzen (**Özel**, **NVR Görünümü** veya **NVR Izgarası**) bir veya daha fazla gruba ait olabilir.
+* **Gruplanmamış olarak da göster** seçeneğinin etkinleştirilmesi, grup üyeliğine ek olarak söz konusu düzen için üst çubukta bağımsız bir düğme tutar.
 
-#### Daraltılmış Hap ve Genişletilmiş Grup Çerçevesi
-* **Daraltılmış durum**: Standart görünüm düğmesiyle tam olarak aynı yükseklikte, NVR ağ simgesini ve grup adını büyük harfle gösteren kompakt bir hap olarak görüntülenir. Bu grup içindeki bir düzen şu anda etkinse, daraltılmış düğme camgöbeği rengine döner ve **etkin görünümün adını daha küçük bir alt başlık olarak** doğrudan grup adının altında görüntüler. Grubu sorunsuz bir şekilde genişletmek için daraltılmış hapı tıklayın.
-* **Genişletilmiş durum**: NVR ağ simgesini, büyük harf başlığını, Pin değiştirmeyi ve içindeki tüm üye görüntüleme düğmelerini görüntüleyen çerçeveli bir yerleştirme kutusu şeklinde sorunsuz bir şekilde açık bir şekilde animasyon oluşturur. Manuel olarak geri katlamak için grup başlığının solundaki daraltma işaretini (`▾`) tıklayın.
+#### Daraltılmış Düğme ve Genişletilmiş Kutu
+* **Daraltılmış**: Grup adını büyük harflerle görüntüleyen standart görünüm düğmesinin yüksekliğiyle eşleşir (artı üye görünümü etkin olduğunda altta etkin görünüm adı).
+* **Genişletilmiş**: Bir raptiye simgesi, daraltma oku (`▾`) ve atanmış tüm görünümler için düğmelerle kenarlıklı bir kapsayıcıya sorunsuz bir şekilde animasyon uygular.
 
-#### Sabitleme Açma ve Otomatik Daraltma Davranışı ({ICON:pin})
-Her grupta, **Düzen Grupları**'nda, üst çubuk başlık çubuğundaki **{ICON:pin} Pin** simgesiyle gerçek zamanlı olarak senkronize kalan **Varsayılan olarak daraltılmış** geçiş düğmesi bulunur:
-* **Sabitlenmiş açık (dikey camgöbeği raptiye / "Varsayılan olarak daraltılmış" KAPALI)**: Grup, siz onu manuel olarak daraltana veya raptiyeyi kapatana kadar kalıcı olarak genişletilmiş durumda kalır.
-* **Varsayılan olarak daraltılmış (eğik gri raptiye / "Varsayılan olarak daraltılmış" AÇIK)**: Varsayılan olarak daraltılmış bir grubu genişletmek, bu grubun görünümlerine geçici olarak göz atmanıza olanak tanır, daha sonra grup dışında herhangi bir yeri tıklattığınızda, fare imlecini üst çubuk alanının dışına çıkardığınızda, üst çubuğun kendisini daraltır veya başka bir varsayılan olarak daraltılmış grubu açar açmaz **otomatik olarak daraltılır**. Zaten açık olan bir grubun sabitlemesini kaldırmak, onu hemen varsayılan olarak daraltılmış olarak işaretler ve siz başka bir yere tıklayana veya üst çubuktan çıkana kadar açık bırakır.
+#### Sabitleme ve "Varsayılan olarak daraltılmış" ({ICON:pin})
+* **Dikey olarak sabitlendi (kapalı)**: Manuel olarak daraltılıncaya kadar genişletilmiş durumda kalır.
+* **Varsayılan olarak daraltılmış (açık)**: Dışarıya tıklandığında, üst çubuğun dışına çıkıldığında, üst çubuk gizlendiğinde veya otomatik olarak daraltılan başka bir grup genişletildiğinde otomatik olarak daraltılır.
 
-#### Sürükle ve Bırak Sıralama ve Satır Kesme Ayırıcıları (`↵`)
-* **Üst çubuk ana dizisi**: Bağımsız görünüm düğmelerinin, gruplarının ve ayırıcılarının soldan sağa görüntülenme sırasını tam olarak ayarlamak için **Ayarlar → Düzen Grupları**'nın üst kısmındaki **Ana üst çubuk dizisi** kutusunun içine çipleri yatay olarak sürükleyin.
-* **Grupları ve iç görünümleri yeniden sıralama**: Grup listesini yeniden sıralamak için grup kartlarını dikey olarak sürükleyin (veya yukarı/aşağı okları kullanın) ve üye düzenlerini tercih ettiğiniz sıraya sürüklemek için Ayarlar'da herhangi bir grup kartını genişletin. **Ön Ayarlar**'da düzenler sürükle ve bırak yöntemiyle de yeniden sıralanabilir.
-* **Satır Sonu Ayırıcıları Ekleme (`Add separator`)**: Üst çubuk dizisinde herhangi bir yere mor bir `↵ Line break` yongası eklemek için **Ayırıcı ekle**'yi tıklayın (kaldırmak için `×` simgesini tıklayın).
-* **Akıllı Ayırıcı Kuralı**: Bir ayırıcının yanındaki bitişik gruplar **daraltıldığında**, daraltılmış grup düğmeleri aynı satırda tam yapılandırılmış sıralarına göre bir arada kalır; Ayırıcının etrafındaki her iki taraf da **genişletilmiş** bir grup içerdiğinde, ayırıcı genişletilmiş gruptan önceki ve/veya sonraki satırları otomatik olarak temiz bir şekilde keser, böylece çok satırlı araç çubukları düzgün bir şekilde hizalanmış kalır.
-* Tüm üst çubuk ve grup değişiklikleri, ana ve yardımcı (`New Window`) ekranlarda canlı olarak güncellenirken mevcut RTSP/NVR kamera akışlarının sorunsuz çalışmasını sağlar.
+#### Sürükle ve Bırak Sıralaması ve Satır Sonu Ayırıcıları (`↵`)
+* Gruplandırılmamış görünümleri, grupları ve ayırıcıları düzenlemek için döşemeleri **Üst çubuk sırasına göre** yatay olarak sürükleyin.
+* Bir `↵ New line` işaretçisi eklemek için **Ayırıcı ekle**'yi tıklayın (bitişik gruplar genişletildiğinde satırları böler).
+* Tüm değişiklikler, video akışlarını kesintiye uğratmadan ana ve yardımcı pencereler arasında canlı olarak senkronize edilir.
 
 ---
 
 ## 6. Sistem İstatistikleri Paneli (Sistem İstatistikleri)
 
-Canlı Görünüm ekranının sol kenarından dışarı doğru kayan bu panel, bilgisayarın durumunu ve uygulama tarafından oluşturulan yükü izler:
-* **İzlenen Parametreler**:
-  * **CPU / RAM**: Ana işlemcinin kullanımı (tüm çekirdeklerin %'si olarak) ve doğrudan `kvision` işlemi ve ilgili indirici alt işlemleri tarafından kullanılan RAM.
-  * **GPU / VRAM**: Grafik kartı çekirdek kullanımı (% olarak) ve oluşturma ve donanım kod çözme tarafından kullanılan VRAM grafik belleği miktarı (`nvidia-smi`'daki XML ayrıştırıcısını kullanan GPU işlemlerinin tam listesini destekler).
-  * **AĞ (Net)**: Uygulamanın tüm aktif canlı oynatıcılardan, arşiv oynatıcılardan ve kayıt indirme işlemlerinden gerçek indirme aktarım hızı.
-* **Çoklu iş parçacığı (Kekiksiz)**: İşlem ve GPU veri toplama, ayrı bir sistem iş parçacığında (`StatsWorker`) çalışır. Bu, video oluşturmada mikro takılmaları önler (kare düşüşü olmaz).
-* **Sabitleme Özelliği**: **"Sabitle"** düğmesinin (pin simgesi) tıklatılması, paneli genişletilmiş durumunda kilitler.
-* **Estetik**: Grafiklerde parlak, neon yeşili kenarlıklar, grafik eğrisinin altında degrade dolgu ve metnin okunabilirliğini sağlamak için dengeli %35 arka plan şeffaflığı bulunur.
+Bilgisayarın sağlığını ve uygulama yükünü izlemek için Canlı Görünüm'ün sol kenarından dışarı doğru kayar:
+* **Çift Hatlı Grafikler (Toplam Sistem ve KVision)**:
+  * **CPU**: KVision'ın kendi proses CPU kullanımının yanı sıra genel sistem CPU kullanımı.
+  * **GPU / VRAM**: Grafik kartı çekirdek yükü ve VRAM kullanımı (toplam sistem - KVision karşılaştırması) artı aktif GPU yuvaları. Özel GPU'ları (NVIDIA NVML / `nvidia-smi`, AMD, Windows DXGI) ve **tümleşik GPU'ları** (Intel `i915`/`xe`, AMD APU, Windows paylaşımlı GPU belleği) destekler.
+  * **RAM**: `kvision` ve alt süreçlerin bellek kullanımı.
+  * **Ağ**: Tüm etkin canlı, arşiv ve indirme oturumlarındaki gerçek gelen bit hızı.
+* **Çok iş parçacıklı (`StatsWorker`)**: Veri toplama, video karesi düşüşlerini önlemek için özel bir iş parçacığında çalıştırılır.
+* **Pin Değiştirme**: Paneli genişletilmiş olarak kilitlemek için **Açık tut**'u (pin simgesi) tıklayın.
 
 ---
 
 ## 7. Kayıttan Yürütme Arşiv Oynatıcısı
 
-Belirli bir kamera veya kaydedicinin yanındaki saat/oynat simgesine tıklanarak kullanılabilir. Birden fazla Hikvision kameradan gelen arşivlenmiş kayıtların tam zamanlı senkronizasyonla eşzamanlı olarak görüntülenmesine olanak tanır.
+Birden fazla kanaldaki senkronize Hikvision kayıtlarını incelemek için herhangi bir kamera veya kaydedicideki oynat/arşivle simgesini kullanarak açın.
 
 ### Zaman Çizelgesi ve Kontroller:
-* **Hızlı Başlangıç ​​(15 dakika geri)**: Arşivi canlı görüntüden açarken, oynatıcı otomatik olarak **mevcut sistem saatinden tam olarak 15 dakika önce** bir andan itibaren başlar (gece yarısı başlamak yerine). Bu, henüz meydana gelen bir olayın anında görüntülenmesine olanak tanır.
-* **Gezinme**: Zaman çizelgesi, farenin sol tuşuyla sürüklenerek sola ve sağa kaydırılabilir.
-* **Yakınlaştırma (Ölçeklendirme)**: Fare kaydırma tekerleğini (veya Yakınlaştırma düğmelerini) kullanarak zaman çizelgesi ölçeğini, tüm günü görüntülemekten 10 dakikalık hassas bir görünüme kadar sorunsuz bir şekilde değiştirebilirsiniz.
-* **Hızlı Yakınlaştırma Kısayolları**: Alttaki kontrol çubuğu, zaman çizelgesi görünümünü anında ölçeklendirmek için özel dairesel simge düğmelerine sahiptir:
-  * **"1sa" simgesi**: 1 saatlik bir aralıkta ayrıntılı inceleme için zaman çizelgesini yakınlaştırır.
-  * **"8sa" simgesi**: 8 saatlik bir aralığı görüntülemek için zaman çizelgesini yakınlaştırır.
-  * **"24h" simgesi**: Yakınlaştırmayı 24 saatlik günün tamamını tek bir ekrana sığdıracak şekilde sıfırlar.
-  * **Orta (Hedef) simgesi**: Kırmızı oynatma göstergesi ekranın tam ortasında olacak şekilde zaman çizelgesini hemen ortalar (eski metin düğmesinin yerini alır).
-* **Tarihte Gezinme (Takvim ve Günler)**: Görüntülenen tarihin yanındaki kontroller hızlı atlamalara izin verir:
-  * **"<" (Önceki Gün)** ve **">" (Sonraki Gün)** düğmeleri: Takvim iletişim kutusunu açmadan anında 24 saat geri veya ileri atlamanıza olanak tanır.
-  * **Takvim simgesi**: Belirli bir tarihi seçmek için takvim açılır penceresini açar.
-  * **Yenileme simgesi**: Kayıtların yeni bir şekilde aranmasını sağlar. Buna tıklamak, tüm aktif kanallar için kayıt kullanılabilirliği bölümlerinin yerel önbelleğini tarar ve NVR'ye yeni sorgular gönderir; bu, yalnızca birkaç dakika önce kaydedilen dosyaları yüklemek için son derece faydalıdır (eski metin düğmesinin yerini alır).
-  * **Bugün (Bugünün tarihi/numarası) simgesi**: Anında geçerli güne geri döner (eski metin düğmesinin yerini alır).
-* **Oynatma Hızı Kısayolları**:
-  * **"1x", "2x" ve "4x" simgeleri**: Oynatma hızı çarpanını anında değiştirin.
-* **VCR Atlama Düğmeleri**:
-  * **"15", "45" ve "60" simgeleri ile dairesel oklar**: Belirtilen saniye sayısı kadar hızla geri veya ileri atlamanızı sağlar.
-* **Kayıt Kullanılabilirlik Çubukları**: Kaydedici diskinde bulunan video bölümlerini temsil eden renkli çubuklar, zaman çizelgesinin altında oluşturulur. Önbellekleme sistemi, sürükleme sırasında bunların titremesini önler.
-* **Otomatik takip (Gösterge izleme)**: Oynatma göstergesi (dikey kırmızı çizgi) sürekli olarak izlenir. Gösterge zaman çizelgesinin görünür aralığının dışına çıkarsa görünüm otomatik olarak göstergeyi ortalayacak şekilde kaydırılacaktır. Bu seçenek, göstergenin kullanıcı tarafından manuel olarak sürüklenmesi sırasında akıllıca kilitlenir.
+* **Yapılandırılabilir Geri Sarma Ofseti**: Canlı Görünüm'den arşiv oynatmanın açılması, *Ayarlar → Oynatma* (`playbackOffsetSeconds`) bölümünde yapılandırılan ofset kadar geriye atlar.
+* **Yapılandırılabilir Varsayılan Zaman Çizelgesi Aralığı**: *Ayarlar → Oynatma* bölümünde varsayılan görünür zaman çizelgesi süresini (`playbackTimelineHours`) ayarlayın.
+* **Arşivde Büyük Izgaraları Duraklat**: Arşiv görüntülerini incelerken yoğun canlı ızgaraları duraklatmak için `pauseLargeGridsOnArchive`'ı (kamera eşiğiyle) etkinleştirin.
+* **Gezinme ve Yakınlaştırma**: Zaman çizelgesini fareyle sola/sağa sürükleyin ve kaydırma tekerleğiyle sorunsuz bir şekilde yakınlaştırın.
+* **Hızlı Yakınlaştırma Kısayolları**: Yuvarlak **1h**, **8h** ve **24h** düğmeleri ve **Merkez (artı işareti)** simgesi.
+* **Tarihte Gezinme**: **<** (previous day), **>** (ertesi gün), **Takvim**, **Yenile** (önbelleği temizler ve yeniden sorgulamalar) ve **Bugün**.
+* **Hız ve VCR Atlamaları**: **1x**, **2x**, **4x** oynatma hızları ve **15**, **45**, **60** saniye atlama düğmeleri.
+* **Kullanılabilirlik Çubukları ve Otomatik Takip**: Renkli çubuklar, diskte kayıtlı bölümleri gösterir. Kırmızı oynatma kafası sürekli olarak izlenir ve görünümden çıkarken otomatik olarak ortalanır (manuel olarak sürüklerken duraklatılır).
 
-### İzleme Penceresindeki Kamera Yan Paneli
-Oynatıcının sağ kenarındaki dikey bir yan liste, yapılandırılmış tüm NVR'leri ve bunların kamera kanallarını listeler:
-* **Kanal Ekleme ve Yeniden Düzenleme (Sürükle ve Bırak ve Tıklama)**: Kenar çubuğundaki bir kanalı (veya onun **"+"** düğmesini) tıklayarak aktif yuvaya ekleyin veya halihazırda oynatılan kameraları kesintiye uğratmadan veya yeniden yüklemeden herhangi bir kamerayı doğrudan herhangi bir oynatıcı yuvasına (boş yuvalar dahil) sürükleyin. Ayrıca konumları değiştirmek için oyuncu yuvalarını arşiv ızgarasında doğrudan birbirleri arasında sürükleyebilirsiniz; kenar çubuğunda aktif bir kameraya tıklamak onu tekrar ızgaradan kaldırır.
-* **Kanal İçeriği Menüsü**: Oynatma kılavuzunda etkin bir video yuvasını sağ tıklattığınızda aşağıdakileri sağlayan bir menü açılır:
-  * Video kalitesini değiştirin (Ana Akış / Alt Akış).
-  * Aktif oynatıcıyı arşiv oynatmadan kapatın/kaldırın.
+### Arşiv Kamera Kenar Çubuğu
+Yapılandırılmış kayıt cihazlarındaki tüm aktif (devre dışı olmayan) kanalları listeler:
+* **Ekle ve Değiştir (Sürükle ve Bırak veya Tıkla)**: Bir kanalı (veya onun **+** düğmesini) tıklayın veya çalışan oyuncuları kesintiye uğratmadan herhangi bir oynatıcı yuvasına sürükleyin. Oyuncuları değiştirmek için yuvalar arasında sürükleyin.
+* **İçerik Menüsü**: Ana/Alt akışı değiştirmek veya oynatıcıyı kapatmak için bir yuvaya sağ tıklayın.
 
 ---
 
 ## 8. Kayıtların İndirilmesi (İndirici)
 
-Kayıttan Yürütme Arşivi penceresinden, kayıtların seçilen bölümlerini doğrudan bilgisayarınızın sürücüsüne MP4 dosyaları olarak indirebilirsiniz:
-1. Seçilen kameranın yanındaki indirme simgesine (aşağı ok) tıklayın.
-2. Zaman aralığını seçin (kaydın başlangıcı ve bitişi).
-3. Hedef dosya kaydetme konumunu seçin.
+Seçilen kayıt aralıklarını Oynatma Arşivi penceresinden doğrudan MP4'e aktarın:
+1. Kameranın indirme simgesine (aşağı ok) tıklayın.
+2. Başlangıç ve bitiş zaman aralığını seçin.
+3. Hedef yolunu seçin.
 4. **İndir**'i tıklayın.
 
 ### Gelişmiş İndirme Özellikleri:
-* **Sıralı Segment İndirme (1 GB'lık parçalar)**: Program, zaman aralığı sorgunuzu otomatik olarak fiziksel dosya segmentlerine (NVR sürücüsünde her biri yaklaşık 1 GB) böler ve bunları tek tek indirip dönüştürür (doğrudan `.mp4` biçimine dönüştürülen geçici `.pspart` dosyaları kullanarak). Bu, bellek taşması veya FFmpeg dönüşümünde takılmalar olmadan, uzun süreli aralıklarda son derece kararlı indirmeler sağlar.
-* **Genel İlerleme Görselleştirmesi**: İlerleme çubuğu (parlak deniz mavisi renk), tüm segmentlerde kameranın genel indirme ilerlemesini görüntüler. İlerleme çubuğunun üzerine yerleştirilen durum metni, herhangi bir arka planda okunabilirliği garanti etmek için bir taslak stiliyle birlikte geçerli kısmı ve yüzdeleri gösterir; örneğin `Downloading part 1 of 3... 45% (Overall: 15%)`.
-* **Dosya Adı IP Temizleme**: Video dosya adları (ve canlı/arşiv anlık görüntüleri), temiz ve insanlar tarafından okunabilir durumda kalmaları için NVR/DVR IP adreslerinden otomatik olarak çıkarılır (ör. `<RECORDER_IP>_4_Wejscie...` yerine `4_Wejscie_glowne_2026-06-15.mp4`).
+* **Sıralı Segment İndirme (1 GB parçalar)**: Uzun aralıkları otomatik olarak ~1 GB segmentlere böler ve bunları geçici `.pspart` dosyaları aracılığıyla sırayla `.mp4` içine indirir/yeniden düzenler.
+* **Anında Şifre Çözme (Akış Şifreleme BETA)**: Yapılandırılmış `streamKey` özelliğine sahip kaydediciler otomatik olarak şifreyi çözer ve oynatılabilir `.mp4` dosyalarının çıktısını alır.
+* **Özel Geçici İndirme Klasörü (`Default` / `Custom`)**: *Ayarlar → Kaydetme* bölümünden geçici `.pspart` dosyaları için özel bir dizin seçin; USB sürücüler, NAS paylaşımları veya bulutla senkronize edilmiş klasörler için idealdir.
+* **Genel İlerleme Görselleştirmesi**: Tüm segmentlerdeki hem mevcut parça ilerlemesini hem de genel yüzdeyi görüntüler.
+* **Dosya Adı IP Temizleme**: Kaydedici IP adreslerini video ve anlık görüntü dosya adlarından otomatik olarak çıkarır (ör. `4_Main_Entrance_2026-06-15.mp4`).
 
 ---
 
 ## 9. Seçenekler Penceresinde Gelişmiş Ayarlar ve Özelleştirme
 
-Seçenekler ve yapılandırma penceresi (`SideBar`) altı özel sekmeden oluşur:
+Seçenekler kenar çubuğu anlaşılır ana sekmeler ve alt sekmeler halinde düzenlenmiştir (*Görüntüleme Ayrıntıları* ve *Yerleşim ve Izgara Araçları* sağ tıklama veya hamburger menüsü aracılığıyla bağlamsal olarak açılır):
 
-### 1. Görünüm Ayrıntıları (Monitör Simgesi)
-Şu anda seçili ızgara döşemesinin gelişmiş parametrelerini görüntüler. Şunları yapmanızı sağlar:
-* Manuel yapılandırmalar için özel bir **Birincil Akış URL'si** (RTSP/ONVIF) ve **İkincil Yedekleme URL'si** yazın.
-* Seçilen kamera akışının ses kanalını sessize alma/sesi açma arasında geçiş yapın.
-* **FFmpeg Seçenekleri Geçersiz Kılma** metin kutusuna gelişmiş kod çözücü geçersiz kılmalarını girin.
-> [!İPUCU]
-> RTSP üzerinden en hızlı akış bağlantısı ve maksimum kararlılık için önerilen parametreler şunlardır:
-> ```ini
-> -analiz süresi 0 -probesize 500000 -fflags nobuffer -flags low_delay -rtsp_transport tcp
-> ```
+### 1. Kayıt Cihazları (Sunucu Simgesi)
+Tam Hikvision NVR/DVR bağlantı yöneticisi; SDK/HTTP/RTSP bağlantı noktaları, Yayın Anahtarı, PTZ geçişi, düzen geri yükleme ve etkin olmayan kanal geçişiyle kamera yönetimini içerir (bkz. Bölüm 3).
 
-### 2. Düzen ve Izgara Araçları (Kaydırıcı Simgesi)
-Gelişmiş ekran ızgarası özelleştirme seçenekleri:
-* Tam Ekran modu için hızlı geçiş.
-* **Asimetrik Hücre Birleştirme (Vurgulanan Hücreleri Birleştir)**: Son derece gelişmiş bir düzen düzenleyici. **Ctrl** veya **Shift** tuşunu basılı tutun ve ızgaradaki birden fazla bitişik döşemeyi seçmek için tıklayın veya **Shift** tuşunu basılı tutarak ve **Ok tuşları** ile gezinerek klavyenizi kullanın, ardından bunları daha büyük tek bir görünüm portunda birleştirmek için "Vurgulanan Hücreleri Birleştir" seçeneğini tıklayın. Bu, tamamen özel asimetrik ızgara tasarımları oluşturmanıza olanak tanır (örneğin, etrafını saran daha küçük yayınlara sahip devasa bir kamera paneli).
+### 2. Ön Ayarlar / Görünümler (Yıldız Simgesi)
+Kaydedilmiş ızgara düzenleri oluşturun, **sürükle ve bırak** yoluyla yeniden sıralayın, üst çubuğun görünürlüğünü değiştirin, bir **rozet rengi** seçin ve düzen başına **Video Kod Çözme (`Default` / `GPU` / `CPU`)** geçersiz kılın.
 
-### 3. Kayıt Cihazları (Sunucu Simgesi)
-Hikvision NVR/DVR cihazlarına bağlantılar için tam konfigürasyon yöneticisi (Bölüm 3'te ayrıntılı olarak açıklanmıştır).
+#### 2a. Düzen Grupları (Ön Ayarlar altında)
+Canlı üst çubuk önizlemeli iki sütunlu düzenleyici: daraltılabilir çerçeveli gruplar, **Varsayılan olarak daraltılmış** / varsayılanları sabitle, **Satır sonu** (`↵`) ayırıcılar, *Gizli / Yalnızca grup / Çubukta* geçişler ve sürükle ve bırak sıralaması (bkz. Bölüm 5).
 
-### 4. Ön Ayarlar (Yıldız Simgesi)
-Kaydedilmiş ızgara düzenleriniz ve kamera atamalarınız için yönetici. Boş ızgara şablonları oluşturmaya, sıralarını değiştirmeye, üst çubuk görünürlüğünü değiştirmeye ("Görünür" anahtarı aracılığıyla) veya bunları geçerli pencerede etkinleştirmeye olanak tanır.
+### 3. Ayarlar (Dişli Simgesi)
+* **Genel**:
+  * **Birden fazla uygulama örneğinin çalıştırılmasına izin ver** (varsayılan olarak tek örnek modu).
+  * **Yardımcı pencere sınırı** (`0–3`).
+  * **Yeniden başlatmanın ardından pencere konumlarını, monitörleri ve açık pencereleri hatırla** (`rememberWindowPlacement`).
+  * **Yeniden başlatmanın ardından yardımcı pencerelerde yüklü görünümü hatırla** (`rememberAuxiliaryLayouts`).
+  * **Pencere konumlarını varsayılana sıfırla** — canlı akışları kesintiye uğratmadan ana pencereyi ve tüm açık yardımcı pencereleri birincil monitöre geri taşır.
+  * **Tam teşhis günlükleri oluşturun** (`kvision_diagnostic.log`) — ayrıca WebUI'dan yeniden başlatmaya gerek kalmadan canlı olarak değiştirilebilir.
+  * **Güncellemeleri otomatik olarak kontrol et** (her 12 saatte bir), **Sessiz yanıp sönen güncelleme parlaması** ve **Özel güncelleme kanalı** (`updateChannel`).
+* **Kamera İstasyonu**:
+  * **KVision açıkken bilgisayarın uyku moduna geçmesini önleyin** (varsayılan olarak etkindir).
+  * **KVision açıkken ekranın karartılmasını ve ekran koruyucuyu önleyin** (varsayılan olarak etkindir; Linux'ta, masaüstü hizmetleri geç başlarsa veya yeniden başlarsa D-Bus engelleyicilerini otomatik olarak yeniden alır).
+  * **Oturum açtığımda KVision'ı tam ekran başlat** (Flatpak dışında Linux XDG otomatik başlatma; Windows `HKCU\...\Run` kayıt defteri anahtarı; varsayılan olarak devre dışıdır).
+* **Ses**:
+  * **Sesi tamamen devre dışı bırakın**.
+  * **Kamerayı tam ekrana büyütmek sesi açmaz**.
+* **NVR Durum İzleme (`NvrMonitoring`)**:
+  * Çevrimdışı/oturum açma hataları, aşırı CPU yükü (>%85), kaydedici donanım hataları, HDD hataları, biçimlendirilmemiş sürücüler ve döngü üzerine yazma olmadan tam sürücüler için ayrı ayrı geçişler.
+* **Oynatma**:
+  * Varsayılan geri sarma uzaklığı (`playbackOffsetSeconds`), varsayılan zaman çizelgesi aralığı (`playbackTimelineHours`) ve **Arşiv açıkken büyük ızgaralarda canlı görüntüyü duraklat** (`pauseLargeGridsOnArchive` + eşik).
+* **Kaydediliyor**:
+  * Varsayılan anlık görüntü yolu, varsayılan kayıt yolu ve `.pspart` dosyaları için **Geçici indirme klasörü (`Default` / `Custom`)**.
+* **Sistem Medya Yapılandırması (FFmpeg)**:
+  * Yeni kameralar için genel varsayılan FFmpeg seçenekleri (önerilen: `-analyzeduration 100000 -probesize 500000 -fflags nobuffer -flags low_delay`) ve **Tüm kameraları güncelle** düğmesi.
+  * > [!İPUCU]
+  * > Daha eski yapılandırmalarda, `-analyzeduration 0`'ı `-analyzeduration 100000` (0,1s) olarak değiştirin, böylece ses parçaları olmayan kameralar FFmpeg'in 5 saniyelik zaman aşımı boyunca durmaz.
+  * `-fflags nobuffer` gecikmeyi azaltır ancak kararsız bağlantılarda kekemelik yapabilir; `-flags low_delay` oluşturmayı hızlandırır ancak hızlı çekimde B-kare akışlarını lekeleyebilir.
+  * İlgili kutucuğu toplu güncellemelerden hariç tutmak için ayrı bir Görüntüleme Ayarları iletişim kutusunda **"Genel FFmpeg ayarlarını yoksay"** seçeneğini işaretleyin.
+* **Dil**: Sistem varsayılanı artı **22 ek dil** (toplam 23 yerel ayar).
 
-### 4a. Düzen Grupları (Gruplar Simgesi)
-Özel düzenleri, NVR görünümlerini ve NVR ızgaralarını üst çubuktaki daraltılabilir çerçeveli yerleştirme kutuları halinde gruplamak, ön ayarları ve grupları sürükleyip bırakarak yeniden sıralamak, **Varsayılan olarak daraltılmış** / Sabitleme varsayılanlarını yapılandırmak, **Satır sonu** ayırıcıları (`↵`) eklemek ve **Ayrıca gruplanmamış olarak göster** seçeneğini değiştirmek için **Hazır Ayarlar** altında özel çalışma alanı (Bölüm 5'te adım adım açıklanmıştır).
+#### 3a. Kullanıcı Arayüzü (Ayarlar altında)
+* **İçerik Menüsü Ayarları (9 geçiş)**: Sağ tıklama menüsünü etkinleştir, Görünüm pencerelerinin değiştirilmesine izin ver, *Kamerayı kaldır*'ı etkinleştir, *Yeniden adlandır*'ı etkinleştir, Görüntü alanı ayarlarının değiştirilmesine izin ver, *Akış seçimini* etkinleştir, Görüntü alanı en boy oranını değiştirmeye izin ver (*Video sığdırma*), Görüntü pencerelerini birleştirmeyi ve bölmeyi etkinleştir ve *Kamera ekle*'yi etkinleştir.
+* **Video Sığdır**: Global `Stretch` / `Fit` / `Fill` modu ve **Görüntü pencerelerini sıfırla** düğmesi.
+* **Görüntüleme Katmanları**: Kanal durumu (sol üst), kamera bilgileri (sol alt), **rozette kod çözme ayrıntıları**, yalnızca fareyle üzerine gelindiğinde kontrol simgeleri, yalnızca fareyle üzerine gelindiğinde bilgi alanları, **görüntü alanı rozeti yazı tipi boyutu (`viewportBadgeFontSize`)** ve **eylem ve ses çubuğu arka plan şeffaflığı (`0%–100%`)**.
+* **Üst Çubuk ve Pencere Davranışı**: Üst çubuğu varsayılan olarak göster, **vurgu tetikleyici yüksekliğini (px)**, **gecikmeyi gizle (ms)**, **üst çubuk arka plan şeffaflığını (`0%–100%`)**, tam ekranda fare imlecini gizle ve **görüntü alanı yakınlaştırma animasyonunu devre dışı bırak**.
 
-### 5. Ayarlar (Dişli Simgesi)
-Genel uygulama ayarlarının yapılmasına izin verir:
-* **Birden çok örneğin çalıştırılmasına izin ver**: Bu kutunun işaretlenmesi, KVision işleminin birden çok paralel kopyasının başlatılmasına izin verir (varsayılan olarak, çalıştırmaları tek bir etkin örnekle sınırlandırır).
-* **Otomatik daraltma ayarları**: Üst çubuk ve istatistik paneli için kayan animasyon zamanlamasını özelleştirir.
-* **Üst çubuk arka plan şeffaflığı**: Üst çubuğun arka plan opaklığını ayarlar (`0%` = katı opak koyu yüzey, `100%` = tamamen şeffaf arka plan), pencereler arasında canlı olarak senkronize edilir.
-* **Görünüm pencerelerinin değiştirilmesine izin ver**: *"Görünüm alanı yerlerinin değiştirilmesine izin ver"* onay kutusu, ızgaradaki kamera konumlarını anında yeniden düzenlemenizi sağlar (Kaynak döşemesine sağ tıklayın -> "Görünüm pencerelerini değiştir" seçeneğini seçin -> Hedef döşemesine sol tıklayın).
-* **Sağ tıklama izinleri**: Sağ tıklama bağlam menüsündeki etkileşimli kontrolleri kilitlemek/kilidini açmak için geçiş yapar (Bağlam menüsünü etkinleştir, Görünüm pencerelerinin değiştirilmesine izin ver, 'Kamerayı kaldır' seçeneğini etkinleştir, Görüntü alanı ayarlarını değiştirmeye izin ver, Akış Ana/Alt kalite seçimini etkinleştir).
-* **Otomatik Sesi Aç**: Tam Ekran moduna girildiğinde aktif görüntüleme alanının ses akışının sesini otomatik olarak açar.
-* **İmleci Tam Ekranda Gizle**: *"İmleci tam ekran modunda gizle"* onay kutusu, engelsiz bir görünüm sağlamak için tam ekran görüntüleme sırasında kısa bir hareketsizlik süresinden sonra fare imlecini otomatik olarak gizler.
-* **Dil seçimi**: Arayüz çevirisini anında değiştirir (Sistem varsayılanı, Lehçe, İngilizce).
-* **Kullanıcı Arayüzü Tercihleri**: Görüntü alanı durum etiketlerini veya kontrol rozetlerini gizleyin/gösterin (üzerine gelmedikçe döşemelerin sağ alt köşesindeki kontrol katmanlarının otomatik olarak gizlenmesi gibi).
-* **Varsayılan FFmpeg Seçenekleri ve Toplu Güncelleme**: Yeni görünüm pencerelerine uygulanan genel FFmpeg seçeneklerinin yapılandırılmasına izin verir (önerilen: `-analyzeduration 100000 -probesize 500000 -fflags nobuffer -flags low_delay`).
-  * > **[ÖNERİ]** KVision'ın eski bir sürümünden (v2.4.5 öncesi) geçiş yapıyorsanız, genel ayarlarda `-analyzeduration 0`'ı `-analyzeduration 100000` olarak değiştirmeniz ve "Tüm kameraları güncelle"ye tıklamanız önemle tavsiye edilir. Ses parçası olmayan akışlarda `0` ayarının yapılması, geçişte gecikmelere neden olur çünkü FFmpeg, ses paketlerini bekleyen sabit kodlu 5 saniyelik zaman aşımını engelleyecektir. Çok düşük bir değer ayarlamak (örneğin, 100000 mikrosaniye = 0,1s), anında geçişi korurken bu sorunu tamamen çözer.
-  * **Tüm kameraları güncelle düğmesi**: *"Zaktualizuj wszystkie kamery"* düğmesi bu genel seçenekleri yapılandırılmış tüm görünüm pencerelerine uygular.
-  * **Düşük gecikmeli işaretler (`nobuffer`, `low_delay`)**:
-    * `-fflags nobuffer` zaman içinde akış gecikmesini ortadan kaldırmak için dahili demuxer paket arabelleğe almayı devre dışı bırakır, ancak kameraya olan ağ bağlantınız kararsızsa kekemeliğe neden olabilir.
-    * `-flags low_delay` kod çözücüye kareleri hemen çıkarmasını söyler ancak hızlı hareketler altında B kareleri kullanan akışlarda kısa süreli bozulmalara/bulaşmalara neden olabilir.
-  * **Geçersiz kıl onay kutusu**: Bireysel Görünüm Penceresi Ayarları iletişim kutusunda **"Nie uwzględniaj zmian w globalnych ustawieniach FFMpeg"** seçeneğini işaretleyerek belirli görünüm pencerelerini genel güncellemelerden veya dinamik varsayılanlardan hariç tutabilirsiniz. Kekemelik kameralarının sorunlarını gidermek için kullanışlıdır.
+#### 3b. Kod Çözme ve Kalite (Ayarlar altında)
+Donanım hızlandırma **kesinlikle isteğe bağlıdır** — KVision varsayılan olarak CPU kod çözmeyi kullanır:
+* **Video Kod Çözme (GPU / CPU)**:
+  * Genel mod: `CPU` (varsayılan) veya `Auto (GPU)`.
+  * Otomatik düzen kamera eşiği (`maxGpuStreams`) ve tüm pencerelerde paylaşılan eşzamanlı **GPU yuvası sınırı (`1–64`, `maxGpuSlots`)** (canlı değişiklikler 300 ms'den sonra sorunsuz bir şekilde yeniden dengelenir).
+  * **Tam ekran önceliği** ve 30 saniyelik sürücü devre kesicisi ve `VRAM limit` durum göstergesi ile otomatik **VRAM / RAM güvenlik koruması** (NVML, Linux DRM sysfs, Windows DXGI).
+  * **Yardımcı pencerelerde GPU kod çözme işlemine izin ver** ve **Görünüm alanı rozetinde kod çözme ayrıntılarını göster**.
+  * Düzen başına geçersiz kılmalar (*Varsayılan / GPU / CPU*).
+* **Performans Profili (Zayıf Donanım)** (CPU/GPU kod çözmeden bağımsız):
+  * **Normal (Tam)**: Yerel çözünürlük, düzgün ölçeklendirme, sınırlanmamış FPS (varsayılan).
+  * **Eco (Pürüzsüz)**: Yapılandırılabilir ızgara FPS sınırı (`5 / 8 / 10 / 12 / 15`), B-kare atlama, `960 px`'den `640 px`'ye daha geniş akışların akıllı ölçek küçültülmesi (normal alt akışlara dokunulmadan bırakılır) ve ızgara yumuşatmanın devre dışı bırakılması.
+  * **Ultra Eco (Anahtar Kareler)**: Yalnızca 4'ten fazla kameranın bulunduğu ızgaralardaki ana kareler.
+  * Tam yerel kalite ve FPS, tam ekran, 1:1 modunda ve hızlı oynatmada otomatik olarak geri yüklenir.
+* **Pencere simge durumuna küçültüldüğünde video kod çözmeyi ve oluşturmayı duraklatın**: RTSP bağlantılarını canlı tutarken Windows, X11 ve Wayland/KWin genelinde pencere başına duraklatma.
+* **Küresel Kamera Akışı**: Tüm *Otomatik* kameraları küresel olarak `Auto`, `Main stream` ve `Sub-stream` arasında değiştirin (manuel olarak sabitlenen kameraların tercihi kalır).
 
+#### 3c. Uzaktan Kumanda — LAN WebUI (Ayarlar altında)
+Yerleşik yerel ağ web kontrol paneli (**varsayılan olarak devre dışıdır**):
+* **Protokol ve Güvenlik**: Varsayılan olarak otomatik oluşturulan kendinden imzalı sertifika (veya özel `.crt`/`.key`), HTTP Digest kimlik doğrulaması, yapılandırılabilir iş istasyonu adı ve bağlantı noktası (varsayılan `8787`) ile **HTTPS (TLS 1.2+)** şeklindedir.
+* **WebUI Özellikleri**:
+  * Ana ve her bir Yardımcı pencere için pencere başına kontroller (düzen anahtarı, tam ekran, yardımcı pencereleri açma/kapama, 3 saniyelik **monitörleri tanımlama** katmanı, yerleştirme/görüntüleme kalıcılığı geçişleri, pencere konumlarını sıfırlama).
+  * **Canlı Izgara Önizlemesi**: En fazla `9×9` (81 kamera), en boy oranını koruyan isteğe bağlı anlık görüntüleri ve `Video fit` ve **Rozetleri gizle** geçişini destekler.
+  * Uzak GPU/CPU, yuva sınırları, performans profili, rozet yazı tipi boyutu, katman ve içerik menüsü kontrolleri.
+  * Gerçek zamanlı çift hatlı İstatistik çizelgeleri (CPU/GPU/VRAM/RAM/ağ).
+  * **NVR Durumu modu** (hata ayrıntıları, kaydedici başına sessize alma, *Şimdi kontrol edin*).
+  * **Yedekleme Yöneticisi (`ConfigBackup`) ve Dışa Aktarma/İçe Aktarma**: `backups/` ve `KVision.conf.bak`'yi keşfeder, yeni yedeklemeler oluşturur (`0600`), **zorunlu güvenlik yedeklemesi** ve **çift onay** ile yerel ana bilgisayar tarafında geri yükleme ve içe aktarmayı destekler. İndirmeler **HTTPS** gerektirir ve **şifre gerektirmez** (WebUI şifrelerini/karmalarını, NVR şifrelerini, `streamKey` ve RTSP URL kimlik bilgilerini düzenler) veya **tam** (bir güvenlik uyarısından sonra) sunar.
+  * Canlı **Teşhis Günlüğü geçişi** ve günlük indirme, salt okunur **Denetim Günlüğü görüntüleyici**, güncelleme kontrolü ve uzaktan yeniden başlatma.
+* **IP Erişim Kontrolü (yalnızca masaüstü/CLI, Varsayılan Reddet)**: Varsayılan olarak özel LAN ağlarına (RFC 1918) ve localhost'a izin verir. Tek tıklamayla *+ İzin Ver* ile bireysel IP'leri, CIDR alt ağlarını ve IPv4 aralıklarını (engelleme listesi her zaman izin verilenler listesini geçersiz kılar), canlı bir IP test cihazını, genel/joker karakter uyarılarını ve yakın zamanda engellenen IP'leri destekler.
+* **30 Günlük Denetim Günlüğü (`remote_audit.jsonl`)**: Kategori filtreleme (*Tümü / Girişler / Eylemler / Engellenen*) ve arama ile oturum açma işlemlerinin, kilitlenmelerin, engellenen IP'lerin, sunucu etkinliklerinin ve WebUI eylemlerinin yalnızca sahibine ait kalıcı günlüğü. Saklama (varsayılan `30` gün, aralık `1–3650`), yalnızca `KVision.conf` veya CLI aracılığıyla kasıtlı olarak düzenlenebilir.
 
-### 6. Değişiklik Günlüğü (Saat/Belge Simgesi)
-KVision'ın tam sürüm geçmişini, güncellemelerini, hata düzeltmelerini ve özellik eklemelerini gösteren etkileşimli bir zaman çizelgesi sunarak program güncelleme ayrıntılarına doğrudan erişmenizi sağlar.
+### 4. İçe / Dışa Aktarma (Yedekleme Simgesi)
+Otomatik yol temizleme, uyumsuz klasör/TLS sertifika yolu temizleme, içe aktarmadan önce bir güvenlik yedeklemesi ve etkin yapılandırma dosyası yol bilgisi ile Linux ve Windows arasında tüm yapılandırmaları (`KVision.conf` / `KVision.ini`) aktarın.
+
+### 5. Değişiklik Günlüğü (Belge/Saat Simgesi)
+KVision sürümlerinin etkileşimli yayın geçmişi, yeni özellikler ve hata düzeltmeleri.
+
+### 6. Hakkında (Bilgi Simgesi)
+Sürüm bilgisi, yazar katkıları, orijinal `cctv-viewer` kredisi, GitHub/destek bağlantıları ve `tools/` altındaki yararlı depo komut dosyalarına bağlantılar.
 
 ---
 
 ## 10. Klavye Kısayolları ve Fare Kontrolleri
 
-### Klavye kısayolları:
-| Tuş / Kısayol | Eylem |
+### Klavye Kısayolları:
+| Tuş / Kısayol | Aksiyon |
 |---|---|
 | **F** / **F11** | Tam Ekran moduna geçiş yapın. |
-| **M** | Sesi kapat / aç (sesli aktif kamera için çalışır). |
-| **Uzay** | Oynatma Arşivi penceresinde oynatmayı Oynat / Duraklat. |
-| **Alt + 1** - **Alt + 9** | 1'den 9'a kadar olan indekslerde bir ön ayara/düzene hızlı geçiş. |
-| **Alt + Sol Ok** | Koleksiyondaki önceki ön ayara/düzene hızlı geçiş yapın. |
-| **Alt + Sağ Ok** | Koleksiyondaki bir sonraki ön ayara/düzene hızlı geçiş yapın. |
-| **Ok tuşları (Yukarı/Aşağı/Sol/Sağ)** | Etkin odağı/seçimi kamera görünüm pencereleri arasında gezinin ve taşıyın. |
-| **Üst Karakter + Ok tuşları** | Birden fazla bitişik kamera görüntü portunu aynı anda seçin (hücre birleştirme vb. için kullanılır). |
-| **Ctrl + N** | Yeni, bağımsız bir yardımcı pencere açın. |
-| **+** / **-** | Yakınlaştır / Uzaklaştır (PTZ özellikli Hikvision kameralar). |
-| **Ok tuşları** (tam ekran / 1x1 düzen) | Tutulurken PTZ özellikli Hikvision kameraları yatay/dikey hareket ettirin; durdurmak için bırakın. |
-| **Shift** (işaret çerçevesini sürükleyin) | Etkileşimli yakınlaştırma sırasında kayan yazı seçimini 16:9 en boy oranında kilitlemeye zorlayın. |
-| **Esc** | Tam Ekran modundan çıkın / aktif görünüm alanı seçimini iptal edin. |
+| **M** | Sesi kapat / aç (sesli aktif kamera). |
+| **Uzay** | Oynatma Arşivi penceresinde Oynat / Duraklat. |
+| **Alt + 1** ila **Alt + 9** | Ön ayar/düzen indeksi 1'den 9'a kadar geçiş yapın. |
+| **Alt + Sol Ok** | Önceki ön ayara/düzene geçin. |
+| **Alt + Sağ Ok** | Sonraki ön ayara/düzene geçin. |
+| **Ok tuşları (Yukarı/Aşağı/Sol/Sağ)** | Kamera görünüm alanları arasında aktif seçimde gezinin. |
+| **Üst Karakter + Ok tuşları** | Birden fazla bitişik görünüm alanı seçin (örn. hücre birleştirme için). |
+| **Ctrl + F** / **Ctrl + S** | Kamera Aramayı açın / değiştirin. |
+| **Ctrl + N** | Yeni bir yardımcı pencere açın. |
+| **Ctrl + Q** | KVision'dan çıkın (onay istemiyle). |
+| **F2** | *Yerleşim ve Izgara Araçları*'nda özel ızgara bölümünü düzenleyin. |
+| **+** / **-** | Optik yakınlaştırma/uzaklaştırma (PTZ özellikli Hikvision kameralar). |
+| **Ok tuşları** (tam ekran / 1x1 / PTZ paneli açık) | Tutulurken PTZ özellikli Hikvision kameraları çevirin / yatırın; durdurmak için bırakın. |
+| **Shift** (seçim çerçevesini sürükleyin) | Etkileşimli yakınlaştırma sırasında 16:9 en boy oranını kilitleyin. |
+| **Esc** | Tam ekrandan çıkın / etkin diyalogları kapatın, PTZ tuş takımını, *Seçenekler/Ayarlar*, *Kaydedici Kameralar* veya *Yerleşim ve Izgara Araçları*'nı kapatın. |
 
-### Fare etkileşimi:
+### Fare Etkileşimi:
 * **Sol fare düğmesi**:
-  * Izgaradaki bir kamera görüntüleme alanına **çift tıklamak** onu tam ekrana büyütür. Başka bir çift tıklama ızgara görünümünü geri yükler.
-  * Gezinmek için Oynatma penceresindeki zaman çizelgesini sürükleyin.
-* **Orta Fare Düğmesi (Kaydırma tekerleği tıklayıp sürükleyin)**:
-  * Dijital olarak yakınlaştırılmış/büyütülmüş görüntüyü görünüm alanı çevresinde kaydırmak ve taşımak için sürükleyin (Canlı, Arşiv ve Mini oynatıcıda çalışır).
+  * Tam ekrana büyütmek için bir kamera döşemesine **çift tıklayın**; ızgarayı geri yüklemek için tekrar çift tıklayın.
+  * Sorunsuz gezinme için zaman çizelgesini Oynatma Arşivi'ne sürükleyin.
+* **Orta fare düğmesi (tekerlek tıklama ve sürükleme)**:
+  * Dijital olarak yakınlaştırılmış videoyu kaydırın (Canlı, Arşiv ve Mini oynatıcı).
 * **Sağ fare düğmesi (İçerik Menüsü)**:
-  * Seçilen görünüm portu için hızlı ayarlar menüsünü açar (kameranın ızgaradan çıkarılmasına, Ana/Alt akışlar arasında geçiş yapılmasına veya ayrı ekran parametrelerine erişilmesine olanak sağlar).
-* **Fare Kaydırma Tekerleği**:
-  * Oynatma arşiv oynatıcısındaki zaman çizelgesinin ölçeğini (Yakınlaştırma) ayarlar.
+  * Tıklanan döşeme için hızlı eylemleri açar (kaldırma, yeniden adlandırma, kamera ekleme, Ana/Alt akış seçimi, en boy oranı, birleştirme/bölme, görünüm ayarları).
+* **Fare kaydırma tekerleği**:
+  * Oynatma Arşivi'nde zaman çizelgesini yakınlaştırın.
 
 ---
 
 ## 11. Anlık Görüntü Alma ve Yol Yapılandırması
 
-Uygulama, hem Canlı Görünüm hem de Oynatma Arşivi modunda herhangi bir kamera görüntüleme noktasından hızlı bir şekilde yüksek kaliteli anlık görüntüler yakalamanıza olanak tanır.
+Canlı Görünüm veya Oynatma Arşivi'ndeki herhangi bir görünüm noktasından yüksek kaliteli anlık görüntüler yakalayın.
 
 ### Anlık Görüntü Alma:
-1. Her görünümün sağ alt köşesinde bir kamera simgesi yer paylaşımı düğmesi bulunur (Bölüm 4'te ayrıntılı olarak açıklanmıştır).
-2. Kamera simgesine tıklandığında çerçeve yakalanır ve JPEG görüntüsü olarak kaydedilir (kalite 98 - neredeyse kayıpsız).
-3. Başarılı bir yakalama, kamera simgesinin tam olarak 1 saniye boyunca turuncu renkte (`#ff7a00`) yanıp sönmesiyle onaylanır.
-4. **Tam Çözünürlük**: Oynatma Arşivi modunda anlık görüntüler, ekrandaki aktif görünüm alanı boyutuna veya ekran ölçeklendirmesine bakılmaksızın doğrudan kod çözücünün çerçeve arabelleğinden akışın tam yerel kaynak çözünürlüğünde kaydedilir.
+1. Herhangi bir görünümün sağ alt köşesindeki kamera simgesi kaplamasına tıklayın.
+2. Çerçeve JPEG olarak kaydedilir (kalite 98 — neredeyse kayıpsız).
+3. Onaylamak için kamera simgesi 1 saniye boyunca turuncu renkte (`#ff7a00`) yanıp söner.
+4. **Tam Çözünürlük**: Arşiv anlık görüntüleri, döşeme boyutuna veya ekran ölçeklendirmesine bakılmaksızın akışın tam yerel kod çözücü çözünürlüğünde yakalanır.
 
 ### Yol Yapılandırmalarını Kaydetme:
-1. **Ayarlar** sekmesine gidin (seçenekler penceresindeki dişli simgesi).
-2. **Kaydetme** ("Zapis") bölümünün altında varsayılan yolları yapılandırabilirsiniz:
-   * **Varsayılan anlık görüntü yolu**: Anlık görüntülerin kaydedileceği klasör (varsayılan olarak `~/Obrazy/CCTV`'dır).
-   * **Varsayılan kayıt yolu**: İndirilen MP4 videoların kaydedileceği klasör (varsayılan olarak `~/Wideo/CCTV`'dır).
-3. `...` tarayıcı düğmesine tıklamak, işletim sisteminizin yerel klasör seçicisini (KDE'de Breeze) açar.
-4. **Tarayıcı Düğmesi Davranışı**: Dizin seçici, tam olarak metin alanına yazılan yolda (varsa) açılır. Alan boşsa, geçersizse veya erişiminiz olmayan bir klasörü işaret ediyorsa iletişim kutusu geri döner ve ana dizininizde (`~/`) açılır.
+1. **Ayarlar**'a (dişli simgesi) gidin.
+2. **Kaydetme** altında şunları yapılandırın:
+   * **Varsayılan anlık görüntü yolu**: Anlık görüntüler için klasör (varsayılan olarak OS Pictures klasörüdür, ör. `Pictures/CCTV`).
+   * **Varsayılan kayıt yolu**: İndirilen MP4 klipleri için klasör (varsayılan olarak OS Videolar klasörüdür, ör. `Videos/CCTV`).
+   * **Geçici indirme klasörü (`Default` / `Custom`)**: MP4 dışa aktarma sırasında oluşturulan geçici `.pspart` dosyaları için klasör.
+3. `...` öğesine tıklamak yerel işletim sistemi klasör seçicisini açar.
+4. **Tarayıcı Düğmesi Davranışı**: Varsa yapılandırılan yolda açılır; aksi takdirde ana dizininize geri döner.
 
 ### Kullanıcı Arayüzü Ayarları (UI):
-1. **Ayarlar** sekmesine gidin (seçenekler penceresindeki dişli simgesi) veya **Seçenekler** ("Opcje") penceresini açın.
-2. **Kullanıcı Arayüzü Ayarları** bölümünde, kamera kafelki/viewport'larına yerleştirilen öğelerin görünürlüğünü özelleştirebilirsiniz:
-   * **Görünüm alanının sol üst köşesinde kanal durumunu göster** (varsayılan olarak etkindir) — Akış yükleme, oynatma ve bağlantı durumu bilgilerini görüntüler.
-   * **Görünüm alanının sol alt köşesinde kamera bilgilerini göster** (varsayılan olarak etkindir) — Hikvision kaydediciden alınan kamera adını görüntüler.
-   * **Kontrol simgelerini yalnızca fareyle üzerine gelindiğinde görünüm alanının sağ alt köşesinde göster** (varsayılan olarak etkin) — Fare imleci ilgili kamera görünüm alanının dışındayken kontrol düğmesi panelini (anlık görüntü, arşiv, 1:1 pikselden piksele, bölge yakınlaştırma) otomatik olarak gizler. Simgeler, farenizi görüntü alanının üzerine getirdiğinizde anında görünür (tıklamaya gerek yoktur) ve ayrılırken kaybolarak kamera akışlarınızın görünürlüğünü en üst düzeye çıkarır.
-   * **Bilgi alanlarını yalnızca fareyle üzerine gelindiğinde göster** (varsayılan olarak devre dışı) — Görünüm pencerelerinin sol üst kısmındaki durumu ve sol alt kısmındaki adı gizleyen ve imleç ilgili kamera döşemesi üzerine getirilmediği sürece tamamen temiz bir kamera akışı görüntüleyen benzer seçenek.
+1. **Ayarlar → Kullanıcı Arayüzü**'ne gidin.
+2. Döşeme kaplamalarını ve okunabilirliğini özelleştirin:
+   * **Kanal durumunu sol üst köşede göster** (varsayılan olarak etkindir).
+   * **Kamera bilgilerini sol alt köşede göster** (varsayılan olarak etkindir).
+   * **Kod çözme ayrıntılarını görüntü alanı işaretinde göster** (varsayılan olarak devre dışıdır) — GPU/CPU sürücüsünü ve tahmini VRAM'i gösterir.
+   * **Kontrol simgelerini yalnızca fareyle üzerine gelindiğinde göster** (varsayılan olarak etkindir).
+   * **Bilgi alanlarını yalnızca fareyle üzerine gelindiğinde göster** (varsayılan olarak devre dışıdır).
+   * **Görünüm rozeti yazı tipi boyutu** ve **Eylem ve ses çubuğu arka plan şeffaflığı** (`0%–100%`).
+
+---
+
+## 12. Başsız CLI Uzaktan Kumanda ve Sürüm Denetimi (SSH / Konsol)
+
+KVision, **masaüstü görüntü sunucusu (`DISPLAY` / Wayland)** olmadan çalışan başsız bir konsol modu içerir, bu da onu SSH üzerinden bir kamera iş istasyonunu yönetmek için ideal kılar. Çalışan masaüstü örneğiyle kullanıcı kapsamlı bir yerel IPC soketi (`kvision-ctl-<hash>`) üzerinden iletişim kurar - Linux'ta, `libPlayCtrl.so` tembel olarak yüklenir, dolayısıyla stdout ve `--json` çıkışı hiçbir `XOpenDisplay` gürültüsü içermez.
+
+### Temel Komutlar
+```bash
+# Check binary version and the running KVision instance version (PID, uptime)
+kvision version
+kvision version --running          # prints only the running version (exit 1 if stopped)
+kvision version --running --json
+
+# Show running instance status, station name, config file, and active WebUI URLs
+kvision status
+kvision status --json
+
+# Inspect WebUI Remote Control status (live or saved KVision.conf if stopped)
+kvision remote status
+kvision remote status --json
+
+# Interactive setup wizard in the terminal (hidden password prompt)
+kvision remote setup
+
+# Enable and configure WebUI in one command (recommended: --password-stdin)
+printf 'StrongPass123\n' | kvision remote enable --user admin --port 8787 --https --station-name "Gate" --password-stdin
+
+# Update IP access rules or regenerate the self-signed TLS certificate on the fly
+kvision remote config --allow-private true --allow-ip "10.0.0.0/24" --block-ip "192.168.1.99"
+kvision remote config --regen-cert
+
+# Disable WebUI immediately (version/status/remote CLI remains available)
+kvision remote disable
+```
+
+### Ortak Seçenekler
+
+* `-c, --config <path>` — özel bir `KVision.conf` / `KVision.ini` dosyasını hedefleyin.
+* `--demo` — yalıtılmış bir `--demo` modu örneğini hedefleyin.
+* `--json` — makine tarafından okunabilen JSON çıktısı verir (`jq` ile temiz çalışır).
+* `--require-running` — eşleşen bir KVision örneği çalışmıyorsa hatayla çıkın.
+* `-u, --user <name>` — HTTP Digest kullanıcı adı.
+* `--password-prompt` / `--password-stdin` — parolayı kabuk geçmişinde veya `ps` (en az 8 karakter) içinde bırakmadan güvenli bir şekilde girin.
+* `-p, --port <1024-65535>` — WebUI dinleme bağlantı noktası (varsayılan `8787`).
+* `--https` / `--http` — TLS 1.2+ (varsayılan) veya düz HTTP üzerinden hizmet verir.
+* `--cert <path>` / `--key <path>` / `--regen-cert` — özel PEM sertifikası/anahtar dosyaları kullanın veya otomatik olarak kendinden imzalı sertifikayı yeniden oluşturun.
+* `--station-name <name>` — WebUI başlığında gösterilen özel iş istasyonu adı.
+* `--allow-private <true|false>` / `--allow-loopback <true|false>` — RFC 1918 LAN ve localhost erişimini değiştirir.
+* `--allow-ip <rules>` / `--block-ip <rules>` — IP/CIDR/IPv4 aralığı izin verilenler listesi ve engellenenler listesi (engellenenler listesi her zaman izin verilenler listesini geçersiz kılar).
+* `--audit-retention <days>` — denetim günlüğü saklama süresi (`1–3650` gün).
+
+### Çevrimdışı Geri Dönüş ve Güvenlik Notları
+
+* **KVision çalışmadığında**, `kvision remote enable|config|disable` tüm girişleri doğrular ve bunları çevrimdışı olarak `KVision.conf`'e kaydeder (Digest `passwordHash` dahil), böylece bir sonraki başlatmada otomatik olarak uygulanırlar. Canlı bir örnek gerektirmek için otomasyon komut dosyalarında `--require-running` iletin.
+* **KVision çalışırken**, güncellemeler hemen uygulanır ve Ayarlar penceresi açıksa *Ayarlar → Uzaktan Kumanda* ile canlı olarak senkronize edilir.
+* **Kullanıcı sahipliği**: Yerel IPC soketi, masaüstünde KVision'ı çalıştıran aynı işletim sistemi kullanıcısıyla sınırlıdır. SSH aracılığıyla `root` olarak bağlanıyorsanız, `sudo -u <desktop-user> kvision remote ...` komutunu çalıştırın.
+* Paketlenmiş ikili dosyalar ve `.AppImage` dosyalarıyla aynı şekilde çalışır (`$PATH` içinde değilse, `.AppImage`'in tam yolunu kullanın).

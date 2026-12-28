@@ -65,8 +65,52 @@ Window {
             charCount += line.length + 1; // +1 for the newline
         }
         
+        // Fallback: match numbered section heading (e.g. "#1-..." -> "## 1.") for localized manuals
+        var numMatch = anchor.match(/^(\d+)(?:-|$)/);
+        if (numMatch) {
+            var prefixRe = new RegExp("^##\\s+" + numMatch[1] + "\\.");
+            charCount = 0;
+            for (var j = 0; j < lines.length; j++) {
+                if (prefixRe.test(lines[j])) {
+                    return charCount;
+                }
+                charCount += lines[j].length + 1;
+            }
+        }
+        
         // Fallback to simple direct text search
         return rawMarkdownText.indexOf(anchor);
+    }
+
+    // "> [!NOTE]" / "> [!TIP]" and plain "> " blocks -> callout table (Qt 5 Text.RichText safe).
+    function quoteToHtml(block) {
+        var body = block.replace(/^&gt; ?/gm, "").replace(/^\[![^\]\n]*\]\s*/, "").trim().replace(/\n/g, "<br/>");
+        return "<table width='100%' cellspacing='0' cellpadding='0' style='margin-top: 6px; margin-bottom: 6px;'><tr>"
+            + "<td width='3' bgcolor='#00f5d4'></td>"
+            + "<td bgcolor='#141a21' style='padding: 6px 10px;'>" + body + "</td></tr></table>\n";
+    }
+
+    // "| a | b |" rows with a "|---|---|" line after the header -> an HTML table.
+    function tableToHtml(block) {
+        var rows = block.trim().split("\n");
+        if (rows.length < 2 || !/^[|\s:\-]+$/.test(rows[1])) {
+            return block;
+        }
+        var out = "<table width='100%' cellspacing='0' cellpadding='5' border='1' style='margin-top: 6px; margin-bottom: 6px; border-collapse: collapse; border-color: #2a3540;'>";
+        for (var i = 0; i < rows.length; ++i) {
+            if (i === 1) {
+                continue;
+            }
+            var tag = i === 0 ? "th" : "td";
+            var bg = i === 0 ? " bgcolor='#1c242c'" : "";
+            var cells = rows[i].trim().replace(/^\||\|$/g, "").split("|");
+            out += "<tr>";
+            for (var c = 0; c < cells.length; ++c) {
+                out += "<" + tag + " align='left'" + bg + ">" + cells[c].trim() + "</" + tag + ">";
+            }
+            out += "</tr>";
+        }
+        return out + "</table>\n";
     }
 
     function markdownToHtml(md) {
@@ -137,7 +181,11 @@ Window {
                 "jump_forward_60": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#00f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3a9 9 0 1 1-6.36 2.64'></path><polyline points='12 7 12 3 16 3'></polyline><text x='12' y='15' font-family='sans-serif' font-size='9' font-weight='bold' fill='#00f5d4' stroke='none' text-anchor='middle'>60</text></svg>",
                 "timeline": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#00f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg>",
                 "timeline_show": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#00f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg>",
-                "timeline_hide": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#00f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline><line x1='4' y1='4' x2='20' y2='20'></line></svg>"
+                "timeline_hide": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#00f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline><line x1='4' y1='4' x2='20' y2='20'></line></svg>",
+                "quick_play": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#00f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12a9 9 0 1 0 3-6.7L3 8'></path><polyline points='3 3 3 8 8 8'></polyline><polygon points='10 8 16 12 10 16 10 8' fill='#00f5d4' stroke='none'></polygon></svg>",
+                "ptz": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#00f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='5 9 2 12 5 15'></polyline><polyline points='9 5 12 2 15 5'></polyline><polyline points='15 19 12 22 9 19'></polyline><polyline points='19 9 22 12 19 15'></polyline><line x1='2' y1='12' x2='22' y2='12'></line><line x1='12' y1='2' x2='12' y2='22'></line></svg>",
+                "search": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#00f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line></svg>",
+                "nvr_status": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#22c55e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='22 12 18 12 15 21 9 3 6 12 2 12'></polyline></svg>"
             };
             var svg = svgs[n];
             if (!svg) return "";
@@ -145,8 +193,10 @@ Window {
             return "<img src='data:image/svg+xml;base64," + base64 + "' width='16' height='16' align='middle' />";
         }
         
-        // Normalise line endings
-        var content = md.replace(/\r\n/g, "\n").replace(/\n{3,}/g, "\n\n");
+        // Normalise line endings and strip standalone raw HTML image badges
+        var content = md.replace(/\r\n/g, "\n")
+            .replace(/^\s*<a\s+[^>]*>\s*<img\s+[^>]*>\s*<\/a>\s*$/gm, "")
+            .replace(/\n{3,}/g, "\n\n");
         
         // Escape HTML special characters to prevent QML parsing errors
         var html = content
@@ -158,11 +208,15 @@ Window {
         html = html.replace(/\{ICON:(.*?)\}/g, function(match, iconName) {
             return getIconHtml(iconName);
         });
+
+        html = html.replace(/(?:^&gt;.*(?:\n|$))+/gm, quoteToHtml);
+        html = html.replace(/(?:^\|.*\|[ \t]*(?:\n|$))+/gm, tableToHtml);
             
         // Headers: # Header -> <h1>Header</h1> (lower margins to fix chapter spacing)
         html = html.replace(/^#\s+(.+)$/gm, "<h1 style='color: #00f5d4; font-size: 18px; font-weight: bold; margin-top: 14px; margin-bottom: 6px;'>$1</h1>");
         html = html.replace(/^##\s+(.+)$/gm, "<h2 style='color: #00f5d4; font-size: 15px; font-weight: bold; margin-top: 12px; margin-bottom: 4px;'>$1</h2>");
         html = html.replace(/^###\s+(.+)$/gm, "<h3 style='color: #ff7a00; font-size: 12px; font-weight: bold; margin-top: 10px; margin-bottom: 2px;'>$1</h3>");
+        html = html.replace(/^####\s+(.+)$/gm, "<h4 style='color: #eeeeee; font-size: 12px; font-weight: bold; margin-top: 10px; margin-bottom: 2px;'>$1</h4>");
         
         // Bold: **text** -> <b>text</b>
         html = html.replace(/\*\*(.*?)\*\*/g, "<b>$1</b>");
@@ -188,9 +242,9 @@ Window {
         // Tighten paragraph line breaks (single <br/> for \n\n instead of double)
         html = html.replace(/\n\n/g, "<br/>");
         
-        // Clean up redundant breaks around headers, code blocks and horizontal rules
-        html = html.replace(/(<\/h[1-3]>|<\/pre>|<hr[^>]*\/?>)\s*(?:<br\s*\/?>\s*)+/gi, "$1");
-        html = html.replace(/(?:<br\s*\/?>\s*)+(<h[1-3][^>]*>|<pre[^>]*>|<hr[^>]*\/?>)/gi, "$1");
+        // Clean up redundant breaks around headers, code blocks, tables and horizontal rules
+        html = html.replace(/(<\/h[1-4]>|<\/pre>|<\/table>|<hr[^>]*\/?>)\s*(?:<br\s*\/?>\s*)+/gi, "$1");
+        html = html.replace(/(?:<br\s*\/?>\s*)+(<h[1-4][^>]*>|<pre[^>]*>|<table[^>]*>|<hr[^>]*\/?>)/gi, "$1");
         
         return html;
     }
@@ -206,6 +260,7 @@ Window {
             width: scroll.width - 24
             textFormat: Text.RichText
             wrapMode: Text.WordWrap
+            horizontalAlignment: Text.AlignLeft
             color: "#eeeeee"
             font {
                 pixelSize: 13
@@ -214,6 +269,10 @@ Window {
             lineHeight: 1.3
             
             onLinkActivated: {
+                if (/^https?:/.test(link)) {
+                    Qt.openUrlExternally(link);
+                    return;
+                }
                 var anchor = link;
                 if (anchor.indexOf("#") === 0) {
                     anchor = anchor.substring(1);
@@ -225,6 +284,12 @@ Window {
                     var ratio = idx / rawMarkdownText.length;
                     scroll.contentItem.contentY = ratio * (scroll.contentItem.contentHeight - scroll.height);
                 }
+            }
+
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.NoButton
+                cursorShape: parent.hoveredLink !== "" ? Qt.PointingHandCursor : Qt.ArrowCursor
             }
         }
     }

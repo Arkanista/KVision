@@ -3,9 +3,9 @@
 <a href="https://buymeacoffee.com/arkanis" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="42" style="height: 42px !important; width: auto !important;"></a>
 
 > [!TIP]
-> **Podporte projekt:** Ak je pre vás KVision užitočný a softvér sa vám páči, môžete podporiť jeho vývoj tým, že [mi kúpite kávu](https://buymeacoffee.com/arkanis)! ☕
+> **Podpora KVision:** Ak považujete tento softvér za užitočný a radi ho používate, môžete podporiť jeho vývoj tým, že si [kúpite kávu](https://buymeacoffee.com/arkanis)! ☕
 
-> [!POZNÁMKA]
+> [!NOTE]
 > Tento návod na použitie bol automaticky preložený a naformátovaný s pomocou umelej inteligencie (AI).
 
 **KVision** je pokročilá desktopová aplikácia triedy VMS (Video Management System) určená na súčasné sledovanie živých video streamov (RTSP/ONVIF) a integráciu s rekordérmi Hikvision NVR/DVR (v režime Live aj v režime archívu prehrávania).
@@ -18,7 +18,7 @@ Program bol optimalizovaný pre stabilitu, plynulú prevádzku (60 FPS) a minim�
 1. [Popis akcií tlačidiel](#1-description-of-button-actions)
 2. [Inštalácia a spustenie](#2-installation-and-launching)
 3. [Správa rekordérov NVR/DVR](#3-managing-nvrdvr-recorders)
-4. [Živé zobrazenie a prekryvná oblasť zobrazenia](#4-live-view-and-viewport-overlays)
+4. [Živé zobrazenie a prekrytie oblasti zobrazenia](#4-live-view-and-viewport-overlays)
 5. [Rozloženia obrazovky, predvoľby a panel s nástrojmi](#5-screen-layouts-presets-and-toolbar)
 6. [Panel systémových štatistík (Systémové štatistiky)](#6-system-statistics-panel-system-stats)
 7. [Playback Archive Player](#7-playback-archive-player)
@@ -26,114 +26,150 @@ Program bol optimalizovaný pre stabilitu, plynulú prevádzku (60 FPS) a minim�
 9. [Rozšírené nastavenia a prispôsobenie v okne Možnosti](#9-advanced-settings-and-customization-in-options-window)
 10. [Klávesové skratky a ovládanie myšou](#10-keyboard-shortcuts-and-mouse-controls)
 11. [Snímanie snímok a konfigurácia cesty](#11-taking-snapshots-and-path-configuration)
+12. [Headless CLI Remote Control & Version Inspection (SSH / Console)](#12-headless-cli-remote-control--version-inspection-ssh--console)
 
 ---
 
 ## 1. Popis akcií tlačidiel
 
-Táto časť popisuje význam všetkých grafických ikon a tlačidiel používaných v aplikácii.
+Táto časť popisuje význam všetkých ikon a tlačidiel používaných v aplikácii.
 
 ### Horná lišta nástrojov
-* {ICON:quit} **Zatvoriť okno**: Vyzve na potvrdenie a zatvorí aktívne okno alebo aplikáciu.
-* {ICON:pin} **Pripnúť panel**: Uzamyká horný panel v rozbalenom stave alebo umožňuje automatické zbalenie.
-* {ICON:fullscreen} **Celá obrazovka**: Prepne aktívne okno do režimu celej obrazovky.
-* {ICON:minimize} **Minimalizovať**: Minimalizuje okno aplikácie na systémový panel úloh.
-* {ICON:options} **Možnosti**: Otvára alebo zatvára okno možností konfigurácie (nastavenia a záznamníky).
-* {ICON:new_window} **Nové okno**: Otvorí nové, nezávislé pomocné okno pre streamy kamier.
-* {ICON:archive} **Archivovať**: Otvorí okno archívu prehrávaných nahrávok (časová os a kalendár).
-* {ICON:instructions} **Pokyny**: Otvorí túto používateľskú príručku a okno technickej pomoci.
-* {ICON:stats} **Štatistiky**: Prepína posuvný panel systémových štatistík (CPU, RAM, GPU, Net).
-* {ICON:lock} **Zámok mriežky**: Zakáže úpravy rozdelenia mriežky na ochranu vášho aktívneho rozloženia.
-* {ICON:hamburger} **Viac možností**: Otvorí posuvný panel nástrojov pre pokročilé veľkosti delenia, pomery a zlučovanie buniek.
+* {ICON:quit} **Zatvoriť okno**: Výzva na potvrdenie a ukončenie aplikácie.
+* {ICON:pin} **Pin Bar**: Uzamyká rozbalenú hornú lištu alebo umožňuje jej automatické skrytie, keď ukazovateľ opustí.
+* {ICON:fullscreen} **Celá obrazovka**: Prepína režim celej obrazovky pre aktívne okno.
+* {ICON:minimize} **Minimalizovať**: Minimalizuje okno na systémový panel úloh.
+* {ICON:options} **Možnosti**: Otvára alebo zatvára bočný panel so záznamníkmi, rozloženiami, nastaveniami a nástrojmi.
+* {ICON:new_window} **Nové okno**: Otvorí nezávislé pomocné okno na sledovanie kamier na viacerých monitoroch.
+* {ICON:search} **Vyhľadávanie kamery (`Ctrl+F` / `Ctrl+S`)**: Otvorí rýchle vyhľadávanie kamery podľa názvu alebo adresy IP vo všetkých rekordéroch a usporiadaniach.
+* {ICON:nvr_status} **Zdravotný stav NVR**: Zelený (OK) alebo pulzujúci červený (chyba) indikátor monitorovania – kliknutím otvorte `NvrStatusDialog`.
+* {ICON:archive} **Archív**: Otvorí okno archívu prehrávania.
+* {ICON:instructions} **Manuál**: Otvorí okno tohto návodu na použitie.
+* {ICON:stats} **Štatistika**: Prepína ľavý panel monitorovania systému (CPU, RAM, GPU, VRAM, sieť).
+* {ICON:lock} **Uzamknúť mriežku**: Zabraňuje náhodnej úprave alebo zmene veľkosti mriežky fotoaparátu.
+* {ICON:hamburger} **Viac možností**: Otvorí pokročilé nástroje rozloženia a mriežky (pomer strán, dekódovanie, asymetrické zlučovanie buniek).
 
 ### Prekrytia výrezov (fotoaparáty)
-* {ICON:snapshot} **Snímka**: Zachytí bezstratový obrázok v plnom rozlíšení a uloží ho ako súbor JPEG.
-* {ICON:play} **Archív kamery**: Spustí okno prehrávania na časovej osi pre túto kameru (15 minút dozadu).
-* {ICON:quick_play} **Rýchle prehrávanie (miniprehrávač)**: Spustí prehrávanie archívu posledných 30 minút vo výreze, čo vám umožní rýchlo si prezrieť nedávny záznam priamo v dlaždici kamery bez opustenia živého náhľadu.
-* {ICON:grid_1x1} **Vyskúšať 1:1**: Zobrazuje tok videa v pôvodnom natívnom rozlíšení bez roztiahnutia.
-* {ICON:zoom_in} **Interaktívne priblíženie**: Prepína zväčšenie kliknutím a potiahnutím pre vybratú oblasť výberu.
-* {ICON:zoom_out} **Obnoviť priblíženie**: Vynuluje digitálne zväčšenie a obnoví celé zorné pole kamery.
-* {ICON:speaker_unmute} **Stlmiť zvuk**: predstavuje nestlmený zvukový prúd; kliknutím naň stlmíte stream.
-* {ICON:speaker_mute} **Zapnúť zvuk**: Predstavuje stlmený zvukový prúd; kliknutím naň zrušíte stlmenie streamu.
+* {ICON:snapshot} **Snímka**: Zachytí snímku JPEG v plnom rozlíšení priamo z dekodéra.
+* {ICON:play} **Archív kamery**: Otvorí prehrávanie archívu pre túto kameru s nakonfigurovaným posunom dozadu.
+* {ICON:quick_play} **Rýchle prehrávanie (miniprehrávač)**: Prehrá posledných 30 minút priamo na dlaždici fotoaparátu bez opustenia živého náhľadu alebo otvorenia celého okna archívu.
+* {ICON:grid_1x1} **Režim 1:1**: Zobrazuje video v natívnom rozlíšení pixelov bez roztiahnutia.
+* {ICON:zoom_in} **Priblížiť**: Umožňuje interaktívne priblíženie. Podržaním `Shift` počas ťahania uzamknete pomer strán 16:9. Podržaním a potiahnutím stredného tlačidla myši posúvajte zväčšené zobrazenie.
+* {ICON:zoom_out} **Resetovať priblíženie**: Ukončenie digitálneho priblíženia a obnovenie celej snímky fotoaparátu.
+* {ICON:ptz} **Ovládanie PTZ**: Otvára na obrazovke 8-smerový D-pad, volič rýchlosti (`1–7`), optický zoom (`+` / `−`), rukoväť a tlačidlo zatvorenia (`×`) pre kamery Hikvision s podporou PTZ.
+* {ICON:speaker_unmute} **Stlmiť zvuk**: Označuje aktívny zvuk; kliknutím stlmíte.
+* {ICON:speaker_mute} **Zapnúť zvuk**: Označuje stlmený zvuk; kliknutím zapnete zvuk.
 
-### Ovládanie okna prehrávania
+### Okno archívu prehrávania
 
-**Ovládacie prvky v hornej lište:**
-* {ICON:close} **Zavrieť**: Zatvorí okno prehrávača archívu prehrávania.
-* {ICON:pin} **Pripnúť panel**: Uzamyká horný panel v rozbalenom stave alebo umožňuje automatické zbalenie.
-* {ICON:fullscreen} **Celá obrazovka**: Prepne okno prehrávania do režimu celej obrazovky.
-* {ICON:sidebar} **Zobraziť/skryť bočný panel**: Prepína viditeľnosť ľavého bočného panela obsahujúceho kamery a rekordéry.
-* {ICON:timeline_show} / {ICON:timeline_hide} **Zobraziť/skryť časovú os**: Zobrazí alebo skryje spodný panel obsahujúci časovú os a ovládacie prvky prehrávania.
-* {ICON:video_folder} **Priečinok videa**: Otvorí lokálny systémový priečinok obsahujúci stiahnuté videoklipy.
-* {ICON:photo_folder} **Priečinok snímok**: Otvorí lokálny systémový priečinok obsahujúci zachytené snímky.
-* mriežkové tlačidlá `1x1`, `1x2`, `2x1`, `2x2`: Prepne rozloženie zobrazenia kamery v okne prehrávania na 1, 2 (vertikálne/horizontálne) alebo 4 súbežné zobrazenia.
+**Horná lišta:**
+* {ICON:close} **Zatvoriť**: Zatvorí okno archívu prehrávania.
+* {ICON:pin} **Pin Bar**: Uzamyká rozbalenú hornú lištu alebo umožňuje automatické skrytie.
+* {ICON:fullscreen} **Celá obrazovka**: Prepína režim celej obrazovky.
+* {ICON:sidebar} **Zobraziť/skryť bočný panel**: Prepína bočný panel zoznamu fotoaparátov a rekordérov.
+* {ICON:timeline_show} / {ICON:timeline_hide} **Zobraziť/skryť časovú os**: Prepína spodnú časovú os a ovládacie prvky navigácie.
+* {ICON:video_folder} **Priečinok s videami**: Otvorí systémový priečinok obsahujúci stiahnuté klipy MP4.
+* {ICON:photo_folder} **Zložka Snapshots**: Otvorí systémový priečinok obsahujúci uložené snímky.
+* Mriežkové tlačidlá `1x1`, `1x2`, `2x1`, `2x2`: Prepínanie simultánneho prehrávania medzi 1, 2 (horizontálne/vertikálne) alebo 4 kamerami.
 
-**Spodná lišta a ovládacie prvky časovej osi:**
-* {ICON:prev_day} **Predchádzajúci deň**: Prejde na nahrávky z predchádzajúceho kalendárneho dňa.
-* {ICON:calendar_select} **Výber dátumu**: Otvorí dialógové okno kalendára na výber konkrétneho dátumu na prehrávanie.
-* {ICON:next_day} **Ďalší deň**: Prejde na nahrávky nasledujúceho kalendárneho dňa.
-* {ICON:today} **Dnes**: Okamžite presunie zameranie prehrávania na aktuálny kalendárny deň.
-* {ICON:refresh_recordings} **Obnoviť nahrávky**: Obnoví a znova požiada o dostupné segmenty záznamu zo zariadenia.
-* {ICON:zoom_1h} / {ICON:zoom_8h} / {ICON:zoom_24h} **Predvoľby priblíženia na časovej osi**: Prispôsobí viditeľné okno časovej osi (na 1 hodinu, 8 hodín alebo 24 hodín) pre veľmi presnú navigáciu.
-* {ICON:timeline_center} **Vycentrovať časovú os**: Vycentruje zobrazenie časovej osi presne okolo aktuálnej časovej pečiatky prehrávania.
-* {ICON:speed_1x} / {ICON:speed_2x} / {ICON:speed_4x} **Rýchlosť prehrávania**: Upravuje násobiteľ prehrávania videa (štandardná 1x rýchlosť, 2x zrýchlené alebo 4x rýchle prehrávanie).
-* {ICON:download} **Prevziať**: Otvorí nástroj na sťahovanie a exportuje definovaný segment videa zo zariadenia.
-* {ICON:jump_back_60} / {ICON:jump_back_45} / {ICON:jump_back_15} **Preskočiť dozadu**: Previnie časovú pečiatku prehrávania o 60, 45 alebo 15 sekúnd.
-* {ICON:play} / {ICON:pause} **Prehrať / Pozastaviť**: Spustí alebo pozastaví prehrávanie archívneho streamu videa.
-* {ICON:jump_forward_15} / {ICON:jump_forward_45} / {ICON:jump_forward_60} **Preskočiť vpred**: Posunie časovú pečiatku prehrávania o 15, 45 alebo 60 sekúnd.
+**Spodný panel a časová os:**
+* {ICON:prev_day} **Predchádzajúci deň**: Preskočí na záznamy z predchádzajúceho dňa.
+* {ICON:calendar_select} **Výber dátumu (Kalendár)**: Otvorí interaktívny kalendár na výber dátumu.
+* {ICON:next_day} **Next Day**: Preskočí na nahrávky nasledujúceho dňa.
+* {ICON:today} **Dnes**: Skočí priamo späť na dnešné nahrávky.
+* {ICON:refresh_recordings} **Obnoviť nahrávky**: Vymaže vyrovnávaciu pamäť a znova sa spýta rekordéra na dostupné segmenty.
+* {ICON:zoom_1h} / {ICON:zoom_8h} / {ICON:zoom_24h} **Priblíženie na časovej osi**: Nastaví viditeľné rozpätie časovej osi na 1 hodinu, 8 hodín alebo 24 hodín.
+* {ICON:timeline_center} **Centrovať časovú os**: Vycentruje zobrazenie časovej osi aktuálnej prehrávacej hlavy.
+* {ICON:speed_1x} / {ICON:speed_2x} / {ICON:speed_4x} **Rýchlosť prehrávania**: Prepína medzi 1x, 2x a 4x rýchlosťou.
+* {ICON:download} **Stiahnuť**: Otvorí nástroj na export záznamu na uloženie klipu na disk.
+* {ICON:jump_back_60} / {ICON:jump_back_45} / {ICON:jump_back_15} **Skočiť späť**: Pretočí späť o 60, 45 alebo 15 sekúnd.
+* {ICON:play} / {ICON:pause} **Prehrať / Pozastaviť**: Spustí alebo pozastaví prehrávanie archívu.
+* {ICON:jump_forward_15} / {ICON:jump_forward_45} / {ICON:jump_forward_60} **Preskočiť vpred**: Preskočí dopredu o 15, 45 alebo 60 sekúnd.
 
-**Ďalšie diagnostické a všeobecné ikony:**
-* {ICON:calendar} **Kalendár**: Predstavuje konfigurácie kalendára/plánovania.
-* {ICON:clock} **Čas**: Predstavuje indikátory hodín alebo časového stavu.
-* {ICON:zoom} **Zoom**: Predstavuje konfiguráciu mierky alebo digitálneho priblíženia.
-* {ICON:timeline_toggle} **Prepínanie časovej osi**: Predstavuje prepínanie alebo obnovenie chronologických zobrazení.
-* {ICON:trash} **Odstrániť**: Bezpečne odstráni nakonfigurované rekordéry alebo rozloženia s potvrdením.
-* {ICON:warning} **Upozornenie**: Zobrazuje sa v dialógových oknách pre nevratné akcie alebo vymazanie upozornení.
+**Ďalšie diagnostické a ovládacie ikony:**
+* {ICON:calendar} **Kalendár**: Akcie súvisiace s kalendárom.
+* {ICON:clock} **Čas**: Časová navigácia a výber rozsahu.
+* {ICON:zoom} **Mierka**: Približovanie zobrazení a časových osí.
+* {ICON:timeline_toggle} **Prepínanie časovej osi**: Viditeľnosť a obnovenie časovej osi.
+* {ICON:trash} **Odstrániť**: Bezpečne odstráni nakonfigurované rekordéry alebo rozloženia.
+* {ICON:warning} **Upozornenie**: Dôležité systémové upozornenia a potvrdzovacie dialógové okná.
 
 ---
 
 ## 2. Inštalácia a spustenie
 
-### Inštalácia na Arch Linux (Pacman)
-Ak chcete nainštalovať program z pripraveného binárneho balíka, prejdite do adresára `packaging/arch/` a spustite:
+Vopred zostavené balíčky pre všetky podporované platformy sú zverejnené na [GitHub Releases](https://github.com/Arkanista/KVision/releases).
+
+### Windows (x64)
+* **Inštalátor:** Stiahnite si a spustite `KVision-windows-x64-setup.exe`.
+* **Prenosné:** Rozbaľte `KVision-windows-x64.zip` do ľubovoľného priečinka a spustite `kvision.exe`.
+
+### Arch Linux / CachyOS / Manjaro (Pacman)
+Inštalácia z vopred zostaveného balíka:
 ```bash
-sudo pacman -U kvision-2.8.5-1-x86_64.pkg.tar.zst
+sudo pacman -U kvision-<version>-1-x86_64.pkg.tar.zst
 ```
-Balík automaticky nainštaluje program, aktivačný súbor `.desktop` a požadované knižnice Hikvision SDK do systémovej cesty `/usr/lib/kvision`.
+Týmto sa nainštaluje aplikácia, spúšťač `.desktop` a knižnice Hikvision SDK pod `/usr/lib/kvision`.
 
-### Manuálna kompilácia (zo zdrojového kódu)
-Ak chcete program skompilovať manuálne (napr. v inej distribúcii Linuxu) namiesto použitia hotového balíka:
+### Debian / Ubuntu (vopred zostavený `.deb`)
+```bash
+sudo apt install ./kvision_<version>_*_amd64.deb
+```
 
-1. Nainštalujte požadované závislosti zostavy a runtime pomocou správcu balíkov. Pre Arch Linux / CachyOS:
+### Fedora / RHEL (`.rpm`)
+```bash
+sudo dnf install ./kvision-<version>.*.rpm
+```
+
+### Linux Portable (AppImage)
+Vytvorte spustiteľný a spustite (podporované delta aktualizácie prostredníctvom sprievodného súboru `.zsync`):
+```bash
+chmod +x KVision-<version>-x86_64.AppImage
+./KVision-<version>-x86_64.AppImage
+```
+
+### Linux Flatpak
+```bash
+flatpak install --user KVision-<version>-x86_64.flatpak
+flatpak run io.github.arkanista.KVision
+```
+
+### NixOS / Nix Flakes (`x86_64-linux`)
+```bash
+nix run github:Arkanista/KVision
+```
+
+### Budovanie zo zdroja (Linux)
+Ak dávate prednosť ručnému zostavovaniu:
+
+1. Nainštalujte závislosti zostavy a spustenia. V systéme Arch Linux / CachyOS:
    ```bash
    sudo pacman -S base-devel cmake qt5-declarative qt5-multimedia qt5-quickcontrols qt5-quickcontrols2 qt5-svg qt5-graphicaleffects qt5-tools ffmpeg git qt5-wayland
    ```
-2. Nakonfigurujte projekt pomocou CMake:
+2. Konfigurácia pomocou CMake:
    ```bash
    cmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
    ```
-3. Zostavte kód:
+3. Kompilovať:
    ```bash
    cmake --build build -j$(nproc)
    ```
-4. Nainštalujte aplikáciu do systému:
+4. Inštalovať:
    ```bash
    sudo cmake --install build
    ```
 
+### Budovanie na Ubuntu / Debiane (a derivátoch)
 
-### Inštalácia na Ubuntu / Debian (a derivátoch)
-
-#### Možnosť A: Rýchly automatický inštalátor (Odporúčané)
-KVision môžete skompilovať a nainštalovať so všetkými závislosťami v jedinom kroku pomocou priloženého skriptu:
+#### Možnosť A: Rýchly inštalačný skript (odporúča sa)
 ```bash
 git clone --recurse-submodules https://github.com/Arkanista/KVision.git
 cd KVision
 ./tools/install_ubuntu.sh
 ```
 
-#### Možnosť B: Manuálna inštalácia krok za krokom
-1. Povoľte repozitár `universe` (vyžadované na Ubuntu 22.04 / 24.04 pre balíky multimédií Qt5) a nainštalujte závislosti:
+#### Možnosť B: Manuálne zostavenie krok za krokom
+1. Povoľte úložisko `universe` (vyžaduje sa na Ubuntu 22.04 / 24.04 pre multimediálne balíky Qt5) a nainštalujte závislosti:
    ```bash
    sudo add-apt-repository -y universe
    sudo apt update
@@ -148,335 +184,346 @@ cd KVision
      qml-module-qtquick-shapes \
      qtwayland5
    ```
-2. Nakonfigurujte a skompilujte projekt:
+2. Nakonfigurujte a zostavte:
    ```bash
    cmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
    cmake --build build -j$(nproc)
    ```
-3. Nainštalujte do systému:
+3. Inštalovať:
    ```bash
    sudo cmake --install build
    ```
 
-### Spustenie
-Program je možné spustiť zo systémovej ponuky alebo zadaním do terminálu:
+### Spustenie a užitočné príznaky CLI
+Spustite KVision z ponuky aplikácie alebo spustením:
 ```bash
 kvision
 ```
 
-### 🔧 Riešenie problémov: Video streamy a inštalácia na Ubuntu
+Bežné príznaky pri spustení:
+* `--full-screen` — okamžité spustenie v režime celej obrazovky (používa sa aj pri automatickom spustení prihlásenia).
+* `-c, --config <path>` — použite vlastný konfiguračný súbor `KVision.conf` / `KVision.ini`.
+* `--verbose` — tlač podrobných diagnostických protokolov do konzoly (`[PTZ]`, GPU, WebUI atď.).
+* `--demo` — spustite izolovaný demo režim s virtuálnymi kamerami a simuláciou PTZ (nedotýka sa vašej skutočnej konfigurácie).
+* `--auxiliary` — interný príznak používaný pri vytváraní pomocných okien s viacerými monitormi.
 
-#### Kamery sú detegované, ale v živom náhľade je čierna obrazovka alebo výkričník
-Ak sa KVision pripojí k vášmu NVR a načíta názvy kamier, ale video streamy sa neprehrávajú:
+Bezhlavé príkazy CLI (`kvision version`, `kvision status`, `kvision remote ...`), ktoré sa spúšťajú bez zobrazovacieho servera, sú zdokumentované v [sekcii 12](#12-headless-cli-remote-control--version-inspection-ssh--console).
 
-1. **Chýbajúce runtime pluginy QtMultimedia (Ubuntu/Debian):**
-   Uistite sa, že sú nainštalované runtime multimediálne pluginy:
+### Riešenie problémov: Live View a videostreamy (Ubuntu / Debian)
+
+#### Kamery sú rozpoznané, ale dlaždice zobrazujú čiernu obrazovku alebo výkričník
+1. **Chýbajú doplnky QtMultimedia na Ubuntu:**
    ```bash
    sudo apt update
    sudo apt install -y libqt5multimedia5-plugins qml-module-qtmultimedia
    ```
-   Bez balíka `libqt5multimedia5-plugins` nedokáže vykresľovacie jadro `VideoOutput` v Qt Quick zobraziť dekódované snímky videa na obrazovke.
+   Bez `libqt5multimedia5-plugins` nedokáže Qt Quick `VideoOutput` vykresliť dekódované snímky.
 
-2. **Transportný protokol RTSP (Strata paketov UDP):**
-   V predvolenom nastavení môže vyjednávanie streamu RTSP skúsiť UDP. Väčšina firewallov, smerovačov s presmerovaním portov (NAT) a zariadení Hikvision pakety UDP zahadzuje.
-   * V KVision otvorte **Nastavenia NVR** (ikona ozubeného kolieska) a upravte svoj rekordér.
-   * Zmeňte **RTSP Transport** na **`TCP`** (namiesto Auto alebo UDP).
+2. **Prenosový protokol RTSP (blokovaný UDP):**
+   Väčšina smerovačov (najmä s NAT/presmerovaním portov) a mnoho rekordérov Hikvision blokuje pakety UDP. Otvorte **Recorders**, upravte záznamník a prepnite **RTSP Transport** z `Auto` alebo `UDP` na **`TCP`**.
 
-3. **Uistite sa, že prebehla úplná inštalácia (`sudo cmake --install build`):**
-   Nespúšťajte binárny súbor priamo z priečinka `build/` bez inštalácie. Príkaz `sudo cmake --install build` nainštaluje binárne komponenty SDK Hikvision do systémovej cesty multi-arch (`/usr/lib/x86_64-linux-gnu/kvision`), čo je nevyhnutné na vyhľadanie knižníc prehrávania.
+3. **Vyžaduje sa úplná inštalácia (`sudo cmake --install build`):**
+   Nespúšťajte KVision priamo z `build/` bez inštalácie. `sudo cmake --install build` skopíruje knižnice Hikvision SDK do `/usr/lib/x86_64-linux-gnu/kvision`, čo je potrebné na prehrávanie archívu.
 
-4. **Overenie streamu RTSP mimo KVision:**
-   Dostupnosť streamu RTSP vašej kamery môžete otestovať spustením v termináli:
+4. **Otestujte stream RTSP mimo KVision:**
    ```bash
-   ffplay -rtsp_transport tcp "rtsp://POUZIVATEL:HESLO@IP:PORT/Streaming/Channels/101"
+   ffplay -rtsp_transport tcp "rtsp://USER:PASSWORD@IP:PORT/Streaming/Channels/101"
    ```
-   Ak `ffplay` s voľbou `-rtsp_transport tcp` prehráva video správne, ale KVision zobrazuje čiernu obrazovku, skontrolujte inštaláciu `libqt5multimedia5-plugins`.
+   Ak `ffplay` hrá správne s `-rtsp_transport tcp`, zatiaľ čo KVision zobrazuje čiernu obrazovku, nainštalujte `libqt5multimedia5-plugins`.
 
-5. **Izolácia problémov so sieťou/smerovačom pomocou testovacieho servera Mock NVR:**
-   Môžete spustiť lokálny simulátor Hikvision NVR a otestovať streamovanie aj vlastné porty v úplne izolovanom prostredí (bez potreby externej siete, smerovača alebo fyzického NVR):
+5. **Otestujte lokálne pomocou vstavaného simulátora NVR:**
    ```bash
    python3 tools/mock_hikvision_server.py --http-port 17080 --rtsp-port 17554
    ```
-   Potom v KVision pridajte nový NVR s parametrami:
-   * **IP:** `127.0.0.1`
-   * **Port HTTP:** `17080`
-   * **Port RTSP:** `17554`
-   * **Používateľské meno:** `admin`
-   * **Heslo:** `12345`
-   * **RTSP Transport:** `TCP`
-   
-   Kliknite na **„Vyhľadať kamery“** a uložte. Ak sa video s testovacím serverom prehráva, KVision aj obsluha portov na vašom počítači fungujú správne a problém s vaším reálnym NVR je spôsobený smerovaním v sieti/NAT/firewallom alebo nastavením fyzického zariadenia.
+   Pridajte rekordér do KVision pomocou IP `127.0.0.1`, HTTP portu `17080`, RTSP portu `17554`, používateľa `admin`, hesla `12345` a transportujte `TCP`, potom kliknite na **Rozpoznať kamery** a uložte. Ak sa objavia testovacie grafy so živými hodinami, KVision funguje správne a problém spočíva v nastavení siete alebo fyzického NVR.
 
-### Riešenie problémov so škálovaním systému (KDE Plasma)
+### Riešenie problémov so škálovaním displeja (KDE Plasma)
 
-Počnúc verziou 2.4.4 KVision automaticky detekuje a správne aplikuje zlomkové škálovanie pracovnej plochy (napr. 125 %, 145 %, 150 %) nakonfigurované v nastaveniach KDE Plasma vynútením natívnych politík prenosu vysokého DPI v Qt. Používateľské rozhranie by sa teraz malo správne škálovať hneď po vybalení bez akéhokoľvek manuálneho zásahu.
+Od verzie 2.4.4 KVision automaticky detekuje a aplikuje zlomkové škálovanie pracovnej plochy (125 %, 145 %, 150 %) nakonfigurované v KDE Plasma.
 
 #### Natívna podpora Wayland
-
-Aby ste zaistili najlepší zážitok zo škálovania a výkon v rámci Wayland, uistite sa, že máte na svojom systéme nainštalovaný voliteľný balík `qt5-wayland`. To umožňuje KVision bežať natívne na Wayland namiesto toho, aby sa vrátil k XWayland.
-
-Pre Arch Linux / Manjaro / CachyOS:
+Pre optimálne škálovanie a výkon pod Wayland nainštalujte `qt5-wayland` (Arch / Manjaro / CachyOS) alebo `qtwayland5` (Debian / Ubuntu / Linux Mint):
 ```bash
 sudo pacman -S qt5-wayland
-```
-
-Pre Debian / Ubuntu / Linux Mint:
-```bash
+# or
 sudo apt install qtwayland5
 ```
 
-#### Manuálne prepísanie škálovania (staré/záložné)
-
-Ak používate staršiu verziu, neobvyklú konfiguráciu alebo jednoducho chcete manuálne vynútiť iný škálovací faktor ako zvyšok systému, stále môžete prepísať škálovanie aplikácie pomocou premenných prostredia.
-
-Ak chcete napríklad vynútiť škálovanie **150 %**, spustite aplikáciu z terminálu pomocou:
+#### Manuálne prepísanie mierky
+Ak chcete vynútiť konkrétny mierkový faktor (napr. **150 %**):
 ```bash
 env QT_FONT_DPI=96 QT_SCALE_FACTOR=1.5 kvision
 ```
-
-*(Môžete to natrvalo použiť úpravou spúšťača aplikácií `kvision.desktop` v editore ponuky KDE a pridaním týchto premenných do poľa "Premenné prostredia").*
 
 ---
 
 ## 3. Správa rekordérov NVR/DVR
 
-Ak chcete nakonfigurovať pripojenie k rekordéru Hikvision:
-1. Otvorte okno možností a prejdite na kartu **Rekordéry** (ikona servera).
-2. Zadajte prístupové údaje zariadenia:
-   * **IP adresa**: Sieťová adresa rekordéra.
-   * **Port**: Sieťový port súpravy SDK (predvolený je `8000`).
-   * **Používateľské meno**: Používateľské meno (napr. `admin`).
-   * **Heslo**: Heslo na prístup k rekordéru.
-3. Kliknite na **Pripojiť a objaviť** (alebo **Uložiť a aktualizovať**).
-4. Po úspešnom pripojení aplikácia automaticky zistí všetky aktívne kamery (kanály) pripojené k NVR/DVR a pridá ich do zoznamu.
-5. Kliknutím na tlačidlo **Generovať mriežku** sa automaticky vytvorí rozloženie výrezu (prednastavené) obsahujúce všetky aktívne kamery z daného NVR v optimálnom rozložení mriežky.
-6. **Zobrazenie zoznamov kamier (NvrCamerasWindow)**: Kliknutím na tlačidlo s ikonou počítačového monitora na ľubovoľnej karte rekordéra sa otvorí špeciálne okno zobrazujúce všetky rozpoznané kanály kamier ako interaktívne dlaždice.
-7. **Generovanie miniatúr (Generovať miniatúry)**: V okne zoznamu kamier NVR je k dispozícii tlačidlo *„Generovať miniatúry“*. Kliknutím naň prikážete aplikácii vytiahnuť jednotlivé snímky z podstreamu každého kanála na pozadí a nastaviť ich ako miniatúry pozadia dlaždice. To poskytuje rýchly vizuálny náhľad každej kamery bez spustenia úplných živých kanálov.
-8. **Priradenie kamier k výrezom (presunúť a pustiť alebo kliknúť a pridať)**: Môžete chytiť ľubovoľnú dlaždicu kamery v okne zoznamu kamier NVR (alebo riadok s výsledkami v **Vyhľadávaní kamier**) a presunúť ju priamo do ľubovoľného výrezu v mriežke živého náhľadu. Prípadne kliknite ľavým tlačidlom myši na dlaždicu výrezu v hlavnej mriežke, aby ste ju vybrali, a potom kliknite na zelené tlačidlo **"+" (Priradiť k aktívnemu výrezu)** na požadovanej kamere – stream sa v danom slote okamžite načíta.
-9. **Stav relácie SDK (indikátor bodky)**: Vedľa adresy IP každého rekordéra v zozname je farebná bodka stavu:
-   * **Zelená (PRIHLÁŠENÉ)**: Predstavuje aktívnu reláciu Hikvision SDK, ktorá je potrebná na ovládanie PTZ, požiadavky na archiváciu časovej osi a sťahovanie.
-   * **Červená (NEPRIHLÁSENÉ)**: Momentálne nie je vytvorená žiadna aktívna relácia súpravy SDK (napr. pred prvou požiadavkou súpravy SDK alebo po manuálnom/automatickom odhlásení). Upozorňujeme, že živé kanály RTSP z kamery sa budú naďalej prehrávať nezávisle od stavu relácie súpravy SDK.
-10. **Premenovanie miestnej kamery**: Na ľubovoľnej dlaždici kamery v zozname kamier NVR kliknite na ikonu **Upraviť** (ceruzka). Otvorí sa dialógové okno, ktoré vám umožní nastaviť vlastný názov kamery. Tento názov sa ukladá lokálne a okamžite sa aktualizuje v rámci živých hráčov, časovej osi a zobrazenia dlaždíc bez úpravy fyzického zariadenia NVR. Kedykoľvek ho môžete obnoviť na predvolený názov.
-11. **Odstránenie rekordéra zo zoznamu**: Vedľa každého nakonfigurovaného rekordéra v zozname je červené tlačidlo odpadkového koša. Kliknutím naň spustíte dvojstupňový bezpečnostný protokol navrhnutý tak, aby zabránil náhodnému vymazaniu:
-    * **Krok 1 (Potvrdenie)**: Zobrazí sa dialógové okno s názvom *“Confirm NVR Deletion”* s otázkou, či naozaj chcete vymazať rekordér.
-    * **Krok 2 (Upozornenie)**: Zobrazí sa druhé dialógové okno s upozornením s názvom *„Upozornenie!“* s otázkou, či ste si absolútne istí a uvedomujete si, čo robíte.
-    * **Účinok odstránenia**: Po prijatí druhého varovania sa program na pozadí odhlási z daného NVR, vymaže svoj záznam z konfigurácie aplikácie a **automaticky vyčistí zoznam prednastavených rozložení**, čím odstráni všetky dynamické mriežky vygenerované pre toto zariadenie NVR.
+Ak chcete nakonfigurovať rekordér Hikvision:
+1. Otvorte bočný panel možností a vyberte kartu **Rekordéry** (ikona servera).
+2. Zadajte nastavenia pripojenia zariadenia:
+   * **Adresa IP**: Sieťová adresa rekordéra.
+   * **SDK Port**: Port Hikvision SDK (predvolené `8000`).
+   * **Port HTTP/ISAPI**: Port HTTP/ISAPI na vyhľadávanie kamier a kontrolu schopnosti PTZ (predvolené `80`).
+   * **RTSP Port**: Port na streamovanie videa RTSP (predvolené `554`).
+   * **RTSP Transport**: `TCP`, `UDP` alebo `Auto` (odporúča sa `TCP`).
+   * **Používateľské meno**: Používateľské meno rekordéra (napr. `admin`).
+   * **Heslo**: Heslo rekordéra.
+   * **Kľúč streamu (BETA, voliteľné)**: V prípade rekordérov s povoleným *Šifrovaním streamu* Hikvision zadajte overovací kód, v ktorom sa rozlišujú malé a veľké písmená (zahŕňa prepínač zobraziť/skryť). Umožňuje dešifrovanie AES-128 pre živé zobrazenie (cez SDK), prehrávanie archívov, miniatúry a dešifrované sťahovanie MP4 za behu. Pretože šifrované video sa dekóduje na CPU namiesto GPU, ponechajte toto pole prázdne pre nešifrované rekordéry.
+   * **Zakázať prepínanie PTZ**: Skryje ovládacie prvky PTZ pre všetky kanály na tomto rekordéri (užitočné pre analógové DVR s pevnými kamerami).
+3. Kliknite na **Pripojiť** (alebo **Uložiť**).
+4. KVision automaticky rozpozná aktívne kamery (kanály) a pridá ich do zoznamu rekordérov.
+5. **Farebne označené akcie a obnovenie rozloženia NVR**: Akčné tlačidlá záznamovej karty sú farebne odlíšené pre rýchle skenovanie. Ak bolo prednastavené rozloženie mriežky rekordéra vymazané, kliknutím na **Obnoviť rozloženie NVR** ho znova vytvorte (automaticky sa vypne, keď rozloženie už existuje, vrátane skrytých).
+6. **Okno zoznamu kamier (`NvrCamerasWindow`)**: Kliknutím na ikonu monitora na karte záznamníka otvoríte dlaždicový zoznam kamier. Odtiaľto môžete:
+   * **Generovať miniatúry**: Načítava snímky pozadia z vedľajších streamov, aby ste rýchlo rozpoznali kamery.
+   * **Zakázať neaktívne kanály NVR/DVR**: Použite prepínače pre jednotlivé kanály alebo hromadné (*Vybrať/zrušiť výber všetkých*, *Zobraziť zakázané kanály*). Deaktivované kanály sú vynechané z postranného panela Archív (preskočenie nepotrebných dotazov na uchovávanie a pohyb), Vyhľadávanie fotoaparátu, dávkové generovanie miniatúr, *Pridať všetky kanály* a veľkosť prednastavenej mriežky NVR pri zachovaní vlastných názvov pri opätovnom objavovaní.
+   * **Zakázať PTZ na kameru**: Rýchle prepínanie na skrytie ovládacích prvkov PTZ pre individuálny kanál.
+   * **Prispôsobenie videa pre každú kameru (`Fill` / `Fit` / `Stretch`)**: Ikona prepínania jednej dlaždice a hromadná akcia pre vybrané kamery.
+   * **Priradenie kamier (Drag & Drop alebo Click & Assign)**: Presuňte ľubovoľnú dlaždicu kamery priamo do výrezu alebo vyberte výrez a kliknite na zelené tlačidlo **+**.
+   * **Premenovať kamery lokálne**: Kliknutím na ikonu ceruzky priradíte lokálny alias bez zmeny samotného NVR (kliknutím na **Reset** obnovíte predvolený názov).
+7. ** Bodka stavu prihlásenia do súpravy SDK**:
+   * **Zelená (PRIHLÁŠENÉ)**: Aktívna relácia Hikvision SDK (potrebná pre PTZ, prehrávanie archívu a sťahovanie).
+   * **Červená (NEPRIHLÁSENÉ)**: Žiadna aktívna relácia súpravy SDK. Nešifrované živé prenosy RTSP stále fungujú nezávisle (šifrované kanály `streamKey` vyžadujú súpravu SDK).
+8. **Monitorovanie zdravotného stavu NVR (`NvrStatusDialog`)**: KVision zisťuje rekordéry na pozadí pre chyby offline/prihlásenia, preťaženie procesora (>85 %), poruchy hardvéru, HDD/S.M.A.R.T. chyby, nenaformátované disky a plné disky bez prepisovania slučky. Stav je dostupný z horného panela a webového používateľského rozhrania, so stlmením upozornení pre jednotlivé rekordéry a manuálnym **Skontrolovať teraz**.
+9. **Odstránenie rekordéra**: Kliknite na ikonu červeného koša a dokončite potvrdenie v dvoch krokoch (*Potvrdiť odstránenie NVR* -> *Upozornenie!*). KVision sa odhlási, odstráni záznamník z konfigurácie a vyčistí jeho automaticky generované prednastavené mriežky.
 
 ---
 
 ## 4. Live View a Viewport Overlay
 
-Hlavné okno programu zobrazuje živý kanál:
-* **Mriežka kamery**: Zobrazuje streamy RTSP alebo informačné kanály priamo zo súpravy Hikvision SDK.
-* **Výber kvality streamu**: Kliknutím pravým tlačidlom myši na výrez kamery môžete vybrať **Hlavný stream** pre najvyššie rozlíšenie alebo **Vedľajší stream** na zníženie zaťaženia siete a grafickej karty.
-* **Prepínanie dvojitým kliknutím na celú obrazovku**: Dvojité kliknutie ľavým tlačidlom myši na ľubovoľný výrez kamery ho okamžite maximalizuje, aby vyplnil celú oblasť aktívneho okna (celá obrazovka s jedným výrezom). Opätovným dvojitým kliknutím obnovíte pôvodné rozloženie mriežky s viacerými kamerami.
-* **Automaticky skryť horný panel**: Horný panel s nástrojmi (topToolBar) sa môže automaticky zbaliť k hornému okraju obrazovky, keď kurzor myši opustí svoju oblasť (táto možnosť je konfigurovateľná v časti Nastavenia -> *„Automaticky zbaliť horný panel“* alebo priamo pomocou ikony špendlíka na hornom paneli).
-* **Viac monitorov a pomocné okná**: Môžete otvoriť nezávislé dodatočné (pomocné) okná na spustenie rôznych rozložení mriežky súčasne na viacerých obrazovkách alebo monitoroch. Ak chcete otvoriť nové okno, použite klávesovú skratku `Ctrl+N` alebo kliknite na tlačidlo **"Nové okno"** na hornom paneli s nástrojmi, ktorý sa nachádza po umiestnení kurzora myši. Každé okno je možné nakonfigurovať s vlastnou veľkosťou mriežky a prednastaveným rozložením. Na zaistenie maximálnej stability v konfiguráciách s viacerými monitormi sa všetky okná spúšťajú striktne v strede primárneho displeja s 90 % jeho rozlíšenia.
+Hlavné okno vykresľuje živé video streamy:
+* **Camera Grid**: Zobrazuje súčasne streamy RTSP alebo priame streamy Hikvision SDK.
+* **Výber kvality streamu**: Kliknite pravým tlačidlom myši na dlaždicu a vyberte **Hlavný tok** (najvyššia kvalita) alebo **Vedľajší tok** (nižšia šírka pásma a zaťaženie). Všetky *Automatické* kamery môžete tiež globálne prepínať v *Nastavenia → Dekódovanie a kvalita*.
+* **Prispôsobenie videa a pomer strán (`Stretch` / `Fit` / `Fill`)**: Ovládajte, ako kanály kamery vypĺňajú dlaždice na troch úrovniach:
+  * **Globálne** v *Nastaveniach → Používateľské rozhranie* a *Nástroje rozloženia a mriežky*.
+  * **Na fotoaparát** v *Fotoaparátoch rekordéra*.
+  * **Podľa výrezu** prostredníctvom podponuky **Pomer strán** kliknutím pravým tlačidlom myši, *Nastavenia výrezu* alebo *Nástroje rozloženia a mriežky* (s tlačidlom **Resetovať výrezy** na vymazanie manuálnych prepisov výrezov bez ovplyvnenia nastavení kamery na úrovni rekordéra).
+* **Vyhľadávanie kamery (`Ctrl+F` / `Ctrl+S`)**: Vyhľadávanie vo všetkých rekordéroch a usporiadaniach podľa názvu alebo adresy IP. Kliknutím na výsledok preskočíte na jeho zobrazenie a zvýrazníte dlaždicu; výsledok môžete tiež presunúť priamo do ľubovoľného výrezu.
+* **Rýchle prepnutie na celú obrazovku (dvojité kliknutie)**: Dvojitým kliknutím na ľubovoľnú dlaždicu fotoaparátu ju maximalizujete na celú obrazovku; opätovným dvojitým kliknutím obnovíte mriežku.
+* **Automatické skrytie hornej lišty**: Pripne alebo automaticky skryje hornú lištu (výška spustenia v px, skrytie oneskorenia v ms a priehľadnosť pozadia v časti *Nastavenia → Používateľské rozhranie*).
+* **Multi-Monitor & Auxiliary Windows**: Otvorte nezávislé pomocné okná cez `Ctrl+N` alebo **Nové okno** (limit `0–3`). KVision si pamätá cieľový monitor každého okna (podľa sériového čísla, názvu výstupu, modelu alebo indexu – vrátane Linux Wayland / KDE KWin / GNOME), normálne rozmery, polohu, stav (`windowed`/`maximized`/`fullscreen`), zoznam otvorených pomocných okien a posledné načítané rozloženie každého pomocného okna počas reštartov. Kliknutím na **Obnoviť pozície okien na predvolené** presuniete hlavné okno a všetky otvorené pomocné okná súčasne späť na primárny monitor bez prerušenia živých prenosov.
 
-### Tlačidlá prekrytia výrezu
-V pravom dolnom rohu každej dlaždice/výrezu kamery sa po umiestnení kurzora myši na ňu zobrazí ovládací panel s piatimi funkčnými ikonami (v závislosti od preferencií používateľského rozhrania):
-1. **Ikona fotoaparátu (snímka)**: Umožňuje vám urobiť snímku obrazovky z informačného kanála fotoaparátu. Snímka sa uloží v plnom natívnom rozlíšení streamu priamo z vyrovnávacej pamäte snímok dekodéra, čím sa zabráni akýmkoľvek stratám v dôsledku aktuálnej veľkosti dlaždice výrezu alebo zmeny rozlíšenia obrazovky. Úspešné uloženie snímky je potvrdené blikaním ikony fotoaparátu na oranžovo (`#ff7a00`) presne na 1 sekundu.
-2. **Ikona prehrávania (archív)**: Používa sa na rýchle otvorenie archívu nahrávok. Kliknutím na toto tlačidlo sa automaticky spustí časová os `PlaybackWindow` pre túto konkrétnu kameru a spustí sa prehrávanie **presne 15 minút pred aktuálnym systémovým časom** (pohodlný rýchly posun dozadu).
-3. **Ikona kruhovej šípky (Rýchle prehrávanie / Miniprehrávač)**: Aktivuje rýchle prehrávanie záznamov archívu kamery za posledných 30 minút priamo vo vnútri dlaždice kamery bez opustenia mriežky naživo alebo spustenia celého okna archívu.
-   * **Ovládací panel**: Keď je aktívny, v spodnej časti výrezu sa zobrazí posuvný ovládací panel obsahujúci:
-     * **Prehrať/pozastaviť**: Pozastaví alebo obnoví prehrávanie.
-     * **Zobrazenie času a posunu**: Zobrazuje aktuálnu časovú pečiatku prehrávania a jej relatívny vek v porovnaní s reálnym časom (napr. `-12:34` predstavuje pred 12 minútami a 34 sekundami).
-     * **Interaktívny posúvač časovej osi**: Umožňuje klikaním alebo ťahaním hľadať kdekoľvek v rámci 30-minútovej vyrovnávacej pamäte. Dostupné segmenty záznamu sú zvýraznené modrozeleným pozadím a červená prehrávacia hlava označuje aktuálnu pozíciu.
-     * **Násobiteľ rýchlosti**: Cyklicky prepína medzi rýchlosťami prehrávania (`1x`, `2x` a `4x`) na rýchle skenovanie záznamu.
-     * **Zavrieť (✕)**: Zatvorí miniprehrávač a okamžite vráti výrez do živého kanála.
-   * **Podpora posúvateľného priblíženia**: Rovnako ako v živom zobrazení môžete použiť nástroj zväčšovacieho skla na priblíženie oblasti miniprehrávača alebo podržaním stredného tlačidla myši a ťahaním môžete posúvať.
-4. **Ikona 1:1 (natívna mierka)**: Prepína režim zobrazenia videa po jednotlivých pixeloch. Keď je táto možnosť povolená, video nie je roztiahnuté ani zdeformované, aby vyplnilo hranice dlaždíc, ale namiesto toho sa vycentruje a zobrazí v pôvodnom natívnom rozlíšení. Keď je tento režim aktívny, pozadie tlačidla a text „1:1“ sú zvýraznené jasnou neónovou svetlo-tyrkysovou farbou.
-5. **Ikona lupy (interaktívne priblíženie)**: Umožňuje zväčšiť akúkoľvek konkrétnu oblasť zdroja videa:
-   * **Aktivácia**: Kliknutím na ikonu ju prepnete do aktívneho stavu (tyrkysové zvýraznenie). Kurzor zmení tvar a nápoveda povie: *„Kliknutím a potiahnutím na feed fotoaparátu priblížite“*.
-   * **Operácia**: Kliknite ľavým tlačidlom myši a presuňte obdĺžnikovú oblasť ohraničenia cez živý informačný kanál. Výrez automaticky oreže a zmení veľkosť vybranej oblasti, aby vyplnil celú dlaždicu.
-     * **Proporcionálne priblíženie**: Počas kreslenia obdĺžnika priblíženia podržte stlačený kláves **Shift**, aby sa výber uzamkol v pomere strán 16:9, ktorý je striktne obmedzený na hranice výrezu.
-     * **Posúvanie zväčšeného obrazu (Pan Zoom)**: Po priblížení môžete podržať **stredné tlačidlo myši (rolovacie koliesko)** a ťahaním kurzora voľne posúvať zväčšené zobrazenie okolo zorného poľa videa. Funguje to v živom zobrazení, archíve prehrávania a miniprehrávači.
-   * **Resetovať**: Pri priblížení ikona lupy zmení svoju ikonu (červený okraj so znamienkom mínus). Kliknutím naň okamžite resetujete priblíženie a vrátite sa k plnému záberu fotoaparátu.
-6. **Ikona so štyrmi šípkami (ovládanie PTZ)**: Zobrazuje sa len na kanáloch, ktoré rekordér hlási ako schopné PTZ (zistené automaticky prostredníctvom schopností ISAPI `PTZCtrlProxy` / `PTZCtrl`; ak sa schopnosť nedá určiť, ikona sa aj tak zobrazí). Kliknutím naň prepnete panel PTZ na obrazovke na ľavej strane výrezu:
-   * **Smerové tlačidlá**: Stlačením a podržaním ľubovoľnej z ôsmich šípok (hore, dole, doľava, doprava a uhlopriečky) pohybujete fotoaparátom; zastaví sa hneď po uvoľnení tlačidla.
-   * **Rýchlosť (v strede)**: Zobrazuje rýchlosť PTZ (`1–7`, predvolená hodnota `4`). Kliknutím ľavým tlačidlom sa ho zväčší, kliknutím pravým tlačidlom sa zníži.
+### Prekrytia ovládania zobrazenia
+V pravom dolnom rohu každej dlaždice fotoaparátu (vždy viditeľné alebo po umiestnení kurzora myši, v závislosti od nastavení používateľského rozhrania) sa nachádza **jednotný segmentovaný panel akcií** (s nastaviteľnou priehľadnosťou pozadia), ktorý obsahuje až šesť ovládacích prvkov. V ľavom hornom rohu je možné zobraziť aj stav pripojenia a **odznak dekódovania GPU/CPU** (s voliteľným ovládačom a odhadovanými podrobnosťami o VRAM).
+
+1. **Ikona fotoaparátu (snímka)**: Zachytí snímku JPEG v prirodzenom rozlíšení (kvalita 98) priamo z dekodéra a na 1 sekundu bliká oranžovo (`#ff7a00`).
+2. **Ikona prehrávania (Archive)**: Otvorí `PlaybackWindow` pre danú kameru počnúc nakonfigurovaným posunom prevíjania dozadu (*Nastavenia → Prehrávanie*).
+3. **Ikona zakrivenej šípky (rýchle prehrávanie / miniprehrávač)**: Prehrá posledných 30 minút priamo vo vnútri dlaždice fotoaparátu bez opustenia živého náhľadu.
+   * **Ovládacie prvky**: Prehrať/Pozastaviť, časová pečiatka a relatívny posun (napr. `-12:34`), interaktívny posúvač časovej osi so zelenomodrými záznamovými segmentmi, prepínač rýchlosti (`1x`, `2x`, `4x`) a tlačidlo zatvorenia (`✕`).
+   * **Zoom & Pan**: Plne interaktívne priblíženie a posúvanie stredným kliknutím fungujú v miniprehrávači.
+4. **Ikona 1:1 (natívna mierka)**: Zobrazuje video pixel po pixeli v jeho natívnom rozlíšení bez roztiahnutia (ak je aktívne, zvýraznené svetlozelenou farbou).
+5. **Ikona lupy (interaktívne priblíženie)**: Potiahnutím obdĺžnika digitálne priblížite oblasť:
+   * **Proporcionálne priblíženie**: Podržaním **Shift** počas ťahania uzamknete pomer strán 16:9.
+   * **Posunúť priblíženie**: Podržte **stredné tlačidlo myši** a ťahaním posúvajte zväčšený obrázok (naživo, archív a miniprehrávač).
+   * **Resetovať**: Kliknutím na lupu mínus s červeným okrajom sa vrátite na celú snímku.
+6. **Ikona so štyrmi šípkami (ovládanie PTZ)**: Zobrazuje sa len na kanáloch s podporou PTZ (automaticky testované cez ISAPI `PTZCtrlProxy` / `PTZCtrl`; zostane viditeľné, ak sa schopnosti nedajú určiť). Dá sa deaktivovať na rekordér alebo na kameru. Kliknutím prepnete pad PTZ na obrazovke:
+   * **8-smerový D-pad**: Stlačením a podržaním posúvate/nakláňate/posúvate diagonálne; uvoľniť zastaviť.
+   * **Prepínač rýchlosti (v strede)**: `1–7` (predvolené `4`). Kliknite ľavým tlačidlom rýchlejšie, kliknite pravým tlačidlom pomalšie.
    * **+ / −**: Optické priblíženie/oddialenie pri držaní.
-   * **Klávesnica**: V režime celej obrazovky (alebo v rozložení 1x1) klávesy so šípkami posúvajú a nakláňajú fotoaparát, zatiaľ čo ich držíte. Pohyb sa tiež automaticky zastaví pri opustení celej obrazovky, prepnutí fotoaparátu alebo strate zaostrenia.
+   * **Potiahnite rukoväť a tlačidlo Zatvoriť**: Potiahnutím rukoväte v rohu premiestnite podložku (dvojitým kliknutím resetujete). Kliknutím na kruhové tlačidlo zatvorenia (`×`) v pravom hornom rohu zastavíte pohyb, skryjete panel a vrátite zameranie klávesnice do výrezu.
+   * **Klávesnica**: Klávesy so šípkami sa posúvajú/nakláňajú, keď sú držané na celej obrazovke, v rozložení 1x1 alebo keď je otvorený panel PTZ (`Esc` zatvorí panel v zobrazení mriežky). Pohyb sa automaticky zastaví pri strate zaostrenia, prepnutí zdroja alebo opustení celej obrazovky.
 
 ---
 
 ## 5. Rozloženia obrazovky, Predvoľby a Panel s nástrojmi
 
-Rozloženia vám umožňujú organizovať usporiadanie kamier na obrazovke. Na karte **Predvoľby** (ikona hviezdičky) môžete:
-* **Vytvoriť nové predvoľby**: Pridajte svoje vlastné rozloženie s ľubovoľnou konfiguráciou stĺpcov a riadkov (napr. 2x2, 3x3, 4x4).
-* **Priradenie a výmena kamier**: Presuňte ľubovoľnú kameru zo zoznamu kamier NVR alebo z okna Vyhľadávanie kamier a pustite ju priamo do výrezu v hlavnej mriežke (alebo vyberte výrez a kliknite na zelené tlačidlo **"+"**). Ak chcete v živom náhľade vymeniť dve kamery, uchopte dlaždicu a presuňte ju priamo do iného slotu v mriežke – kurzor sa zmení na chytiacu ruku a čisto zvýrazní cieľovú bunku; možnosť kontextovej ponuky **Zameniť výrezy** zostáva tiež dostupná.
+Spravujte uložené rozloženia na karte **Predvoľby** (ikona hviezdičky):
+* **Vytvoriť nové predvoľby**: Pridajte vlastné rozloženia s ľubovoľným počtom stĺpcov/riadkov (napr. 2x2, 3x3, 4x4).
+* **Vlastná farba odznaku a režim dekódovania**: Priraďte vlastnú farbu odznaku a prepíšte **Dekódovanie videa (`Default` / `GPU` / `CPU`)** pre každé rozloženie.
+* **Priradenie a výmena kamier**: Presuňte kamery z *Recorder Cameras* alebo *Camera Search* do ľubovoľného výrezu (alebo vyberte dlaždicu a kliknite na **+**). Presuňte jeden výrez na druhý, aby ste ich vymenili, alebo kliknite pravým tlačidlom myši na **Zameniť výrezy**.
 
-### Tlačidlá hornej lišty (horná lišta nástrojov)
-Horný posuvný panel nástrojov poskytuje komplexnú sadu navigačných tlačidiel a tlačidiel na ovládanie aplikácií:
-1. **Zavrieť okno (červené ✕ tlačidlo)**: Zatvorí aktívne okno. Aby sa predišlo náhodným kliknutiam, zachytí udalosť zatvorenia a zobrazí dialógové okno s výzvou na potvrdenie ukončenia aplikácie.
-2. **Tlačidlo Pripnúť**: Ovláda automatické skrytie horného panela s nástrojmi. Keď kolík smeruje vertikálne (pripnutý stav), lišta je zaistená na mieste a zostáva trvalo viditeľná. Keď sa špendlík otočí o -45 stupňov (nepripnutý stav), lišta sa automaticky vysunie nahor mimo dohľadu, keď myš opustí jej oblasť.
-3. **Celá obrazovka (ikona so zelenými šípkami)**: Okamžite prepne aktívne okno do režimu celej obrazovky a späť. V režime celej obrazovky smerujú šípky dovnútra (zbalia sa) a v režime okna smerujú von (rozbalia).
-4. **Minimalizovať (azúrová ikona minimalizácie)**: Minimalizuje okno aplikácie na panel úloh. Jeho obnovením sa okno vráti do presne predchádzajúceho stavu (napr. maximalizované alebo na celú obrazovku).
-5. **⚙️ MOŽNOSTI (OPCJE)**: Prepína okno s možnosťami konfigurácie. Ak je už okno otvorené, kliknutím na toto tlačidlo ho zatvoríte.
-6. **📺 NOVÉ OKNO (TERAZ OKNO)**: Otvára nové, nezávislé a plne konfigurovateľné `Auxiliary Window`, ideálne na rozšírenie rozloženia kamier na viacero nastavení monitorov.
-7. **ARCHÍV**: Otvorí prázdny `PlaybackWindow` (prehrávač nahrávok) s aktívnou časovou osou a kalendárom, čo umožňuje manuálny výber kanálov streamu a kamery z ľubovoľného nakonfigurovaného NVR prostredníctvom zoznamu na bočnom paneli.
-8. **POKYNY (INSTRUKCJA)**: Otvorí okno tejto príručky a načíta kompletnú používateľskú dokumentáciu v angličtine alebo poľštine v závislosti od vášho aktívneho miestneho nastavenia.
-9. **📊 Prepínač ŠTATISTIKY (STATYSTYKI)**: Prepínačom vysuniete monitorovací panel systémových štatistík z ľavého okraja obrazovky.
-10. **Prepínač uzamknutia mriežky (visiaci zámok)**: Prepínač, ktorý po zapnutí (zvýraznený jasnou oranžovou farbou) deaktivuje akcie zmeny veľkosti mriežky na susedných tlačidlách mriežky, čím chráni rozloženie aktívnej kamery pred náhodnými zmenami.
-11. **Výbery veľkosti mriežky (od 1x1 do 9x9)**: Rad deviatich tlačidiel, ktoré vám umožňujú okamžite definovať štruktúru riadkov a stĺpcov vášho výrezu (od zobrazenia jednej kamery 1x1 až po 81 simultánnych vstupov z kamery v rozložení 9x9). Aktuálne aktívna veľkosť sa zvýrazní jasnou oranžovou farbou.
-12. **Viac možností (Hamburger Menu s tromi riadkami)**: Tlačidlo otvárajúce posuvný panel nástrojov `Layout & Grid Tools` pre pokročilé ladenie mriežky, úpravy geometrie a možnosti ladenia (podrobnosti nižšie).
-13. **Tlačidlá predvoľby/zobrazenia**: Dynamicky vykreslené tlačidlá na pravej strane panela s nástrojmi predstavujúce vaše nakonfigurované a viditeľné prednastavené rozloženia (napr. *📹 NVR*, *Zobraziť 1* atď.). Kliknutím na tlačidlo sa mriežka okamžite prepne. Aktívny pohľad sa zvýrazňuje jasnou svetlo-tyrkysovou farbou.
+### Ovládanie hornej lišty nástrojov
+1. **Zavrieť okno (červené ✕)**: Výzva na potvrdenie ukončenia.
+2. **Pin Bar**: Uzamkne viditeľnú hornú lištu alebo povolí automatické skrytie.
+3. **Celá obrazovka**: Prepína režim celej obrazovky.
+4. **Minimize**: Minimalizuje okno a obnoví jeho predchádzajúci stav.
+5. **MOŽNOSTI**: Otvorí ľavý bočný panel (rekordéry, rozloženia, skupiny, nastavenia, import/export, protokol zmien, informácie).
+6. **NOVÉ OKNO**: Otvorí pomocné okno s viacerými monitormi.
+7. **SEARCH**: Otvorí vyhľadávanie fotoaparátu (`Ctrl+F` / `Ctrl+S`).
+8. **STAV NVR**: Otvorenie zeleného alebo pulzujúceho červeného indikátora zdravia `NvrStatusDialog`.
+9. **ARCHÍV**: Otvorí okno archívu prehrávania.
+10. **MANUAL**: Otvorí toto okno dokumentácie.
+11. **STATS**: Prepína ľavý panel systémových štatistík.
+12. **Zamknúť mriežku (visiaci zámok)**: Uzamkne rozmery mriežky proti náhodným zmenám.
+13. **Tlačidlá veľkosti mriežky (1x1 až 9x9)**: Prepína medzi 1 a 81 súčasnými dlaždicami.
+14. **Viac možností (Hamburger Menu)**: Otvorí `Layout & Grid Tools`.
+15. **Tlačidlá predvoľby/zobrazenia a skupiny**: Dynamicky vykreslené tlačidlá rozloženia a skupiny.
 
-### Pokročilé prispôsobenie a pomery mriežky (nástroje rozloženia a mriežky)
-Otvorením ponuky Hamburger (Viac možností) sa zobrazí špecializovaný panel nástrojov na rozloženie. Ak chcete aktivovať jeho ovládacie prvky:
-1. **Odomknúť tablu nástrojov**: Prepnite prepínač „Odomknúť tablu nástrojov“ úplne hore. Toto je explicitné bezpečnostné opatrenie, ktoré má zabrániť náhodným zmenám zložitých rozložení.
-2. **Vlastné delenie okien (F2 alebo stlačenie a podržanie)**: Panel nástrojov zobrazuje tlačidlá delenia mriežky od 1x1 do 9x9. Mimoriadne pokročilou funkciou je možnosť **prepisovať a upravovať veľkosti divízií**. Ak kliknete a podržíte ľubovoľné tlačidlo mriežky ľavým tlačidlom myši (alebo ho zaostríte a stlačíte **F2**), zobrazí sa textové pole. Môžete zadať ľubovoľné vlastné alebo asymetrické delenie (napríklad `2x3`, `1x4` atď.) a stlačiť Enter. Tlačidlo sa okamžite preprogramuje a kliknutím naň sa v hlavnom výreze použije vlastné rozloženie.
-3. **Pomery geometrie**: Umožňuje vynútiť zobrazenie mriežky na konkrétne pomery strán:
-   * **Pomer strán 16:9**: Uzamkne a upraví mriežkový kontajner na širokouhlý formát 16:9 (štandard pre moderné IP kamery).
-   * **Pomer strán 4:3**: Prispôsobí mriežkový kontajner na tradičný pomer 4:3 (bežný v starších analógových/IP kamerách).
-4. **Operácie mriežky (Zlúčiť zvýraznené bunky)**: Prístup k funkcii asymetrického zlučovania buniek (podrobne v časti 9.2).
+### Nástroje na rozloženie a mriežku (`ToolsWindow`)
+Obnovená `ToolsWindow` zobrazuje hlavičku aktívneho zobrazenia, podporuje celú obrazovku pre pomocné okná a zatvára sa pomocou `Esc`:
+1. **Odomknutie panela nástrojov**: Bezpečnostný prepínač zabraňujúci náhodným úpravám.
+2. **Vlastné delenie mriežky (`F2` / Hold)**: Stlačte a podržte tlačidlo veľkosti mriežky alebo ho vyberte a stlačte **`F2`**, aby ste ho preprogramovali na vlastné asymetrické rozdelenie (napr. `2x3`, `1x4`).
+3. **Pomer geometrie**: Vynúti geometriu mriežky **16:9** alebo **4:3**.
+4. **Video Fit & Reset viewports**: Integrovaný volič `Stretch` / `Fit` / `Fill` a tlačidlo **Reset viewports**.
+5. **Režim dekódovania podľa rozloženia**: Prepínajte aktívne rozloženie medzi *Predvolené*, *GPU* a *CPU*.
+6. **Operácie uzamknutia mriežky a bunky**: Synchronizované prepínanie uzamknutia mriežky, **Zlúčiť zvýraznené bunky** a **Rozdeliť vybratú bunku**.
 
-
-### Zobrazte skupiny, skladacie dokovacie boxy a organizáciu drag-and-drop
-Pri spravovaní mnohých rozložení kamier udržujú **Skupiny rozložení** hornú lištu čistú tým, že spájajú súvisiace **Vlastné rozloženia**, **Zobrazenia NVR** a **mriežky NVR** do označených, zbaliteľných snímok bez prerušenia živého vysielania videa alebo predčasného prepínania rozložení.
+### Skupiny rozloženia, skladacie dokovacie boxy a objednávanie drag-and-drop
+Redizajnovaný editor **Skupiny rozloženia** obsahuje rozloženie v dvoch stĺpcoch s **živým náhľadom horného panela**, usporiadaním presúvaním myšou, oddeľovačmi a jasnými prepínačmi **Skryté / Iba skupina / Na paneli**.
 
 #### Vytváranie, premenovávanie a odstraňovanie skupín
-1. Otvorte panel Možnosti (**{ICON:options}**) a vyberte **Skupiny rozloženia** (štvrtá karta pod **Predvoľby**).
-2. Zadajte názov do poľa **Názov novej skupiny...** a kliknite na **Vytvoriť skupinu** (alebo stlačte **Enter**).
-3. Kliknutím na ľubovoľné pole hlavičky skupiny v zozname upravte jeho názov priamo a stlačením **Enter** uložte.
-4. Kliknutím na ikonu koša vedľa skupiny odstránite kontajner skupiny – všetky rozloženia vnútri zostanú bezpečné a nepoškodené. Použitím možnosti **Oddeliť všetko** sa každá skupina rozpustí, pričom všetky rozloženia zostanú nedotknuté.
+1. Otvorte Možnosti (**{ICON:options}**) a vyberte **Skupiny rozloženia** (nižšie **Predvoľby**).
+2. Zadajte názov do **Názov novej skupiny...** a kliknite na **Vytvoriť skupinu** (alebo stlačte **Enter**).
+3. Kliknutím na pole s názvom skupiny ju premenujte a potvrďte **Enter**.
+4. Ikona koša odstráni iba skupinu (rozloženia zostanú nedotknuté). **Rozpustiť skupinu** odstráni všetky skupiny naraz.
 
 #### Priradenie rozložení a „Zobraziť aj ako nezoskupené“
-* Ak chcete prepnúť členstvo, rozbaľte spodnú časť **Všetky rozloženia** / **Nezoskupené** alebo ľubovoľnú skupinovú kartu.
-* Akékoľvek rozloženie (**Layout**, **NVR View**, **NVR Grid**) môže patriť do jednej alebo viacerých skupín súčasne.
-* Aj keď rozloženie patrí do skupiny, môžete vedľa tohto rozloženia zapnúť **Zobraziť aj ako nezoskupené**, takže na hornom paneli mimo skupín zostane viditeľné aj ďalšie samostatné tlačidlo skratky.
+* Akékoľvek rozloženie (**Custom**, **NVR View** alebo **NVR Grid**) môže patriť do jednej alebo viacerých skupín.
+* Ak povolíte možnosť **Zobraziť aj ako nezoskupené**, na hornom paneli zostane okrem členstva v skupine aj samostatné tlačidlo pre toto rozloženie.
 
-#### Zbalená tabletka vs. rozšírený skupinový rámec
-* **Zbalený stav**: Vykreslí sa ako kompaktná tableta presne rovnakej výšky ako štandardné tlačidlo zobrazenia, pričom sa zobrazuje ikona siete NVR a názov skupiny veľkými písmenami. Ak je rozloženie v rámci tejto skupiny momentálne aktívne, zbalené tlačidlo sa zmení na azúrovú a zobrazí sa názov **aktívneho zobrazenia ako menší podnadpis** priamo pod názvom skupiny. Kliknutím na zbalenú pilulku plynule rozbalíte skupinu.
-* **Rozbalený stav**: Plynulé animácie sa otvárajú do zarámovaného dokovacieho boxu s ikonou siete NVR, nadpisom písaným veľkými písmenami, prepínačom Pin a všetkými tlačidlami zobrazenia členov vo vnútri. Kliknutím na šípku zbalenia (`▾`) naľavo od hlavičky skupiny ju manuálne zložíte.
+#### Zbalené tlačidlo vs. rozbalené pole
+* **Zbalené**: Zhoduje sa s výškou štandardného tlačidla zobrazenia, pričom názov skupiny sa zobrazuje veľkými písmenami (plus názov aktívneho zobrazenia pod ním, keď je aktívne zobrazenie členov).
+* **Rozšírené**: Plynule sa animuje do ohraničeného kontajnera s ikonou špendlíka, šípkou zbalenia (`▾`) a tlačidlami pre všetky priradené zobrazenia.
 
-#### Pripnutie otvoreného a automatického zbalenia ({ICON:pin})
-Každá skupina má v **Skupinách rozloženia** prepínač **Predvolene zbalené**, ktorý zostáva synchronizovaný v reálnom čase s ikonou **{ICON:pin} Pin** v záhlaví hornej lišty:
-* **Pripnuté otvorené (vertikálny azúrový špendlík / „Predvolene zbalené“ VYPNUTÉ)**: Skupina zostane rozbalená natrvalo, kým ju nezbalíte ručne alebo kým špendlík nevypnete.
-* **Predvolene zbalená (naklonený sivý špendlík / „Predvolene zbalená“ ZAPNUTÉ)**: Rozbalenie predvolenej zbalenej skupiny vám umožní dočasne prehliadať jej zobrazenia, potom sa **automaticky zbalí**, len čo kliknete kdekoľvek mimo skupiny, presuniete kurzor myši mimo oblasť horného panela, zbalíte samotný horný panel alebo otvoríte inú predvolene zbalenú skupinu. Odopnutím už otvorenej skupiny sa skupina okamžite označí ako predvolene zbalená, pričom zostane otvorená, kým nekliknete inam alebo neopustíte horný panel.
+#### Pripnutie a „Predvolene zbalené“ ({ICON:pin})
+* **Pripnuté vertikálne (vypnuté)**: Zostane rozbalené, kým ho ručne nezbalíte.
+* **Predvolene zbalené (zapnuté)**: Automaticky sa zbalí, keď kliknete mimo, presuniete sa z horného panela, skryjete horný panel alebo rozbalíte inú skupinu s automatickým zbalením.
 
-#### Usporiadanie drag-and-drop a oddeľovače čiar (`↵`)
-* **Hlavná sekvencia hornej lišty**: V hornej časti **Nastavenia → Skupiny rozloženia** potiahnite žetóny vodorovne do poľa **Sekvencia hlavnej hornej lišty**, čím nastavíte presné poradie zobrazenia samostatných tlačidiel, skupín a oddeľovačov zľava doprava.
-* **Zmena poradia skupín a vnútorných zobrazení**: Presuňte karty skupín zvisle (alebo použite šípky nahor/nadol), aby ste zmenili poradie zoznamu skupín a rozbaľte ľubovoľnú kartu skupiny v Nastaveniach a presuňte jej rozloženia členov do preferovaného poradia. V **Predvoľbách** je možné usporiadať rozloženia aj presunutím myšou.
-* **Pridanie oddeľovačov prerušenia riadku (`Add separator`)**: Kliknutím na **Pridať oddeľovač** vložíte fialový čip `↵ Line break` kdekoľvek v sekvencii horného pruhu (kliknutím na jeho ikonu `×` ho odstránite).
-* **Pravidlo inteligentného oddeľovača**: Keď sú susedné skupiny vedľa oddeľovača **zbalené**, tlačidlá zbalených skupín zostanú spolu v rovnakom riadku v presne nakonfigurovanom poradí; akonáhle ktorákoľvek strana okolo oddeľovača obsahuje **rozšírenú** skupinu, oddeľovač automaticky preruší riadky pred a/alebo za rozbalenou skupinou, takže viacriadkové panely nástrojov zostanú úhľadne zarovnané.
-* Všetky zmeny v hornej lište a skupinové zmeny sa aktualizujú naživo na hlavnej a pomocnej obrazovke (`New Window`), pričom existujúce streamy kamier RTSP/NVR bežia hladko.
+#### Usporiadanie drag-and-drop a oddeľovače zlomov riadkov (`↵`)
+* Presuňte dlaždice vodorovne v **poradí horného panela**, aby ste usporiadali nezoskupené zobrazenia, skupiny a oddeľovače.
+* Kliknutím na **Pridať oddeľovač** vložíte značku `↵ New line` (rozdelí riadky pri rozbalení susedných skupín).
+* Všetky zmeny sa naživo synchronizujú medzi hlavnými a pomocnými oknami bez prerušenia toku videa.
 
 ---
 
 ## 6. Panel systémových štatistík (Systémové štatistiky)
 
-Tento panel, ktorý sa vysunie z ľavého okraja obrazovky živého náhľadu, monitoruje stav počítača a záťaž generovanú aplikáciou:
-* **Monitorované parametre**:
-  * **CPU / RAM**: Využitie hlavného procesora (v % všetkých jadier) a pamäte RAM využívanej priamo procesom `kvision` a súvisiacimi podprocesmi sťahovania.
-  * **GPU / VRAM**: Využitie jadra grafickej karty (v %) a množstvo grafickej pamäte VRAM obsadenej vykresľovaním a hardvérovým dekódovaním (podporuje úplný zoznam procesov GPU pomocou analyzátora XML z `nvidia-smi`).
-  * **NETWORK (Net)**: Aktuálna prenosová rýchlosť sťahovania aplikácie zo všetkých aktívnych živých prehrávačov, archívnych prehrávačov a procesov sťahovania záznamov.
-* **Viacvláknové spracovanie (bez zaseknutia)**: Zhromažďovanie údajov o procese a GPU prebieha v samostatnom systémovom vlákne (`StatsWorker`). To zabraňuje akémukoľvek malému zaseknutiu pri vykresľovaní videa (žiadne poklesy snímok).
-* **Funkcia pripnúť**: Kliknutím na tlačidlo **Pripnúť** (ikona pripnúť) uzamknete panel v rozbalenom stave.
-* **Estetika**: Grafy sa vyznačujú jasnými, neónovo zelenými okrajmi, prechodovou výplňou pod krivkou grafu a vyváženou 35 % priehľadnosťou pozadia na zabezpečenie čitateľnosti textu.
+Vysúva sa z ľavého okraja živého náhľadu, aby ste mohli sledovať stav počítača a zaťaženie aplikácií:
+* **Dvojriadkové grafy (celkový systém vs. KVision)**:
+  * **CPU**: Celkové využitie procesora systému spolu s využitím procesora vlastným procesom KVision.
+  * **GPU / VRAM**: Zaťaženie jadra grafickej karty a využitie VRAM (celkový systém vs. KVision), plus aktívne sloty GPU. Podporuje dedikované GPU (NVIDIA NVML / `nvidia-smi`, AMD, Windows DXGI) a **integrované GPU** (Intel `i915`/`xe`, AMD APU, Windows zdieľaná GPU pamäť).
+  * **RAM**: Využitie pamäte `kvision` a podriadených procesov.
+  * **Sieť**: Skutočná prichádzajúca bitová rýchlosť vo všetkých aktívnych živých, archívnych a sťahovacích reláciách.
+* **Viacvláknové (`StatsWorker`)**: Zhromažďovanie údajov prebieha vo vyhradenom vlákne, aby sa predišlo poklesu snímok videa.
+* **Pin Toggle**: Kliknutím na **Ponechať otvorené** (ikona špendlíka) uzamknete rozbalený panel.
 
 ---
 
 ## 7. Prehrávanie archívov
 
-Dostupné po kliknutí na ikonu hodín/prehrávania vedľa konkrétnej kamery alebo rekordéra. Umožňuje súčasné prezeranie archivovaných záznamov z viacerých kamier Hikvision v plnej časovej synchronizácii.
+Otvorte pomocou ikony prehrávania/archívu na ľubovoľnom fotoaparáte alebo rekordéri a prezerajte si synchronizované nahrávky Hikvision na viacerých kanáloch.
 
 ### Časová os a ovládacie prvky:
-* **Rýchly štart (15 minút dozadu)**: Pri otvorení archívu zo živého zobrazenia sa prehrávač automaticky spustí od okamihu, ktorý spadá **presne 15 minút pred aktuálny systémový čas** (namiesto spustenia o polnoci). To umožňuje okamžité zobrazenie udalosti, ktorá sa práve stala.
-* **Navigácia**: Časovú os možno posúvať doľava a doprava potiahnutím ľavým tlačidlom myši.
-* **Zoom (zmena mierky)**: Mierku časovej osi môžete plynulo meniť pomocou rolovacieho kolieska myši (alebo tlačidiel priblíženia) – od zobrazenia celého dňa až po presné 10-minútové zobrazenie.
-* **Skratky rýchleho priblíženia**: Spodný ovládací panel obsahuje špeciálne kruhové tlačidlá s ikonami na okamžité prispôsobenie zobrazenia časovej osi:
-  * **Ikona „1h“**: Približuje časovú os pre podrobnú kontrolu počas 1 hodiny.
-  * **Ikona „8h“**: Priblíži časovú os tak, aby sa zobrazilo 8-hodinové rozpätie.
-  * **Ikona „24h“**: Resetuje priblíženie, aby sa celý 24-hodinový deň zmestil na jednu obrazovku.
-  * **Ikona na stred (cieľ)**: Okamžite vycentruje časovú os tak, že červený indikátor prehrávania je presne v strede obrazovky (nahrádza staré textové tlačidlo).
-* **Navigácia podľa dátumu (kalendár a dni)**: Ovládacie prvky vedľa zobrazeného dátumu umožňujú rýchle skoky:
-  * Tlačidlá **„<“ (Predchádzajúci deň)** a **„>“ (Ďalší deň)**: Umožňujú vám okamžitý skok o 24 hodín dozadu alebo dopredu bez otvorenia dialógového okna kalendára.
-  * **Ikona kalendára**: otvorí kontextové okno kalendára na výber konkrétneho dátumu.
-  * **Ikona obnovenia**: Vynúti nové vyhľadávanie nahrávok. Kliknutím naň vymažete lokálnu vyrovnávaciu pamäť segmentov dostupnosti záznamu pre všetky aktívne kanály a odošlete nové dopyty do NVR, čo je veľmi užitočné na načítanie súborov zaznamenaných len pred niekoľkými okamihmi (nahradením starého textového tlačidla).
-  * **Ikona Dnes (dnešný dátum/číslo)**: Okamžitý skok späť na aktuálny deň (nahradením starého textového tlačidla).
-* **Skratky rýchlosti prehrávania**:
-  * **Ikony „1x“, „2x“ a „4x“**: Okamžite zmeňte násobiteľ rýchlosti prehrávania.
-* **Tlačidlá skokov na videorekordéri**:
-  * **Ikony „15“, „45“ a „60“ s kruhovými šípkami**: Umožňujú vám rýchlo preskočiť dozadu alebo dopredu o určený počet sekúnd.
-* **Pruhy dostupnosti nahrávania**: Farebné pruhy predstavujúce nájdené segmenty videa na disku rekordéra sa vykreslia pod časovou osou. Systém ukladania do vyrovnávacej pamäte zabraňuje ich blikaniu pri presúvaní.
-* **Automatické sledovanie (sledovanie indikátora)**: Indikátor prehrávania (vertikálna červená čiara) je neustále monitorovaný. Ak sa indikátor dostane mimo viditeľný rozsah časovej osi, zobrazenie sa automaticky posunie do stredu. Táto možnosť je inteligentne uzamknutá počas manuálneho ťahania indikátora používateľom.
+* **Konfigurovateľný posun vzad**: Pri otvorení prehrávania archívu zo živého náhľadu sa posunie späť o posunutie nakonfigurované v časti *Nastavenia → Prehrávanie* (`playbackOffsetSeconds`).
+* **Konfigurovateľné predvolené rozpätie časovej osi**: Nastavte predvolené trvanie viditeľnej časovej osi (`playbackTimelineHours`) v časti *Nastavenia → Prehrávanie*.
+* **Pozastaviť veľké mriežky v archíve**: Povoľte `pauseLargeGridsOnArchive` (s prahom kamery) na pozastavenie ťažkých živých mriežok pri prezeraní archívnych záberov.
+* **Navigácia a priblíženie**: Potiahnite časovú os doľava/doprava pomocou myši a plynulo približujte pomocou rolovacieho kolieska.
+* **Skratky rýchleho priblíženia**: Okrúhle tlačidlá **1h**, **8h** a **24h** plus ikona **Stred (nitkový kríž)**.
+* **Navigácia podľa dátumu**: **<** (previous day), **>** (nasledujúci deň), **Kalendár**, **Obnoviť** (vymaže vyrovnávaciu pamäť a opakované dopyty) a **Dnes**.
+* **Skoky rýchlosti a videorekordéra**: **1x**, **2x**, **4x** rýchlosti prehrávania a tlačidlá skoku **15**, **45**, **60** sekúnd.
+* **Panely dostupnosti a automatické sledovanie**: Farebné pruhy zobrazujú zaznamenané segmenty na disku. Červená prehrávacia hlava sa nepretržite sleduje a automaticky sa vycentruje pri ukončení zobrazenia (pozastavená pri ručnom ťahaní).
 
-### Bočný panel fotoaparátu v okne prehrávania
-Vertikálny bočný zoznam na pravom okraji prehrávača obsahuje zoznam všetkých nakonfigurovaných NVR a ich kamerových kanálov:
-* **Pridanie a preusporiadanie kanálov (presunúť a pustiť a kliknúť)**: Kliknutím na kanál (alebo jeho tlačidlom **"+"**) na bočnom paneli ho pridáte do aktívneho slotu alebo potiahnite ľubovoľnú kameru priamo do ľubovoľného slotu hráča (vrátane prázdnych slotov) bez prerušenia alebo opätovného načítania už prehrávaných kamier. Môžete tiež presúvať hráčske sloty priamo medzi sebou na archívnej mriežke, aby ste si vymenili pozície; opätovným kliknutím na aktívnu kameru na bočnom paneli ju odstránite z mriežky.
-* **Kontextová ponuka kanála**: Kliknutím pravým tlačidlom myši na aktívny video slot v mriežke prehrávania sa otvorí ponuka na:
-  * Prepnúť kvalitu videa (hlavný tok / vedľajší tok).
-  * Zatvorte/odstráňte aktívny prehrávač z prehrávania archívu.
+### Bočný panel Archive Camera
+Uvádza zoznam všetkých aktívnych (nezakázaných) kanálov naprieč nakonfigurovanými rekordérmi:
+* **Add & Swap (Drag & Drop alebo Click)**: Kliknite na kanál (alebo jeho tlačidlo **+**) alebo ho presuňte na ľubovoľný hráčsky slot bez prerušenia bežiacich hráčov. Presuňte hráčov medzi slotmi, aby ste ich vymenili.
+* **Kontextová ponuka**: Kliknutím pravým tlačidlom myši na slot prepnete hlavný/vedľajší prúd alebo zatvoríte prehrávač.
 
 ---
 
 ## 8. Sťahovanie nahrávok (Downloader)
 
-Z okna Archív prehrávania si môžete stiahnuť vybrané segmenty nahrávok priamo na disk vášho počítača ako súbory MP4:
-1. Kliknite na ikonu sťahovania (šípka nadol) vedľa vybratej kamery.
-2. Vyberte časový rozsah (začiatok a koniec nahrávania).
-3. Vyberte umiestnenie na uloženie cieľového súboru.
-4. Kliknite na položku **Stiahnuť**.
+Exportujte vybrané rozsahy nahrávok priamo do MP4 z okna Playback Archive:
+1. Kliknite na ikonu sťahovania (šípka nadol) fotoaparátu.
+2. Vyberte časový rozsah začiatku a konca.
+3. Vyberte cieľovú cestu.
+4. Kliknite na **Stiahnuť**.
 
 ### Pokročilé funkcie sťahovania:
-* **Sekvenčné sťahovanie segmentov (časti 1 GB)**: Program automaticky rozdelí dotaz na časové obdobie na segmenty fyzických súborov (každý približne 1 GB na jednotke NVR) a stiahne a konvertuje ich jeden po druhom (pomocou dočasných súborov `.pspart`, ktoré sa konvertujú priamo do formátu `.mp4`). To zaisťuje vysoko stabilné sťahovanie dlhých rozsahov bez pretečenia pamäte alebo zablokovania konverzie FFmpeg.
-* **Vizualizácia celkového priebehu**: Ukazovateľ priebehu (jasná modrozelená farba) zobrazuje celkový priebeh sťahovania pre kameru vo všetkých segmentoch. Stavový text prekrytý na indikátore priebehu zobrazuje aktuálnu časť a percentá, napr. `Downloading part 1 of 3... 45% (Overall: 15%)`, s obrysovým štýlom, ktorý zaručuje čitateľnosť na akomkoľvek pozadí.
-* **Čistenie IP názvu súboru**: Názvy súborov videa (a živé/archívne snímky) sa automaticky odstránia z IP adries NVR/DVR, aby zostali čisté a čitateľné (napr. `4_Wejscie_glowne_2026-06-15.mp4` namiesto `<RECORDER_IP>_4_Wejscie...`).
+* **Sekvenčné sťahovanie segmentov (1 GB časti)**: Automaticky rozdeľuje dlhé rozsahy na ~1 GB segmenty a sťahuje/remuxuje ich postupne prostredníctvom dočasných `.pspart` súborov do `.mp4`.
+* **Priebežné dešifrovanie (Stream Encryption BETA)**: Rekordéry s nakonfigurovaným `streamKey` automaticky dešifrujú a prehrajú súbory `.mp4`.
+* **Custom Temporary Download Folder (`Default` / `Custom`)**: Vyberte si vyhradený adresár pre dočasné `.pspart` súbory v *Nastaveniach → Ukladanie* – ideálne pre USB disky, NAS zdieľania alebo cloudové synchronizované priečinky.
+* **Vizualizácia celkového postupu**: Zobrazuje aktuálny priebeh dielu aj celkové percento vo všetkých segmentoch.
+* **Čistenie IP názvu súboru**: Automaticky odstráni adresy IP rekordéra z názvov súborov videa a snímok (napr. `4_Main_Entrance_2026-06-15.mp4`).
 
 ---
 
 ## 9. Rozšírené nastavenia a prispôsobenie v okne Možnosti
 
-Okno možností a konfigurácie (`SideBar`) pozostáva zo šiestich vyhradených kariet:
+Bočný panel Možnosti je usporiadaný do prehľadných hlavných kariet a podzáložiek (*Podrobnosti zobrazenia* a *Nástroje rozloženia a mriežky* sa kontextovo otvárajú kliknutím pravým tlačidlom myši alebo hamburgerovou ponukou):
 
-### 1. Podrobnosti výrezu (ikona monitora)
-Zobrazuje pokročilé parametre aktuálne vybratej dlaždice mriežky. Umožňuje:
-* Zadajte vlastnú **Adresu URL primárneho streamu** (RTSP/ONVIF) a **Adresu URL sekundárnej zálohy** pre manuálne konfigurácie.
-* Prepína stlmenie/zrušenie stlmenia zvukového kanálu zvoleného zdroja kamery.
-* Do textového poľa **Prepísanie možností FFmpeg** zadajte rozšírené prepísania dekodéra.
-> [!TIP]
-> Pre najrýchlejšie streamové pripojenie a maximálnu stabilitu cez RTSP sú odporúčané parametre:
-> ```ini
-> -dĺžka analýzy 0 -veľkosť sondy 500 000 -fflags nobuffer -flags low_delay -rtsp_transport tcp
-> ```
+### 1. Záznamníky (ikona servera)
+Úplný správca pripojenia Hikvision NVR/DVR vrátane portov SDK/HTTP/RTSP, kľúča Stream, prepínania PTZ, obnovenia rozloženia a správy kamery s neaktívnym prepínaním kanálov (pozri časť 3).
 
-### 2. Nástroje rozloženia a mriežky (ikona posúvača)
-Pokročilé možnosti prispôsobenia mriežky obrazovky:
-* Rýchle prepnutie do režimu celej obrazovky.
-* **Asymetrické zlučovanie buniek (zlúčenie zvýraznených buniek)**: Veľmi pokročilý editor rozloženia. Podržte kláves **Ctrl** alebo **Shift** a kliknutím vyberte viacero susediacich dlaždíc na mriežke, alebo použite klávesnicu tak, že podržíte kláves **Shift** a navigujete pomocou **kláves so šípkami**, potom kliknete na položku „Zlúčiť zvýraznené bunky“, čím ich spojíte do jedného väčšieho výrezu. To vám umožní vytvárať úplne vlastné asymetrické mriežkové návrhy (napr. jeden obrovský panel kamery s menšími kanálmi, ktoré ho obklopujú).
+### 2. Predvoľby / zobrazenia (ikona hviezdičky)
+Vytvorte uložené rozloženia mriežky, zmeňte ich poradie pomocou **presúvania**, prepínajte viditeľnosť horného panela, vyberte **farbu odznaku** a prepíšte **Dekódovanie videa (`Default` / `GPU` / `CPU`)** na rozloženie.
 
-### 3. Záznamníky (ikona servera)
-Úplný konfiguračný manažér pre pripojenia k Hikvision NVR/DVR zariadeniam (podrobne popísané v časti 3).
+#### 2a. Skupiny rozloženia (v časti Predvoľby)
+Dvojstĺpcový editor so živým náhľadom horného panela: zbaliteľné orámované skupiny, **Predvolene zbalené** / predvolené hodnoty špendlíka, **Zalomenie riadku** (`↵`) oddeľovače, prepínanie *Skryté / Iba skupina / Na pruhu* a zoradenie presúvaním myšou (pozri časť 5).
 
-### 4. Predvoľby (ikona hviezdičky)
-Správca pre vaše uložené rozloženia mriežky a priradenia kamier. Umožňuje vytvárať prázdne šablóny mriežky, meniť ich poradie, prepínať ich viditeľnosť v hornej lište (pomocou prepínača "Viditeľné") alebo ich aktivovať v aktuálnom okne.
+### 3. Nastavenia (ikona ozubeného kolieska)
+* **Všeobecné**:
+  * **Povoliť spustenie viacerých inštancií aplikácie** (predvolene režim jednej inštancie).
+  * **Limit pomocného okna** (`0–3`).
+  * **Zapamätajte si polohy okien, monitory a otvorené okná po reštarte** (`rememberWindowPlacement`).
+  * **Zapamätajte si načítaný pohľad v pomocných oknách po reštarte** (`rememberAuxiliaryLayouts`).
+  * **Obnoviť pozície okien na predvolené** — presunie hlavné okno a všetky otvorené pomocné okná späť na primárny monitor bez prerušenia živých prenosov.
+  * **Generujte úplné diagnostické protokoly** (`kvision_diagnostic.log`) — tiež prepínateľné naživo bez reštartu z webového používateľského rozhrania.
+  * **Automatická kontrola aktualizácií** (každých 12 hodín), **Stlmenie pulzujúcej žiary aktualizácie** a **Vlastný kanál aktualizácie** (`updateChannel`).
+* **Camera Station**:
+  * **Zabránenie spánku počítača, keď je otvorený KVision** (predvolene povolené).
+  * **Zabránenie stmavnutiu obrazovky a šetrič obrazovky, keď je otvorený KVision** (v predvolenom nastavení povolené; v systéme Linux automaticky znova získa inhibítory D-Bus, ak sa služby desktopu spustia neskoro alebo sa reštartujú).
+  * **Spustiť KVision na celej obrazovke, keď sa prihlásim** (Linux XDG sa automaticky spustí mimo Flatpak; kľúč databázy Registry systému Windows `HKCU\...\Run`; predvolene vypnuté).
+* **Zvuk**:
+  * **Úplne zakázať zvuk**.
+  * **Pri maximalizácii fotoaparátu na celú obrazovku sa zvuk nezapne**.
+* **Monitorovanie stavu NVR (`NvrMonitoring`)**:
+  * Jednotlivé prepínače pre chyby offline/prihlásenia, preťaženie procesora (>85 %), hardvérové chyby rekordéra, chyby HDD, nenaformátované disky a plné disky bez prepisovania slučky.
+* **Prehrávanie**:
+  * Predvolený posun vzad (`playbackOffsetSeconds`), predvolené rozpätie časovej osi (`playbackTimelineHours`) a **Pozastavenie živého zobrazenia na veľkých mriežkach, keď je otvorený archív** (`pauseLargeGridsOnArchive` + prah).
+* **Ukladanie**:
+  * Predvolená cesta k snímkam, predvolená cesta k nahrávkam a **Dočasný priečinok na stiahnutie (`Default` / `Custom`)** pre súbory `.pspart`.
+* **Konfigurácia systémových médií (FFmpeg)**:
+  * Globálne predvolené možnosti FFmpeg pre nové kamery (odporúčané: `-analyzeduration 100000 -probesize 500000 -fflags nobuffer -flags low_delay`) a tlačidlo **Aktualizovať všetky kamery**.
+  * > [!TIP]
+  * > Na starších konfiguráciách zmeňte `-analyzeduration 0` na `-analyzeduration 100000` (0,1 s), aby sa kamery bez zvukových stôp nezastavili počas 5-sekundového časového limitu FFmpeg.
+  * `-fflags nobuffer` znižuje latenciu, ale môže sa zadrhávať na nestabilných linkách; `-flags low_delay` zrýchľuje vykresľovanie, ale pri rýchlom pohybe môže rozmazávať prúdy snímok B.
+  * Ak chcete túto dlaždicu vylúčiť z hromadných aktualizácií, začiarknite políčko **"Ignorovať globálne nastavenia FFmpeg"** v samostatnom dialógovom okne Nastavenia výrezu.
+* **Jazyk**: Predvolený systém plus **22 ďalších jazykov** (celkom 23 miestnych nastavení).
 
-### 4a. Skupiny rozložení (ikona skupín)
-Vyhradený pracovný priestor pod **Predvoľby** na zoskupovanie vlastných rozložení, zobrazení NVR a mriežok NVR do skladacích orámovaných dokovacích boxov na hornom paneli, zmena poradia predvolieb a skupín pomocou presúvania myšou, konfigurácia **Predvolene zbalená** / Predvolené pripnutie, vkladanie oddeľovačov **Zalomenie riadkov** (`↵` krokované**S) a prepínanie v časti 5).
+#### 3a. Používateľské rozhranie (v časti Nastavenia)
+* **Nastavenia kontextovej ponuky (9 prepínačov)**: Povoliť ponuku po kliknutí pravým tlačidlom myši, Povoliť výmenu výrezov, Povoliť *Odstrániť kameru*, Povoliť *Premenovať*, Povoliť zmenu nastavení výrezu, Povoliť *Výber streamu*, Povoliť zmenu pomeru strán výrezu (*Prispôsobenie videa*), Povoliť zlúčenie a rozdelenie výrezov a Povoliť *Pridať kameru*.
+* **Video Fit**: Globálny režim `Stretch` / `Fit` / `Fill` a tlačidlo **Resetovať výrezy**.
+* **Prekrytia výrezu**: Stav kanála (vľavo hore), informácie o kamere (vľavo dole), **podrobnosti o dekódovaní v odznaku**, ovládacie ikony iba pri umiestnení kurzora myši, informačné polia iba pri umiestnení kurzora myši, **veľkosť písma odznaku výrezu (`viewportBadgeFontSize`)** a **priehľadnosť pozadia panela akcií a hlasitosti (`0%–100%`)**.
+* **Správanie hornej lišty a okna**: Predvolene zobrazovať hornú lištu, **výška spúšťača po umiestnení kurzora myši (px)**, **skrytie oneskorenia (ms)**, **priehľadnosť pozadia horného pruhu (`0%–100%`)**, skrytie kurzora myši na celú obrazovku a **zakázanie animácie priblíženia výrezu**.
 
-### 5. Nastavenia (ikona ozubeného kolieska)
-Umožňuje upraviť globálne nastavenia aplikácie:
-* **Povoliť spustenie viacerých inštancií**: Začiarknutím tohto políčka povolíte spustenie viacerých paralelných kópií procesu KVision (v predvolenom nastavení obmedzuje spustenie na jednu aktívnu inštanciu).
-* **Nastavenia automatického zbalenia**: Prispôsobí časovanie posuvnej animácie pre horný panel a panel so štatistikami.
-* **Priehľadnosť pozadia horného pruhu**: Upravuje nepriehľadnosť pozadia horného pruhu (`0%` = pevný nepriehľadný tmavý povrch, `100%` = plne priehľadné pozadie), synchronizované naživo cez okná.
-* **Povoliť výmenu výrezov**: Začiarkavacie políčko *„Povoliť zámenu miest výrezov“* vám umožňuje za chodu zmeniť usporiadanie pozícií kamery na mriežke (Kliknite pravým tlačidlom myši na zdrojovú dlaždicu -> Vyberte „Zameniť výrezy“ -> Kliknite ľavým tlačidlom myši na cieľovú dlaždicu).
-* **Povolenia na kliknutie pravým tlačidlom**: Prepne na uzamknutie/odomknutie interaktívnych ovládacích prvkov v kontextovej ponuke po kliknutí pravým tlačidlom myši (Povoliť kontextovú ponuku, Povoliť výmenu zobrazovaných oblastí, Povoliť možnosť „Odstrániť kameru“, Povoliť zmenu nastavení zobrazovanej oblasti, Povoliť výber kvality hlavného/vedľajšieho streamu).
-* **Automatické zapnutie**: Automaticky zruší stlmenie zvukového prúdu aktívneho výrezu pri prechode do režimu celej obrazovky.
-* **Skryť kurzor v režime celej obrazovky**: Začiarkavacie políčko *„Skryť kurzor v režime celej obrazovky“* automaticky skryje kurzor myši po krátkej nečinnosti počas zobrazenia na celú obrazovku, aby sa zabezpečilo neobmedzené zobrazenie.
-* **Výber jazyka**: Okamžite prepína preklad rozhrania (predvolené nastavenie systému, poľština, angličtina).
-* **Predvoľby používateľského rozhrania**: Skrytie/zobrazenie štítkov stavu výrezu alebo odznakov ovládacích prvkov (napríklad automatické skrytie prekrytí ovládacích prvkov v pravom dolnom rohu dlaždíc, pokiaľ neumiestníte kurzor myši).
-* **Predvolené možnosti FFmpeg a hromadná aktualizácia**: Umožňuje konfigurovať globálne možnosti FFmpeg aplikované na nové výrezy (odporúčané: `-analyzeduration 100000 -probesize 500000 -fflags nobuffer -flags low_delay`).
-  * > **[ODPORUČENIE]** Ak migrujete zo staršej verzie KVision (pred verziou 2.4.5), dôrazne sa odporúča zmeniť `-analyzeduration 0` na `-analyzeduration 100000` v globálnych nastaveniach a kliknúť na „Aktualizovať všetky kamery“. Nastavenie `0` na streamoch bez zvukovej stopy spôsobuje oneskorenie prepínania, pretože FFmpeg zablokuje napevno zakódovaný 5-sekundový časový limit čakania na zvukové pakety. Nastavenie veľmi nízkej hodnoty (napr. 100 000 mikrosekúnd = 0,1 s) tento problém úplne vyrieši pri zachovaní okamžitého prepínania.
-  * **Tlačidlo Aktualizovať všetky kamery**: Tlačidlo *„Zaktualizuj wszystkie kamery“* aplikuje tieto globálne možnosti na všetky nakonfigurované výrezy.
-  * **Príznaky nízkej latencie (`nobuffer`, `low_delay`)**:
-    * `-fflags nobuffer` deaktivuje interné ukladanie paketov demuxera, aby sa eliminovalo oneskorenie streamovania v priebehu času, ale môže spôsobiť zasekávanie, ak je vaše sieťové pripojenie ku kamere nestabilné.
-    * `-flags low_delay` povie dekodéru, aby okamžite vydal snímky, ale môže spôsobiť krátke artefakty/rozmazanie v tokoch, ktoré používajú B-snímky pri rýchlych pohyboch.
-  * **Prepísať začiarkavacie políčko**: Môžete vylúčiť konkrétne výrezy z globálnych aktualizácií alebo dynamických predvolených nastavení začiarknutím možnosti **"Nie je možné zmeniť globálne ustawieniach FFMpeg"** v dialógovom okne Nastavenia jednotlivých výrezov. Užitočné pri riešení problémov so zadrhávajúcimi sa fotoaparátmi.
+#### 3b. Dekódovanie a kvalita (v časti Nastavenia)
+Hardvérová akcelerácia je **prísne voliteľná** — KVision predvolene používa dekódovanie CPU:
+* **Dekódovanie videa (GPU / CPU)**:
+  * Globálny režim: `CPU` (predvolené) alebo `Auto (GPU)`.
+  * Automatické rozloženie prahovej hodnoty kamery (`maxGpuStreams`) a zdieľaný súbežný **limit slotu GPU (`1–64`, `maxGpuSlots`)** vo všetkých oknách (živé zmeny sa vyrovnajú plynulo po 300 ms).
+  * **Priorita celej obrazovky** a automatická **ochrana VRAM / RAM** (NVML, Linux DRM sysfs, Windows DXGI) s 30-sekundovým ističom vodiča a indikátorom stavu `VRAM limit`.
+  * **Povoliť dekódovanie GPU v pomocných oknách** a **Zobraziť podrobnosti o dekódovaní v odznaku výrezu**.
+  * Prepíše podľa rozloženia (*Predvolené / GPU / CPU*).
+* **Profil výkonu (slabý hardvér)** (nezávislý od dekódovania CPU/GPU):
+  * **Normal (Full)**: Natívne rozlíšenie, plynulé škálovanie, neobmedzené FPS (predvolené).
+  * **Eco (Smooth)**: Konfigurovateľný limit FPS mriežky (`5 / 8 / 10 / 12 / 15`), preskakovanie B-snímok, inteligentné zmenšenie tokov širších ako `960 px` na `640 px` (ponechávajúc bežné podtoky nedotknuté) a vypnuté vyhladzovanie mriežky.
+  * **Ultra-Eco (kľúčové snímky)**: Kľúčové snímky len na mriežkach s viac ako 4 kamerami.
+  * Plná natívna kvalita a FPS sa automaticky obnovia na celej obrazovke, v režime 1:1 a pri rýchlom prehrávaní.
+* **Pozastaviť dekódovanie a vykresľovanie videa, keď je okno minimalizované**: Pozastavenie pre jednotlivé okná vo Windows, X11 a Wayland/KWin pri zachovaní pripojenia RTSP.
+* **Global Camera Stream**: Prepínajte všetky *Automatické* kamery globálne medzi `Auto`, `Main stream` a `Sub-stream` (manuálne pripnuté kamery si ponechávajú svoj výber).
 
+#### 3c. Diaľkové ovládanie — LAN WebUI (v časti Nastavenia)
+Vstavaný webový ovládací panel lokálnej siete (**v predvolenom nastavení zakázaný**):
+* **Protokol a zabezpečenie**: Predvolené je **HTTPS (TLS 1.2+)** s automaticky vygenerovaným certifikátom s vlastným podpisom (alebo vlastným `.crt`/`.key`), overením HTTP Digest, konfigurovateľným názvom pracovnej stanice a portom (predvolené `8787`).
+* **Možnosti webového rozhrania**:
+  * Ovládanie jednotlivých okien pre hlavné a každé pomocné okno (prepínač rozloženia, celá obrazovka, otváranie/zatváranie pomocných okien, 3-sekundové prekrytie **Identifikácia monitorov**, prepínače umiestnenia/zobrazenia, resetovanie pozícií okna).
+  * **Živá ukážka mriežky**: Podporuje až `9×9` (81 kamier), snímky na požiadanie so zachovaním pomeru strán a `Video fit` a prepínač **Skryť odznaky**.
+  * Vzdialený GPU/CPU, limity slotov, výkonnostný profil, veľkosť písma odznaku, prekrytie a ovládacie prvky kontextovej ponuky.
+  * Dvojriadkové štatistické grafy v reálnom čase (CPU/GPU/VRAM/RAM/sieť).
+  * **Modálny stav NVR** (podrobnosti o chybe, stlmenie každého rekordéra, *Skontrolovať teraz*).
+  * **Správca zálohovania (`ConfigBackup`) & Export/Import**: Objaví `backups/` a `KVision.conf.bak`, vytvorí nové zálohy (`0600`), podporuje lokálne obnovenie a import na strane hostiteľa s **povinnou bezpečnostnou zálohou** a **dvojitým potvrdením**. Sťahovanie vyžaduje **HTTPS** a ponúka **žiadne heslá** (redigovanie hesiel WebUI/hash, hesiel NVR, `streamKey` a poverení URL RTSP) alebo **úplné** (po bezpečnostnom upozornení).
+  * Živé **Prepínanie diagnostického protokolovania** a sťahovanie protokolov, **Zobrazovač protokolov auditu** len na čítanie, kontrola aktualizácií a vzdialený reštart.
+* **Kontrola prístupu IP (iba počítač/CLI, predvolené odmietnutie)**: Štandardne povoľuje súkromné siete LAN (RFC 1918) a localhost. Podporuje jednotlivé IP adresy, podsiete CIDR a rozsahy IPv4 (zoznam blokovaných vždy prepíše zoznam povolených), tester IP naživo, varovania pre verejné/zástupné karty a nedávno zablokované adresy IP jediným kliknutím *+ Povoliť*.
+* **30-dňový denník auditu (`remote_audit.jsonl`)**: Trvalý denník prihlásení, uzamknutia, blokovaných adries IP, udalostí servera a akcií webového rozhrania iba pre vlastníka s filtrovaním kategórií (*Všetky / Prihlásenia / Akcie / Blokované*) a vyhľadávaním. Uchovanie (predvolené `30` dni, rozsah `1–3650`) je zámerne upraviteľné iba cez `KVision.conf` alebo CLI.
 
-### 6. Denník zmien (ikona hodín/dokumentu)
-Predstavuje interaktívnu časovú os zobrazujúcu kompletnú históriu vydaní, aktualizácie, opravy chýb a pridané funkcie KVision, vďaka čomu máte priamy prístup k podrobnostiam o aktualizáciách programu.
+### 4. Import / Export (ikona zálohy)
+Preneste kompletné konfigurácie (`KVision.conf` / `KVision.ini`) medzi Linuxom a Windows s automatickou dezinfekciou cesty, nekompatibilným vyčistením cesty priečinka/certifikátu TLS, bezpečnostnou zálohou pred importom a informáciami o aktívnej ceste konfiguračného súboru.
+
+### 5. Denník zmien (dokument/ikona hodín)
+Interaktívna história verzií KVision, nové funkcie a opravy chýb.
+
+### 6. Informácie (ikona informácií)
+Informácie o verzii, autorské poďakovanie, pôvodný kredit `cctv-viewer`, odkazy na GitHub/podporu a odkazy na užitočné skripty úložiska pod `tools/`.
 
 ---
 
@@ -486,54 +533,118 @@ Predstavuje interaktívnu časovú os zobrazujúcu kompletnú históriu vydaní,
 | Kláves / skratka | Akcia |
 |---|---|
 | **F** / **F11** | Prepnúť režim celej obrazovky. |
-| **M** | Stlmiť / zapnúť zvuk (funguje pre aktívnu kameru so zvukom). |
-| **Vesmír** | Prehrať / Pozastaviť prehrávanie v okne Archív prehrávania. |
-| **Alt + 1** až **Alt + 9** | Rýchle prepnutie na predvoľbu/rozloženie pri indexoch 1 až 9. |
-| **Alt + šípka doľava** | Rýchle prepnutie na predchádzajúcu predvoľbu/rozloženie v kolekcii. |
-| **Alt + šípka doprava** | Rýchle prepnutie na ďalšiu predvoľbu/rozloženie v kolekcii. |
-| **Klávesy so šípkami (nahor/nadol/doľava/doprava)** | Navigujte a presúvajte aktívne zaostrenie/výber medzi výrezmi kamery. |
-| **Shift + šípky** | Vyberte viacero susedných výrezov kamery súčasne (používané na zlúčenie buniek atď.). |
-| **Ctrl + N** | Otvorte nové, nezávislé pomocné okno. |
-| **+** / **-** | Priblíženie / oddialenie (kamery Hikvision s podporou PTZ). |
-| **Klávesy so šípkami** (celá obrazovka / rozloženie 1x1) | Posúvanie/nakláňanie PTZ kamier Hikvision pri držaní; uvoľnením zastaviť. |
-| **Shift** (presunúť okraj) | Vynútiť uzamknutie výberu ohraničenia v pomere strán 16:9 počas interaktívneho priblíženia. |
-| **Esc** | Ukončite režim celej obrazovky / zrušte aktívny výber výrezu. |
+| **M** | Stlmiť / zapnúť zvuk (aktívna kamera so zvukom). |
+| **Priestor** | Prehrať / Pozastaviť v okne Archív prehrávania. |
+| **Alt + 1** až **Alt + 9** | Prepnite na index prednastavenia/rozloženia 1 až 9. |
+| **Alt + šípka doľava** | Prepnutie na predchádzajúcu predvoľbu/rozloženie. |
+| **Alt + šípka doprava** | Prepnúť na ďalšiu predvoľbu/rozloženie. |
+| **Šípky (hore/dole/vľavo/vpravo)** | Prechádzajte aktívnym výberom medzi výrezmi kamery. |
+| **Shift + šípky** | Vyberte viacero susediacich výrezov (napr. na zlúčenie buniek). |
+| **Ctrl + F** / **Ctrl + S** | Otvorte / prepnite vyhľadávanie fotoaparátu. |
+| **Ctrl + N** | Otvorte nové pomocné okno. |
+| **Ctrl + Q** | Ukončite KVision (s výzvou na potvrdenie). |
+| **F2** | Upravte vlastné rozdelenie mriežky v *Nástrojoch rozloženia a mriežky*. |
+| ***+** / ***-** | Optické priblíženie/oddialenie (kamery Hikvision s podporou PTZ). |
+| **Klávesy so šípkami** (celá obrazovka / 1x1 / otvorený panel PTZ) | Posúvanie/nakláňanie PTZ kamier Hikvision pri držaní; uvoľniť zastaviť. |
+| **Shift** (presunúť okraj) | Uzamknite pomer strán 16:9 počas interaktívneho priblíženia. |
+| **Esc** | Ukončite celú obrazovku / zrušte aktívne dialógy, zatvorte PTZ panel, *Možnosti/Nastavenia*, *Fotoaparáty rekordéra* alebo *Nástroje rozloženia a mriežky*. |
 
 ### Interakcia myši:
 * **Ľavé tlačidlo myši**:
-  * **Dvojitým kliknutím** na výrez kamery v mriežke ho maximalizujete na celú obrazovku. Ďalším dvojitým kliknutím obnovíte zobrazenie mriežky.
-  * Ak chcete navigovať, potiahnite časovú os v okne prehrávania.
-* **Stredné tlačidlo myši (kliknutie a potiahnutie rolovacím kolieskom)**:
-  * Ťahaním posúvajte a posúvajte digitálne priblížený/zväčšený obrázok po zornom poli výrezu (funguje v režime Live, Archive a Mini-player).
+  * **Dvakrát kliknite** na dlaždicu fotoaparátu, aby ste ju maximalizovali na celú obrazovku; opätovným dvojitým kliknutím obnovíte mriežku.
+  * Potiahnite časovú os v archíve prehrávania pre plynulú navigáciu.
+* **Stredné tlačidlo myši (kliknutie kolieskom a ťahanie)**:
+  * Posúvajte digitálne priblížené video (naživo, archív a miniprehrávač).
 * **Pravé tlačidlo myši (kontextová ponuka)**:
-  * Otvorí ponuku rýchlych nastavení pre vybratý výrez (umožňuje odstrániť kameru z mriežky, prepínať medzi hlavnými a vedľajšími prúdmi alebo pristupovať k jednotlivým parametrom zobrazenia).
+  * Otvorí rýchle akcie pre kliknutú dlaždicu (odstránenie, premenovanie, pridanie kamery, výber hlavného/vedľajšieho prúdu, pomer strán, zlúčenie/rozdelenie, nastavenia výrezu).
 * **Rolovacie koliesko myši**:
-  * Upravuje mierku (lupu) časovej osi v prehrávači archívu prehrávania.
+  * Priblížte časovú os v archíve prehrávania.
 
 ---
 
 ## 11. Vytváranie snímok a konfigurácia cesty
 
-Aplikácia umožňuje rýchlo zachytiť vysokokvalitné snímky z ľubovoľného výrezu fotoaparátu v režime Live View aj v režime Playback Archive.
+Zachyťte vysokokvalitné snímky z ľubovoľného výrezu v režime Live View alebo Playback Archive.
 
 ### Vytváranie snímok:
-1. V pravom dolnom rohu každého výrezu je k dispozícii tlačidlo prekrytia ikony fotoaparátu (podrobnosti v časti 4).
-2. Kliknutím na ikonu fotoaparátu sa snímka zachytí a uloží ako obrázok vo formáte JPEG (kvalita 98 ​​– prakticky bezstratová).
-3. Úspešné zachytenie je potvrdené blikaním ikony fotoaparátu na oranžovo (`#ff7a00`) presne na 1 sekundu.
-4. **Plné rozlíšenie**: V režime archívu prehrávania sa snímky ukladajú v plnom natívnom zdrojovom rozlíšení streamu priamo z vyrovnávacej pamäte snímok dekodéra, bez ohľadu na veľkosť aktívneho výrezu na obrazovke alebo mierku zobrazenia.
+1. Kliknite na prekrytie ikony kamery v pravom dolnom rohu ľubovoľného výrezu.
+2. Snímka sa uloží ako JPEG (kvalita 98 – prakticky bezstratová).
+3. Ikona fotoaparátu na potvrdenie bliká oranžovo (`#ff7a00`) na 1 sekundu.
+4. **Plné rozlíšenie**: Snímky archívu sa zachytávajú v plnom natívnom rozlíšení dekodéra streamu bez ohľadu na veľkosť dlaždíc alebo mierku zobrazenia.
 
 ### Ukladanie konfigurácií cesty:
-1. Prejdite na kartu **Nastavenia** (ikona ozubeného kolieska v okne možností).
-2. V časti **Ukladanie** ("Zapis") môžete nakonfigurovať predvolené cesty:
-   * **Predvolená cesta k snímkam**: Priečinok, do ktorého sa budú ukladať snímky (predvolená hodnota je `~/Obrazy/CCTV`).
-   * **Predvolená cesta k nahrávkam**: Priečinok, do ktorého sa uložia stiahnuté videá MP4 (predvolená hodnota je `~/Wideo/CCTV`).
-3. Kliknutím na tlačidlo prehliadača `...` sa otvorí natívny výber priečinkov vášho operačného systému (Breeze v KDE).
-4. **Správanie tlačidla prehliadača**: Nástroj na výber adresára sa otvorí presne na ceste zadanej do textového poľa (ak existuje). Ak je pole prázdne, neplatné alebo ukazuje na priečinok, ku ktorému nemáte prístup, dialógové okno sa vráti späť a otvorí sa vo vašom domovskom adresári (`~/`).
+1. Prejdite na **Nastavenia** (ikona ozubeného kolieska).
+2. V časti **Ukladanie** nakonfigurujte:
+   * **Predvolená cesta k snímkam**: Priečinok pre snímky (predvolený je priečinok Obrázky OS, napr. `Pictures/CCTV`).
+   * **Predvolená cesta k nahrávkam**: Priečinok pre stiahnuté klipy MP4 (predvolený priečinok Videá OS, napr. `Videos/CCTV`).
+   * **Priečinok dočasného sťahovania (`Default` / `Custom`)**: Priečinok pre dočasné súbory `.pspart` vytvorené počas exportov MP4.
+3. Kliknutím na `...` sa otvorí výber priečinka natívneho operačného systému.
+4. **Správanie tlačidla prehliadača**: Otvorí sa na nakonfigurovanej ceste, ak existuje; inak sa vráti späť do vášho domovského adresára.
 
 ### Nastavenia používateľského rozhrania (UI):
-1. Prejdite na kartu **Nastavenia** (ikona ozubeného kolieska v okne možností) alebo otvorte okno **Možnosti** ("Opcje").
-2. V sekcii **Nastavenia používateľského rozhrania** môžete prispôsobiť viditeľnosť prvkov prekrytých na kafelki/výrezoch fotoaparátu:
-   * **Zobraziť stav kanála v ľavom hornom rohu zobrazovanej oblasti** (predvolene povolené) – zobrazuje načítavanie, prehrávanie a informácie o stave pripojenia.
-   * **Zobraziť informácie o kamere v ľavom dolnom rohu výrezu** (predvolene povolené) – Zobrazuje názov kamery získaný z rekordéra Hikvision.
-   * **Zobraziť ovládacie ikony v pravom dolnom rohu výrezu iba pri umiestnení kurzora myši** (predvolene povolené) – Automaticky skryje panel ovládacích tlačidiel (snímka, archív, pomer pixelov k pixelom 1:1, priblíženie oblasti), keď je kurzor myši mimo konkrétneho výrezu kamery. Ikony sa objavia okamžite, akonáhle prejdete myšou na výrez (nevyžaduje sa žiadne kliknutie) a pri odchode zmiznú, čím sa maximalizuje viditeľnosť streamov z vašej kamery.
-   * **Zobraziť informačné polia iba pri umiestnení kurzora myši** (predvolene vypnuté) – Analogická možnosť, ktorá skryje stav v ľavom hornom rohu a názov v ľavom dolnom rohu výrezov, čím sa zobrazí úplne čistý prúd kamery, pokiaľ sa kurzor nepresunie nad konkrétnu dlaždicu kamery.
+1. Prejdite na **Nastavenia → Používateľské rozhranie**.
+2. Prispôsobte prekrytia dlaždíc a čitateľnosť:
+   * **Zobraziť stav kanála v ľavom hornom rohu** (predvolene povolené).
+   * **Zobraziť informácie o fotoaparáte v ľavom dolnom rohu** (predvolene povolené).
+   * **Zobraziť podrobnosti o dekódovaní v odznaku výrezu** (predvolene vypnuté) – zobrazuje ovládač GPU/CPU a odhadovanú VRAM.
+   * **Zobraziť ovládacie ikony iba pri umiestnení kurzora myši** (predvolene povolené).
+   * **Zobraziť informačné polia iba pri umiestnení kurzora myši** (predvolene vypnuté).
+   * **Veľkosť písma odznaku Viewport** a **Priehľadnosť pozadia panela akcií a hlasitosti** (`0%–100%`).
+
+---
+
+## 12. Bezhlavé diaľkové ovládanie CLI a kontrola verzie (SSH / konzola)
+
+KVision obsahuje režim bezhlavej konzoly, ktorý beží **bez servera na zobrazenie pracovnej plochy (`DISPLAY` / Wayland)**, vďaka čomu je ideálny na správu pracovnej stanice s kamerou cez SSH. Komunikuje s inštanciou bežiaceho desktopu cez lokálny IPC soket (`kvision-ctl-<hash>`) s rozsahom používateľa – v systéme Linux je `libPlayCtrl.so` lenivo načítaný, takže výstup stdout a `--json` neobsahuje žiadny šum `XOpenDisplay`.
+
+### Základné príkazy
+```bash
+# Check binary version and the running KVision instance version (PID, uptime)
+kvision version
+kvision version --running          # prints only the running version (exit 1 if stopped)
+kvision version --running --json
+
+# Show running instance status, station name, config file, and active WebUI URLs
+kvision status
+kvision status --json
+
+# Inspect WebUI Remote Control status (live or saved KVision.conf if stopped)
+kvision remote status
+kvision remote status --json
+
+# Interactive setup wizard in the terminal (hidden password prompt)
+kvision remote setup
+
+# Enable and configure WebUI in one command (recommended: --password-stdin)
+printf 'StrongPass123\n' | kvision remote enable --user admin --port 8787 --https --station-name "Gate" --password-stdin
+
+# Update IP access rules or regenerate the self-signed TLS certificate on the fly
+kvision remote config --allow-private true --allow-ip "10.0.0.0/24" --block-ip "192.168.1.99"
+kvision remote config --regen-cert
+
+# Disable WebUI immediately (version/status/remote CLI remains available)
+kvision remote disable
+```
+
+### Bežné možnosti
+
+* `-c, --config <path>` — zacieľte na vlastný súbor `KVision.conf` / `KVision.ini`.
+* `--demo` — zacieľte na izolovanú inštanciu režimu `--demo`.
+* `--json` — výstup strojovo čitateľného JSON (funguje čisto s `jq`).
+* `--require-running` — ukončite s chybou, ak nie je spustená žiadna zodpovedajúca inštancia KVision.
+* `-u, --user <name>` — Používateľské meno HTTP Digest.
+* `--password-prompt` / `--password-stdin` — zadajte heslo bezpečne bez toho, aby ste ho nechali v histórii shellu alebo `ps` (min. 8 znakov).
+* `-p, --port <1024-65535>` — Port na počúvanie WebUI (predvolené `8787`).
+* `--https` / `--http` — poskytovať cez TLS 1.2+ (predvolené) alebo obyčajný HTTP.
+* `--cert <path>` / `--key <path>` / `--regen-cert` — použite vlastný certifikát/kľúčové súbory PEM alebo vygenerujte certifikát s automatickým podpisom.
+* `--station-name <name>` — názov vlastnej pracovnej stanice zobrazený v hlavičke WebUI.
+* `--allow-private <true|false>` / `--allow-loopback <true|false>` — prepína RFC 1918 LAN a localhost prístup.
+* `--allow-ip <rules>` / `--block-ip <rules>` — Zoznam povolených a blokovaných rozsahov IP/CIDR/IPv4 (zoznam blokovaných vždy prepíše zoznam povolených).
+* `--audit-retention <days>` — obdobie uchovávania denníka auditu (`1–3650` dní).
+
+### Záložné a bezpečnostné poznámky offline
+
+* **Keď KVision nebeží**, `kvision remote enable|config|disable` overí všetky vstupy a uloží ich offline do `KVision.conf` (vrátane Digest `passwordHash`), aby sa automaticky použili pri ďalšom spustení. Odovzdajte `--require-running` v automatizačných skriptoch, aby ste vyžadovali živú inštanciu.
+* **Keď je spustený KVision**, aktualizácie sa aplikujú okamžite a synchronizujú sa naživo s *Nastavenia → Diaľkové ovládanie*, ak je otvorené okno Nastavenia.
+* **Vlastníctvo používateľa**: Lokálny soket IPC je obmedzený na toho istého používateľa operačného systému, ktorý používa KVision na pracovnej ploche. Ak sa pripájate cez SSH ako `root`, spustite `sudo -u <desktop-user> kvision remote ...`.
+* Funguje identicky so zabalenými binárnymi súbormi a súbormi `.AppImage` (použite úplnú cestu k `.AppImage`, ak nie je v `$PATH`).
