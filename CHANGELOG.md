@@ -2,10 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
-## [3.3.4-beta.1] - 2026-12-28
+## [3.3.4] - 2026-12-28
 
-> [!NOTE]
-> **This is Beta 1 of KVision VMS 3.3.4.** It builds directly on top of **[v3.3.3](https://github.com/Arkanista/KVision/releases/tag/v3.3.3)** and does not replace the stable release.
+KVision VMS **3.3.4** introduces significantly smaller Windows packages via a trimmed cross-compiled FFmpeg 8.1.4 build, fixes Markdown rendering and missing icons in the in-app User Manual window, refreshes all 22 language manuals through v3.3.3, strengthens Linux D-Bus keep-awake recovery, and fixes the GitHub button icon in the *About* tab.
 
 ### Smaller Windows Packages (Trimmed FFmpeg)
 

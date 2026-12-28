@@ -1,4 +1,4 @@
-3.3.4beta1
+3.3.4
   * Build Windows packages with a trimmed cross-compiled FFmpeg 8.1.4 (tools/build_ffmpeg_windows.sh), keeping all native decoders, AV1 (dav1d), GPU decoding, TLS, and MP4 export while reducing unpacked size from ~304 MB to ~136 MB and bundling FFmpeg/x264/dav1d licenses
   * Fix InstructionsWindow.qml rendering (callouts, tables, #### headings, clickable https links with pointer cursor, RTL/Arabic alignment, stripped raw HTML badge lines, missing quick_play/ptz/search/nvr_status icons, and numbered-section TOC fallback)
   * Update INSTRUKCJA.md, INSTRUCTIONS.md, and all 20 localized INSTRUCTIONS_*.md manuals to cover every feature and option through v3.3.3 (via tools/translate_instructions.py)

@@ -90,9 +90,9 @@
   <content_rating type="oars-1.1" />
 
   <releases>
-    <release version="3.3.4-beta.1" date="2026-12-28" type="development">
+    <release version="3.3.4" date="2026-12-28">
       <description>
-        <p>Beta 1 pre-release of KVision VMS 3.3.4 building on v3.3.3 with smaller Windows packages, manual window rendering fixes, refreshed 22-language documentation, stronger Linux D-Bus keep-awake recovery, and About tab icon polish.</p>
+        <p>KVision VMS 3.3.4 delivers smaller Windows packages, in-app User Manual rendering fixes, refreshed 22-language documentation, stronger Linux D-Bus keep-awake recovery, and About tab icon polish.</p>
         <ul>
           <li>Cross-compiled trimmed FFmpeg 8.1.4 for Windows CI builds (keeping all native decoders, AV1, GPU decoding, TLS, and MP4 export while shrinking unpacked size from ~304 MB to ~136 MB)</li>
           <li>Fixed InstructionsWindow.qml rendering (callouts, tables, #### headings, clickable web links, RTL alignment, missing icons, and numbered-section TOC jumps) and updated all 22 language manuals through v3.3.3</li>

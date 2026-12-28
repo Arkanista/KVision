@@ -6,7 +6,6 @@ set(VER_PAT 4)
 if(NOT DEFINED VER_REL)
     set(VER_REL 0)
 endif()
-set(REL_STATUS "beta.1")
 
 set(APP_NAME "KVision")
 set(ORG_NAME "KVision")
