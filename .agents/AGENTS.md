@@ -56,3 +56,8 @@ To understand the architecture and locate relevant files quickly, refer to the f
    * Thread safety and callback guidelines for `libhcnetsdk.so`.
    * Audio PCM format adaptation and memory management (`malloc_trim`).
    * Build, run, and diagnostic commands cheat-sheet.
+
+6. [**Theming & Layout Authoring Guide**](../.agents/THEMING_GUIDE.md)
+   * Declarative theme engine architecture (`ThemePresets.js`, `Theme.qml`, `ThemeIcon.qml`, `ThemedWindow.qml`).
+   * Complete token dictionary for colors, badge borders/styles, SVG icon roles, typography, metrics, and top bar layout (`dock` vs `fullwidth`, `overlay` vs `push`).
+   * Step-by-step guide and blueprint for creating neutral gray (dark/light) themes.

@@ -1,2 +1,5 @@
 module Themes
 singleton Compact 1.0 Compact.qml
+singleton Theme 1.0 Theme.qml
+ThemeIcon 1.0 ThemeIcon.qml
+ThemedWindow 1.0 ThemedWindow.qml

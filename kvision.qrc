@@ -92,6 +92,10 @@
         <file>src/imports/CCTV_Viewer/Utils/utils.js</file>
         <file>src/imports/CCTV_Viewer/Themes/qmldir</file>
         <file>src/imports/CCTV_Viewer/Themes/Compact.qml</file>
+        <file>src/imports/CCTV_Viewer/Themes/ThemePresets.js</file>
+        <file>src/imports/CCTV_Viewer/Themes/Theme.qml</file>
+        <file>src/imports/CCTV_Viewer/Themes/ThemeIcon.qml</file>
+        <file>src/imports/CCTV_Viewer/Themes/ThemedWindow.qml</file>
         <file alias="Compact/Button.qml">src/imports/CCTV_Viewer/Themes/Compact/Button.qml</file>
         <file alias="Compact/Frame.qml">src/imports/CCTV_Viewer/Themes/Compact/Frame.qml</file>
         <file alias="Compact/GroupBox.qml">src/imports/CCTV_Viewer/Themes/Compact/GroupBox.qml</file>

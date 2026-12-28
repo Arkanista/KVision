@@ -7,6 +7,7 @@ import CCTV_Viewer.Utils 1.0
 import CCTV_Viewer.Models 1.0
 import CCTV_Viewer.Hikvision 1.0
 import QtQuick.Controls 2.12
+import CCTV_Viewer.Themes 1.0
 
 FocusScope {
     id: root
@@ -1234,7 +1235,7 @@ FocusScope {
                         anchors.fill: parent
                         color: "transparent"
                         border.width: 1
-                        border.color: "#182026"
+                        border.color: Theme.gridCellEmptyBorder
                         visible: model.url === ""
                     }
 
@@ -1291,7 +1292,7 @@ FocusScope {
                                 PropertyChanges {
                                     target: selectionFrame
                                     border.width: 2
-                                    border.color: "#00f5d4"
+                                    border.color: Theme.accent
                                 }
                             },
                             State {
@@ -1301,7 +1302,7 @@ FocusScope {
                                 PropertyChanges {
                                     target: selectionFrame
                                     border.width: 2
-                                    border.color: "#00f5d4"
+                                    border.color: Theme.accent
                                 }
                             }
                         ]
@@ -1316,7 +1317,7 @@ FocusScope {
                                                               && (String(model.url || "").trim() === rootWindow.highlightedCameraUrl || String(model.secondaryUrl || "").trim() === rootWindow.highlightedCameraUrl)
                         visible: isHighlighted
                         color: "#1800f5d4"
-                        border.color: "#00f5d4"
+                        border.color: Theme.accent
                         border.width: 3
 
                         SequentialAnimation on opacity {
@@ -1333,7 +1334,7 @@ FocusScope {
                         z: 95
                         visible: d.dragActive && d.dragSourceIndex === model.index
                         color: "#550a0f14"
-                        border.color: "#ff7a00"
+                        border.color: Theme.primary
                         border.width: 2
                     }
                     MouseArea {
@@ -1560,8 +1561,8 @@ FocusScope {
                         background: Rectangle {
                             id: contextMenuBg
                             implicitWidth: 167
-                            color: "#151d24"
-                            border.color: "#ff7a00"
+                            color: Theme.bgSurfaceAlt
+                            border.color: Theme.primary
                             border.width: 1
                             radius: 6
                         }
@@ -1583,8 +1584,8 @@ FocusScope {
                             visible: generalSettings.allowSwappingViewports
                             readonly property bool itemEnabled: model.url !== ""
                             readonly property bool hovered: swapMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? "#2a3540" : "transparent"
-                            border.color: (itemEnabled && hovered) ? "#00f5d4" : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            border.color: (itemEnabled && hovered) ? Theme.accent : "transparent"
                             border.width: 1
 
                             RowLayout {
@@ -1595,13 +1596,13 @@ FocusScope {
                                 Image {
                                     Layout.preferredWidth: 13
                                     Layout.preferredHeight: 13
-                                    source: contextMenu.menuIconSvg("<polyline points='16 3 21 3 21 8'/><line x1='4' y1='20' x2='21' y2='3'/><polyline points='21 16 21 21 16 21'/><line x1='15' y1='15' x2='21' y2='21'/><line x1='4' y1='4' x2='9' y2='9'/>", swapMenuItem.itemEnabled ? (swapMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896")
+                                    source: contextMenu.menuIconSvg("<polyline points='16 3 21 3 21 8'/><line x1='4' y1='20' x2='21' y2='3'/><polyline points='21 16 21 21 16 21'/><line x1='15' y1='15' x2='21' y2='21'/><line x1='4' y1='4' x2='9' y2='9'/>", swapMenuItem.itemEnabled ? (swapMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle)
                                 }
                                 Text {
                                     Layout.fillWidth: true
                                     text: qsTr("LNG_00475")
                                     font { pixelSize: 11; bold: true }
-                                    color: swapMenuItem.itemEnabled ? (swapMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896"
+                                    color: swapMenuItem.itemEnabled ? (swapMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle
                                     horizontalAlignment: Text.AlignLeft
                                     verticalAlignment: Text.AlignVCenter
                                 }
@@ -1640,8 +1641,8 @@ FocusScope {
                             }
                             readonly property bool itemEnabled: recordersList && recordersList.length > 0
                             readonly property bool hovered: addCameraMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? "#2a3540" : "transparent"
-                            border.color: (itemEnabled && hovered) ? "#00f5d4" : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            border.color: (itemEnabled && hovered) ? Theme.accent : "transparent"
                             border.width: 1
 
                             RowLayout {
@@ -1652,20 +1653,20 @@ FocusScope {
                                 Image {
                                     Layout.preferredWidth: 13
                                     Layout.preferredHeight: 13
-                                    source: contextMenu.menuIconSvg("<path d='M23 7l-7 5 7 5V7z'/><rect x='1' y='5' width='15' height='14' rx='2' ry='2'/><line x1='8.5' y1='9' x2='8.5' y2='15'/><line x1='5.5' y1='12' x2='11.5' y2='12'/>", addCameraMenuItem.itemEnabled ? (addCameraMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896")
+                                    source: contextMenu.menuIconSvg("<path d='M23 7l-7 5 7 5V7z'/><rect x='1' y='5' width='15' height='14' rx='2' ry='2'/><line x1='8.5' y1='9' x2='8.5' y2='15'/><line x1='5.5' y1='12' x2='11.5' y2='12'/>", addCameraMenuItem.itemEnabled ? (addCameraMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle)
                                 }
                                 Text {
                                     Layout.fillWidth: true
                                     text: qsTr("LNG_00642")
                                     font { pixelSize: 11; bold: true }
-                                    color: addCameraMenuItem.itemEnabled ? (addCameraMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896"
+                                    color: addCameraMenuItem.itemEnabled ? (addCameraMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle
                                     horizontalAlignment: Text.AlignLeft
                                     verticalAlignment: Text.AlignVCenter
                                 }
                                 Text {
                                     text: "▶"
                                     font { pixelSize: 9; bold: true }
-                                    color: addCameraMenuItem.itemEnabled ? (addCameraMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896"
+                                    color: addCameraMenuItem.itemEnabled ? (addCameraMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle
                                     horizontalAlignment: Text.AlignRight
                                     verticalAlignment: Text.AlignVCenter
                                 }
@@ -1701,8 +1702,8 @@ FocusScope {
                             visible: generalSettings.enableStreamSelection
                             readonly property bool itemEnabled: model.url !== ""
                             readonly property bool hovered: streamSelectMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? "#2a3540" : "transparent"
-                            border.color: (itemEnabled && hovered) ? "#00f5d4" : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            border.color: (itemEnabled && hovered) ? Theme.accent : "transparent"
                             border.width: 1
 
                             RowLayout {
@@ -1713,20 +1714,20 @@ FocusScope {
                                 Image {
                                     Layout.preferredWidth: 13
                                     Layout.preferredHeight: 13
-                                    source: contextMenu.menuIconSvg("<polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/>", streamSelectMenuItem.itemEnabled ? (streamSelectMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896")
+                                    source: contextMenu.menuIconSvg("<polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/>", streamSelectMenuItem.itemEnabled ? (streamSelectMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle)
                                 }
                                 Text {
                                     Layout.fillWidth: true
                                     text: qsTr("LNG_00474")
                                     font { pixelSize: 11; bold: true }
-                                    color: streamSelectMenuItem.itemEnabled ? (streamSelectMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896"
+                                    color: streamSelectMenuItem.itemEnabled ? (streamSelectMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle
                                     horizontalAlignment: Text.AlignLeft
                                     verticalAlignment: Text.AlignVCenter
                                 }
                                 Text {
                                     text: "▶"
                                     font { pixelSize: 9; bold: true }
-                                    color: streamSelectMenuItem.itemEnabled ? (streamSelectMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896"
+                                    color: streamSelectMenuItem.itemEnabled ? (streamSelectMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle
                                     horizontalAlignment: Text.AlignRight
                                     verticalAlignment: Text.AlignVCenter
                                 }
@@ -1759,8 +1760,8 @@ FocusScope {
                             visible: generalSettings.enableVideoFillMenu
                             readonly property bool itemEnabled: model.url !== ""
                             readonly property bool hovered: videoFillMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? "#2a3540" : "transparent"
-                            border.color: (itemEnabled && hovered) ? "#00f5d4" : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            border.color: (itemEnabled && hovered) ? Theme.accent : "transparent"
                             border.width: 1
 
                             RowLayout {
@@ -1771,20 +1772,20 @@ FocusScope {
                                 Image {
                                     Layout.preferredWidth: 13
                                     Layout.preferredHeight: 13
-                                    source: contextMenu.menuIconSvg("<rect x='2' y='4' width='20' height='16' rx='2'/><polyline points='15 8 18 8 18 11'/><polyline points='9 16 6 16 6 13'/>", videoFillMenuItem.itemEnabled ? (videoFillMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896")
+                                    source: contextMenu.menuIconSvg("<rect x='2' y='4' width='20' height='16' rx='2'/><polyline points='15 8 18 8 18 11'/><polyline points='9 16 6 16 6 13'/>", videoFillMenuItem.itemEnabled ? (videoFillMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle)
                                 }
                                 Text {
                                     Layout.fillWidth: true
                                     text: qsTr("LNG_00813")
                                     font { pixelSize: 11; bold: true }
-                                    color: videoFillMenuItem.itemEnabled ? (videoFillMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896"
+                                    color: videoFillMenuItem.itemEnabled ? (videoFillMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle
                                     horizontalAlignment: Text.AlignLeft
                                     verticalAlignment: Text.AlignVCenter
                                 }
                                 Text {
                                     text: "▶"
                                     font { pixelSize: 9; bold: true }
-                                    color: videoFillMenuItem.itemEnabled ? (videoFillMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896"
+                                    color: videoFillMenuItem.itemEnabled ? (videoFillMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle
                                     horizontalAlignment: Text.AlignRight
                                     verticalAlignment: Text.AlignVCenter
                                 }
@@ -1817,8 +1818,8 @@ FocusScope {
                             visible: generalSettings.enableRemoveCamera
                             readonly property bool itemEnabled: model.url !== ""
                             readonly property bool hovered: removeCameraMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? "#2a3540" : "transparent"
-                            border.color: (itemEnabled && hovered) ? "#ff3333" : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            border.color: (itemEnabled && hovered) ? Theme.dangerBright : "transparent"
                             border.width: 1
 
                             RowLayout {
@@ -1829,13 +1830,13 @@ FocusScope {
                                 Image {
                                     Layout.preferredWidth: 13
                                     Layout.preferredHeight: 13
-                                    source: contextMenu.menuIconSvg("<polyline points='3 6 5 6 21 6'/><path d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'/>", removeCameraMenuItem.itemEnabled ? (removeCameraMenuItem.hovered ? "#ff3333" : "#eeeeee") : "#788896")
+                                    source: contextMenu.menuIconSvg("<polyline points='3 6 5 6 21 6'/><path d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'/>", removeCameraMenuItem.itemEnabled ? (removeCameraMenuItem.hovered ? Theme.dangerBright : Theme.textBright) : Theme.textSubtle)
                                 }
                                 Text {
                                     Layout.fillWidth: true
                                     text: qsTr("LNG_00473")
                                     font { pixelSize: 11; bold: true }
-                                    color: removeCameraMenuItem.itemEnabled ? (removeCameraMenuItem.hovered ? "#ff3333" : "#eeeeee") : "#788896"
+                                    color: removeCameraMenuItem.itemEnabled ? (removeCameraMenuItem.hovered ? Theme.dangerBright : Theme.textBright) : Theme.textSubtle
                                     horizontalAlignment: Text.AlignLeft
                                     verticalAlignment: Text.AlignVCenter
                                 }
@@ -1868,8 +1869,8 @@ FocusScope {
                             visible: generalSettings.enableChangeViewportSettings
                             readonly property bool itemEnabled: model.url !== ""
                             readonly property bool hovered: changeSettingsMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? "#2a3540" : "transparent"
-                            border.color: (itemEnabled && hovered) ? "#00f5d4" : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            border.color: (itemEnabled && hovered) ? Theme.accent : "transparent"
                             border.width: 1
 
                             RowLayout {
@@ -1880,13 +1881,13 @@ FocusScope {
                                 Image {
                                     Layout.preferredWidth: 13
                                     Layout.preferredHeight: 13
-                                    source: contextMenu.menuIconSvg("<circle cx='12' cy='12' r='3'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z'/>", changeSettingsMenuItem.itemEnabled ? (changeSettingsMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896")
+                                    source: contextMenu.menuIconSvg("<circle cx='12' cy='12' r='3'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z'/>", changeSettingsMenuItem.itemEnabled ? (changeSettingsMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle)
                                 }
                                 Text {
                                     Layout.fillWidth: true
                                     text: qsTr("LNG_00472")
                                     font { pixelSize: 11; bold: true }
-                                    color: changeSettingsMenuItem.itemEnabled ? (changeSettingsMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896"
+                                    color: changeSettingsMenuItem.itemEnabled ? (changeSettingsMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle
                                     horizontalAlignment: Text.AlignLeft
                                     verticalAlignment: Text.AlignVCenter
                                 }
@@ -1919,8 +1920,8 @@ FocusScope {
                             visible: generalSettings.enableRenameCamera
                             readonly property bool itemEnabled: model.url !== "" && String(model.url).indexOf("hikvision://") === 0
                             readonly property bool hovered: renameCameraMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? "#2a3540" : "transparent"
-                            border.color: (itemEnabled && hovered) ? "#00f5d4" : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            border.color: (itemEnabled && hovered) ? Theme.accent : "transparent"
                             border.width: 1
 
                             RowLayout {
@@ -1931,13 +1932,13 @@ FocusScope {
                                 Image {
                                     Layout.preferredWidth: 13
                                     Layout.preferredHeight: 13
-                                    source: contextMenu.menuIconSvg("<polygon points='16 3 21 8 8 21 3 21 3 16 16 3'/>", renameCameraMenuItem.itemEnabled ? (renameCameraMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896")
+                                    source: contextMenu.menuIconSvg("<polygon points='16 3 21 8 8 21 3 21 3 16 16 3'/>", renameCameraMenuItem.itemEnabled ? (renameCameraMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle)
                                 }
                                 Text {
                                     Layout.fillWidth: true
                                     text: qsTr("LNG_00674")
                                     font { pixelSize: 11; bold: true }
-                                    color: renameCameraMenuItem.itemEnabled ? (renameCameraMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896"
+                                    color: renameCameraMenuItem.itemEnabled ? (renameCameraMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle
                                     horizontalAlignment: Text.AlignLeft
                                     verticalAlignment: Text.AlignVCenter
                                 }
@@ -1968,8 +1969,8 @@ FocusScope {
                             radius: 4
                             readonly property bool itemEnabled: model.url !== "" && (playerPool.activePlayersMap[model.index] ? !playerPool.activePlayersMap[model.index].isQuickPlayback : true)
                             readonly property bool hovered: reloadMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? "#2a3540" : "transparent"
-                            border.color: (itemEnabled && hovered) ? "#00f5d4" : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            border.color: (itemEnabled && hovered) ? Theme.accent : "transparent"
                             border.width: 1
 
                             RowLayout {
@@ -1980,13 +1981,13 @@ FocusScope {
                                 Image {
                                     Layout.preferredWidth: 13
                                     Layout.preferredHeight: 13
-                                    source: contextMenu.menuIconSvg("<polyline points='23 4 23 10 17 10'/><path d='M20.49 15a9 9 0 1 1-2.12-9.36L23 10'/>", reloadMenuItem.itemEnabled ? (reloadMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896")
+                                    source: contextMenu.menuIconSvg("<polyline points='23 4 23 10 17 10'/><path d='M20.49 15a9 9 0 1 1-2.12-9.36L23 10'/>", reloadMenuItem.itemEnabled ? (reloadMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle)
                                 }
                                 Text {
                                     Layout.fillWidth: true
                                     text: qsTr("LNG_00471")
                                     font { pixelSize: 11; bold: true }
-                                    color: reloadMenuItem.itemEnabled ? (reloadMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896"
+                                    color: reloadMenuItem.itemEnabled ? (reloadMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle
                                     horizontalAlignment: Text.AlignLeft
                                     verticalAlignment: Text.AlignVCenter
                                 }
@@ -2020,8 +2021,8 @@ FocusScope {
                             radius: 4
                             readonly property bool itemEnabled: model.url !== ""
                             readonly property bool hovered: snapshotMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? "#2a3540" : "transparent"
-                            border.color: (itemEnabled && hovered) ? "#00f5d4" : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            border.color: (itemEnabled && hovered) ? Theme.accent : "transparent"
                             border.width: 1
 
                             RowLayout {
@@ -2032,13 +2033,13 @@ FocusScope {
                                 Image {
                                     Layout.preferredWidth: 13
                                     Layout.preferredHeight: 13
-                                    source: contextMenu.menuIconSvg("<path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'/><circle cx='12' cy='13' r='4'/>", snapshotMenuItem.itemEnabled ? (snapshotMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896")
+                                    source: contextMenu.menuIconSvg("<path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'/><circle cx='12' cy='13' r='4'/>", snapshotMenuItem.itemEnabled ? (snapshotMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle)
                                 }
                                 Text {
                                     Layout.fillWidth: true
                                     text: qsTr("LNG_00470")
                                     font { pixelSize: 11; bold: true }
-                                    color: snapshotMenuItem.itemEnabled ? (snapshotMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896"
+                                    color: snapshotMenuItem.itemEnabled ? (snapshotMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle
                                     horizontalAlignment: Text.AlignLeft
                                     verticalAlignment: Text.AlignVCenter
                                 }
@@ -2072,8 +2073,8 @@ FocusScope {
                             radius: 4
                             readonly property bool itemEnabled: model.url !== ""
                             readonly property bool hovered: playMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? "#2a3540" : "transparent"
-                            border.color: (itemEnabled && hovered) ? "#00f5d4" : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            border.color: (itemEnabled && hovered) ? Theme.accent : "transparent"
                             border.width: 1
 
                             RowLayout {
@@ -2084,13 +2085,13 @@ FocusScope {
                                 Image {
                                     Layout.preferredWidth: 13
                                     Layout.preferredHeight: 13
-                                    source: contextMenu.menuIconSvg("<circle cx='12' cy='12' r='10'/><polygon points='10 8 16 12 10 16 10 8'/>", playMenuItem.itemEnabled ? (playMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896")
+                                    source: contextMenu.menuIconSvg("<circle cx='12' cy='12' r='10'/><polygon points='10 8 16 12 10 16 10 8'/>", playMenuItem.itemEnabled ? (playMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle)
                                 }
                                 Text {
                                     Layout.fillWidth: true
                                     text: qsTr("LNG_00469")
                                     font { pixelSize: 11; bold: true }
-                                    color: playMenuItem.itemEnabled ? (playMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896"
+                                    color: playMenuItem.itemEnabled ? (playMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle
                                     horizontalAlignment: Text.AlignLeft
                                     verticalAlignment: Text.AlignVCenter
                                 }
@@ -2128,8 +2129,8 @@ FocusScope {
                             visible: generalSettings.enableMergeViewports
                             readonly property bool itemEnabled: visible && (isMergedCell || isSelectionMerge || hasSubMenuOptions)
                             readonly property bool hovered: mergeMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? "#2a3540" : "transparent"
-                            border.color: (itemEnabled && hovered) ? "#00f5d4" : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            border.color: (itemEnabled && hovered) ? Theme.accent : "transparent"
                             border.width: 1
 
                             RowLayout {
@@ -2140,7 +2141,7 @@ FocusScope {
                                 Image {
                                     Layout.preferredWidth: 13
                                     Layout.preferredHeight: 13
-                                    source: contextMenu.menuIconSvg(mergeMenuItem.isMergedCell ? "<rect x='3' y='3' width='8' height='8' rx='1'/><rect x='13' y='3' width='8' height='8' rx='1'/><rect x='3' y='13' width='8' height='8' rx='1'/><rect x='13' y='13' width='8' height='8' rx='1'/>" : "<rect x='3' y='3' width='18' height='18' rx='2'/><polyline points='9 12 12 12 12 9'/><polyline points='15 12 12 12 12 15'/>", mergeMenuItem.itemEnabled ? (mergeMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896")
+                                    source: contextMenu.menuIconSvg(mergeMenuItem.isMergedCell ? "<rect x='3' y='3' width='8' height='8' rx='1'/><rect x='13' y='3' width='8' height='8' rx='1'/><rect x='3' y='13' width='8' height='8' rx='1'/><rect x='13' y='13' width='8' height='8' rx='1'/>" : "<rect x='3' y='3' width='18' height='18' rx='2'/><polyline points='9 12 12 12 12 9'/><polyline points='15 12 12 12 12 15'/>", mergeMenuItem.itemEnabled ? (mergeMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle)
                                 }
                                 Text {
                                     Layout.fillWidth: true
@@ -2150,7 +2151,7 @@ FocusScope {
                                              ? qsTr("LNG_00593").arg(d.selectionWidth())
                                              : qsTr("LNG_00592"))
                                     font { pixelSize: 11; bold: true }
-                                    color: mergeMenuItem.itemEnabled ? (mergeMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896"
+                                    color: mergeMenuItem.itemEnabled ? (mergeMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle
                                     horizontalAlignment: Text.AlignLeft
                                     verticalAlignment: Text.AlignVCenter
                                 }
@@ -2158,7 +2159,7 @@ FocusScope {
                                     text: "▶"
                                     visible: mergeMenuItem.hasSubMenuOptions
                                     font { pixelSize: 9; bold: true }
-                                    color: mergeMenuItem.itemEnabled ? (mergeMenuItem.hovered ? "#00f5d4" : "#eeeeee") : "#788896"
+                                    color: mergeMenuItem.itemEnabled ? (mergeMenuItem.hovered ? Theme.accent : Theme.textBright) : Theme.textSubtle
                                     horizontalAlignment: Text.AlignRight
                                     verticalAlignment: Text.AlignVCenter
                                 }
@@ -2215,8 +2216,8 @@ FocusScope {
 
                         background: Rectangle {
                             implicitWidth: 110
-                            color: "#151d24"
-                            border.color: "#ff7a00"
+                            color: Theme.bgSurfaceAlt
+                            border.color: Theme.primary
                             border.width: 1
                             radius: 6
                         }
@@ -2239,7 +2240,7 @@ FocusScope {
                                         pixelSize: 11
                                         bold: true
                                     }
-                                    color: mergeOptionItem.itemEnabled ? (mergeOptionItem.hovered ? "#00f5d4" : "#eeeeee") : "#8898a6"
+                                    color: mergeOptionItem.itemEnabled ? (mergeOptionItem.hovered ? Theme.accent : Theme.textBright) : Theme.textMuted
                                     horizontalAlignment: Text.AlignLeft
                                     verticalAlignment: Text.AlignVCenter
                                 }
@@ -2247,8 +2248,8 @@ FocusScope {
                                 background: Rectangle {
                                     implicitWidth: 110
                                     implicitHeight: 32
-                                    color: (mergeOptionItem.itemEnabled && mergeOptionItem.hovered) ? "#2a3540" : "transparent"
-                                    border.color: (mergeOptionItem.itemEnabled && mergeOptionItem.hovered) ? "#00f5d4" : "transparent"
+                                    color: (mergeOptionItem.itemEnabled && mergeOptionItem.hovered) ? Theme.border : "transparent"
+                                    border.color: (mergeOptionItem.itemEnabled && mergeOptionItem.hovered) ? Theme.accent : "transparent"
                                     border.width: 1
                                     radius: 4
                                 }
@@ -2304,8 +2305,8 @@ FocusScope {
                         
                         background: Rectangle {
                             implicitWidth: 160
-                            color: "#151d24"
-                            border.color: "#ff7a00"
+                            color: Theme.bgSurfaceAlt
+                            border.color: Theme.primary
                             border.width: 1
                             radius: 6
                         }
@@ -2325,7 +2326,7 @@ FocusScope {
                                         pixelSize: 11
                                         bold: true
                                     }
-                                    color: streamAutoItem.hovered ? "#00f5d4" : (viewport.streamMode === 0 ? "#00f5d4" : "#eeeeee")
+                                    color: streamAutoItem.hovered ? Theme.accent : (viewport.streamMode === 0 ? Theme.accent : Theme.textBright)
                                     horizontalAlignment: Text.AlignLeft
                                     verticalAlignment: Text.AlignVCenter
                                 }
@@ -2336,7 +2337,7 @@ FocusScope {
                                         pixelSize: 11
                                         bold: true
                                     }
-                                    color: "#00f5d4"
+                                    color: Theme.accent
                                     horizontalAlignment: Text.AlignRight
                                     verticalAlignment: Text.AlignVCenter
                                     rightPadding: 8
@@ -2346,8 +2347,8 @@ FocusScope {
                             background: Rectangle {
                                 implicitWidth: 150
                                 implicitHeight: 32
-                                color: streamAutoItem.hovered ? "#2a3540" : "transparent"
-                                border.color: streamAutoItem.hovered ? "#00f5d4" : "transparent"
+                                color: streamAutoItem.hovered ? Theme.border : "transparent"
+                                border.color: streamAutoItem.hovered ? Theme.accent : "transparent"
                                 border.width: 1
                                 radius: 4
                             }
@@ -2375,7 +2376,7 @@ FocusScope {
                                         pixelSize: 11
                                         bold: true
                                     }
-                                    color: streamMainItem.hovered ? "#00f5d4" : (viewport.streamMode === 1 ? "#00f5d4" : "#eeeeee")
+                                    color: streamMainItem.hovered ? Theme.accent : (viewport.streamMode === 1 ? Theme.accent : Theme.textBright)
                                     horizontalAlignment: Text.AlignLeft
                                     verticalAlignment: Text.AlignVCenter
                                 }
@@ -2386,7 +2387,7 @@ FocusScope {
                                         pixelSize: 11
                                         bold: true
                                     }
-                                    color: "#00f5d4"
+                                    color: Theme.accent
                                     horizontalAlignment: Text.AlignRight
                                     verticalAlignment: Text.AlignVCenter
                                     rightPadding: 8
@@ -2396,8 +2397,8 @@ FocusScope {
                             background: Rectangle {
                                 implicitWidth: 150
                                 implicitHeight: 32
-                                color: streamMainItem.hovered ? "#2a3540" : "transparent"
-                                border.color: streamMainItem.hovered ? "#00f5d4" : "transparent"
+                                color: streamMainItem.hovered ? Theme.border : "transparent"
+                                border.color: streamMainItem.hovered ? Theme.accent : "transparent"
                                 border.width: 1
                                 radius: 4
                             }
@@ -2425,7 +2426,7 @@ FocusScope {
                                         pixelSize: 11
                                         bold: true
                                     }
-                                    color: streamSubItem.hovered ? "#00f5d4" : (viewport.streamMode === 2 ? "#00f5d4" : "#eeeeee")
+                                    color: streamSubItem.hovered ? Theme.accent : (viewport.streamMode === 2 ? Theme.accent : Theme.textBright)
                                     horizontalAlignment: Text.AlignLeft
                                     verticalAlignment: Text.AlignVCenter
                                 }
@@ -2436,7 +2437,7 @@ FocusScope {
                                         pixelSize: 11
                                         bold: true
                                     }
-                                    color: "#00f5d4"
+                                    color: Theme.accent
                                     horizontalAlignment: Text.AlignRight
                                     verticalAlignment: Text.AlignVCenter
                                     rightPadding: 8
@@ -2446,8 +2447,8 @@ FocusScope {
                             background: Rectangle {
                                 implicitWidth: 150
                                 implicitHeight: 32
-                                color: streamSubItem.hovered ? "#2a3540" : "transparent"
-                                border.color: streamSubItem.hovered ? "#00f5d4" : "transparent"
+                                color: streamSubItem.hovered ? Theme.border : "transparent"
+                                border.color: streamSubItem.hovered ? Theme.accent : "transparent"
                                 border.width: 1
                                 radius: 4
                             }
@@ -2489,8 +2490,8 @@ FocusScope {
 
                         background: Rectangle {
                             implicitWidth: 165
-                            color: "#151d24"
-                            border.color: "#ff7a00"
+                            color: Theme.bgSurfaceAlt
+                            border.color: Theme.primary
                             border.width: 1
                             radius: 6
                         }
@@ -2511,7 +2512,7 @@ FocusScope {
                                         pixelSize: 11
                                         bold: true
                                     }
-                                    color: (fillModeFillItem.hovered || fillModeFillItem.isCurrent) ? "#00f5d4" : "#eeeeee"
+                                    color: (fillModeFillItem.hovered || fillModeFillItem.isCurrent) ? Theme.accent : Theme.textBright
                                     horizontalAlignment: Text.AlignLeft
                                     verticalAlignment: Text.AlignVCenter
                                 }
@@ -2522,7 +2523,7 @@ FocusScope {
                                         pixelSize: 11
                                         bold: true
                                     }
-                                    color: "#00f5d4"
+                                    color: Theme.accent
                                     horizontalAlignment: Text.AlignRight
                                     verticalAlignment: Text.AlignVCenter
                                     rightPadding: 8
@@ -2532,8 +2533,8 @@ FocusScope {
                             background: Rectangle {
                                 implicitWidth: 165
                                 implicitHeight: 32
-                                color: fillModeFillItem.hovered ? "#2a3540" : "transparent"
-                                border.color: fillModeFillItem.hovered ? "#00f5d4" : "transparent"
+                                color: fillModeFillItem.hovered ? Theme.border : "transparent"
+                                border.color: fillModeFillItem.hovered ? Theme.accent : "transparent"
                                 border.width: 1
                                 radius: 4
                             }
@@ -2563,7 +2564,7 @@ FocusScope {
                                         pixelSize: 11
                                         bold: true
                                     }
-                                    color: (fillModeFitItem.hovered || fillModeFitItem.isCurrent) ? "#00f5d4" : "#eeeeee"
+                                    color: (fillModeFitItem.hovered || fillModeFitItem.isCurrent) ? Theme.accent : Theme.textBright
                                     horizontalAlignment: Text.AlignLeft
                                     verticalAlignment: Text.AlignVCenter
                                 }
@@ -2574,7 +2575,7 @@ FocusScope {
                                         pixelSize: 11
                                         bold: true
                                     }
-                                    color: "#00f5d4"
+                                    color: Theme.accent
                                     horizontalAlignment: Text.AlignRight
                                     verticalAlignment: Text.AlignVCenter
                                     rightPadding: 8
@@ -2584,8 +2585,8 @@ FocusScope {
                             background: Rectangle {
                                 implicitWidth: 165
                                 implicitHeight: 32
-                                color: fillModeFitItem.hovered ? "#2a3540" : "transparent"
-                                border.color: fillModeFitItem.hovered ? "#00f5d4" : "transparent"
+                                color: fillModeFitItem.hovered ? Theme.border : "transparent"
+                                border.color: fillModeFitItem.hovered ? Theme.accent : "transparent"
                                 border.width: 1
                                 radius: 4
                             }
@@ -2615,7 +2616,7 @@ FocusScope {
                                         pixelSize: 11
                                         bold: true
                                     }
-                                    color: (fillModeStretchItem.hovered || fillModeStretchItem.isCurrent) ? "#00f5d4" : "#eeeeee"
+                                    color: (fillModeStretchItem.hovered || fillModeStretchItem.isCurrent) ? Theme.accent : Theme.textBright
                                     horizontalAlignment: Text.AlignLeft
                                     verticalAlignment: Text.AlignVCenter
                                 }
@@ -2626,7 +2627,7 @@ FocusScope {
                                         pixelSize: 11
                                         bold: true
                                     }
-                                    color: "#00f5d4"
+                                    color: Theme.accent
                                     horizontalAlignment: Text.AlignRight
                                     verticalAlignment: Text.AlignVCenter
                                     rightPadding: 8
@@ -2636,8 +2637,8 @@ FocusScope {
                             background: Rectangle {
                                 implicitWidth: 165
                                 implicitHeight: 32
-                                color: fillModeStretchItem.hovered ? "#2a3540" : "transparent"
-                                border.color: fillModeStretchItem.hovered ? "#00f5d4" : "transparent"
+                                color: fillModeStretchItem.hovered ? Theme.border : "transparent"
+                                border.color: fillModeStretchItem.hovered ? Theme.accent : "transparent"
                                 border.width: 1
                                 radius: 4
                             }
@@ -2686,8 +2687,8 @@ FocusScope {
 
                         background: Rectangle {
                             implicitWidth: 180
-                            color: "#151d24"
-                            border.color: "#ff7a00"
+                            color: Theme.bgSurfaceAlt
+                            border.color: Theme.primary
                             border.width: 1
                             radius: 6
                         }
@@ -2704,7 +2705,7 @@ FocusScope {
                                     Layout.preferredWidth: 13
                                     Layout.preferredHeight: 13
                                     source: {
-                                        var colorStr = searchCameraMenuItem.hovered ? "%2300f5d4" : "%23eeeeee";
+                                        var colorStr = searchCameraMenuItem.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconHover);
                                         return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg>";
                                     }
                                 }
@@ -2715,7 +2716,7 @@ FocusScope {
                                         pixelSize: 11
                                         bold: true
                                     }
-                                    color: searchCameraMenuItem.hovered ? "#00f5d4" : "#eeeeee"
+                                    color: searchCameraMenuItem.hovered ? Theme.accent : Theme.textBright
                                     elide: Text.ElideRight
                                     horizontalAlignment: Text.AlignLeft
                                     verticalAlignment: Text.AlignVCenter
@@ -2725,8 +2726,8 @@ FocusScope {
                             background: Rectangle {
                                 implicitWidth: 180
                                 implicitHeight: 32
-                                color: searchCameraMenuItem.hovered ? "#2a3540" : "transparent"
-                                border.color: searchCameraMenuItem.hovered ? "#00f5d4" : "transparent"
+                                color: searchCameraMenuItem.hovered ? Theme.border : "transparent"
+                                border.color: searchCameraMenuItem.hovered ? Theme.accent : "transparent"
                                 border.width: 1
                                 radius: 4
                             }
@@ -2755,7 +2756,7 @@ FocusScope {
                                             pixelSize: 11
                                             bold: true
                                         }
-                                        color: recMenuItem.hovered ? "#00f5d4" : "#eeeeee"
+                                        color: recMenuItem.hovered ? Theme.accent : Theme.textBright
                                         elide: Text.ElideRight
                                         horizontalAlignment: Text.AlignLeft
                                         verticalAlignment: Text.AlignVCenter
@@ -2772,7 +2773,7 @@ FocusScope {
                                             return countStr + " " + qsTr("LNG_00678");
                                         }
                                         font.pixelSize: 9
-                                        color: "#8898a6"
+                                        color: Theme.textMuted
                                         horizontalAlignment: Text.AlignRight
                                         verticalAlignment: Text.AlignVCenter
                                         rightPadding: 8
@@ -2782,8 +2783,8 @@ FocusScope {
                                 background: Rectangle {
                                     implicitWidth: 180
                                     implicitHeight: 32
-                                    color: recMenuItem.hovered ? "#2a3540" : "transparent"
-                                    border.color: recMenuItem.hovered ? "#00f5d4" : "transparent"
+                                    color: recMenuItem.hovered ? Theme.border : "transparent"
+                                    border.color: recMenuItem.hovered ? Theme.accent : "transparent"
                                     border.width: 1
                                     radius: 4
                                 }
@@ -2814,7 +2815,7 @@ FocusScope {
                             anchors.fill: parent
                             readonly property bool isDragTarget: dropArea.containsDrag || (d.dragActive && d.dragTargetIndex === model.index && d.dragSourceIndex !== model.index)
                             color: isDragTarget ? "#3000f5d4" : "transparent"
-                            border.color: isDragTarget ? "#00f5d4" : "transparent"
+                            border.color: isDragTarget ? Theme.accent : "transparent"
                             border.width: 2
                             z: 100
 
@@ -2905,7 +2906,7 @@ FocusScope {
         radius: 6
         color: "#e6151d24"
         border.width: 1
-        border.color: (d.dragTargetIndex >= 0 && d.dragTargetIndex !== d.dragSourceIndex) ? "#00f5d4" : "#ff7a00"
+        border.color: (d.dragTargetIndex >= 0 && d.dragTargetIndex !== d.dragSourceIndex) ? Theme.accent : Theme.primary
 
         RowLayout {
             id: dragGhostRow
@@ -2916,14 +2917,14 @@ FocusScope {
                 Layout.preferredWidth: 13
                 Layout.preferredHeight: 13
                 source: {
-                    var c = (d.dragTargetIndex >= 0 && d.dragTargetIndex !== d.dragSourceIndex) ? "%2300f5d4" : "%23ff7a00";
+                    var c = (d.dragTargetIndex >= 0 && d.dragTargetIndex !== d.dragSourceIndex) ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconPrimary);
                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'><polyline points='16 3 21 3 21 8'/><line x1='4' y1='20' x2='21' y2='3'/><polyline points='21 16 21 21 16 21'/><line x1='15' y1='15' x2='21' y2='21'/><line x1='4' y1='4' x2='9' y2='9'/></svg>";
                 }
             }
 
             Text {
                 text: d.dragLabel
-                color: "#eeeeee"
+                color: Theme.textBright
                 font.pixelSize: 11
                 font.bold: true
                 elide: Text.ElideRight

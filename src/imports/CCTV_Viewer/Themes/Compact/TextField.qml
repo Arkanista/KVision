@@ -76,11 +76,11 @@ T.TextField {
     }
 
     background: Rectangle {
-        radius: Compact.radius
+        radius: Theme.inputRadius
         implicitWidth: 200
         implicitHeight: 40
         border.width: control.activeFocus ? 2 : 1
-        color: control.palette.base
-        border.color: control.activeFocus ? control.palette.highlight : control.palette.mid
+        color: Theme.bgInput
+        border.color: control.activeFocus ? Theme.borderFocus : Theme.border
     }
 }

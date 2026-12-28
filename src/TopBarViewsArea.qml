@@ -46,7 +46,7 @@ Item {
     Behavior on contentWidth {
         enabled: areaRoot._layoutReady
         NumberAnimation {
-            duration: 200
+            duration: Theme.topBarAnimDurationMs
             easing.type: Easing.OutCubic
         }
     }
@@ -54,7 +54,7 @@ Item {
     Behavior on contentHeight {
         enabled: areaRoot._layoutReady
         NumberAnimation {
-            duration: 200
+            duration: Theme.topBarAnimDurationMs
             easing.type: Easing.OutCubic
         }
     }
@@ -402,9 +402,9 @@ Item {
             rows.push(merged);
         }
 
-        var hGap = 8;
-        var subVGap = 6;
-        var sepVGap = 6;
+        var hGap = Theme.topBarViewsHGap;
+        var subVGap = Theme.topBarViewsVGap;
+        var sepVGap = Theme.topBarViewsVGap;
         var maxWLimit = Math.max(150, areaRoot.maxFlowWidth);
 
         var rowPlans = [];

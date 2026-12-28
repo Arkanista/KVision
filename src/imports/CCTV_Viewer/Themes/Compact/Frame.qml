@@ -51,8 +51,8 @@ T.Frame {
     padding: Compact.contentPadding
 
     background: Rectangle {
-        radius: Compact.radius
+        radius: Theme.cardRadius
         color: "transparent"
-        border.color: control.palette.mid
+        border.color: Theme.borderCard
     }
 }

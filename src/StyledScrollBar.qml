@@ -1,5 +1,6 @@
 import QtQuick 2.12
 import QtQuick.Controls 2.12
+import CCTV_Viewer.Themes 1.0
 
 ScrollBar {
     id: control
@@ -8,7 +9,7 @@ ScrollBar {
     // not auto-position overridden ScrollBars the way Flickable/ListView does).
     property Item scrollView: null
 
-    width: 12
+    width: Theme.scrollbarWidth
     padding: 2
     z: 10
     policy: ScrollBar.AsNeeded
@@ -23,16 +24,16 @@ ScrollBar {
     }
 
     contentItem: Rectangle {
-        implicitWidth: 8
-        radius: 4
-        color: control.pressed ? "#00f5d4" : (control.hovered ? "#33f7dc" : "#5a6e7f")
+        implicitWidth: Theme.scrollbarThumbWidth
+        radius: Theme.scrollbarRadius
+        color: control.pressed ? Theme.scrollThumbPressed : (control.hovered ? Theme.scrollThumbHover : Theme.scrollThumb)
     }
 
     background: Rectangle {
-        implicitWidth: 12
-        radius: 6
-        color: "#0f151b"
-        border.color: "#2a3540"
+        implicitWidth: Theme.scrollbarWidth
+        radius: Theme.scrollbarTrackRadius
+        color: Theme.scrollTrack
+        border.color: Theme.scrollBorder
         border.width: 1
     }
 }

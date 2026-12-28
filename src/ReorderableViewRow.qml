@@ -49,7 +49,7 @@ Item {
         anchors.bottom: root.dropBelow ? parent.bottom : undefined
         height: 2
         radius: 1
-        color: "#00f5d4"
+        color: Theme.accent
         visible: root.isDropTarget
         z: 5
     }
@@ -65,7 +65,7 @@ Item {
             width: 4
             height: 24
             radius: 2
-            color: root.isCurrent ? "#00f5d4" : "transparent"
+            color: root.isCurrent ? Theme.accent : "transparent"
         }
 
         // Drag grip handle (only when reorderEnabled)
@@ -82,7 +82,7 @@ Item {
                 sourceSize.width: 14
                 sourceSize.height: 14
                 source: {
-                    var c = (dragMouseArea.containsMouse || root.isBeingDragged) ? "%2300f5d4" : "%236b7c8a";
+                    var c = (dragMouseArea.containsMouse || root.isBeingDragged) ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.textDisabled);
                     return "data:image/svg+xml;utf8," +
                            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + c + "'>" +
                            "<circle cx='9' cy='5' r='1.8'/><circle cx='15' cy='5' r='1.8'/>" +
@@ -178,9 +178,9 @@ Item {
             Layout.fillWidth: true
             color: "white"
             background: Rectangle {
-                color: "#0f151b"
+                color: Theme.bgWindow
                 radius: 4
-                border.color: nameField.activeFocus ? "#ff7a00" : "#2a3540"
+                border.color: nameField.activeFocus ? Theme.primary : Theme.border
             }
             onEditingFinished: {
                 if (root.layout) {
@@ -205,7 +205,7 @@ Item {
             implicitHeight: 20
             radius: 6
             color: "#1c2d3b"
-            border.color: "#ff7a00"
+            border.color: Theme.primary
             border.width: 1
             Text {
                 id: rowGroupTxt
@@ -215,7 +215,7 @@ Item {
                 anchors.rightMargin: 6
                 anchors.verticalCenter: parent.verticalCenter
                 text: parent.grpSummary
-                color: "#ffbe80"
+                color: Theme.primaryTextSoft
                 font.pixelSize: 9
                 font.bold: true
                 elide: Text.ElideRight
@@ -244,8 +244,8 @@ Item {
                     height: 12
                     radius: 3
                     anchors.verticalCenter: parent.verticalCenter
-                    color: (root.layout && root.layout.badgeColor && root.layout.badgeColor !== "") ? root.layout.badgeColor : "#00f5d4"
-                    border.color: "#ffffff"
+                    color: (root.layout && root.layout.badgeColor && root.layout.badgeColor !== "") ? root.layout.badgeColor : Theme.accent
+                    border.color: Theme.textPrimary
                     border.width: (root.layout && root.layout.badgeColor && root.layout.badgeColor !== "") ? 1 : 0
                     opacity: (root.layout && root.layout.badgeColor && root.layout.badgeColor !== "") ? 1.0 : 0.45
                 }
@@ -253,14 +253,14 @@ Item {
                     text: qsTr("LNG_00660")
                     font.pixelSize: 10
                     font.bold: true
-                    color: colorBtn.hovered ? "#00f5d4" : "#cfd8dc"
+                    color: colorBtn.hovered ? Theme.accent : Theme.textSecondary
                     anchors.verticalCenter: parent.verticalCenter
                 }
             }
             background: Rectangle {
-                color: colorBtn.pressed ? "#cc121214" : (colorBtn.hovered ? "#2a3540" : "#1c242c")
+                color: colorBtn.pressed ? Theme.bgPressed : (colorBtn.hovered ? Theme.border : Theme.bgSurface)
                 radius: 6
-                border.color: (root.layout && root.layout.badgeColor && root.layout.badgeColor !== "") ? root.layout.badgeColor : (colorBtn.hovered ? "#00f5d4" : "#2a3540")
+                border.color: (root.layout && root.layout.badgeColor && root.layout.badgeColor !== "") ? root.layout.badgeColor : (colorBtn.hovered ? Theme.accent : Theme.border)
                 border.width: 1
             }
 
@@ -274,8 +274,8 @@ Item {
                 closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
 
                 background: Rectangle {
-                    color: "#151d24"
-                    border.color: "#2a3540"
+                    color: Theme.bgSurfaceAlt
+                    border.color: Theme.border
                     border.width: 1
                     radius: 8
                 }
@@ -285,7 +285,7 @@ Item {
 
                     Text {
                         text: qsTr("LNG_00660")
-                        color: "#00f5d4"
+                        color: Theme.accent
                         font.pixelSize: 12
                         font.bold: true
                     }
@@ -305,7 +305,7 @@ Item {
                                 height: 28
                                 radius: 6
                                 color: modelData
-                                border.color: (root.layout && root.layout.badgeColor === modelData) ? "#ffffff" : (swatchMouse.containsMouse ? "#00f5d4" : "#2a3540")
+                                border.color: (root.layout && root.layout.badgeColor === modelData) ? Theme.textPrimary : (swatchMouse.containsMouse ? Theme.accent : Theme.border)
                                 border.width: (root.layout && root.layout.badgeColor === modelData) ? 2 : 1
 
                                 MouseArea {
@@ -337,15 +337,15 @@ Item {
                             text: qsTr("LNG_00661")
                             contentItem: Text {
                                 text: parent.text
-                                color: "#cfd8dc"
+                                color: Theme.textSecondary
                                 font.pixelSize: 11
                                 font.bold: true
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
                             }
                             background: Rectangle {
-                                color: parent.hovered ? "#2a3540" : "#1c242c"
-                                border.color: "#2a3540"
+                                color: parent.hovered ? Theme.border : Theme.bgSurface
+                                border.color: Theme.border
                                 border.width: 1
                                 radius: 4
                             }
@@ -366,20 +366,20 @@ Item {
                             text: qsTr("LNG_00662")
                             contentItem: Text {
                                 text: parent.text
-                                color: "#00f5d4"
+                                color: Theme.accent
                                 font.pixelSize: 11
                                 font.bold: true
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
                             }
                             background: Rectangle {
-                                color: parent.hovered ? "#2a3540" : "#1c242c"
-                                border.color: "#00f5d4"
+                                color: parent.hovered ? Theme.border : Theme.bgSurface
+                                border.color: Theme.accent
                                 border.width: 1
                                 radius: 4
                             }
                             onClicked: {
-                                customColorDialog.color = (root.layout && root.layout.badgeColor && root.layout.badgeColor !== "") ? root.layout.badgeColor : "#00f5d4";
+                                customColorDialog.color = (root.layout && root.layout.badgeColor && root.layout.badgeColor !== "") ? root.layout.badgeColor : Theme.accent;
                                 colorPopup.close();
                                 customColorDialog.open();
                             }
@@ -408,8 +408,8 @@ Item {
             implicitWidth: 64
             implicitHeight: 28
             readonly property string mode: (root.layout && root.layout.videoDecodingMode) ? String(root.layout.videoDecodingMode) : ""
-            readonly property string accentHex: mode === "gpu" ? "#22c55e" : (mode === "cpu" ? "#94a3b8" : "#38bdf8")
-            readonly property string strokeEnc: mode === "gpu" ? "%2322c55e" : (mode === "cpu" ? "%2394a3b8" : "%2338bdf8")
+            readonly property string accentHex: mode === "gpu" ? Theme.ok : (mode === "cpu" ? Theme.textMuted : Theme.info)
+            readonly property string strokeEnc: mode === "gpu" ? Theme.svg(Theme.iconOk) : (mode === "cpu" ? Theme.svg(Theme.textMuted) : Theme.svg(Theme.iconInfo))
             contentItem: RowLayout {
                 anchors.centerIn: parent
                 spacing: 4
@@ -454,16 +454,16 @@ Item {
             }
             background: Rectangle {
                 color: hwDecodeBtn.mode === "gpu"
-                    ? (hwDecodeBtn.hovered ? "#173d25" : "#102819")
+                    ? (hwDecodeBtn.hovered ? "#173d25" : Theme.okTint)
                     : (hwDecodeBtn.mode === "cpu"
                         ? (hwDecodeBtn.hovered ? "#242d37" : "#1a2027")
                         : (hwDecodeBtn.hovered ? "#173245" : "#0f2230"))
                 radius: 6
                 border.color: hwDecodeBtn.mode === "gpu"
-                    ? "#22c55e"
+                    ? Theme.ok
                     : (hwDecodeBtn.mode === "cpu"
                         ? (hwDecodeBtn.hovered ? "#64748b" : "#475569")
-                        : (hwDecodeBtn.hovered ? "#38bdf8" : "#2b6b8f"))
+                        : (hwDecodeBtn.hovered ? Theme.info : "#2b6b8f"))
                 border.width: hwDecodeBtn.mode === "" ? 1 : 1.2
             }
             onClicked: {
@@ -508,7 +508,7 @@ Item {
                     }
                 }
             }
-            palette.highlight: "#00f5d4"
+            palette.highlight: Theme.accent
         }
 
         // Activate button
@@ -529,14 +529,14 @@ Item {
                 width: 14
                 height: 14
                 source: {
-                    var colorStr = !activateBtn.enabled ? "%2355606d" : (activateBtn.pressed ? "%23ffffff" : (activateBtn.highlighted ? "%23ffffff" : (activateBtn.hovered ? "%23ffffff" : "%238898a6")));
+                    var colorStr = !activateBtn.enabled ? Theme.svg(Theme.textDisabled) : (activateBtn.pressed ? Theme.svg(Theme.iconHover) : (activateBtn.highlighted ? Theme.svg(Theme.iconHover) : (activateBtn.hovered ? Theme.svg(Theme.iconHover) : Theme.svg(Theme.iconMuted))));
                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polygon points='6 3 20 12 6 21 6 3'></polygon></svg>";
                 }
             }
             background: Rectangle {
-                color: !activateBtn.enabled ? "#141a21" : (activateBtn.pressed ? "#cc121214" : (activateBtn.highlighted ? "#ff7a00" : (activateBtn.hovered ? "#3a4550" : "#1c242c")))
+                color: !activateBtn.enabled ? Theme.bgPanel : (activateBtn.pressed ? Theme.bgPressed : (activateBtn.highlighted ? Theme.primary : (activateBtn.hovered ? Theme.bgHover : Theme.bgSurface)))
                 radius: 6
-                border.color: !activateBtn.enabled ? "#202a33" : (activateBtn.highlighted ? "#ff9e00" : (activateBtn.hovered ? "#8898a6" : "#2a3540"))
+                border.color: !activateBtn.enabled ? "#202a33" : (activateBtn.highlighted ? Theme.primaryHighlight : (activateBtn.hovered ? Theme.textMuted : Theme.border))
                 border.width: 1
             }
             ToolTip.delay: Compact.toolTipDelay
@@ -556,14 +556,14 @@ Item {
                 width: 14
                 height: 14
                 source: {
-                    var colorStr = delBtn.hovered ? "%23ff4d4d" : "%238898a6";
+                    var colorStr = delBtn.hovered ? Theme.svg(Theme.iconDanger) : Theme.svg(Theme.iconMuted);
                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='3 6 5 6 21 6'></polyline><path d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'></path><line x1='10' y1='11' x2='10' y2='17'></line><line x1='14' y1='11' x2='14' y2='17'></line></svg>";
                 }
             }
             background: Rectangle {
                 color: delBtn.pressed ? "#40ff0000" : (delBtn.hovered ? "#20ff0000" : "transparent")
                 radius: 6
-                border.color: delBtn.hovered ? "#ff4d4d" : "#2a3540"
+                border.color: delBtn.hovered ? Theme.dangerHover : Theme.border
                 border.width: 1
             }
             onClicked: root.deleteRequested()

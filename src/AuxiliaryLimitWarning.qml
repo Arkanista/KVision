@@ -2,8 +2,9 @@ import QtQuick 2.12
 import QtQuick.Window 2.12
 import QtQuick.Controls 2.12
 import QtQuick.Layouts 1.12
+import CCTV_Viewer.Themes 1.0
 
-Window {
+ThemedWindow {
     id: warningWindow
     visible: true
     width: 380
@@ -12,7 +13,7 @@ Window {
     minimumHeight: 150
     maximumWidth: 380
     maximumHeight: 150
-    color: "#1c242c"
+    color: Theme.bgDialog
     title: qsTr("LNG_00003")
 
     flags: Qt.Window | Qt.CustomizeWindowHint | Qt.WindowTitleHint | Qt.WindowCloseButtonHint
@@ -24,23 +25,23 @@ Window {
         // Header
         Rectangle {
             Layout.fillWidth: true
-            height: 42
-            color: "#0f151b"
+            height: Theme.dialogHeaderHeight
+            color: Theme.bgDialogHeader
 
             Rectangle {
                 anchors.bottom: parent.bottom
                 width: parent.width
                 height: 1
-                color: "#2a3540"
+                color: Theme.border
             }
 
             Text {
                 anchors.fill: parent
                 anchors.leftMargin: 16
                 text: warningWindow.title
-                color: "#00f5d4"
+                color: Theme.accent
                 font.bold: true
-                font.pixelSize: 13
+                font.pixelSize: Theme.fontSizeMd
                 verticalAlignment: Text.AlignVCenter
             }
         }
@@ -62,8 +63,8 @@ Window {
 
             Text {
                 text: qsTr("LNG_00002")
-                color: "white"
-                font.pixelSize: 12
+                color: Theme.textPrimary
+                font.pixelSize: Theme.fontSizeBase
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true
                 Layout.alignment: Qt.AlignVCenter
@@ -73,14 +74,14 @@ Window {
         // Footer
         Rectangle {
             Layout.fillWidth: true
-            height: 48
-            color: "#0f151b"
+            height: Theme.dialogFooterHeight
+            color: Theme.bgDialogHeader
 
             Rectangle {
                 anchors.top: parent.top
                 width: parent.width
                 height: 1
-                color: "#2a3540"
+                color: Theme.border
             }
 
             RowLayout {
@@ -96,19 +97,19 @@ Window {
                     id: closeBtn
                     text: qsTr("LNG_00001")
                     Layout.preferredWidth: 80
-                    Layout.preferredHeight: 30
+                    Layout.preferredHeight: Theme.controlHeightSm
 
                     contentItem: Text {
                         text: closeBtn.text
                         font.bold: true
-                        color: "white"
+                        color: Theme.textOnDanger
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                     }
 
                     background: Rectangle {
-                        color: closeBtn.pressed ? "#cc2929" : (closeBtn.hovered ? "#ff4d4d" : "#d63333")
-                        radius: 4
+                        color: closeBtn.pressed ? Theme.dangerPressed : (closeBtn.hovered ? Theme.dangerHover : Theme.dangerBase)
+                        radius: Theme.radiusSm
                     }
 
                     onClicked: {

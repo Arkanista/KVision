@@ -29,6 +29,9 @@ This document indexes C++ classes, QML singletons/components, properties, method
 | `ViewportsLayoutModel` | `CCTV_Viewer.Models 1.0` | [`ViewportsLayoutModel`](../src/viewportslayoutmodel.h) | ListModel | [`src/viewportslayoutmodel.h`](../src/viewportslayoutmodel.h) / [`src/viewportslayoutmodel.cpp`](../src/viewportslayoutmodel.cpp) |
 | `ViewportsLayoutsCollectionModel` | `CCTV_Viewer.Models 1.0` | [`ViewportsLayoutsCollectionModel`](../src/viewportslayoutscollectionmodel.h) | ListModel | [`src/viewportslayoutscollectionmodel.h`](../src/viewportslayoutscollectionmodel.h) / [`src/viewportslayoutscollectionmodel.cpp`](../src/viewportslayoutscollectionmodel.cpp) |
 | `SingleApplication` | Context Property | [`SingleApplication`](../src/singleapplication.h) | Instance | [`src/singleapplication.h`](../src/singleapplication.h) |
+| `Theme` | `CCTV_Viewer.Themes 1.0` | QML Singleton | Singleton | [`src/imports/CCTV_Viewer/Themes/Theme.qml`](../src/imports/CCTV_Viewer/Themes/Theme.qml) + [`ThemePresets.js`](../src/imports/CCTV_Viewer/Themes/ThemePresets.js) |
+| `ThemeIcon` | `CCTV_Viewer.Themes 1.0` | QML Component | Component | [`src/imports/CCTV_Viewer/Themes/ThemeIcon.qml`](../src/imports/CCTV_Viewer/Themes/ThemeIcon.qml) |
+| `ThemedWindow` | `CCTV_Viewer.Themes 1.0` | QML ApplicationWindow | Component | [`src/imports/CCTV_Viewer/Themes/ThemedWindow.qml`](../src/imports/CCTV_Viewer/Themes/ThemedWindow.qml) |
 | `image://thumbnail/...` | Image Provider | `ThumbnailImageProvider` | ImageProvider | [`src/thumbnailprovider.h`](../src/thumbnailprovider.h) / [`src/thumbnailprovider.cpp`](../src/thumbnailprovider.cpp) |
 
 ### Internal C++ Helpers (not directly registered in QML)

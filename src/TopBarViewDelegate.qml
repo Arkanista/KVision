@@ -56,8 +56,8 @@ Item {
         }
     }
 
-    readonly property real collapsedW: Math.max(30, Math.ceil(collapsedPill.implicitWidth))
-    readonly property real collapsedH: 30
+    readonly property real collapsedW: Math.max(Theme.badgeGroupPillHeight, Math.ceil(collapsedPill.implicitWidth))
+    readonly property real collapsedH: Theme.badgeGroupPillHeight
     readonly property real expandedW: Math.max(titleRow.width + 28, groupBoxFrame.flowMeasuredWidth + 16)
     readonly property real expandedH: titleRow.height + 3 + groupBoxFrame.flowMeasuredHeight + 6
 
@@ -91,8 +91,8 @@ Item {
         isSearchHighlighted: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.highlightedLayoutIndices) ? (rootWindow.highlightedLayoutIndices.indexOf(layoutIndex) !== -1) : false
         isActive: root.currentLayoutIndex === layoutIndex
         text: (!root.isGroup && root.entry) ? root.entry.label : ""
-        buttonHeight: 30
-        horizontalPad: 12
+        buttonHeight: Theme.badgeViewHeight
+        horizontalPad: Theme.badgeViewPaddingX
         onClicked: root.activateLayout(layoutIndex)
     }
 
@@ -102,39 +102,40 @@ Item {
         enabled: root.isGroup && root.collapsed
         opacity: root.isGroup ? Math.max(0.0, Math.min(1.0, 1.0 - root.expandProgress * 2.2)) : 0.0
 
-        implicitHeight: 30
-        height: 30
+        implicitHeight: Theme.badgeGroupPillHeight
+        height: Theme.badgeGroupPillHeight
         topPadding: 0
         bottomPadding: 0
-        leftPadding: 12
-        rightPadding: 12
+        leftPadding: Theme.badgeGroupPillPaddingX
+        rightPadding: Theme.badgeGroupPillPaddingX
 
         contentItem: Row {
-            spacing: 6
+            spacing: Theme.badgeViewIconSpacing
             Image {
-                width: 14
-                height: 14
-                sourceSize.width: 14
-                sourceSize.height: 14
+                width: Theme.iconSizeSm
+                height: Theme.iconSizeSm
+                sourceSize.width: Theme.iconSizeSm * 2
+                sourceSize.height: Theme.iconSizeSm * 2
                 anchors.verticalCenter: parent.verticalCenter
-                source: root.groupIconSource(groupBoxFrame.groupHasActive ? "%2300f5d4" : (collapsedPill.hovered ? "%23ffffff" : "%239db0c0"),
-                                             groupBoxFrame.groupHasActive ? "%2300f5d4" : "%23ff7a00")
+                source: root.groupIconSource(
+                    Theme.svg(groupBoxFrame.groupHasActive ? Theme.iconGroupActive : (collapsedPill.hovered ? Theme.iconGroupHover : Theme.iconGroup)),
+                    Theme.svg(groupBoxFrame.groupHasActive ? Theme.iconGroupActive : Theme.iconGroupAccent))
             }
             Column {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 0
                 Text {
-                    text: root.groupName.toUpperCase()
-                    font.bold: true
-                    font.pixelSize: groupBoxFrame.activeGroupItemLabel !== "" ? 9 : 10
-                    color: groupBoxFrame.groupHasActive ? "#00f5d4" : (collapsedPill.hovered ? "#ffffff" : "#e2ecf5")
+                    text: Theme.badgeViewUppercase ? root.groupName.toUpperCase() : root.groupName
+                    font.bold: Theme.badgeViewBold
+                    font.pixelSize: groupBoxFrame.activeGroupItemLabel !== "" ? Math.max(8, Theme.badgeViewFontSize - 1) : Theme.badgeViewFontSize
+                    color: groupBoxFrame.groupHasActive ? Theme.badgeGroupTitleTextActive : (collapsedPill.hovered ? Theme.badgeGroupTitleTextHover : Theme.badgeGroupTitleText)
                 }
                 Text {
                     visible: groupBoxFrame.activeGroupItemLabel !== ""
                     text: groupBoxFrame.activeGroupItemLabel
-                    font.pixelSize: 8
-                    font.bold: true
-                    color: collapsedPill.hovered ? "#ffffff" : "#9efcf0"
+                    font.pixelSize: Math.max(7, Theme.badgeViewFontSize - 2)
+                    font.bold: Theme.badgeViewBold
+                    color: collapsedPill.hovered ? Theme.badgeGroupTitleTextHover : Theme.badgeGroupSubtitleText
                     elide: Text.ElideRight
                     maximumLineCount: 1
                     width: Math.min(implicitWidth, 160)
@@ -155,21 +156,23 @@ Item {
         }
 
         background: Rectangle {
-            radius: 15
+            radius: Theme.badgeGroupPillRadius
             color: groupBoxFrame.groupHasActive
-                   ? (collapsedPill.hovered ? "#1b3a44" : "#152d36")
-                   : (collapsedPill.hovered ? "#2a3846" : "#172028")
-            border.color: collapsedPill.groupHasSearchHighlight ? "#00f5d4" : (groupBoxFrame.groupHasActive ? "#00f5d4" : (collapsedPill.hovered ? "#ff9e00" : "#5e7f99"))
-            border.width: collapsedPill.groupHasSearchHighlight ? 2 : 1
+                   ? (collapsedPill.hovered ? Theme.badgeGroupPillBgActiveHover : Theme.badgeGroupPillBgActive)
+                   : (collapsedPill.hovered ? Theme.badgeGroupPillBgHover : Theme.badgeGroupPillBg)
+            border.color: collapsedPill.groupHasSearchHighlight
+                ? Theme.badgeViewSearchBorder
+                : (groupBoxFrame.groupHasActive ? Theme.badgeGroupPillBorderActive : (collapsedPill.hovered ? Theme.badgeGroupPillBorderHover : Theme.badgeGroupPillBorder))
+            border.width: collapsedPill.groupHasSearchHighlight ? Theme.badgeViewSearchBorderWidth : Theme.badgeGroupPillBorderWidth
 
             Rectangle {
                 visible: collapsedPill.groupHasSearchHighlight
                 anchors.fill: parent
                 anchors.margins: -4
-                radius: 19
+                radius: Theme.badgeGroupPillRadius + 4
                 color: "transparent"
-                border.color: "#00f5d4"
-                border.width: 2
+                border.color: Theme.badgeViewSearchBorder
+                border.width: Theme.badgeViewSearchBorderWidth
 
                 SequentialAnimation on opacity {
                     running: collapsedPill.groupHasSearchHighlight
@@ -210,7 +213,7 @@ Item {
         readonly property string activeGroupItemLabel: (activeGroupItemIdx >= 0 && root.groupItems[activeGroupItemIdx].label)
                                                        ? String(root.groupItems[activeGroupItemIdx].label) : ""
         readonly property bool groupHasActive: activeGroupItemIdx >= 0
-        readonly property string strokeColor: groupHasActive ? "#00f5d4" : ((titleClickArea.containsMouse || pinClickArea.containsMouse) ? "#9fc2db" : "#6c8ea8")
+        readonly property string strokeColor: Theme.svgHex(groupHasActive ? Theme.badgeGroupFrameBorderActive : ((titleClickArea.containsMouse || pinClickArea.containsMouse) ? Theme.badgeGroupFrameBorderHover : Theme.badgeGroupFrameBorder))
         readonly property real maxInnerWidth: Math.max(120, root.maxFlowWidth - 18)
         readonly property real borderTopY: Math.max(7, titleRow.height * 0.5)
 
@@ -283,7 +286,7 @@ Item {
                 var h = height;
                 if (w < 16 || h < 16) return;
 
-                var r = 8;
+                var r = Theme.badgeGroupFrameRadius;
                 var leftX = 0.5;
                 var rightX = w - 0.5;
                 var topY = Math.floor(groupBoxFrame.borderTopY) + 0.5;
@@ -293,7 +296,7 @@ Item {
                 var gapEnd = Math.min(rightX - safeR - 2, titleRow.x + titleRow.width + 5);
 
                 ctx.strokeStyle = groupBoxFrame.strokeColor;
-                ctx.lineWidth = 1;
+                ctx.lineWidth = Theme.badgeGroupFrameBorderWidth;
                 ctx.beginPath();
                 if (gapEnd > gapStart) {
                     ctx.moveTo(gapStart, topY);
@@ -339,25 +342,26 @@ Item {
                 sourceSize.width: 12
                 sourceSize.height: 12
                 anchors.verticalCenter: parent.verticalCenter
-                source: root.groupIconSource(groupBoxFrame.groupHasActive ? "%2300f5d4" : (titleClickArea.containsMouse ? "%23ffffff" : "%239db0c0"),
-                                             groupBoxFrame.groupHasActive ? "%2300f5d4" : "%23ff7a00")
+                source: root.groupIconSource(
+                    Theme.svg(groupBoxFrame.groupHasActive ? Theme.iconGroupActive : (titleClickArea.containsMouse ? Theme.iconGroupHover : Theme.iconGroup)),
+                    Theme.svg(groupBoxFrame.groupHasActive ? Theme.iconGroupActive : Theme.iconGroupAccent))
             }
 
             Text {
                 text: "▾"
-                font.pixelSize: 10
+                font.pixelSize: Theme.badgeViewFontSize
                 font.bold: true
-                color: titleClickArea.containsMouse ? "#00f5d4" : "#9db0c0"
+                color: titleClickArea.containsMouse ? Theme.badgeGroupChevronHover : Theme.badgeGroupChevron
                 anchors.verticalCenter: parent.verticalCenter
             }
 
             Text {
                 id: groupTitleText
-                text: root.groupName.toUpperCase()
-                font.pixelSize: 10
-                font.bold: true
+                text: Theme.badgeViewUppercase ? root.groupName.toUpperCase() : root.groupName
+                font.pixelSize: Theme.badgeViewFontSize
+                font.bold: Theme.badgeViewBold
                 font.letterSpacing: 0.6
-                color: groupBoxFrame.groupHasActive ? "#00f5d4" : (titleClickArea.containsMouse ? "#ffffff" : "#e2ecf5")
+                color: groupBoxFrame.groupHasActive ? Theme.badgeGroupTitleTextActive : (titleClickArea.containsMouse ? Theme.badgeGroupTitleTextHover : Theme.badgeGroupTitleText)
                 elide: Text.ElideRight
                 width: Math.min(implicitWidth, Math.max(40, groupBoxFrame.maxInnerWidth - 44))
                 anchors.verticalCenter: parent.verticalCenter
@@ -373,8 +377,8 @@ Item {
                     anchors.centerIn: parent
                     width: 11
                     height: 11
-                    sourceSize.width: 11
-                    sourceSize.height: 11
+                    sourceSize.width: 22
+                    sourceSize.height: 22
                     rotation: root.isPinnedOpen ? 0 : -45
 
                     Behavior on rotation {
@@ -385,7 +389,7 @@ Item {
                     }
 
                     source: root.pinIconSource(
-                                pinClickArea.containsMouse ? "%23ffffff" : (root.isPinnedOpen ? "%2300f5d4" : "%238898a6"),
+                                Theme.svg(pinClickArea.containsMouse ? Theme.iconPinHover : (root.isPinnedOpen ? Theme.iconPinActive : Theme.iconPin)),
                                 root.isPinnedOpen)
                 }
             }
@@ -455,8 +459,8 @@ Item {
                     isSearchHighlighted: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.highlightedLayoutIndices) ? (rootWindow.highlightedLayoutIndices.indexOf(layoutIndex) !== -1) : false
                     isActive: root.currentLayoutIndex === layoutIndex
                     text: modelData.label
-                    buttonHeight: 30
-                    horizontalPad: 12
+                    buttonHeight: Theme.badgeViewHeight
+                    horizontalPad: Theme.badgeViewPaddingX
                     onWidthChanged: Qt.callLater(groupBoxFrame.relayoutButtons)
                     onHeightChanged: Qt.callLater(groupBoxFrame.relayoutButtons)
                     onClicked: root.activateLayout(layoutIndex)

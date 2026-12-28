@@ -1,5 +1,6 @@
 import QtQuick 2.12
 import QtQuick.Controls 2.12
+import CCTV_Viewer.Themes 1.0
 
 Button {
     id: control
@@ -9,8 +10,8 @@ Button {
     property bool showNvrIcon: false
     property string badgeColor: ""
     property bool isSearchHighlighted: false
-    property int buttonHeight: 30
-    property int horizontalPad: 12
+    property int buttonHeight: Theme.badgeViewHeight
+    property int horizontalPad: Theme.badgeViewPaddingX
 
     implicitHeight: buttonHeight
     height: buttonHeight
@@ -19,23 +20,34 @@ Button {
     leftPadding: horizontalPad
     rightPadding: horizontalPad
 
+    readonly property bool isTabStyle: Theme.badgeViewStyle === "tab"
     readonly property bool hasCustomColor: badgeColor !== ""
-    readonly property color customQColor: hasCustomColor ? badgeColor : "#00f5d4"
-    readonly property bool customIsLight: hasCustomColor && (0.299 * customQColor.r + 0.587 * customQColor.g + 0.114 * customQColor.b) > 0.55
-    readonly property string activeTextColor: hasCustomColor ? (customIsLight ? "#121214" : "#ffffff") : "#121214"
-    readonly property string activeIconColorStr: hasCustomColor ? (customIsLight ? "%23121214" : "%23ffffff") : "%23121214"
+    readonly property color customQColor: hasCustomColor ? badgeColor : Theme.accent
+    readonly property bool customIsLight: hasCustomColor && Theme.isLightColor(customQColor)
+    readonly property color activeTextColor: isTabStyle
+        ? Theme.badgeViewTextActive
+        : (hasCustomColor ? (customIsLight ? Theme.textOnAccent : Theme.textPrimary) : Theme.badgeViewTextActive)
+    readonly property string activeIconColorStr: Theme.svg(activeTextColor)
 
-    readonly property string iconColorStr: control.isActive ? activeIconColorStr : (control.hovered ? "%23ffffff" : (hasCustomColor ? "%23cfd8dc" : "%238898a6"))
-    readonly property string iconLedStr: control.isActive ? activeIconColorStr : (hasCustomColor ? badgeColor.replace("#", "%23") : "%2300f5d4")
+    readonly property string iconColorStr: control.isActive
+        ? activeIconColorStr
+        : (control.hovered ? Theme.svg(Theme.iconNvrViewHover) : (hasCustomColor ? Theme.svg(Theme.iconNvrViewCustom) : Theme.svg(Theme.iconNvrView)))
+    readonly property string iconLedStr: control.isActive
+        ? activeIconColorStr
+        : (hasCustomColor ? Theme.svg(control.customQColor) : Theme.svg(Theme.iconNvrViewLed))
+
+    readonly property real resolvedRadius: Theme.badgeViewRadius >= 0
+        ? Theme.badgeViewRadius
+        : (isTabStyle ? 0 : (control.buttonHeight / 2))
 
     contentItem: Row {
-        spacing: 6
+        spacing: Theme.badgeViewIconSpacing
         Image {
             visible: control.showNvrIcon
-            width: 14
-            height: 14
-            sourceSize.width: 14
-            sourceSize.height: 14
+            width: Theme.iconSizeSm
+            height: Theme.iconSizeSm
+            sourceSize.width: Theme.iconSizeSm * 2
+            sourceSize.height: Theme.iconSizeSm * 2
             anchors.verticalCenter: parent.verticalCenter
             source: "data:image/svg+xml;utf8," +
                     "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'>" +
@@ -51,10 +63,12 @@ Button {
                     "</svg>"
         }
         Text {
-            text: control.text.toUpperCase()
-            font.bold: true
-            font.pixelSize: 10
-            color: control.isActive ? control.activeTextColor : (control.hovered ? "#ffffff" : (control.hasCustomColor ? "#e0e6ed" : "#8898a6"))
+            text: Theme.badgeViewUppercase ? control.text.toUpperCase() : control.text
+            font.bold: Theme.badgeViewBold
+            font.pixelSize: Theme.badgeViewFontSize
+            color: control.isActive
+                ? control.activeTextColor
+                : (control.hovered ? Theme.badgeViewTextHover : (control.hasCustomColor ? Theme.badgeViewTextCustom : Theme.badgeViewText))
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
             anchors.verticalCenter: parent.verticalCenter
@@ -63,39 +77,56 @@ Button {
 
     background: Rectangle {
         color: {
+            if (control.isTabStyle) {
+                if (control.isActive) return Theme.badgeViewBgActive;
+                if (control.pressed) return Theme.badgeViewBgPressed;
+                return control.hovered ? Theme.badgeViewBgHover : Theme.badgeViewBg;
+            }
             if (control.isActive) {
-                return control.hasCustomColor ? control.badgeColor : "#00f5d4";
+                return control.hasCustomColor ? control.badgeColor : Theme.badgeViewBgActive;
             }
-            if (control.pressed) return "#cc121214";
+            if (control.pressed) return Theme.badgeViewBgPressed;
             if (control.hasCustomColor) {
-                return Qt.tint("#1c242c", Qt.rgba(control.customQColor.r, control.customQColor.g, control.customQColor.b, control.hovered ? 0.36 : 0.22));
+                return Theme.tint(Theme.badgeViewBg, control.customQColor, control.hovered ? Theme.badgeViewCustomTintHoverAlpha : Theme.badgeViewCustomTintAlpha);
             }
-            return control.hovered ? "#3a4550" : "#1c242c";
+            return control.hovered ? Theme.badgeViewBgHover : Theme.badgeViewBg;
         }
-        radius: control.buttonHeight / 2
+        radius: control.resolvedRadius
         border.color: {
             if (control.isSearchHighlighted) {
-                return "#00f5d4";
+                return Theme.badgeViewSearchBorder;
+            }
+            if (control.isTabStyle) {
+                return Theme.badgeViewBorder;
             }
             if (control.isActive) {
-                return control.hasCustomColor ? control.badgeColor : "#00f5d4";
+                return control.hasCustomColor ? control.badgeColor : Theme.badgeViewBorderActive;
             }
             if (control.hasCustomColor) {
                 return control.badgeColor;
             }
-            return control.hovered ? "#8898a6" : "#2a3540";
+            return control.hovered ? Theme.badgeViewBorderHover : Theme.badgeViewBorder;
         }
-        border.width: control.isSearchHighlighted ? 2 : 1
+        border.width: control.isSearchHighlighted ? Theme.badgeViewSearchBorderWidth : Theme.badgeViewBorderWidth
+
+        // Bottom accent underline used when badgeViewStyle === "tab"
+        Rectangle {
+            visible: control.isTabStyle && (control.isActive || control.hasCustomColor)
+            anchors.bottom: parent.bottom
+            width: parent.width
+            height: Theme.badgeViewUnderlineHeight
+            color: control.hasCustomColor ? control.badgeColor : Theme.badgeViewBorderActive
+        }
 
         // Pulsing aura ring when highlighted from camera search
         Rectangle {
             visible: control.isSearchHighlighted
             anchors.fill: parent
             anchors.margins: -4
-            radius: (control.buttonHeight / 2) + 4
+            radius: control.resolvedRadius + 4
             color: "transparent"
-            border.color: "#00f5d4"
-            border.width: 2
+            border.color: Theme.badgeViewSearchBorder
+            border.width: Theme.badgeViewSearchBorderWidth
 
             SequentialAnimation on opacity {
                 running: control.isSearchHighlighted

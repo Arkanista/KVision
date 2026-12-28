@@ -48,7 +48,7 @@ ColumnLayout {
     function saveEditedRecorderWithoutDiscovery() {
         if (editingIndex < 0 || editingIndex >= recorders.length) return;
         if (ipField.text.trim() === "" || passField.text === "") {
-            statusColor = "#ff3333";
+            statusColor = Theme.dangerBright;
             statusMessage = qsTr("LNG_00089");
             return;
         }
@@ -106,7 +106,7 @@ ColumnLayout {
 
     // Live UX feedback state
     property string statusMessage: ""
-    property string statusColor: "#ff7a00"
+    property string statusColor: Theme.primary
 
     // Track NVR editing state
     property int editingIndex: -1
@@ -221,7 +221,7 @@ ColumnLayout {
             if (!open && rootPanel.lastDiscoveredIp !== ""
                     && ip === rootPanel.lastDiscoveredIp
                     && rtspPort === rootPanel.lastDiscoveredRtspPort) {
-                rootPanel.statusColor = "#ffaa00";
+                rootPanel.statusColor = Theme.sliderHandleHover;
                 rootPanel.statusMessage = qsTr("LNG_00580").arg(rtspPort);
                 rootPanel.lastDiscoveredIp = "";
             }
@@ -232,7 +232,7 @@ ColumnLayout {
             rootPanel.isDiscovering = false;
 
             if (!success) {
-                rootPanel.statusColor = "#ff3333";
+                rootPanel.statusColor = Theme.dangerBright;
                 rootPanel.statusMessage = errorMsg || qsTr("LNG_00099");
                 return;
             }
@@ -524,9 +524,9 @@ ColumnLayout {
     Frame {
         Layout.fillWidth: true
         background: Rectangle {
-            color: "#1c242c"
+            color: Theme.bgSurface
             radius: 8
-            border.color: "#2a3540"
+            border.color: Theme.border
             border.width: 1
         }
 
@@ -541,7 +541,7 @@ ColumnLayout {
 
                 Text {
                     text: qsTr("LNG_00097")
-                    color: "#8898a6"
+                    color: Theme.textMuted
                     font.pixelSize: 10
                 }
 
@@ -552,9 +552,9 @@ ColumnLayout {
                     Layout.fillWidth: true
                     color: "white"
                     background: Rectangle {
-                        color: "#0f151b"
+                        color: Theme.bgWindow
                         radius: 4
-                        border.color: nameField.activeFocus ? "#ff7a00" : "#2a3540"
+                        border.color: nameField.activeFocus ? Theme.primary : Theme.border
                     }
                     onTextChanged: rootPanel.statusMessage = ""
                 }
@@ -566,7 +566,7 @@ ColumnLayout {
 
                 Text {
                     text: qsTr("LNG_00096")
-                    color: "#8898a6"
+                    color: Theme.textMuted
                     font.pixelSize: 10
                 }
 
@@ -577,9 +577,9 @@ ColumnLayout {
                     Layout.fillWidth: true
                     color: "white"
                     background: Rectangle {
-                        color: "#0f151b"
+                        color: Theme.bgWindow
                         radius: 4
-                        border.color: ipField.activeFocus ? "#ff7a00" : "#2a3540"
+                        border.color: ipField.activeFocus ? Theme.primary : Theme.border
                     }
                     onTextChanged: {
                         rootPanel.statusMessage = "";
@@ -598,7 +598,7 @@ ColumnLayout {
 
                     Text {
                         text: qsTr("LNG_00532")
-                        color: "#8898a6"
+                        color: Theme.textMuted
                         font.pixelSize: 10
                     }
 
@@ -610,9 +610,9 @@ ColumnLayout {
                         Layout.fillWidth: true
                         color: "white"
                         background: Rectangle {
-                            color: "#0f151b"
+                            color: Theme.bgWindow
                             radius: 4
-                            border.color: portField.activeFocus ? "#ff7a00" : "#2a3540"
+                            border.color: portField.activeFocus ? Theme.primary : Theme.border
                         }
                         onTextChanged: {
                             rootPanel.statusMessage = "";
@@ -631,7 +631,7 @@ ColumnLayout {
 
                     Text {
                         text: qsTr("LNG_00533")
-                        color: "#8898a6"
+                        color: Theme.textMuted
                         font.pixelSize: 10
                     }
 
@@ -643,9 +643,9 @@ ColumnLayout {
                         Layout.fillWidth: true
                         color: "white"
                         background: Rectangle {
-                            color: "#0f151b"
+                            color: Theme.bgWindow
                             radius: 4
-                            border.color: httpPortField.activeFocus ? "#ff7a00" : "#2a3540"
+                            border.color: httpPortField.activeFocus ? Theme.primary : Theme.border
                         }
                         onTextChanged: {
                             rootPanel.statusMessage = "";
@@ -664,7 +664,7 @@ ColumnLayout {
 
                     Text {
                         text: qsTr("LNG_00534")
-                        color: "#8898a6"
+                        color: Theme.textMuted
                         font.pixelSize: 10
                     }
 
@@ -676,9 +676,9 @@ ColumnLayout {
                         Layout.fillWidth: true
                         color: "white"
                         background: Rectangle {
-                            color: "#0f151b"
+                            color: Theme.bgWindow
                             radius: 4
-                            border.color: rtspPortField.activeFocus ? "#ff7a00" : "#2a3540"
+                            border.color: rtspPortField.activeFocus ? Theme.primary : Theme.border
                         }
                         onTextChanged: {
                             rootPanel.statusMessage = "";
@@ -702,7 +702,7 @@ ColumnLayout {
 
                     Text {
                         text: qsTr("LNG_00094")
-                        color: "#8898a6"
+                        color: Theme.textMuted
                         font.pixelSize: 10
                     }
 
@@ -714,9 +714,9 @@ ColumnLayout {
                         Layout.fillWidth: true
                         color: "white"
                         background: Rectangle {
-                            color: "#0f151b"
+                            color: Theme.bgWindow
                             radius: 4
-                            border.color: userField.activeFocus ? "#ff7a00" : "#2a3540"
+                            border.color: userField.activeFocus ? Theme.primary : Theme.border
                         }
                         onTextChanged: rootPanel.statusMessage = ""
                     }
@@ -728,7 +728,7 @@ ColumnLayout {
 
                     Text {
                         text: qsTr("LNG_00093")
-                        color: "#8898a6"
+                        color: Theme.textMuted
                         font.pixelSize: 10
                     }
 
@@ -740,9 +740,9 @@ ColumnLayout {
                         Layout.fillWidth: true
                         color: "white"
                         background: Rectangle {
-                            color: "#0f151b"
+                            color: Theme.bgWindow
                             radius: 4
-                            border.color: passField.activeFocus ? "#ff7a00" : "#2a3540"
+                            border.color: passField.activeFocus ? Theme.primary : Theme.border
                         }
                         onTextChanged: rootPanel.statusMessage = ""
                     }
@@ -759,7 +759,7 @@ ColumnLayout {
 
                     Text {
                         text: qsTr("LNG_00795")
-                        color: "#8898a6"
+                        color: Theme.textMuted
                         font.pixelSize: 10
                     }
 
@@ -768,7 +768,7 @@ ColumnLayout {
                         implicitWidth: streamKeyBetaRow.implicitWidth + 10
                         height: 16
                         radius: 4
-                        color: streamKeyBetaHover.containsMouse ? "#3d2614" : "#2b1c0e"
+                        color: streamKeyBetaHover.containsMouse ? "#3d2614" : Theme.primaryTint
                         border.color: "#ff9e2c"
                         border.width: 1
 
@@ -783,7 +783,7 @@ ColumnLayout {
                                 anchors.verticalCenter: parent.verticalCenter
                                 fillMode: Image.PreserveAspectFit
                                 sourceSize: Qt.size(20, 20)
-                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9e2c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'/><line x1='12' y1='9' x2='12' y2='13'/><line x1='12' y1='17' x2='12.01' y2='17'/></svg>"
+                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.primaryHighlight) + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'/><line x1='12' y1='9' x2='12' y2='13'/><line x1='12' y1='17' x2='12.01' y2='17'/></svg>"
                             }
 
                             Text {
@@ -823,9 +823,9 @@ ColumnLayout {
                         Layout.fillWidth: true
                         color: "white"
                         background: Rectangle {
-                            color: "#0f151b"
+                            color: Theme.bgWindow
                             radius: 4
-                            border.color: streamKeyField.activeFocus ? "#ff7a00" : "#2a3540"
+                            border.color: streamKeyField.activeFocus ? Theme.primary : Theme.border
                         }
                         onTextChanged: rootPanel.statusMessage = ""
 
@@ -853,8 +853,8 @@ ColumnLayout {
                                 sourceSize: Qt.size(32, 32)
                                 source: {
                                     var col = rootPanel.revealStreamKey
-                                        ? (streamKeyRevealBtn.hovered ? "%2300ffd8" : "%2300f5d4")
-                                        : (streamKeyRevealBtn.hovered ? "%23ff9f2e" : "%238898a6");
+                                        ? (streamKeyRevealBtn.hovered ? Theme.svg(Theme.accentHover) : Theme.svg(Theme.iconAccent))
+                                        : (streamKeyRevealBtn.hovered ? Theme.svg(Theme.primaryHighlight) : Theme.svg(Theme.iconMuted));
                                     if (rootPanel.revealStreamKey) {
                                         return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + col + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24'/><line x1='1' y1='1' x2='23' y2='23'/></svg>";
                                     }
@@ -865,14 +865,14 @@ ColumnLayout {
 
                         background: Rectangle {
                             color: streamKeyRevealBtn.pressed
-                                ? "#cc121214"
+                                ? Theme.bgPressed
                                 : (rootPanel.revealStreamKey
-                                    ? (streamKeyRevealBtn.hovered ? "#1b3d42" : "#122b2e")
-                                    : (streamKeyRevealBtn.hovered ? "#2a3540" : "#151d24"))
+                                    ? (streamKeyRevealBtn.hovered ? "#1b3d42" : Theme.bgSelected)
+                                    : (streamKeyRevealBtn.hovered ? Theme.border : Theme.bgSurfaceAlt))
                             radius: 6
                             border.color: rootPanel.revealStreamKey
-                                ? "#00f5d4"
-                                : (streamKeyRevealBtn.hovered ? "#ff7a00" : "#2a3540")
+                                ? Theme.accent
+                                : (streamKeyRevealBtn.hovered ? Theme.primary : Theme.border)
                             border.width: 1
                         }
 
@@ -891,7 +891,7 @@ ColumnLayout {
                     implicitHeight: streamKeyWarnRow.implicitHeight + 12
                     radius: 6
                     color: streamKeyField.text.length > 0 ? "#281e12" : "#1c1813"
-                    border.color: streamKeyField.text.length > 0 ? "#ff7a00" : "#5c4520"
+                    border.color: streamKeyField.text.length > 0 ? Theme.primary : "#5c4520"
                     border.width: 1
 
                     RowLayout {
@@ -910,7 +910,7 @@ ColumnLayout {
                             fillMode: Image.PreserveAspectFit
                             sourceSize: Qt.size(28, 28)
                             source: {
-                                var col = streamKeyField.text.length > 0 ? "%23ff9e2c" : "%23f59e42";
+                                var col = streamKeyField.text.length > 0 ? Theme.svg(Theme.primaryHighlight) : Theme.svg(Theme.iconPrimary);
                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + col + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'/><line x1='12' y1='9' x2='12' y2='13'/><line x1='12' y1='17' x2='12.01' y2='17'/></svg>";
                             }
                         }
@@ -936,7 +936,7 @@ ColumnLayout {
 
                     Text {
                         text: "RTSP Transport"
-                        color: "#8898a6"
+                        color: Theme.textMuted
                         font.pixelSize: 10
                     }
 
@@ -947,8 +947,8 @@ ColumnLayout {
                         
                         background: Rectangle {
                             implicitHeight: 32
-                            color: "#0f151b"
-                            border.color: rtspTransportField.activeFocus ? "#ff7a00" : "#2a3540"
+                            color: Theme.bgWindow
+                            border.color: rtspTransportField.activeFocus ? Theme.primary : Theme.border
                             border.width: 1
                             radius: 6
                         }
@@ -970,7 +970,7 @@ ColumnLayout {
                             sourceSize.width: 12
                             sourceSize.height: 14
                             source: {
-                                var c = (rtspTransportField.hovered || rtspTransportField.popup.visible) ? "%23ff7a00" : "%23b8c7d4";
+                                var c = (rtspTransportField.hovered || rtspTransportField.popup.visible) ? Theme.svg(Theme.iconPrimary) : Theme.svg(Theme.iconDefault);
                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='7 9 12 4 17 9'/><polyline points='7 15 12 20 17 15'/></svg>";
                             }
                         }
@@ -980,14 +980,14 @@ ColumnLayout {
                             height: 32
                             contentItem: Text {
                                 text: modelData
-                                color: hovered ? "#ff7a00" : "white"
+                                color: hovered ? Theme.primary : "white"
                                 font.pixelSize: 11
                                 verticalAlignment: Text.AlignVCenter
                                 leftPadding: 10
                             }
                             background: Rectangle {
-                                color: hovered ? "#2a3540" : "transparent"
-                                border.color: hovered ? "#ff7a00" : "transparent"
+                                color: hovered ? Theme.border : "transparent"
+                                border.color: hovered ? Theme.primary : "transparent"
                                 border.width: 1
                                 radius: 4
                             }
@@ -1007,8 +1007,8 @@ ColumnLayout {
                             }
 
                             background: Rectangle {
-                                color: "#0f151b"
-                                border.color: "#ff7a00"
+                                color: Theme.bgWindow
+                                border.color: Theme.primary
                                 border.width: 1
                                 radius: 6
                             }
@@ -1040,7 +1040,7 @@ ColumnLayout {
                 contentItem: RowLayout {
                     spacing: 6
                     Image {
-                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='3' stroke-linecap='round'><path d='M12 2a10 10 0 1 0 10 10'></path></svg>"
+                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconAccent) + "' stroke-width='3' stroke-linecap='round'><path d='M12 2a10 10 0 1 0 10 10'></path></svg>"
                         Layout.preferredWidth: 14
                         Layout.preferredHeight: 14
                         visible: rootPanel.isTestingPorts
@@ -1058,7 +1058,7 @@ ColumnLayout {
                         text: testPortsBtn.text
                         font.bold: true
                         font.pixelSize: 11
-                        color: testPortsBtn.hovered ? "#00f5d4" : "#d0dce5"
+                        color: testPortsBtn.hovered ? Theme.accent : "#d0dce5"
                         Layout.fillWidth: true
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
@@ -1068,7 +1068,7 @@ ColumnLayout {
                 background: Rectangle {
                     implicitHeight: 30
                     color: testPortsBtn.pressed ? "#0c141b" : (testPortsBtn.hovered ? "#22303c" : "#15202b")
-                    border.color: testPortsBtn.hovered ? "#00f5d4" : "#2a3540"
+                    border.color: testPortsBtn.hovered ? Theme.accent : Theme.border
                     border.width: 1
                     radius: 6
                 }
@@ -1076,7 +1076,7 @@ ColumnLayout {
                 onClicked: {
                     var ip = ipField.text.trim();
                     if (ip === "") {
-                        rootPanel.statusColor = "#ff3333";
+                        rootPanel.statusColor = Theme.dangerBright;
                         rootPanel.statusMessage = qsTr("LNG_00573");
                         return;
                     }
@@ -1098,9 +1098,9 @@ ColumnLayout {
                 visible: rootPanel.hasPortTestResult
                 Layout.fillWidth: true
                 implicitHeight: portTestResultCol.implicitHeight + 14
-                color: "#0f151b"
+                color: Theme.bgWindow
                 radius: 6
-                border.color: (!rootPanel.testedRtspOpen || !rootPanel.testedSdkOpen) ? "#ff4d4d" : "#2a3540"
+                border.color: (!rootPanel.testedRtspOpen || !rootPanel.testedSdkOpen) ? Theme.dangerHover : Theme.border
                 border.width: 1
 
                 ColumnLayout {
@@ -1116,7 +1116,7 @@ ColumnLayout {
                             width: 8
                             height: 8
                             radius: 4
-                            color: rootPanel.testedSdkOpen ? "#00ff66" : "#ff4d4d"
+                            color: rootPanel.testedSdkOpen ? Theme.okBright : Theme.dangerHover
                         }
                         Text {
                             Layout.fillWidth: true
@@ -1134,7 +1134,7 @@ ColumnLayout {
                             width: 8
                             height: 8
                             radius: 4
-                            color: rootPanel.testedRtspOpen ? "#00ff66" : "#ff4d4d"
+                            color: rootPanel.testedRtspOpen ? Theme.okBright : Theme.dangerHover
                         }
                         Text {
                             Layout.fillWidth: true
@@ -1153,7 +1153,7 @@ ColumnLayout {
                             width: 8
                             height: 8
                             radius: 4
-                            color: rootPanel.testedHttpOpen ? "#00ff66" : (rootPanel.testedSdkOpen ? "#ffaa00" : "#ff4d4d")
+                            color: rootPanel.testedHttpOpen ? Theme.okBright : (rootPanel.testedSdkOpen ? Theme.sliderHandleHover : Theme.dangerHover)
                         }
                         Text {
                             Layout.fillWidth: true
@@ -1216,13 +1216,13 @@ ColumnLayout {
                     }
 
                     background: Rectangle {
-                        color: addBtn.pressed ? "#d66600" : (addBtn.hovered ? "#ff8c00" : "#ff7a00")
+                        color: addBtn.pressed ? Theme.primaryPressed : (addBtn.hovered ? Theme.primaryHover : Theme.primary)
                         radius: 6
                     }
 
                     onClicked: {
                         if (ipField.text === "" || passField.text === "") {
-                            rootPanel.statusColor = "#ff3333";
+                            rootPanel.statusColor = Theme.dangerBright;
                             rootPanel.statusMessage = qsTr("LNG_00089");
                             return;
                         }
@@ -1233,7 +1233,7 @@ ColumnLayout {
                         var user = userField.text.trim();
                         var pass = passField.text;
 
-                        rootPanel.statusColor = "#00f5d4"; // Cyan glowing text for loading
+                        rootPanel.statusColor = Theme.accent; // Cyan glowing text for loading
                         rootPanel.statusMessage = qsTr("LNG_00088");
                         rootPanel.isDiscovering = true;
 
@@ -1253,13 +1253,13 @@ ColumnLayout {
                         id: saveChangesText
                         text: saveChangesBtn.text
                         font.bold: true
-                        color: "#0f151b"
+                        color: Theme.bgWindow
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                     }
 
                     background: Rectangle {
-                        color: saveChangesBtn.pressed ? "#00c4a7" : (saveChangesBtn.hovered ? "#2effe1" : "#00f5d4")
+                        color: saveChangesBtn.pressed ? "#00c4a7" : (saveChangesBtn.hovered ? "#2effe1" : Theme.accent)
                         radius: 6
                     }
 
@@ -1337,8 +1337,8 @@ ColumnLayout {
             width: recordersDragWrapper.width
             height: recorderDragState.draggedHeight
             radius: 8
-            color: "#1c242c"
-            border.color: "#00f5d4"
+            color: Theme.bgSurface
+            border.color: Theme.accent
             border.width: 1.5
             opacity: 0.94
 
@@ -1356,7 +1356,7 @@ ColumnLayout {
                         height: 14
                         sourceSize.width: 14
                         sourceSize.height: 14
-                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300f5d4'>" +
+                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + Theme.svg(Theme.iconAccent) + "'>" +
                                "<circle cx='9' cy='5' r='1.8'/><circle cx='15' cy='5' r='1.8'/>" +
                                "<circle cx='9' cy='12' r='1.8'/><circle cx='15' cy='12' r='1.8'/>" +
                                "<circle cx='9' cy='19' r='1.8'/><circle cx='15' cy='19' r='1.8'/>" +
@@ -1383,7 +1383,7 @@ ColumnLayout {
 
                         Text {
                             text: qsTr("LNG_00086").arg(recorderDragState.previewCamCountLabel)
-                            color: "#8898a6"
+                            color: Theme.textMuted
                             font.pixelSize: 10
                         }
                     }
@@ -1446,9 +1446,9 @@ ColumnLayout {
                     implicitHeight: Math.max(58, cardRow.implicitHeight + 16)
                     Layout.preferredHeight: implicitHeight
                     height: implicitHeight
-                    color: isBeingDragged ? "#101820" : (isDropTarget ? "#172530" : "#1c242c")
+                    color: isBeingDragged ? "#101820" : (isDropTarget ? "#172530" : Theme.bgSurface)
                     radius: 8
-                    border.color: isBeingDragged ? "#00f5d4" : (isDropTarget ? "#00f5d4" : "#2a3540")
+                    border.color: isBeingDragged ? Theme.accent : (isDropTarget ? Theme.accent : Theme.border)
                     border.width: isBeingDragged ? 1.5 : 1
                     opacity: isBeingDragged ? 0.35 : 1.0
                     z: isBeingDragged ? 1 : 2
@@ -1467,7 +1467,7 @@ ColumnLayout {
                         anchors.bottom: card.dropBelow ? parent.bottom : undefined
                         height: 3
                         radius: 1.5
-                        color: "#00f5d4"
+                        color: Theme.accent
                         visible: card.isDropTarget
                         z: 5
                     }
@@ -1499,7 +1499,7 @@ ColumnLayout {
                                 sourceSize.width: 14
                                 sourceSize.height: 14
                                 source: {
-                                    var c = (grpDragMouse.containsMouse || card.isBeingDragged) ? "%2300f5d4" : "%236b7c8a";
+                                    var c = (grpDragMouse.containsMouse || card.isBeingDragged) ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.textDisabled);
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + c + "'>" +
                                            "<circle cx='9' cy='5' r='1.8'/><circle cx='15' cy='5' r='1.8'/>" +
                                            "<circle cx='9' cy='12' r='1.8'/><circle cx='15' cy='12' r='1.8'/>" +
@@ -1573,7 +1573,7 @@ ColumnLayout {
 
                                 Text {
                                     text: qsTr("LNG_00086").arg(rootPanel.formatCameraCountLabel(modelData.cameras))
-                                    color: "#8898a6"
+                                    color: Theme.textMuted
                                     font.pixelSize: 10
                                 }
                             }
@@ -1604,7 +1604,7 @@ ColumnLayout {
                                             radius: 3.5
                                             antialiasing: true
                                             anchors.verticalCenter: parent.verticalCenter
-                                            color: sdkStatusBadge.loggedIn ? "#00ff66" : "#ff4d5e"
+                                            color: sdkStatusBadge.loggedIn ? Theme.okBright : "#ff4d5e"
                                         }
 
                                         Text {
@@ -1635,15 +1635,15 @@ ColumnLayout {
                                     implicitWidth: wanBadgeText.implicitWidth + 14
                                     height: 22
                                     radius: 6
-                                    color: "#122b2e"
-                                    border.color: "#00f5d4"
+                                    color: Theme.bgSelected
+                                    border.color: Theme.accent
                                     border.width: 1
 
                                     Text {
                                         id: wanBadgeText
                                         anchors.centerIn: parent
                                         text: "WAN"
-                                        color: "#00f5d4"
+                                        color: Theme.accent
                                         font.pixelSize: 10
                                         font.bold: true
                                     }
@@ -1656,7 +1656,7 @@ ColumnLayout {
                                     implicitWidth: streamKeyCardBetaRow.implicitWidth + 14
                                     height: 22
                                     radius: 6
-                                    color: streamKeyCardBetaHover.containsMouse ? "#3d2614" : "#2b1c0e"
+                                    color: streamKeyCardBetaHover.containsMouse ? "#3d2614" : Theme.primaryTint
                                     border.color: "#ff9e2c"
                                     border.width: 1
 
@@ -1671,7 +1671,7 @@ ColumnLayout {
                                             anchors.verticalCenter: parent.verticalCenter
                                             fillMode: Image.PreserveAspectFit
                                             sourceSize: Qt.size(22, 22)
-                                            source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb74d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='11' width='18' height='11' rx='2' ry='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>"
+                                            source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.primaryHighlight) + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='11' width='18' height='11' rx='2' ry='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>"
                                         }
 
                                         Text {
@@ -1705,7 +1705,7 @@ ColumnLayout {
                                     height: 22
                                     radius: 6
                                     color: "#132733"
-                                    border.color: "#00c8ff"
+                                    border.color: Theme.infoBright
                                     border.width: 1
 
                                     Row {
@@ -1740,8 +1740,8 @@ ColumnLayout {
                             implicitHeight: 30
                             height: 30
                             radius: 6
-                            color: "#0f151b"
-                            border.color: "#2a3540"
+                            color: Theme.bgWindow
+                            border.color: Theme.border
                             border.width: 1
                             enabled: recorderDragState.sourceIdx === -1
 
@@ -1767,7 +1767,7 @@ ColumnLayout {
                                             fillMode: Image.PreserveAspectFit
                                             sourceSize: Qt.size(32, 32)
                                             source: {
-                                                var colorStr = webBtn.hovered ? "%237ccaff" : "%2356b4f5";
+                                                var colorStr = webBtn.hovered ? Theme.svg(Theme.infoHover) : Theme.svg(Theme.iconInfo);
                                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'></path><polyline points='15 3 21 3 21 9'></polyline><line x1='10' y1='14' x2='21' y2='3'></line></svg>";
                                             }
                                         }
@@ -1799,7 +1799,7 @@ ColumnLayout {
                                     width: 1
                                     height: 16
                                     anchors.verticalCenter: parent.verticalCenter
-                                    color: "#408898a6"
+                                    color: Theme.rgba(Theme.textMuted, 0.25)
                                 }
 
                                 Item {
@@ -1835,11 +1835,11 @@ ColumnLayout {
                                                 sourceSize: Qt.size(32, 32)
                                                 source: {
                                                     if (layoutBtn.layoutExists) {
-                                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232dd4bf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='7' rx='1'></rect><rect x='14' y='3' width='7' height='7' rx='1'></rect><rect x='3' y='14' width='7' height='7' rx='1'></rect><rect x='14' y='14' width='7' height='7' rx='1'></rect></svg>";
+                                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconAccent) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='7' rx='1'></rect><rect x='14' y='3' width='7' height='7' rx='1'></rect><rect x='3' y='14' width='7' height='7' rx='1'></rect><rect x='14' y='14' width='7' height='7' rx='1'></rect></svg>";
                                                     }
                                                     var restoreColor = layoutBtn.canRestore
-                                                        ? (layoutBtn.hovered ? "%23ff9e2c" : "%23e0a84c")
-                                                        : "%238898a6";
+                                                        ? (layoutBtn.hovered ? Theme.svg(Theme.primaryHighlight) : Theme.svg(Theme.iconWarn))
+                                                        : Theme.svg(Theme.iconMuted);
                                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + restoreColor + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='7' rx='1'></rect><rect x='14' y='3' width='7' height='7' rx='1'></rect><rect x='3' y='14' width='7' height='7' rx='1'></rect><line x1='17.5' y1='14' x2='17.5' y2='21'></line><line x1='14' y1='17.5' x2='21' y2='17.5'></line></svg>";
                                                 }
                                             }
@@ -1899,7 +1899,7 @@ ColumnLayout {
                                     width: 1
                                     height: 16
                                     anchors.verticalCenter: parent.verticalCenter
-                                    color: "#408898a6"
+                                    color: Theme.rgba(Theme.textMuted, 0.25)
                                 }
 
                                 Button {
@@ -1918,7 +1918,7 @@ ColumnLayout {
                                             fillMode: Image.PreserveAspectFit
                                             sourceSize: Qt.size(32, 32)
                                             source: {
-                                                var colorStr = listBtn.hovered ? "%23c4b5fd" : "%23a78bfa";
+                                                var colorStr = listBtn.hovered ? Theme.svg(Theme.purpleHover) : Theme.svg(Theme.purple);
                                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2' ry='2'></rect><line x1='8' y1='21' x2='16' y2='21'></line><line x1='12' y1='17' x2='12' y2='21'></line></svg>";
                                             }
                                         }
@@ -1948,7 +1948,7 @@ ColumnLayout {
                                     width: 1
                                     height: 16
                                     anchors.verticalCenter: parent.verticalCenter
-                                    color: "#408898a6"
+                                    color: Theme.rgba(Theme.textMuted, 0.25)
                                 }
 
                                 Button {
@@ -1970,10 +1970,10 @@ ColumnLayout {
                                             sourceSize: Qt.size(32, 32)
                                             source: {
                                                 var colorStr = ptzToggleBtn.ptzDisabled
-                                                    ? "%23f87171"
-                                                    : (ptzToggleBtn.hovered ? "%236ee7b7" : "%2334d399");
+                                                    ? Theme.svg(Theme.danger)
+                                                    : (ptzToggleBtn.hovered ? Theme.svg(Theme.okHover) : Theme.svg(Theme.ok));
                                                 var slash = ptzToggleBtn.ptzDisabled
-                                                    ? "<line x1='3' y1='3' x2='21' y2='21' stroke='%23ff4d4d' stroke-width='2.5'></line>"
+                                                    ? "<line x1='3' y1='3' x2='21' y2='21' stroke=Theme.svg(Theme.iconDanger) stroke-width='2.5'></line>"
                                                     : "";
                                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
                                                        "<polyline points='5 9 2 12 5 15'></polyline><polyline points='9 5 12 2 15 5'></polyline>" +
@@ -2004,7 +2004,7 @@ ColumnLayout {
                                             anchors.bottomMargin: 1
                                             height: 2
                                             radius: 1
-                                            color: "#ef4444"
+                                            color: Theme.danger
                                         }
                                     }
 
@@ -2022,7 +2022,7 @@ ColumnLayout {
                                     width: 1
                                     height: 16
                                     anchors.verticalCenter: parent.verticalCenter
-                                    color: "#408898a6"
+                                    color: Theme.rgba(Theme.textMuted, 0.25)
                                 }
 
                                 Button {
@@ -2042,7 +2042,7 @@ ColumnLayout {
                                             fillMode: Image.PreserveAspectFit
                                             sourceSize: Qt.size(32, 32)
                                             source: {
-                                                var colorStr = (editBtn.hovered || editBtn.isEditingThis) ? "%23ff9f2e" : "%23f59e42";
+                                                var colorStr = (editBtn.hovered || editBtn.isEditingThis) ? Theme.svg(Theme.primaryHighlight) : Theme.svg(Theme.iconPrimary);
                                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='16 3 21 8 8 21 3 21 3 16 16 3'></polygon></svg>";
                                             }
                                         }
@@ -2068,7 +2068,7 @@ ColumnLayout {
                                             anchors.bottomMargin: 1
                                             height: 2
                                             radius: 1
-                                            color: "#ff7a00"
+                                            color: Theme.primary
                                         }
                                     }
 
@@ -2108,7 +2108,7 @@ ColumnLayout {
                                     width: 1
                                     height: 16
                                     anchors.verticalCenter: parent.verticalCenter
-                                    color: "#408898a6"
+                                    color: Theme.rgba(Theme.textMuted, 0.25)
                                 }
 
                                 Button {
@@ -2127,7 +2127,7 @@ ColumnLayout {
                                             fillMode: Image.PreserveAspectFit
                                             sourceSize: Qt.size(32, 32)
                                             source: {
-                                                var colorStr = delBtn.hovered ? "%23ff4d4d" : "%23e05c5c";
+                                                var colorStr = delBtn.hovered ? Theme.svg(Theme.iconDanger) : Theme.svg(Theme.iconDanger);
                                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='3 6 5 6 21 6'></polyline><path d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'></path><line x1='10' y1='11' x2='10' y2='17'></line><line x1='14' y1='11' x2='14' y2='17'></line></svg>";
                                             }
                                         }

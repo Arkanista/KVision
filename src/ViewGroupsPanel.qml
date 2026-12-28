@@ -39,20 +39,20 @@ ColumnLayout {
     }
 
     function groupNetworkIconSvg(colorHex) {
-        var c = colorHex || "%23ffbe80";
+        var c = colorHex || Theme.svg(Theme.primaryTextSoft);
         return "data:image/svg+xml;utf8," +
                "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'>" +
                "<rect x='5.5' y='2' width='13' height='6.5' rx='1.5' stroke='" + c + "' stroke-width='2'/>" +
-               "<circle cx='8.5' cy='5.25' r='1.1' fill='%23ff7a00'/>" +
+               "<circle cx='8.5' cy='5.25' r='1.1' fill=Theme.svg(Theme.iconPrimary)/>" +
                "<line x1='11.5' y1='5.25' x2='15.5' y2='5.25' stroke='" + c + "' stroke-width='1.6' stroke-linecap='round'/>" +
                "<line x1='12' y1='8.5' x2='12' y2='12' stroke='" + c + "' stroke-width='1.8'/>" +
                "<line x1='6' y1='12' x2='18' y2='12' stroke='" + c + "' stroke-width='1.8' stroke-linecap='round'/>" +
                "<line x1='6' y1='12' x2='6' y2='15' stroke='" + c + "' stroke-width='1.8'/>" +
                "<line x1='18' y1='12' x2='18' y2='15' stroke='" + c + "' stroke-width='1.8'/>" +
                "<rect x='1.5' y='15' width='9' height='6.5' rx='1.5' stroke='" + c + "' stroke-width='2'/>" +
-               "<circle cx='4.5' cy='18.25' r='1.1' fill='%23ff7a00'/>" +
+               "<circle cx='4.5' cy='18.25' r='1.1' fill=Theme.svg(Theme.iconPrimary)/>" +
                "<rect x='13.5' y='15' width='9' height='6.5' rx='1.5' stroke='" + c + "' stroke-width='2'/>" +
-               "<circle cx='16.5' cy='18.25' r='1.1' fill='%23ff7a00'/>" +
+               "<circle cx='16.5' cy='18.25' r='1.1' fill=Theme.svg(Theme.iconPrimary)/>" +
                "</svg>";
     }
 
@@ -647,8 +647,8 @@ ColumnLayout {
         Layout.fillWidth: true
         padding: 12
         background: Rectangle {
-            color: "#141a21"
-            border.color: "#2a3540"
+            color: Theme.bgPanel
+            border.color: Theme.border
             border.width: 1
             radius: 8
         }
@@ -663,7 +663,7 @@ ColumnLayout {
 
                 Text {
                     text: qsTr("LNG_00982")
-                    color: "#00f5d4"
+                    color: Theme.accent
                     font.bold: true
                     font.pixelSize: 13
                     Layout.fillWidth: true
@@ -679,7 +679,7 @@ ColumnLayout {
 
                     contentItem: Text {
                         text: addSeparatorBtn.text
-                        color: addSeparatorBtn.hovered ? "#00f5d4" : "#cfd8dc"
+                        color: addSeparatorBtn.hovered ? Theme.accent : Theme.textSecondary
                         font.pixelSize: 11
                         font.bold: true
                         horizontalAlignment: Text.AlignHCenter
@@ -687,8 +687,8 @@ ColumnLayout {
                     }
                     background: Rectangle {
                         radius: 5
-                        color: addSeparatorBtn.hovered ? "#1d2c36" : "#1c242c"
-                        border.color: addSeparatorBtn.hovered ? "#00f5d4" : "#2a3540"
+                        color: addSeparatorBtn.hovered ? "#1d2c36" : Theme.bgSurface
+                        border.color: addSeparatorBtn.hovered ? Theme.accent : Theme.border
                         border.width: 1
                     }
                 }
@@ -732,7 +732,7 @@ ColumnLayout {
                     width: Math.min(200, topDragTxt.implicitWidth + 24)
                     radius: 6
                     color: "#1c2e38"
-                    border.color: "#00f5d4"
+                    border.color: Theme.accent
                     border.width: 1
                     opacity: 0.94
 
@@ -740,7 +740,7 @@ ColumnLayout {
                         id: topDragTxt
                         anchors.centerIn: parent
                         text: topDragState.label
-                        color: "#00f5d4"
+                        color: Theme.accent
                         font.pixelSize: 11
                         font.bold: true
                         elide: Text.ElideRight
@@ -768,14 +768,14 @@ ColumnLayout {
                             readonly property bool isSelected: isGroup && rootPanel.selectedViewKey === ("group:" + modelData.key)
                             readonly property bool isDragged: topDragState.sourceIdx === itemIdx
                             readonly property bool isDropTarget: topDragState.targetIdx === itemIdx && topDragState.sourceIdx !== itemIdx && topDragState.sourceIdx !== -1
-                            readonly property string badgeHex: modelData.badgeColor ? String(modelData.badgeColor) : "#00f5d4"
+                            readonly property string badgeHex: modelData.badgeColor ? String(modelData.badgeColor) : Theme.accent
 
                             height: 28
                             implicitWidth: isSep ? (sepRow.implicitWidth + 10) : (chipRow.implicitWidth + 16)
                             radius: isSep ? 4 : 6
                             opacity: isDragged ? 0.35 : 1.0
                             color: isSep ? "#18222c" : (isGroup ? (isSelected ? "#2e2214" : "#1f1d1b") : "#15202b")
-                            border.color: isDropTarget ? "#ffffff" : (isSep ? "#3a4d5c" : (isGroup ? (isSelected ? "#ff7a00" : "#6c4c2a") : badgeHex))
+                            border.color: isDropTarget ? Theme.textPrimary : (isSep ? "#3a4d5c" : (isGroup ? (isSelected ? Theme.primary : "#6c4c2a") : badgeHex))
                             border.width: isSelected || isDropTarget ? 1.5 : 1
 
                             // Click or drag to reorder
@@ -873,7 +873,7 @@ ColumnLayout {
                                     anchors.verticalCenter: parent.verticalCenter
                                     contentItem: Text {
                                         text: "✕"
-                                        color: delSepBtn.hovered ? "#ff4d4d" : "#8898a6"
+                                        color: delSepBtn.hovered ? Theme.dangerHover : Theme.textMuted
                                         font.pixelSize: 9
                                         font.bold: true
                                         horizontalAlignment: Text.AlignHCenter
@@ -897,7 +897,7 @@ ColumnLayout {
                                     sourceSize.width: 16
                                     sourceSize.height: 16
                                     anchors.verticalCenter: parent.verticalCenter
-                                    source: rootPanel.groupNetworkIconSvg("%23ffbe80")
+                                    source: rootPanel.groupNetworkIconSvg(Theme.svg(Theme.primaryTextSoft))
                                 }
                                 Rectangle {
                                     visible: !previewChip.isGroup
@@ -909,7 +909,7 @@ ColumnLayout {
                                 }
                                 Text {
                                     text: modelData.label
-                                    color: previewChip.isGroup ? "#ffbe80" : "#e2e8f0"
+                                    color: previewChip.isGroup ? Theme.primaryTextSoft : Theme.textSecondary
                                     font.pixelSize: 11
                                     font.bold: true
                                     anchors.verticalCenter: parent.verticalCenter
@@ -925,7 +925,7 @@ ColumnLayout {
                                         id: grpCntTxt
                                         anchors.centerIn: parent
                                         text: String(modelData.memberCount)
-                                        color: "#ffbe80"
+                                        color: Theme.primaryTextSoft
                                         font.pixelSize: 9
                                         font.bold: true
                                     }
@@ -938,7 +938,7 @@ ColumnLayout {
 
             Text {
                 text: qsTr("LNG_00601")
-                color: "#8898a6"
+                color: Theme.textMuted
                 font.pixelSize: 10
                 wrapMode: Text.WordWrap
                 Layout.fillWidth: true
@@ -959,8 +959,8 @@ ColumnLayout {
             Layout.alignment: Qt.AlignTop
             padding: 10
             background: Rectangle {
-                color: "#141a21"
-                border.color: "#2a3540"
+                color: Theme.bgPanel
+                border.color: Theme.border
                 border.width: 1
                 radius: 8
             }
@@ -983,9 +983,9 @@ ColumnLayout {
                         color: "white"
                         font.pixelSize: 11
                         background: Rectangle {
-                            color: "#0f151b"
+                            color: Theme.bgWindow
                             radius: 5
-                            border.color: newGroupField.activeFocus ? "#00f5d4" : "#2a3540"
+                            border.color: newGroupField.activeFocus ? Theme.accent : Theme.border
                         }
                         onAccepted: rootPanel.createGroup(newGroupField.text)
                     }
@@ -1000,14 +1000,14 @@ ColumnLayout {
                             text: "+"
                             font.bold: true
                             font.pixelSize: 15
-                            color: createGroupBtn.enabled ? "#0f151b" : "#6c7f90"
+                            color: createGroupBtn.enabled ? Theme.bgWindow : "#6c7f90"
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
                         }
                         background: Rectangle {
                             radius: 5
-                            color: createGroupBtn.enabled ? (createGroupBtn.hovered ? "#2effe1" : "#00f5d4") : "#1c242c"
-                            border.color: createGroupBtn.enabled ? "#00f5d4" : "#2a3540"
+                            color: createGroupBtn.enabled ? (createGroupBtn.hovered ? "#2effe1" : Theme.accent) : Theme.bgSurface
+                            border.color: createGroupBtn.enabled ? Theme.accent : Theme.border
                         }
                         onClicked: rootPanel.createGroup(newGroupField.text)
                         ToolTip.delay: Compact.toolTipDelay
@@ -1031,15 +1031,15 @@ ColumnLayout {
                     onClicked: rootPanel.selectKey("__ALL__")
                     background: Rectangle {
                         radius: 6
-                        color: rootPanel.selectedViewKey === "__ALL__" ? "#122b2e" : (allNavBtn.hovered ? "#1d2731" : "transparent")
-                        border.color: rootPanel.selectedViewKey === "__ALL__" ? "#00f5d4" : "transparent"
+                        color: rootPanel.selectedViewKey === "__ALL__" ? Theme.bgSelected : (allNavBtn.hovered ? "#1d2731" : "transparent")
+                        border.color: rootPanel.selectedViewKey === "__ALL__" ? Theme.accent : "transparent"
                         border.width: 1
                     }
                     contentItem: RowLayout {
                         spacing: 6
                         Text {
                             text: qsTr("LNG_00983")
-                            color: rootPanel.selectedViewKey === "__ALL__" ? "#00f5d4" : "#e2e8f0"
+                            color: rootPanel.selectedViewKey === "__ALL__" ? Theme.accent : Theme.textSecondary
                             font.pixelSize: 11
                             font.bold: true
                             elide: Text.ElideRight
@@ -1047,7 +1047,7 @@ ColumnLayout {
                         }
                         Text {
                             text: String(rootPanel.visibleLayoutIndices.length)
-                            color: "#8898a6"
+                            color: Theme.textMuted
                             font.pixelSize: 10
                             font.bold: true
                         }
@@ -1065,8 +1065,8 @@ ColumnLayout {
                         onClicked: rootPanel.selectKey("group:" + modelData.key)
                         background: Rectangle {
                             radius: 6
-                            color: grpNavBtn.isActive ? "#2a1e12" : (grpNavBtn.hovered ? "#1d2731" : "transparent")
-                            border.color: grpNavBtn.isActive ? "#ff7a00" : "transparent"
+                            color: grpNavBtn.isActive ? Theme.primaryTint : (grpNavBtn.hovered ? "#1d2731" : "transparent")
+                            border.color: grpNavBtn.isActive ? Theme.primary : "transparent"
                             border.width: 1
                         }
                         contentItem: RowLayout {
@@ -1076,11 +1076,11 @@ ColumnLayout {
                                 height: 13
                                 sourceSize.width: 16
                                 sourceSize.height: 16
-                                source: rootPanel.groupNetworkIconSvg(grpNavBtn.isActive ? "%23ffbe80" : "%238898a6")
+                                source: rootPanel.groupNetworkIconSvg(grpNavBtn.isActive ? Theme.svg(Theme.primaryTextSoft) : Theme.svg(Theme.iconMuted))
                             }
                             Text {
                                 text: modelData.name
-                                color: grpNavBtn.isActive ? "#ffbe80" : "#e2e8f0"
+                                color: grpNavBtn.isActive ? Theme.primaryTextSoft : Theme.textSecondary
                                 font.pixelSize: 11
                                 font.bold: grpNavBtn.isActive
                                 elide: Text.ElideRight
@@ -1088,7 +1088,7 @@ ColumnLayout {
                             }
                             Text {
                                 text: String(modelData.memberCount)
-                                color: grpNavBtn.isActive ? "#ffbe80" : "#8898a6"
+                                color: grpNavBtn.isActive ? Theme.primaryTextSoft : Theme.textMuted
                                 font.pixelSize: 10
                                 font.bold: true
                             }
@@ -1105,7 +1105,7 @@ ColumnLayout {
                     onClicked: rootPanel.selectKey("__HIDDEN__")
                     background: Rectangle {
                         radius: 6
-                        color: rootPanel.selectedViewKey === "__HIDDEN__" ? "#1c242c" : (hidNavBtn.hovered ? "#1d2731" : "transparent")
+                        color: rootPanel.selectedViewKey === "__HIDDEN__" ? Theme.bgSurface : (hidNavBtn.hovered ? "#1d2731" : "transparent")
                         border.color: rootPanel.selectedViewKey === "__HIDDEN__" ? "#4f738e" : "transparent"
                         border.width: 1
                     }
@@ -1113,7 +1113,7 @@ ColumnLayout {
                         spacing: 6
                         Text {
                             text: qsTr("LNG_00639")
-                            color: rootPanel.selectedViewKey === "__HIDDEN__" ? "#ffffff" : "#8898a6"
+                            color: rootPanel.selectedViewKey === "__HIDDEN__" ? Theme.textPrimary : Theme.textMuted
                             font.pixelSize: 11
                             font.bold: rootPanel.selectedViewKey === "__HIDDEN__"
                             elide: Text.ElideRight
@@ -1121,7 +1121,7 @@ ColumnLayout {
                         }
                         Text {
                             text: String(rootPanel.hiddenLayoutIndices.length)
-                            color: "#8898a6"
+                            color: Theme.textMuted
                             font.pixelSize: 10
                             font.bold: true
                         }
@@ -1136,8 +1136,8 @@ ColumnLayout {
             Layout.alignment: Qt.AlignTop
             padding: 12
             background: Rectangle {
-                color: "#141a21"
-                border.color: "#2a3540"
+                color: Theme.bgPanel
+                border.color: Theme.border
                 border.width: 1
                 radius: 8
             }
@@ -1161,7 +1161,7 @@ ColumnLayout {
                             height: 16
                             sourceSize.width: 18
                             sourceSize.height: 18
-                            source: rootPanel.groupNetworkIconSvg("%23ffbe80")
+                            source: rootPanel.groupNetworkIconSvg(Theme.svg(Theme.primaryTextSoft))
                         }
 
                         TextField {
@@ -1183,9 +1183,9 @@ ColumnLayout {
                                 }
                             }
                             background: Rectangle {
-                                color: "#0f151b"
+                                color: Theme.bgWindow
                                 radius: 5
-                                border.color: renameGroupField.activeFocus ? "#ff7a00" : "#2a3540"
+                                border.color: renameGroupField.activeFocus ? Theme.primary : Theme.border
                             }
                         }
 
@@ -1197,15 +1197,15 @@ ColumnLayout {
                             implicitHeight: 30
                             contentItem: Text {
                                 text: "✓"
-                                color: saveRenameBtn.enabled ? "#0f151b" : "#6c7f90"
+                                color: saveRenameBtn.enabled ? Theme.bgWindow : "#6c7f90"
                                 font.bold: true
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
                             }
                             background: Rectangle {
                                 radius: 5
-                                color: saveRenameBtn.enabled ? "#00f5d4" : "#1c242c"
-                                border.color: saveRenameBtn.enabled ? "#00f5d4" : "#2a3540"
+                                color: saveRenameBtn.enabled ? Theme.accent : Theme.bgSurface
+                                border.color: saveRenameBtn.enabled ? Theme.accent : Theme.border
                             }
                             onClicked: rootPanel.renameGroup(rootPanel.activeGroupName, renameGroupField.text)
                         }
@@ -1218,12 +1218,12 @@ ColumnLayout {
                                 anchors.centerIn: parent
                                 width: 14
                                 height: 14
-                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + (delGroupBtn.hovered ? "%23ff4d4d" : "%238898a6") + "' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'><polyline points='3 6 5 6 21 6'></polyline><path d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'></path></svg>"
+                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(delGroupBtn.hovered ? Theme.iconDanger : Theme.iconMuted) + "' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'><polyline points='3 6 5 6 21 6'></polyline><path d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'></path></svg>"
                             }
                             background: Rectangle {
                                 radius: 5
                                 color: delGroupBtn.hovered ? "#2a181c" : "transparent"
-                                border.color: delGroupBtn.hovered ? "#ff4d4d" : "#2a3540"
+                                border.color: delGroupBtn.hovered ? Theme.dangerHover : Theme.border
                             }
                             onClicked: {
                                 deleteGroupConfirmDialog.targetGroupName = rootPanel.activeGroupName;
@@ -1239,7 +1239,7 @@ ColumnLayout {
                     CheckBox {
                         text: qsTr("LNG_00623")
                         checked: rootPanel.isGroupSelected ? rootPanel.isGroupCollapsedByDefault(rootPanel.activeGroupName) : false
-                        palette.highlight: "#00f5d4"
+                        palette.highlight: Theme.accent
                         onToggled: {
                             rootPanel.setGroupCollapsedByDefault(rootPanel.activeGroupName, checked);
                             checked = Qt.binding(function() {
@@ -1251,7 +1251,7 @@ ColumnLayout {
                     // Draggable members order strip
                     Text {
                         text: qsTr("LNG_00987")
-                        color: "#8898a6"
+                        color: Theme.textMuted
                         font.pixelSize: 10
                         font.bold: true
                     }
@@ -1289,7 +1289,7 @@ ColumnLayout {
                                     implicitWidth: mChipRow.implicitWidth + 12
                                     radius: 5
                                     color: "#1b2834"
-                                    border.color: modelData.badgeColor ? modelData.badgeColor : "#00f5d4"
+                                    border.color: modelData.badgeColor ? modelData.badgeColor : Theme.accent
                                     Row {
                                         id: mChipRow
                                         anchors.centerIn: parent
@@ -1308,7 +1308,7 @@ ColumnLayout {
                                             anchors.verticalCenter: parent.verticalCenter
                                             contentItem: Text {
                                                 text: "✕"
-                                                color: rmMemBtn.hovered ? "#ff4d4d" : "#8898a6"
+                                                color: rmMemBtn.hovered ? Theme.dangerHover : Theme.textMuted
                                                 font.pixelSize: 9
                                                 font.bold: true
                                                 horizontalAlignment: Text.AlignHCenter
@@ -1326,7 +1326,7 @@ ColumnLayout {
                     // Clean single-row membership checklist
                     Text {
                         text: qsTr("LNG_00988")
-                        color: "#8898a6"
+                        color: Theme.textMuted
                         font.pixelSize: 10
                         font.bold: true
                     }
@@ -1351,8 +1351,8 @@ ColumnLayout {
                                 Layout.fillWidth: true
                                 implicitHeight: 34
                                 radius: 6
-                                color: inActiveGroup ? "#16242c" : "#0f151b"
-                                border.color: inActiveGroup ? "#00f5d4" : "#22303c"
+                                color: inActiveGroup ? "#16242c" : Theme.bgWindow
+                                border.color: inActiveGroup ? Theme.accent : "#22303c"
 
                                 RowLayout {
                                     anchors.fill: parent
@@ -1362,7 +1362,7 @@ ColumnLayout {
 
                                     CheckBox {
                                         checked: inActiveGroup
-                                        palette.highlight: "#00f5d4"
+                                        palette.highlight: Theme.accent
                                         onToggled: rootPanel.toggleLayoutInGroup(lIdx, rootPanel.activeGroupName)
                                     }
 
@@ -1370,13 +1370,13 @@ ColumnLayout {
                                         implicitWidth: chkKindTxt.implicitWidth + 8
                                         implicitHeight: 16
                                         radius: 4
-                                        color: lKind === "nvr" ? "#2e2214" : (lKind === "preset" ? "#112b2a" : "#1c242c")
-                                        border.color: lKind === "nvr" ? "#ff7a00" : (lKind === "preset" ? "#00f5d4" : "#4f738e")
+                                        color: lKind === "nvr" ? "#2e2214" : (lKind === "preset" ? "#112b2a" : Theme.bgSurface)
+                                        border.color: lKind === "nvr" ? Theme.primary : (lKind === "preset" ? Theme.accent : "#4f738e")
                                         Text {
                                             id: chkKindTxt
                                             anchors.centerIn: parent
                                             text: rootPanel.kindBadgeText(lKind)
-                                            color: lKind === "nvr" ? "#ffbe80" : (lKind === "preset" ? "#00f5d4" : "#b8c7d4")
+                                            color: lKind === "nvr" ? Theme.primaryTextSoft : (lKind === "preset" ? Theme.accent : Theme.textSecondary)
                                             font.pixelSize: 9
                                             font.bold: true
                                         }
@@ -1404,7 +1404,7 @@ ColumnLayout {
 
                     Text {
                         text: rootPanel.selectedViewKey === "__HIDDEN__" ? qsTr("LNG_00639") : qsTr("LNG_00983")
-                        color: "#00f5d4"
+                        color: Theme.accent
                         font.pixelSize: 12
                         font.bold: true
                     }
@@ -1436,7 +1436,7 @@ ColumnLayout {
                             Layout.fillWidth: true
                             implicitHeight: cardCol.implicitHeight + 14
                             radius: 6
-                            color: "#0f151b"
+                            color: Theme.bgWindow
                             border.color: "#253340"
 
                             ColumnLayout {
@@ -1455,13 +1455,13 @@ ColumnLayout {
                                         implicitWidth: rowK.implicitWidth + 8
                                         implicitHeight: 16
                                         radius: 4
-                                        color: lKind === "nvr" ? "#2e2214" : (lKind === "preset" ? "#112b2a" : "#1c242c")
-                                        border.color: lKind === "nvr" ? "#ff7a00" : (lKind === "preset" ? "#00f5d4" : "#4f738e")
+                                        color: lKind === "nvr" ? "#2e2214" : (lKind === "preset" ? "#112b2a" : Theme.bgSurface)
+                                        border.color: lKind === "nvr" ? Theme.primary : (lKind === "preset" ? Theme.accent : "#4f738e")
                                         Text {
                                             id: rowK
                                             anchors.centerIn: parent
                                             text: rootPanel.kindBadgeText(lKind)
-                                            color: lKind === "nvr" ? "#ffbe80" : (lKind === "preset" ? "#00f5d4" : "#b8c7d4")
+                                            color: lKind === "nvr" ? Theme.primaryTextSoft : (lKind === "preset" ? Theme.accent : Theme.textSecondary)
                                             font.pixelSize: 9
                                             font.bold: true
                                         }
@@ -1482,9 +1482,9 @@ ColumnLayout {
 
                                         Repeater {
                                             model: [
-                                                { key: "hidden", label: qsTr("LNG_00984"), activeBg: "#2e1a1d", activeBorder: "#ef4444", activeFg: "#ff8080", reqGroup: false },
-                                                { key: "group", label: qsTr("LNG_00985"), activeBg: "#2a1e12", activeBorder: "#ff7a00", activeFg: "#ffbe80", reqGroup: true },
-                                                { key: "bar", label: qsTr("LNG_00986"), activeBg: "#122b2e", activeBorder: "#00f5d4", activeFg: "#00f5d4", reqGroup: false }
+                                                { key: "hidden", label: qsTr("LNG_00984"), activeBg: Theme.dangerTint, activeBorder: Theme.danger, activeFg: "#ff8080", reqGroup: false },
+                                                { key: "group", label: qsTr("LNG_00985"), activeBg: Theme.primaryTint, activeBorder: Theme.primary, activeFg: Theme.primaryTextSoft, reqGroup: true },
+                                                { key: "bar", label: qsTr("LNG_00986"), activeBg: Theme.bgSelected, activeBorder: Theme.accent, activeFg: Theme.accent, reqGroup: false }
                                             ]
                                             delegate: Button {
                                                 id: visSegBtn
@@ -1499,14 +1499,14 @@ ColumnLayout {
                                                     text: modelData.label
                                                     font.pixelSize: 10
                                                     font.bold: visSegBtn.isActive
-                                                    color: visSegBtn.isActive ? modelData.activeFg : "#94a3b8"
+                                                    color: visSegBtn.isActive ? modelData.activeFg : Theme.textMuted
                                                     horizontalAlignment: Text.AlignHCenter
                                                     verticalAlignment: Text.AlignVCenter
                                                 }
                                                 background: Rectangle {
                                                     radius: 4
                                                     color: visSegBtn.isActive ? modelData.activeBg : (visSegBtn.hovered && visSegBtn.enabled ? "#222e3a" : "#151c24")
-                                                    border.color: visSegBtn.isActive ? modelData.activeBorder : "#2a3540"
+                                                    border.color: visSegBtn.isActive ? modelData.activeBorder : Theme.border
                                                     border.width: 1
                                                 }
                                             }
@@ -1533,14 +1533,14 @@ ColumnLayout {
                                                 text: (grpPillBtn.inGrp ? "✓ " : "+ ") + modelData
                                                 font.pixelSize: 9
                                                 font.bold: grpPillBtn.inGrp
-                                                color: grpPillBtn.inGrp ? "#0f151b" : "#94a3b8"
+                                                color: grpPillBtn.inGrp ? Theme.bgWindow : Theme.textMuted
                                                 horizontalAlignment: Text.AlignHCenter
                                                 verticalAlignment: Text.AlignVCenter
                                             }
                                             background: Rectangle {
                                                 radius: 4
-                                                color: grpPillBtn.inGrp ? "#ff9f1c" : (grpPillBtn.hovered ? "#222e3a" : "#151c24")
-                                                border.color: grpPillBtn.inGrp ? "#ff7a00" : "#2a3540"
+                                                color: grpPillBtn.inGrp ? Theme.warn : (grpPillBtn.hovered ? "#222e3a" : "#151c24")
+                                                border.color: grpPillBtn.inGrp ? Theme.primary : Theme.border
                                             }
                                         }
                                     }
