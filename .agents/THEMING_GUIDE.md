@@ -30,7 +30,8 @@ All theme controls live under **Settings → User Interface → Color Themes** (
 src/imports/CCTV_Viewer/Themes/
 ├── qmldir              # Registers Compact, Theme, ThemeIcon, ThemedWindow
 ├── ThemePresets.js     # Declarative theme registry, DEFAULT_THEME, deepMerge(), resolveTheme()
-├── Theme.qml           # Singleton exposing flat typed readonly tokens + helpers + persistence
+├── TopBarIcons.js      # .pragma library SVG icon URI provider switched by topBar.iconPack ("classic" vs "minimal")
+├── Theme.qml           # Singleton exposing flat typed readonly tokens + resolveRole() + helpers + persistence
 ├── ThemeIcon.qml       # Reusable SVG icon (static .svg + optional ColorOverlay OR inline svgBody)
 ├── ThemedWindow.qml    # ApplicationWindow base with reactive Qt Quick Controls 2 palette
 ├── Compact.qml         # Bridges legacy Compact.* metrics to Theme.*
@@ -41,6 +42,16 @@ src/imports/CCTV_Viewer/Themes/
     ├── GroupBox.qml
     ├── TextField.qml
     └── ToolTip.qml
+
+Modular themed UI components (`src/`):
+├── SettingsNavButton.qml     # Sidebar nav button (indentLevel 0/1/2, running badge, role-based colors)
+├── SettingsCard.qml          # Reusable GroupBox card with optional headerExtra Component
+├── SettingsButton.qml        # Standardized action/toggle button bound to Theme.settingsButtonFontSize & role colors
+├── TopBarToolButton.qml      # HiDPI top bar icon/label button with update dot/glow & error pulse
+├── MainTopBarDock.qml        # Centered stepped Shape main top bar (loaded via Theme.topBarMainComponent)
+├── MainTopBarFullWidth.qml   # Full-width native RowLayout main top bar (loaded via Theme.topBarMainComponent)
+├── ArchiveTopBarDock.qml     # Centered archive top bar (loaded via Theme.topBarArchiveComponent)
+└── ArchiveTopBarFullWidth.qml# Full-width native RowLayout archive top bar (loaded via Theme.topBarArchiveComponent)
 ```
 
 ### Runtime & Multi-Process Sync Flow
@@ -240,6 +251,11 @@ Every SVG icon color is controlled via dedicated tokens so a theme can either ke
 
 | Preset Key | `Theme` Property | Default | Description |
 | :--- | :--- | :--- | :--- |
+| `mainComponent` | `Theme.topBarMainComponent` | `"qrc:/src/MainTopBarDock.qml"` | QML URL loaded dynamically by `RootWindow.qml` (`Loader`) |
+| `archiveComponent` | `Theme.topBarArchiveComponent` | `"qrc:/src/ArchiveTopBarDock.qml"` | QML URL loaded dynamically by `PlaybackWindow.qml` (`Loader`) |
+| `iconPack` | `Theme.topBarIconPack` | `"classic"` | SVG icon shape family used by `TopBarIcons.js` (`"classic"` vs `"minimal"`) |
+| `updateIndicatorStyle` | `Theme.topBarUpdateIndicatorStyle` | `"glow"` | Update indicator style (`"glow"` halo vs `"dot"` badge) |
+| `quitStyle` | `Theme.topBarQuitStyle` | `"solidDanger"` | Quit button visual treatment (`"solidDanger"` vs `"quietDangerHover"`) |
 | `style` | `Theme.topBarStyle` | `"dock"` | `"dock"` = centered stepped `Shape` dock; `"fullwidth"` = full-width flat bar |
 | `defaultOverlapMode` | `Theme.topBarDefaultOverlapMode` | `"overlay"` | `"overlay"` = floats over cameras; `"push"` = shrinks camera grid proportionally without covering cameras (can be overridden per-user in Settings → User Interface → Top bar display mode) |
 | `viewsAlignment` | `Theme.topBarViewsAlignment` | `"right"` | `"right"` = controls left, views right; `"left"` = views left, controls right (in `"fullwidth"` mode) |
@@ -266,15 +282,16 @@ Every SVG icon color is controlled via dedicated tokens so a theme can either ke
 ### 3.5 `osd` — Video Overlay Isolation (Light-Theme Safe)
 
 When creating a **light theme**, window/dialog chrome becomes bright while video streams remain dark. All live camera overlays in `Player.qml` read from `Theme.osd*` instead of `Theme.bgWindow`/`Theme.textPrimary`, keeping captions, status pills, PTZ controls, and action bars crisp and legible on video:
-`osdBg`, `osdBgStrong`, `osdBorder`, `osdBorderAccent`, `osdBorderWidth`, `osdRadius`, `osdText`, `osdTextMuted`, `osdAccent`, `osdOk`, `osdWarn`, `osdDanger`, `osdActionBarBgBase`, `osdActionBarBorderBase`, `osdPtzBg`, `osdPtzBorder`.
+`osdBg`, `osdBgStrong`, `osdBadgeBg`, `osdBadgePadX`, `osdBadgeMainText`, `osdBadgeSubText`, `osdBadgeDividerMain`, `osdBadgeDividerSub`, `osdBorder`, `osdBorderAccent`, `osdBorderWidth`, `osdRadius`, `osdText`, `osdTextMuted`, `osdAccent`, `osdOk`, `osdWarn`, `osdDanger`, `osdActionBarBgBase`, `osdActionBarBorderBase`, `osdPtzBg`, `osdPtzBorder`.
 
 ---
 
 ### 3.6 `typography`, `metrics` & `settings` — Sizes, Radii & Options Layout
 
 - **`typography`**: `fontFamily`, `sizeXs` (9), `sizeSm` (10), `sizeBase` (12), `sizeMd` (13), `sizeLg` (16), `sizeTitle` (18), `sizeHero` (24).
-- **`settings`**: Controls the Options window layout, navigation style, card titles, padding, and typography (`"classic"` KVision indented sidebar with left accent stripe & accent headers vs `"cloud"` flush-left flat sidebar, `248px` width, compact horizontal logo header, Layout Tools nav entry, Dark/Light quick toggle, card titles placed cleanly inside framed panels, and `18px`/`15px`/`13px` typography):
-  - `style` (`Theme.settingsStyle`), `sidebarWidth`, `sidebarPadding`, `navSpacing`, `navItemHeight`, `navSubItemHeight`, `navNestedItemHeight`, `navFontSize`, `navSubFontSize`, `pageTitleSize`, `pageTitleUseAccent` (`Theme.settingsPageTitleColor`), `sectionTitleSize`, `sectionTitleUseAccent` (`Theme.settingsSectionTitleColor`), `sectionTitleInsideCard`, `bodyFontSize`, `hintFontSize`, `cardPadding`, `cardRadius`, `pageMarginX`, `pageSpacing`.
+- **`settings`**: Controls the Options window layout, navigation style, card titles, padding, button sizing, and role-based navigation colors (consumed directly by `SettingsNavButton.qml`, `SettingsCard.qml`, and `SettingsButton.qml` with zero hardcoded `settingsStyle` checks in QML):
+  - Layout & cards: `style` (`Theme.settingsStyle`), `headerCompact`, `sidebarWidth`, `sidebarPadding`, `sidebarSpacing`, `pageTitleSize`, `pageTitleUseAccent` (`Theme.settingsPageTitleColor`), `sectionTitleSize`, `sectionTitleUseAccent` (`Theme.settingsSectionTitleColor`), `sectionTitleInsideCard`, `bodyFontSize`, `hintFontSize`, `buttonFontSize`, `toggleActiveTextRole` (`Theme.settingsToggleActiveText`), `cardPadding`, `cardRadius`, `pageMarginX`, `pageSpacing`.
+  - Navigation (`SettingsNavButton.qml`): `navSpacing`, `navItemHeight`, `navSubItemHeight`, `navNestedItemHeight`, `navSubIndent`, `navNestedIndent`, `navNestedTopMargin`, `navLeftPad`, `navSubLeftPad`, `navSpacingInner`, `navSubSpacingInner`, `navNestedSpacingInner`, `navIconSize`, `navSubIconSize`, `navNestedIconSize`, `navFontSize`, `navSubFontSize`, `navShowLeftStripe`, `navRunningIndicator` (`"dot"` vs `"check"`), `navShowUpdateRing`, and palette role keys `navActiveBgRole`, `navHoverBgRole`, `navActiveTextRole`, `navActiveIconRole`, `navHoverIconRole` (resolved against the active theme's palette via `Theme.resolveRole(roleName)`).
 - **`metrics`**:
   - Spacing: `spacingXs`, `spacingSm`, `spacingMd`, `spacingLg`, `spacingXl`, `buttonPadding`, `contentPadding`, `panelPadding`, `dialogPadding`.
   - Radii: `radiusXs`, `radiusSm`, `radiusMd`, `radiusLg`, `radiusXl`, `buttonRadius` (`-1` = pill `height/2`, `>= 0` = fixed px like `6`), `cardRadius`, `dialogRadius`, `inputRadius`.
@@ -289,6 +306,7 @@ When creating a **light theme**, window/dialog chrome becomes bright while video
 
 ## 4. Helper Functions on `Theme`
 
+- `Theme.resolveRole(roleName)` — Resolves a semantic palette role string (e.g. `"bgSelected"`, `"accent"`, `"textPrimary"`) against the active theme's palette so inherited presets like `kvision-grey` / `kvision-light` always get their own palette colors.
 - `Theme.setTheme(themeId)` — Switch theme live and persist to `[View]/theme`.
 - `Theme.reloadFromConfig()` — Reload `[View]/theme` from disk (multi-process sync).
 - `Theme.rgba(color, alpha)` — Returns `color` with alpha clamped to `0.0..1.0`.

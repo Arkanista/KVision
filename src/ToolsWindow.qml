@@ -148,31 +148,11 @@ ThemedWindow {
             }
 
             // Section 1: Video Fit / Aspect Ratio (always enabled, synced with OptionsPanel, right-click menu & ViewportSettingsDialog)
-            GroupBox {
+            SettingsCard {
                 title: qsTr("LNG_00785")
                 Layout.fillWidth: true
 
-                leftPadding: Theme.settingsCardPadding
-                rightPadding: Theme.settingsCardPadding
-                bottomPadding: Theme.settingsCardPadding
-                topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                background: Rectangle {
-                    color: Theme.bgPanel
-                    border.color: Theme.border
-                    border.width: 1
-                    radius: Theme.settingsCardRadius
-                }
-                label: Text {
-                    x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                    y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                    width: parent.availableWidth
-                    text: parent.title
-                    color: Theme.settingsSectionTitleColor
-                    font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                    font.pixelSize: Theme.settingsSectionTitleSize
-                    elide: Text.ElideRight
-                }
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -386,32 +366,12 @@ ThemedWindow {
             }
 
             // Section 2: Window Division
-            GroupBox {
+            SettingsCard {
                 title: qsTr("LNG_00297")
                 enabled: toolsUnlockSwitch.checked && toolsWindow.activeModel !== null && !(toolsWindow.activeLayout && toolsWindow.activeLayout.fullScreenIndex >= 0)
                 Layout.fillWidth: true
 
-                leftPadding: Theme.settingsCardPadding
-                rightPadding: Theme.settingsCardPadding
-                bottomPadding: Theme.settingsCardPadding
-                topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                background: Rectangle {
-                    color: Theme.bgPanel
-                    border.color: Theme.border
-                    border.width: 1
-                    radius: Theme.settingsCardRadius
-                }
-                label: Text {
-                    x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                    y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                    width: parent.availableWidth
-                    text: parent.title
-                    color: Theme.settingsSectionTitleColor
-                    font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                    font.pixelSize: Theme.settingsSectionTitleSize
-                    elide: Text.ElideRight
-                }
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -575,32 +535,12 @@ ThemedWindow {
             }
 
             // Section 3: Grid Operations (Merge & Split)
-            GroupBox {
+            SettingsCard {
                 title: qsTr("LNG_00293")
                 enabled: toolsUnlockSwitch.checked && toolsWindow.activeLayout !== null
                 Layout.fillWidth: true
 
-                leftPadding: Theme.settingsCardPadding
-                rightPadding: Theme.settingsCardPadding
-                bottomPadding: Theme.settingsCardPadding
-                topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                background: Rectangle {
-                    color: Theme.bgPanel
-                    border.color: Theme.border
-                    border.width: 1
-                    radius: Theme.settingsCardRadius
-                }
-                label: Text {
-                    x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                    y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                    width: parent.availableWidth
-                    text: parent.title
-                    color: Theme.settingsSectionTitleColor
-                    font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                    font.pixelSize: Theme.settingsSectionTitleSize
-                    elide: Text.ElideRight
-                }
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -650,31 +590,11 @@ ThemedWindow {
             }
 
             // Section 4: Geometry Ratio & Full Screen
-            GroupBox {
+            SettingsCard {
                 title: qsTr("LNG_00294")
                 Layout.fillWidth: true
 
-                leftPadding: Theme.settingsCardPadding
-                rightPadding: Theme.settingsCardPadding
-                bottomPadding: Theme.settingsCardPadding
-                topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                background: Rectangle {
-                    color: Theme.bgPanel
-                    border.color: Theme.border
-                    border.width: 1
-                    radius: Theme.settingsCardRadius
-                }
-                label: Text {
-                    x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                    y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                    width: parent.availableWidth
-                    text: parent.title
-                    color: Theme.settingsSectionTitleColor
-                    font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                    font.pixelSize: Theme.settingsSectionTitleSize
-                    elide: Text.ElideRight
-                }
 
                 ColumnLayout {
                     anchors.fill: parent

@@ -277,7 +277,7 @@ ThemedWindow {
         height: Math.max(Theme.topBarAuxHeight, Math.max(hasGridExtension ? (auxGridColumn.implicitHeight + 14) : Theme.topBarAuxHeight, Theme.badgeViewStyle === "tab" ? auxViewsArea.contentHeight : (auxViewsArea.contentHeight + 14)))
         anchors.left: parent.left
         anchors.right: parent.right
-        color: (!Theme.topBarAllowTransparency || (Theme.topBarStyle === "fullwidth" && rootWindow && rootWindow.effectiveTopBarOverlapMode === "push"))
+        color: (!Theme.topBarAllowTransparency || (rootWindow && rootWindow.effectiveTopBarOverlapMode === "push"))
             ? Theme.topBarBgColor
             : Theme.rgba(Theme.topBarBgColor, Math.max(0.0, Math.min(1.0, (100 - (rootWindow ? rootWindow.liveTopBarBgTransparency : 20)) / 100.0)))
         z: 9999

@@ -65,6 +65,13 @@
         <file>src/Player.qml</file>
         <file>src/ViewportsLayout.qml</file>
         <file>src/OptionsPanel.qml</file>
+        <file>src/SettingsNavButton.qml</file>
+        <file>src/SettingsCard.qml</file>
+        <file>src/TopBarToolButton.qml</file>
+        <file>src/MainTopBarDock.qml</file>
+        <file>src/MainTopBarFullWidth.qml</file>
+        <file>src/ArchiveTopBarDock.qml</file>
+        <file>src/ArchiveTopBarFullWidth.qml</file>
         <file>src/ConfirmDialog.qml</file>
         <file>src/DownloadDialog.qml</file>
         <file>src/NvrStatusDialog.qml</file>
@@ -93,6 +100,7 @@
         <file>src/imports/CCTV_Viewer/Themes/qmldir</file>
         <file>src/imports/CCTV_Viewer/Themes/Compact.qml</file>
         <file>src/imports/CCTV_Viewer/Themes/ThemePresets.js</file>
+        <file>src/imports/CCTV_Viewer/Themes/TopBarIcons.js</file>
         <file>src/imports/CCTV_Viewer/Themes/Theme.qml</file>
         <file>src/imports/CCTV_Viewer/Themes/ThemeIcon.qml</file>
         <file>src/imports/CCTV_Viewer/Themes/ThemedWindow.qml</file>

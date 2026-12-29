@@ -138,8 +138,10 @@ This document indexes C++ classes, QML singletons/components, properties, method
 
 ```text
 RootWindow.qml (Primary Window) / AuxiliaryWindow.qml (Multi-Monitor Auxiliary Window)
-├── ToolBar / TopBarViewsArea.qml (Top dock with TopBarViewDelegate.qml, TopBarViewButton.qml, ViewGroupsPanel.qml, EventFilter auto-hide)
-├── OptionsPanel.qml (Settings window with StyledScrollBar.qml, SettingsButton.qml & ReorderableViewRow.qml)
+├── Top Bar Loader (`Theme.topBarMainComponent`):
+│   ├── MainTopBarDock.qml (Centered stepped `Shape` dock with TopBarToolButton.qml, TopBarViewsArea.qml, TopBarViewDelegate.qml, TopBarViewButton.qml, ViewGroupsPanel.qml)
+│   └── MainTopBarFullWidth.qml (Full-width native `RowLayout` bar with TopBarIcons.js, TopBarToolButton.qml, overflow menu & 3x3 grid selector)
+├── OptionsPanel.qml (Settings window with SettingsNavButton.qml, SettingsCard.qml, SettingsButton.qml, StyledScrollBar.qml & ReorderableViewRow.qml)
 │   ├── General, UI/Video Fit, Keep-Awake/Autostart, Downloads/Temp Folder, Diagnostic Logs, Update settings (incl. custom updateChannel)
 │   ├── Decoding & Quality tab (Global CPU/Auto GPU, maxGpuSlots, allowGpuInAuxiliary, showDecodingDetails, Global Auto/Main/Sub stream switch)
 │   ├── Remote Control tab (HTTPS/HTTP toggle, port, credentials, custom cert/key, clickable LAN URLs, restart)
@@ -147,7 +149,7 @@ RootWindow.qml (Primary Window) / AuxiliaryWindow.qml (Multi-Monitor Auxiliary W
 │   └── Recorders list (NvrSettingsPanel.qml, RecorderCard.qml, NvrCamerasWindow.qml with live thumbnails, per-camera enable/disable, PTZ toggle, video fit toggle)
 ├── RootWindow.qml Stats Overlay (dual-line CPU %, GPU %, VRAM, and NET rolling charts)
 ├── remote.html (LAN Web Remote Control UI: main + per-aux-window cards, fullscreen, live grid preview & snapshots, per-layout decoding, dual-line stats modal, overlay/context-menu checkboxes, config export/import)
-├── ToolsWindow.qml (Layout & Grid Tools: Video Fit sync/reset, Resize grid, Merge/Split Selected Cell, Esc-to-close)
+├── ToolsWindow.qml (Layout & Grid Tools with SettingsCard.qml: Video Fit sync/reset, Resize grid, Merge/Split Selected Cell, Esc-to-close)
 ├── ViewportsLayout.qml (Central matrix container with drag-and-drop swap/assign & cell merge/span support)
 │   └── Player.qml (N tiles)
 │       ├── qmlAvPlayer1 & qmlAvPlayer2 (Dual RTSP players for smooth stream switching)
@@ -157,7 +159,7 @@ RootWindow.qml (Primary Window) / AuxiliaryWindow.qml (Multi-Monitor Auxiliary W
 │       ├── OSD Overlay (Camera name, FPS, Bitrate, status, Demo PTZ telemetry)
 │       ├── Digital zoom & 1:1 crop container
 │       └── Right-click ContextMenu (Stream, Aspect Ratio/Video Fit, Rename, Merge/Split, Add/Remove Camera, Snapshot)
-├── PlaybackWindow.qml (Archive playback window: channel sidebar with motion badges, calendar, draggable 24h timeline with motion markers, speed -8x..+8x, clock-drift compensation)
+├── PlaybackWindow.qml (Archive playback window: Loader via `Theme.topBarArchiveComponent` -> ArchiveTopBarDock.qml / ArchiveTopBarFullWidth.qml, channel sidebar with motion badges, calendar, draggable 24h timeline with motion markers, speed -8x..+8x, clock-drift compensation)
 ├── DownloadDialog.qml (Batch archive clip export modal with HikvisionDownloader progress)
 ├── CameraSearchWindow.qml / CameraRenameWindow.qml / ViewportSettingsDialog.qml
 ├── NvrStatusDialog.qml (Diagnostic report modal for NVR errors)

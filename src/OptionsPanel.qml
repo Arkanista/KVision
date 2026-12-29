@@ -928,11 +928,11 @@ FocusScope {
                 anchors.topMargin: Theme.settingsSidebarPadding
                 anchors.bottomMargin: Theme.settingsSidebarPadding
                 anchors.rightMargin: -10
-                spacing: Theme.settingsStyle === "cloud" ? 12 : 16
+                spacing: Theme.settingsSidebarSpacing
 
-                // Compact horizontal header (Cloud style)
+                // Compact horizontal header
                 RowLayout {
-                    visible: Theme.settingsStyle === "cloud"
+                    visible: Theme.settingsHeaderCompact
                     Layout.fillWidth: true
                     Layout.margins: 4
                     Layout.rightMargin: Theme.settingsSidebarPadding + 14
@@ -956,9 +956,9 @@ FocusScope {
                     }
                 }
 
-                // Classic vertical Logo/Header area (KVision style)
+                // Vertical Logo/Header area
                 ColumnLayout {
-                    visible: Theme.settingsStyle !== "cloud"
+                    visible: !Theme.settingsHeaderCompact
                     Layout.fillWidth: true
                     Layout.rightMargin: Theme.settingsSidebarPadding + 10
                     spacing: 12
@@ -984,7 +984,7 @@ FocusScope {
                 }
 
                 Rectangle {
-                    visible: Theme.settingsStyle !== "cloud"
+                    visible: !Theme.settingsHeaderCompact
                     Layout.fillWidth: true
                     Layout.rightMargin: Theme.settingsSidebarPadding + 10
                     height: 1
@@ -1019,63 +1019,12 @@ FocusScope {
                             }
                         }
 
-                        // Back to live view button (visible in BOTH KVision & Cloud themes)
-                        Button {
+                        SettingsNavButton {
                             id: btnBackToLive
-                            Layout.fillWidth: true
-                            Layout.rightMargin: Theme.settingsSidebarPadding + 10
+                            text: qsTr("LNG_01130")
+                            selectable: false
+                            inlineSvgBody: "<polyline points='15 18 9 12 15 6'/>"
                             Layout.bottomMargin: 8
-                            height: Theme.settingsNavItemHeight
-                            implicitHeight: Theme.settingsNavItemHeight
-                            padding: 0
-                            topPadding: 0
-                            bottomPadding: 0
-                            leftPadding: 0
-                            rightPadding: 0
-                            hoverEnabled: true
-
-                            background: Rectangle {
-                                color: btnBackToLive.hovered
-                                    ? (Theme.settingsStyle === "cloud" ? Theme.bgHover : Theme.bgPanel)
-                                    : "transparent"
-                                radius: Theme.radiusMd
-                            }
-
-                            contentItem: Item {
-                            RowLayout {
-                                anchors.fill: parent
-                                anchors.leftMargin: 12
-                                anchors.rightMargin: 10
-                                spacing: 12
-
-                                Image {
-                                Layout.alignment: Qt.AlignVCenter
-                                Layout.preferredWidth: Theme.settingsStyle === "cloud" ? 16 : 14
-                                    Layout.preferredHeight: Theme.settingsStyle === "cloud" ? 16 : 14
-                                    sourceSize: Qt.size(width * 2, height * 2)
-                                    smooth: true
-                                    mipmap: true
-                                    fillMode: Image.PreserveAspectFit
-                                    source: {
-                                        var c = Theme.svg(btnBackToLive.hovered ? Theme.textPrimary : Theme.textMuted);
-                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><polyline points='15 18 9 12 15 6'/></svg>";
-                                    }
-                                }
-
-                                Text {
-                                    text: qsTr("LNG_01130")
-                                    color: btnBackToLive.hovered ? Theme.textPrimary : Theme.textMuted
-                                    font.pixelSize: Theme.settingsNavFontSize
-                                    font.weight: Font.Normal
-                                    elide: Text.ElideRight
-                                    Layout.fillWidth: true
-                                verticalAlignment: Text.AlignVCenter
-                                Layout.alignment: Qt.AlignVCenter
-                                }
-                            }
-                        }
-
-
                             onClicked: {
                                 if (typeof optionsWindow !== "undefined" && optionsWindow) {
                                     optionsWindow.close();
@@ -1083,1071 +1032,139 @@ FocusScope {
                             }
                         }
 
-                        // Viewport Page Button (hidden legacy tab)
-                    Button {
-                        id: btnViewport
-                        visible: false
-                        Layout.fillWidth: true
-                        Layout.rightMargin: tabsColumn.activeIndex === 0 ? 0 : (Theme.settingsSidebarPadding + 10)
-                        height: Theme.settingsNavItemHeight
-                        implicitHeight: Theme.settingsNavItemHeight
-                        padding: 0
-                            topPadding: 0
-                            bottomPadding: 0
-                            leftPadding: 0
-                            rightPadding: 0
-                            hoverEnabled: true
-
-                        background: Rectangle {
-                            color: tabsColumn.activeIndex === 0
-                                ? (Theme.settingsStyle === "cloud" ? Theme.bgSelected : Theme.bgSurface)
-                                : (btnViewport.hovered ? (Theme.settingsStyle === "cloud" ? Theme.bgHover : Theme.bgPanel) : "transparent")
-                            radius: Theme.radiusMd
-
-                            Rectangle {
-                                anchors.left: parent.left
-                                width: Theme.settingsNavIndicatorWidth
-                                height: parent.height
-                                color: Theme.accent
-                                visible: Theme.settingsStyle !== "cloud" && tabsColumn.activeIndex === 0
-                            }
+                        SettingsNavButton {
+                            id: btnViewport
+                            visible: false
+                            pageIndex: 0
+                            activeIndex: tabsColumn.activeIndex
+                            text: qsTr("LNG_00316").arg(rootOptionsPanel.currentViewportIndex >= 0 ? qsTr("LNG_00315").arg(rootOptionsPanel.currentViewportIndex + 1) : "")
+                            iconSource: "qrc:/images/menu-viewport.svg"
+                            onClicked: tabsColumn.selectTab(0)
                         }
 
-                        contentItem: Item {
-                            RowLayout {
-                            anchors.fill: parent
-                            anchors.leftMargin: 12
-                            anchors.rightMargin: tabsColumn.activeIndex === 0 ? (Theme.settingsSidebarPadding + 14) : 10
-                            spacing: 12
-
-                            Item {
-                                Layout.alignment: Qt.AlignVCenter
-                                implicitWidth: Theme.settingsStyle === "cloud" ? 16 : 14
-                                implicitHeight: Theme.settingsStyle === "cloud" ? 16 : 14
-
-                                Image {
-                                    id: imgViewport
-                                    source: "qrc:/images/menu-viewport.svg"
-                                    anchors.fill: parent
-                                    fillMode: Image.PreserveAspectFit
-                                    sourceSize: Qt.size(Math.max(1, Math.round(width * 2)), Math.max(1, Math.round(height * 2)))
-                                    smooth: true
-                                    mipmap: true
-                                    layer.enabled: true
-                                    layer.textureSize: Qt.size(Math.max(1, Math.round(width * 2)), Math.max(1, Math.round(height * 2)))
-                                }
-
-                                ColorOverlay {
-                                    anchors.fill: imgViewport
-                                    source: imgViewport
-                                    color: Theme.settingsStyle === "cloud"
-                                        ? ((tabsColumn.activeIndex === 0 || btnViewport.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                        : (tabsColumn.activeIndex === 0 ? Theme.accent : (btnViewport.hovered ? Theme.iconHover : Theme.textMuted))
-                                    cached: true
-                                }
-                            }
-
-                            Text {
-                                text: qsTr("LNG_00316").arg(rootOptionsPanel.currentViewportIndex >= 0 ? qsTr("LNG_00315").arg(rootOptionsPanel.currentViewportIndex + 1) : "")
-                                color: Theme.settingsStyle === "cloud"
-                                    ? ((tabsColumn.activeIndex === 0 || btnViewport.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                    : (tabsColumn.activeIndex === 0 ? Theme.accent : (btnViewport.hovered ? Theme.textPrimary : Theme.textMuted))
-                                font {
-                                    pixelSize: Theme.settingsNavFontSize
-                                    weight: tabsColumn.activeIndex === 0 ? Font.DemiBold : Font.Normal
-                                }
-                                Layout.fillWidth: true
-                                elide: Text.ElideRight
-                            }
-                        }
+                        SettingsNavButton {
+                            id: btnRecorders
+                            pageIndex: 2
+                            activeIndex: tabsColumn.activeIndex
+                            text: qsTr("LNG_00313")
+                            iconSource: "qrc:/images/menu-recorders.svg"
+                            onClicked: tabsColumn.selectTab(2)
                         }
 
-
-                        onClicked: tabsColumn.selectTab(0)
-                    }
-
-                        // Recorders Page Button
-                    Button {
-                        id: btnRecorders
-                        Layout.fillWidth: true
-                        Layout.rightMargin: tabsColumn.activeIndex === 2 ? 0 : (Theme.settingsSidebarPadding + 10)
-                        height: Theme.settingsNavItemHeight
-                        implicitHeight: Theme.settingsNavItemHeight
-                        padding: 0
-                            topPadding: 0
-                            bottomPadding: 0
-                            leftPadding: 0
-                            rightPadding: 0
-                            hoverEnabled: true
-
-                        background: Rectangle {
-                            color: tabsColumn.activeIndex === 2
-                                ? (Theme.settingsStyle === "cloud" ? Theme.bgSelected : Theme.bgSurface)
-                                : (btnRecorders.hovered ? (Theme.settingsStyle === "cloud" ? Theme.bgHover : Theme.bgPanel) : "transparent")
-                            radius: Theme.radiusMd
-
-                            Rectangle {
-                                anchors.left: parent.left
-                                width: Theme.settingsNavIndicatorWidth
-                                height: parent.height
-                                color: Theme.accent
-                                visible: Theme.settingsStyle !== "cloud" && tabsColumn.activeIndex === 2
-                            }
+                        SettingsNavButton {
+                            id: btnPresets
+                            pageIndex: 3
+                            activeIndex: tabsColumn.activeIndex
+                            text: qsTr("LNG_00312")
+                            iconSource: "qrc:/images/menu-presets.svg"
+                            onClicked: tabsColumn.selectTab(3)
                         }
 
-                        contentItem: Item {
-                            RowLayout {
-                            anchors.fill: parent
-                            anchors.leftMargin: 12
-                            anchors.rightMargin: tabsColumn.activeIndex === 2 ? (Theme.settingsSidebarPadding + 14) : 10
-                            spacing: 12
-
-                            Item {
-                                Layout.alignment: Qt.AlignVCenter
-                                implicitWidth: Theme.settingsStyle === "cloud" ? 16 : 14
-                                implicitHeight: Theme.settingsStyle === "cloud" ? 16 : 14
-
-                                Image {
-                                    id: imgRecorders
-                                    source: "qrc:/images/menu-recorders.svg"
-                                    anchors.fill: parent
-                                    fillMode: Image.PreserveAspectFit
-                                    sourceSize: Qt.size(Math.max(1, Math.round(width * 2)), Math.max(1, Math.round(height * 2)))
-                                    smooth: true
-                                    mipmap: true
-                                    layer.enabled: true
-                                    layer.textureSize: Qt.size(Math.max(1, Math.round(width * 2)), Math.max(1, Math.round(height * 2)))
-                                }
-
-                                ColorOverlay {
-                                    anchors.fill: imgRecorders
-                                    source: imgRecorders
-                                    color: Theme.settingsStyle === "cloud"
-                                        ? ((tabsColumn.activeIndex === 2 || btnRecorders.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                        : (tabsColumn.activeIndex === 2 ? Theme.accent : (btnRecorders.hovered ? Theme.iconHover : Theme.textMuted))
-                                    cached: true
-                                }
-                            }
-
-                            Text {
-                                text: qsTr("LNG_00313")
-                                color: Theme.settingsStyle === "cloud"
-                                    ? ((tabsColumn.activeIndex === 2 || btnRecorders.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                    : (tabsColumn.activeIndex === 2 ? Theme.accent : (btnRecorders.hovered ? Theme.textPrimary : Theme.textMuted))
-                                font {
-                                    pixelSize: Theme.settingsNavFontSize
-                                    weight: tabsColumn.activeIndex === 2 ? Font.DemiBold : Font.Normal
-                                }
-                                Layout.fillWidth: true
-                                elide: Text.ElideRight
-                            }
-                        }
+                        SettingsNavButton {
+                            id: btnViewGroups
+                            pageIndex: 4
+                            activeIndex: tabsColumn.activeIndex
+                            indentLevel: 1
+                            text: qsTr("LNG_00600")
+                            iconSource: "qrc:/images/menu-groups.svg"
+                            onClicked: tabsColumn.selectTab(4)
                         }
 
-
-                        onClicked: tabsColumn.selectTab(2)
-                    }
-
-                        // Presets / Layouts Page Button
-                    Button {
-                        id: btnPresets
-                        Layout.fillWidth: true
-                        Layout.rightMargin: tabsColumn.activeIndex === 3 ? 0 : (Theme.settingsSidebarPadding + 10)
-                        height: Theme.settingsNavItemHeight
-                        implicitHeight: Theme.settingsNavItemHeight
-                        padding: 0
-                            topPadding: 0
-                            bottomPadding: 0
-                            leftPadding: 0
-                            rightPadding: 0
-                            hoverEnabled: true
-
-                        background: Rectangle {
-                            color: tabsColumn.activeIndex === 3
-                                ? (Theme.settingsStyle === "cloud" ? Theme.bgSelected : Theme.bgSurface)
-                                : (btnPresets.hovered ? (Theme.settingsStyle === "cloud" ? Theme.bgHover : Theme.bgPanel) : "transparent")
-                            radius: Theme.radiusMd
-
-                            Rectangle {
-                                anchors.left: parent.left
-                                width: Theme.settingsNavIndicatorWidth
-                                height: parent.height
-                                color: Theme.accent
-                                visible: Theme.settingsStyle !== "cloud" && tabsColumn.activeIndex === 3
-                            }
+                        SettingsNavButton {
+                            id: btnTools
+                            pageIndex: 1
+                            activeIndex: tabsColumn.activeIndex
+                            text: qsTr("LNG_01125")
+                            iconSource: "qrc:/images/menu-tools.svg"
+                            onClicked: tabsColumn.selectTab(1)
                         }
 
-                        contentItem: Item {
-                            RowLayout {
-                            anchors.fill: parent
-                            anchors.leftMargin: 12
-                            anchors.rightMargin: tabsColumn.activeIndex === 3 ? (Theme.settingsSidebarPadding + 14) : 10
-                            spacing: 12
-
-                            Item {
-                                Layout.alignment: Qt.AlignVCenter
-                                implicitWidth: Theme.settingsStyle === "cloud" ? 16 : 14
-                                implicitHeight: Theme.settingsStyle === "cloud" ? 16 : 14
-
-                                Image {
-                                    id: imgPresets
-                                    source: "qrc:/images/menu-presets.svg"
-                                    anchors.fill: parent
-                                    fillMode: Image.PreserveAspectFit
-                                    sourceSize: Qt.size(Math.max(1, Math.round(width * 2)), Math.max(1, Math.round(height * 2)))
-                                    smooth: true
-                                    mipmap: true
-                                    layer.enabled: true
-                                    layer.textureSize: Qt.size(Math.max(1, Math.round(width * 2)), Math.max(1, Math.round(height * 2)))
-                                }
-
-                                ColorOverlay {
-                                    anchors.fill: imgPresets
-                                    source: imgPresets
-                                    color: Theme.settingsStyle === "cloud"
-                                        ? ((tabsColumn.activeIndex === 3 || btnPresets.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                        : (tabsColumn.activeIndex === 3 ? Theme.accent : (btnPresets.hovered ? Theme.iconHover : Theme.textMuted))
-                                    cached: true
-                                }
-                            }
-
-                            Text {
-                                text: qsTr("LNG_00312")
-                                color: Theme.settingsStyle === "cloud"
-                                    ? ((tabsColumn.activeIndex === 3 || btnPresets.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                    : (tabsColumn.activeIndex === 3 ? Theme.accent : (btnPresets.hovered ? Theme.textPrimary : Theme.textMuted))
-                                font {
-                                    pixelSize: Theme.settingsNavFontSize
-                                    weight: tabsColumn.activeIndex === 3 ? Font.DemiBold : Font.Normal
-                                }
-                                Layout.fillWidth: true
-                                elide: Text.ElideRight
-                            }
-                        }
+                        SettingsNavButton {
+                            id: btnSettings
+                            pageIndex: 5
+                            activeIndex: tabsColumn.activeIndex
+                            text: qsTr("LNG_00311")
+                            iconSource: "qrc:/images/menu-settings.svg"
+                            onClicked: tabsColumn.selectTab(5)
                         }
 
-
-                        onClicked: tabsColumn.selectTab(3)
-                    }
-
-                        // View / Layout Groups Button (indented in KVision, flush-left in Cloud)
-                    Button {
-                        id: btnViewGroups
-                        Layout.fillWidth: true
-                        Layout.rightMargin: tabsColumn.activeIndex === 4 ? 0 : (Theme.settingsSidebarPadding + 10)
-                        Layout.leftMargin: Theme.settingsStyle === "cloud" ? 0 : 14
-                        height: Theme.settingsStyle === "cloud" ? Theme.settingsNavItemHeight : Theme.settingsNavSubItemHeight
-                        implicitHeight: Theme.settingsStyle === "cloud" ? Theme.settingsNavItemHeight : Theme.settingsNavSubItemHeight
-                        padding: 0
-                            topPadding: 0
-                            bottomPadding: 0
-                            leftPadding: 0
-                            rightPadding: 0
-                            hoverEnabled: true
-
-                        background: Rectangle {
-                            color: tabsColumn.activeIndex === 4
-                                ? (Theme.settingsStyle === "cloud" ? Theme.bgSelected : Theme.bgSurface)
-                                : (btnViewGroups.hovered ? (Theme.settingsStyle === "cloud" ? Theme.bgHover : Theme.bgPanel) : "transparent")
-                            radius: Theme.radiusMd
-
-                            Rectangle {
-                                anchors.left: parent.left
-                                width: Theme.settingsNavIndicatorWidth
-                                height: parent.height
-                                color: Theme.accent
-                                visible: Theme.settingsStyle !== "cloud" && tabsColumn.activeIndex === 4
-                            }
+                        SettingsNavButton {
+                            id: btnUiSettings
+                            pageIndex: 6
+                            activeIndex: tabsColumn.activeIndex
+                            indentLevel: 1
+                            text: qsTr("LNG_00653")
+                            iconSource: "qrc:/images/menu-ui.svg"
+                            onClicked: tabsColumn.selectTab(6)
                         }
 
-                        contentItem: Item {
-                            RowLayout {
-                            anchors.fill: parent
-                            anchors.leftMargin: Theme.settingsStyle === "cloud" ? 12 : 10
-                            anchors.rightMargin: tabsColumn.activeIndex === 4 ? (Theme.settingsSidebarPadding + 14) : 10
-                            spacing: Theme.settingsStyle === "cloud" ? 12 : 10
-
-                            Item {
-                                Layout.alignment: Qt.AlignVCenter
-                                implicitWidth: Theme.settingsStyle === "cloud" ? 16 : 13
-                                implicitHeight: Theme.settingsStyle === "cloud" ? 16 : 13
-
-                                Image {
-                                    id: imgViewGroups
-                                    source: "qrc:/images/menu-groups.svg"
-                                    anchors.fill: parent
-                                    fillMode: Image.PreserveAspectFit
-                                    sourceSize: Qt.size(Math.max(1, Math.round(width * 2)), Math.max(1, Math.round(height * 2)))
-                                    smooth: true
-                                    mipmap: true
-                                    layer.enabled: true
-                                    layer.textureSize: Qt.size(Math.max(1, Math.round(width * 2)), Math.max(1, Math.round(height * 2)))
-                                }
-
-                                ColorOverlay {
-                                    anchors.fill: imgViewGroups
-                                    source: imgViewGroups
-                                    color: Theme.settingsStyle === "cloud"
-                                        ? ((tabsColumn.activeIndex === 4 || btnViewGroups.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                        : (tabsColumn.activeIndex === 4 ? Theme.accent : (btnViewGroups.hovered ? Theme.iconHover : Theme.textMuted))
-                                    cached: true
-                                }
-                            }
-
-                            Text {
-                                text: qsTr("LNG_00600")
-                                color: Theme.settingsStyle === "cloud"
-                                    ? ((tabsColumn.activeIndex === 4 || btnViewGroups.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                    : (tabsColumn.activeIndex === 4 ? Theme.accent : (btnViewGroups.hovered ? Theme.textPrimary : Theme.textMuted))
-                                font {
-                                    pixelSize: Theme.settingsNavSubFontSize
-                                    weight: tabsColumn.activeIndex === 4 ? Font.DemiBold : Font.Normal
-                                }
-                                Layout.fillWidth: true
-                                elide: Text.ElideRight
-                            }
-                        }
+                        SettingsNavButton {
+                            id: btnColorThemes
+                            pageIndex: 12
+                            activeIndex: tabsColumn.activeIndex
+                            indentLevel: 2
+                            text: qsTr("LNG_01109")
+                            inlineSvgBody: "<circle cx='13.5' cy='6.5' r='1.5' fill='{c}'/><circle cx='17.5' cy='10.5' r='1.5' fill='{c}'/><circle cx='8.5' cy='7.5' r='1.5' fill='{c}'/><circle cx='6.5' cy='12.5' r='1.5' fill='{c}'/><path d='M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z'/>"
+                            onClicked: tabsColumn.selectTab(12)
                         }
 
-
-                        onClicked: tabsColumn.selectTab(4)
-                    }
-
-                        // Layout Tools Page Button
-                    Button {
-                        id: btnTools
-                        Layout.fillWidth: true
-                        Layout.rightMargin: tabsColumn.activeIndex === 1 ? 0 : (Theme.settingsSidebarPadding + 10)
-                        height: Theme.settingsNavItemHeight
-                        implicitHeight: Theme.settingsNavItemHeight
-                        padding: 0
-                            topPadding: 0
-                            bottomPadding: 0
-                            leftPadding: 0
-                            rightPadding: 0
-                            hoverEnabled: true
-
-                        background: Rectangle {
-                            color: tabsColumn.activeIndex === 1
-                                ? (Theme.settingsStyle === "cloud" ? Theme.bgSelected : Theme.bgSurface)
-                                : (btnTools.hovered ? (Theme.settingsStyle === "cloud" ? Theme.bgHover : Theme.bgPanel) : "transparent")
-                            radius: Theme.radiusMd
-
-                            Rectangle {
-                                anchors.left: parent.left
-                                width: Theme.settingsNavIndicatorWidth
-                                height: parent.height
-                                color: Theme.accent
-                                visible: Theme.settingsStyle !== "cloud" && tabsColumn.activeIndex === 1
-                            }
+                        SettingsNavButton {
+                            id: btnDecodingSettings
+                            pageIndex: 9
+                            activeIndex: tabsColumn.activeIndex
+                            indentLevel: 1
+                            text: qsTr("LNG_00889")
+                            inlineSvgBody: "<rect x='3' y='6' width='18' height='11' rx='2'/><circle cx='9.5' cy='11.5' r='2.5'/><circle cx='16.5' cy='11.5' r='1.5'/><path d='M7 17v2h4v-2'/>"
+                            onClicked: tabsColumn.selectTab(9)
                         }
 
-                        contentItem: Item {
-                            RowLayout {
-                            anchors.fill: parent
-                            anchors.leftMargin: 12
-                            anchors.rightMargin: tabsColumn.activeIndex === 1 ? (Theme.settingsSidebarPadding + 14) : 10
-                            spacing: 12
-
-                            Item {
-                                Layout.alignment: Qt.AlignVCenter
-                                implicitWidth: Theme.settingsStyle === "cloud" ? 16 : 14
-                                implicitHeight: Theme.settingsStyle === "cloud" ? 16 : 14
-
-                                Image {
-                                    id: imgTools
-                                    source: "qrc:/images/menu-tools.svg"
-                                    anchors.fill: parent
-                                    fillMode: Image.PreserveAspectFit
-                                    sourceSize: Qt.size(Math.max(1, Math.round(width * 2)), Math.max(1, Math.round(height * 2)))
-                                    smooth: true
-                                    mipmap: true
-                                    layer.enabled: true
-                                    layer.textureSize: Qt.size(Math.max(1, Math.round(width * 2)), Math.max(1, Math.round(height * 2)))
-                                }
-
-                                ColorOverlay {
-                                    anchors.fill: imgTools
-                                    source: imgTools
-                                    color: Theme.settingsStyle === "cloud"
-                                        ? ((tabsColumn.activeIndex === 1 || btnTools.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                        : (tabsColumn.activeIndex === 1 ? Theme.accent : (btnTools.hovered ? Theme.iconHover : Theme.textMuted))
-                                    cached: true
-                                }
-                            }
-
-                            Text {
-                                text: qsTr("LNG_01125")
-                                color: Theme.settingsStyle === "cloud"
-                                    ? ((tabsColumn.activeIndex === 1 || btnTools.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                    : (tabsColumn.activeIndex === 1 ? Theme.accent : (btnTools.hovered ? Theme.textPrimary : Theme.textMuted))
-                                font {
-                                    pixelSize: Theme.settingsNavFontSize
-                                    weight: tabsColumn.activeIndex === 1 ? Font.DemiBold : Font.Normal
-                                }
-                                Layout.fillWidth: true
-                                elide: Text.ElideRight
-                            }
-                        }
+                        SettingsNavButton {
+                            id: btnRemoteControl
+                            pageIndex: 10
+                            activeIndex: tabsColumn.activeIndex
+                            indentLevel: 1
+                            text: qsTr("LNG_00890")
+                            inlineSvgBody: "<circle cx='12' cy='12' r='9'/><line x1='3' y1='12' x2='21' y2='12'/><path d='M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'/>"
+                            showRunningBadge: RemoteControl.running
+                            onClicked: tabsColumn.selectTab(10)
                         }
 
-
-                        onClicked: tabsColumn.selectTab(1)
-                    }
-
-                        // General Settings Page Button
-                    Button {
-                        id: btnSettings
-                        Layout.fillWidth: true
-                        Layout.rightMargin: tabsColumn.activeIndex === 5 ? 0 : (Theme.settingsSidebarPadding + 10)
-                        height: Theme.settingsNavItemHeight
-                        implicitHeight: Theme.settingsNavItemHeight
-                        padding: 0
-                            topPadding: 0
-                            bottomPadding: 0
-                            leftPadding: 0
-                            rightPadding: 0
-                            hoverEnabled: true
-
-                        background: Rectangle {
-                            color: tabsColumn.activeIndex === 5
-                                ? (Theme.settingsStyle === "cloud" ? Theme.bgSelected : Theme.bgSurface)
-                                : (btnSettings.hovered ? (Theme.settingsStyle === "cloud" ? Theme.bgHover : Theme.bgPanel) : "transparent")
-                            radius: Theme.radiusMd
-
-                            Rectangle {
-                                anchors.left: parent.left
-                                width: Theme.settingsNavIndicatorWidth
-                                height: parent.height
-                                color: Theme.accent
-                                visible: Theme.settingsStyle !== "cloud" && tabsColumn.activeIndex === 5
-                            }
+                        SettingsNavButton {
+                            id: btnImportExport
+                            pageIndex: 7
+                            activeIndex: tabsColumn.activeIndex
+                            text: qsTr("LNG_00551")
+                            iconSource: "qrc:/images/menu-backup.svg"
+                            onClicked: tabsColumn.selectTab(7)
                         }
 
-                        contentItem: Item {
-                            RowLayout {
-                            anchors.fill: parent
-                            anchors.leftMargin: 12
-                            anchors.rightMargin: tabsColumn.activeIndex === 5 ? (Theme.settingsSidebarPadding + 14) : 10
-                            spacing: 12
-
-                            Item {
-                                Layout.alignment: Qt.AlignVCenter
-                                implicitWidth: Theme.settingsStyle === "cloud" ? 16 : 14
-                                implicitHeight: Theme.settingsStyle === "cloud" ? 16 : 14
-
-                                Image {
-                                    id: imgSettings
-                                    source: "qrc:/images/menu-settings.svg"
-                                    anchors.fill: parent
-                                    fillMode: Image.PreserveAspectFit
-                                    sourceSize: Qt.size(Math.max(1, Math.round(width * 2)), Math.max(1, Math.round(height * 2)))
-                                    smooth: true
-                                    mipmap: true
-                                    layer.enabled: true
-                                    layer.textureSize: Qt.size(Math.max(1, Math.round(width * 2)), Math.max(1, Math.round(height * 2)))
-                                }
-
-                                ColorOverlay {
-                                    anchors.fill: imgSettings
-                                    source: imgSettings
-                                    color: Theme.settingsStyle === "cloud"
-                                        ? ((tabsColumn.activeIndex === 5 || btnSettings.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                        : (tabsColumn.activeIndex === 5 ? Theme.accent : (btnSettings.hovered ? Theme.iconHover : Theme.textMuted))
-                                    cached: true
-                                }
-                            }
-
-                            Text {
-                                text: qsTr("LNG_00311")
-                                color: Theme.settingsStyle === "cloud"
-                                    ? ((tabsColumn.activeIndex === 5 || btnSettings.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                    : (tabsColumn.activeIndex === 5 ? Theme.accent : (btnSettings.hovered ? Theme.textPrimary : Theme.textMuted))
-                                font {
-                                    pixelSize: Theme.settingsNavFontSize
-                                    weight: tabsColumn.activeIndex === 5 ? Font.DemiBold : Font.Normal
-                                }
-                                Layout.fillWidth: true
-                                elide: Text.ElideRight
-                            }
-                        }
+                        SettingsNavButton {
+                            id: btnChangelog
+                            pageIndex: 8
+                            activeIndex: tabsColumn.activeIndex
+                            text: qsTr("LNG_00310")
+                            iconSource: "qrc:/images/menu-changelog.svg"
+                            onClicked: tabsColumn.selectTab(8)
                         }
 
-
-                        onClicked: tabsColumn.selectTab(5)
-                    }
-
-                        // User Interface Button (indented in KVision, flush-left in Cloud)
-                    Button {
-                        id: btnUiSettings
-                        Layout.fillWidth: true
-                        Layout.rightMargin: tabsColumn.activeIndex === 6 ? 0 : (Theme.settingsSidebarPadding + 10)
-                        Layout.leftMargin: Theme.settingsStyle === "cloud" ? 0 : 14
-                        height: Theme.settingsStyle === "cloud" ? Theme.settingsNavItemHeight : Theme.settingsNavSubItemHeight
-                        implicitHeight: Theme.settingsStyle === "cloud" ? Theme.settingsNavItemHeight : Theme.settingsNavSubItemHeight
-                        padding: 0
-                            topPadding: 0
-                            bottomPadding: 0
-                            leftPadding: 0
-                            rightPadding: 0
-                            hoverEnabled: true
-
-                        background: Rectangle {
-                            color: tabsColumn.activeIndex === 6
-                                ? (Theme.settingsStyle === "cloud" ? Theme.bgSelected : Theme.bgSurface)
-                                : (btnUiSettings.hovered ? (Theme.settingsStyle === "cloud" ? Theme.bgHover : Theme.bgPanel) : "transparent")
-                            radius: Theme.radiusMd
-
-                            Rectangle {
-                                anchors.left: parent.left
-                                width: Theme.settingsNavIndicatorWidth
-                                height: parent.height
-                                color: Theme.accent
-                                visible: Theme.settingsStyle !== "cloud" && tabsColumn.activeIndex === 6
-                            }
+                        SettingsNavButton {
+                            id: btnAbout
+                            pageIndex: 11
+                            activeIndex: tabsColumn.activeIndex
+                            text: qsTr("LNG_01079")
+                            inlineSvgBody: "<circle cx='12' cy='12' r='9'/><line x1='12' y1='11' x2='12' y2='16'/><circle cx='12' cy='8' r='0.5' fill='{c}'/>"
+                            onClicked: tabsColumn.selectTab(11)
                         }
-
-                        contentItem: Item {
-                            RowLayout {
-                            anchors.fill: parent
-                            anchors.leftMargin: Theme.settingsStyle === "cloud" ? 12 : 10
-                            anchors.rightMargin: tabsColumn.activeIndex === 6 ? (Theme.settingsSidebarPadding + 14) : 10
-                            spacing: Theme.settingsStyle === "cloud" ? 12 : 10
-
-                            Item {
-                                Layout.alignment: Qt.AlignVCenter
-                                implicitWidth: Theme.settingsStyle === "cloud" ? 16 : 13
-                                implicitHeight: Theme.settingsStyle === "cloud" ? 16 : 13
-
-                                Image {
-                                    id: imgUiSettings
-                                    source: "qrc:/images/menu-ui.svg"
-                                    anchors.fill: parent
-                                    fillMode: Image.PreserveAspectFit
-                                    sourceSize: Qt.size(Math.max(1, Math.round(width * 2)), Math.max(1, Math.round(height * 2)))
-                                    smooth: true
-                                    mipmap: true
-                                    layer.enabled: true
-                                    layer.textureSize: Qt.size(Math.max(1, Math.round(width * 2)), Math.max(1, Math.round(height * 2)))
-                                }
-
-                                ColorOverlay {
-                                    anchors.fill: imgUiSettings
-                                    source: imgUiSettings
-                                    color: Theme.settingsStyle === "cloud"
-                                        ? ((tabsColumn.activeIndex === 6 || btnUiSettings.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                        : (tabsColumn.activeIndex === 6 ? Theme.accent : (btnUiSettings.hovered ? Theme.iconHover : Theme.textMuted))
-                                    cached: true
-                                }
-                            }
-
-                            Text {
-                                text: qsTr("LNG_00653")
-                                color: Theme.settingsStyle === "cloud"
-                                    ? ((tabsColumn.activeIndex === 6 || btnUiSettings.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                    : (tabsColumn.activeIndex === 6 ? Theme.accent : (btnUiSettings.hovered ? Theme.textPrimary : Theme.textMuted))
-                                font {
-                                    pixelSize: Theme.settingsNavSubFontSize
-                                    weight: tabsColumn.activeIndex === 6 ? Font.DemiBold : Font.Normal
-                                }
-                                Layout.fillWidth: true
-                                elide: Text.ElideRight
-                            }
-                        }
-                        }
-
-
-                        onClicked: tabsColumn.selectTab(6)
-                    }
-
-                        // Color Themes Button (nested in KVision, flush-left in Cloud)
-                    Button {
-                        id: btnColorThemes
-                        Layout.fillWidth: true
-                        Layout.rightMargin: tabsColumn.activeIndex === 12 ? 0 : (Theme.settingsSidebarPadding + 10)
-                        Layout.leftMargin: Theme.settingsStyle === "cloud" ? 0 : 28
-                        Layout.topMargin: Theme.settingsStyle === "cloud" ? 0 : -3
-                        height: Theme.settingsStyle === "cloud" ? Theme.settingsNavItemHeight : Theme.settingsNavNestedItemHeight
-                        implicitHeight: Theme.settingsStyle === "cloud" ? Theme.settingsNavItemHeight : Theme.settingsNavNestedItemHeight
-                        padding: 0
-                            topPadding: 0
-                            bottomPadding: 0
-                            leftPadding: 0
-                            rightPadding: 0
-                            hoverEnabled: true
-
-                        background: Rectangle {
-                            color: tabsColumn.activeIndex === 12
-                                ? (Theme.settingsStyle === "cloud" ? Theme.bgSelected : Theme.bgSurface)
-                                : (btnColorThemes.hovered ? (Theme.settingsStyle === "cloud" ? Theme.bgHover : Theme.bgPanel) : "transparent")
-                            radius: Theme.radiusMd
-
-                            Rectangle {
-                                anchors.left: parent.left
-                                width: Theme.settingsNavIndicatorWidth
-                                height: parent.height
-                                color: Theme.accent
-                                visible: Theme.settingsStyle !== "cloud" && tabsColumn.activeIndex === 12
-                            }
-                        }
-
-                        contentItem: Item {
-                            RowLayout {
-                            anchors.fill: parent
-                            anchors.leftMargin: Theme.settingsStyle === "cloud" ? 12 : 10
-                            anchors.rightMargin: tabsColumn.activeIndex === 12 ? (Theme.settingsSidebarPadding + 14) : 10
-                            spacing: Theme.settingsStyle === "cloud" ? 12 : 8
-
-                            Image {
-                                Layout.alignment: Qt.AlignVCenter
-                                Layout.preferredWidth: Theme.settingsStyle === "cloud" ? 16 : 12
-                                Layout.preferredHeight: Theme.settingsStyle === "cloud" ? 16 : 12
-                                sourceSize: Qt.size(width * 2, height * 2)
-                                smooth: true
-                                mipmap: true
-                                fillMode: Image.PreserveAspectFit
-                                source: {
-                                    var c = Theme.svg(Theme.settingsStyle === "cloud"
-                                        ? ((tabsColumn.activeIndex === 12 || btnColorThemes.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                        : (tabsColumn.activeIndex === 12 ? Theme.iconAccent : (btnColorThemes.hovered ? Theme.iconHover : Theme.iconMuted)));
-                                    return "data:image/svg+xml;utf8," +
-                                           "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
-                                           "<circle cx='13.5' cy='6.5' r='1.5' fill='" + c + "'/><circle cx='17.5' cy='10.5' r='1.5' fill='" + c + "'/><circle cx='8.5' cy='7.5' r='1.5' fill='" + c + "'/><circle cx='6.5' cy='12.5' r='1.5' fill='" + c + "'/><path d='M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z'/></svg>";
-                                }
-                            }
-
-                            Text {
-                                text: qsTr("LNG_01109")
-                                color: Theme.settingsStyle === "cloud"
-                                    ? ((tabsColumn.activeIndex === 12 || btnColorThemes.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                    : (tabsColumn.activeIndex === 12 ? Theme.accent : (btnColorThemes.hovered ? Theme.textPrimary : Theme.textMuted))
-                                font {
-                                    pixelSize: Theme.settingsNavSubFontSize
-                                    weight: tabsColumn.activeIndex === 12 ? Font.DemiBold : Font.Normal
-                                }
-                                Layout.fillWidth: true
-                                elide: Text.ElideRight
-                            }
-                        }
-                        }
-
-
-                        onClicked: tabsColumn.selectTab(12)
-                    }
-
-                        // Decoding & Quality Button (indented in KVision, flush-left in Cloud)
-                    Button {
-                        id: btnDecodingSettings
-                        Layout.fillWidth: true
-                        Layout.rightMargin: tabsColumn.activeIndex === 9 ? 0 : (Theme.settingsSidebarPadding + 10)
-                        Layout.leftMargin: Theme.settingsStyle === "cloud" ? 0 : 14
-                        height: Theme.settingsStyle === "cloud" ? Theme.settingsNavItemHeight : Theme.settingsNavSubItemHeight
-                        implicitHeight: Theme.settingsStyle === "cloud" ? Theme.settingsNavItemHeight : Theme.settingsNavSubItemHeight
-                        padding: 0
-                            topPadding: 0
-                            bottomPadding: 0
-                            leftPadding: 0
-                            rightPadding: 0
-                            hoverEnabled: true
-
-                        background: Rectangle {
-                            color: tabsColumn.activeIndex === 9
-                                ? (Theme.settingsStyle === "cloud" ? Theme.bgSelected : Theme.bgSurface)
-                                : (btnDecodingSettings.hovered ? (Theme.settingsStyle === "cloud" ? Theme.bgHover : Theme.bgPanel) : "transparent")
-                            radius: Theme.radiusMd
-
-                            Rectangle {
-                                anchors.left: parent.left
-                                width: Theme.settingsNavIndicatorWidth
-                                height: parent.height
-                                color: Theme.accent
-                                visible: Theme.settingsStyle !== "cloud" && tabsColumn.activeIndex === 9
-                            }
-                        }
-
-                        contentItem: Item {
-                            RowLayout {
-                            anchors.fill: parent
-                            anchors.leftMargin: Theme.settingsStyle === "cloud" ? 12 : 10
-                            anchors.rightMargin: tabsColumn.activeIndex === 9 ? (Theme.settingsSidebarPadding + 14) : 10
-                            spacing: Theme.settingsStyle === "cloud" ? 12 : 10
-
-                            Image {
-                                Layout.alignment: Qt.AlignVCenter
-                                Layout.preferredWidth: Theme.settingsStyle === "cloud" ? 16 : 13
-                                Layout.preferredHeight: Theme.settingsStyle === "cloud" ? 16 : 13
-                                sourceSize: Qt.size(width * 2, height * 2)
-                                smooth: true
-                                mipmap: true
-                                fillMode: Image.PreserveAspectFit
-                                source: {
-                                    var c = Theme.svg(Theme.settingsStyle === "cloud"
-                                        ? ((tabsColumn.activeIndex === 9 || btnDecodingSettings.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                        : (tabsColumn.activeIndex === 9 ? Theme.iconAccent : (btnDecodingSettings.hovered ? Theme.iconHover : Theme.iconMuted)));
-                                    return "data:image/svg+xml;utf8," +
-                                           "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
-                                           "<rect x='3' y='6' width='18' height='11' rx='2'/><circle cx='9.5' cy='11.5' r='2.5'/><circle cx='16.5' cy='11.5' r='1.5'/><path d='M7 17v2h4v-2'/></svg>";
-                                }
-                            }
-
-                            Text {
-                                text: qsTr("LNG_00889")
-                                color: Theme.settingsStyle === "cloud"
-                                    ? ((tabsColumn.activeIndex === 9 || btnDecodingSettings.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                    : (tabsColumn.activeIndex === 9 ? Theme.accent : (btnDecodingSettings.hovered ? Theme.textPrimary : Theme.textMuted))
-                                font {
-                                    pixelSize: Theme.settingsNavSubFontSize
-                                    weight: tabsColumn.activeIndex === 9 ? Font.DemiBold : Font.Normal
-                                }
-                                Layout.fillWidth: true
-                                elide: Text.ElideRight
-                            }
-                        }
-                        }
-
-
-                        onClicked: tabsColumn.selectTab(9)
-                    }
-
-                        // Remote Control Button (indented in KVision, flush-left in Cloud)
-                    Button {
-                        id: btnRemoteControl
-                        Layout.fillWidth: true
-                        Layout.rightMargin: tabsColumn.activeIndex === 10 ? 0 : (Theme.settingsSidebarPadding + 10)
-                        Layout.leftMargin: Theme.settingsStyle === "cloud" ? 0 : 14
-                        height: Theme.settingsStyle === "cloud" ? Theme.settingsNavItemHeight : Theme.settingsNavSubItemHeight
-                        implicitHeight: Theme.settingsStyle === "cloud" ? Theme.settingsNavItemHeight : Theme.settingsNavSubItemHeight
-                        padding: 0
-                            topPadding: 0
-                            bottomPadding: 0
-                            leftPadding: 0
-                            rightPadding: 0
-                            hoverEnabled: true
-
-                        background: Rectangle {
-                            color: tabsColumn.activeIndex === 10
-                                ? (Theme.settingsStyle === "cloud" ? Theme.bgSelected : Theme.bgSurface)
-                                : (btnRemoteControl.hovered ? (Theme.settingsStyle === "cloud" ? Theme.bgHover : Theme.bgPanel) : "transparent")
-                            radius: Theme.radiusMd
-
-                            Rectangle {
-                                anchors.left: parent.left
-                                width: Theme.settingsNavIndicatorWidth
-                                height: parent.height
-                                color: Theme.accent
-                                visible: Theme.settingsStyle !== "cloud" && tabsColumn.activeIndex === 10
-                            }
-                        }
-
-                        contentItem: Item {
-                            RowLayout {
-                            anchors.fill: parent
-                            anchors.leftMargin: Theme.settingsStyle === "cloud" ? 12 : 10
-                            anchors.rightMargin: tabsColumn.activeIndex === 10 ? (Theme.settingsSidebarPadding + 14) : 10
-                            spacing: Theme.settingsStyle === "cloud" ? 12 : 10
-
-                            Image {
-                                Layout.alignment: Qt.AlignVCenter
-                                Layout.preferredWidth: Theme.settingsStyle === "cloud" ? 16 : 13
-                                Layout.preferredHeight: Theme.settingsStyle === "cloud" ? 16 : 13
-                                sourceSize: Qt.size(width * 2, height * 2)
-                                smooth: true
-                                mipmap: true
-                                fillMode: Image.PreserveAspectFit
-                                source: {
-                                    var c = Theme.svg(Theme.settingsStyle === "cloud"
-                                        ? ((tabsColumn.activeIndex === 10 || btnRemoteControl.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                        : (tabsColumn.activeIndex === 10 ? Theme.iconAccent : (btnRemoteControl.hovered ? Theme.iconHover : Theme.iconMuted)));
-                                    return "data:image/svg+xml;utf8," +
-                                           "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
-                                           "<circle cx='12' cy='12' r='9'/><line x1='3' y1='12' x2='21' y2='12'/><path d='M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'/></svg>";
-                                }
-                            }
-
-                            Text {
-                                text: qsTr("LNG_00890")
-                                color: Theme.settingsStyle === "cloud"
-                                    ? ((tabsColumn.activeIndex === 10 || btnRemoteControl.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                    : (tabsColumn.activeIndex === 10 ? Theme.accent : (btnRemoteControl.hovered ? Theme.textPrimary : Theme.textMuted))
-                                font {
-                                    pixelSize: Theme.settingsNavSubFontSize
-                                    weight: tabsColumn.activeIndex === 10 ? Font.DemiBold : Font.Normal
-                                }
-                                Layout.fillWidth: true
-                                elide: Text.ElideRight
-                            }
-
-                            Image {
-                                Layout.preferredWidth: 15
-                                Layout.preferredHeight: 15
-                                sourceSize: Qt.size(30, 30)
-                                smooth: true
-                                mipmap: true
-                                fillMode: Image.PreserveAspectFit
-                                visible: Theme.settingsStyle === "cloud" && RemoteControl.running
-                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.ok) + "' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg>"
-                            }
-
-                            Rectangle {
-                                width: 7
-                                height: 7
-                                radius: 3.5
-                                color: Theme.ok
-                                visible: Theme.settingsStyle !== "cloud" && RemoteControl.running
-                            }
-                        }
-                        }
-
-
-                        onClicked: tabsColumn.selectTab(10)
-                    }
-
-                        // Import / Export Settings Page Button
-                    Button {
-                        id: btnImportExport
-                        Layout.fillWidth: true
-                        Layout.rightMargin: tabsColumn.activeIndex === 7 ? 0 : (Theme.settingsSidebarPadding + 10)
-                        height: Theme.settingsNavItemHeight
-                        implicitHeight: Theme.settingsNavItemHeight
-                        padding: 0
-                            topPadding: 0
-                            bottomPadding: 0
-                            leftPadding: 0
-                            rightPadding: 0
-                            hoverEnabled: true
-
-                        background: Rectangle {
-                            color: tabsColumn.activeIndex === 7
-                                ? (Theme.settingsStyle === "cloud" ? Theme.bgSelected : Theme.bgSurface)
-                                : (btnImportExport.hovered ? (Theme.settingsStyle === "cloud" ? Theme.bgHover : Theme.bgPanel) : "transparent")
-                            radius: Theme.radiusMd
-
-                            Rectangle {
-                                anchors.left: parent.left
-                                width: Theme.settingsNavIndicatorWidth
-                                height: parent.height
-                                color: Theme.accent
-                                visible: Theme.settingsStyle !== "cloud" && tabsColumn.activeIndex === 7
-                            }
-                        }
-
-                        contentItem: Item {
-                            RowLayout {
-                            anchors.fill: parent
-                            anchors.leftMargin: 12
-                            anchors.rightMargin: tabsColumn.activeIndex === 7 ? (Theme.settingsSidebarPadding + 14) : 10
-                            spacing: 12
-
-                            Item {
-                                Layout.alignment: Qt.AlignVCenter
-                                implicitWidth: Theme.settingsStyle === "cloud" ? 16 : 14
-                                implicitHeight: Theme.settingsStyle === "cloud" ? 16 : 14
-
-                                Image {
-                                    id: imgImportExport
-                                    source: "qrc:/images/menu-backup.svg"
-                                    anchors.fill: parent
-                                    fillMode: Image.PreserveAspectFit
-                                    sourceSize: Qt.size(Math.max(1, Math.round(width * 2)), Math.max(1, Math.round(height * 2)))
-                                    smooth: true
-                                    mipmap: true
-                                    layer.enabled: true
-                                    layer.textureSize: Qt.size(Math.max(1, Math.round(width * 2)), Math.max(1, Math.round(height * 2)))
-                                }
-
-                                ColorOverlay {
-                                    anchors.fill: imgImportExport
-                                    source: imgImportExport
-                                    color: Theme.settingsStyle === "cloud"
-                                        ? ((tabsColumn.activeIndex === 7 || btnImportExport.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                        : (tabsColumn.activeIndex === 7 ? Theme.accent : (btnImportExport.hovered ? Theme.iconHover : Theme.textMuted))
-                                    cached: true
-                                }
-                            }
-
-                            Text {
-                                text: qsTr("LNG_00551")
-                                color: Theme.settingsStyle === "cloud"
-                                    ? ((tabsColumn.activeIndex === 7 || btnImportExport.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                    : (tabsColumn.activeIndex === 7 ? Theme.accent : (btnImportExport.hovered ? Theme.textPrimary : Theme.textMuted))
-                                font {
-                                    pixelSize: Theme.settingsNavFontSize
-                                    weight: tabsColumn.activeIndex === 7 ? Font.DemiBold : Font.Normal
-                                }
-                                Layout.fillWidth: true
-                                elide: Text.ElideRight
-                            }
-                        }
-                        }
-
-
-                        onClicked: tabsColumn.selectTab(7)
-                    }
-
-                        // Changelog Page Button
-                    Button {
-                        id: btnChangelog
-                        Layout.fillWidth: true
-                        Layout.rightMargin: tabsColumn.activeIndex === 8 ? 0 : (Theme.settingsSidebarPadding + 10)
-                        height: Theme.settingsNavItemHeight
-                        implicitHeight: Theme.settingsNavItemHeight
-                        padding: 0
-                            topPadding: 0
-                            bottomPadding: 0
-                            leftPadding: 0
-                            rightPadding: 0
-                            hoverEnabled: true
-
-                        background: Rectangle {
-                            color: tabsColumn.activeIndex === 8
-                                ? (Theme.settingsStyle === "cloud" ? Theme.bgSelected : Theme.bgSurface)
-                                : (btnChangelog.hovered ? (Theme.settingsStyle === "cloud" ? Theme.bgHover : Theme.bgPanel) : "transparent")
-                            radius: Theme.radiusMd
-
-                            Rectangle {
-                                anchors.left: parent.left
-                                width: Theme.settingsNavIndicatorWidth
-                                height: parent.height
-                                color: Theme.accent
-                                visible: Theme.settingsStyle !== "cloud" && tabsColumn.activeIndex === 8
-                            }
-                        }
-
-                        contentItem: Item {
-                            RowLayout {
-                            anchors.fill: parent
-                            anchors.leftMargin: 12
-                            anchors.rightMargin: tabsColumn.activeIndex === 8 ? (Theme.settingsSidebarPadding + 14) : 10
-                            spacing: 12
-
-                            Item {
-                                Layout.alignment: Qt.AlignVCenter
-                                implicitWidth: Theme.settingsStyle === "cloud" ? 16 : 14
-                                implicitHeight: Theme.settingsStyle === "cloud" ? 16 : 14
-
-                                Image {
-                                    id: imgChangelog
-                                    source: "qrc:/images/menu-changelog.svg"
-                                    anchors.fill: parent
-                                    fillMode: Image.PreserveAspectFit
-                                    sourceSize: Qt.size(Math.max(1, Math.round(width * 2)), Math.max(1, Math.round(height * 2)))
-                                    smooth: true
-                                    mipmap: true
-                                    layer.enabled: true
-                                    layer.textureSize: Qt.size(Math.max(1, Math.round(width * 2)), Math.max(1, Math.round(height * 2)))
-                                }
-
-                                ColorOverlay {
-                                    anchors.fill: imgChangelog
-                                    source: imgChangelog
-                                    color: Theme.settingsStyle === "cloud"
-                                        ? ((tabsColumn.activeIndex === 8 || btnChangelog.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                        : (tabsColumn.activeIndex === 8 ? Theme.accent : (btnChangelog.hovered ? Theme.iconHover : Theme.textMuted))
-                                    cached: true
-                                }
-                            }
-
-                            Text {
-                                text: qsTr("LNG_00310")
-                                color: Theme.settingsStyle === "cloud"
-                                    ? ((tabsColumn.activeIndex === 8 || btnChangelog.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                    : (tabsColumn.activeIndex === 8 ? Theme.accent : (btnChangelog.hovered ? Theme.textPrimary : Theme.textMuted))
-                                font {
-                                    pixelSize: Theme.settingsNavFontSize
-                                    weight: tabsColumn.activeIndex === 8 ? Font.DemiBold : Font.Normal
-                                }
-                                Layout.fillWidth: true
-                                elide: Text.ElideRight
-                            }
-                        }
-                        }
-
-
-                        onClicked: tabsColumn.selectTab(8)
-                    }
-
-                        // About Page Button
-                    Button {
-                        id: btnAbout
-                        Layout.fillWidth: true
-                        Layout.rightMargin: tabsColumn.activeIndex === 11 ? 0 : (Theme.settingsSidebarPadding + 10)
-                        height: Theme.settingsNavItemHeight
-                        implicitHeight: Theme.settingsNavItemHeight
-                        padding: 0
-                            topPadding: 0
-                            bottomPadding: 0
-                            leftPadding: 0
-                            rightPadding: 0
-                            hoverEnabled: true
-
-                        background: Rectangle {
-                            color: tabsColumn.activeIndex === 11
-                                ? (Theme.settingsStyle === "cloud" ? Theme.bgSelected : Theme.bgSurface)
-                                : (btnAbout.hovered ? (Theme.settingsStyle === "cloud" ? Theme.bgHover : Theme.bgPanel) : "transparent")
-                            radius: Theme.radiusMd
-
-                            Rectangle {
-                                anchors.left: parent.left
-                                width: Theme.settingsNavIndicatorWidth
-                                height: parent.height
-                                color: Theme.accent
-                                visible: Theme.settingsStyle !== "cloud" && tabsColumn.activeIndex === 11
-                            }
-                        }
-
-                        contentItem: Item {
-                            RowLayout {
-                            anchors.fill: parent
-                            anchors.leftMargin: 12
-                            anchors.rightMargin: tabsColumn.activeIndex === 11 ? (Theme.settingsSidebarPadding + 14) : 10
-                            spacing: 12
-
-                            Image {
-                                Layout.alignment: Qt.AlignVCenter
-                                Layout.preferredWidth: Theme.settingsStyle === "cloud" ? 16 : 14
-                                Layout.preferredHeight: Theme.settingsStyle === "cloud" ? 16 : 14
-                                sourceSize: Qt.size(width * 2, height * 2)
-                                smooth: true
-                                mipmap: true
-                                fillMode: Image.PreserveAspectFit
-                                source: {
-                                    var c = Theme.svg(Theme.settingsStyle === "cloud"
-                                        ? ((tabsColumn.activeIndex === 11 || btnAbout.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                        : (tabsColumn.activeIndex === 11 ? Theme.iconAccent : (btnAbout.hovered ? Theme.iconHover : Theme.iconMuted)));
-                                    return "data:image/svg+xml;utf8," +
-                                           "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
-                                           "<circle cx='12' cy='12' r='9'/><line x1='12' y1='11' x2='12' y2='16'/><circle cx='12' cy='8' r='0.5' fill='" + c + "'/></svg>";
-                                }
-                            }
-
-                            Text {
-                                text: qsTr("LNG_01079")
-                                color: Theme.settingsStyle === "cloud"
-                                    ? ((tabsColumn.activeIndex === 11 || btnAbout.hovered) ? Theme.textPrimary : Theme.textMuted)
-                                    : (tabsColumn.activeIndex === 11 ? Theme.accent : (btnAbout.hovered ? Theme.textPrimary : Theme.textMuted))
-                                font {
-                                    pixelSize: Theme.settingsNavFontSize
-                                    weight: tabsColumn.activeIndex === 11 ? Font.DemiBold : Font.Normal
-                                }
-                                Layout.fillWidth: true
-                                elide: Text.ElideRight
-                            }
-                        }
-                        }
-
-
-                        onClicked: tabsColumn.selectTab(11)
-                    }
                     }
                 }
 
-                // Classic KVision pulsing update ring
+                // Pulsing update ring
                 MouseArea {
                     id: updateArea
                     Layout.fillWidth: true
                     Layout.rightMargin: Theme.settingsSidebarPadding + 10
                     implicitHeight: updateLayout.implicitHeight
-                    visible: Theme.settingsStyle !== "cloud" && rootOptionsPanel.hasNewVersion
+                    visible: Theme.settingsNavShowUpdateRing && rootOptionsPanel.hasNewVersion
                     cursorShape: Qt.PointingHandCursor
                     hoverEnabled: true
                     onClicked: {
@@ -2289,31 +1306,11 @@ FocusScope {
                             Layout.fillWidth: true
                         }
 
-                        GroupBox {
+                        SettingsCard {
                             title: qsTr("LNG_00305")
                             Layout.fillWidth: true
 
-                            leftPadding: Theme.settingsCardPadding
-                            rightPadding: Theme.settingsCardPadding
-                            bottomPadding: Theme.settingsCardPadding
-                            topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                            background: Rectangle {
-                                color: Theme.bgPanel
-                                border.color: Theme.border
-                                border.width: 1
-                                radius: Theme.settingsCardRadius
-                            }
-                            label: Text {
-                                x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                                y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                                width: parent.availableWidth
-                                text: parent.title
-                                color: Theme.settingsSectionTitleColor
-                                font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                                font.pixelSize: Theme.settingsSectionTitleSize
-                                elide: Text.ElideRight
-                            }
 
                             ColumnLayout {
                                 anchors.fill: parent
@@ -2348,31 +1345,11 @@ FocusScope {
                             }
                         }
 
-                        GroupBox {
+                        SettingsCard {
                             title: qsTr("LNG_00302")
                             Layout.fillWidth: true
 
-                            leftPadding: Theme.settingsCardPadding
-                            rightPadding: Theme.settingsCardPadding
-                            bottomPadding: Theme.settingsCardPadding
-                            topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                            background: Rectangle {
-                                color: Theme.bgPanel
-                                border.color: Theme.border
-                                border.width: 1
-                                radius: Theme.settingsCardRadius
-                            }
-                            label: Text {
-                                x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                                y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                                width: parent.availableWidth
-                                text: parent.title
-                                color: Theme.settingsSectionTitleColor
-                                font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                                font.pixelSize: Theme.settingsSectionTitleSize
-                                elide: Text.ElideRight
-                            }
 
                             ColumnLayout {
                                 anchors.fill: parent
@@ -2519,32 +1496,12 @@ FocusScope {
                         Layout.fillWidth: true
                     }
 
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_00297")
                         enabled: toolsUnlockSwitch.checked && !(Utils.currentLayout() && Utils.currentLayout().fullScreenIndex >= 0)
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         GridLayout {
                             columns: 3
@@ -2675,32 +1632,12 @@ FocusScope {
                         }
                     }
 
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_00294")
                         enabled: toolsUnlockSwitch.checked
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -2752,32 +1689,12 @@ FocusScope {
                         }
                     }
 
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_00293")
                         enabled: toolsUnlockSwitch.checked
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         RowLayout {
                             anchors.fill: parent
@@ -2912,31 +1829,11 @@ FocusScope {
                     }
 
                     // Group 3: NVR Preset List
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_00280")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             id: presetRowsCol
@@ -3012,31 +1909,11 @@ FocusScope {
                     }
 
                     // Group 1: General Camera Presets
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_00289")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             id: regularRowsCol
@@ -3087,32 +1964,12 @@ FocusScope {
                     }
 
                     // Group 2: NVR Views (Only when NVR layouts configured)
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_00284")
                         visible: rootOptionsPanel.nvrIndices.length > 0
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             id: nvrRowsCol
@@ -3213,31 +2070,11 @@ FocusScope {
                         }
                     }
 
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_00273")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -3593,31 +2430,11 @@ FocusScope {
                         }
                     }
 
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_00790")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -3668,31 +2485,11 @@ FocusScope {
                         }
                     }
 
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_00269")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -3720,31 +2517,11 @@ FocusScope {
                         }
                     }
 
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_00249")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -3794,31 +2571,11 @@ FocusScope {
                         }
                     }
 
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_00242")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -4010,31 +2767,11 @@ FocusScope {
                         }
                     }
 
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_00239")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -4288,31 +3025,11 @@ FocusScope {
                         }
                     }
 
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_00232")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -4420,31 +3137,11 @@ FocusScope {
                         }
                     }
 
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_00735")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -4597,31 +3294,11 @@ FocusScope {
                         }
                     }
 
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_00266")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -4727,31 +3404,11 @@ FocusScope {
                         }
                     }
 
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_00260")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -5546,31 +4203,11 @@ FocusScope {
                     }
 
                     // Export GroupBox
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_00553")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -5607,31 +4244,11 @@ FocusScope {
                     }
 
                     // Import GroupBox
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_00556")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -5674,31 +4291,11 @@ FocusScope {
                     }
 
                     // Active config file info GroupBox
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_00559")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -5858,7 +4455,7 @@ FocusScope {
                         font.bold: true
                     }
 
-                    GroupBox {
+                    SettingsCard {
                         id: gpuDecodingGroup
                         title: qsTr("LNG_00837")
                         Layout.fillWidth: true
@@ -5881,27 +4478,7 @@ FocusScope {
                             }
                         }
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
-
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: RowLayout {
-                            x: Theme.settingsSectionTitleInsideCard ? gpuDecodingGroup.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            spacing: 6
-                            Text {
-                                text: gpuDecodingGroup.title
-                                color: Theme.settingsSectionTitleColor
-                                font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                                font.pixelSize: Theme.settingsSectionTitleSize
-                            }
+                        headerExtra: Component {
                             Button {
                                 id: gpuInfoBtn
                                 implicitWidth: 18
@@ -6231,27 +4808,7 @@ FocusScope {
                         title: qsTr("LNG_00957")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -6344,31 +4901,11 @@ FocusScope {
                     }
 
                     // Global Camera Stream switcher (Auto / Main / Sub)
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_00861")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -6679,32 +5216,12 @@ FocusScope {
                     }
 
                     // Protocol & TLS Security card
-                    GroupBox {
+                    SettingsCard {
                         visible: !Context.isAuxiliary
                         title: qsTr("LNG_00899")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -6841,32 +5358,12 @@ FocusScope {
                     }
 
                     // Authentication & Network card
-                    GroupBox {
+                    SettingsCard {
                         visible: !Context.isAuxiliary
                         title: qsTr("LNG_00902")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -7114,32 +5611,12 @@ FocusScope {
                     }
 
                     // Desktop-only IP / CIDR Access Control card (Default-Deny, enforced before TLS handshake)
-                    GroupBox {
+                    SettingsCard {
                         visible: !Context.isAuxiliary
                         title: qsTr("LNG_00966")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -7431,32 +5908,12 @@ FocusScope {
                     }
 
                     // Read-only Remote Control Audit Log viewer (retention configured strictly in KVision.conf)
-                    GroupBox {
+                    SettingsCard {
                         visible: !Context.isAuxiliary
                         title: qsTr("LNG_00990")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.border
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -7919,7 +6376,7 @@ FocusScope {
                                         Text {
                                             text: qsTr("LNG_01088")
                                             color: "#111111"
-                                            font.pixelSize: Theme.settingsStyle === "cloud" ? Theme.fontSizeBase : Theme.fontSizeMd
+                                            font.pixelSize: Theme.settingsButtonFontSize
                                             font.weight: Font.DemiBold
                                         }
                                     }
@@ -8205,31 +6662,12 @@ FocusScope {
                         }
                     }
 
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_01101")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
+                        cardBorderColor: Theme.borderCard
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.borderCard
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -8552,31 +6990,12 @@ FocusScope {
                         }
                     }
 
-                    GroupBox {
+                    SettingsCard {
                         title: qsTr("LNG_01114")
                         Layout.fillWidth: true
 
-                        leftPadding: Theme.settingsCardPadding
-                        rightPadding: Theme.settingsCardPadding
-                        bottomPadding: Theme.settingsCardPadding
-                        topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
+                        cardBorderColor: Theme.borderCard
 
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.borderCard
-                            border.width: 1
-                            radius: Theme.settingsCardRadius
-                        }
-                        label: Text {
-                            x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
-                            y: Theme.settingsSectionTitleInsideCard ? 12 : 0
-                            width: parent.availableWidth
-                            text: parent.title
-                            color: Theme.settingsSectionTitleColor
-                            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-                            font.pixelSize: Theme.settingsSectionTitleSize
-                            elide: Text.ElideRight
-                        }
 
                         ColumnLayout {
                             anchors.fill: parent

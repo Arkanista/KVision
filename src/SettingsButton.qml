@@ -20,7 +20,7 @@ Button {
         ? Theme.fontSizeXs
         : (size === "sm"
             ? Theme.fontSizeSm
-            : (Theme.settingsStyle === "cloud" ? Theme.fontSizeBase : Theme.fontSizeMd))
+            : Theme.settingsButtonFontSize)
     readonly property real resolvedRadius: size === "xs" ? Theme.radiusSm : Theme.radiusMd
     readonly property int resolvedHeight: size === "xs"
         ? 24
@@ -107,7 +107,7 @@ Button {
                 if (control.activeTone === "ok") return Theme.ok;
                 if (control.activeTone === "warn") return Theme.warn;
                 if (control.activeTone === "primary") return Theme.primaryTextSoft;
-                return Theme.settingsStyle === "cloud" ? Theme.textPrimary : Theme.accent;
+                return Theme.settingsToggleActiveText;
             }
             return Theme.textDisabled;
         }
@@ -120,7 +120,7 @@ Button {
                 if (control.activeTone === "ok") return Theme.ok;
                 if (control.activeTone === "warn") return Theme.warn;
                 if (control.activeTone === "primary") return Theme.primaryTextSoft;
-                return Theme.settingsStyle === "cloud" ? Theme.textPrimary : Theme.accent;
+                return Theme.settingsToggleActiveText;
             }
             return control.hovered ? Theme.textPrimary : Theme.textSecondary;
         }

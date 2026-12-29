@@ -1954,14 +1954,14 @@ FocusScope {
             
             visible: (!viewSettings.showInfoOnHoverOnly || playerHoverArea.containsMouse) && viewSettings.showChannelStatus && (root.isQuickPlayback ? true : ((root.source !== "") && (root.isHikvision ? (root.recorderIp !== "") : (playbackState === MediaPlayer.PlayingState || status === MediaPlayer.Buffered || status === MediaPlayer.Buffering || status === MediaPlayer.Loading))))
             
-            color: Theme.osdBorderWidth === 0 ? Theme.osdBg : "#66121214"
+            color: Theme.osdBadgeBg
             border {
                 color: root.isQuickPlayback ? Theme.osdAccent : (root.activeIsSubStream ? Theme.primary : Theme.osdAccent)
                 width: Theme.osdBorderWidth
             }
             radius: Theme.osdRadius
             
-            implicitWidth: contentLayout.width + (Theme.osdBorderWidth === 0 ? 12 : 8)
+            implicitWidth: contentLayout.width + Theme.osdBadgePadX
             implicitHeight: contentLayout.height + 4
             
             Row {
@@ -1980,7 +1980,7 @@ FocusScope {
                         }
                         return quality + " | " + protocol;
                     }
-                    color: Theme.osdBorderWidth === 0 ? Theme.osdText : (root.activeIsSubStream && !root.isQuickPlayback ? Theme.osdWarn : Theme.osdAccent)
+                    color: (root.activeIsSubStream && !root.isQuickPlayback) ? Theme.osdBadgeSubText : Theme.osdBadgeMainText
                     font {
                         pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                         bold: true
@@ -1990,14 +1990,14 @@ FocusScope {
                 Rectangle {
                     width: 1
                     height: Math.max(7, (typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8) - 1)
-                    color: Theme.osdBorderWidth === 0 ? Theme.osdBorder : (root.activeIsSubStream && !root.isQuickPlayback ? Theme.rgba(Theme.osdWarn, 0.35) : Theme.rgba(Theme.osdAccent, 0.27))
+                    color: (root.activeIsSubStream && !root.isQuickPlayback) ? Theme.osdBadgeDividerSub : Theme.osdBadgeDividerMain
                     anchors.verticalCenter: parent.verticalCenter
                 }
                 
                 Text {
                     visible: root.isQuickPlayback
                     text: root.quickPlaybackSpeed + "x"
-                    color: Theme.osdBorderWidth === 0 ? Theme.osdText : Theme.osdWarn
+                    color: Theme.osdBadgeSubText
                     font {
                         pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                         bold: true
@@ -2008,7 +2008,7 @@ FocusScope {
                     visible: root.isQuickPlayback
                     width: 1
                     height: Math.max(7, (typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8) - 1)
-                    color: Theme.osdBorderWidth === 0 ? Theme.osdBorder : Theme.rgba(Theme.osdWarn, 0.35)
+                    color: Theme.osdBadgeDividerSub
                     anchors.verticalCenter: parent.verticalCenter
                 }
 
@@ -2042,7 +2042,7 @@ FocusScope {
                 Rectangle {
                     width: 1
                     height: Math.max(7, (typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8) - 1)
-                    color: Theme.osdBorderWidth === 0 ? Theme.osdBorder : (root.activeIsSubStream && !root.isQuickPlayback ? Theme.rgba(Theme.osdWarn, 0.35) : Theme.rgba(Theme.osdAccent, 0.27))
+                    color: (root.activeIsSubStream && !root.isQuickPlayback) ? Theme.osdBadgeDividerSub : Theme.osdBadgeDividerMain
                     anchors.verticalCenter: parent.verticalCenter
                     visible: (root.isQuickPlayback || root.useSdkLive) ? false : (!root.isHikvision || hikPlayerSettings.useRealStreams)
                 }
@@ -2091,14 +2091,14 @@ FocusScope {
                      && viewSettings.showDecodingDetails
                      && (root.isQuickPlayback ? true : ((root.source !== "") && (root.isHikvision ? (root.recorderIp !== "") : (playbackState === MediaPlayer.PlayingState || status === MediaPlayer.Buffered || status === MediaPlayer.Buffering || status === MediaPlayer.Loading))))
 
-            color: Theme.osdBorderWidth === 0 ? Theme.osdBg : "#66121214"
+            color: Theme.osdBadgeBg
             border {
                 color: root.activeHwDecoding ? Theme.osdOk : "#64748b"
                 width: Theme.osdBorderWidth
             }
             radius: Theme.osdRadius
 
-            implicitWidth: decodingInfoText.implicitWidth + (Theme.osdBorderWidth === 0 ? 12 : 8)
+            implicitWidth: decodingInfoText.implicitWidth + Theme.osdBadgePadX
             implicitHeight: decodingInfoText.implicitHeight + 4
 
             Text {
@@ -2141,14 +2141,14 @@ FocusScope {
             
             visible: (!viewSettings.showInfoOnHoverOnly || playerHoverArea.containsMouse) && viewSettings.showCameraInfo && root.isHikvision && root.cameraNameInfo !== ""
             
-            color: Theme.osdBorderWidth === 0 ? Theme.osdBg : "#66121214"
+            color: Theme.osdBadgeBg
             border {
                 color: Theme.primary
                 width: Theme.osdBorderWidth
             }
             radius: Theme.osdRadius
             
-            implicitWidth: cameraInfoText.implicitWidth + (Theme.osdBorderWidth === 0 ? 12 : 8)
+            implicitWidth: cameraInfoText.implicitWidth + Theme.osdBadgePadX
             implicitHeight: cameraInfoText.implicitHeight + 4
             
             Text {

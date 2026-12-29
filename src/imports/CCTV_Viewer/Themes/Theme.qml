@@ -268,6 +268,11 @@ QtObject {
     readonly property bool topBarShowToolLabels: spec.topBar.showToolLabels === true
     readonly property int topBarShowToolLabelsMinWidth: spec.topBar.showToolLabelsMinWidth
     readonly property bool topBarAllowTransparency: spec.topBar.allowTransparency !== false
+    readonly property string topBarMainComponent: spec.topBar.mainComponent
+    readonly property string topBarArchiveComponent: spec.topBar.archiveComponent
+    readonly property string topBarIconPack: spec.topBar.iconPack
+    readonly property string topBarUpdateIndicatorStyle: spec.topBar.updateIndicatorStyle
+    readonly property string topBarQuitStyle: spec.topBar.quitStyle
     readonly property color topBarBgColor: spec.topBar.bgColor
     readonly property color topBarBorderColor: spec.topBar.borderColor
     readonly property color topBarDividerColor: spec.topBar.dividerColor
@@ -310,6 +315,12 @@ QtObject {
     readonly property color osdActionBarBorderBase: spec.osd.actionBarBorderBase
     readonly property color osdPtzBg: spec.osd.ptzBg
     readonly property color osdPtzBorder: spec.osd.ptzBorder
+    readonly property color osdBadgeBg: spec.osd.badgeBg
+    readonly property int osdBadgePadX: spec.osd.badgePadX
+    readonly property color osdBadgeMainText: spec.osd.badgeMainText
+    readonly property color osdBadgeSubText: spec.osd.badgeSubText
+    readonly property color osdBadgeDividerMain: spec.osd.badgeDividerMain
+    readonly property color osdBadgeDividerSub: spec.osd.badgeDividerSub
 
     // ---- Typography ----
     readonly property string fontFamily: spec.typography.fontFamily
@@ -379,10 +390,33 @@ QtObject {
 
     // ---- Settings Panel Layout & Typography ----
     readonly property string settingsStyle: spec.settings.style
+    readonly property bool settingsHeaderCompact: spec.settings.headerCompact === true
+    readonly property int settingsSidebarSpacing: spec.settings.sidebarSpacing
     readonly property int settingsSidebarPadding: spec.settings.sidebarPadding
     readonly property int settingsNavSpacing: spec.settings.navSpacing
     readonly property int settingsNavSubItemHeight: spec.settings.navSubItemHeight
     readonly property int settingsNavNestedItemHeight: spec.settings.navNestedItemHeight
+    readonly property int settingsNavSubIndent: spec.settings.navSubIndent
+    readonly property int settingsNavNestedIndent: spec.settings.navNestedIndent
+    readonly property int settingsNavNestedTopMargin: spec.settings.navNestedTopMargin
+    readonly property int settingsNavLeftPad: spec.settings.navLeftPad
+    readonly property int settingsNavSubLeftPad: spec.settings.navSubLeftPad
+    readonly property int settingsNavSpacingInner: spec.settings.navSpacingInner
+    readonly property int settingsNavSubSpacingInner: spec.settings.navSubSpacingInner
+    readonly property int settingsNavNestedSpacingInner: spec.settings.navNestedSpacingInner
+    readonly property int settingsNavIconSize: spec.settings.navIconSize
+    readonly property int settingsNavSubIconSize: spec.settings.navSubIconSize
+    readonly property int settingsNavNestedIconSize: spec.settings.navNestedIconSize
+    readonly property bool settingsNavShowLeftStripe: spec.settings.navShowLeftStripe !== false
+    readonly property color settingsNavActiveBg: resolveRole(spec.settings.navActiveBgRole)
+    readonly property color settingsNavHoverBg: resolveRole(spec.settings.navHoverBgRole)
+    readonly property color settingsNavActiveText: resolveRole(spec.settings.navActiveTextRole)
+    readonly property color settingsNavActiveIcon: resolveRole(spec.settings.navActiveIconRole)
+    readonly property color settingsNavHoverIcon: resolveRole(spec.settings.navHoverIconRole)
+    readonly property string settingsNavRunningIndicator: spec.settings.navRunningIndicator
+    readonly property bool settingsNavShowUpdateRing: spec.settings.navShowUpdateRing !== false
+    readonly property int settingsButtonFontSize: spec.settings.buttonFontSize
+    readonly property color settingsToggleActiveText: resolveRole(spec.settings.toggleActiveTextRole)
     readonly property int settingsNavFontSize: spec.settings.navFontSize
     readonly property int settingsNavSubFontSize: spec.settings.navSubFontSize
     readonly property int settingsPageTitleSize: spec.settings.pageTitleSize
@@ -396,6 +430,19 @@ QtObject {
     readonly property real settingsCardRadius: spec.settings.cardRadius
     readonly property int settingsPageMarginX: spec.settings.pageMarginX
     readonly property int settingsPageSpacing: spec.settings.pageSpacing
+
+    function resolveRole(roleName) {
+        if (roleName === "bgSelected") return bgSelected;
+        if (roleName === "bgSurface") return bgSurface;
+        if (roleName === "bgHover") return bgHover;
+        if (roleName === "bgPanel") return bgPanel;
+        if (roleName === "textPrimary") return textPrimary;
+        if (roleName === "textMuted") return textMuted;
+        if (roleName === "iconHover") return iconHover;
+        if (roleName === "iconAccent") return iconAccent;
+        if (roleName === "iconMuted") return iconMuted;
+        return accent;
+    }
 
     // ---- Theme Control & Helpers ----
     function setTheme(themeId) {
