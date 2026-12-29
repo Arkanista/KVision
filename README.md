@@ -11,7 +11,7 @@
   <a href="https://github.com/Arkanista/KVision/releases/tag/v3.4.1"><img src="https://img.shields.io/badge/release-v3.4.1-00c8b4.svg" alt="Release v3.4.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
   <img src="https://img.shields.io/badge/platform-Linux%20x86__64%20%7C%20Windows%20x64-555.svg" alt="Platforms">
-  <a href="https://snapcraft.io/kvision"><img src="https://img.shields.io/badge/Snap%20Store-kvision-82bea0.svg?logo=snapcraft&logoColor=white" alt="Snap Store"></a>
+  <a href="https://snapcraft.io/kvision"><img alt="kvision" src="https://snapcraft.io/kvision/badge.svg" /></a>
   <a href="https://buymeacoffee.com/arkanis"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Donate-yellow.svg?style=flat&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me A Coffee"></a>
 </p>
 
