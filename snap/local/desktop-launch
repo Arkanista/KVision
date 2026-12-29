@@ -1,11 +1,11 @@
 #!/bin/bash
-#
 
+export LD_LIBRARY_PATH="$SNAP/usr/lib/kvision:$SNAP/usr/lib/$ARCH_TRIPLET:$SNAP/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export QT_PLUGIN_PATH="$SNAP/usr/lib/$ARCH_TRIPLET/qt5/plugins"
 export QT_QPA_PLATFORM_PLUGIN_PATH="$QT_PLUGIN_PATH/platforms"
 export QML2_IMPORT_PATH="$SNAP/usr/lib/$ARCH_TRIPLET/qt5/qml"
 
-export XCURSOR_PATH="$SNAP/share/icons" # Fix ugly cursor (Requires "gtk-common-themes" interface)
+export XCURSOR_PATH="$SNAP/share/icons"
 export XKB_CONFIG_ROOT="$SNAP/usr/share/X11/xkb"
 
 export XDG_CACHE_HOME="$SNAP_USER_COMMON/.cache"

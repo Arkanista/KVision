@@ -1,18 +1,19 @@
-name: cctv-viewer
-version: '2.0.0+git'
-license: GPL-3.0
+name: kvision
+adopt-info: kvision
+license: GPL-3.0-or-later
 
-icon: images/cctv-viewer.svg
-title: CCTV Viewer
-summary: Viewer and mounter video streams
+icon: images/512.png
+title: KVision VMS
+summary: Cross-platform CCTV & Hikvision NVR/DVR Video Management System
 description: |
-  CCTV Viewer - a simple application for simultaneously viewing multiple
-  video streams. Designed for high performance and low latency.
-  Based on ffmpeg.
-website: https://github.com/arkanista/kvision
-contact: https://github.com/arkanista/kvision/issues
-issues: https://github.com/arkanista/kvision/issues
-source-code: https://github.com/arkanista/kvision
+  KVision VMS is a high-performance, low-latency desktop application for
+  simultaneously viewing multiple IP camera streams and managing Hikvision
+  NVR/DVR live view, archive playback, MP4 export, PTZ controls, and an
+  optional LAN Web Remote Control panel. Built with Qt 5, QML, and FFmpeg.
+website: https://github.com/Arkanista/KVision
+contact: https://github.com/Arkanista/KVision/issues
+issues: https://github.com/Arkanista/KVision/issues
+source-code: https://github.com/Arkanista/KVision
 
 grade: stable
 confinement: strict
@@ -21,9 +22,6 @@ compression: lzo
 
 architectures:
   - build-on: amd64
-  - build-on: arm64
-  - build-on: armhf
-  - build-on: ppc64el
 
 environment:
   ARCH_TRIPLET: $CRAFT_ARCH_TRIPLET_BUILD_FOR
@@ -33,8 +31,6 @@ plugs:
     interface: content
     target: $SNAP/graphics
     default-provider: mesa-core22
-  # Support for common GTK themes
-  # https://forum.snapcraft.io/t/how-to-use-the-system-gtk-theme-via-the-gtk-common-themes-snap/6235
   gtk-3-themes:
     interface: content
     target: $SNAP/share/themes
@@ -59,31 +55,29 @@ layout:
     symlink: $SNAP/graphics/X11/locale
 
 apps:
-  cctv-viewer:
+  kvision:
     command-chain:
       - bin/graphics-core22-wrapper
       - bin/desktop-launch
-    command: usr/bin/cctv-viewer
-    desktop: usr/share/applications/cctv-viewer.desktop
+    command: usr/bin/kvision
+    desktop: usr/share/applications/kvision.desktop
     plugs:
       - audio-playback
-      - camera
       - desktop
       - desktop-legacy
       - gsettings
       - home
       - network
+      - network-bind
       - opengl
       - removable-media
       - screen-inhibit-control
-      - unity7 # Possibly unneeded
       - wayland
       - x11
 
 parts:
-  # https://mir-server.io/docs/the-graphics-core22-snap-interface
   graphics-core22:
-    after: [cctv-viewer]
+    after: [kvision]
     plugin: dump
     source: https://github.com/MirServer/graphics-core22.git
     override-prime: |
@@ -97,18 +91,14 @@ parts:
     source: snap/local
     stage-packages:
       - libxkbcommon0
+      - fonts-dejavu-core
       - fonts-ubuntu
       - dmz-cursor-theme
-      - light-themes
       - adwaita-icon-theme
-      - gnome-themes-standard
       - shared-mime-info
-      #- libqt5gui5
       - libgdk-pixbuf2.0-0
-      - libqt5svg5 # For loading icon themes which are svg
-      - locales-all
+      - libqt5svg5
       - xdg-user-dirs
-      - fcitx-frontend-qt5
     organize:
       desktop-launch: bin/
 
@@ -117,56 +107,65 @@ parts:
     stage-packages:
       - qt5-gtk-platformtheme
 
-  qt5-kde-platform:
-    plugin: nil
-    stage-packages:
-      - plasma-integration # KDE Plasma Keyboard Shortcuts support
-
-  cctv-viewer:
-    after: [desktop-qt5, qt5-gtk-platform, qt5-kde-platform]
+  kvision:
+    after: [desktop-qt5, qt5-gtk-platform]
     plugin: cmake
-    cmake-parameters:
-      - -DPACKAGER=SNAP
     source: .
+    cmake-parameters:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_INSTALL_PREFIX=/usr
+      - -DCMAKE_INSTALL_LIBDIR=lib
+      - -DPACKAGER=SNAP
     override-pull: |
-      snapcraftctl pull
-      # Point icon to the correct location
-      sed -i.bak -i -e 's|Icon=cctv-viewer|Icon=/usr/share/pixmaps/cctv-viewer.svg|g' cctv-viewer.desktop
+      craftctl default
+      MAJ="$(sed -n 's/^set(VER_MAJ \([0-9]*\))/\1/p' CMakeLists.txt | head -n1)"
+      MIN="$(sed -n 's/^set(VER_MIN \([0-9]*\))/\1/p' CMakeLists.txt | head -n1)"
+      PAT="$(sed -n 's/^set(VER_PAT \([0-9]*\))/\1/p' CMakeLists.txt | head -n1)"
+      craftctl set version="${MAJ}.${MIN}.${PAT}"
+      sed -i 's|^Icon=kvision$|Icon=/usr/share/pixmaps/kvision.png|' kvision.desktop
     build-packages:
       - build-essential
+      - cmake
+      - pkg-config
+      - git
       - libva-dev
+      - libgl-dev
       - libglx-dev
+      - libx11-dev
       - libavformat-dev
       - libavcodec-dev
       - libavutil-dev
       - libswscale-dev
       - libswresample-dev
-      - libavdevice-dev
       - qtdeclarative5-dev
       - qtmultimedia5-dev
+      - qtquickcontrols2-5-dev
+      - libqt5svg5-dev
       - qttools5-dev
       - libgtest-dev
-      - git
-      - pkg-config
     stage-packages:
-      # Debian package dependencies
+      - ffmpeg
       - libavcodec58
-      - libavdevice58
       - libavformat58
       - libavutil56
-      - libc6
-      - libgcc-s1
-      - libgl1
-      - libqt5core5a
-      - libqt5gui5 # libqt5gui5-gles
-      - libqt5multimedia5
-      - libqt5qml5
-      - libstdc++6
       - libswresample3
       - libswscale5
-      - libva-x11-2
       - libva2
+      - libva-drm2
+      - libva-x11-2
+      - libgl1
       - libx11-6
+      - libopenal1
+      - libqt5core5a
+      - libqt5gui5
+      - libqt5widgets5
+      - libqt5network5
+      - libqt5dbus5
+      - libqt5svg5
+      - libqt5qml5
+      - libqt5quick5
+      - libqt5quickcontrols2-5
+      - libqt5multimedia5
       - libqt5multimedia5-plugins
       - qtwayland5
       - qml-module-qtquick-layouts
@@ -175,9 +174,11 @@ parts:
       - qml-module-qtquick-controls2
       - qml-module-qtquick-window2
       - qml-module-qtquick-dialogs
+      - qml-module-qtquick-shapes
+      - qml-module-qtgraphicaleffects
+      - qml-module-qt-labs-platform
       - qml-module-qt-labs-settings
+      - qml-module-qt-labs-folderlistmodel
       - qml-module-qtmultimedia
     organize:
-      usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/blas/*: usr/lib/
-      usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/lapack/*: usr/lib/
       usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/pulseaudio/*: usr/lib/

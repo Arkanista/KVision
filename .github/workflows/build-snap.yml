@@ -1,0 +1,81 @@
+name: Snap Package
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_store:
+        description: "Publish built .snap to Ubuntu Snap Store"
+        type: boolean
+        required: false
+        default: false
+      release_channel:
+        description: "Snap Store channel (e.g. stable, beta, edge)"
+        type: string
+        required: false
+        default: "beta"
+  workflow_call:
+    inputs:
+      publish_store:
+        description: "Publish built .snap to Ubuntu Snap Store"
+        type: boolean
+        required: false
+        default: false
+      release_channel:
+        description: "Snap Store channel (e.g. stable, beta, edge)"
+        type: string
+        required: false
+        default: "stable"
+  push:
+    branches: [master]
+    paths:
+      - "snap/**"
+      - ".github/workflows/build-snap.yml"
+  pull_request:
+    paths:
+      - "snap/**"
+      - ".github/workflows/build-snap.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-snap:
+    name: Snap (amd64)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build snap package
+        id: snap_build
+        uses: snapcore/action-build@v1
+
+      - name: Upload snap artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kvision-snap
+          path: ${{ steps.snap_build.outputs.snap }}
+
+      - name: Check Snap Store credentials
+        id: check_store
+        if: inputs.publish_store == true
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        run: |
+          if [ -n "$SNAPCRAFT_STORE_CREDENTIALS" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::SNAPCRAFT_STORE_CREDENTIALS secret is not configured; skipping Snap Store publish."
+          fi
+
+      - name: Publish to Ubuntu Snap Store
+        if: inputs.publish_store == true && steps.check_store.outputs.configured == 'true'
+        uses: snapcore/action-publish@v1
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        with:
+          snap: ${{ steps.snap_build.outputs.snap }}
+          release: ${{ inputs.release_channel || 'stable' }}

@@ -312,8 +312,15 @@ flatpak run io.github.arkanista.KVision
 sudo dnf install ./kvision-3.4.1-1.<distro>.x86_64.rpm
 ```
 
-#### 4. Debian, Ubuntu & Linux Mint (`.deb` Compatibility Table)
-Native `.deb` packages link dynamically against your distribution's system FFmpeg ABI, so **choose the `.deb` file matching your base distribution**:
+#### 4. Debian, Ubuntu & Linux Mint (APT Repository & `.deb` Downloads)
+
+**Official Signed APT Repository (Recommended — Automatic Updates):**
+```bash
+curl -fsSL https://arkanista.github.io/KVision/apt/install.sh | sudo bash
+```
+Once added, KVision stays up to date automatically via `sudo apt update && sudo apt upgrade` (supports `amd64` on Ubuntu 22.04/24.04/26.04/26.10, Debian 12/13, and Linux Mint 21.x/22.x/23.x). Public key and manual DEB822 setup are also available at **[arkanista.github.io/KVision](https://arkanista.github.io/KVision/)**.
+
+Or download the `.deb` file matching your base distribution manually (native `.deb` packages link dynamically against your distribution's system FFmpeg ABI):
 
 | Package File (`v3.4.1`) | Compatible Distributions |
 | :--- | :--- |

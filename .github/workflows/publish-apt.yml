@@ -1,0 +1,118 @@
+name: Publish APT Repository
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (defaults to latest stable release)"
+        type: string
+        required: false
+        default: ""
+  workflow_call:
+    inputs:
+      tag:
+        description: "Release tag to publish (defaults to latest stable release)"
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish-apt:
+    name: Build & Deploy Signed APT Repository
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check APT signing key secret
+        id: check_key
+        env:
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+        run: |
+          if [ -n "$APT_GPG_PRIVATE_KEY" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::APT_GPG_PRIVATE_KEY secret is not configured; skipping APT repository publish."
+          fi
+
+      - name: Checkout repository
+        if: steps.check_key.outputs.configured == 'true'
+        uses: actions/checkout@v4
+
+      - name: Install APT & GPG tooling
+        if: steps.check_key.outputs.configured == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends dpkg-dev apt-utils gnupg
+
+      - name: Download .deb assets from GitHub Release
+        if: steps.check_key.outputs.configured == 'true'
+        id: release_info
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          TAG="$INPUT_TAG"
+          if [ -z "$TAG" ]; then
+            TAG="$(gh release list --repo "$REPO" --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName')"
+          fi
+          if [ -z "$TAG" ] || [ "$TAG" = "null" ]; then
+            echo "[-] Error: Could not determine a stable release tag to publish." >&2
+            exit 1
+          fi
+          VERSION="${TAG#v}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "[*] Downloading .deb assets for $TAG..."
+          mkdir -p deb-assets
+          gh release download "$TAG" --repo "$REPO" --pattern '*.deb' --dir deb-assets
+          ls -lh deb-assets/*.deb
+
+      - name: Import GPG key & build signed APT repository
+        if: steps.check_key.outputs.configured == 'true'
+        env:
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+          RELEASE_VERSION: ${{ steps.release_info.outputs.version }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          GPG_TMP="$(mktemp -d)"
+          chmod 700 "$GPG_TMP"
+          trap 'rm -rf "$GPG_TMP"' EXIT
+          export GNUPGHOME="$GPG_TMP"
+          printf '%s\n' "$APT_GPG_PRIVATE_KEY" | gpg --batch --import
+          FPR="$(gpg --batch --list-secret-keys --with-colons | awk -F: '/^fpr:/ {print $10; exit}')"
+          python3 tools/build_apt_repo.py \
+            --debs-dir deb-assets \
+            --output-dir pages-site \
+            --version "$RELEASE_VERSION" \
+            --repo "$REPO" \
+            --pages-url "https://arkanista.github.io/KVision" \
+            --gpg-key-id "$FPR"
+
+      - name: Configure GitHub Pages
+        if: steps.check_key.outputs.configured == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: steps.check_key.outputs.configured == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages-site
+
+      - name: Deploy to GitHub Pages
+        if: steps.check_key.outputs.configured == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4
