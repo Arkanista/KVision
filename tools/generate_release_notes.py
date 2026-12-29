@@ -107,7 +107,7 @@ def build_downloads_section(tag: str, repo: str, filenames: list[str]) -> str:
 
     out.append(
         f"* **NixOS / Nix Flakes (`x86_64-linux`):** `nix run github:{repo}/{tag}` "
-        f"(or add as a flake input — see [README](https://github.com/{repo}#5-nixos--nix-flakes-x86_64-linux))"
+        f"(or add as a flake input — see [README](https://github.com/{repo}#6-nixos--nix-flakes-x86_64-linux))"
     )
 
     if archs:

@@ -200,7 +200,7 @@ jobs:
             release-assets/*.exe
 
   publish-apt:
-    name: Publish signed APT repository (GitHub Pages)
+    name: Publish signed APT, RPM & Arch repositories (GitHub Pages)
     needs: [publish-release]
     if: startsWith(github.ref, 'refs/tags/v') && !contains(github.ref_name, '-')
     uses: ./.github/workflows/publish-apt.yml

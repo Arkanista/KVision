@@ -301,7 +301,16 @@ flatpak install --user KVision-3.4.1-x86_64.flatpak
 flatpak run io.github.arkanista.KVision
 ```
 
-#### 3. Fedora, RHEL & Rocky Linux (`.rpm`)
+#### 3. Fedora, RHEL & Rocky Linux (DNF Repository & `.rpm`)
+
+**Official Signed DNF/RPM Repository (Recommended — Automatic Updates):**
+```bash
+curl -fsSL https://arkanista.github.io/KVision/rpm/install.sh | sudo bash
+```
+Once added, KVision stays up to date automatically via `sudo dnf upgrade`.
+
+Or download and install the matching `.rpm` manually:
+
 | Package File (`v3.4.1`) | Compatible Distributions |
 | :--- | :--- |
 | [`kvision-3.4.1-1.fc44.x86_64.rpm`](https://github.com/Arkanista/KVision/releases/download/v3.4.1/kvision-3.4.1-1.fc44.x86_64.rpm) | **Fedora 44** |
@@ -338,7 +347,15 @@ sudo apt install ./kvision_3.4.1-1_<distro>_amd64.deb
 ```
 *(You can also build `.deb` or `AppImage` packages locally with `./tools/build_deb.sh` and `./tools/build_appimage.sh`.)*
 
-#### 3. Arch Linux / CachyOS / Manjaro (`Pacman`)
+#### 5. Arch Linux / CachyOS / Manjaro (`Pacman` Repository & Manual Install)
+
+**Official Signed Pacman Repository (Recommended — Automatic Updates):**
+```bash
+curl -fsSL https://arkanista.github.io/KVision/arch/install.sh | sudo bash
+```
+Once added, KVision stays up to date automatically via `sudo pacman -Syu`.
+
+Or download and install the package manually:
 * **[Download kvision-3.4.1-1-x86_64.pkg.tar.zst](https://github.com/Arkanista/KVision/releases/download/v3.4.1/kvision-3.4.1-1-x86_64.pkg.tar.zst)**
 
 To install the downloaded package:
@@ -349,7 +366,7 @@ sudo pacman -U kvision-3.4.1-1-x86_64.pkg.tar.zst
 > [!NOTE]
 > The Arch Linux package is built automatically in CI using `archlinux:latest` (and `./tools/build_arch.sh`) with modern system libraries including FFmpeg 9 (`libavutil.so.61` / `libavformat.so.63`) on Arch Linux / CachyOS.
 
-#### 5. NixOS / Nix Flakes (`x86_64-linux`)
+#### 6. NixOS / Nix Flakes (`x86_64-linux`)
 Run directly without installing:
 ```bash
 nix run github:Arkanista/KVision
@@ -376,7 +393,7 @@ Or add to your NixOS configuration `flake.nix`:
 }
 ```
 
-#### 6. Windows 10 / 11 (x64 Installer & Portable ZIP)
+#### 7. Windows 10 / 11 (x64 Installer & Portable ZIP)
 * **Installer (`.exe`):** **[Download KVision-windows-x64-setup.exe (v3.4.1)](https://github.com/Arkanista/KVision/releases/download/v3.4.1/KVision-windows-x64-setup.exe)** — Inno Setup wizard with Start Menu / Desktop shortcuts, per-user or system-wide install, and an uninstaller.
 * **Portable (`.zip`):** **[Download KVision-windows-x64.zip (v3.4.1)](https://github.com/Arkanista/KVision/releases/download/v3.4.1/KVision-windows-x64.zip)** — compiled with MSVC 2022, Qt 5.15.2, FFmpeg 8.1.4 (trimmed), and Hikvision SDK. Extract anywhere and run `kvision.exe`.
 

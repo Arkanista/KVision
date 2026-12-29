@@ -1,4 +1,4 @@
-name: Publish APT Repository
+name: Publish Package Repositories (GitHub Pages)
 
 on:
   workflow_dispatch:
@@ -27,13 +27,13 @@ concurrency:
 
 jobs:
   publish-apt:
-    name: Build & Deploy Signed APT Repository
+    name: Build & Deploy Signed APT, RPM & Arch Repositories
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check APT signing key secret
+      - name: Check signing key secret
         id: check_key
         env:
           APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
@@ -42,20 +42,20 @@ jobs:
             echo "configured=true" >> "$GITHUB_OUTPUT"
           else
             echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::APT_GPG_PRIVATE_KEY secret is not configured; skipping APT repository publish."
+            echo "::notice::APT_GPG_PRIVATE_KEY secret is not configured; skipping repository publish."
           fi
 
       - name: Checkout repository
         if: steps.check_key.outputs.configured == 'true'
         uses: actions/checkout@v4
 
-      - name: Install APT & GPG tooling
+      - name: Install APT, RPM & GPG tooling
         if: steps.check_key.outputs.configured == 'true'
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends dpkg-dev apt-utils gnupg
+          sudo apt-get install -y --no-install-recommends dpkg-dev apt-utils gnupg createrepo-c rpm
 
-      - name: Download .deb assets from GitHub Release
+      - name: Download Linux release packages (.deb, .rpm, .pkg.tar.zst)
         if: steps.check_key.outputs.configured == 'true'
         id: release_info
         env:
@@ -75,12 +75,14 @@ jobs:
           VERSION="${TAG#v}"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "[*] Downloading .deb assets for $TAG..."
-          mkdir -p deb-assets
-          gh release download "$TAG" --repo "$REPO" --pattern '*.deb' --dir deb-assets
-          ls -lh deb-assets/*.deb
+          echo "[*] Downloading .deb, .rpm, and .pkg.tar.zst assets for $TAG..."
+          mkdir -p release-assets
+          gh release download "$TAG" --repo "$REPO" --pattern '*.deb' --dir release-assets
+          gh release download "$TAG" --repo "$REPO" --pattern '*.rpm' --dir release-assets
+          gh release download "$TAG" --repo "$REPO" --pattern '*.pkg.tar.zst' --dir release-assets
+          ls -lh release-assets/
 
-      - name: Import GPG key & build signed APT repository
+      - name: Import GPG key & build signed APT, RPM & Arch repositories
         if: steps.check_key.outputs.configured == 'true'
         env:
           APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
@@ -94,13 +96,37 @@ jobs:
           export GNUPGHOME="$GPG_TMP"
           printf '%s\n' "$APT_GPG_PRIVATE_KEY" | gpg --batch --import
           FPR="$(gpg --batch --list-secret-keys --with-colons | awk -F: '/^fpr:/ {print $10; exit}')"
+
           python3 tools/build_apt_repo.py \
-            --debs-dir deb-assets \
+            --assets-dir release-assets \
             --output-dir pages-site \
             --version "$RELEASE_VERSION" \
             --repo "$REPO" \
             --pages-url "https://arkanista.github.io/KVision" \
             --gpg-key-id "$FPR"
+
+          if [ -d pages-site/arch/x86_64 ]; then
+            echo "[*] Building signed Arch Linux Pacman repository database..."
+            docker run --rm \
+              -u "$(id -u):$(id -g)" \
+              -v "$PWD/pages-site/arch/x86_64:/repo" \
+              -v "$GPG_TMP:/gnupg" \
+              -e GNUPGHOME=/gnupg \
+              -e FPR="$FPR" \
+              archlinux:latest \
+              bash -euo pipefail -c '
+                cd /repo
+                repo-add --sign --key "$FPR" kvision.db.tar.gz *.pkg.tar.zst
+                for f in kvision.db kvision.db.sig kvision.files kvision.files.sig; do
+                  if [ -L "$f" ]; then
+                    target="$(readlink -f "$f")"
+                    rm -f "$f"
+                    cp -f "$target" "$f"
+                  fi
+                done
+                ls -lh
+              '
+          fi
 
       - name: Configure GitHub Pages
         if: steps.check_key.outputs.configured == 'true'
