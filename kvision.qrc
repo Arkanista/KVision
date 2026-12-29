@@ -61,6 +61,7 @@
         <file>src/ReorderableViewRow.qml</file>
         <file>src/InstructionsWindow.qml</file>
         <file>src/ViewportSettingsDialog.qml</file>
+        <file>src/TimelineGlide.qml</file>
         <file>src/ToolsWindow.qml</file>
         <file>src/Player.qml</file>
         <file>src/ViewportsLayout.qml</file>
@@ -108,6 +109,7 @@
         <file alias="Compact/Frame.qml">src/imports/CCTV_Viewer/Themes/Compact/Frame.qml</file>
         <file alias="Compact/GroupBox.qml">src/imports/CCTV_Viewer/Themes/Compact/GroupBox.qml</file>
         <file alias="Compact/TextField.qml">src/imports/CCTV_Viewer/Themes/Compact/TextField.qml</file>
+        <file alias="Compact/TextArea.qml">src/imports/CCTV_Viewer/Themes/Compact/TextArea.qml</file>
         <file alias="Compact/CheckBox.qml">src/imports/CCTV_Viewer/Themes/Compact/CheckBox.qml</file>
         <file alias="Compact/Switch.qml">src/imports/CCTV_Viewer/Themes/Compact/Switch.qml</file>
         <file alias="Compact/ToolTip.qml">src/imports/CCTV_Viewer/Themes/Compact/ToolTip.qml</file>

@@ -428,6 +428,8 @@ FocusScope {
     property real zoomHeight: 1
 
     property bool isQuickPlayback: false
+    readonly property bool quickPlaybackScrubPreview: !(typeof rootWindow !== "undefined" && rootWindow && rootWindow.generalSettings)
+                                                      || rootWindow.generalSettings.playbackScrubPreview
     property var quickPlaybackActivationTime: null
     property int quickPlaybackOffset: 1740
     property bool quickPlaybackSearchDone: false
@@ -635,12 +637,43 @@ FocusScope {
         var nvrTimeMs = uiTimeMs - getQuickPlaybackClockOffsetMs();
         quickPlaybackInitialStarted = true;
         quickPlaybackLastPlayedUiMs = uiTimeMs;
+        quickPlaybackPlayerLoader.item.scrubbingGap = false;
         quickPlaybackPlayerLoader.item.playAtTime(new Date(nvrTimeMs));
         if (root.quickPlaybackSpeed !== 1) {
             quickPlaybackPlayerLoader.item.setPlaybackSpeed(root.quickPlaybackSpeed);
         }
         if (root.isQuickPlaybackPaused) {
             quickPlaybackPlayerLoader.item.pause();
+        }
+    }
+
+    function quickPlaybackRecordedAt(uiTimeMs) {
+        if (!root.quickPlaybackSearchDone) {
+            return undefined;
+        }
+        var offsetMs = getQuickPlaybackClockOffsetMs();
+        for (var i = 0; i < root.quickPlaybackSegments.length; i++) {
+            var seg = root.quickPlaybackSegments[i];
+            if (seg && uiTimeMs >= seg.startTime + offsetMs - 5000 && uiTimeMs <= seg.endTime + offsetMs + 5000) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function scrubQuickPlaybackToOffset(offsetSec) {
+        if (!root.quickPlaybackScrubPreview || !root.quickPlaybackActivationTime || !quickPlaybackPlayerLoader.item) {
+            return;
+        }
+        var uiTimeMs = root.quickPlaybackActivationTime.getTime() - (1800 - offsetSec) * 1000;
+        var msPerPixel = (qpSlider.width > 0) ? (1800000 / qpSlider.width) : 3000;
+        var toleranceMs = Math.max(2000, Math.round(msPerPixel * 4));
+        var isGap = (quickPlaybackRecordedAt(uiTimeMs) === false);
+        quickPlaybackPlayerLoader.item.scrubbingGap = isGap;
+        if (isGap) {
+            quickPlaybackPlayerLoader.item.scrubToGap();
+        } else {
+            quickPlaybackPlayerLoader.item.scrubTo(new Date(uiTimeMs - getQuickPlaybackClockOffsetMs()), toleranceMs);
         }
     }
 
@@ -1530,6 +1563,12 @@ FocusScope {
                     port: root.recorderPort
                     muted: root.muted
                     volume: root.volume
+                    previewEnabled: root.quickPlaybackScrubPreview
+                    previewWidth: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.generalSettings) ? rootWindow.generalSettings.playbackPreviewWidth : 640
+                    previewMemoryMb: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.generalSettings) ? rootWindow.generalSettings.playbackPreviewMemoryMb : 64
+                    property bool scrubbingGap: false
+                    playerStatusMessage: scrubbingGap ? qsTr("LNG_00158") : ""
+                    playerStatusIsError: scrubbingGap
 
                     onVideoSizeChanged: {
                         if (root.isOneToOne && root.isQuickPlayback) {
@@ -3318,21 +3357,25 @@ FocusScope {
                 
                 onPressedChanged: {
                     if (pressed) {
-                        if (quickPlaybackPlayerLoader.item) {
+                        if (root.quickPlaybackScrubPreview) {
+                            root.quickPlaybackOffset = value;
+                            root.scrubQuickPlaybackToOffset(value);
+                        } else if (quickPlaybackPlayerLoader.item) {
                             quickPlaybackPlayerLoader.item.pause();
                         }
                     } else {
                         root.quickPlaybackOffset = value;
-                        var uiSeekMs = root.quickPlaybackActivationTime.getTime() - (1800 - root.quickPlaybackOffset) * 1000;
-                        root.quickPlaybackLastPlayedUiMs = uiSeekMs;
-                        var seekTime = new Date(uiSeekMs - root.getQuickPlaybackClockOffsetMs());
-                        if (quickPlaybackPlayerLoader.item) {
+                        if (root.quickPlaybackActivationTime && quickPlaybackPlayerLoader.item) {
+                            quickPlaybackPlayerLoader.item.scrubbingGap = false;
+                            var uiSeekMs = root.quickPlaybackActivationTime.getTime() - (1800 - root.quickPlaybackOffset) * 1000;
+                            root.quickPlaybackLastPlayedUiMs = uiSeekMs;
+                            var seekTime = new Date(uiSeekMs - root.getQuickPlaybackClockOffsetMs());
                             quickPlaybackPlayerLoader.item.playAtTime(seekTime);
                             if (root.quickPlaybackSpeed !== 1) {
                                 quickPlaybackPlayerLoader.item.setPlaybackSpeed(root.quickPlaybackSpeed);
                             }
-                            if (!root.isQuickPlaybackPaused) {
-                                quickPlaybackPlayerLoader.item.resume();
+                            if (root.isQuickPlaybackPaused) {
+                                quickPlaybackPlayerLoader.item.pause();
                             }
                         }
                     }
@@ -3340,6 +3383,7 @@ FocusScope {
                 onMoved: {
                     if (pressed) {
                         root.quickPlaybackOffset = value;
+                        root.scrubQuickPlaybackToOffset(value);
                     }
                 }
 
@@ -3592,7 +3636,7 @@ FocusScope {
             interval: 1000
             repeat: true
             onTriggered: {
-                if (root.isQuickPlayback && !root.isQuickPlaybackPaused) {
+                if (root.isQuickPlayback && !root.isQuickPlaybackPaused && !qpSlider.pressed) {
                     var nextOffset = root.quickPlaybackOffset + root.quickPlaybackSpeed;
                     if (nextOffset > 1800) {
                         nextOffset = 1800;

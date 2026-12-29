@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Arkanista/KVision/releases/tag/v3.4.1"><img src="https://img.shields.io/badge/release-v3.4.1-00c8b4.svg" alt="Release v3.4.1"></a>
+  <a href="https://github.com/Arkanista/KVision/releases/tag/v3.4.2"><img src="https://img.shields.io/badge/release-v3.4.2-00c8b4.svg" alt="Release v3.4.2"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
   <img src="https://img.shields.io/badge/platform-Linux%20x86__64%20%7C%20Windows%20x64-555.svg" alt="Platforms">
   <a href="https://snapcraft.io/kvision"><img alt="kvision" src="https://snapcraft.io/kvision/badge.svg" /></a>
@@ -83,7 +83,7 @@
 | :--- | :--- |
 | **Multi-camera Live View** | Customizable grids, drag-and-drop swapping, cell merging, layout groups, zoom/pan, and instant JPEG snapshots. |
 | **Hikvision NVR/DVR & PTZ** | ISAPI + SDK auto-discovery, WAN/NAT mode, port checker, encrypted streams support, 8-way PTZ D-pad, animated recorder reordering, and collapsible thumbnails. |
-| **Synchronized Archive Playback** | Multi-camera timeline sync, classic motion markers (`#ffe600`), retention pills, color-coded viewports/calendar dots, playhead dragging, and 30-min Quick Playback. |
+| **Synchronized Archive Playback** | Multi-camera timeline sync, live scrubbing preview with cached frames, gliding timeline & touchpad scroll, motion markers (`#ffe600`), retention pills, color-coded viewports/dots, and 30-min Quick Playback. |
 | **Direct MP4 Export** | Export multiple cameras simultaneously with quick duration presets (`+15m` / `+30m` / `+1h` / `+2h`) and real-time progress tracking. |
 | **Hardware GPU Decoding & Eco** | Opt-in VA-API / NVDEC GPU decoding with VRAM/RAM safety guards, Normal / Eco / Ultra-Eco profiles, and pause-on-minimize support. |
 | **5 Color Themes (KVision & Cloud)** | Live-switchable **KVision Dark / Grey / Light** and **Cloud Dark / Light** themes (matching WebUI themes) with docked or full-width top bars. |
@@ -97,7 +97,7 @@ See the complete **[Feature Reference](docs/FEATURES.md)** for details and layou
 
 ## Install
 
-Latest stable release: **[`v3.4.1`](https://github.com/Arkanista/KVision/releases/tag/v3.4.1)** (automated rolling builds: [`linux-latest`](https://github.com/Arkanista/KVision/releases/tag/linux-latest), [`windows-latest`](https://github.com/Arkanista/KVision/releases/tag/windows-latest)).
+Latest stable release: **[`v3.4.2`](https://github.com/Arkanista/KVision/releases/tag/v3.4.2)** (automated rolling builds: [`linux-latest`](https://github.com/Arkanista/KVision/releases/tag/linux-latest), [`windows-latest`](https://github.com/Arkanista/KVision/releases/tag/windows-latest)).
 
 | Platform / Channel | Install Command (Recommended) |
 | :--- | :--- |
@@ -106,7 +106,7 @@ Latest stable release: **[`v3.4.1`](https://github.com/Arkanista/KVision/release
 | **Fedora / RHEL / Rocky Linux (DNF)** | `curl -fsSL https://arkanista.github.io/KVision/rpm/install.sh \| sudo bash` |
 | **Arch Linux / CachyOS / Manjaro (Pacman)** | `curl -fsSL https://arkanista.github.io/KVision/arch/install.sh \| sudo bash` |
 | **NixOS / Nix Flakes (`x86_64-linux`)** | `nix run github:Arkanista/KVision` |
-| **AppImage / Flatpak / Windows x64** | Download from [v3.4.1 Release](https://github.com/Arkanista/KVision/releases/tag/v3.4.1) |
+| **AppImage / Flatpak / Windows x64** | Download from [v3.4.2 Release](https://github.com/Arkanista/KVision/releases/tag/v3.4.2) |
 
 For manual `.deb` / `.rpm` / `.pkg.tar.zst` tables, AppImage FUSE notes, Flatpak commands, `flake.nix` configuration, and Windows installer/portable details, see the **[Full Installation & Download Guide](docs/INSTALL.md)**.
 

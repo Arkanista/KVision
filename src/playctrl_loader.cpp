@@ -126,6 +126,8 @@ KVISION_PLAYM4_CALL_BOOL(PlayM4_SetDecCBStream, (LONG nPort, DWORD nStream), (nP
 KVISION_PLAYM4_CALL_BOOL(PlayM4_SetAudioCallBack, (LONG nPort, void (*funAudio)(long nPort, char *pAudioBuf, long nSize, long nStamp, long nType, long nUser), long nUser), (nPort, funAudio, nUser))
 KVISION_PLAYM4_CALL_BOOL(PlayM4_SetSecretKey, (LONG nPort, LONG lKeyType, char *pSecretKey, LONG lKeyLen), (nPort, lKeyType, pSecretKey, lKeyLen))
 KVISION_PLAYM4_CALL_BOOL(PlayM4_GetPort, (LONG *nPort), (nPort))
+KVISION_PLAYM4_CALL_BOOL(PlayM4_ResetSourceBuffer, (LONG nPort), (nPort))
+KVISION_PLAYM4_CALL_BOOL(PlayM4_GetSystemTime, (LONG nPort, PLAYM4_SYSTEM_TIME *pstSystemTime), (nPort, pstSystemTime))
 KVISION_PLAYM4_CALL_BOOL(PlayM4_FreePort, (LONG nPort), (nPort))
 
 #undef KVISION_PLAYM4_CALL_BOOL

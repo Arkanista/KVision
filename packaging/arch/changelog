@@ -1,3 +1,10 @@
+3.4.2
+  * Added live timeline scrubbing and LRU JPEG preview cache to Archive Playback and 30-minute Quick Playback, with fast in-place NET_DVR_PLAYSETTIME seeks, automatic reopen fallback, gap indicators, and Settings > Playback controls (toggle, width 160-1920 px, memory 8-1024 MB/camera)
+  * Added gliding Archive timeline (TimelineGlide.qml) with momentum deceleration, smooth wheel/touchpad zoom, horizontal scrolling via touchpad or Shift+wheel, and edge auto-panning while dragging the playhead
+  * Fixed mouse drag text selection inside scrollable panels (KVisionApplication mouse-grab guard) and unified themed selection colors, I-beam cursor, and selectByMouse across Compact/TextField.qml, new Compact/TextArea.qml, OptionsPanel.qml spinbox, and ViewGroupsPanel.qml rename input
+  * Protected fenced code blocks in InstructionsWindow.qml from Markdown heading parsing and disabled horizontal overflow, and narrowed AppImage SDK directory lookup in tools/build_appimage.sh to $APPDIR/usr/lib
+  * Added optional CMake unit tests (-DKVISION_BUILD_TESTS=ON, tests/test_scrubbing.cpp) and Linux stand-in Hikvision SDK simulator (tests/fake_recorder.sh), with acknowledgement to cloudit24/KVision
+
 3.4.1
   * Added smooth push-aside animated drag-and-drop reordering for the Recorders list and both Layout Groups strips (top-bar preview and layouts inside each group), including wrapped multi-row layouts and mixed card heights
   * Added global and per-recorder buttons to smoothly collapse or expand camera thumbnails on the Recorders page, expanded by default and automatically remembered across restarts

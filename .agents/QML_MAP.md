@@ -37,7 +37,8 @@
 | :--- | ---: | :--- |
 | [`src/RootWindow.qml`](../src/RootWindow.qml) | ~5,175 | Main application window, settings sync, loaders, window placement, stats overlay, IPC hooks |
 | [`src/AuxiliaryWindow.qml`](../src/AuxiliaryWindow.qml) | ~747 | Multi-monitor auxiliary camera window (`--auxiliary`) |
-| [`src/PlaybackWindow.qml`](../src/PlaybackWindow.qml) | ~5,346 | Archive playback window, calendar, channel sidebar, 24h timeline, motion markers |
+| [`src/PlaybackWindow.qml`](../src/PlaybackWindow.qml) | ~5,403 | Archive playback window, calendar, channel sidebar, 24h gliding timeline, live scrubbing, motion markers |
+| [`src/TimelineGlide.qml`](../src/TimelineGlide.qml) | ~104 | Pure QtQuick 2.12 inertia, smooth zoom, and edge auto-pan controller for the Archive timeline |
 | [`src/ToolsWindow.qml`](../src/ToolsWindow.qml) | ~647 | Standalone Layout & Grid Tools window (`width: 560`, `minimumWidth: 500`) |
 | [`src/NvrCamerasWindow.qml`](../src/NvrCamerasWindow.qml) | ~1,899 | Per-recorder camera management (thumbnails, enable/disable, PTZ, video fit, rename) |
 | [`src/CameraSearchWindow.qml`](../src/CameraSearchWindow.qml) | ~648 | Global camera search & quick jump/assign window |
@@ -73,7 +74,7 @@
 | File | Lines | Purpose |
 | :--- | ---: | :--- |
 | [`src/ViewportsLayout.qml`](../src/ViewportsLayout.qml) | ~3,274 | Camera matrix container, drag-swap, cell merge/split, right-click `contextMenu` |
-| [`src/Player.qml`](../src/Player.qml) | ~3,868 | Individual camera tile (dual `QmlAVPlayer`, `HikvisionPlayer`, OSD, zoom, PTZ, Quick Playback) |
+| [`src/Player.qml`](../src/Player.qml) | ~3,914 | Individual camera tile (dual `QmlAVPlayer`, `HikvisionPlayer`, OSD, zoom, PTZ, Quick Playback with live scrubbing preview) |
 | [`src/ViewportSettingsDialog.qml`](../src/ViewportSettingsDialog.qml) | ~434 | Per-viewport stream URLs, FFmpeg options, 2×2 Video Fit modal |
 
 ### Modals, Dialogs & Helpers
@@ -102,7 +103,8 @@
 | [`Compact/Frame.qml`](../src/imports/CCTV_Viewer/Themes/Compact/Frame.qml) | ~58 | Themed QQC2 `Frame` |
 | [`Compact/GroupBox.qml`](../src/imports/CCTV_Viewer/Themes/Compact/GroupBox.qml) | ~78 | Themed QQC2 `GroupBox` |
 | [`Compact/Switch.qml`](../src/imports/CCTV_Viewer/Themes/Compact/Switch.qml) | ~61 | Themed QQC2 `Switch` |
-| [`Compact/TextField.qml`](../src/imports/CCTV_Viewer/Themes/Compact/TextField.qml) | ~87 | Themed QQC2 `TextField` |
+| [`Compact/TextField.qml`](../src/imports/CCTV_Viewer/Themes/Compact/TextField.qml) | ~93 | Themed QQC2 `TextField` (theme selection colors, I-beam cursor, `selectByMouse: true`) |
+| [`Compact/TextArea.qml`](../src/imports/CCTV_Viewer/Themes/Compact/TextArea.qml) | ~57 | Themed QQC2 `TextArea` (theme selection colors, I-beam cursor, `selectByMouse: true`) |
 | [`Compact/ToolTip.qml`](../src/imports/CCTV_Viewer/Themes/Compact/ToolTip.qml) | ~80 | Themed QQC2 `ToolTip` |
 | [`src/imports/CCTV_Viewer/Utils/utils.js`](../src/imports/CCTV_Viewer/Utils/utils.js) | ~128 | Shared JS helpers (`currentLayout`, `currentModel`, `parseOptions`, `stringifyOptions`, etc.) |
 

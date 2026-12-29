@@ -37,6 +37,9 @@ Configuration uses **`QSettings::IniFormat`** on all platforms:
 | `disableAudio` | `bool` | `false` | Global audio muting toggle. |
 | `playbackOffsetSeconds` | `int` | `120` | Default rewind offset (seconds) for Quick Playback / Archive open. |
 | `playbackTimelineHours` | `int` | `2` | Visible time span (hours) on the archive timeline bar. |
+| `playbackScrubPreview` | `bool` | `true` | Enables live frame preview and JPEG preview caching while dragging the Archive timeline playhead. |
+| `playbackPreviewWidth` | `int` | `640` | Maximum stored preview frame width in pixels (`160–1920`). |
+| `playbackPreviewMemoryMb` | `int` | `64` | Maximum LRU preview cache memory per camera in MB (`8–1024`). |
 | `pauseLargeGridsOnArchive` | `bool` | `false` | Pause live view on large grids while Archive Playback window is open. |
 | `pauseLargeGridsThreshold` | `int` | `24` | Active camera threshold for `pauseLargeGridsOnArchive`. |
 | `enableDiagnosticLogs` | `bool` | `false` | Write FFmpeg & debug logs to `<config_dir>/log/kvision_diagnostic.log`. |

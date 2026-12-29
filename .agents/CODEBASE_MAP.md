@@ -105,9 +105,13 @@ This document indexes C++ classes, QML singletons/components, properties, method
 
 ### [`HikvisionArchivePlayer`](../src/hikvisionarchiveplayer.h) (`CCTV_Viewer.Hikvision`)
 * **Inherits**: `QQuickPaintedItem`.
-* **Responsibilities**: Hikvision SDK archive playback (`NET_DVR_PlayBackByTime_V40`) and encrypted live view (`NET_DVR_RealPlay_V40`), with `PlayM4_SetSecretKey` decryption when `streamKey` is set.
-* **Q_PROPERTY**: `recorderIp`, `channelId`, `port`, `username`, `password`, `streamKey`, `isLive`, `fillMode` (`"fit"` | `"fill"` | `"stretch"`), `currentPlayheadMs`, `isPlaying`, `videoWidth`, `videoHeight`, `fps`, `volume`, `muted`, `playerStatusMessage`, `playerStatusIsError`, `sdkLoginFailed`.
-* **Key `Q_INVOKABLE` methods**: `playAtTime(dt)`, `playLive(streamType)`, `setPlaybackSpeed(speed)` (`-8..+8`), `pause()`, `resume()`, `stop()`, `hasActiveStream()`, `hasReceivedFrames()`, `saveCurrentFrame(path)`.
+* **Responsibilities**: Hikvision SDK archive playback (`NET_DVR_PlayBackByTime_V40`), live timeline scrubbing (`NET_DVR_PLAYSETTIME` with automatic reopen fallback via [`PlaybackScrubber`](../src/playbackscrubber.h) and LRU JPEG preview cache via [`PreviewFrameCache`](../src/previewframecache.h)), and encrypted live view (`NET_DVR_RealPlay_V40`), with `PlayM4_SetSecretKey` decryption when `streamKey` is set.
+* **Q_PROPERTY**: `recorderIp`, `channelId`, `port`, `username`, `password`, `streamKey`, `isLive`, `fillMode` (`"fit"` | `"fill"` | `"stretch"`), `currentPlayheadMs`, `isPlaying`, `videoWidth`, `videoHeight`, `fps`, `volume`, `muted`, `playerStatusMessage`, `playerStatusIsError`, `previewEnabled`, `previewWidth`, `previewMemoryMb`, `sdkLoginFailed`.
+* **Key `Q_INVOKABLE` methods**: `playAtTime(dt)`, `scrubTo(dt, toleranceMs)`, `scrubToGap()`, `playLive(streamType)`, `setPlaybackSpeed(speed)` (`-8..+8`), `pause()`, `resume()`, `stop()`, `hasActiveStream()`, `hasReceivedFrames()`, `saveCurrentFrame(path)`.
+
+### [`PlaybackScrubber`](../src/playbackscrubber.h) & [`PreviewFrameCache`](../src/previewframecache.h) (C++ helpers)
+* **`PlaybackScrubber`**: Pure Qt5::Core thread-safe state machine deciding when to seek in place (`NET_DVR_PLAYSETTIME`), reopen recordings on refusal/timeout/untrusted timestamps, and which decoded frames to show while scrubbing. Unit-tested in [`tests/test_scrubbing.cpp`](../tests/test_scrubbing.cpp).
+* **`PreviewFrameCache`**: Thread-safe LRU JPEG preview cache (~1 frame/s spacing, scaling & JPEG compression outside `m_mutex`) for instant archive timeline scrubbing.
 
 ### [`HikvisionDownloader`](../src/hikvisiondownloader.h) (`CCTV_Viewer.Hikvision`)
 * **Responsibilities**: Archive export via `NET_DVR_GetFileByTime_V40` + FFmpeg `-c copy` remux (unencrypted) or on-the-fly PlayM4 decode + FFmpeg MP4 encode (`EncryptedTranscodeSession`) when `streamKey` is set. Honors custom temp download directory.

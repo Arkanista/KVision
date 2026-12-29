@@ -407,7 +407,8 @@ Open via the play/archive icon on any camera or recorder to review synchronized 
 * **Configurable Rewind Offset**: Opening archive playback from Live View jumps back by the offset configured in *Settings → Playback* (`playbackOffsetSeconds`).
 * **Configurable Default Timeline Span**: Set the default visible timeline duration (`playbackTimelineHours`) in *Settings → Playback*.
 * **Pause Large Grids on Archive**: Enable `pauseLargeGridsOnArchive` (with a camera threshold) to pause heavy live grids while reviewing archive footage.
-* **Navigation & Zoom**: Drag the timeline left/right with the mouse and smoothly zoom with the scroll wheel.
+* **Navigation & Zoom**: Drag the timeline left/right with the left mouse button; release while moving for smooth momentum gliding (click to stop). Use a touchpad or `Shift` + mouse wheel for horizontal scrolling, and scroll normally to zoom smoothly.
+* **Live Preview While Dragging**: Drag the red playhead to preview frames across all loaded cameras in real time (holding it near an edge auto-pans the timeline). Already-seen frames are cached in memory for instant scrubbing; toggle the feature or adjust preview width (`160–1920 px`) and per-camera cache memory (`8–1024 MB`) under *Settings → Playback*.
 * **Quick Zoom Shortcuts**: Round **1h**, **8h**, and **24h** buttons plus the **Center (crosshair)** icon.
 * **Date Navigation**: **<** (previous day), **>** (next day), **Calendar**, **Refresh** (clears cache and re-queries), and **Today**.
 * **Speed & VCR Jumps**: **1x**, **2x**, **4x** playback speeds and **15**, **45**, **60** second jump buttons.

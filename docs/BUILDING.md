@@ -166,6 +166,16 @@ If you are not using Arch Linux or Ubuntu, you can build the application manuall
 
 ---
 
+## Tests
+
+```bash
+cmake -B build -DKVISION_BUILD_TESTS=ON && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+To test archive playback and live timeline scrubbing on Linux without hardware, `tests/fake_recorder.sh build/kvision /tmp/kv-fake` places a copy of KVision alongside stand-in Hikvision SDK libraries whose video displays the recording timestamp. Add any recorder address and credentials inside the app. Environment variables `FAKE_SETTIME=refuse` or `FAKE_SETTIME=ignore`, `FAKE_OPEN_MS`, `FAKE_SEEK_MS`, and `FAKE_NO_TIME=1` simulate recorders that refuse/ignore in-place seeks or omit frame timestamps.
+
+---
+
 ## Building on Windows (x64)
 
 KVision supports native 64-bit Windows builds using **MSVC 2022**, **Qt 5.15.2**, **FFmpeg**, and the **Hikvision Windows SDK (`EN-HCNetSDK`)**:

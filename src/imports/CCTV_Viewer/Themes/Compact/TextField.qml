@@ -53,12 +53,18 @@ T.TextField {
     leftPadding: padding + 4
     rightPadding: padding + 4
 
-    color: control.palette.text
-    selectionColor: control.palette.highlight
-    selectedTextColor: control.palette.highlightedText
+    color: Theme.textPrimary
+    selectionColor: Theme.accent
+    selectedTextColor: Theme.textOnAccent
     placeholderTextColor: Color.transparent(control.color, 0.5)
     verticalAlignment: TextInput.AlignVCenter
     selectByMouse: true
+
+    MouseArea {
+        anchors.fill: parent
+        acceptedButtons: Qt.NoButton
+        cursorShape: Qt.IBeamCursor
+    }
 
     PlaceholderText {
         id: placeholder

@@ -12,6 +12,8 @@
 #include <memory>
 #include <vector>
 #include "hcnetsdk_compat.h"
+#include "playbackscrubber.h"
+#include "previewframecache.h"
 
 #include <QAudioOutput>
 #include <QAudioFormat>
@@ -40,6 +42,10 @@ class HikvisionArchivePlayer : public QQuickPaintedItem
     Q_PROPERTY(bool muted READ muted WRITE setMuted NOTIFY mutedChanged)
     Q_PROPERTY(QString playerStatusMessage READ playerStatusMessage WRITE setPlayerStatusMessage NOTIFY playerStatusMessageChanged)
     Q_PROPERTY(bool playerStatusIsError READ playerStatusIsError WRITE setPlayerStatusIsError NOTIFY playerStatusIsErrorChanged)
+    // Keeps small pictures of what was played, for dragging the timeline. Off for live tiles.
+    Q_PROPERTY(bool previewEnabled READ previewEnabled WRITE setPreviewEnabled NOTIFY previewEnabledChanged)
+    Q_PROPERTY(int previewWidth READ previewWidth WRITE setPreviewWidth NOTIFY previewWidthChanged)
+    Q_PROPERTY(int previewMemoryMb READ previewMemoryMb WRITE setPreviewMemoryMb NOTIFY previewMemoryMbChanged)
     Q_PROPERTY(bool sdkLoginFailed READ sdkLoginFailed NOTIFY sdkLoginFailedChanged)
 
 public:
@@ -102,7 +108,19 @@ public:
 
     bool sdkLoginFailed() const { return m_sdkLoginFailed; }
 
+    bool previewEnabled() const { return m_previewEnabled.load(); }
+    void setPreviewEnabled(bool enabled);
+    int previewWidth() const { return m_previewWidth; }
+    void setPreviewWidth(int pixels);
+    int previewMemoryMb() const { return m_previewMemoryMb; }
+    void setPreviewMemoryMb(int megabytes);
+
     Q_INVOKABLE void playAtTime(const QDateTime &dateTime);
+    // Dragging the timeline: show the picture at this time, now from memory if a stored one is
+    // within toleranceMs, then from the recorder. Ends with playAtTime() or stop().
+    Q_INVOKABLE void scrubTo(const QDateTime &dateTime, int toleranceMs);
+    // Dragging over a part without recordings: no picture.
+    Q_INVOKABLE void scrubToGap();
     // Live view through the SDK (NET_DVR_RealPlay_V40), decrypted with streamKey when set.
     // streamType: 0 = main, 1 = sub.
     Q_INVOKABLE void playLive(int streamType);
@@ -133,13 +151,40 @@ signals:
     void playerStatusMessageChanged();
     void playerStatusIsErrorChanged();
     void sdkLoginFailedChanged();
+    void previewEnabledChanged();
+    void previewWidthChanged();
+    void previewMemoryMbChanged();
 
 private:
     void updateImage(const QImage &img);
     static void PlayDataCallBack(LONG lPlayHandle, DWORD dwDataType, BYTE *pBuffer, DWORD dwBufSize, void *pUser);
     static void DecCallBack(long nPort, char *pBuf, long nSize, FRAME_INFO *pFrameInfo, long nReserved1, long nReserved2);
 
-    void cleanupPlayback();
+    // keepPicture: leave the last frame on screen while the next recording opens.
+    void cleanupPlayback(bool keepPicture = false);
+
+    struct PlaybackRequest {
+        QString ip;
+        int port = 0;
+        QString user;
+        QString pass;
+        int channelId = 1;
+        QByteArray streamKey;
+        uint64_t generation = 0;
+        QDateTime start;
+        qint64 moveToMs = PlaybackScrubber::NoTime; // go here right after opening
+        bool keepPicture = false;
+    };
+    // GUI thread: opens the recording from start until the end of that day.
+    void requestPlayback(const QDateTime &start, qint64 moveToMs, bool keepPicture);
+    void openPlayback(const PlaybackRequest &request);  // worker thread
+    bool moveInPlace(qint64 targetMs);                  // worker thread
+    void requestMoveInPlace(qint64 targetMs);           // GUI thread
+    void beginScrubIfNeeded();
+    void pumpScrub();
+    void resetPreviews();
+    void clearPicture();
+    qint64 decodedFrameTimeMs(LONG port) const;
     static void applyStreamKey(LONG port, const QByteArray &key);
     bool ensureLogin(const QString &ip, int port, const QString &user, const QString &pass);
     DWORD computeRealSdkChannel(int logicalChannelId) const;
@@ -176,7 +221,17 @@ private:
     std::atomic<uint64_t> m_loginGeneration{0};
     std::atomic<int> m_currentSpeedMultiplier{1};
 
+    PlaybackScrubber m_scrubber;
+    PreviewFrameCache m_previews;
+    std::atomic<bool> m_previewEnabled{false};
+    int m_previewWidth = 640;
+    int m_previewMemoryMb = 64;
+    std::atomic<int> m_appliedSpeed{1};
+    QTimer *m_scrubTimer = nullptr;        // drives the next request and its time limit
+    QTimer *m_stalePictureTimer = nullptr; // drops a kept picture when no new one follows
+
     QImage m_currentImage;
+    QImage m_previewImage;                 // stored picture shown over m_currentImage
     mutable std::mutex m_imageMutex;
     mutable std::mutex m_stateMutex;
 

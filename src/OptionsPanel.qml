@@ -127,6 +127,16 @@ FocusScope {
 
     property var changelogData: [
         {
+            version: "v3.4.2",
+            date: "29.12.2026",
+            changes: [
+                QT_TR_NOOP("LNG_01172"),
+                QT_TR_NOOP("LNG_01173"),
+                QT_TR_NOOP("LNG_01174"),
+                QT_TR_NOOP("LNG_01175")
+            ]
+        },
+        {
             version: "v3.4.1",
             date: "29.12.2026",
             changes: [
@@ -2708,6 +2718,139 @@ FocusScope {
                             }
 
                             CheckBox {
+                                id: playbackScrubPreviewCheckbox
+                                text: qsTr("LNG_01169")
+                                checked: generalSettings.playbackScrubPreview
+                                onToggled: {
+                                    setPersistedSetting(generalSettings, "", "playbackScrubPreview", checked);
+                                    checked = Qt.binding(function() { return generalSettings.playbackScrubPreview; });
+                                }
+                                Layout.fillWidth: true
+                            }
+
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 4
+                                enabled: generalSettings.playbackScrubPreview
+                                opacity: enabled ? 1.0 : 0.5
+
+                                Label {
+                                    text: qsTr("LNG_01170")
+                                    color: Theme.textPrimary
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 8
+
+                                    TextField {
+                                        id: playbackPreviewWidthField
+                                        Layout.preferredWidth: 80
+                                        Layout.preferredHeight: 30
+                                        selectByMouse: true
+                                        text: generalSettings.playbackPreviewWidth.toString()
+                                        color: Theme.textPrimary
+                                        font.pixelSize: 12
+                                        maximumLength: 4
+                                        validator: IntValidator { bottom: 160; top: 1920 }
+                                        background: Rectangle {
+                                            color: Theme.bgWindow
+                                            radius: 4
+                                            border.color: playbackPreviewWidthField.activeFocus ? Theme.primary : Theme.border
+                                        }
+                                        onTextEdited: {
+                                            var val = parseInt(text.trim(), 10);
+                                            if (!isNaN(val) && val >= 160 && val <= 1920) {
+                                                setPersistedSetting(generalSettings, "", "playbackPreviewWidth", val);
+                                            }
+                                        }
+                                        onEditingFinished: {
+                                            var val = parseInt(text.trim(), 10);
+                                            if (!isNaN(val) && val >= 160 && val <= 1920) {
+                                                setPersistedSetting(generalSettings, "", "playbackPreviewWidth", val);
+                                                text = val.toString();
+                                            } else {
+                                                text = generalSettings.playbackPreviewWidth.toString();
+                                            }
+                                        }
+                                    }
+
+                                    Label {
+                                        text: "px"
+                                        color: Theme.textSecondary
+                                        font.pixelSize: 12
+                                    }
+
+                                    Item {
+                                        Layout.fillWidth: true
+                                    }
+                                }
+                            }
+
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 4
+                                enabled: generalSettings.playbackScrubPreview
+                                opacity: enabled ? 1.0 : 0.5
+
+                                Label {
+                                    text: qsTr("LNG_01171")
+                                    color: Theme.textPrimary
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 8
+
+                                    TextField {
+                                        id: playbackPreviewMemoryMbField
+                                        Layout.preferredWidth: 80
+                                        Layout.preferredHeight: 30
+                                        selectByMouse: true
+                                        text: generalSettings.playbackPreviewMemoryMb.toString()
+                                        color: Theme.textPrimary
+                                        font.pixelSize: 12
+                                        maximumLength: 4
+                                        validator: IntValidator { bottom: 8; top: 1024 }
+                                        background: Rectangle {
+                                            color: Theme.bgWindow
+                                            radius: 4
+                                            border.color: playbackPreviewMemoryMbField.activeFocus ? Theme.primary : Theme.border
+                                        }
+                                        onTextEdited: {
+                                            var val = parseInt(text.trim(), 10);
+                                            if (!isNaN(val) && val >= 8 && val <= 1024) {
+                                                setPersistedSetting(generalSettings, "", "playbackPreviewMemoryMb", val);
+                                            }
+                                        }
+                                        onEditingFinished: {
+                                            var val = parseInt(text.trim(), 10);
+                                            if (!isNaN(val) && val >= 8 && val <= 1024) {
+                                                setPersistedSetting(generalSettings, "", "playbackPreviewMemoryMb", val);
+                                                text = val.toString();
+                                            } else {
+                                                text = generalSettings.playbackPreviewMemoryMb.toString();
+                                            }
+                                        }
+                                    }
+
+                                    Label {
+                                        text: "MB"
+                                        color: Theme.textSecondary
+                                        font.pixelSize: 12
+                                    }
+
+                                    Item {
+                                        Layout.fillWidth: true
+                                    }
+                                }
+                            }
+
+                            CheckBox {
                                 id: pauseLargeGridsOnArchiveCheckbox
                                 text: qsTr("LNG_00752")
                                 checked: generalSettings.pauseLargeGridsOnArchive
@@ -3628,8 +3771,9 @@ FocusScope {
                                             text: viewportBadgeFontSizeSpin.textFromValue(viewportBadgeFontSizeSpin.value, viewportBadgeFontSizeSpin.locale)
                                             font.pixelSize: 12
                                             color: Theme.textPrimary
-                                            selectionColor: Theme.primary
-                                            selectedTextColor: Theme.textPrimary
+                                            selectionColor: Theme.accent
+                                            selectedTextColor: Theme.textOnAccent
+                                            selectByMouse: true
                                             horizontalAlignment: Qt.AlignHCenter
                                             verticalAlignment: Qt.AlignVCenter
                                             readOnly: !viewportBadgeFontSizeSpin.editable
@@ -7622,6 +7766,18 @@ FocusScope {
             var targetStr = generalSettings.playbackTimelineHours.toString();
             if (!playbackTimelineHoursField.activeFocus && playbackTimelineHoursField.text !== targetStr) {
                 playbackTimelineHoursField.text = targetStr;
+            }
+        }
+        function onPlaybackPreviewWidthChanged() {
+            var targetStr = generalSettings.playbackPreviewWidth.toString();
+            if (!playbackPreviewWidthField.activeFocus && playbackPreviewWidthField.text !== targetStr) {
+                playbackPreviewWidthField.text = targetStr;
+            }
+        }
+        function onPlaybackPreviewMemoryMbChanged() {
+            var targetStr = generalSettings.playbackPreviewMemoryMb.toString();
+            if (!playbackPreviewMemoryMbField.activeFocus && playbackPreviewMemoryMbField.text !== targetStr) {
+                playbackPreviewMemoryMbField.text = targetStr;
             }
         }
     }

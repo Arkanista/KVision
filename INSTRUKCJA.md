@@ -433,7 +433,8 @@ Dostępny po kliknięciu ikony odtwarzania przy danej kamerze lub rejestratorze.
 * **Szybki start z konfigurowalnym cofnięciem**: Po otwarciu archiwum z widoku na żywo odtwarzacz automatycznie cofa się o czas ustawiony w *Ustawienia → Odtwarzanie* (`playbackOffsetSeconds`).
 * **Domyślny zakres osi czasu**: Początkowy widoczny przedział godzin na osi czasu można skonfigurować w *Ustawienia → Odtwarzanie* (`playbackTimelineHours`).
 * **Wstrzymywanie dużych siatek na żywo**: Opcja **Wstrzymuj podgląd na żywo na dużych siatkach przy otwartym archiwum** (`pauseLargeGridsOnArchive` wraz z progiem liczby kamer) pozwala odciążyć CPU/sieć podczas przeglądania nagrań.
-* **Nawigacja**: Przeciąganie osi lewym przyciskiem myszy oraz płynne skalowanie (Zoom) kółkiem myszy.
+* **Nawigacja**: Przeciągaj oś czasu w lewo lub w prawo lewym przyciskiem myszy; puszczona w ruchu sunie dalej i płynnie zwalnia (kliknięcie zatrzymuje ruch). Touchpad oraz `Shift` + kółko myszy przewijają oś poziomo, a zwykłe kółko płynnie skaluje (Zoom).
+* **Podgląd obrazu podczas przeciągania**: Przeciągaj czerwoną linię, aby na żywo podejrzeć obraz z tego momentu na wszystkich otwartych kamerach (przytrzymanie przy krawędzi przesuwa oś automatycznie). Obejrzane klatki trafiają do pamięci podręcznej dla natychmiastowego powrotu; funkcję oraz szerokość podglądów (`160–1920 px`) i limit pamięci na kamerę (`8–1024 MB`) można zmienić w *Ustawienia → Odtwarzanie*.
 * **Skróty szybkiego zoomu**: Przyciski **„1h”**, **„8h”**, **„24h”** oraz **ikona centrowania (celownik)**.
 * **Nawigacja datami**: Przyciski **„<”**, **„>”**, **kalendarz**, **odświeżenie** (czyści cache i odpytuje rejestrator) oraz **dzisiejszy dzień**.
 * **Prędkość i skoki VCR**: Prędkości **„1x”**, **„2x”**, **„4x”** oraz skoki wstecz/w przód o **15**, **45** i **60** sekund.

@@ -24,6 +24,8 @@ ThemedWindow {
     property date currentDate: new Date()
     property real playheadTimeMs: 0
     readonly property real currentPlayheadMs: playheadTimeMs - currentDate.getTime()
+    // Time of the picture on screen: the playhead, or where it is being dragged.
+    readonly property real shownTimeMs: mouseArea.isDraggingPlayhead ? currentDate.getTime() + mouseArea.dragPlayheadMs : playheadTimeMs
     property real zoomHours: (typeof rootWindow !== "undefined" && rootWindow.generalSettings) ? rootWindow.generalSettings.playbackTimelineHours : 2
     property real panOffsetMs: 0
     property bool isPlaying: false
@@ -1233,7 +1235,7 @@ ThemedWindow {
     Timer {
         id: playbackTimer
         interval: 1000
-        running: playbackWindow.isPlaying
+        running: playbackWindow.isPlaying && !mouseArea.isDraggingPlayhead
         repeat: true
         onTriggered: {
             if (playbackSpeed > 0) {
@@ -1901,6 +1903,7 @@ ThemedWindow {
     }
 
     function playAtTime(date, msSinceMidnight) {
+        glide.stop()
         var d = new Date(date)
         d.setHours(0, 0, 0, 0)
         var targetTime = new Date(d.getTime() + msSinceMidnight)
@@ -1915,6 +1918,31 @@ ThemedWindow {
         isPlaying = true
         playheadTimeMs = targetTime.getTime()
         timeline.requestPaint()
+    }
+
+    readonly property bool scrubPreview: !(typeof rootWindow !== "undefined" && rootWindow.generalSettings) || rootWindow.generalSettings.playbackScrubPreview
+
+    // Is something recorded at this time? undefined while the recordings of that day are not known.
+    function recordedAt(ip, channelId, timeMs) {
+        var segments = rootWindow.playbackSegmentsCache[ip + "_" + channelId + "_" + getDateKey(new Date(timeMs))];
+        if (segments === undefined) {
+            return undefined;
+        }
+        var offsetMs = getRecorderClockOffsetMs(ip);
+        for (var i = 0; i < segments.length; i++) {
+            if (timeMs >= segments[i].startTime + offsetMs - 5000 && timeMs <= segments[i].endTime + offsetMs + 5000) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // While the playhead is dragged every camera shows the picture at that time.
+    function scrubPlayers(timeMs, msPerPixel) {
+        if (!scrubPreview) {
+            return;
+        }
+        forEachPlayer(function(p) { p.scrubToTime(timeMs, Math.max(2000, msPerPixel * 4)); });
     }
 
     function jumpTime(offsetMs) {
@@ -3139,6 +3167,9 @@ ThemedWindow {
                                               if (playbackWindow.pendingInitialSeek[seekKey] === true) {
                                                   return qsTr("LNG_00161");
                                               }
+                                              if (playerItem.scrubbingGap) {
+                                                  return qsTr("LNG_00158");
+                                              }
                                               if (playerItem.isPlaying) {
                                                   return qsTr("LNG_00159");
                                               }
@@ -3146,15 +3177,7 @@ ThemedWindow {
                                                   rootWindow.playbackSegmentsCache[cacheKey] === undefined) {
                                                   return qsTr("LNG_00160");
                                               }
-                                              var segments = rootWindow.playbackSegmentsCache[cacheKey] || [];
-                                              var camClockOffsetMs = playbackWindow.getRecorderClockOffsetMs(recorderIp);
-                                              for (var i = 0; i < segments.length; i++) {
-                                                  if (playheadTimeMs >= (segments[i].startTime + camClockOffsetMs - 5000) &&
-                                                      playheadTimeMs <= (segments[i].endTime + camClockOffsetMs + 5000)) {
-                                                      return qsTr("LNG_00159");
-                                                  }
-                                              }
-                                              return qsTr("LNG_00158");
+                                              return playbackWindow.recordedAt(recorderIp, channelId, playheadTimeMs) ? qsTr("LNG_00159") : qsTr("LNG_00158");
                                           }
                                          playerStatusIsError: {
                                               if (typeof tileContainer === "undefined" || !tileContainer || tileContainer.isDestroying || !tileContainer.slotData || recorderIp === "") {
@@ -3162,6 +3185,9 @@ ThemedWindow {
                                               }
                                               var cacheKey = recorderIp + "_" + channelId + "_" + getDateKey(currentDate);
                                               if (playerItem.sdkLoginFailed || playbackWindow.activePlayersSearchFailed[cacheKey] === true) {
+                                                  return true;
+                                              }
+                                              if (playerItem.scrubbingGap) {
                                                   return true;
                                               }
                                               var seekKey = recorderIp + "_" + channelId;
@@ -3172,20 +3198,31 @@ ThemedWindow {
                                                   rootWindow.playbackSegmentsCache[cacheKey] === undefined) {
                                                   return false;
                                               }
-                                              var segments = rootWindow.playbackSegmentsCache[cacheKey] || [];
-                                              var camClockOffsetMs = playbackWindow.getRecorderClockOffsetMs(recorderIp);
-                                              for (var i = 0; i < segments.length; i++) {
-                                                  if (playheadTimeMs >= (segments[i].startTime + camClockOffsetMs - 5000) &&
-                                                      playheadTimeMs <= (segments[i].endTime + camClockOffsetMs + 5000)) {
-                                                      return false;
-                                                  }
-                                              }
-                                              return true;
+                                              return !playbackWindow.recordedAt(recorderIp, channelId, playheadTimeMs);
                                           }
                                         
+                                        previewEnabled: playbackWindow.scrubPreview
+                                        previewWidth: (typeof rootWindow !== "undefined" && rootWindow.generalSettings) ? rootWindow.generalSettings.playbackPreviewWidth : 640
+                                        previewMemoryMb: (typeof rootWindow !== "undefined" && rootWindow.generalSettings) ? rootWindow.generalSettings.playbackPreviewMemoryMb : 64
+
+                                        property bool scrubbingGap: false
+
+                                        function scrubToTime(timeMs, toleranceMs) {
+                                            if (!tileContainer || tileContainer.isDestroying || !tileContainer.slotData || recorderIp === "") {
+                                                return;
+                                            }
+                                            scrubbingGap = playbackWindow.recordedAt(recorderIp, channelId, timeMs) === false;
+                                            if (scrubbingGap) {
+                                                playerItem.scrubToGap();
+                                            } else {
+                                                playerItem.scrubTo(new Date(timeMs - playbackWindow.getRecorderClockOffsetMs(recorderIp)), toleranceMs);
+                                            }
+                                        }
+
                                         property string lastPlayedKey: ""
                                          
                                          function forcePlayAtTime(targetTime) {
+                                             scrubbingGap = false;
                                              if (typeof tileContainer === "undefined" || !tileContainer || tileContainer.isDestroying || !tileContainer.slotData || recorderIp === "" || username === "" || password === "") {
                                                  return;
                                              }
@@ -4148,7 +4185,7 @@ ThemedWindow {
                                         id: timestampText
                                         anchors.centerIn: parent
                                         text: {
-                                            var t = new Date(playheadTimeMs);
+                                            var t = new Date(shownTimeMs);
                                             return Qt.formatDateTime(t, "yyyy-MM-dd HH:mm:ss");
                                         }
                                         color: Theme.osdOk
@@ -4390,6 +4427,7 @@ ThemedWindow {
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2' ry='2'></rect><line x1='16' y1='2' x2='16' y2='6'></line><line x1='8' y1='2' x2='8' y2='6'></line><line x1='3' y1='10' x2='21' y2='10'></line><text x='12' y='18' font-family='sans-serif' font-size='8.5' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>24h</text></svg>"
                                 }
                                 onClicked: {
+                                    glide.stop()
                                     zoomHours = 24
                                     panOffsetMs = 0
                                     timeline.requestPaint()
@@ -4408,6 +4446,7 @@ ThemedWindow {
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><circle cx='12' cy='12' r='3'></circle><line x1='12' y1='1' x2='12' y2='4'></line><line x1='12' y1='20' x2='12' y2='23'></line><line x1='1' y1='12' x2='4' y2='12'></line><line x1='20' y1='12' x2='23' y2='12'></line></svg>"
                                 }
                                 onClicked: {
+                                    glide.stop()
                                     autoFollowEnabled = true
                                     var viewDurationMs = zoomHours * 3600000
                                     panOffsetMs = currentPlayheadMs - viewDurationMs / 2
@@ -4453,7 +4492,7 @@ ThemedWindow {
                                 horizontalAlignment: TextInput.AlignHCenter
                                 verticalAlignment: TextInput.AlignVCenter
                                 function syncFromPlayhead() {
-                                    text = Qt.formatTime(new Date(playbackWindow.playheadTimeMs), "HH:mm");
+                                    text = Qt.formatTime(new Date(playbackWindow.shownTimeMs), "HH:mm");
                                 }
                                 Component.onCompleted: syncFromPlayhead()
                                 onActiveFocusChanged: {
@@ -4462,7 +4501,7 @@ ThemedWindow {
                                 }
                                 Connections {
                                     target: playbackWindow
-                                    function onPlayheadTimeMsChanged() {
+                                    function onShownTimeMsChanged() {
                                         if (!timeJumpField.activeFocus) {
                                             timeJumpField.syncFromPlayhead();
                                         }
@@ -4741,6 +4780,43 @@ ThemedWindow {
                         }
                         
                         property var segments: []
+
+                        function msPerPixel() {
+                            return zoomHours * 3600000 / Math.max(1, width)
+                        }
+
+                        function panByPixels(dx) {
+                            panOffsetMs -= dx * msPerPixel()
+                            normalizePanOffset(true)
+                            panSearchDebounceTimer.restart()
+                            requestPaint()
+                        }
+
+                        function searchVisibleNow() {
+                            if (panSearchDebounceTimer.running) {
+                                panSearchDebounceTimer.stop()
+                                searchRecordingsForDate(currentDate)
+                            }
+                        }
+
+                        TimelineGlide {
+                            id: glide
+                            onPanned: {
+                                timeline.panByPixels(dx)
+                                if (mouseArea.isDraggingPlayhead) {
+                                    mouseArea.movePlayheadTo(mouseArea.lastMouseX)
+                                }
+                            }
+                            onZoomed: {
+                                var msAtAnchor = panOffsetMs + anchorX * timeline.msPerPixel()
+                                zoomHours = Math.max(0.5, Math.min(24 * 7, zoomHours * factor))
+                                panOffsetMs = msAtAnchor - anchorX * timeline.msPerPixel()
+                                normalizePanOffset(true)
+                                panSearchDebounceTimer.restart()
+                                timeline.requestPaint()
+                            }
+                            onSettled: timeline.searchVisibleNow()
+                        }
                         
                         onPaint: {
                             var ctx = getContext("2d")
@@ -5054,7 +5130,6 @@ ThemedWindow {
                             cursorShape: (isDraggingPlayhead || isHoveringPlayhead) ? Qt.SizeHorCursor : (isPanning ? Qt.ClosedHandCursor : Qt.ArrowCursor)
                             property real lastMouseX: -1
                             property real pressX: -1
-                            property real pressPanOffsetMs: 0
                             property bool isPanning: false
                             property bool isDraggingPlayhead: false
                             property bool isHoveringPlayhead: false
@@ -5065,119 +5140,101 @@ ThemedWindow {
                             }
 
                             onPressed: {
-                                if (mouse.button === Qt.RightButton) {
+                                glide.stop()
+                                pressX = mouse.x
+                                isPanning = false
+                                isDraggingPlayhead = false
+                                autoFollowEnabled = false
+                                if (mouse.button === Qt.LeftButton && Math.abs(mouse.x - playheadX()) <= playheadGrabPx) {
+                                    isDraggingPlayhead = true
+                                    dragPlayheadMs = currentPlayheadMs
+                                    timeline.requestPaint()
+                                }
+                                lastMouseX = mouse.x
+                                glide.track(mouse.x)
+                            }
+
+                            onPositionChanged: {
+                                isHoveringPlayhead = Math.abs(mouse.x - playheadX()) <= playheadGrabPx
+                                if (pressX < 0) {
+                                    return
+                                }
+                                if (isDraggingPlayhead) {
                                     lastMouseX = mouse.x
-                                    autoFollowEnabled = false
-                                } else if (mouse.button === Qt.LeftButton) {
-                                    pressX = mouse.x
-                                    pressPanOffsetMs = panOffsetMs
-                                    isPanning = false
-                                    isDraggingPlayhead = false
-                                    autoFollowEnabled = false
-                                    var pvMs = zoomHours * 3600000
-                                    var pPx = (currentPlayheadMs - panOffsetMs) / (pvMs / width)
-                                    if (Math.abs(mouse.x - pPx) <= 8) {
-                                        isDraggingPlayhead = true
-                                        dragPlayheadMs = currentPlayheadMs
-                                        timeline.requestPaint()
-                                    }
+                                    // Held at an edge: the timeline moves on by itself.
+                                    var overLeft = Math.max(0, edgeZonePx - mouse.x)
+                                    var overRight = Math.max(0, mouse.x - (width - edgeZonePx))
+                                    glide.edgeSpeed = (Math.min(edgeZonePx, overLeft) - Math.min(edgeZonePx, overRight)) / edgeZonePx * edgePxPerMs
+                                    movePlayheadTo(mouse.x)
+                                } else if (isPanning || Math.abs(mouse.x - pressX) > 5) {
+                                    isPanning = true
+                                    timeline.panByPixels(mouse.x - lastMouseX)
+                                    lastMouseX = mouse.x
+                                    glide.track(mouse.x)
                                 }
                             }
-                            
-                            onPositionChanged: {
-                                 var viewDurationMs = zoomHours * 3600000
-                                 var msPerPixel = viewDurationMs / width
-                                 var hoverPlayheadPx = (currentPlayheadMs - panOffsetMs) / msPerPixel
-                                 isHoveringPlayhead = (Math.abs(mouse.x - hoverPlayheadPx) <= 8)
-                                 
-                                 if (pressedButtons & Qt.RightButton && lastMouseX >= 0) {
-                                     var dx = mouse.x - lastMouseX
-                                     panOffsetMs -= dx * msPerPixel
-                                     normalizePanOffset(true)
-                                     panSearchDebounceTimer.restart()
-                                     lastMouseX = mouse.x
-                                     timeline.requestPaint()
-                                 } else if ((pressedButtons & Qt.LeftButton) && isDraggingPlayhead) {
-                                     dragPlayheadMs = panOffsetMs + mouse.x * msPerPixel
-                                     timeline.requestPaint()
-                                 } else if (pressedButtons & Qt.LeftButton && pressX >= 0) {
-                                     var dxL = mouse.x - pressX
-                                     if (Math.abs(dxL) > 5 || isPanning) {
-                                         isPanning = true
-                                         panOffsetMs = pressPanOffsetMs - dxL * msPerPixel
-                                         var panShift = normalizePanOffset(true)
-                                         if (panShift !== 0) {
-                                             pressPanOffsetMs += panShift
-                                         }
-                                         panSearchDebounceTimer.restart()
-                                         timeline.requestPaint()
-                                     }
-                                 }
-                             }
 
-                             onReleased: {
-                                 if (mouse.button === Qt.LeftButton && isDraggingPlayhead) {
-                                     isDraggingPlayhead = false
-                                     pressX = -1
-                                     var targetMs = currentDate.getTime() + dragPlayheadMs
-                                     var dTarget = new Date(targetMs)
-                                     dTarget.setHours(0, 0, 0, 0)
-                                     if (dTarget.getTime() !== currentDate.getTime()) {
-                                         var dayDiffMs = dTarget.getTime() - currentDate.getTime()
-                                         currentDate = dTarget
-                                         panOffsetMs -= dayDiffMs
-                                         searchRecordingsForDate(currentDate)
-                                     }
-                                     playAtTime(currentDate, targetMs - currentDate.getTime())
-                                     autoFollowEnabled = true
-                                     timeline.requestPaint()
-                                     return
-                                 }
-                                 if (mouse.button === Qt.LeftButton) {
-                                     var isDrag = isPanning || (pressX >= 0 && Math.abs(mouse.x - pressX) > 5)
-                                     if (!isDrag && pressX >= 0) {
-                                         // Simple left-click: place the playhead!
-                                         var viewDurationMs = zoomHours * 3600000
-                                         var msPerPixel = viewDurationMs / width
-                                         var clickedMs = panOffsetMs + (mouse.x * msPerPixel)
-                                         
-                                         playAtTime(currentDate, clickedMs)
-                                         autoFollowEnabled = true
-                                     } else if (isDrag && panSearchDebounceTimer.running) {
-                                         panSearchDebounceTimer.stop()
-                                         searchRecordingsForDate(currentDate)
-                                     }
-                                     isPanning = false
-                                     pressX = -1
-                                 }
-                                 if (mouse.button === Qt.RightButton) {
-                                     lastMouseX = -1
-                                     if (panSearchDebounceTimer.running) {
-                                         panSearchDebounceTimer.stop()
-                                         searchRecordingsForDate(currentDate)
-                                     }
-                                 }
-                             }
+                            onReleased: finishDrag(mouse.x, mouse.button === Qt.LeftButton)
+                            onCanceled: finishDrag(lastMouseX, false)
 
-                             onWheel: {
-                                 autoFollowEnabled = false
-                                 var viewDurationMs = zoomHours * 3600000
-                                 var msPerPixel = viewDurationMs / width
-                                 var msAtMouse = panOffsetMs + (wheel.x * msPerPixel)
-                                 
-                                 if (wheel.angleDelta.y > 0) {
-                                     zoomHours = Math.max(0.5, zoomHours * 0.8)
-                                 } else {
-                                     zoomHours = Math.min(24 * 7, zoomHours * 1.25)
-                                 }
-                                 
-                                 var newMsPerPixel = (zoomHours * 3600000) / width
-                                 panOffsetMs = msAtMouse - (wheel.x * newMsPerPixel)
-                                 normalizePanOffset(true)
-                                 panSearchDebounceTimer.restart()
-                                 timeline.requestPaint()
-                                 wheel.accepted = true
-                             }
+                            readonly property int playheadGrabPx: 10
+                            readonly property int edgeZonePx: 32
+                            readonly property real edgePxPerMs: 0.3
+
+                            function playheadX() {
+                                return (currentPlayheadMs - panOffsetMs) / timeline.msPerPixel()
+                            }
+
+                            function movePlayheadTo(x) {
+                                dragPlayheadMs = panOffsetMs + x * timeline.msPerPixel()
+                                scrubPlayers(currentDate.getTime() + dragPlayheadMs, timeline.msPerPixel())
+                                timeline.requestPaint()
+                            }
+
+                            function finishDrag(x, canPlacePlayhead) {
+                                glide.edgeSpeed = 0
+                                var wasPanning = isPanning
+                                pressX = -1
+                                isPanning = false
+                                if (isDraggingPlayhead) {
+                                    isDraggingPlayhead = false
+                                    var targetMs = currentDate.getTime() + dragPlayheadMs
+                                    var dTarget = new Date(targetMs)
+                                    dTarget.setHours(0, 0, 0, 0)
+                                    if (dTarget.getTime() !== currentDate.getTime()) {
+                                        panOffsetMs -= dTarget.getTime() - currentDate.getTime()
+                                        currentDate = dTarget
+                                        searchRecordingsForDate(currentDate)
+                                    }
+                                    playAtTime(currentDate, targetMs - currentDate.getTime())
+                                    autoFollowEnabled = true
+                                } else if (wasPanning) {
+                                    if (!glide.release()) {
+                                        timeline.searchVisibleNow()
+                                    }
+                                } else if (canPlacePlayhead) {
+                                    // Simple left-click: place the playhead!
+                                    playAtTime(currentDate, panOffsetMs + x * timeline.msPerPixel())
+                                    autoFollowEnabled = true
+                                }
+                                timeline.requestPaint()
+                            }
+
+                            onWheel: {
+                                autoFollowEnabled = false
+                                wheel.accepted = true
+                                // Touchpads and tilting wheels scroll sideways, as does Shift + wheel.
+                                var sideways = wheel.pixelDelta.x !== 0 ? wheel.pixelDelta.x : wheel.angleDelta.x / 2
+                                if (wheel.modifiers & Qt.ShiftModifier && sideways === 0) {
+                                    sideways = wheel.angleDelta.y / 2
+                                }
+                                if (Math.abs(sideways) > Math.abs(wheel.angleDelta.y / 2) || (wheel.modifiers & Qt.ShiftModifier)) {
+                                    timeline.panByPixels(sideways)
+                                } else {
+                                    // One notch (120) zooms by a quarter; touchpads send many small steps.
+                                    glide.zoomBy(Math.pow(1.25, -wheel.angleDelta.y / 120), wheel.x)
+                                }
+                            }
                         }
                     }
                 }

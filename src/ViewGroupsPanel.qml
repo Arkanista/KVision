@@ -1301,6 +1301,7 @@ ColumnLayout {
                             color: Theme.textPrimary
                             font.pixelSize: 12
                             font.bold: true
+                            selectByMouse: true
                             text: rootPanel.renameDraftText
                             onTextEdited: rootPanel.renameDraftText = text
                             onAccepted: rootPanel.renameGroup(rootPanel.activeGroupName, renameGroupField.text)

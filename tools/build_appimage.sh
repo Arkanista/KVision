@@ -165,7 +165,8 @@ if [ -z "${QMAKE:-}" ]; then
 fi
 
 # Find Hikvision SDK directory inside AppDir (e.g. usr/lib/x86_64-linux-gnu/kvision)
-HIK_SDK_APPDIR="$(find "$APPDIR/usr" -type d -name kvision -print -quit || true)"
+# Restrict to usr/lib so any future usr/share/kvision assets are never mistaken for the SDK.
+HIK_SDK_APPDIR="$(find "$APPDIR/usr/lib" -type d -name kvision -print -quit || true)"
 if [ -n "$HIK_SDK_APPDIR" ]; then
     if [ -f "$HIK_SDK_APPDIR/hik-openssl/libssl.so.1.1" ]; then
         patchelf --set-rpath "\$ORIGIN" "$HIK_SDK_APPDIR/hik-openssl/libssl.so.1.1"

@@ -2,6 +2,37 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.4.2] - 2026-12-29
+
+KVision VMS **3.4.2** adds live timeline scrubbing and cached frame previews to both Archive Playback and 30-minute Quick Playback, introduces smooth momentum gliding and touchpad scrolling on the Archive timeline, fixes mouse drag-selection inside text inputs across scrollable panels, and hardens the in-app manual and packaging.
+
+### Live Timeline Scrubbing & Preview Cache (Archive & Quick Playback)
+
+* **Instant visual preview while dragging**: Dragging the red playhead in **Archive Playback** or the 30-minute **Quick Playback** slider in Live View now displays frames at the hovered timestamp across loaded cameras instead of waiting until you release the pointer. Dragging over unrecorded intervals clears the image and shows a clear "no recording" status.
+* **Fast in-place seeks with automatic fallback**: KVision seeks directly within the open recording via `NET_DVR_PLAYSETTIME` (and `PlayM4_ResetSourceBuffer`) when supported by the recorder, and automatically falls back to reopening the recording per position if the recorder refuses, ignores the request, or omits usable frame timestamps (`PlayM4_GetSystemTime`).
+* **Local LRU JPEG preview cache**: Watched frames (~1 frame/s) are stored in memory as compact JPEGs so scrubbing back over previously viewed footage responds instantly without re-querying the NVR (audio is muted while scrubbing).
+* **Configurable under Settings → Playback**: Toggle live scrubbing previews (`playbackScrubPreview`, default on), adjust stored preview width (`160–1920 px`, default `640 px`), and set per-camera cache memory (`8–1024 MB`, default `64 MB`).
+
+### Gliding Archive Timeline & Touchpad Navigation
+
+* **Smooth momentum & incremental zoom**: Releasing the Archive timeline while dragging now lets it glide smoothly and decelerate (clicking stops it). Wheel and touchpad zooming operates smoothly in small steps around the cursor.
+* **Horizontal scrolling & edge auto-pan**: Scroll horizontally with a touchpad or `Shift` + mouse wheel, and hold the dragged playhead near the left or right edge to automatically pan the timeline.
+
+### Reliable Text Selection in Input Fields
+
+* **No more stolen drag-selections**: Added `KVisionApplication` event handling in `src/main.cpp` to stop enclosing `Flickable`/`ScrollView` containers from stealing mouse grab when selecting text inside `TextInput`/`TextEdit` controls with slight vertical cursor drift.
+* **Consistent theme styling & I-beam cursor**: Added themed selection colors (`Theme.accent` / `Theme.textOnAccent`), I-beam hover cursor, and `selectByMouse: true` across `Compact/TextField.qml`, new `Compact/TextArea.qml` (registered in `kvision.qrc`), the `OptionsPanel.qml` badge font-size spinbox input, and the `ViewGroupsPanel.qml` group rename field.
+
+### Manual, Packaging & Developer Tools
+
+* **Manual formatting fix**: Protected fenced code blocks in `InstructionsWindow.qml` from Markdown heading parsing and disabled horizontal overflow.
+* **AppImage SDK discovery fix**: Narrowed Hikvision SDK directory lookup in `tools/build_appimage.sh` to `$APPDIR/usr/lib` so non-library `usr/share/kvision` assets are never mistaken for the SDK directory.
+* **Optional unit tests & fake recorder**: Added `-DKVISION_BUILD_TESTS=ON` with `tests/test_scrubbing.cpp` (13 checks covering `PlaybackScrubber` and `PreviewFrameCache`) and a Linux stand-in Hikvision SDK simulator (`tests/fake_recorder.cpp` / `tests/fake_recorder.sh`) for testing playback and scrubbing without hardware.
+
+### Acknowledgements
+
+* Thanks to **cloudit24/KVision** for the original `PlaybackScrubber`, `PreviewFrameCache`, `TimelineGlide`, and `fake_recorder` implementation adapted for KVision (extended with Qt 5.12 compatibility, native `Theme.*` styling, 23-language localization, and Quick Playback integration).
+
 ## [3.4.1] - 2026-12-29
 
 KVision VMS **3.4.1** refines everyday comfort and visual consistency across every color theme. It introduces smooth, push-aside drag-and-drop animations for organizing recorders and layout groups, collapsible camera thumbnails that remember your preference, roomier menus and dialogs designed to fit Polish and other longer languages without clipping, and consistent styling across dialogs, settings navigation, and toolbar buttons.

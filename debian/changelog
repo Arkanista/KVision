@@ -1,3 +1,13 @@
+kvision (3.4.2-1) unstable; urgency=medium
+
+  * Add live timeline scrubbing and LRU JPEG preview cache to Archive Playback and 30-minute Quick Playback, with fast in-place NET_DVR_PLAYSETTIME seeks, automatic reopen fallback, gap indicators, and Settings > Playback controls (toggle, width 160-1920 px, memory 8-1024 MB/camera)
+  * Add gliding Archive timeline (TimelineGlide.qml) with momentum deceleration, smooth wheel/touchpad zoom, horizontal scrolling via touchpad or Shift+wheel, and edge auto-panning while dragging the playhead
+  * Fix mouse drag text selection inside scrollable panels (KVisionApplication mouse-grab guard) and unify themed selection colors, I-beam cursor, and selectByMouse across Compact/TextField.qml, new Compact/TextArea.qml, OptionsPanel.qml spinbox, and ViewGroupsPanel.qml rename input
+  * Protect fenced code blocks in InstructionsWindow.qml from Markdown heading parsing and disable horizontal overflow, and narrow AppImage SDK directory lookup in tools/build_appimage.sh to $APPDIR/usr/lib
+  * Add optional CMake unit tests (-DKVISION_BUILD_TESTS=ON, tests/test_scrubbing.cpp) and Linux stand-in Hikvision SDK simulator (tests/fake_recorder.sh), with acknowledgement to cloudit24/KVision
+
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Tue, 29 Dec 2026 19:25:00 +0100
+
 kvision (3.4.1-1) unstable; urgency=medium
 
   * Add smooth push-aside animated drag-and-drop reordering for the Recorders list and both Layout Groups strips (top-bar preview and layouts inside each group), including wrapped multi-row layouts and mixed card heights

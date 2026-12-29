@@ -3,6 +3,8 @@
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQuickWindow>
+#include <QQuickItem>
+#include <QMouseEvent>
 #include <QTranslator>
 #include <QDir>
 #include <QFile>
@@ -331,6 +333,46 @@ std::unique_ptr<QLockFile> acquireAuxiliarySlot(int limit)
     return nullptr;
 }
 
+// Prevent enclosing Flickable/ScrollView containers from stealing mouse drag-selection
+// on slight vertical drift inside QML TextInput/TextEdit controls (Qt 5.15 resets keepMouseGrab
+// in QQuickTextInput::mousePressEvent until horizontal drag passes startDragDistance).
+class KVisionApplication : public QApplication
+{
+public:
+    using QApplication::QApplication;
+
+    bool notify(QObject *receiver, QEvent *event) override
+    {
+        if (event && event->type() == QEvent::MouseButtonRelease) {
+            if (auto *win = qobject_cast<QQuickWindow *>(receiver)) {
+                auto *me = static_cast<QMouseEvent *>(event);
+                if (me->button() == Qt::LeftButton) {
+                    if (QQuickItem *grabber = win->mouseGrabberItem()) {
+                        if (grabber->inherits("QQuickTextInput") || grabber->inherits("QQuickTextEdit")) {
+                            grabber->setKeepMouseGrab(false);
+                        }
+                    }
+                }
+            }
+        }
+        const bool handled = QApplication::notify(receiver, event);
+        if (event && event->type() == QEvent::MouseButtonPress) {
+            if (auto *win = qobject_cast<QQuickWindow *>(receiver)) {
+                auto *me = static_cast<QMouseEvent *>(event);
+                if (me->button() == Qt::LeftButton) {
+                    if (QQuickItem *grabber = win->mouseGrabberItem()) {
+                        if ((grabber->inherits("QQuickTextInput") || grabber->inherits("QQuickTextEdit"))
+                            && grabber->property("selectByMouse").toBool()) {
+                            grabber->setKeepMouseGrab(true);
+                        }
+                    }
+                }
+            }
+        }
+        return handled;
+    }
+};
+
 int main(int argc, char *argv[])
 {
 #ifndef _WIN32
@@ -379,7 +421,7 @@ int main(int argc, char *argv[])
 
     registerQmlTypes();
 
-    QApplication app(argc, argv);
+    KVisionApplication app(argc, argv);
     app.setFont(QFont("DejaVu Sans Condensed"));
 
 #ifndef QT_NO_SSL

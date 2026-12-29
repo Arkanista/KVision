@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.14)
 
 set(VER_MAJ 3)
 set(VER_MIN 4)
-set(VER_PAT 1)
+set(VER_PAT 2)
 if(NOT DEFINED VER_REL)
     set(VER_REL 0)
 endif()
@@ -210,6 +210,8 @@ set(PROJ_FILES
     src/thumbnailprovider.cpp src/thumbnailprovider.h
     src/hikvisionisapi.cpp src/hikvisionisapi.h
     src/hikvisionarchiveplayer.cpp src/hikvisionarchiveplayer.h
+    src/playbackscrubber.cpp src/playbackscrubber.h
+    src/previewframecache.cpp src/previewframecache.h
     src/hikvisiondownloader.cpp src/hikvisiondownloader.h
     src/systemstats.cpp src/systemstats.h
     src/nvrstatusmanager.cpp src/nvrstatusmanager.h
@@ -343,4 +345,13 @@ if (UNIX AND NOT ANDROID)
     install(FILES "images/512.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/pixmaps" RENAME "kvision.png")
     install(FILES "kvision.desktop" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/applications")
     install(DIRECTORY "src/hikvision_sdk/lib/" DESTINATION "${CMAKE_INSTALL_LIBDIR}/kvision")
+endif()
+
+option(KVISION_BUILD_TESTS "Build the unit tests in tests/" OFF)
+if (KVISION_BUILD_TESTS)
+    enable_testing()
+    add_executable(test_scrubbing tests/test_scrubbing.cpp src/playbackscrubber.cpp src/previewframecache.cpp)
+    target_include_directories(test_scrubbing PRIVATE src)
+    target_link_libraries(test_scrubbing PRIVATE Qt5::Gui)
+    add_test(NAME scrubbing COMMAND test_scrubbing)
 endif()

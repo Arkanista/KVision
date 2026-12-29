@@ -98,8 +98,8 @@ static QByteArray resampleAudio(const char* inputBuf, int inputSize, int inputRa
 class YV12ToRGBTask : public QRunnable
 {
 public:
-    YV12ToRGBTask(QPointer<HikvisionArchivePlayer> player, std::shared_ptr<HikvisionArchivePlayer::FrameBuffer> frame, uint64_t sessionId)
-        : m_player(player), m_frame(frame), m_taskSessionId(sessionId)
+    YV12ToRGBTask(QPointer<HikvisionArchivePlayer> player, std::shared_ptr<HikvisionArchivePlayer::FrameBuffer> frame, uint64_t sessionId, LONG port)
+        : m_player(player), m_frame(frame), m_taskSessionId(sessionId), m_port(port)
     {
         setAutoDelete(true);
     }
@@ -138,6 +138,30 @@ public:
             m_frame->inUse = false;
             m_player->m_pendingTasks--;
             return;
+        }
+
+        // Archive tiles: while the timeline is dragged only frames near the wanted time are shown.
+        PlaybackScrubber::Verdict verdict;
+        verdict.show = true;
+        bool store = false;
+        if (m_player->m_previewEnabled.load() && !m_player->m_isLive.load()) {
+            const qint64 frameMs = m_player->decodedFrameTimeMs(m_port);
+            if (m_player->m_playbackSessionId.load() != m_taskSessionId) {
+                m_frame->inUse = false;
+                m_player->m_pendingTasks--;
+                return;
+            }
+            verdict = m_player->m_scrubber.frame(frameMs);
+            store = verdict.timeMs != PlaybackScrubber::NoTime && m_player->m_previews.wants(verdict.timeMs);
+            if (verdict.seekDone) {
+                QPointer<HikvisionArchivePlayer> self = m_player;
+                QMetaObject::invokeMethod(self.data(), [self]() { if (self) self->pumpScrub(); }, Qt::QueuedConnection);
+            }
+            if (!verdict.show && !store) {
+                m_frame->inUse = false;
+                m_player->m_pendingTasks--;
+                return;
+            }
         }
 
         const unsigned char* yPlane = m_frame->yv12Data.data();
@@ -195,8 +219,14 @@ public:
             }
         }, pShared);
 
+        if (store) {
+            m_player->m_previews.insert(verdict.timeMs, img);
+        }
+
         QPointer<HikvisionArchivePlayer> pPlayer = m_player;
-        if (pPlayer) {
+        if (pPlayer && !verdict.show) {
+            pPlayer->m_pendingTasks--;
+        } else if (pPlayer) {
             pPlayer->m_guiPendingTasks++;
             QMetaObject::invokeMethod(pPlayer.data(), [pPlayer, img, sessionId = m_taskSessionId]() {
                 if (pPlayer) {
@@ -214,6 +244,7 @@ private:
     QPointer<HikvisionArchivePlayer> m_player;
     std::shared_ptr<HikvisionArchivePlayer::FrameBuffer> m_frame;
     uint64_t m_taskSessionId;
+    LONG m_port;
 };
 
 static std::mutex s_activePlayersMutex;
@@ -241,6 +272,17 @@ HikvisionArchivePlayer::HikvisionArchivePlayer(QQuickItem *parent)
             m_currentPlayheadMs += static_cast<qint64>(250) * static_cast<qint64>(spd == 0 ? 1 : spd);
             emit playheadChanged();
         }
+    });
+
+    m_scrubTimer = new QTimer(this);
+    m_scrubTimer->setInterval(40);
+    connect(m_scrubTimer, &QTimer::timeout, this, &HikvisionArchivePlayer::pumpScrub);
+    m_stalePictureTimer = new QTimer(this);
+    m_stalePictureTimer->setSingleShot(true);
+    m_stalePictureTimer->setInterval(2500);
+    connect(m_stalePictureTimer, &QTimer::timeout, this, [this]() {
+        clearPicture();
+        emit playingChanged();
     });
 
     if (Context::isDemoMode()) {
@@ -312,9 +354,11 @@ HikvisionArchivePlayer::~HikvisionArchivePlayer()
 std::mutex s_portMapMutex;
 static std::map<LONG, HikvisionArchivePlayer*> s_portMap;
 
-void HikvisionArchivePlayer::cleanupPlayback()
+void HikvisionArchivePlayer::cleanupPlayback(bool keepPicture)
 {
     m_playbackSessionId++;
+    m_scrubber.sessionClosed();
+    m_appliedSpeed.store(1);
     LONG playHandle = -1;
     LONG port = -1;
     bool wasLive = false;
@@ -394,12 +438,15 @@ void HikvisionArchivePlayer::cleanupPlayback()
         }
     }
     
-    {
+    if (!keepPicture) {
         std::lock_guard<std::mutex> lock(m_imageMutex);
         m_currentImage = QImage();
+        m_previewImage = QImage();
     }
     
-    if (QThread::currentThread() != qApp->thread()) {
+    if (keepPicture) {
+        // The next recording opens right away; m_stalePictureTimer reports if it does not.
+    } else if (QThread::currentThread() != qApp->thread()) {
         QMetaObject::invokeMethod(this, [this]() {
             m_fpsCounter = 0;
             m_lastFpsTime = 0;
@@ -433,6 +480,7 @@ void HikvisionArchivePlayer::setRecorderIp(const QString &ip) {
         QString oldIp = m_recorderIp;
         LONG oldUserId = m_lUserID.exchange(-1);
         m_recorderIp = ip;
+        resetPreviews();
         emit recorderIpChanged();
 
         QMetaObject::invokeMethod(m_worker, [this, oldIp, oldUserId]() {
@@ -455,6 +503,7 @@ void HikvisionArchivePlayer::setChannelId(int id) {
         ++m_loginGeneration;
         setSdkLoginFailed(false);
         m_channelId = id;
+        resetPreviews();
         emit channelIdChanged();
 
         QMetaObject::invokeMethod(m_worker, [this]() {
@@ -471,6 +520,7 @@ void HikvisionArchivePlayer::setPort(int p) {
         QString oldIp = m_recorderIp;
         LONG oldUserId = m_lUserID.exchange(-1);
         m_port = p;
+        resetPreviews();
         emit portChanged();
 
         QMetaObject::invokeMethod(m_worker, [this, oldIp, oldUserId]() {
@@ -683,22 +733,67 @@ void HikvisionArchivePlayer::playAtTime(const QDateTime &dateTime)
              << "logical channelId=" << m_channelId
              << "username=" << m_username;
 
-    // Capture credentials by value on the GUI thread
-    QString ip = m_recorderIp;
-    int port = m_port;
-    QString user = m_username;
-    QString pass = m_password;
-    int channelId = m_channelId;
-    QByteArray streamKey = m_streamKey.toUtf8();
-    const uint64_t reqGen = ++m_loginGeneration;
-    setSdkLoginFailed(false);
+    const qint64 targetMs = dateTime.toMSecsSinceEpoch();
+    const bool previews = m_previewEnabled.load();
+    if (previews && m_scrubber.startPlayback(targetMs, QDateTime::currentMSecsSinceEpoch())) {
+        requestMoveInPlace(targetMs);
+        m_scrubTimer->start(); // watches the time limit
+        return;
+    }
+    requestPlayback(dateTime, PlaybackScrubber::NoTime, previews);
+    if (previews) {
+        m_stalePictureTimer->start();
+    }
+}
 
-    QMetaObject::invokeMethod(m_worker, [this, dateTime, ip, port, user, pass, channelId, reqGen, streamKey]() {
-        cleanupPlayback();
-        {
-            std::lock_guard<std::mutex> lock(m_stateMutex);
-            m_sessionStreamKey = streamKey;
-        }
+static NET_DVR_TIME toSdkTime(const QDateTime &dateTime)
+{
+    NET_DVR_TIME time;
+    time.dwYear = dateTime.date().year();
+    time.dwMonth = dateTime.date().month();
+    time.dwDay = dateTime.date().day();
+    time.dwHour = dateTime.time().hour();
+    time.dwMinute = dateTime.time().minute();
+    time.dwSecond = dateTime.time().second();
+    return time;
+}
+
+void HikvisionArchivePlayer::requestPlayback(const QDateTime &start, qint64 moveToMs, bool keepPicture)
+{
+    // Capture credentials by value on the GUI thread
+    PlaybackRequest request;
+    request.ip = m_recorderIp;
+    request.port = m_port;
+    request.user = m_username;
+    request.pass = m_password;
+    request.channelId = m_channelId;
+    request.streamKey = m_streamKey.toUtf8();
+    request.generation = ++m_loginGeneration;
+    request.start = start;
+    request.moveToMs = moveToMs;
+    request.keepPicture = keepPicture;
+    setSdkLoginFailed(false);
+    QMetaObject::invokeMethod(m_worker, [this, request]() { openPlayback(request); }, Qt::QueuedConnection);
+}
+
+void HikvisionArchivePlayer::openPlayback(const PlaybackRequest &request)
+{
+    const QString &ip = request.ip;
+    const int port = request.port;
+    const QString &user = request.user;
+    const QString &pass = request.pass;
+    const int channelId = request.channelId;
+    const uint64_t reqGen = request.generation;
+    const QDateTime &dateTime = request.start;
+    if (m_loginGeneration.load() != reqGen) {
+        return; // superseded by a newer request
+    }
+
+    cleanupPlayback(request.keepPicture);
+    {
+        std::lock_guard<std::mutex> lock(m_stateMutex);
+        m_sessionStreamKey = request.streamKey;
+    }
 
         if (!ensureLogin(ip, port, user, pass)) {
             qWarning() << "[HikArchive] Cannot play - login failed";
@@ -715,13 +810,7 @@ void HikvisionArchivePlayer::playAtTime(const QDateTime &dateTime)
         qDebug() << "[HikArchive] Requesting playback at" << dateTime << "on channel" << channelId
                  << "(Real SDK Chan:" << m_realSdkChannel << ")";
 
-        NET_DVR_TIME startTime;
-        startTime.dwYear = dateTime.date().year();
-        startTime.dwMonth = dateTime.date().month();
-        startTime.dwDay = dateTime.date().day();
-        startTime.dwHour = dateTime.time().hour();
-        startTime.dwMinute = dateTime.time().minute();
-        startTime.dwSecond = dateTime.time().second();
+        const NET_DVR_TIME startTime = toSdkTime(dateTime);
 
         // Default stop time = end of day
         NET_DVR_TIME stopTime = startTime;
@@ -805,6 +894,9 @@ void HikvisionArchivePlayer::playAtTime(const QDateTime &dateTime)
             qWarning() << "[HikArchive] PlayM4_SetStreamOpenMode FAILED.";
         }
 
+        m_scrubber.sessionOpened(dateTime.toMSecsSinceEpoch(),
+                                 QDateTime(dateTime.date(), QTime(23, 59, 59)).toMSecsSinceEpoch());
+
         // Set network stream callback to pump data into the PlayM4 decoder
         if (!NET_DVR_SetPlayDataCallBack_V40(playHandle, PlayDataCallBack, this)) {
             DWORD err = NET_DVR_GetLastError();
@@ -830,10 +922,184 @@ void HikvisionArchivePlayer::playAtTime(const QDateTime &dateTime)
             qDebug() << "[HikArchive] NET_DVR_PLAYSTARTAUDIO sent successfully!";
         }
 
+        if (request.moveToMs != PlaybackScrubber::NoTime && !moveInPlace(request.moveToMs)) {
+            m_scrubber.seekRefused();
+        }
+
         QMetaObject::invokeMethod(this, [this]() {
             emit playingChanged();
         }, Qt::QueuedConnection);
+}
+
+bool HikvisionArchivePlayer::moveInPlace(qint64 targetMs)
+{
+    const LONG handle = m_lPlayHandle;
+    const LONG port = m_nPort;
+    if (handle < 0) {
+        return false;
+    }
+    if (!m_isPlaying.load()) { // paused
+        if (port != -1) PlayM4_Pause(port, 0);
+        NET_DVR_PlayBackControl_V40(handle, NET_DVR_PLAYRESTART, nullptr, 0, nullptr, nullptr);
+        m_isPlaying.store(true);
+        QMetaObject::invokeMethod(this, [this]() { emit playingChanged(); }, Qt::QueuedConnection);
+    }
+    NET_DVR_TIME time = toSdkTime(QDateTime::fromMSecsSinceEpoch(targetMs));
+    if (!NET_DVR_PlayBackControl_V40(handle, NET_DVR_PLAYSETTIME, &time, sizeof(time), nullptr, nullptr)) {
+        qWarning() << "[HikArchive] NET_DVR_PLAYSETTIME FAILED. Error:" << NET_DVR_GetLastError();
+        return false;
+    }
+    if (port != -1) {
+        PlayM4_ResetSourceBuffer(port); // drop what was already received from the old position
+    }
+    return true;
+}
+
+void HikvisionArchivePlayer::requestMoveInPlace(qint64 targetMs)
+{
+    QMetaObject::invokeMethod(m_worker, [this, targetMs]() {
+        if (m_scrubber.pendingTarget() != targetMs) {
+            return; // superseded
+        }
+        if (!moveInPlace(targetMs)) {
+            m_scrubber.seekRefused();
+        }
     }, Qt::QueuedConnection);
+}
+
+void HikvisionArchivePlayer::beginScrubIfNeeded()
+{
+    if (!m_scrubber.active()) {
+        m_scrubber.begin();
+        m_scrubTimer->start();
+    }
+    m_stalePictureTimer->stop();
+}
+
+void HikvisionArchivePlayer::scrubTo(const QDateTime &dateTime, int toleranceMs)
+{
+    const qint64 targetMs = dateTime.toMSecsSinceEpoch();
+    if (Context::isDemoMode()) {
+        if (m_demoActive) {
+            m_currentPlayheadMs = targetMs;
+            emit playheadChanged();
+        }
+        return;
+    }
+    if (!m_previewEnabled.load() || m_recorderIp.isEmpty()) {
+        return;
+    }
+    beginScrubIfNeeded();
+    m_scrubber.setTarget(targetMs);
+
+    qint64 foundMs = PlaybackScrubber::NoTime;
+    const QImage picture = m_previews.nearest(targetMs, toleranceMs, &foundMs);
+    if (!picture.isNull()) {
+        m_scrubber.previewShown(foundMs);
+        {
+            std::lock_guard<std::mutex> lock(m_imageMutex);
+            m_previewImage = picture;
+        }
+        update();
+    }
+    pumpScrub();
+}
+
+void HikvisionArchivePlayer::scrubToGap()
+{
+    if (Context::isDemoMode() || !m_previewEnabled.load() || m_recorderIp.isEmpty()) {
+        return;
+    }
+    beginScrubIfNeeded();
+    m_scrubber.setTarget(PlaybackScrubber::NoTime);
+    clearPicture();
+}
+
+void HikvisionArchivePlayer::pumpScrub()
+{
+    const qint64 now = QDateTime::currentMSecsSinceEpoch();
+    const qint64 pendingMs = m_scrubber.pendingTarget();
+    if (m_scrubber.checkTimeout(now) == PlaybackScrubber::Timeout::ReopenPlayback) {
+        qWarning() << "[HikArchive] The recorder did not move to the new position; opening the recording again.";
+        requestPlayback(QDateTime::fromMSecsSinceEpoch(pendingMs), PlaybackScrubber::NoTime, true);
+        m_stalePictureTimer->start();
+    }
+
+    const PlaybackScrubber::Seek seek = m_scrubber.nextSeek(now);
+    if (seek.valid) {
+        const QDateTime target = QDateTime::fromMSecsSinceEpoch(seek.targetMs);
+        if (!seek.inPlace) {
+            requestPlayback(target, PlaybackScrubber::NoTime, true);
+        } else if (seek.openDay) {
+            requestPlayback(QDateTime(target.date(), QTime(0, 0, 0)), seek.targetMs, true);
+        } else {
+            requestMoveInPlace(seek.targetMs);
+        }
+    }
+    if (!m_scrubber.busy()) {
+        m_scrubTimer->stop();
+    }
+}
+
+void HikvisionArchivePlayer::clearPicture()
+{
+    {
+        std::lock_guard<std::mutex> lock(m_imageMutex);
+        m_currentImage = QImage();
+        m_previewImage = QImage();
+    }
+    update();
+}
+
+void HikvisionArchivePlayer::resetPreviews()
+{
+    m_scrubber.reset();
+    m_previews.clear();
+    if (m_stalePictureTimer) {
+        m_stalePictureTimer->stop();
+    }
+}
+
+qint64 HikvisionArchivePlayer::decodedFrameTimeMs(LONG port) const
+{
+    PLAYM4_SYSTEM_TIME time;
+    std::memset(&time, 0, sizeof(time));
+    if (!PlayM4_GetSystemTime(port, &time) || time.dwYear < 2000) {
+        return PlaybackScrubber::NoTime;
+    }
+    const QDateTime dateTime(QDate(static_cast<int>(time.dwYear), static_cast<int>(time.dwMon), static_cast<int>(time.dwDay)),
+                             QTime(static_cast<int>(time.dwHour), static_cast<int>(time.dwMin),
+                                   static_cast<int>(time.dwSec), static_cast<int>(qMin<DWORD>(time.dwMs, 999))));
+    return dateTime.isValid() ? dateTime.toMSecsSinceEpoch() : PlaybackScrubber::NoTime;
+}
+
+void HikvisionArchivePlayer::setPreviewEnabled(bool enabled)
+{
+    if (m_previewEnabled.exchange(enabled) != enabled) {
+        if (!enabled) {
+            resetPreviews();
+        }
+        emit previewEnabledChanged();
+    }
+}
+
+void HikvisionArchivePlayer::setPreviewWidth(int pixels)
+{
+    if (m_previewWidth != pixels) {
+        m_previewWidth = pixels;
+        m_previews.setMaxWidth(pixels);
+        m_previews.clear();
+        emit previewWidthChanged();
+    }
+}
+
+void HikvisionArchivePlayer::setPreviewMemoryMb(int megabytes)
+{
+    if (m_previewMemoryMb != megabytes) {
+        m_previewMemoryMb = megabytes;
+        m_previews.setMaxBytes(static_cast<qint64>(megabytes) * 1024 * 1024);
+        emit previewMemoryMbChanged();
+    }
 }
 
 void HikvisionArchivePlayer::playLive(int streamType)
@@ -945,6 +1211,8 @@ void HikvisionArchivePlayer::setPlaybackSpeed(int speedMultiplier)
         LONG handle = m_lPlayHandle;
         LONG port = m_nPort;
         if (handle < 0) return;
+        if (speedMultiplier == 1 && m_previewEnabled.load() && m_appliedSpeed.load() == 1) return; // already normal
+        m_appliedSpeed.store(speedMultiplier);
 
         qDebug() << "[HikArchive] setPlaybackSpeed:" << speedMultiplier;
 
@@ -1080,6 +1348,10 @@ void HikvisionArchivePlayer::stop()
         return;
     }
     qDebug() << "[HikArchive] stop() called from QML!";
+    m_scrubber.end();
+    if (m_stalePictureTimer) {
+        m_stalePictureTimer->stop();
+    }
     ++m_loginGeneration;
     setSdkLoginFailed(false);
     m_currentSpeedMultiplier.store(1);
@@ -1178,6 +1450,9 @@ void HikvisionArchivePlayer::PlayDataCallBack(LONG lPlayHandle, DWORD dwDataType
     if (dwDataType == NET_DVR_SYSHEAD) {
         if (player->m_playbackSessionId.load() != activeSessionId) {
             return;
+        }
+        if (sysHeadReceived) {
+            return; // repeated after moving in place; the decoder is already open
         }
         {
             std::lock_guard<std::mutex> lock(player->m_stateMutex);
@@ -1385,8 +1660,11 @@ void HikvisionArchivePlayer::DecCallBack(long nPort, char *pBuf, long nSize, FRA
 
         player->m_pendingTasks++;
 
-        auto* task = new YV12ToRGBTask(player, fb, activeSessionId);
+        auto* task = new YV12ToRGBTask(player, fb, activeSessionId, static_cast<LONG>(nPort));
         QThreadPool::globalInstance()->start(task);
+    }
+    else if (player->m_scrubber.busy()) {
+        return; // no sound while the timeline is dragged
     }
     else if (info->nType == T_AUDIO16) {
         if (nSize <= 0 || nSize > 1024 * 1024) {
@@ -1545,6 +1823,10 @@ void HikvisionArchivePlayer::updateImage(const QImage &img)
             sizeChanged = true;
         }
         m_currentImage = img;
+        m_previewImage = QImage();
+    }
+    if (m_stalePictureTimer) {
+        m_stalePictureTimer->stop();
     }
     if (sizeChanged) {
         emit videoSizeChanged();
@@ -1574,9 +1856,10 @@ void HikvisionArchivePlayer::paint(QPainter *painter)
 {
     std::lock_guard<std::mutex> lock(m_imageMutex);
     painter->fillRect(boundingRect(), Qt::black);
-    if (!m_currentImage.isNull()) {
+    const QImage &picture = m_previewImage.isNull() ? m_currentImage : m_previewImage;
+    if (!picture.isNull()) {
         QRectF rect = boundingRect();
-        QSizeF imgSize = m_currentImage.size();
+        QSizeF imgSize = picture.size();
         const int fill = m_fillMode.load();
         const Qt::AspectRatioMode aspectMode = fill == FillCrop ? Qt::KeepAspectRatioByExpanding
                                              : fill == FillStretch ? Qt::IgnoreAspectRatio
@@ -1590,7 +1873,7 @@ void HikvisionArchivePlayer::paint(QPainter *painter)
         );
         painter->save();
         painter->setClipRect(rect); // "fill" overflows the item; crop it to the tile
-        painter->drawImage(targetRect, m_currentImage);
+        painter->drawImage(targetRect, picture);
         painter->restore();
     } else {
         QString msg = m_playerStatusMessage;
@@ -1777,7 +2060,7 @@ void HikvisionArchivePlayer::AudioCallBack(long nPort, char * pAudioBuf, long nS
         if (s_activePlayers.find(player) == s_activePlayers.end()) return;
     }
 
-    if (player->m_nPort.load() != nPort) return;
+    if (player->m_nPort.load() != nPort || player->m_scrubber.busy()) return;
 
     // G.722.1 (0x7001) uses 16000Hz, other codecs typically use 8000Hz (G.711, G.726, etc)
     int sampleRate = (nType == 0x7001) ? 16000 : 8000;
