@@ -109,9 +109,9 @@ jobs:
               return parts[0].strip(), (parts[1].strip() if len(parts) > 1 else "")
 
           obj_type, subject = read_tag_meta()
-          if not obj_type:
+          if obj_type != "tag":
               subprocess.run(
-                  ["git", "fetch", "--depth=1", "origin", f"{ref}:{ref}"],
+                  ["git", "fetch", "--force", "--depth=1", "origin", f"+{ref}:{ref}"],
                   check=False,
               )
               obj_type, subject = read_tag_meta()
