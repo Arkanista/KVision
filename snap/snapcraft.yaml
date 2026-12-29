@@ -2,7 +2,7 @@ name: kvision
 adopt-info: kvision
 license: GPL-3.0-or-later
 
-icon: images/512.png
+icon: images/256.png
 title: KVision VMS
 summary: Cross-platform CCTV & Hikvision NVR/DVR Video Management System
 description: |

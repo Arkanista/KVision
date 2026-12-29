@@ -99,6 +99,9 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.metadata_from_run_id != ''
     runs-on: ubuntu-24.04
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Download built snap artifact
         env:
           GH_TOKEN: ${{ github.token }}
@@ -119,4 +122,14 @@ jobs:
         run: |
           SNAP_FILE="$(ls snap-artifact/*.snap | head -n 1)"
           test -n "$SNAP_FILE"
-          snapcraft upload-metadata "$SNAP_FILE" --force
+          if ! command -v unsquashfs >/dev/null 2>&1 || ! command -v mksquashfs >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq squashfs-tools
+          fi
+          rm -rf tmp-meta meta-only.snap
+          unsquashfs -d tmp-meta "$SNAP_FILE" meta
+          if [ -f images/256.png ]; then
+            mkdir -p tmp-meta/meta/gui
+            cp images/256.png tmp-meta/meta/gui/icon.png
+          fi
+          mksquashfs tmp-meta meta-only.snap -noappend -comp lzo -quiet
+          snapcraft upload-metadata meta-only.snap --force
