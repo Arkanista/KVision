@@ -16,15 +16,49 @@
 </p>
 
 <p align="center">
-  <a href="#install">Install</a> ·
-  <a href="#highlights">Highlights</a> ·
-  <a href="#documentation">Documentation</a> ·
   <a href="#screenshots">Screenshots</a> ·
+  <a href="#highlights">Highlights</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#documentation">Documentation</a> ·
   <a href="#credits--support">Credits &amp; Support</a> ·
   <a href="#license">License</a>
 </p>
 
 <p align="center"><a href="images/screenshot_main_grid.png"><img src="images/screenshot_main_grid.png" width="820" alt="KVision VMS Live View Grid (3x3) &amp; Layout Groups"></a></p>
+
+## Screenshots
+
+| Cloud Light Theme: Live View Grid (3x3) | Cloud Light Theme: Recorders Manager |
+| :---: | :---: |
+| <a href="images/screenshot_main_grid_cloud_light.png"><img src="images/screenshot_main_grid_cloud_light.png" width="400" alt="Cloud Light Theme: Live View Grid (3x3)"/></a> | <a href="images/screenshot_recorders_cloud_light.png"><img src="images/screenshot_recorders_cloud_light.png" width="400" alt="Cloud Light Theme: Recorders Manager"/></a> |
+
+<details>
+<summary><b>More screenshots (click to expand)</b></summary>
+<br>
+
+| Cloud Light Theme: Color Themes | Cloud Light Theme: HTTPS Remote Control |
+| :---: | :---: |
+| <a href="images/screenshot_themes_cloud_light.png"><img src="images/screenshot_themes_cloud_light.png" width="380" alt="Cloud Light Theme: Color Themes"/></a> | <a href="images/screenshot_remote_control_cloud_light.png"><img src="images/screenshot_remote_control_cloud_light.png" width="380" alt="Cloud Light Theme: HTTPS Remote Control"/></a> |
+
+| Synchronized Archive Playback & Timeline | NVR Camera List & Thumbnails |
+| :---: | :---: |
+| <a href="images/screenshot_archive_playback.png"><img src="images/screenshot_archive_playback.png" width="380" alt="Synchronized Archive Playback & Timeline"/></a> | <a href="images/screenshot_nvr_cameras.png"><img src="images/screenshot_nvr_cameras.png" width="380" alt="NVR Camera List & Thumbnails"/></a> |
+
+| Hikvision NVR Recorders Manager | Presets & Custom Badge Colors |
+| :---: | :---: |
+| <a href="images/screenshot_nvr_settings.png"><img src="images/screenshot_nvr_settings.png" width="380" alt="Hikvision NVR Recorders Manager"/></a> | <a href="images/screenshot_presets.png"><img src="images/screenshot_presets.png" width="380" alt="Presets & Custom Badge Colors"/></a> |
+
+| Layout Groups & Top-Bar Ordering | System & Monitoring Settings |
+| :---: | :---: |
+| <a href="images/screenshot_layout_groups.png"><img src="images/screenshot_layout_groups.png" width="380" alt="Layout Groups & Top-Bar Ordering"/></a> | <a href="images/screenshot_app_settings.png"><img src="images/screenshot_app_settings.png" width="380" alt="System & Monitoring Settings"/></a> |
+
+| User Interface & Context Menu Settings | Archive Recording Downloader (MP4 Export) |
+| :---: | :---: |
+| <a href="images/screenshot_ui_settings.png"><img src="images/screenshot_ui_settings.png" width="380" alt="User Interface & Context Menu Settings"/></a> | <a href="images/screenshot_download_recordings.png"><img src="images/screenshot_download_recordings.png" width="380" alt="Archive Recording Downloader (MP4 Export)"/></a> |
+
+</details>
+
+---
 
 > [!IMPORTANT]
 > **Important Disclaimer & User Information:**
@@ -86,40 +120,6 @@ For manual `.deb` / `.rpm` / `.pkg.tar.zst` tables, AppImage FUSE notes, Flatpak
 | **[Building on Windows](BUILD_WINDOWS.md)** | MSVC 2022, Qt 5.15.2, FFmpeg, Hikvision SDK, and `windeployqt` guide |
 | **[User Manual](INSTRUCTIONS.md)** | Daily usage guide — also in [Polish](INSTRUKCJA.md) and 21 other languages (`INSTRUCTIONS_*.md`) |
 | **[Changelog](CHANGELOG.md)** | Full release history |
-
----
-
-## Screenshots
-
-| Cloud Light Theme: Live View Grid (3x3) | Cloud Light Theme: Recorders Manager |
-| :---: | :---: |
-| <a href="images/screenshot_main_grid_cloud_light.png"><img src="images/screenshot_main_grid_cloud_light.png" width="400" alt="Cloud Light Theme: Live View Grid (3x3)"/></a> | <a href="images/screenshot_recorders_cloud_light.png"><img src="images/screenshot_recorders_cloud_light.png" width="400" alt="Cloud Light Theme: Recorders Manager"/></a> |
-
-<details>
-<summary><b>More screenshots (click to expand)</b></summary>
-<br>
-
-| Cloud Light Theme: Color Themes | Cloud Light Theme: HTTPS Remote Control |
-| :---: | :---: |
-| <a href="images/screenshot_themes_cloud_light.png"><img src="images/screenshot_themes_cloud_light.png" width="380" alt="Cloud Light Theme: Color Themes"/></a> | <a href="images/screenshot_remote_control_cloud_light.png"><img src="images/screenshot_remote_control_cloud_light.png" width="380" alt="Cloud Light Theme: HTTPS Remote Control"/></a> |
-
-| Synchronized Archive Playback & Timeline | NVR Camera List & Thumbnails |
-| :---: | :---: |
-| <a href="images/screenshot_archive_playback.png"><img src="images/screenshot_archive_playback.png" width="380" alt="Synchronized Archive Playback & Timeline"/></a> | <a href="images/screenshot_nvr_cameras.png"><img src="images/screenshot_nvr_cameras.png" width="380" alt="NVR Camera List & Thumbnails"/></a> |
-
-| Hikvision NVR Recorders Manager | Presets & Custom Badge Colors |
-| :---: | :---: |
-| <a href="images/screenshot_nvr_settings.png"><img src="images/screenshot_nvr_settings.png" width="380" alt="Hikvision NVR Recorders Manager"/></a> | <a href="images/screenshot_presets.png"><img src="images/screenshot_presets.png" width="380" alt="Presets & Custom Badge Colors"/></a> |
-
-| Layout Groups & Top-Bar Ordering | System & Monitoring Settings |
-| :---: | :---: |
-| <a href="images/screenshot_layout_groups.png"><img src="images/screenshot_layout_groups.png" width="380" alt="Layout Groups & Top-Bar Ordering"/></a> | <a href="images/screenshot_app_settings.png"><img src="images/screenshot_app_settings.png" width="380" alt="System & Monitoring Settings"/></a> |
-
-| User Interface & Context Menu Settings | Archive Recording Downloader (MP4 Export) |
-| :---: | :---: |
-| <a href="images/screenshot_ui_settings.png"><img src="images/screenshot_ui_settings.png" width="380" alt="User Interface & Context Menu Settings"/></a> | <a href="images/screenshot_download_recordings.png"><img src="images/screenshot_download_recordings.png" width="380" alt="Archive Recording Downloader (MP4 Export)"/></a> |
-
-</details>
 
 ---
 
