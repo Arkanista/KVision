@@ -6,10 +6,22 @@ icon: images/512.png
 title: KVision VMS
 summary: Cross-platform CCTV & Hikvision NVR/DVR Video Management System
 description: |
-  KVision VMS is a high-performance, low-latency desktop application for
-  simultaneously viewing multiple IP camera streams and managing Hikvision
-  NVR/DVR live view, archive playback, MP4 export, PTZ controls, and an
-  optional LAN Web Remote Control panel. Built with Qt 5, QML, and FFmpeg.
+  KVision VMS is a high-performance, low-latency desktop CCTV and IP camera
+  surveillance application (Video Management System) built with Qt 5, QML,
+  and FFmpeg for real-time security camera monitoring and deep integration
+  with Hikvision NVR/DVR recorders.
+
+  Key features:
+  - Multi-camera live view grids with customizable layouts, drag-and-drop
+    reordering, cell merging, and multi-monitor auxiliary windows
+  - Low-latency RTSP and ONVIF IP camera streaming with optional hardware
+    GPU decoding (VA-API) and automatic Main/Sub stream switching
+  - Native Hikvision NVR/DVR integration (ISAPI & SDK) with camera
+    auto-discovery, health status monitoring, PTZ controls, and WAN/NAT mode
+  - Synchronized multi-camera archive playback timeline with motion markers,
+    speed controls, and direct MP4 recording export
+  - Optional LAN HTTPS Web Remote Control panel with live grid preview,
+    IP access control, and audit log
 website: https://github.com/Arkanista/KVision
 contact: https://github.com/Arkanista/KVision/issues
 issues: https://github.com/Arkanista/KVision/issues
