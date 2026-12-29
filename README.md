@@ -91,9 +91,17 @@ For manual `.deb` / `.rpm` / `.pkg.tar.zst` tables, AppImage FUSE notes, Flatpak
 
 ## Screenshots
 
+| Cloud Light Theme: Live View Grid (3x3) | Cloud Light Theme: Recorders Manager |
+| :---: | :---: |
+| <a href="images/screenshot_main_grid_cloud_light.png"><img src="images/screenshot_main_grid_cloud_light.png" width="400" alt="Cloud Light Theme: Live View Grid (3x3)"/></a> | <a href="images/screenshot_recorders_cloud_light.png"><img src="images/screenshot_recorders_cloud_light.png" width="400" alt="Cloud Light Theme: Recorders Manager"/></a> |
+
 <details>
 <summary><b>More screenshots (click to expand)</b></summary>
 <br>
+
+| Cloud Light Theme: Color Themes | Cloud Light Theme: HTTPS Remote Control |
+| :---: | :---: |
+| <a href="images/screenshot_themes_cloud_light.png"><img src="images/screenshot_themes_cloud_light.png" width="380" alt="Cloud Light Theme: Color Themes"/></a> | <a href="images/screenshot_remote_control_cloud_light.png"><img src="images/screenshot_remote_control_cloud_light.png" width="380" alt="Cloud Light Theme: HTTPS Remote Control"/></a> |
 
 | Synchronized Archive Playback & Timeline | NVR Camera List & Thumbnails |
 | :---: | :---: |
