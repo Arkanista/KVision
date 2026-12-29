@@ -30,6 +30,11 @@ on:
         type: string
         required: false
         default: "stable"
+      metadata_from_run_id:
+        description: "Sync Snap Store metadata only from an existing build-snap run ID (skips build)"
+        type: string
+        required: false
+        default: ""
   push:
     branches: [master]
     paths:
