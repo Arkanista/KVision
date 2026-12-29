@@ -208,7 +208,7 @@ Dialog {
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    color: resetBtn.pressed ? Theme.border : (resetBtn.hovered ? Theme.bgHover : Theme.bgHoverSubtle)
+                    color: resetBtn.pressed ? Theme.bgPressed : (resetBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                     radius: 4
                     border.color: Theme.primary
                     border.width: 1
@@ -237,7 +237,7 @@ Dialog {
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    color: cancelBtn.pressed ? Theme.border : (cancelBtn.hovered ? Theme.bgHover : Theme.bgHoverSubtle)
+                    color: cancelBtn.pressed ? Theme.bgPressed : (cancelBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                     radius: 4
                     border.color: Theme.border
                 }

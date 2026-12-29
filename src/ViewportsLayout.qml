@@ -1585,7 +1585,7 @@ FocusScope {
                             visible: generalSettings.allowSwappingViewports
                             readonly property bool itemEnabled: model.url !== ""
                             readonly property bool hovered: swapMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.bgHover : "transparent"
                             border.color: (itemEnabled && hovered) ? Theme.accent : "transparent"
                             border.width: 1
 
@@ -1642,7 +1642,7 @@ FocusScope {
                             }
                             readonly property bool itemEnabled: recordersList && recordersList.length > 0
                             readonly property bool hovered: addCameraMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.bgHover : "transparent"
                             border.color: (itemEnabled && hovered) ? Theme.accent : "transparent"
                             border.width: 1
 
@@ -1703,7 +1703,7 @@ FocusScope {
                             visible: generalSettings.enableStreamSelection
                             readonly property bool itemEnabled: model.url !== ""
                             readonly property bool hovered: streamSelectMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.bgHover : "transparent"
                             border.color: (itemEnabled && hovered) ? Theme.accent : "transparent"
                             border.width: 1
 
@@ -1761,7 +1761,7 @@ FocusScope {
                             visible: generalSettings.enableVideoFillMenu
                             readonly property bool itemEnabled: model.url !== ""
                             readonly property bool hovered: videoFillMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.bgHover : "transparent"
                             border.color: (itemEnabled && hovered) ? Theme.accent : "transparent"
                             border.width: 1
 
@@ -1819,7 +1819,7 @@ FocusScope {
                             visible: generalSettings.enableRemoveCamera
                             readonly property bool itemEnabled: model.url !== ""
                             readonly property bool hovered: removeCameraMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.bgHover : "transparent"
                             border.color: (itemEnabled && hovered) ? Theme.dangerBright : "transparent"
                             border.width: 1
 
@@ -1870,7 +1870,7 @@ FocusScope {
                             visible: generalSettings.enableChangeViewportSettings
                             readonly property bool itemEnabled: model.url !== ""
                             readonly property bool hovered: changeSettingsMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.bgHover : "transparent"
                             border.color: (itemEnabled && hovered) ? Theme.accent : "transparent"
                             border.width: 1
 
@@ -1921,7 +1921,7 @@ FocusScope {
                             visible: generalSettings.enableRenameCamera
                             readonly property bool itemEnabled: model.url !== "" && String(model.url).indexOf("hikvision://") === 0
                             readonly property bool hovered: renameCameraMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.bgHover : "transparent"
                             border.color: (itemEnabled && hovered) ? Theme.accent : "transparent"
                             border.width: 1
 
@@ -1970,7 +1970,7 @@ FocusScope {
                             radius: 4
                             readonly property bool itemEnabled: model.url !== "" && (playerPool.activePlayersMap[model.index] ? !playerPool.activePlayersMap[model.index].isQuickPlayback : true)
                             readonly property bool hovered: reloadMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.bgHover : "transparent"
                             border.color: (itemEnabled && hovered) ? Theme.accent : "transparent"
                             border.width: 1
 
@@ -2023,7 +2023,7 @@ FocusScope {
                             radius: 4
                             readonly property bool itemEnabled: model.url !== ""
                             readonly property bool hovered: snapshotMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.bgHover : "transparent"
                             border.color: (itemEnabled && hovered) ? Theme.accent : "transparent"
                             border.width: 1
 
@@ -2075,7 +2075,7 @@ FocusScope {
                             radius: 4
                             readonly property bool itemEnabled: model.url !== ""
                             readonly property bool hovered: playMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.bgHover : "transparent"
                             border.color: (itemEnabled && hovered) ? Theme.accent : "transparent"
                             border.width: 1
 
@@ -2131,7 +2131,7 @@ FocusScope {
                             visible: generalSettings.enableMergeViewports
                             readonly property bool itemEnabled: visible && (isMergedCell || isSelectionMerge || hasSubMenuOptions)
                             readonly property bool hovered: mergeMouseArea.containsMouse
-                            color: (itemEnabled && hovered) ? Theme.border : "transparent"
+                            color: (itemEnabled && hovered) ? Theme.bgHover : "transparent"
                             border.color: (itemEnabled && hovered) ? Theme.accent : "transparent"
                             border.width: 1
 
@@ -2250,7 +2250,7 @@ FocusScope {
                                 background: Rectangle {
                                     implicitWidth: 110
                                     implicitHeight: 32
-                                    color: (mergeOptionItem.itemEnabled && mergeOptionItem.hovered) ? Theme.border : "transparent"
+                                    color: (mergeOptionItem.itemEnabled && mergeOptionItem.hovered) ? Theme.bgHover : "transparent"
                                     border.color: (mergeOptionItem.itemEnabled && mergeOptionItem.hovered) ? Theme.accent : "transparent"
                                     border.width: 1
                                     radius: 4
@@ -2349,7 +2349,7 @@ FocusScope {
                             background: Rectangle {
                                 implicitWidth: 150
                                 implicitHeight: 32
-                                color: streamAutoItem.hovered ? Theme.border : "transparent"
+                                color: streamAutoItem.hovered ? Theme.bgHover : "transparent"
                                 border.color: streamAutoItem.hovered ? Theme.accent : "transparent"
                                 border.width: 1
                                 radius: 4
@@ -2405,7 +2405,7 @@ FocusScope {
                             background: Rectangle {
                                 implicitWidth: 150
                                 implicitHeight: 32
-                                color: streamMainItem.hovered ? Theme.border : "transparent"
+                                color: streamMainItem.hovered ? Theme.bgHover : "transparent"
                                 border.color: streamMainItem.hovered ? Theme.accent : "transparent"
                                 border.width: 1
                                 radius: 4
@@ -2455,7 +2455,7 @@ FocusScope {
                             background: Rectangle {
                                 implicitWidth: 150
                                 implicitHeight: 32
-                                color: streamSubItem.hovered ? Theme.border : "transparent"
+                                color: streamSubItem.hovered ? Theme.bgHover : "transparent"
                                 border.color: streamSubItem.hovered ? Theme.accent : "transparent"
                                 border.width: 1
                                 radius: 4
@@ -2547,7 +2547,7 @@ FocusScope {
                             background: Rectangle {
                                 implicitWidth: 165
                                 implicitHeight: 32
-                                color: fillModeFillItem.hovered ? Theme.border : "transparent"
+                                color: fillModeFillItem.hovered ? Theme.bgHover : "transparent"
                                 border.color: fillModeFillItem.hovered ? Theme.accent : "transparent"
                                 border.width: 1
                                 radius: 4
@@ -2599,7 +2599,7 @@ FocusScope {
                             background: Rectangle {
                                 implicitWidth: 165
                                 implicitHeight: 32
-                                color: fillModeFitItem.hovered ? Theme.border : "transparent"
+                                color: fillModeFitItem.hovered ? Theme.bgHover : "transparent"
                                 border.color: fillModeFitItem.hovered ? Theme.accent : "transparent"
                                 border.width: 1
                                 radius: 4
@@ -2651,7 +2651,7 @@ FocusScope {
                             background: Rectangle {
                                 implicitWidth: 165
                                 implicitHeight: 32
-                                color: fillModeStretchItem.hovered ? Theme.border : "transparent"
+                                color: fillModeStretchItem.hovered ? Theme.bgHover : "transparent"
                                 border.color: fillModeStretchItem.hovered ? Theme.accent : "transparent"
                                 border.width: 1
                                 radius: 4
@@ -2740,7 +2740,7 @@ FocusScope {
                             background: Rectangle {
                                 implicitWidth: 180
                                 implicitHeight: 32
-                                color: searchCameraMenuItem.hovered ? Theme.border : "transparent"
+                                color: searchCameraMenuItem.hovered ? Theme.bgHover : "transparent"
                                 border.color: searchCameraMenuItem.hovered ? Theme.accent : "transparent"
                                 border.width: 1
                                 radius: 4
@@ -2797,7 +2797,7 @@ FocusScope {
                                 background: Rectangle {
                                     implicitWidth: 180
                                     implicitHeight: 32
-                                    color: recMenuItem.hovered ? Theme.border : "transparent"
+                                    color: recMenuItem.hovered ? Theme.bgHover : "transparent"
                                     border.color: recMenuItem.hovered ? Theme.accent : "transparent"
                                     border.width: 1
                                     radius: 4

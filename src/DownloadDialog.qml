@@ -349,8 +349,8 @@ Dialog {
                 width: 28
                 height: 28
                 radius: 6
-                color: "#1f00f5d4"
-                border.color: "#5900f5d4"
+                color: Theme.accentTint
+                border.color: Theme.accentBorder
                 border.width: 1
                 Layout.alignment: Qt.AlignVCenter
 
@@ -496,7 +496,7 @@ Dialog {
                         color: {
                             if (modelData === 0) return "transparent"
                             var isCurrent = (calendarPopup.viewYear === targetDate.getFullYear() && calendarPopup.viewMonth === targetDate.getMonth() && modelData === targetDate.getDate())
-                            if (isCurrent) return "#33ffffff"
+                            if (isCurrent) return Theme.bgSelected
                             return "transparent"
                         }
                         border.width: 0
@@ -1009,8 +1009,8 @@ Dialog {
                             implicitHeight: 24
                             implicitWidth: durationRow.implicitWidth + 16
                             radius: 12
-                            color: "#24ff7a00"
-                            border.color: "#66ff7a00"
+                            color: Theme.primaryTint
+                            border.color: Theme.primary
                             border.width: 1
                             Layout.alignment: Qt.AlignVCenter
 
@@ -1028,7 +1028,7 @@ Dialog {
 
                                 Text {
                                     text: qsTr("LNG_00729") + " " + downloadDialog.durationDisplayText
-                                    color: "#ffab5c"
+                                    color: Theme.primaryTextSoft
                                     font.pixelSize: 11
                                     font.bold: true
                                 }
@@ -1091,7 +1091,7 @@ Dialog {
                                             font.pixelSize: 12
                                             selectByMouse: true
                                             palette.highlight: Theme.accent
-                                            palette.highlightedText: "#000000"
+                                            palette.highlightedText: Theme.textOnAccent
                                             enabled: !downloadDialog.isAnyDownloading()
 
                                             property bool hasError: false
@@ -1174,7 +1174,7 @@ Dialog {
                                             font.pixelSize: 12
                                             selectByMouse: true
                                             palette.highlight: Theme.accent
-                                            palette.highlightedText: "#000000"
+                                            palette.highlightedText: Theme.textOnAccent
                                             enabled: !downloadDialog.isAnyDownloading()
 
                                             property bool hasError: false
@@ -1311,7 +1311,7 @@ Dialog {
                                             font.pixelSize: 12
                                             selectByMouse: true
                                             palette.highlight: Theme.accent
-                                            palette.highlightedText: "#000000"
+                                            palette.highlightedText: Theme.textOnAccent
                                             enabled: !downloadDialog.isAnyDownloading()
 
                                             property bool hasError: false
@@ -1394,7 +1394,7 @@ Dialog {
                                             font.pixelSize: 12
                                             selectByMouse: true
                                             palette.highlight: Theme.accent
-                                            palette.highlightedText: "#000000"
+                                            palette.highlightedText: Theme.textOnAccent
                                             enabled: !downloadDialog.isAnyDownloading()
 
                                             property bool hasError: false
@@ -1502,7 +1502,7 @@ Dialog {
                             implicitHeight: 20
                             implicitWidth: selectedBadgeText.implicitWidth + 14
                             radius: 10
-                            color: "#2400f5d4"
+                            color: Theme.accentTint
                             Layout.alignment: Qt.AlignVCenter
 
                             Text {
@@ -1704,7 +1704,7 @@ Dialog {
                                                 enabled: model.downloadEnabled && !downloadDialog.isAnyDownloading()
                                                 selectByMouse: true
                                                 palette.highlight: Theme.accent
-                                                palette.highlightedText: "#000000"
+                                                palette.highlightedText: Theme.textOnAccent
                                                 onTextEdited: model.savePath = text
 
                                                 Binding {
@@ -1811,8 +1811,8 @@ Dialog {
                                                 implicitHeight: 18
                                                 implicitWidth: statusPillLabel.implicitWidth + 12
                                                 radius: 9
-                                                color: model.downloadSuccess ? "#262ecc71" : "#29ff3b30"
-                                                border.color: model.downloadSuccess ? "#662ecc71" : "#73ff3b30"
+                                                color: model.downloadSuccess ? Theme.okTint : Theme.dangerTint
+                                                border.color: model.downloadSuccess ? Theme.okBorder : Theme.dangerBorder
                                                 border.width: 1
                                                 Layout.alignment: Qt.AlignVCenter
 

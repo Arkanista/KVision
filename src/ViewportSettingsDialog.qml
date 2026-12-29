@@ -259,7 +259,7 @@ Dialog {
                                 background: Rectangle {
                                     radius: 5
                                     implicitHeight: 30
-                                    color: vpFillModeBtn.down ? Theme.bgPressed : (vpFillModeBtn.highlighted ? Theme.bgSelected : (vpFillModeBtn.hovered ? Theme.border : Theme.bgWindow))
+                                    color: vpFillModeBtn.down ? Theme.bgPressed : (vpFillModeBtn.highlighted ? Theme.bgSelected : (vpFillModeBtn.hovered ? Theme.bgHover : Theme.bgWindow))
                                     border.color: vpFillModeBtn.highlighted ? Theme.accent : (vpFillModeBtn.hovered ? Theme.borderStrong : Theme.border)
                                     border.width: vpFillModeBtn.highlighted ? 1.5 : 1
                                 }
@@ -312,7 +312,7 @@ Dialog {
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    color: cancelBtn.pressed ? Theme.border : (cancelBtn.hovered ? Theme.bgHover : Theme.bgHoverSubtle)
+                    color: cancelBtn.pressed ? Theme.bgPressed : (cancelBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                     radius: 4
                     border.color: Theme.border
                 }

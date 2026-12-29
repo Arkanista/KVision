@@ -211,7 +211,7 @@ ThemedWindow {
                                     background: Rectangle {
                                         radius: 6
                                         implicitHeight: 32
-                                        color: globalFillBtn.down ? Theme.bgPressed : (globalFillBtn.highlighted ? Theme.bgSelected : (globalFillBtn.hovered ? Theme.border : Theme.bgSurface))
+                                        color: globalFillBtn.down ? Theme.bgPressed : (globalFillBtn.highlighted ? Theme.bgSelected : (globalFillBtn.hovered ? Theme.bgHover : Theme.bgSurface))
                                         border.color: globalFillBtn.highlighted ? Theme.accent : (globalFillBtn.hovered ? Theme.borderStrong : Theme.border)
                                         border.width: globalFillBtn.highlighted ? 1.5 : 1
                                     }
@@ -279,7 +279,7 @@ ThemedWindow {
                                     background: Rectangle {
                                         radius: 5
                                         implicitHeight: 30
-                                        color: vpFillBtn.down ? Theme.bgPressed : (vpFillBtn.highlighted ? Theme.bgSelected : (vpFillBtn.hovered ? Theme.border : Theme.bgSurface))
+                                        color: vpFillBtn.down ? Theme.bgPressed : (vpFillBtn.highlighted ? Theme.bgSelected : (vpFillBtn.hovered ? Theme.bgHover : Theme.bgSurface))
                                         border.color: vpFillBtn.highlighted ? Theme.accent : (vpFillBtn.hovered ? Theme.borderStrong : Theme.border)
                                         border.width: vpFillBtn.highlighted ? 1.5 : 1
                                     }
@@ -376,7 +376,7 @@ ThemedWindow {
                                     background: Rectangle {
                                         radius: 6
                                         implicitHeight: 30
-                                        color: layoutHwBtn.down ? Theme.bgPressed : (layoutHwBtn.highlighted ? (modelData.mode === "gpu" ? Theme.okTint : Theme.bgSelected) : (layoutHwBtn.hovered ? Theme.border : Theme.bgSurface))
+                                        color: layoutHwBtn.down ? Theme.bgPressed : (layoutHwBtn.highlighted ? (modelData.mode === "gpu" ? Theme.okTint : Theme.bgSelected) : (layoutHwBtn.hovered ? Theme.bgHover : Theme.bgSurface))
                                         border.color: !layoutHwBtn.enabled ? Theme.bgSurface : (layoutHwBtn.highlighted ? (modelData.mode === "gpu" ? Theme.ok : Theme.accent) : (layoutHwBtn.hovered ? Theme.borderStrong : Theme.border))
                                         border.width: layoutHwBtn.highlighted ? 1.5 : 1
                                     }

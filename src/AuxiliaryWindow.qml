@@ -274,7 +274,7 @@ ThemedWindow {
     Rectangle {
         id: topToolBar
         readonly property bool hasGridExtension: generalSettings ? !generalSettings.lockGridSize : false
-        height: Math.max(Theme.topBarAuxHeight, Math.max(hasGridExtension ? (auxGridColumn.implicitHeight + 14) : Theme.topBarAuxHeight, auxViewsArea.contentHeight + 14))
+        height: Math.max(Theme.topBarAuxHeight, Math.max(hasGridExtension ? (auxGridColumn.implicitHeight + 14) : Theme.topBarAuxHeight, Theme.badgeViewStyle === "tab" ? auxViewsArea.contentHeight : (auxViewsArea.contentHeight + 14)))
         anchors.left: parent.left
         anchors.right: parent.right
         color: Theme.rgba(Theme.topBarBgColor, Math.max(0.0, Math.min(1.0, (100 - (rootWindow ? rootWindow.liveTopBarBgTransparency : 20)) / 100.0)))

@@ -49,7 +49,7 @@ ThemedWindow {
             rawMarkdownText = content;
             instructionsText.text = markdownToHtml(content);
         } else {
-            instructionsText.text = "<p style='color: #ff4d4d;'>" + qsTr("LNG_00055") + "</p>";
+            instructionsText.text = "<p style='color: " + Theme.svgHex(Theme.danger) + ";'>" + qsTr("LNG_00055") + "</p>";
         }
     }
 

@@ -331,7 +331,7 @@ Dialog {
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    color: closeBtn.pressed ? Theme.border : (closeBtn.hovered ? Theme.bgHover : Theme.bgHoverSubtle)
+                    color: closeBtn.pressed ? Theme.bgPressed : (closeBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                     radius: 4
                     border.color: Theme.border
                     border.width: 1

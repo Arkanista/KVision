@@ -96,7 +96,10 @@ ThemedWindow {
                 var layout = collection.get(li);
                 if (!layout || layout.visible === false) continue;
                 var viewLabel = rootWindow.formatLayoutViewLabel ? rootWindow.formatLayoutViewLabel(li, layout) : (layout.name || ("View " + (li + 1)));
-                var viewColor = (layout.badgeColor && String(layout.badgeColor).trim() !== "") ? String(layout.badgeColor).trim() : Theme.textSecondary;
+                var rawViewColor = (layout.badgeColor && String(layout.badgeColor).trim() !== "") ? String(layout.badgeColor).trim() : "";
+                var viewColor = rawViewColor !== ""
+                    ? ((!Theme.isDark && Theme.isLightColor(rawViewColor)) ? Theme.svgHex(Theme.tint(rawViewColor, Theme.textPrimary, 0.55)) : rawViewColor)
+                    : Theme.svgHex(Theme.textSecondary);
                 var entry = { label: viewLabel, color: viewColor };
                 var vpCount = typeof layout.count === "function" ? layout.count() : (layout.count || 0);
                 for (var vi = 0; vi < vpCount; ++vi) {
@@ -186,6 +189,13 @@ ThemedWindow {
             }
         }
         filteredResults = out;
+    }
+
+    Connections {
+        target: Theme
+        function onCurrentThemeIdChanged() {
+            searchWin.rebuildIndex();
+        }
     }
 
     Component.onCompleted: {
@@ -283,7 +293,7 @@ ThemedWindow {
                 width: 24
                 height: 24
                 background: Rectangle {
-                    color: clearBtn.hovered ? Theme.border : "transparent"
+                    color: clearBtn.pressed ? Theme.bgPressed : (clearBtn.hovered ? Theme.bgHover : "transparent")
                     radius: 4
                 }
                 contentItem: Image {
@@ -332,8 +342,9 @@ ThemedWindow {
                 width: resultsListView.width - (resultsListView.ScrollBar.vertical.visible ? 18 : 0)
                 height: searchWin.rowHeight
                 radius: 6
-                color: rowHover.containsMouse || addBtn.hovered ? Theme.bgHoverSubtle : Theme.bgPanel
-                border.color: rowHover.containsMouse || addBtn.hovered ? Theme.accent : Theme.border
+                readonly property bool isRowHovered: rowHover.containsMouse || locateBtn.hovered || playBtn.hovered || addBtn.hovered
+                color: resultRow.isRowHovered ? Theme.bgHover : Theme.bgPanel
+                border.color: resultRow.isRowHovered ? Theme.accent : Theme.border
                 border.width: 1
 
                 MouseArea {
@@ -496,16 +507,16 @@ ThemedWindow {
                                 sourceSize: Qt.size(36, 36)
                                 fillMode: Image.PreserveAspectFit
                                 source: {
-                                    var colorStr = !locateBtn.enabled ? Theme.svg(Theme.textDisabled) : (locateBtn.hovered ? Theme.svg(Theme.primaryTextSoft) : Theme.svg(Theme.iconMuted));
+                                    var colorStr = !locateBtn.enabled ? Theme.svg(Theme.textDisabled) : (locateBtn.hovered ? Theme.svg(Theme.primary) : Theme.svg(Theme.iconMuted));
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='7'/><circle cx='12' cy='12' r='2.5'/><line x1='12' y1='2' x2='12' y2='5'/><line x1='12' y1='19' x2='12' y2='22'/><line x1='2' y1='12' x2='5' y2='12'/><line x1='19' y1='12' x2='22' y2='12'/></svg>";
                                 }
                             }
                         }
 
                         background: Rectangle {
-                            color: locateBtn.pressed ? Theme.bgPressed : (locateBtn.hovered ? Theme.bgHover : Theme.rgba(Theme.bgSurface, 0.84))
+                            color: locateBtn.pressed ? Theme.bgPressed : (locateBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                             radius: 6
-                            border.color: locateBtn.hovered ? Theme.primaryTextSoft : Theme.border
+                            border.color: locateBtn.hovered ? Theme.primary : Theme.border
                             border.width: 1
                         }
 
@@ -556,7 +567,7 @@ ThemedWindow {
                         }
 
                         background: Rectangle {
-                            color: playBtn.pressed ? Theme.bgPressed : (playBtn.hovered ? Theme.bgHover : Theme.rgba(Theme.bgSurface, 0.84))
+                            color: playBtn.pressed ? Theme.bgPressed : (playBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                             radius: 6
                             border.color: playBtn.hovered ? Theme.accent : Theme.border
                             border.width: 1
@@ -597,16 +608,16 @@ ThemedWindow {
                                 sourceSize: Qt.size(36, 36)
                                 fillMode: Image.PreserveAspectFit
                                 source: {
-                                    var colorStr = addBtn.hovered ? Theme.svg(Theme.iconFullscreenActive) : Theme.svg(Theme.iconMuted);
+                                    var colorStr = addBtn.hovered ? Theme.svg(Theme.badgeChipOkText) : Theme.svg(Theme.iconMuted);
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='12' y1='5' x2='12' y2='19'></line><line x1='5' y1='12' x2='19' y2='12'></line></svg>";
                                 }
                             }
                         }
 
                         background: Rectangle {
-                            color: addBtn.pressed ? Theme.bgPressed : (addBtn.hovered ? Theme.bgHover : Theme.rgba(Theme.bgSurface, 0.84))
+                            color: addBtn.pressed ? Theme.bgPressed : (addBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                             radius: 6
-                            border.color: addBtn.hovered ? Theme.okBright : Theme.border
+                            border.color: addBtn.hovered ? Theme.okBorder : Theme.border
                             border.width: 1
                         }
 

@@ -986,7 +986,7 @@ ColumnLayout {
                                 leftPadding: 10
                             }
                             background: Rectangle {
-                                color: hovered ? Theme.border : "transparent"
+                                color: hovered ? Theme.bgHover : "transparent"
                                 border.color: hovered ? Theme.primary : "transparent"
                                 border.width: 1
                                 radius: 4
@@ -1067,7 +1067,7 @@ ColumnLayout {
 
                 background: Rectangle {
                     implicitHeight: 30
-                    color: testPortsBtn.pressed ? Theme.bgPressed : (testPortsBtn.hovered ? Theme.borderSubtle : Theme.bgSurfaceAlt)
+                    color: testPortsBtn.pressed ? Theme.bgPressed : (testPortsBtn.hovered ? Theme.bgHover : Theme.bgSurfaceAlt)
                     border.color: testPortsBtn.hovered ? Theme.accent : Theme.border
                     border.width: 1
                     radius: 6
@@ -1282,7 +1282,7 @@ ColumnLayout {
                     }
 
                     background: Rectangle {
-                        color: cancelBtn.pressed ? Theme.bgHoverSubtle : (cancelBtn.hovered ? Theme.bgHover : Theme.bgSurface)
+                        color: cancelBtn.pressed ? Theme.bgPressed : (cancelBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                         radius: 6
                         border.color: cancelBtn.hovered ? Theme.borderHover : Theme.border
                         border.width: 1

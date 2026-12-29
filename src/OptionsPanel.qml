@@ -1898,7 +1898,7 @@ FocusScope {
                             id: configUnlockSwitch
                             text: qsTr("LNG_00306")
                             checked: false
-                            palette.highlight: "#4CAF50"
+                            palette.highlight: Theme.accent
                             Layout.fillWidth: true
                         }
 
@@ -2124,7 +2124,7 @@ FocusScope {
                         id: toolsUnlockSwitch
                         text: qsTr("LNG_00298")
                         checked: false
-                        palette.highlight: "#4CAF50"
+                        palette.highlight: Theme.accent
                         Layout.fillWidth: true
                     }
 
@@ -3053,7 +3053,7 @@ FocusScope {
                                     }
 
                                     background: Rectangle {
-                                        color: resetWindowPositionsButton.pressed ? Theme.bgHover : (resetWindowPositionsButton.hovered ? Theme.bgHoverSubtle : Theme.bgSurface)
+                                        color: resetWindowPositionsButton.pressed ? Theme.bgPressed : (resetWindowPositionsButton.hovered ? Theme.bgHover : Theme.bgSurface)
                                         border.color: resetWindowPositionsButton.hovered ? Theme.accent : Theme.border
                                         radius: 4
                                     }
@@ -3268,7 +3268,7 @@ FocusScope {
                                             verticalAlignment: Text.AlignVCenter
                                         }
                                         background: Rectangle {
-                                            color: !resetUpdateChannelBtn.enabled ? Theme.bgPanel : (resetUpdateChannelBtn.hovered ? Theme.border : Theme.bgSurface)
+                                            color: !resetUpdateChannelBtn.enabled ? Theme.bgPanel : (resetUpdateChannelBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                                             radius: 6
                                             border.color: resetUpdateChannelBtn.enabled ? Theme.border : Theme.bgSurface
                                             border.width: 1
@@ -3762,7 +3762,7 @@ FocusScope {
                                                 verticalAlignment: Text.AlignVCenter
                                             }
                                             background: Rectangle {
-                                                color: btnBrowseSnapshot.pressed ? Theme.border : (btnBrowseSnapshot.hovered ? Theme.bgHover : Theme.bgHoverSubtle)
+                                                color: btnBrowseSnapshot.pressed ? Theme.bgPressed : (btnBrowseSnapshot.hovered ? Theme.bgHover : Theme.bgSurface)
                                                 radius: 6
                                                 border.color: Theme.border
                                             }
@@ -3825,7 +3825,7 @@ FocusScope {
                                                 verticalAlignment: Text.AlignVCenter
                                             }
                                             background: Rectangle {
-                                                color: btnBrowseVideo.pressed ? Theme.border : (btnBrowseVideo.hovered ? Theme.bgHover : Theme.bgHoverSubtle)
+                                                color: btnBrowseVideo.pressed ? Theme.bgPressed : (btnBrowseVideo.hovered ? Theme.bgHover : Theme.bgSurface)
                                                 radius: 6
                                                 border.color: Theme.border
                                             }
@@ -3890,7 +3890,7 @@ FocusScope {
                                                 background: Rectangle {
                                                     radius: 6
                                                     implicitHeight: 32
-                                                    color: tempModeBtn.down ? Theme.bgPressed : (tempModeBtn.highlighted ? Theme.bgSelected : (tempModeBtn.hovered ? Theme.border : Theme.bgSurface))
+                                                    color: tempModeBtn.down ? Theme.bgPressed : (tempModeBtn.highlighted ? Theme.bgSelected : (tempModeBtn.hovered ? Theme.bgHover : Theme.bgSurface))
                                                     border.color: tempModeBtn.highlighted ? Theme.accent : (tempModeBtn.hovered ? Theme.borderStrong : Theme.border)
                                                     border.width: tempModeBtn.highlighted ? 1.5 : 1
                                                 }
@@ -3938,7 +3938,7 @@ FocusScope {
                                                 verticalAlignment: Text.AlignVCenter
                                             }
                                             background: Rectangle {
-                                                color: btnBrowseDownloadTemp.pressed ? Theme.border : (btnBrowseDownloadTemp.hovered ? Theme.bgHover : Theme.bgHoverSubtle)
+                                                color: btnBrowseDownloadTemp.pressed ? Theme.bgPressed : (btnBrowseDownloadTemp.hovered ? Theme.bgHover : Theme.bgSurface)
                                                 radius: 6
                                                 border.color: Theme.border
                                             }
@@ -4220,7 +4220,7 @@ FocusScope {
                                         leftPadding: 10
                                     }
                                     background: Rectangle {
-                                        color: hovered ? Theme.border : "transparent"
+                                        color: hovered ? Theme.bgHover : "transparent"
                                         border.color: hovered ? Theme.accent : "transparent"
                                         border.width: 1
                                         radius: 4
@@ -4466,7 +4466,7 @@ FocusScope {
                                             background: Rectangle {
                                                 radius: 6
                                                 implicitHeight: 34
-                                                color: fillModeBtn.down ? Theme.bgPressed : (fillModeBtn.highlighted ? Theme.bgSelected : (fillModeBtn.hovered ? Theme.border : Theme.bgSurface))
+                                                color: fillModeBtn.down ? Theme.bgPressed : (fillModeBtn.highlighted ? Theme.bgSelected : (fillModeBtn.hovered ? Theme.bgHover : Theme.bgSurface))
                                                 border.color: fillModeBtn.highlighted ? Theme.accent : (fillModeBtn.hovered ? Theme.borderStrong : Theme.border)
                                                 border.width: fillModeBtn.highlighted ? 1.5 : 1
                                             }
@@ -4675,7 +4675,7 @@ FocusScope {
                                             y: 0
                                             width: 24
                                             height: parent.height / 2
-                                            color: viewportBadgeFontSizeSpin.up.pressed ? Theme.border : (viewportBadgeFontSizeSpin.up.hovered ? Theme.bgSurface : Theme.bgPanel)
+                                            color: viewportBadgeFontSizeSpin.up.pressed ? Theme.bgPressed : (viewportBadgeFontSizeSpin.up.hovered ? Theme.bgHover : Theme.bgPanel)
                                             border.color: Theme.border
                                             border.width: 1
                                             radius: 2
@@ -4703,7 +4703,7 @@ FocusScope {
                                             y: parent.height / 2
                                             width: 24
                                             height: parent.height / 2
-                                            color: viewportBadgeFontSizeSpin.down.pressed ? Theme.border : (viewportBadgeFontSizeSpin.down.hovered ? Theme.bgSurface : Theme.bgPanel)
+                                            color: viewportBadgeFontSizeSpin.down.pressed ? Theme.bgPressed : (viewportBadgeFontSizeSpin.down.hovered ? Theme.bgHover : Theme.bgPanel)
                                             border.color: Theme.border
                                             border.width: 1
                                             radius: 2
@@ -5618,7 +5618,7 @@ FocusScope {
                                         }
                                         background: Rectangle {
                                             radius: 6
-                                            color: gpuModeBtn.down ? Theme.bgPressed : (gpuModeBtn.highlighted ? (modelData === "auto" ? Theme.okTint : Theme.bgSelected) : (gpuModeBtn.hovered ? Theme.border : Theme.bgSurface))
+                                            color: gpuModeBtn.down ? Theme.bgPressed : (gpuModeBtn.highlighted ? (modelData === "auto" ? Theme.okTint : Theme.bgSelected) : (gpuModeBtn.hovered ? Theme.bgHover : Theme.bgSurface))
                                             border.color: gpuModeBtn.highlighted ? (modelData === "auto" ? Theme.ok : Theme.accent) : Theme.border
                                             border.width: gpuModeBtn.highlighted ? 1.5 : 1
                                         }
@@ -5992,7 +5992,7 @@ FocusScope {
                                             color: perfBtn.down ? Theme.bgPressed
                                                 : (perfBtn.highlighted
                                                     ? (modelData === "eco" ? Theme.okTint : (modelData === "ultra_eco" ? Theme.primaryTint : Theme.bgSelected))
-                                                    : (perfBtn.hovered ? Theme.border : Theme.bgSurface))
+                                                    : (perfBtn.hovered ? Theme.bgHover : Theme.bgSurface))
                                             border.color: perfBtn.highlighted
                                                 ? (modelData === "eco" ? Theme.ok : (modelData === "ultra_eco" ? Theme.primary : Theme.accent))
                                                 : Theme.border
@@ -6037,7 +6037,7 @@ FocusScope {
                                                 radius: 5
                                                 color: ecoFpsBtn.down ? Theme.bgPressed
                                                     : (ecoFpsBtn.highlighted ? Theme.okTint
-                                                        : (ecoFpsBtn.hovered ? Theme.border : Theme.bgSurface))
+                                                        : (ecoFpsBtn.hovered ? Theme.bgHover : Theme.bgSurface))
                                                 border.color: ecoFpsBtn.highlighted ? Theme.ok : Theme.border
                                                 border.width: ecoFpsBtn.highlighted ? 1.5 : 1
                                             }
@@ -6127,7 +6127,7 @@ FocusScope {
                                         }
                                         background: Rectangle {
                                             radius: 6
-                                            color: gStreamBtn.down ? Theme.bgPressed : (gStreamBtn.highlighted ? Theme.bgSelected : (gStreamBtn.hovered ? Theme.border : Theme.bgSurface))
+                                            color: gStreamBtn.down ? Theme.bgPressed : (gStreamBtn.highlighted ? Theme.bgSelected : (gStreamBtn.hovered ? Theme.bgHover : Theme.bgSurface))
                                             border.color: gStreamBtn.highlighted ? Theme.accent : Theme.border
                                             border.width: gStreamBtn.highlighted ? 1.5 : 1
                                         }
@@ -6528,7 +6528,7 @@ FocusScope {
                                         }
                                         background: Rectangle {
                                             radius: 6
-                                            color: !regenCertBtn.enabled ? Theme.bgPanel : (regenCertBtn.hovered ? Theme.border : Theme.bgSurface)
+                                            color: !regenCertBtn.enabled ? Theme.bgPanel : (regenCertBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                                             border.color: regenCertBtn.hovered && regenCertBtn.enabled ? Theme.accent : Theme.border
                                             border.width: 1
                                         }
@@ -7154,7 +7154,7 @@ FocusScope {
                                         }
                                         background: Rectangle {
                                             radius: 4
-                                            color: clearBlockedBtn.hovered ? Theme.border : Theme.bgSurface
+                                            color: clearBlockedBtn.hovered ? Theme.bgHover : Theme.bgSurface
                                             border.color: Theme.border
                                         }
                                     }
@@ -7281,7 +7281,7 @@ FocusScope {
                                         }
                                         background: Rectangle {
                                             radius: 5
-                                            color: auditCatBtn.highlighted ? Theme.bgSelected : (auditCatBtn.hovered ? Theme.border : Theme.bgSurface)
+                                            color: auditCatBtn.highlighted ? Theme.bgSelected : (auditCatBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                                             border.color: auditCatBtn.highlighted ? Theme.accent : Theme.border
                                             border.width: auditCatBtn.highlighted ? 1.5 : 1
                                         }
@@ -7324,7 +7324,7 @@ FocusScope {
                                     }
                                     background: Rectangle {
                                         radius: 5
-                                        color: rcAuditRefreshBtn.hovered ? Theme.border : Theme.bgSurface
+                                        color: rcAuditRefreshBtn.hovered ? Theme.bgHover : Theme.bgSurface
                                         border.color: rcAuditRefreshBtn.hovered ? Theme.accent : Theme.border
                                         border.width: 1
                                     }
@@ -7548,8 +7548,8 @@ FocusScope {
                                 visible: rootOptionsPanel.hasNewVersion
                                 Layout.alignment: Qt.AlignLeft
                                 radius: 12
-                                color: aboutUpdateMouse.containsMouse ? Theme.okDark : Theme.okTint
-                                border.color: Theme.ok
+                                color: aboutUpdateMouse.containsMouse ? Theme.btnOkBg : Theme.okTint
+                                border.color: Theme.okBorder
                                 border.width: 1
                                 implicitWidth: aboutUpdateText.implicitWidth + 20
                                 implicitHeight: 26
@@ -7558,7 +7558,7 @@ FocusScope {
                                     id: aboutUpdateText
                                     anchors.centerIn: parent
                                     text: qsTr("LNG_00309").arg(rootOptionsPanel.newVersionString)
-                                    color: aboutUpdateMouse.containsMouse ? Theme.textPrimary : Theme.okHover
+                                    color: aboutUpdateMouse.containsMouse ? Theme.textOnOk : Theme.badgeChipOkText
                                     font.pixelSize: 11
                                     font.bold: true
                                 }
@@ -7636,7 +7636,7 @@ FocusScope {
                             }
 
                             Text {
-                                text: "<a href=\"https://github.com/iEvgeny/cctv-viewer\" style=\"color: #8898a6; text-decoration: none;\">https://github.com/iEvgeny/cctv-viewer</a>"
+                                text: "<a href=\"https://github.com/iEvgeny/cctv-viewer\" style=\"color: " + Theme.svgHex(Theme.accent) + "; text-decoration: none;\">https://github.com/iEvgeny/cctv-viewer</a>"
                                 textFormat: Text.RichText
                                 font.pixelSize: 11
                                 Layout.fillWidth: true
@@ -7697,7 +7697,7 @@ FocusScope {
                                     hoverEnabled: true
 
                                     background: Rectangle {
-                                        color: aboutGithubBtn.pressed ? Theme.bgWindow : (aboutGithubBtn.hovered ? Theme.bgHoverSubtle : Theme.bgSurface)
+                                        color: aboutGithubBtn.pressed ? Theme.bgPressed : (aboutGithubBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                                         radius: 6
                                         border.color: aboutGithubBtn.hovered ? Theme.accent : Theme.border
                                         border.width: 1
@@ -7713,7 +7713,7 @@ FocusScope {
                                             sourceSize.height: 16
                                             fillMode: Image.PreserveAspectFit
                                             source: "data:image/svg+xml;utf8," +
-                                                    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + Theme.svg(Theme.iconHover) + "'>" +
+                                                    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + Theme.svg(Theme.textPrimary) + "'>" +
                                                     "<path d='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12'/></svg>"
                                         }
 
@@ -7750,7 +7750,7 @@ FocusScope {
                                             sourceSize.height: 16
                                             fillMode: Image.PreserveAspectFit
                                             source: "data:image/svg+xml;utf8," +
-                                                    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.textOnAccent) + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'>" +
+                                                    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'>" +
                                                     "<path d='M18 8h1a4 4 0 0 1 0 8h-1'/>" +
                                                     "<path d='M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z'/>" +
                                                     "<line x1='6' y1='1' x2='6' y2='4'/>" +
@@ -7771,7 +7771,7 @@ FocusScope {
                             }
 
                             Text {
-                                text: "<a href=\"https://github.com/Arkanista/KVision\" style=\"color: #8898a6; text-decoration: none;\">https://github.com/Arkanista/KVision</a> &nbsp;&bull;&nbsp; <a href=\"https://buymeacoffee.com/arkanis\" style=\"color: #8898a6; text-decoration: none;\">https://buymeacoffee.com/arkanis</a>"
+                                text: "<a href=\"https://github.com/Arkanista/KVision\" style=\"color: " + Theme.svgHex(Theme.accent) + "; text-decoration: none;\">https://github.com/Arkanista/KVision</a> &nbsp;&bull;&nbsp; <a href=\"https://buymeacoffee.com/arkanis\" style=\"color: " + Theme.svgHex(Theme.accent) + "; text-decoration: none;\">https://buymeacoffee.com/arkanis</a>"
                                 textFormat: Text.RichText
                                 font.pixelSize: 11
                                 wrapMode: Text.Wrap
@@ -7825,7 +7825,7 @@ FocusScope {
                             Rectangle {
                                 Layout.fillWidth: true
                                 color: Theme.bgWindow
-                                border.color: Theme.bgHoverSubtle
+                                border.color: Theme.border
                                 border.width: 1
                                 radius: 6
                                 implicitHeight: scriptCtlCol.implicitHeight + 20
@@ -7837,7 +7837,7 @@ FocusScope {
                                     spacing: 6
 
                                     Text {
-                                        text: "<a href=\"https://github.com/Arkanista/KVision/blob/master/tools/kvision-ctl.sh\" style=\"color: #00f5d4; text-decoration: none; font-family: monospace; font-weight: bold;\">tools/kvision-ctl.sh</a>"
+                                        text: "<a href=\"https://github.com/Arkanista/KVision/blob/master/tools/kvision-ctl.sh\" style=\"color: " + Theme.svgHex(Theme.accent) + "; text-decoration: none; font-family: monospace; font-weight: bold;\">tools/kvision-ctl.sh</a>"
                                         textFormat: Text.RichText
                                         font.pixelSize: 12
                                         Layout.fillWidth: true
@@ -7891,15 +7891,15 @@ FocusScope {
                                                 hoverEnabled: true
 
                                                 background: Rectangle {
-                                                    color: pageAboutLayout.copiedKvisionCtl ? Theme.okTint : (copyKvisionCtlBtn.hovered ? Theme.border : Theme.bgSurface)
-                                                    border.color: pageAboutLayout.copiedKvisionCtl ? Theme.ok : (copyKvisionCtlBtn.hovered ? Theme.accent : Theme.border)
+                                                    color: pageAboutLayout.copiedKvisionCtl ? Theme.okTint : (copyKvisionCtlBtn.pressed ? Theme.bgPressed : (copyKvisionCtlBtn.hovered ? Theme.bgHover : Theme.bgSurface))
+                                                    border.color: pageAboutLayout.copiedKvisionCtl ? Theme.okBorder : (copyKvisionCtlBtn.hovered ? Theme.accent : Theme.border)
                                                     border.width: 1
                                                     radius: 4
                                                 }
 
                                                 contentItem: Text {
                                                     text: pageAboutLayout.copiedKvisionCtl ? qsTr("LNG_01096") : qsTr("LNG_01095")
-                                                    color: pageAboutLayout.copiedKvisionCtl ? Theme.okHover : Theme.textSecondary
+                                                    color: pageAboutLayout.copiedKvisionCtl ? Theme.badgeChipOkText : (copyKvisionCtlBtn.hovered ? Theme.textPrimary : Theme.textSecondary)
                                                     font.pixelSize: 10
                                                     font.bold: true
                                                     horizontalAlignment: Text.AlignHCenter
@@ -7921,7 +7921,7 @@ FocusScope {
                             Rectangle {
                                 Layout.fillWidth: true
                                 color: Theme.bgWindow
-                                border.color: Theme.bgHoverSubtle
+                                border.color: Theme.border
                                 border.width: 1
                                 radius: 6
                                 implicitHeight: scriptMockCol.implicitHeight + 20
@@ -7933,7 +7933,7 @@ FocusScope {
                                     spacing: 4
 
                                     Text {
-                                        text: "<a href=\"https://github.com/Arkanista/KVision/blob/master/tools/mock_hikvision_server.py\" style=\"color: #00f5d4; text-decoration: none; font-family: monospace; font-weight: bold;\">tools/mock_hikvision_server.py</a>"
+                                        text: "<a href=\"https://github.com/Arkanista/KVision/blob/master/tools/mock_hikvision_server.py\" style=\"color: " + Theme.svgHex(Theme.accent) + "; text-decoration: none; font-family: monospace; font-weight: bold;\">tools/mock_hikvision_server.py</a>"
                                         textFormat: Text.RichText
                                         font.pixelSize: 12
                                         Layout.fillWidth: true
@@ -7960,7 +7960,7 @@ FocusScope {
                             Rectangle {
                                 Layout.fillWidth: true
                                 color: Theme.bgWindow
-                                border.color: Theme.bgHoverSubtle
+                                border.color: Theme.border
                                 border.width: 1
                                 radius: 6
                                 implicitHeight: scriptUbuntuCol.implicitHeight + 20
@@ -7972,7 +7972,7 @@ FocusScope {
                                     spacing: 4
 
                                     Text {
-                                        text: "<a href=\"https://github.com/Arkanista/KVision/blob/master/tools/install_ubuntu.sh\" style=\"color: #00f5d4; text-decoration: none; font-family: monospace; font-weight: bold;\">tools/install_ubuntu.sh</a>"
+                                        text: "<a href=\"https://github.com/Arkanista/KVision/blob/master/tools/install_ubuntu.sh\" style=\"color: " + Theme.svgHex(Theme.accent) + "; text-decoration: none; font-family: monospace; font-weight: bold;\">tools/install_ubuntu.sh</a>"
                                         textFormat: Text.RichText
                                         font.pixelSize: 12
                                         Layout.fillWidth: true
@@ -7999,7 +7999,7 @@ FocusScope {
                             Rectangle {
                                 Layout.fillWidth: true
                                 color: Theme.bgWindow
-                                border.color: Theme.bgHoverSubtle
+                                border.color: Theme.border
                                 border.width: 1
                                 radius: 6
                                 implicitHeight: scriptBuildCol.implicitHeight + 20
@@ -8011,7 +8011,7 @@ FocusScope {
                                     spacing: 4
 
                                     Text {
-                                        text: "<a href=\"https://github.com/Arkanista/KVision/tree/master/tools\" style=\"color: #00f5d4; text-decoration: none; font-family: monospace; font-weight: bold;\">tools/build_*.sh</a>"
+                                        text: "<a href=\"https://github.com/Arkanista/KVision/tree/master/tools\" style=\"color: " + Theme.svgHex(Theme.accent) + "; text-decoration: none; font-family: monospace; font-weight: bold;\">tools/build_*.sh</a>"
                                         textFormat: Text.RichText
                                         font.pixelSize: 12
                                         Layout.fillWidth: true
@@ -8620,7 +8620,7 @@ FocusScope {
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    color: parent.hovered ? Theme.border : Theme.bgSurface
+                    color: parent.hovered ? Theme.bgHover : Theme.bgSurface
                     border.color: Theme.accent
                     border.width: 1
                     radius: 6
@@ -8801,7 +8801,7 @@ FocusScope {
                             verticalAlignment: Text.AlignVCenter
                         }
                         background: Rectangle {
-                            color: importBrowseSnapshotBtn.pressed ? Theme.border : (importBrowseSnapshotBtn.hovered ? Theme.bgHover : Theme.bgHoverSubtle)
+                            color: importBrowseSnapshotBtn.pressed ? Theme.bgPressed : (importBrowseSnapshotBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                             radius: 6
                             border.color: importBrowseSnapshotBtn.hovered ? Theme.accent : Theme.border
                             border.width: 1
@@ -8879,7 +8879,7 @@ FocusScope {
                             verticalAlignment: Text.AlignVCenter
                         }
                         background: Rectangle {
-                            color: importBrowseVideoBtn.pressed ? Theme.border : (importBrowseVideoBtn.hovered ? Theme.bgHover : Theme.bgHoverSubtle)
+                            color: importBrowseVideoBtn.pressed ? Theme.bgPressed : (importBrowseVideoBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                             radius: 6
                             border.color: importBrowseVideoBtn.hovered ? Theme.accent : Theme.border
                             border.width: 1
@@ -8929,7 +8929,7 @@ FocusScope {
                         verticalAlignment: Text.AlignVCenter
                     }
                     background: Rectangle {
-                        color: importKeepCurrentBtn.pressed ? Theme.border : (importKeepCurrentBtn.hovered ? Theme.bgHover : Theme.bgPanel)
+                        color: importKeepCurrentBtn.pressed ? Theme.bgPressed : (importKeepCurrentBtn.hovered ? Theme.bgHover : Theme.bgPanel)
                         radius: 6
                         border.color: importKeepCurrentBtn.hovered ? Theme.accent : Theme.border
                         border.width: 1
@@ -8952,7 +8952,7 @@ FocusScope {
                         verticalAlignment: Text.AlignVCenter
                     }
                     background: Rectangle {
-                        color: importSystemDefaultsBtn.pressed ? Theme.border : (importSystemDefaultsBtn.hovered ? Theme.bgHover : Theme.bgPanel)
+                        color: importSystemDefaultsBtn.pressed ? Theme.bgPressed : (importSystemDefaultsBtn.hovered ? Theme.bgHover : Theme.bgPanel)
                         radius: 6
                         border.color: importSystemDefaultsBtn.hovered ? Theme.accent : Theme.border
                         border.width: 1
@@ -9003,7 +9003,7 @@ FocusScope {
                         verticalAlignment: Text.AlignVCenter
                     }
                     background: Rectangle {
-                        color: importCancelBtn.pressed ? Theme.border : (importCancelBtn.hovered ? Theme.bgHover : Theme.bgSurface)
+                        color: importCancelBtn.pressed ? Theme.bgPressed : (importCancelBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                         radius: 6
                         border.color: Theme.border
                         border.width: 1

@@ -10,6 +10,8 @@ This guide documents KVision's centralized Theme & Layout Engine introduced on `
 - **`"default"` — KVision Dark**: Original deep navy-slate palette with cyan/orange accents and centered stepped dock bar (`overlay`).
 - **`"kvision-grey"` — KVision Grey**: Balanced intermediate neutral mid-gray palette with softened borders and teal/amber accents.
 - **`"kvision-light"` — KVision Light**: Bright white/light-slate palette with darkened high-contrast inks, borders, icons, and accents. Video overlays (`osd`) remain light-on-dark so captions over camera feeds stay legible.
+- **`"cloud-dark"` — Cloud Dark**: Neutral achromatic dark-gray palette inspired by `cloudit24/KVision`, with calm monochrome icons, sky-blue (`#57c0e6`) accent, left-aligned flat tab views, and full-width `push` top bar.
+- **`"cloud-light"` — Cloud Light**: Neutral achromatic light-gray palette inspired by `cloudit24/KVision`, with calm monochrome icons, deep sky-blue (`#005e8f`) accent, left-aligned flat tab views, and full-width `push` top bar. Video overlays (`osd`) stay light-on-dark.
 
 ### Settings UI
 All theme controls live under **Settings → User Interface → Color Themes** (nested sub-tab `btnColorThemes`, `pagesStack` index `12`):

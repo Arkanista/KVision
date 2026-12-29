@@ -258,7 +258,7 @@ Item {
                 }
             }
             background: Rectangle {
-                color: colorBtn.pressed ? Theme.bgPressed : (colorBtn.hovered ? Theme.border : Theme.bgSurface)
+                color: colorBtn.pressed ? Theme.bgPressed : (colorBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                 radius: 6
                 border.color: (root.layout && root.layout.badgeColor && root.layout.badgeColor !== "") ? root.layout.badgeColor : (colorBtn.hovered ? Theme.accent : Theme.border)
                 border.width: 1
@@ -344,7 +344,7 @@ Item {
                                 verticalAlignment: Text.AlignVCenter
                             }
                             background: Rectangle {
-                                color: parent.hovered ? Theme.border : Theme.bgSurface
+                                color: parent.hovered ? Theme.bgHover : Theme.bgSurface
                                 border.color: Theme.border
                                 border.width: 1
                                 radius: 4
@@ -373,7 +373,7 @@ Item {
                                 verticalAlignment: Text.AlignVCenter
                             }
                             background: Rectangle {
-                                color: parent.hovered ? Theme.border : Theme.bgSurface
+                                color: parent.hovered ? Theme.bgHover : Theme.bgSurface
                                 border.color: Theme.accent
                                 border.width: 1
                                 radius: 4

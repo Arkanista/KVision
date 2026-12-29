@@ -142,7 +142,7 @@ Item {
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    color: exitBtn.pressed ? Theme.border : (exitBtn.hovered ? Theme.bgHover : Theme.bgHoverSubtle)
+                    color: exitBtn.pressed ? Theme.bgPressed : (exitBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                     radius: Theme.radiusSm
                     border.color: Theme.border
                     border.width: 1

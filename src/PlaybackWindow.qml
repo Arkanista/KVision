@@ -2225,8 +2225,8 @@ ThemedWindow {
                                 color: {
                                     if (modelData === 0) return "transparent"
                                     var isCurrent = (calendarPopup.leftYear === currentDate.getFullYear() && calendarPopup.leftMonth === currentDate.getMonth() && modelData === currentDate.getDate())
-                                    if (isCurrent) return "#33ffffff"
-                                    return leftDayMouseArea.containsMouse ? "#1affffff" : "transparent"
+                                    if (isCurrent) return Theme.bgSelected
+                                    return leftDayMouseArea.containsMouse ? Theme.bgHover : "transparent"
                                 }
                                 border.color: "transparent"
                                 border.width: 0
@@ -2341,8 +2341,8 @@ ThemedWindow {
                                 color: {
                                     if (modelData === 0) return "transparent"
                                     var isCurrent = (calendarPopup.rightYear === currentDate.getFullYear() && calendarPopup.rightMonth === currentDate.getMonth() && modelData === currentDate.getDate())
-                                    if (isCurrent) return "#33ffffff"
-                                    return rightDayMouseArea.containsMouse ? "#1affffff" : "transparent"
+                                    if (isCurrent) return Theme.bgSelected
+                                    return rightDayMouseArea.containsMouse ? Theme.bgHover : "transparent"
                                 }
                                 border.color: "transparent"
                                 border.width: 0
@@ -2575,7 +2575,7 @@ ThemedWindow {
                                     id: headerRect
                                     Layout.fillWidth: true
                                     height: 28
-                                    color: headerMouseArea.containsMouse ? "#202c39" : "#141c24"
+                                    color: headerMouseArea.containsMouse ? Theme.bgHover : Theme.bgSurface
                                     radius: 4
 
                                     readonly property var retData: rootWindow.recorderRetentionCache[recorderObj.ip]
@@ -2668,7 +2668,7 @@ ThemedWindow {
                                         Layout.fillWidth: true
                                         visible: recorderGroup.expanded && cameraMatches(modelData, cameraSearchField.text.trim().toLowerCase(), recorderGroup.recorderObj)
                                         height: visible ? 62 : 0
-                                        color: itemMouseArea.containsMouse ? Theme.bgSurface : "transparent"
+                                        color: itemMouseArea.containsMouse ? Theme.bgHover : "transparent"
                                         radius: 4
                                         
                                         property var parentRecorder: recorderGroup.recorderObj
@@ -2746,7 +2746,7 @@ ThemedWindow {
                                             Rectangle {
                                                 width: 96
                                                 height: 54
-                                                color: "#05080c"
+                                                color: Theme.bgCanvas
                                                 radius: 3
                                                 clip: true
                                                 
@@ -3984,7 +3984,7 @@ ThemedWindow {
                                     anchors.fill: parent
                                     anchors.margins: 1
                                     visible: slotData === null
-                                    color: isSelected ? Theme.bgHoverSubtle : Theme.bgEmptyCanvas
+                                    color: isSelected ? Theme.bgSelected : Theme.bgEmptyCanvas
                                     
                                     Rectangle {
                                         anchors.fill: parent

@@ -3166,7 +3166,7 @@ ApplicationWindow {
         readonly property real contentViewsHeight: Math.ceil(viewsArea.contentHeight)
 
         readonly property real viewsSectionHeight: viewsArea.hasAnyViews
-            ? Math.max(leftSectionHeight, contentViewsHeight + (isFullWidthBar ? 14 : 26))
+            ? Math.max(leftSectionHeight, contentViewsHeight + ((isFullWidthBar && Theme.badgeViewStyle === "tab") ? 0 : (isFullWidthBar ? 14 : 26)))
             : leftSectionHeight
         readonly property bool hasExtension: viewsArea.hasAnyViews && viewsSectionHeight > leftSectionHeight
         readonly property real viewsSectionWidth: viewsArea.hasAnyViews ? (contentViewsWidth + (hasExtension ? 22 : 16)) : 0
@@ -3803,7 +3803,7 @@ ApplicationWindow {
                 }
 
                 background: Rectangle {
-                    color: systemStatsSwitch.pressed ? Theme.topBarButtonBgPressed : (systemStatsSwitch.checked ? Theme.rgba(Theme.okDark, 0.45) : (systemStatsSwitch.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg))
+                    color: systemStatsSwitch.pressed ? Theme.topBarButtonBgPressed : (systemStatsSwitch.checked ? (Theme.isDark ? Theme.rgba(Theme.okDark, 0.45) : Theme.okTint) : (systemStatsSwitch.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg))
                     radius: Theme.topBarButtonRadius
                     border.color: systemStatsSwitch.checked ? Theme.okBright : (systemStatsSwitch.hovered ? Theme.borderHover : Theme.topBarButtonBorder)
                     border.width: Theme.topBarButtonBorderWidth
@@ -4148,7 +4148,7 @@ ApplicationWindow {
                 : (topToolBar.xViews + (topToolBar.hasExtension ? 10 : 8))
             y: topToolBar.topInset
             width: topToolBar.contentViewsWidth
-            height: topToolBar.contentViewsHeight + 14
+            height: (topToolBar.isFullWidthBar && Theme.badgeViewStyle === "tab") ? topToolBar.contentViewsHeight : (topToolBar.contentViewsHeight + 14)
             visible: viewsArea.hasAnyViews
 
             TopBarViewsArea {
@@ -4180,7 +4180,7 @@ ApplicationWindow {
         id: topEdgeErrorIndicator
         width: 54
         height: 28
-        x: topToolBar.x + 12 + nvrStatusButton.x + nvrStatusButton.width / 2 - width / 2
+        x: topToolBar.x + topRowLayout.x + nvrStatusButton.x + nvrStatusButton.width / 2 - width / 2
         anchors.top: parent.top
         color: "transparent"
         z: 100000 // On top of everything
