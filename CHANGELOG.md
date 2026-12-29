@@ -12,6 +12,7 @@ KVision VMS **3.4.2** adds live timeline scrubbing and cached frame previews to 
 * **Fast in-place seeks with automatic fallback**: KVision seeks directly within the open recording via `NET_DVR_PLAYSETTIME` (and `PlayM4_ResetSourceBuffer`) when supported by the recorder, and automatically falls back to reopening the recording per position if the recorder refuses, ignores the request, or omits usable frame timestamps (`PlayM4_GetSystemTime`).
 * **Local LRU JPEG preview cache**: Watched frames (~1 frame/s) are stored in memory as compact JPEGs so scrubbing back over previously viewed footage responds instantly without re-querying the NVR (audio is muted while scrubbing).
 * **Configurable under Settings → Playback**: Toggle live scrubbing previews (`playbackScrubPreview`, default on), adjust stored preview width (`160–1920 px`, default `640 px`), and set per-camera cache memory (`8–1024 MB`, default `64 MB`).
+* **Note on NVRs with mechanical hard drives (HDD)**: Responsiveness when scrubbing uncached footage depends on disk seek times, keyframe intervals, and NVR load — your results may vary when using mechanical drives in NVRs. Previously viewed frames in the local cache stay instant, and live preview while dragging can be turned off anytime under *Settings → Playback* while keeping the gliding timeline.
 
 ### Gliding Archive Timeline & Touchpad Navigation
 
