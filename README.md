@@ -260,6 +260,7 @@ To build and run the application, the following packages are required:
   - `qt5-svg` (Qt5 SVG icon rendering)
   - `ffmpeg` (>= 5.0 recommended for advanced RTSP network timeout features)
   - `qt5-wayland` *(optional, for native Wayland support)*
+  - `plasma5-integration` *(optional but recommended on KDE Plasma 6; restores your system cursor theme and Qt 5 desktop integration — see [System Cursor Theme & Qt 5 Desktop Integration](#system-cursor-theme--qt-5-desktop-integration))*
   - *Note: Hikvision SDK shared libraries are pre-bundled under `src/hikvision_sdk/lib/` and automatically set up via the build configuration or Pacman package.*
 
 * **Build Dependencies:**
@@ -575,6 +576,20 @@ For Debian / Ubuntu / Linux Mint:
 ```bash
 sudo apt install qtwayland5
 ```
+
+### System Cursor Theme & Qt 5 Desktop Integration
+
+KVision is built on Qt 5. On KDE Plasma 6 (and other modern desktops) a Qt 5 application that cannot find the Qt 5 platform theme plugin falls back to a generic cursor instead of your system cursor theme. Installing the Qt 5 integration package for your desktop fixes this and also makes KVision pick up your system style, fonts, and file dialogs:
+
+| Distribution | Command |
+| :--- | :--- |
+| **Arch Linux / CachyOS / Manjaro** | `sudo pacman -S plasma5-integration` |
+| **Fedora / RHEL / Rocky Linux** | `sudo dnf install plasma-integration-qt5` |
+| **Debian 13+ / Ubuntu 24.10+ (KDE)** | `sudo apt install plasma5-integration` |
+| **Debian 12 / Ubuntu 22.04–24.04 (KDE)** | `sudo apt install plasma-integration` |
+| **openSUSE Tumbleweed / Leap** | `sudo zypper install plasma5-integration-plugin` |
+
+On GNOME / GTK desktops (or if the cursor theme is still not inherited), set it explicitly, e.g. `XCURSOR_THEME=Adwaita XCURSOR_SIZE=24 kvision`, or configure `qt5ct` and launch with `QT_QPA_PLATFORMTHEME=qt5ct`. The AppImage and Flatpak builds bundle their own Qt and are not affected by this note.
 
 ### Manual Scaling Override (Legacy/Fallback)
 
