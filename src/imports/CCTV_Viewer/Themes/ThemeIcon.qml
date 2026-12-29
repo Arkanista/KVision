@@ -38,11 +38,14 @@ Item {
     Image {
         id: img
         anchors.fill: parent
-        sourceSize: Qt.size(Math.max(1, root.width * 2), Math.max(1, root.height * 2))
+        sourceSize: Qt.size(Math.max(1, Math.round(root.width * 2)), Math.max(1, Math.round(root.height * 2)))
         fillMode: Image.PreserveAspectFit
+        smooth: true
+        mipmap: true
         source: root.usingInlineSvg ? root.resolvedInlineSource : root.source
         visible: root.usingInlineSvg || !root.tintEnabled
         layer.enabled: !root.usingInlineSvg && root.tintEnabled
+        layer.textureSize: Qt.size(Math.max(1, Math.round(root.width * 2)), Math.max(1, Math.round(root.height * 2)))
     }
 
     ColorOverlay {

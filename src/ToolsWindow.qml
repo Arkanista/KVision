@@ -79,7 +79,7 @@ ThemedWindow {
 
         ColumnLayout {
             id: page1Layout
-            width: page1ScrollView.availableWidth - (toolsScrollBar.visible ? 16 : 0)
+            width: Math.max(0, page1ScrollView.availableWidth - 18)
             spacing: 10
 
             // Header + active layout badge
@@ -89,17 +89,17 @@ ThemedWindow {
 
                 Text {
                     text: qsTr("LNG_00299")
-                    color: Theme.accent
+                    color: Theme.settingsPageTitleColor
                     font {
-                        pixelSize: 16
+                        pixelSize: Theme.settingsPageTitleSize
                         bold: true
                     }
                 }
 
                 Rectangle {
                     Layout.fillWidth: true
-                    implicitHeight: activeLayoutRow.implicitHeight + 10
-                    radius: 6
+                    implicitHeight: activeLayoutRow.implicitHeight + 12
+                    radius: Theme.settingsCardRadius
                     color: Theme.bgPanel
                     border.color: toolsWindow.activeModel ? Theme.accent : Theme.border
                     border.width: 1
@@ -152,17 +152,26 @@ ThemedWindow {
                 title: qsTr("LNG_00785")
                 Layout.fillWidth: true
 
+                leftPadding: Theme.settingsCardPadding
+                rightPadding: Theme.settingsCardPadding
+                bottomPadding: Theme.settingsCardPadding
+                topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
+
                 background: Rectangle {
                     color: Theme.bgPanel
                     border.color: Theme.border
                     border.width: 1
-                    radius: 8
+                    radius: Theme.settingsCardRadius
                 }
                 label: Text {
+                    x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
+                    y: Theme.settingsSectionTitleInsideCard ? 12 : 0
+                    width: parent.availableWidth
                     text: parent.title
-                    color: Theme.accent
-                    font.bold: true
-                    font.pixelSize: 12
+                    color: Theme.settingsSectionTitleColor
+                    font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
+                    font.pixelSize: Theme.settingsSectionTitleSize
+                    elide: Text.ElideRight
                 }
 
                 ColumnLayout {
@@ -177,7 +186,7 @@ ThemedWindow {
                         Text {
                             text: qsTr("LNG_00818")
                             color: Theme.textMuted
-                            font.pixelSize: 11
+                            font.pixelSize: Theme.settingsHintFontSize
                             font.bold: true
                         }
 
@@ -341,7 +350,7 @@ ThemedWindow {
                             Layout.fillWidth: true
                             text: qsTr("LNG_00887")
                             color: Theme.textMuted
-                            font.pixelSize: 11
+                            font.pixelSize: Theme.settingsHintFontSize
                             font.bold: true
                         }
 
@@ -442,17 +451,26 @@ ThemedWindow {
                 enabled: toolsUnlockSwitch.checked && toolsWindow.activeModel !== null && !(toolsWindow.activeLayout && toolsWindow.activeLayout.fullScreenIndex >= 0)
                 Layout.fillWidth: true
 
+                leftPadding: Theme.settingsCardPadding
+                rightPadding: Theme.settingsCardPadding
+                bottomPadding: Theme.settingsCardPadding
+                topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
+
                 background: Rectangle {
                     color: Theme.bgPanel
                     border.color: Theme.border
                     border.width: 1
-                    radius: 8
+                    radius: Theme.settingsCardRadius
                 }
                 label: Text {
+                    x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
+                    y: Theme.settingsSectionTitleInsideCard ? 12 : 0
+                    width: parent.availableWidth
                     text: parent.title
-                    color: Theme.accent
-                    font.bold: true
-                    font.pixelSize: 12
+                    color: Theme.settingsSectionTitleColor
+                    font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
+                    font.pixelSize: Theme.settingsSectionTitleSize
+                    elide: Text.ElideRight
                 }
 
                 ColumnLayout {
@@ -636,17 +654,26 @@ ThemedWindow {
                 enabled: toolsUnlockSwitch.checked && toolsWindow.activeLayout !== null
                 Layout.fillWidth: true
 
+                leftPadding: Theme.settingsCardPadding
+                rightPadding: Theme.settingsCardPadding
+                bottomPadding: Theme.settingsCardPadding
+                topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
+
                 background: Rectangle {
                     color: Theme.bgPanel
                     border.color: Theme.border
                     border.width: 1
-                    radius: 8
+                    radius: Theme.settingsCardRadius
                 }
                 label: Text {
+                    x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
+                    y: Theme.settingsSectionTitleInsideCard ? 12 : 0
+                    width: parent.availableWidth
                     text: parent.title
-                    color: Theme.accent
-                    font.bold: true
-                    font.pixelSize: 12
+                    color: Theme.settingsSectionTitleColor
+                    font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
+                    font.pixelSize: Theme.settingsSectionTitleSize
+                    elide: Text.ElideRight
                 }
 
                 ColumnLayout {
@@ -719,7 +746,7 @@ ThemedWindow {
                     Text {
                         text: qsTr("LNG_00825")
                         color: Theme.textMuted
-                        font.pixelSize: 11
+                        font.pixelSize: Theme.settingsHintFontSize
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -731,17 +758,26 @@ ThemedWindow {
                 title: qsTr("LNG_00294")
                 Layout.fillWidth: true
 
+                leftPadding: Theme.settingsCardPadding
+                rightPadding: Theme.settingsCardPadding
+                bottomPadding: Theme.settingsCardPadding
+                topPadding: Theme.settingsSectionTitleInsideCard ? (8 + (title !== "" ? implicitLabelHeight + 10 : 8)) : (Compact.contentPadding + (implicitLabelWidth > 0 ? implicitLabelHeight + Compact.spacing : 0))
+
                 background: Rectangle {
                     color: Theme.bgPanel
                     border.color: Theme.border
                     border.width: 1
-                    radius: 8
+                    radius: Theme.settingsCardRadius
                 }
                 label: Text {
+                    x: Theme.settingsSectionTitleInsideCard ? parent.leftPadding : 6
+                    y: Theme.settingsSectionTitleInsideCard ? 12 : 0
+                    width: parent.availableWidth
                     text: parent.title
-                    color: Theme.accent
-                    font.bold: true
-                    font.pixelSize: 12
+                    color: Theme.settingsSectionTitleColor
+                    font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
+                    font.pixelSize: Theme.settingsSectionTitleSize
+                    elide: Text.ElideRight
                 }
 
                 ColumnLayout {

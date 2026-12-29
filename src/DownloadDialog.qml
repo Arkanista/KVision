@@ -228,8 +228,10 @@ Dialog {
             }
             var defaultSavePath = moviesPath + "/" + filename;
             
-            var slotColors = Theme.isDark ? [Theme.accent, "#e0aaff", "#70e000", "#ff5c8a"] : [Theme.accent, "#7c3aed", "#15803d", "#db2777"];
-            var camColor = cam.slotColor ? cam.slotColor : slotColors[i % slotColors.length];
+            var slotColors = Theme.isDark
+                ? [Theme.svgHex(Theme.accent), "#e0aaff", "#70e000", "#ff5c8a"]
+                : [Theme.svgHex(Theme.accent), "#7c3aed", "#15803d", "#db2777"];
+            var camColor = Theme.svgHex(cam.slotColor ? cam.slotColor : slotColors[i % slotColors.length]);
 
             downloadModel.append({
                 "cameraIndex": i,
@@ -1127,17 +1129,27 @@ Dialog {
                                                 text: startDateField.customErrorText !== "" ? startDateField.customErrorText : qsTr("LNG_00031")
                                                 delay: 0
                                                 timeout: 5000
+                                                implicitWidth: Math.min(260, Math.ceil(startDateFieldTipMetrics.advanceWidth)) + leftPadding + rightPadding
+                                                implicitHeight: startDateFieldTipText.contentHeight + topPadding + bottomPadding
+                                                TextMetrics {
+                                                    id: startDateFieldTipMetrics
+                                                    font.bold: true
+                                                    font.pixelSize: 11
+                                                    text: startDateFieldTip.text
+                                                }
                                                 background: Rectangle {
                                                     color: Theme.dangerTint
                                                     border.color: Theme.dangerBright
                                                     radius: Compact.radius
                                                 }
                                                 contentItem: Text {
+                                                    id: startDateFieldTipText
                                                     text: startDateFieldTip.text
+                                                    width: startDateFieldTip.availableWidth
                                                     color: Theme.textPrimary
                                                     font.bold: true
                                                     font.pixelSize: 11
-                                                    wrapMode: Text.Wrap
+                                                    wrapMode: Text.WordWrap
                                                 }
                                             }
                                         }
@@ -1210,17 +1222,27 @@ Dialog {
                                                 text: startTimeField.customErrorText !== "" ? startTimeField.customErrorText : qsTr("LNG_00030")
                                                 delay: 0
                                                 timeout: 5000
+                                                implicitWidth: Math.min(260, Math.ceil(startTimeFieldTipMetrics.advanceWidth)) + leftPadding + rightPadding
+                                                implicitHeight: startTimeFieldTipText.contentHeight + topPadding + bottomPadding
+                                                TextMetrics {
+                                                    id: startTimeFieldTipMetrics
+                                                    font.bold: true
+                                                    font.pixelSize: 11
+                                                    text: startTimeFieldTip.text
+                                                }
                                                 background: Rectangle {
                                                     color: Theme.dangerTint
                                                     border.color: Theme.dangerBright
                                                     radius: Compact.radius
                                                 }
                                                 contentItem: Text {
+                                                    id: startTimeFieldTipText
                                                     text: startTimeFieldTip.text
+                                                    width: startTimeFieldTip.availableWidth
                                                     color: Theme.textPrimary
                                                     font.bold: true
                                                     font.pixelSize: 11
-                                                    wrapMode: Text.Wrap
+                                                    wrapMode: Text.WordWrap
                                                 }
                                             }
                                         }
@@ -1347,17 +1369,27 @@ Dialog {
                                                 text: endDateField.customErrorText !== "" ? endDateField.customErrorText : qsTr("LNG_00031")
                                                 delay: 0
                                                 timeout: 5000
+                                                implicitWidth: Math.min(260, Math.ceil(endDateFieldTipMetrics.advanceWidth)) + leftPadding + rightPadding
+                                                implicitHeight: endDateFieldTipText.contentHeight + topPadding + bottomPadding
+                                                TextMetrics {
+                                                    id: endDateFieldTipMetrics
+                                                    font.bold: true
+                                                    font.pixelSize: 11
+                                                    text: endDateFieldTip.text
+                                                }
                                                 background: Rectangle {
                                                     color: Theme.dangerTint
                                                     border.color: Theme.dangerBright
                                                     radius: Compact.radius
                                                 }
                                                 contentItem: Text {
+                                                    id: endDateFieldTipText
                                                     text: endDateFieldTip.text
+                                                    width: endDateFieldTip.availableWidth
                                                     color: Theme.textPrimary
                                                     font.bold: true
                                                     font.pixelSize: 11
-                                                    wrapMode: Text.Wrap
+                                                    wrapMode: Text.WordWrap
                                                 }
                                             }
                                         }
@@ -1430,17 +1462,27 @@ Dialog {
                                                 text: endTimeField.customErrorText !== "" ? endTimeField.customErrorText : qsTr("LNG_00030")
                                                 delay: 0
                                                 timeout: 5000
+                                                implicitWidth: Math.min(260, Math.ceil(endTimeFieldTipMetrics.advanceWidth)) + leftPadding + rightPadding
+                                                implicitHeight: endTimeFieldTipText.contentHeight + topPadding + bottomPadding
+                                                TextMetrics {
+                                                    id: endTimeFieldTipMetrics
+                                                    font.bold: true
+                                                    font.pixelSize: 11
+                                                    text: endTimeFieldTip.text
+                                                }
                                                 background: Rectangle {
                                                     color: Theme.dangerTint
                                                     border.color: Theme.dangerBright
                                                     radius: Compact.radius
                                                 }
                                                 contentItem: Text {
+                                                    id: endTimeFieldTipText
                                                     text: endTimeFieldTip.text
+                                                    width: endTimeFieldTip.availableWidth
                                                     color: Theme.textPrimary
                                                     font.bold: true
                                                     font.pixelSize: 11
-                                                    wrapMode: Text.Wrap
+                                                    wrapMode: Text.WordWrap
                                                 }
                                             }
                                         }
@@ -1767,7 +1809,12 @@ Dialog {
                                                 }
                                                 Text {
                                                     text: model.progress + "%"
-                                                    color: model.slotColor || Theme.accent
+                                                    color: {
+                                                        var c = model.slotColor ? model.slotColor : Theme.accent;
+                                                        if (Theme.isDark && !Theme.isLightColor(c)) return Theme.accent;
+                                                        if (!Theme.isDark && Theme.isLightColor(c)) return Theme.accent;
+                                                        return c;
+                                                    }
                                                     font.pixelSize: 11
                                                     font.bold: true
                                                 }
@@ -1943,29 +1990,42 @@ Dialog {
                     ? "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconOnDanger) + "' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><rect x='6' y='6' width='12' height='12' rx='1'></rect></svg>"
                     : "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.textOnPrimary) + "' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'></path><polyline points='7 10 12 15 17 10'></polyline><line x1='12' y1='15' x2='12' y2='3'></line></svg>"
                 enabled: downloadDialog.isAnyDownloading() || downloadDialog.isAnyEnabled()
-                contentItem: Row {
-                    anchors.centerIn: parent
-                    spacing: 4
-                    Image {
-                        source: primaryActionBtn.iconSource
-                        width: Theme.iconSizeMd
-                        height: Theme.iconSizeMd
-                        sourceSize: Qt.size(width, height)
-                        anchors.verticalCenter: parent.verticalCenter
-                    }
-                    Text {
-                        text: primaryActionBtn.text
-                        font.bold: true
-                        font.pixelSize: Theme.fontSizeMd
-                        color: downloadDialog.isAnyDownloading() ? Theme.textOnDanger : Theme.textOnPrimary
-                        verticalAlignment: Text.AlignVCenter
+                topPadding: 0
+                bottomPadding: 0
+                contentItem: Item {
+                    implicitWidth: primaryActionRow.implicitWidth
+                    implicitHeight: primaryActionRow.implicitHeight
+                    Row {
+                        id: primaryActionRow
+                        anchors.centerIn: parent
+                        spacing: 6
+                        Image {
+                            source: primaryActionBtn.iconSource
+                            width: Theme.iconSizeMd
+                            height: Theme.iconSizeMd
+                            sourceSize: Qt.size(width * 2, height * 2)
+                            smooth: true
+                            mipmap: true
+                            fillMode: Image.PreserveAspectFit
+                            anchors.verticalCenter: parent.verticalCenter
+                        }
+                        Text {
+                            text: primaryActionBtn.text
+                            font.bold: true
+                            font.pixelSize: Theme.fontSizeMd
+                            color: downloadDialog.isAnyDownloading() ? Theme.textOnDanger : Theme.textOnPrimary
+                            verticalAlignment: Text.AlignVCenter
+                            anchors.verticalCenter: parent.verticalCenter
+                        }
                     }
                 }
                 background: Rectangle {
                     color: downloadDialog.isAnyDownloading()
                         ? (primaryActionBtn.pressed ? Theme.dangerDeep : (primaryActionBtn.hovered ? Theme.dangerHover : Theme.dangerBase))
                         : (primaryActionBtn.pressed ? Theme.primaryPressed : (primaryActionBtn.hovered ? Theme.primaryHover : Theme.primary))
-                    radius: primaryActionBtn.cornerRadius >= 0 ? primaryActionBtn.cornerRadius : height / 2
+                    radius: primaryActionBtn.cornerRadius >= 0
+                        ? primaryActionBtn.cornerRadius
+                        : (Theme.buttonRadius >= 0 ? Theme.buttonRadius : height / 2)
                     border.color: downloadDialog.isAnyDownloading()
                         ? (primaryActionBtn.hovered ? Theme.dangerHover : Theme.dangerBorder)
                         : (primaryActionBtn.hovered ? Theme.primaryHighlight : Theme.primary)

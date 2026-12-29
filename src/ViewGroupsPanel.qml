@@ -663,9 +663,9 @@ ColumnLayout {
 
                 Text {
                     text: qsTr("LNG_00982")
-                    color: Theme.accent
-                    font.bold: true
-                    font.pixelSize: 13
+                    color: Theme.settingsSectionTitleColor
+                    font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
+                    font.pixelSize: Theme.settingsSectionTitleSize
                     Layout.fillWidth: true
                 }
 
@@ -698,7 +698,7 @@ ColumnLayout {
                 id: previewBarContainer
                 Layout.fillWidth: true
                 implicitHeight: previewFlow.implicitHeight + 16
-                radius: 6
+                radius: Theme.settingsCardRadius
                 color: Theme.bgSidebar
                 border.color: Theme.borderSubtle
                 border.width: 1
@@ -939,7 +939,7 @@ ColumnLayout {
             Text {
                 text: qsTr("LNG_00601")
                 color: Theme.textMuted
-                font.pixelSize: 10
+                font.pixelSize: Theme.settingsHintFontSize
                 wrapMode: Text.WordWrap
                 Layout.fillWidth: true
             }
@@ -1048,7 +1048,7 @@ ColumnLayout {
                         Text {
                             text: String(rootPanel.visibleLayoutIndices.length)
                             color: Theme.textMuted
-                            font.pixelSize: 10
+                            font.pixelSize: Theme.settingsHintFontSize
                             font.bold: true
                         }
                     }
@@ -1122,7 +1122,7 @@ ColumnLayout {
                         Text {
                             text: String(rootPanel.hiddenLayoutIndices.length)
                             color: Theme.textMuted
-                            font.pixelSize: 10
+                            font.pixelSize: Theme.settingsHintFontSize
                             font.bold: true
                         }
                     }
@@ -1252,7 +1252,7 @@ ColumnLayout {
                     Text {
                         text: qsTr("LNG_00987")
                         color: Theme.textMuted
-                        font.pixelSize: 10
+                        font.pixelSize: Theme.settingsHintFontSize
                         font.bold: true
                     }
 
@@ -1327,7 +1327,7 @@ ColumnLayout {
                     Text {
                         text: qsTr("LNG_00988")
                         color: Theme.textMuted
-                        font.pixelSize: 10
+                        font.pixelSize: Theme.settingsHintFontSize
                         font.bold: true
                     }
 

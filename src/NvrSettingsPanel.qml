@@ -26,10 +26,15 @@ ColumnLayout {
     property int layoutRevision: 0
     property bool revealStreamKey: false
 
-    readonly property bool isDraggingRecorder: recorderDragState.sourceIdx !== -1
+    property bool isDraggingRecorder: false
+    property bool formOpen: false
+    readonly property bool formVisible: formOpen || editingIndex !== -1 || recorders.length === 0
+    readonly property bool sideBySide: width >= 820
+    signal scrollToTopRequested()
 
     function resetFormFields() {
         rootPanel.editingIndex = -1;
+        rootPanel.formOpen = false;
         nameField.text = "";
         ipField.text = "";
         portField.text = "8000";
@@ -511,1653 +516,758 @@ ColumnLayout {
         return (active < total) ? (active + "/" + total) : String(total);
     }
 
-    Text {
-        text: qsTr("LNG_00098")
-        color: Theme.textPrimary
-        font {
-            pixelSize: 13
-            bold: true
+    function statusOf(rec) {
+        if (!rec || typeof NvrStatusManager === "undefined" || !NvrStatusManager) return null;
+        var list = NvrStatusManager.checkedRecorders || [];
+        for (var i = 0; i < list.length; ++i) {
+            if (list[i] && list[i].ip === rec.ip) return list[i];
         }
-        Layout.fillWidth: true
+        return null;
     }
 
-    Frame {
+    function startAdding() {
+        resetFormFields();
+        formOpen = true;
+        scrollToTopRequested();
+        nameField.forceActiveFocus();
+    }
+
+    function startEditing(index) {
+        var rec = recorders[index];
+        if (!rec) return;
+        nameField.text = rec.name || "";
+        ipField.text = rec.ip || "";
+        portField.text = rec.sdkPort || rec.port || "8000";
+        httpPortField.text = rec.httpPort || (rec.port == 8000 ? "80" : rec.port) || "80";
+        rtspPortField.text = rec.rtspPort || "554";
+        userField.text = rec.username || "admin";
+        passField.text = rec.password || "";
+        streamKeyField.text = rec.streamKey || "";
+        revealStreamKey = false;
+        rtspTransportField.currentIndex = rec.rtspTransport === "tcp" ? 1 : (rec.rtspTransport === "udp" ? 2 : 0);
+        remoteRecorderCheckBox.checked = !!rec.remoteRecorder;
+        hasPortTestResult = false;
+        statusMessage = "";
+        editingIndex = index;
+        formOpen = true;
+        scrollToTopRequested();
+        nameField.forceActiveFocus();
+    }
+
+    function cancelForm() {
+        resetFormFields();
+    }
+
+    function testPorts() {
+        var ip = ipField.text.trim();
+        if (ip === "") {
+            statusColor = Theme.dangerBright;
+            statusMessage = qsTr("LNG_00573");
+            return;
+        }
+        testedSdkPort = parseInt(portField.text, 10) || 8000;
+        testedHttpPort = parseInt(httpPortField.text, 10) || 80;
+        testedRtspPort = parseInt(rtspPortField.text, 10) || 554;
+        statusMessage = "";
+        isTestingPorts = true;
+        HikvisionManager.testPortsAsync(ip, testedSdkPort, testedHttpPort, testedRtspPort);
+    }
+
+    function connectRecorder() {
+        if (ipField.text.trim() === "" || passField.text === "") {
+            statusColor = Theme.dangerBright;
+            statusMessage = qsTr("LNG_00089");
+            return;
+        }
+        statusColor = Theme.textPrimary;
+        statusMessage = qsTr("LNG_00088");
+        isDiscovering = true;
+        HikvisionManager.discoverCamerasAsync(
+            ipField.text.trim(),
+            parseInt(portField.text, 10) || 8000,
+            parseInt(httpPortField.text, 10) || 80,
+            userField.text.trim(),
+            passField.text,
+            remoteRecorderCheckBox.checked
+        );
+    }
+
+    // Top Header: title + "+ Add recorder" button when form is closed
+    RowLayout {
         Layout.fillWidth: true
-        background: Rectangle {
-            color: Theme.bgSurface
-            radius: 8
-            border.color: Theme.border
-            border.width: 1
+        spacing: 12
+
+        Text {
+            text: qsTr("LNG_00291")
+            color: Theme.settingsPageTitleColor
+            font.pixelSize: Theme.settingsPageTitleSize
+            font.bold: true
+            elide: Text.ElideRight
+            Layout.fillWidth: true
         }
 
+        Button {
+            id: addRecorderHeaderBtn
+            visible: !rootPanel.formVisible
+            text: qsTr("LNG_01133")
+            padding: 0
+            leftPadding: 14
+            rightPadding: 14
+            implicitHeight: Math.max(32, Theme.controlHeight)
+            implicitWidth: addHeaderRow.implicitWidth + leftPadding + rightPadding
+            hoverEnabled: true
+
+            contentItem: Item {
+                Row {
+                    id: addHeaderRow
+                    anchors.centerIn: parent
+                    spacing: 6
+                    Image {
+                        width: 15
+                        height: 15
+                        sourceSize: Qt.size(30, 30)
+                        smooth: true
+                        mipmap: true
+                        anchors.verticalCenter: parent.verticalCenter
+                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.textOnAccent) + "' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><line x1='12' y1='5' x2='12' y2='19'/><line x1='5' y1='12' x2='19' y2='12'/></svg>"
+                    }
+                    Text {
+                        text: addRecorderHeaderBtn.text
+                        color: Theme.textOnAccent
+                        font.pixelSize: Theme.settingsBodyFontSize
+                        font.weight: Font.DemiBold
+                        anchors.verticalCenter: parent.verticalCenter
+                    }
+                }
+            }
+            background: Rectangle {
+                radius: Theme.radiusMd
+                color: addRecorderHeaderBtn.pressed ? Theme.accentPressed : (addRecorderHeaderBtn.hovered ? Theme.accentHover : Theme.accent)
+            }
+            onClicked: rootPanel.startAdding()
+        }
+    }
+
+    // Responsive 2-column / 1-column layout:
+    // - Wide (>= 820px): cards left (col 0, row 0), add/edit form right (col 1, row 0)
+    // - Narrow (< 820px): add/edit form ALWAYS ON TOP (col 0, row 0), cards below (col 0, row 1)
+    GridLayout {
+        columns: (rootPanel.sideBySide && rootPanel.formVisible && rootPanel.recorders.length > 0) ? 2 : 1
+        columnSpacing: 24
+        rowSpacing: 20
+        Layout.fillWidth: true
+
+        // Recorder Cards List
         ColumnLayout {
-            width: parent.width
-            spacing: 8
-            enabled: !rootPanel.isDiscovering && !rootPanel.isTestingPorts
+            id: recordersListCol
+            visible: rootPanel.recorders.length > 0
+            spacing: 0
+            Layout.row: (rootPanel.formVisible && !rootPanel.sideBySide) ? 1 : 0
+            Layout.column: 0
+            Layout.fillWidth: true
+            Layout.preferredWidth: 1
+            Layout.alignment: Qt.AlignTop
+
+            Repeater {
+                model: rootPanel.recorders
+                delegate: RecorderCard {
+                    Layout.fillWidth: true
+                    recorder: modelData
+                    position: index
+                    count: rootPanel.recorders.length
+                    signedIn: !!rootPanel.activeSessionIps[modelData.ip]
+                    status: rootPanel.statusOf(modelData)
+                    thumbnailProgress: rootPanel.thumbnailProgressMap[modelData.ip] || null
+                    canCreateView: {
+                        var _rev = rootPanel.layoutRevision;
+                        return !rootPanel.getRecorderLayoutState(modelData.ip).exists && rootPanel.countActiveCameras(modelData.cameras) > 0;
+                    }
+                    onOpenView: {
+                        if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.showRecorderView) {
+                            if (!rootWindow.showRecorderView(modelData.ip)) {
+                                rootPanel.openCamerasWindow(modelData);
+                            }
+                        } else {
+                            rootPanel.openCamerasWindow(modelData);
+                        }
+                    }
+                    onOpenCameraList: rootPanel.openCamerasWindow(modelData)
+                    onOpenWebPage: {
+                        var httpPort = modelData.httpPort || (modelData.port == 8000 ? 80 : modelData.port) || 80;
+                        Qt.openUrlExternally("http://" + modelData.ip + (httpPort == 80 ? "" : ":" + httpPort));
+                    }
+                    onEdit: rootPanel.startEditing(index)
+                    onCreateView: {
+                        if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.restoreRecorderLayout) {
+                            rootWindow.restoreRecorderLayout(modelData.ip);
+                        }
+                        rootPanel.layoutRevision++;
+                    }
+                    onTogglePtz: rootPanel.toggleRecorderPtz(index)
+                    onMove: function(offset) {
+                        rootPanel.moveRecorderOrder(index, index + offset);
+                    }
+                    onRemoveRequested: {
+                        deleteConfirmDialog1.targetIndex = index;
+                        deleteConfirmDialog1.targetIp = modelData.ip;
+                        deleteConfirmDialog1.open();
+                    }
+                }
+            }
+        }
+
+        // Add / Edit Recorder Form Card (ALWAYS row 0 — top of page when narrow, top-right when wide!)
+        Rectangle {
+            id: formCard
+            visible: rootPanel.formVisible
+            color: Theme.bgPanel
+            border.color: Theme.border
+            border.width: 1
+            radius: Theme.settingsCardRadius
+            implicitHeight: formCol.implicitHeight + 40
+            Layout.row: 0
+            Layout.column: (rootPanel.sideBySide && rootPanel.recorders.length > 0) ? 1 : 0
+            Layout.preferredWidth: rootPanel.sideBySide ? 400 : -1
+            Layout.maximumWidth: rootPanel.sideBySide ? 420 : 16777215
+            Layout.fillWidth: true
+            Layout.alignment: Qt.AlignTop
 
             ColumnLayout {
-                spacing: 2
-                Layout.fillWidth: true
-
-                Text {
-                    text: qsTr("LNG_00097")
-                    color: Theme.textMuted
-                    font.pixelSize: 10
-                }
-
-                TextField {
-                    id: nameField
-                    placeholderText: qsTr("LNG_00097")
-                    selectByMouse: true
-                    Layout.fillWidth: true
-                    color: Theme.textPrimary
-                    background: Rectangle {
-                        color: Theme.bgWindow
-                        radius: 4
-                        border.color: nameField.activeFocus ? Theme.primary : Theme.border
-                    }
-                    onTextChanged: rootPanel.statusMessage = ""
-                }
-            }
-
-            ColumnLayout {
-                spacing: 2
-                Layout.fillWidth: true
-
-                Text {
-                    text: qsTr("LNG_00096")
-                    color: Theme.textMuted
-                    font.pixelSize: 10
-                }
-
-                TextField {
-                    id: ipField
-                    placeholderText: "192.168.1.100"
-                    selectByMouse: true
-                    Layout.fillWidth: true
-                    color: Theme.textPrimary
-                    background: Rectangle {
-                        color: Theme.bgWindow
-                        radius: 4
-                        border.color: ipField.activeFocus ? Theme.primary : Theme.border
-                    }
-                    onTextChanged: {
-                        rootPanel.statusMessage = "";
-                        rootPanel.hasPortTestResult = false;
-                    }
-                }
-            }
-
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: 6
-
-                ColumnLayout {
-                    spacing: 2
-                    Layout.fillWidth: true
-
-                    Text {
-                        text: qsTr("LNG_00532")
-                        color: Theme.textMuted
-                        font.pixelSize: 10
-                    }
-
-                    TextField {
-                        id: portField
-                        placeholderText: "8000"
-                        text: "8000"
-                        selectByMouse: true
-                        Layout.fillWidth: true
-                        color: Theme.textPrimary
-                        background: Rectangle {
-                            color: Theme.bgWindow
-                            radius: 4
-                            border.color: portField.activeFocus ? Theme.primary : Theme.border
-                        }
-                        onTextChanged: {
-                            rootPanel.statusMessage = "";
-                            rootPanel.hasPortTestResult = false;
-                        }
-                        ToolTip.delay: Compact.toolTipDelay
-                        ToolTip.timeout: Compact.toolTipTimeout
-                        ToolTip.visible: portField.hovered
-                        ToolTip.text: "SDK / Server Port (default 8000)"
-                    }
-                }
-
-                ColumnLayout {
-                    spacing: 2
-                    Layout.fillWidth: true
-
-                    Text {
-                        text: qsTr("LNG_00533")
-                        color: Theme.textMuted
-                        font.pixelSize: 10
-                    }
-
-                    TextField {
-                        id: httpPortField
-                        placeholderText: "80"
-                        text: "80"
-                        selectByMouse: true
-                        Layout.fillWidth: true
-                        color: Theme.textPrimary
-                        background: Rectangle {
-                            color: Theme.bgWindow
-                            radius: 4
-                            border.color: httpPortField.activeFocus ? Theme.primary : Theme.border
-                        }
-                        onTextChanged: {
-                            rootPanel.statusMessage = "";
-                            rootPanel.hasPortTestResult = false;
-                        }
-                        ToolTip.delay: Compact.toolTipDelay
-                        ToolTip.timeout: Compact.toolTipTimeout
-                        ToolTip.visible: httpPortField.hovered
-                        ToolTip.text: "HTTP / ISAPI Port (default 80)"
-                    }
-                }
-
-                ColumnLayout {
-                    spacing: 2
-                    Layout.fillWidth: true
-
-                    Text {
-                        text: qsTr("LNG_00534")
-                        color: Theme.textMuted
-                        font.pixelSize: 10
-                    }
-
-                    TextField {
-                        id: rtspPortField
-                        placeholderText: "554"
-                        text: "554"
-                        selectByMouse: true
-                        Layout.fillWidth: true
-                        color: Theme.textPrimary
-                        background: Rectangle {
-                            color: Theme.bgWindow
-                            radius: 4
-                            border.color: rtspPortField.activeFocus ? Theme.primary : Theme.border
-                        }
-                        onTextChanged: {
-                            rootPanel.statusMessage = "";
-                            rootPanel.hasPortTestResult = false;
-                        }
-                        ToolTip.delay: Compact.toolTipDelay
-                        ToolTip.timeout: Compact.toolTipTimeout
-                        ToolTip.visible: rtspPortField.hovered
-                        ToolTip.text: "RTSP Port (default 554)"
-                    }
-                }
-            }
-
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: 8
-
-                ColumnLayout {
-                    spacing: 2
-                    Layout.fillWidth: true
-
-                    Text {
-                        text: qsTr("LNG_00094")
-                        color: Theme.textMuted
-                        font.pixelSize: 10
-                    }
-
-                    TextField {
-                        id: userField
-                        placeholderText: "admin"
-                        text: "admin"
-                        selectByMouse: true
-                        Layout.fillWidth: true
-                        color: Theme.textPrimary
-                        background: Rectangle {
-                            color: Theme.bgWindow
-                            radius: 4
-                            border.color: userField.activeFocus ? Theme.primary : Theme.border
-                        }
-                        onTextChanged: rootPanel.statusMessage = ""
-                    }
-                }
-
-                ColumnLayout {
-                    spacing: 2
-                    Layout.fillWidth: true
-
-                    Text {
-                        text: qsTr("LNG_00093")
-                        color: Theme.textMuted
-                        font.pixelSize: 10
-                    }
-
-                    TextField {
-                        id: passField
-                        placeholderText: "••••••••"
-                        echoMode: TextInput.Password
-                        selectByMouse: true
-                        Layout.fillWidth: true
-                        color: Theme.textPrimary
-                        background: Rectangle {
-                            color: Theme.bgWindow
-                            radius: 4
-                            border.color: passField.activeFocus ? Theme.primary : Theme.border
-                        }
-                        onTextChanged: rootPanel.statusMessage = ""
-                    }
-                }
-            }
-
-            ColumnLayout {
-                spacing: 2
-                Layout.fillWidth: true
+                id: formCol
+                anchors.fill: parent
+                anchors.margins: 20
+                spacing: 12
+                enabled: !rootPanel.isDiscovering && !rootPanel.isTestingPorts
 
                 RowLayout {
                     Layout.fillWidth: true
-                    spacing: 6
+                    spacing: 8
 
                     Text {
-                        text: qsTr("LNG_00795")
-                        color: Theme.textMuted
-                        font.pixelSize: 10
-                    }
-
-                    Rectangle {
-                        id: streamKeyBetaBadge
-                        implicitWidth: streamKeyBetaRow.implicitWidth + 10
-                        height: 16
-                        radius: 4
-                        color: streamKeyBetaHover.containsMouse ? Theme.primaryTint : Theme.primaryTint
-                        border.color: Theme.primaryHighlight
-                        border.width: 1
-
-                        Row {
-                            id: streamKeyBetaRow
-                            anchors.centerIn: parent
-                            spacing: 4
-
-                            Image {
-                                width: 10
-                                height: 10
-                                anchors.verticalCenter: parent.verticalCenter
-                                fillMode: Image.PreserveAspectFit
-                                sourceSize: Qt.size(20, 20)
-                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.primaryHighlight) + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'/><line x1='12' y1='9' x2='12' y2='13'/><line x1='12' y1='17' x2='12.01' y2='17'/></svg>"
-                            }
-
-                            Text {
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: "BETA"
-                                color: Theme.primaryHighlight
-                                font.pixelSize: 9
-                                font.bold: true
-                            }
-                        }
-
-                        MouseArea {
-                            id: streamKeyBetaHover
-                            anchors.fill: parent
-                            hoverEnabled: true
-                        }
-
-                        ToolTip.delay: Compact.toolTipDelay
-                        ToolTip.timeout: Compact.toolTipTimeout
-                        ToolTip.visible: streamKeyBetaHover.containsMouse
-                        ToolTip.text: qsTr("LNG_00826")
-                    }
-
-                    Item { Layout.fillWidth: true }
-                }
-
-                RowLayout {
-                    Layout.fillWidth: true
-                    spacing: 6
-
-                    TextField {
-                        id: streamKeyField
-                        placeholderText: qsTr("LNG_00796")
-                        // Case-sensitive verification code (6-12 chars on current firmware); sent to the SDK as typed.
-                        echoMode: rootPanel.revealStreamKey ? TextInput.Normal : TextInput.Password
-                        selectByMouse: true
+                        text: rootPanel.editingIndex === -1 ? qsTr("LNG_01133") : qsTr("LNG_01134")
+                        color: Theme.settingsSectionTitleColor
+                        font.pixelSize: Theme.settingsSectionTitleSize
+                        font.weight: Font.DemiBold
+                        wrapMode: Text.WordWrap
                         Layout.fillWidth: true
-                        color: Theme.textPrimary
-                        background: Rectangle {
-                            color: Theme.bgWindow
-                            radius: 4
-                            border.color: streamKeyField.activeFocus ? Theme.primary : Theme.border
-                        }
-                        onTextChanged: rootPanel.statusMessage = ""
-
-                        ToolTip.delay: Compact.toolTipDelay
-                        ToolTip.timeout: Compact.toolTipTimeout
-                        ToolTip.visible: streamKeyField.hovered
-                        ToolTip.text: qsTr("LNG_00797")
                     }
 
                     Button {
-                        id: streamKeyRevealBtn
-                        implicitWidth: 30
-                        implicitHeight: 30
+                        id: closeFormBtn
+                        visible: rootPanel.recorders.length > 0
                         padding: 0
-                        horizontalPadding: 0
-                        verticalPadding: 0
-                        focusPolicy: Qt.NoFocus
+                        implicitWidth: 28
+                        implicitHeight: 28
+                        hoverEnabled: true
 
-                        contentItem: Item {
-                            Image {
-                                anchors.centerIn: parent
-                                width: 16
-                                height: 16
-                                fillMode: Image.PreserveAspectFit
-                                sourceSize: Qt.size(32, 32)
-                                source: {
-                                    var col = rootPanel.revealStreamKey
-                                        ? (streamKeyRevealBtn.hovered ? Theme.svg(Theme.accentHover) : Theme.svg(Theme.iconAccent))
-                                        : (streamKeyRevealBtn.hovered ? Theme.svg(Theme.primaryHighlight) : Theme.svg(Theme.iconMuted));
-                                    if (rootPanel.revealStreamKey) {
-                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + col + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24'/><line x1='1' y1='1' x2='23' y2='23'/></svg>";
-                                    }
-                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + col + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/><circle cx='12' cy='12' r='3'/></svg>";
-                                }
-                            }
+                        contentItem: Text {
+                            text: "✕"
+                            color: closeFormBtn.hovered ? Theme.textPrimary : Theme.textMuted
+                            font.pixelSize: 13
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
                         }
-
                         background: Rectangle {
-                            color: streamKeyRevealBtn.pressed
-                                ? Theme.bgPressed
-                                : (rootPanel.revealStreamKey
-                                    ? (streamKeyRevealBtn.hovered ? Theme.bgHover : Theme.bgSelected)
-                                    : (streamKeyRevealBtn.hovered ? Theme.bgHover : Theme.bgSurfaceAlt))
-                            radius: 6
-                            border.color: rootPanel.revealStreamKey
-                                ? Theme.accent
-                                : (streamKeyRevealBtn.hovered ? Theme.primary : Theme.border)
-                            border.width: 1
+                            radius: Theme.radiusSm
+                            color: closeFormBtn.hovered ? Theme.bgHover : "transparent"
                         }
-
-                        onClicked: rootPanel.revealStreamKey = !rootPanel.revealStreamKey
-
-                        ToolTip.delay: Compact.toolTipDelay
-                        ToolTip.timeout: Compact.toolTipTimeout
-                        ToolTip.visible: streamKeyRevealBtn.hovered
-                        ToolTip.text: qsTr("LNG_00800")
+                        onClicked: rootPanel.cancelForm()
                     }
                 }
 
-                Rectangle {
+                // Friendly Name
+                ColumnLayout {
+                    spacing: 4
                     Layout.fillWidth: true
-                    Layout.topMargin: 4
-                    implicitHeight: streamKeyWarnRow.implicitHeight + 12
-                    radius: 6
-                    color: streamKeyField.text.length > 0 ? Theme.warnTint : Theme.bgSurfaceAlt
-                    border.color: streamKeyField.text.length > 0 ? Theme.primary : Theme.warnBorder
-                    border.width: 1
+                    Text {
+                        text: qsTr("LNG_00097")
+                        color: Theme.textPrimary
+                        font.pixelSize: Theme.settingsBodyFontSize
+                    }
+                    TextField {
+                        id: nameField
+                        placeholderText: qsTr("LNG_00097")
+                        selectByMouse: true
+                        implicitHeight: Math.max(34, Theme.inputHeight)
+                        font.pixelSize: Theme.settingsBodyFontSize
+                        Layout.fillWidth: true
+                        onTextChanged: rootPanel.statusMessage = ""
+                    }
+                }
+
+                // IP / Host
+                ColumnLayout {
+                    spacing: 4
+                    Layout.fillWidth: true
+                    Text {
+                        text: qsTr("LNG_00096")
+                        color: Theme.textPrimary
+                        font.pixelSize: Theme.settingsBodyFontSize
+                    }
+                    TextField {
+                        id: ipField
+                        placeholderText: "192.168.1.100"
+                        selectByMouse: true
+                        implicitHeight: Math.max(34, Theme.inputHeight)
+                        font.pixelSize: Theme.settingsBodyFontSize
+                        Layout.fillWidth: true
+                        onTextChanged: {
+                            rootPanel.statusMessage = "";
+                            rootPanel.hasPortTestResult = false;
+                        }
+                    }
+                }
+
+                // Username & Password side-by-side
+                RowLayout {
+                    spacing: 10
+                    Layout.fillWidth: true
+
+                    ColumnLayout {
+                        spacing: 4
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 1
+                        Text {
+                            text: qsTr("LNG_00094")
+                            color: Theme.textPrimary
+                            font.pixelSize: Theme.settingsBodyFontSize
+                        }
+                        TextField {
+                            id: userField
+                            text: "admin"
+                            selectByMouse: true
+                            implicitHeight: Math.max(34, Theme.inputHeight)
+                            font.pixelSize: Theme.settingsBodyFontSize
+                            Layout.fillWidth: true
+                            onTextChanged: rootPanel.statusMessage = ""
+                        }
+                    }
+
+                    ColumnLayout {
+                        spacing: 4
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 1
+                        Text {
+                            text: qsTr("LNG_00093")
+                            color: Theme.textPrimary
+                            font.pixelSize: Theme.settingsBodyFontSize
+                        }
+                        TextField {
+                            id: passField
+                            echoMode: TextInput.Password
+                            selectByMouse: true
+                            implicitHeight: Math.max(34, Theme.inputHeight)
+                            font.pixelSize: Theme.settingsBodyFontSize
+                            Layout.fillWidth: true
+                            onTextChanged: rootPanel.statusMessage = ""
+                        }
+                    }
+                }
+
+                // Stream Encryption Key + Show/Hide
+                RowLayout {
+                    spacing: 8
+                    Layout.fillWidth: true
+
+                    ColumnLayout {
+                        spacing: 4
+                        Layout.fillWidth: true
+                        Text {
+                            text: qsTr("LNG_00795")
+                            color: Theme.textPrimary
+                            font.pixelSize: Theme.settingsBodyFontSize
+                        }
+                        TextField {
+                            id: streamKeyField
+                            echoMode: rootPanel.revealStreamKey ? TextInput.Normal : TextInput.Password
+                            selectByMouse: true
+                            implicitHeight: Math.max(34, Theme.inputHeight)
+                            font.pixelSize: Theme.settingsBodyFontSize
+                            Layout.fillWidth: true
+                            onTextChanged: rootPanel.statusMessage = ""
+                        }
+                    }
+
+                    Button {
+                        id: revealKeyBtn
+                        text: rootPanel.revealStreamKey ? qsTr("LNG_01145") : qsTr("LNG_01144")
+                        padding: 0
+                        leftPadding: 12
+                        rightPadding: 12
+                        implicitHeight: Math.max(34, Theme.inputHeight)
+                        implicitWidth: revealKeyTxt.implicitWidth + leftPadding + rightPadding
+                        Layout.alignment: Qt.AlignBottom
+                        hoverEnabled: true
+
+                        contentItem: Text {
+                            id: revealKeyTxt
+                            text: revealKeyBtn.text
+                            color: Theme.textPrimary
+                            font.pixelSize: Theme.settingsBodyFontSize
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
+                        }
+                        background: Rectangle {
+                            radius: Theme.radiusMd
+                            color: revealKeyBtn.pressed ? Theme.bgPressed : (revealKeyBtn.hovered ? Theme.bgHover : Theme.bgSurface)
+                            border.color: revealKeyBtn.hovered ? Theme.borderHover : Theme.border
+                            border.width: 1
+                        }
+                        ToolTip.delay: Compact.toolTipDelay
+                        ToolTip.timeout: Compact.toolTipTimeout
+                        ToolTip.visible: revealKeyBtn.hovered
+                        ToolTip.text: qsTr("LNG_00800")
+                        onClicked: rootPanel.revealStreamKey = !rootPanel.revealStreamKey
+                    }
+                }
+
+                Text {
+                    text: streamKeyField.text === "" ? qsTr("LNG_01151") : qsTr("LNG_00807")
+                    color: Theme.textMuted
+                    font.pixelSize: Theme.settingsHintFontSize
+                    wrapMode: Text.WordWrap
+                    Layout.fillWidth: true
+                }
+
+                // Collapsible Advanced Settings
+                Button {
+                    id: advancedToggleBtn
+                    property bool open: false
+                    padding: 0
+                    leftPadding: 4
+                    rightPadding: 8
+                    implicitHeight: 30
+                    implicitWidth: advRow.implicitWidth + leftPadding + rightPadding
+                    hoverEnabled: true
+
+                    contentItem: Item {
+                        Row {
+                            id: advRow
+                            anchors.verticalCenter: parent.verticalCenter
+                            spacing: 6
+                            Image {
+                                width: 14
+                                height: 14
+                                sourceSize: Qt.size(28, 28)
+                                smooth: true
+                                mipmap: true
+                                anchors.verticalCenter: parent.verticalCenter
+                                source: {
+                                    var c = Theme.svg(advancedToggleBtn.hovered ? Theme.textPrimary : Theme.textMuted);
+                                    var poly = advancedToggleBtn.open ? "18 15 12 9 6 15" : "6 9 12 15 18 9";
+                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><polyline points='" + poly + "'/></svg>";
+                                }
+                            }
+                            Text {
+                                text: qsTr("LNG_01143")
+                                color: advancedToggleBtn.hovered ? Theme.textPrimary : Theme.textMuted
+                                font.pixelSize: Theme.settingsBodyFontSize
+                                font.weight: Font.DemiBold
+                                anchors.verticalCenter: parent.verticalCenter
+                            }
+                        }
+                    }
+                    background: Rectangle {
+                        radius: Theme.radiusSm
+                        color: advancedToggleBtn.hovered ? Theme.bgHoverSubtle : "transparent"
+                    }
+                    onClicked: open = !open
+                }
+
+                ColumnLayout {
+                    visible: advancedToggleBtn.open
+                    spacing: 12
+                    Layout.fillWidth: true
 
                     RowLayout {
-                        id: streamKeyWarnRow
-                        anchors.fill: parent
-                        anchors.margins: 6
                         spacing: 8
+                        Layout.fillWidth: true
 
-                        Image {
-                            width: 14
-                            height: 14
-                            Layout.preferredWidth: 14
-                            Layout.preferredHeight: 14
-                            Layout.alignment: Qt.AlignTop
-                            Layout.topMargin: 1
-                            fillMode: Image.PreserveAspectFit
-                            sourceSize: Qt.size(28, 28)
-                            source: {
-                                var col = streamKeyField.text.length > 0 ? Theme.svg(Theme.primaryHighlight) : Theme.svg(Theme.iconPrimary);
-                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + col + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'/><line x1='12' y1='9' x2='12' y2='13'/><line x1='12' y1='17' x2='12.01' y2='17'/></svg>";
+                        ColumnLayout {
+                            spacing: 4
+                            Layout.fillWidth: true
+                            Layout.preferredWidth: 1
+                            Text { text: "SDK"; color: Theme.textPrimary; font.pixelSize: Theme.settingsBodyFontSize }
+                            TextField {
+                                id: portField
+                                text: "8000"
+                                selectByMouse: true
+                                validator: IntValidator { bottom: 1; top: 65535 }
+                                implicitHeight: Math.max(32, Theme.inputHeight)
+                                font.pixelSize: Theme.settingsBodyFontSize
+                                Layout.fillWidth: true
+                                onTextChanged: rootPanel.hasPortTestResult = false
                             }
                         }
 
+                        ColumnLayout {
+                            spacing: 4
+                            Layout.fillWidth: true
+                            Layout.preferredWidth: 1
+                            Text { text: "HTTP"; color: Theme.textPrimary; font.pixelSize: Theme.settingsBodyFontSize }
+                            TextField {
+                                id: httpPortField
+                                text: "80"
+                                selectByMouse: true
+                                validator: IntValidator { bottom: 1; top: 65535 }
+                                implicitHeight: Math.max(32, Theme.inputHeight)
+                                font.pixelSize: Theme.settingsBodyFontSize
+                                Layout.fillWidth: true
+                                onTextChanged: rootPanel.hasPortTestResult = false
+                            }
+                        }
+
+                        ColumnLayout {
+                            spacing: 4
+                            Layout.fillWidth: true
+                            Layout.preferredWidth: 1
+                            Text { text: "RTSP"; color: Theme.textPrimary; font.pixelSize: Theme.settingsBodyFontSize }
+                            TextField {
+                                id: rtspPortField
+                                text: "554"
+                                selectByMouse: true
+                                validator: IntValidator { bottom: 1; top: 65535 }
+                                implicitHeight: Math.max(32, Theme.inputHeight)
+                                font.pixelSize: Theme.settingsBodyFontSize
+                                Layout.fillWidth: true
+                                onTextChanged: rootPanel.hasPortTestResult = false
+                            }
+                        }
+                    }
+
+                    ColumnLayout {
+                        spacing: 4
+                        Layout.fillWidth: true
+
                         Text {
-                            text: qsTr("LNG_00807")
-                            color: streamKeyField.text.length > 0 ? Theme.primaryTextSoft : Theme.textMuted
-                            font.pixelSize: 10
+                            text: "RTSP Transport"
+                            color: Theme.textPrimary
+                            font.pixelSize: Theme.settingsBodyFontSize
+                        }
+
+                        ComboBox {
+                            id: rtspTransportField
+                            Layout.fillWidth: true
+                            model: ["Auto (Global)", "TCP", "UDP"]
+
+                            background: Rectangle {
+                                implicitHeight: Math.max(32, Theme.inputHeight)
+                                color: Theme.bgInput
+                                border.color: rtspTransportField.activeFocus ? Theme.borderFocus : Theme.border
+                                border.width: 1
+                                radius: Theme.inputRadius
+                            }
+
+                            contentItem: Text {
+                                text: rtspTransportField.displayText
+                                color: Theme.textPrimary
+                                font.pixelSize: Theme.settingsBodyFontSize
+                                verticalAlignment: Text.AlignVCenter
+                                leftPadding: 12
+                                rightPadding: 28
+                            }
+
+                            indicator: Image {
+                                x: rtspTransportField.width - width - 10
+                                y: rtspTransportField.topPadding + (rtspTransportField.availableHeight - height) / 2
+                                width: 12
+                                height: 14
+                                sourceSize: Qt.size(24, 28)
+                                smooth: true
+                                mipmap: true
+                                source: {
+                                    var c = Theme.svg((rtspTransportField.hovered || rtspTransportField.popup.visible) ? Theme.iconAccent : Theme.iconDefault);
+                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='7 9 12 4 17 9'/><polyline points='7 15 12 20 17 15'/></svg>";
+                                }
+                            }
+
+                            delegate: ItemDelegate {
+                                width: rtspTransportField.width
+                                height: 34
+                                leftPadding: 12
+                                rightPadding: 12
+                                topPadding: 4
+                                bottomPadding: 4
+                                contentItem: Text {
+                                    text: modelData
+                                    color: hovered ? Theme.accent : Theme.textPrimary
+                                    font.pixelSize: Theme.settingsBodyFontSize
+                                    verticalAlignment: Text.AlignVCenter
+                                }
+                                background: Rectangle {
+                                    color: hovered ? Theme.bgHover : "transparent"
+                                    border.color: hovered ? Theme.accent : "transparent"
+                                    border.width: 1
+                                    radius: Theme.radiusSm
+                                }
+                            }
+                        }
+                    }
+
+                    CheckBox {
+                        id: remoteRecorderCheckBox
+                        text: qsTr("LNG_00569")
+                        font.pixelSize: Theme.settingsBodyFontSize
+                        Layout.fillWidth: true
+                        onCheckedChanged: {
+                            if (checked && rtspTransportField.currentIndex === 0) {
+                                rtspTransportField.currentIndex = 1;
+                            }
+                        }
+                        ToolTip.delay: Compact.toolTipDelay
+                        ToolTip.timeout: Compact.toolTipTimeout
+                        ToolTip.visible: hovered
+                        ToolTip.text: qsTr("LNG_00570")
+                    }
+
+                    Button {
+                        id: testPortsBtn
+                        text: rootPanel.isTestingPorts ? qsTr("LNG_00572") : qsTr("LNG_00571")
+                        Layout.fillWidth: true
+                        implicitHeight: Math.max(32, Theme.controlHeight)
+                        padding: 0
+                        hoverEnabled: true
+
+                        contentItem: Text {
+                            text: testPortsBtn.text
+                            color: Theme.textPrimary
+                            font.pixelSize: Theme.settingsBodyFontSize
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
+                        }
+                        background: Rectangle {
+                            radius: Theme.radiusMd
+                            color: testPortsBtn.pressed ? Theme.bgPressed : (testPortsBtn.hovered ? Theme.bgHover : Theme.bgSurface)
+                            border.color: testPortsBtn.hovered ? Theme.borderHover : Theme.border
+                            border.width: 1
+                        }
+                        onClicked: rootPanel.testPorts()
+                    }
+
+                    ColumnLayout {
+                        visible: rootPanel.hasPortTestResult
+                        spacing: 4
+                        Layout.fillWidth: true
+
+                        Text {
+                            text: "SDK (" + rootPanel.testedSdkPort + "): " + (rootPanel.testedSdkOpen ? qsTr("LNG_00574").arg(rootPanel.testedSdkMs) : qsTr("LNG_00575"))
+                            color: rootPanel.testedSdkOpen ? Theme.ok : Theme.danger
+                            font.pixelSize: Theme.settingsHintFontSize
+                            wrapMode: Text.WordWrap
+                            Layout.fillWidth: true
+                        }
+                        Text {
+                            text: "RTSP (" + rootPanel.testedRtspPort + "): " + (rootPanel.testedRtspOpen ? qsTr("LNG_00576").arg(rootPanel.testedRtspMs) : qsTr("LNG_00577"))
+                            color: rootPanel.testedRtspOpen ? Theme.ok : Theme.danger
+                            font.pixelSize: Theme.settingsHintFontSize
+                            wrapMode: Text.WordWrap
+                            Layout.fillWidth: true
+                        }
+                        Text {
+                            text: "HTTP (" + rootPanel.testedHttpPort + "): " + (rootPanel.testedHttpOpen ? qsTr("LNG_00578").arg(rootPanel.testedHttpMs) : qsTr("LNG_00579"))
+                            color: rootPanel.testedHttpOpen ? Theme.ok : (rootPanel.testedSdkOpen ? Theme.warn : Theme.danger)
+                            font.pixelSize: Theme.settingsHintFontSize
                             wrapMode: Text.WordWrap
                             Layout.fillWidth: true
                         }
                     }
                 }
-            }
 
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: 8
-
-                ColumnLayout {
-                    spacing: 2
+                // Live discovery / validation message
+                Text {
+                    text: rootPanel.statusMessage
+                    color: rootPanel.statusColor
+                    visible: text !== ""
+                    font.pixelSize: Theme.settingsBodyFontSize
+                    wrapMode: Text.WordWrap
                     Layout.fillWidth: true
+                }
 
-                    Text {
-                        text: "RTSP Transport"
-                        color: Theme.textMuted
-                        font.pixelSize: 10
-                    }
+                // Form action buttons
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: 8
 
-                    ComboBox {
-                        id: rtspTransportField
-                        Layout.fillWidth: true
-                        model: ["Auto (Global)", "TCP", "UDP"]
-                        
-                        background: Rectangle {
-                            implicitHeight: 32
-                            color: Theme.bgWindow
-                            border.color: rtspTransportField.activeFocus ? Theme.primary : Theme.border
-                            border.width: 1
-                            radius: 6
-                        }
+                    Button {
+                        id: connectBtn
+                        text: rootPanel.isDiscovering ? qsTr("LNG_00092") : (rootPanel.editingIndex === -1 ? qsTr("LNG_00091") : qsTr("LNG_00090"))
+                        padding: 0
+                        leftPadding: 14
+                        rightPadding: 14
+                        implicitHeight: Math.max(34, Theme.controlHeight)
+                        implicitWidth: connectBtnTxt.implicitWidth + leftPadding + rightPadding
+                        hoverEnabled: true
 
                         contentItem: Text {
-                            text: rtspTransportField.displayText
-                            color: Theme.textPrimary
-                            font.pixelSize: 11
-                            verticalAlignment: Text.AlignVCenter
-                            leftPadding: 10
-                            rightPadding: 28
-                        }
-
-                        indicator: Image {
-                            x: rtspTransportField.width - width - 10
-                            y: rtspTransportField.topPadding + (rtspTransportField.availableHeight - height) / 2
-                            width: 12
-                            height: 14
-                            sourceSize.width: 12
-                            sourceSize.height: 14
-                            source: {
-                                var c = (rtspTransportField.hovered || rtspTransportField.popup.visible) ? Theme.svg(Theme.iconPrimary) : Theme.svg(Theme.iconDefault);
-                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='7 9 12 4 17 9'/><polyline points='7 15 12 20 17 15'/></svg>";
-                            }
-                        }
-
-                        delegate: ItemDelegate {
-                            width: rtspTransportField.width
-                            height: 32
-                            contentItem: Text {
-                                text: modelData
-                                color: hovered ? Theme.primary : Theme.textPrimary
-                                font.pixelSize: 11
-                                verticalAlignment: Text.AlignVCenter
-                                leftPadding: 10
-                            }
-                            background: Rectangle {
-                                color: hovered ? Theme.bgHover : "transparent"
-                                border.color: hovered ? Theme.primary : "transparent"
-                                border.width: 1
-                                radius: 4
-                            }
-                        }
-
-                        popup: Popup {
-                            y: rtspTransportField.height + 2
-                            width: rtspTransportField.width
-                            implicitHeight: Math.min(320, rtspTransportField.popup.visible ? contentItem.implicitHeight : 0)
-                            padding: 4
-
-                            contentItem: ListView {
-                                clip: true
-                                implicitHeight: contentHeight
-                                model: rtspTransportField.popup.visible ? rtspTransportField.delegateModel : null
-                                currentIndex: rtspTransportField.highlightedIndex
-                            }
-
-                            background: Rectangle {
-                                color: Theme.bgWindow
-                                border.color: Theme.primary
-                                border.width: 1
-                                radius: 6
-                            }
-                        }
-                    }
-                }
-            }
-
-            CheckBox {
-                id: remoteRecorderCheckBox
-                text: qsTr("LNG_00569")
-                Layout.fillWidth: true
-                onCheckedChanged: {
-                    if (checked && rtspTransportField.currentIndex === 0) {
-                        rtspTransportField.currentIndex = 1;
-                    }
-                }
-                ToolTip.delay: Compact.toolTipDelay
-                ToolTip.timeout: Compact.toolTipTimeout
-                ToolTip.visible: remoteRecorderCheckBox.hovered
-                ToolTip.text: qsTr("LNG_00570")
-            }
-
-            Button {
-                id: testPortsBtn
-                text: rootPanel.isTestingPorts ? qsTr("LNG_00572") : qsTr("LNG_00571")
-                Layout.fillWidth: true
-
-                contentItem: RowLayout {
-                    spacing: 6
-                    Image {
-                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconAccent) + "' stroke-width='3' stroke-linecap='round'><path d='M12 2a10 10 0 1 0 10 10'></path></svg>"
-                        Layout.preferredWidth: 14
-                        Layout.preferredHeight: 14
-                        visible: rootPanel.isTestingPorts
-                        fillMode: Image.PreserveAspectFit
-
-                        RotationAnimation on rotation {
-                            from: 0
-                            to: 360
-                            duration: 1000
-                            loops: Animation.Infinite
-                            running: rootPanel.isTestingPorts
-                        }
-                    }
-                    Text {
-                        text: testPortsBtn.text
-                        font.bold: true
-                        font.pixelSize: 11
-                        color: testPortsBtn.hovered ? Theme.accent : Theme.textSecondary
-                        Layout.fillWidth: true
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                    }
-                }
-
-                background: Rectangle {
-                    implicitHeight: 30
-                    color: testPortsBtn.pressed ? Theme.bgPressed : (testPortsBtn.hovered ? Theme.bgHover : Theme.bgSurfaceAlt)
-                    border.color: testPortsBtn.hovered ? Theme.accent : Theme.border
-                    border.width: 1
-                    radius: 6
-                }
-
-                onClicked: {
-                    var ip = ipField.text.trim();
-                    if (ip === "") {
-                        rootPanel.statusColor = Theme.dangerBright;
-                        rootPanel.statusMessage = qsTr("LNG_00573");
-                        return;
-                    }
-                    var sdkP = parseInt(portField.text) || 8000;
-                    var httpP = parseInt(httpPortField.text) || 80;
-                    var rtspP = parseInt(rtspPortField.text) || 554;
-
-                    rootPanel.testedSdkPort = sdkP;
-                    rootPanel.testedHttpPort = httpP;
-                    rootPanel.testedRtspPort = rtspP;
-                    rootPanel.statusMessage = "";
-                    rootPanel.isTestingPorts = true;
-                    HikvisionManager.testPortsAsync(ip, sdkP, httpP, rtspP);
-                }
-            }
-
-            Rectangle {
-                id: portTestResultBox
-                visible: rootPanel.hasPortTestResult
-                Layout.fillWidth: true
-                implicitHeight: portTestResultCol.implicitHeight + 14
-                color: Theme.bgWindow
-                radius: 6
-                border.color: (!rootPanel.testedRtspOpen || !rootPanel.testedSdkOpen) ? Theme.dangerHover : Theme.border
-                border.width: 1
-
-                ColumnLayout {
-                    id: portTestResultCol
-                    anchors.fill: parent
-                    anchors.margins: 7
-                    spacing: 4
-
-                    RowLayout {
-                        Layout.fillWidth: true
-                        spacing: 6
-                        Rectangle {
-                            width: 8
-                            height: 8
-                            radius: 4
-                            color: rootPanel.testedSdkOpen ? Theme.okBright : Theme.dangerHover
-                        }
-                        Text {
-                            Layout.fillWidth: true
-                            wrapMode: Text.Wrap
-                            font.pixelSize: 10
-                            color: rootPanel.testedSdkOpen ? Theme.okHover : Theme.dangerHover
-                            text: "SDK (" + rootPanel.testedSdkPort + "): " + (rootPanel.testedSdkOpen ? qsTr("LNG_00574").arg(rootPanel.testedSdkMs) : qsTr("LNG_00575"))
-                        }
-                    }
-
-                    RowLayout {
-                        Layout.fillWidth: true
-                        spacing: 6
-                        Rectangle {
-                            width: 8
-                            height: 8
-                            radius: 4
-                            color: rootPanel.testedRtspOpen ? Theme.okBright : Theme.dangerHover
-                        }
-                        Text {
-                            Layout.fillWidth: true
-                            wrapMode: Text.Wrap
-                            font.pixelSize: 10
-                            font.bold: !rootPanel.testedRtspOpen
-                            color: rootPanel.testedRtspOpen ? Theme.okHover : Theme.danger
-                            text: "RTSP (" + rootPanel.testedRtspPort + "): " + (rootPanel.testedRtspOpen ? qsTr("LNG_00576").arg(rootPanel.testedRtspMs) : qsTr("LNG_00577"))
-                        }
-                    }
-
-                    RowLayout {
-                        Layout.fillWidth: true
-                        spacing: 6
-                        Rectangle {
-                            width: 8
-                            height: 8
-                            radius: 4
-                            color: rootPanel.testedHttpOpen ? Theme.okBright : (rootPanel.testedSdkOpen ? Theme.sliderHandleHover : Theme.dangerHover)
-                        }
-                        Text {
-                            Layout.fillWidth: true
-                            wrapMode: Text.Wrap
-                            font.pixelSize: 10
-                            color: rootPanel.testedHttpOpen ? Theme.okHover : (rootPanel.testedSdkOpen ? Theme.warn : Theme.dangerHover)
-                            text: "HTTP (" + rootPanel.testedHttpPort + "): " + (rootPanel.testedHttpOpen ? qsTr("LNG_00578").arg(rootPanel.testedHttpMs) : qsTr("LNG_00579"))
-                        }
-                    }
-                }
-            }
-
-            // Live status message feedback
-            Text {
-                text: rootPanel.statusMessage
-                color: rootPanel.statusColor
-                font.pixelSize: 10
-                font.bold: true
-                visible: text !== ""
-                Layout.fillWidth: true
-                horizontalAlignment: Text.AlignHCenter
-                wrapMode: Text.Wrap
-            }
-
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: 8
-
-                Button {
-                    id: addBtn
-                    text: rootPanel.isDiscovering ? qsTr("LNG_00092") : (rootPanel.editingIndex === -1 ? qsTr("LNG_00091") : qsTr("LNG_00090"))
-                    Layout.fillWidth: true
-                    highlighted: true
-
-                    contentItem: RowLayout {
-                        spacing: 8
-                        Image {
-                            source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.textOnPrimary) + "' stroke-width='3' stroke-linecap='round'><path d='M12 2a10 10 0 1 0 10 10'></path></svg>"
-                            Layout.preferredWidth: 16
-                            Layout.preferredHeight: 16
-                            visible: rootPanel.isDiscovering
-                            fillMode: Image.PreserveAspectFit
-
-                            RotationAnimation on rotation {
-                                from: 0
-                                to: 360
-                                duration: 1000
-                                loops: Animation.Infinite
-                                running: rootPanel.isDiscovering
-                            }
-                        }
-                        Text {
-                            text: addBtn.text
-                            font.bold: true
-                            color: Theme.textOnPrimary
-                            Layout.fillWidth: true
+                            id: connectBtnTxt
+                            text: connectBtn.text
+                            color: Theme.textOnAccent
+                            font.pixelSize: Theme.settingsBodyFontSize
+                            font.weight: Font.DemiBold
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
                         }
-                    }
-
-                    background: Rectangle {
-                        color: addBtn.pressed ? Theme.primaryPressed : (addBtn.hovered ? Theme.primaryHover : Theme.primary)
-                        radius: 6
-                    }
-
-                    onClicked: {
-                        if (ipField.text === "" || passField.text === "") {
-                            rootPanel.statusColor = Theme.dangerBright;
-                            rootPanel.statusMessage = qsTr("LNG_00089");
-                            return;
+                        background: Rectangle {
+                            radius: Theme.radiusMd
+                            color: connectBtn.pressed ? Theme.accentPressed : (connectBtn.hovered ? Theme.accentHover : Theme.accent)
                         }
-
-                        var ip = ipField.text.trim();
-                        var sdkP = parseInt(portField.text) || 8000;
-                        var httpP = parseInt(httpPortField.text) || 80;
-                        var user = userField.text.trim();
-                        var pass = passField.text;
-
-                        rootPanel.statusColor = Theme.accent; // Cyan glowing text for loading
-                        rootPanel.statusMessage = qsTr("LNG_00088");
-                        rootPanel.isDiscovering = true;
-
-                        // Log in and fetch camera channels from NVR asynchronously
-                        HikvisionManager.discoverCamerasAsync(ip, sdkP, httpP, user, pass, remoteRecorderCheckBox.checked);
-                    }
-                }
-
-                Button {
-                    id: saveChangesBtn
-                    text: qsTr("LNG_00632")
-                    visible: rootPanel.editingIndex !== -1
-                    implicitWidth: Math.max(96, saveChangesText.implicitWidth + 20)
-                    Layout.fillHeight: true
-
-                    contentItem: Text {
-                        id: saveChangesText
-                        text: saveChangesBtn.text
-                        font.bold: true
-                        color: Theme.textOnAccent
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
+                        onClicked: rootPanel.connectRecorder()
                     }
 
-                    background: Rectangle {
-                        color: saveChangesBtn.pressed ? Theme.accentPressed : (saveChangesBtn.hovered ? Theme.accentHover : Theme.accent)
-                        radius: 6
-                    }
+                    Button {
+                        id: saveOnlyBtn
+                        visible: rootPanel.editingIndex !== -1
+                        text: qsTr("LNG_00826")
+                        padding: 0
+                        leftPadding: 12
+                        rightPadding: 12
+                        implicitHeight: Math.max(34, Theme.controlHeight)
+                        implicitWidth: saveOnlyTxt.implicitWidth + leftPadding + rightPadding
+                        hoverEnabled: true
 
-                    onClicked: rootPanel.saveEditedRecorderWithoutDiscovery()
-                }
-
-                Button {
-                    id: cancelBtn
-                    text: qsTr("LNG_00059")
-                    visible: rootPanel.editingIndex !== -1
-                    implicitWidth: 80
-                    Layout.fillHeight: true
-
-                    contentItem: Text {
-                        text: cancelBtn.text
-                        font.bold: true
-                        color: Theme.textPrimary
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                    }
-
-                    background: Rectangle {
-                        color: cancelBtn.pressed ? Theme.bgPressed : (cancelBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                        radius: 6
-                        border.color: cancelBtn.hovered ? Theme.borderHover : Theme.border
-                        border.width: 1
-                    }
-
-                    onClicked: rootPanel.resetFormFields()
-                }
-            }
-        }
-    }
-
-    Text {
-        text: qsTr("LNG_00087")
-        color: Theme.textPrimary
-        font {
-            pixelSize: 13
-            bold: true
-        }
-        Layout.fillWidth: true
-        visible: rootPanel.recorders.length > 0
-    }
-
-    Item {
-        id: recordersDragWrapper
-        Layout.fillWidth: true
-        implicitHeight: Math.max(recordersListColumn.implicitHeight, recordersListColumn.childrenRect.height)
-        Layout.preferredHeight: implicitHeight
-        height: implicitHeight
-        visible: rootPanel.recorders.length > 0
-
-        QtObject {
-            id: recorderDragState
-            property int sourceIdx: -1
-            property int targetIdx: -1
-            property string previewName: ""
-            property string previewIp: ""
-            property string previewCamCountLabel: "0"
-            property real draggedHeight: 58
-            function reset() {
-                sourceIdx = -1;
-                targetIdx = -1;
-                previewName = "";
-                previewIp = "";
-                previewCamCountLabel = "0";
-                draggedHeight = 58;
-            }
-        }
-
-        Rectangle {
-            id: recorderDragProxy
-            visible: recorderDragState.sourceIdx !== -1
-            enabled: false
-            z: 9999
-            width: recordersDragWrapper.width
-            height: recorderDragState.draggedHeight
-            radius: 8
-            color: Theme.bgSurface
-            border.color: Theme.accent
-            border.width: 1.5
-            opacity: 0.94
-
-            RowLayout {
-                anchors.fill: parent
-                anchors.margins: 10
-                spacing: 12
-
-                Item {
-                    width: 20
-                    height: 28
-                    Image {
-                        anchors.centerIn: parent
-                        width: 14
-                        height: 14
-                        sourceSize.width: 14
-                        sourceSize.height: 14
-                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + Theme.svg(Theme.iconAccent) + "'>" +
-                               "<circle cx='9' cy='5' r='1.8'/><circle cx='15' cy='5' r='1.8'/>" +
-                               "<circle cx='9' cy='12' r='1.8'/><circle cx='15' cy='12' r='1.8'/>" +
-                               "<circle cx='9' cy='19' r='1.8'/><circle cx='15' cy='19' r='1.8'/>" +
-                               "</svg>"
-                    }
-                }
-
-                ColumnLayout {
-                    spacing: 5
-                    Layout.fillWidth: true
-
-                    RowLayout {
-                        spacing: 8
-                        Layout.fillWidth: true
-
-                        Text {
-                            text: recorderDragState.previewName
+                        contentItem: Text {
+                            id: saveOnlyTxt
+                            text: saveOnlyBtn.text
                             color: Theme.textPrimary
-                            font.bold: true
-                            font.pixelSize: 12
-                            elide: Text.ElideRight
-                            Layout.fillWidth: true
+                            font.pixelSize: Theme.settingsBodyFontSize
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
                         }
-
-                        Text {
-                            text: qsTr("LNG_00086").arg(recorderDragState.previewCamCountLabel)
-                            color: Theme.textMuted
-                            font.pixelSize: 10
-                        }
-                    }
-                }
-            }
-        }
-
-        ColumnLayout {
-            id: recordersListColumn
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.top: parent.top
-            spacing: 6
-
-            function updateRecorderDropTarget(pointerYInWrapper) {
-                var bestIdx = recorderDragState.sourceIdx;
-                var bestDist = 1e9;
-                for (var i = 0; i < recordersRepeater.count; ++i) {
-                    var ch = recordersRepeater.itemAt(i);
-                    if (!ch || !ch.visible) continue;
-                    var topY = ch.mapToItem(recordersDragWrapper, 0, 0).y - (ch.pushOffsetY || 0);
-                    var bottomY = topY + ch.height;
-                    if (pointerYInWrapper >= topY - 4 && pointerYInWrapper <= bottomY + 4) {
-                        bestIdx = i;
-                        break;
-                    }
-                    var dist = Math.abs(pointerYInWrapper - (topY + bottomY) * 0.5);
-                    if (dist < bestDist) {
-                        bestDist = dist;
-                        bestIdx = i;
-                    }
-                }
-                recorderDragState.targetIdx = bestIdx;
-            }
-
-            Repeater {
-                id: recordersRepeater
-                model: rootPanel.recorders
-                delegate: Rectangle {
-                    id: card
-                    property int recorderIndex: index
-                    property var recorderData: modelData
-                    readonly property bool isBeingDragged: recorderDragState.sourceIdx === recorderIndex
-                    readonly property bool isDropTarget: recorderDragState.targetIdx === recorderIndex && recorderDragState.sourceIdx !== recorderIndex && recorderDragState.sourceIdx !== -1
-                    readonly property bool dropAbove: isDropTarget && recorderDragState.sourceIdx > recorderIndex
-                    readonly property bool dropBelow: isDropTarget && recorderDragState.sourceIdx < recorderIndex
-                    readonly property real pushOffsetY: {
-                        if (recorderDragState.sourceIdx === -1 || recorderDragState.targetIdx === -1 || recorderDragState.sourceIdx === recorderDragState.targetIdx)
-                            return 0;
-                        if (recorderDragState.sourceIdx === recorderIndex)
-                            return 0;
-                        if (recorderDragState.sourceIdx < recorderIndex && recorderIndex <= recorderDragState.targetIdx)
-                            return -12;
-                        if (recorderDragState.targetIdx <= recorderIndex && recorderIndex < recorderDragState.sourceIdx)
-                            return 12;
-                        return 0;
-                    }
-
-                    Layout.fillWidth: true
-                    implicitHeight: Math.max(58, cardRow.implicitHeight + 16)
-                    Layout.preferredHeight: implicitHeight
-                    height: implicitHeight
-                    color: isBeingDragged ? Theme.bgSelected : (isDropTarget ? Theme.accentTint : Theme.bgSurface)
-                    radius: 8
-                    border.color: isBeingDragged ? Theme.accent : (isDropTarget ? Theme.accent : Theme.border)
-                    border.width: isBeingDragged ? 1.5 : 1
-                    opacity: isBeingDragged ? 0.35 : 1.0
-                    z: isBeingDragged ? 1 : 2
-
-                    transform: Translate {
-                        y: card.pushOffsetY
-                        Behavior on y {
-                            NumberAnimation { duration: 135; easing.type: Easing.OutCubic }
-                        }
-                    }
-
-                    Rectangle {
-                        anchors.left: parent.left
-                        anchors.right: parent.right
-                        anchors.top: card.dropAbove ? parent.top : undefined
-                        anchors.bottom: card.dropBelow ? parent.bottom : undefined
-                        height: 3
-                        radius: 1.5
-                        color: Theme.accent
-                        visible: card.isDropTarget
-                        z: 5
-                    }
-
-                    RowLayout {
-                        id: cardRow
-                        anchors.left: parent.left
-                        anchors.right: parent.right
-                        anchors.verticalCenter: parent.verticalCenter
-                        anchors.margins: 10
-                        spacing: 10
-
-                        // Drag grip handle (only interactive when more than 1 recorder)
-                        Item {
-                            id: grpGrip
-                            visible: rootPanel.recorders.length > 1
-                            width: visible ? 32 : 0
-                            height: 32
-                            implicitWidth: width
-                            implicitHeight: height
-                            Layout.preferredWidth: width
-                            Layout.preferredHeight: height
-                            Layout.alignment: Qt.AlignVCenter
-
-                            Image {
-                                anchors.centerIn: parent
-                                width: 14
-                                height: 14
-                                sourceSize.width: 14
-                                sourceSize.height: 14
-                                source: {
-                                    var c = (grpDragMouse.containsMouse || card.isBeingDragged) ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.textDisabled);
-                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + c + "'>" +
-                                           "<circle cx='9' cy='5' r='1.8'/><circle cx='15' cy='5' r='1.8'/>" +
-                                           "<circle cx='9' cy='12' r='1.8'/><circle cx='15' cy='12' r='1.8'/>" +
-                                           "<circle cx='9' cy='19' r='1.8'/><circle cx='15' cy='19' r='1.8'/>" +
-                                           "</svg>";
-                                }
-                            }
-
-                            MouseArea {
-                                id: grpDragMouse
-                                anchors.fill: parent
-                                hoverEnabled: true
-                                preventStealing: true
-                                cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
-
-                                onPressed: {
-                                    var pt = card.mapToItem(recordersDragWrapper, 0, 0);
-                                    recorderDragProxy.x = pt.x;
-                                    recorderDragProxy.y = pt.y;
-                                    recorderDragState.sourceIdx = card.recorderIndex;
-                                    recorderDragState.targetIdx = card.recorderIndex;
-                                    recorderDragState.previewName = card.recorderData ? ((card.recorderData.name ? card.recorderData.name + " (" + card.recorderData.ip + ")" : card.recorderData.ip)) : "";
-                                    recorderDragState.previewIp = card.recorderData ? card.recorderData.ip : "";
-                                    recorderDragState.previewCamCountLabel = rootPanel.formatCameraCountLabel(card.recorderData ? card.recorderData.cameras : null);
-                                    recorderDragState.draggedHeight = card.height;
-                                }
-
-                                onPositionChanged: {
-                                    if (!pressed || recorderDragState.sourceIdx === -1) return;
-                                    var p = grpDragMouse.mapToItem(recordersDragWrapper, mouse.x, mouse.y);
-                                    var totalH = Math.max(recordersDragWrapper.height, recordersListColumn.implicitHeight, recordersListColumn.childrenRect.height);
-                                    var maxY = Math.max(0, totalH - recorderDragProxy.height);
-                                    recorderDragProxy.y = Math.max(0, Math.min(maxY, p.y - recorderDragProxy.height * 0.5));
-                                    recordersListColumn.updateRecorderDropTarget(p.y);
-                                }
-
-                                onReleased: {
-                                    var fromI = recorderDragState.sourceIdx;
-                                    var toI = recorderDragState.targetIdx;
-                                    recorderDragState.reset();
-                                    if (fromI !== -1 && toI !== -1 && fromI !== toI) {
-                                        rootPanel.moveRecorderOrder(fromI, toI);
-                                    }
-                                }
-
-                                onCanceled: recorderDragState.reset()
-
-                                ToolTip.delay: Compact.toolTipDelay
-                                ToolTip.timeout: Compact.toolTipTimeout
-                                ToolTip.visible: grpDragMouse.containsMouse && recorderDragState.sourceIdx === -1
-                                ToolTip.text: qsTr("LNG_00631")
-                            }
-                        }
-
-                        ColumnLayout {
-                            spacing: 5
-                            Layout.fillWidth: true
-
-                            RowLayout {
-                                spacing: 8
-                                Layout.fillWidth: true
-
-                                Text {
-                                    text: modelData.name ? modelData.name + " (" + modelData.ip + ")" : modelData.ip
-                                    color: Theme.textPrimary
-                                    font.bold: true
-                                    font.pixelSize: 12
-                                    elide: Text.ElideRight
-                                    Layout.fillWidth: true
-                                }
-
-                                Text {
-                                    text: qsTr("LNG_00086").arg(rootPanel.formatCameraCountLabel(modelData.cameras))
-                                    color: Theme.textMuted
-                                    font.pixelSize: 10
-                                }
-                            }
-
-                            Flow {
-                                Layout.fillWidth: true
-                                spacing: 6
-
-                                // SDK login status badge
-                                Rectangle {
-                                    id: sdkStatusBadge
-                                    readonly property bool loggedIn: !!(rootPanel.activeSessionIps[modelData.ip])
-                                    implicitWidth: sdkStatusRow.implicitWidth + 14
-                                    height: 22
-                                    radius: 6
-                                    color: loggedIn ? Theme.okTint : Theme.dangerTint
-                                    border.color: loggedIn ? Theme.okBorder : Theme.dangerBorder
-                                    border.width: 1
-
-                                    Row {
-                                        id: sdkStatusRow
-                                        anchors.centerIn: parent
-                                        spacing: 5
-
-                                        Rectangle {
-                                            width: 7
-                                            height: 7
-                                            radius: 3.5
-                                            antialiasing: true
-                                            anchors.verticalCenter: parent.verticalCenter
-                                            color: sdkStatusBadge.loggedIn ? Theme.okBright : Theme.danger
-                                        }
-
-                                        Text {
-                                            anchors.verticalCenter: parent.verticalCenter
-                                            text: sdkStatusBadge.loggedIn ? qsTr("LNG_00085") : qsTr("LNG_00084")
-                                            color: sdkStatusBadge.loggedIn ? Theme.badgeChipOkText : Theme.badgeChipDangerText
-                                            font.pixelSize: 10
-                                            font.bold: true
-                                        }
-                                    }
-
-                                    MouseArea {
-                                        id: statusArea
-                                        anchors.fill: parent
-                                        hoverEnabled: true
-                                        enabled: recorderDragState.sourceIdx === -1
-                                    }
-
-                                    ToolTip.delay: Compact.toolTipDelay
-                                    ToolTip.timeout: Compact.toolTipTimeout
-                                    ToolTip.visible: statusArea.containsMouse
-                                    ToolTip.text: qsTr("LNG_00083")
-                                }
-
-                                // WAN badge
-                                Rectangle {
-                                    visible: !!modelData.remoteRecorder
-                                    implicitWidth: wanBadgeText.implicitWidth + 14
-                                    height: 22
-                                    radius: 6
-                                    color: Theme.bgSelected
-                                    border.color: Theme.accent
-                                    border.width: 1
-
-                                    Text {
-                                        id: wanBadgeText
-                                        anchors.centerIn: parent
-                                        text: "WAN"
-                                        color: Theme.accent
-                                        font.pixelSize: 10
-                                        font.bold: true
-                                    }
-                                }
-
-                                // Encrypted stream BETA badge
-                                Rectangle {
-                                    id: streamKeyCardBetaBadge
-                                    visible: !!(modelData.streamKey && String(modelData.streamKey).trim() !== "")
-                                    implicitWidth: streamKeyCardBetaRow.implicitWidth + 14
-                                    height: 22
-                                    radius: 6
-                                    color: streamKeyCardBetaHover.containsMouse ? Theme.primaryTint : Theme.primaryTint
-                                    border.color: Theme.primaryHighlight
-                                    border.width: 1
-
-                                    Row {
-                                        id: streamKeyCardBetaRow
-                                        anchors.centerIn: parent
-                                        spacing: 4
-
-                                        Image {
-                                            width: 11
-                                            height: 11
-                                            anchors.verticalCenter: parent.verticalCenter
-                                            fillMode: Image.PreserveAspectFit
-                                            sourceSize: Qt.size(22, 22)
-                                            source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.primaryHighlight) + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='11' width='18' height='11' rx='2' ry='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>"
-                                        }
-
-                                        Text {
-                                            anchors.verticalCenter: parent.verticalCenter
-                                            text: "BETA"
-                                            color: Theme.primaryHighlight
-                                            font.pixelSize: 10
-                                            font.bold: true
-                                        }
-                                    }
-
-                                    MouseArea {
-                                        id: streamKeyCardBetaHover
-                                        anchors.fill: parent
-                                        hoverEnabled: true
-                                        enabled: recorderDragState.sourceIdx === -1
-                                    }
-
-                                    ToolTip.delay: Compact.toolTipDelay
-                                    ToolTip.timeout: Compact.toolTipTimeout
-                                    ToolTip.visible: streamKeyCardBetaHover.containsMouse
-                                    ToolTip.text: qsTr("LNG_00826")
-                                }
-
-                                // Thumbnail generation progress badge
-                                Rectangle {
-                                    id: thumbProgressBadge
-                                    property var prog: rootPanel.thumbnailProgressMap[modelData.ip]
-                                    visible: !!prog
-                                    implicitWidth: thumbProgressRow.implicitWidth + 14
-                                    height: 22
-                                    radius: 6
-                                    color: Theme.infoTint
-                                    border.color: Theme.infoBright
-                                    border.width: 1
-
-                                    Row {
-                                        id: thumbProgressRow
-                                        anchors.centerIn: parent
-                                        spacing: 5
-
-                                        BusyIndicator {
-                                            width: 14
-                                            height: 14
-                                            running: thumbProgressBadge.visible
-                                            anchors.verticalCenter: parent.verticalCenter
-                                        }
-
-                                        Text {
-                                            anchors.verticalCenter: parent.verticalCenter
-                                            text: thumbProgressBadge.prog ? qsTr("LNG_00646").arg(thumbProgressBadge.prog.completed).arg(thumbProgressBadge.prog.total).arg(thumbProgressBadge.prog.percent) : ""
-                                            color: Theme.info
-                                            font.pixelSize: 10
-                                            font.bold: true
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-                        // Right-aligned unified segmented action bar
-                        Rectangle {
-                            id: nvrActionBar
-                            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                            implicitWidth: nvrActionRow.implicitWidth + 2
-                            implicitHeight: 30
-                            height: 30
-                            radius: 6
-                            color: Theme.bgWindow
-                            border.color: Theme.border
+                        background: Rectangle {
+                            radius: Theme.radiusMd
+                            color: saveOnlyBtn.pressed ? Theme.bgPressed : (saveOnlyBtn.hovered ? Theme.bgHover : Theme.bgSurface)
+                            border.color: saveOnlyBtn.hovered ? Theme.borderHover : Theme.border
                             border.width: 1
-                            enabled: recorderDragState.sourceIdx === -1
-
-                            Row {
-                                id: nvrActionRow
-                                anchors.centerIn: parent
-                                spacing: 0
-                                height: 28
-
-                                Button {
-                                    id: webBtn
-                                    implicitWidth: 30
-                                    implicitHeight: 28
-                                    padding: 0
-                                    horizontalPadding: 0
-                                    verticalPadding: 0
-
-                                    contentItem: Item {
-                                        Image {
-                                            anchors.centerIn: parent
-                                            width: 15
-                                            height: 15
-                                            fillMode: Image.PreserveAspectFit
-                                            sourceSize: Qt.size(32, 32)
-                                            source: {
-                                                var colorStr = webBtn.hovered ? Theme.svg(Theme.infoHover) : Theme.svg(Theme.iconInfo);
-                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'></path><polyline points='15 3 21 3 21 9'></polyline><line x1='10' y1='14' x2='21' y2='3'></line></svg>";
-                                            }
-                                        }
-                                    }
-
-                                    background: Item {
-                                        Rectangle {
-                                            anchors.fill: parent
-                                            anchors.margins: 1
-                                            radius: 4
-                                            color: webBtn.pressed ? Theme.rgba(Theme.info, 0.33) : (webBtn.hovered ? "#3838bdf8" : "transparent")
-                                            Behavior on color { ColorAnimation { duration: 110 } }
-                                        }
-                                    }
-
-                                    onClicked: {
-                                        var hPort = modelData.httpPort || (modelData.port == 8000 ? 80 : modelData.port) || 80;
-                                        var url = "http://" + modelData.ip + (hPort == 80 ? "" : ":" + hPort);
-                                        Qt.openUrlExternally(url);
-                                    }
-
-                                    ToolTip.delay: Compact.toolTipDelay
-                                    ToolTip.timeout: Compact.toolTipTimeout
-                                    ToolTip.visible: webBtn.hovered
-                                    ToolTip.text: qsTr("LNG_00082")
-                                }
-
-                                Rectangle {
-                                    width: 1
-                                    height: 16
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    color: Theme.rgba(Theme.textMuted, 0.25)
-                                }
-
-                                Item {
-                                    id: layoutBtnWrap
-                                    implicitWidth: 30
-                                    implicitHeight: 28
-                                    width: 30
-                                    height: 28
-
-                                    Button {
-                                        id: layoutBtn
-                                        anchors.fill: parent
-                                        padding: 0
-                                        horizontalPadding: 0
-                                        verticalPadding: 0
-                                        focusPolicy: Qt.NoFocus
-
-                                        readonly property var layoutState: {
-                                            var _r = rootPanel.layoutRevision;
-                                            return rootPanel.getRecorderLayoutState(modelData.ip);
-                                        }
-                                        readonly property bool layoutExists: layoutState.exists
-                                        readonly property bool canRestore: !layoutExists && rootPanel.countActiveCameras(modelData.cameras) > 0
-                                        enabled: canRestore
-                                        opacity: canRestore ? 1.0 : 0.55
-
-                                        contentItem: Item {
-                                            Image {
-                                                anchors.centerIn: parent
-                                                width: 15
-                                                height: 15
-                                                fillMode: Image.PreserveAspectFit
-                                                sourceSize: Qt.size(32, 32)
-                                                source: {
-                                                    if (layoutBtn.layoutExists) {
-                                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconAccent) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='7' rx='1'></rect><rect x='14' y='3' width='7' height='7' rx='1'></rect><rect x='3' y='14' width='7' height='7' rx='1'></rect><rect x='14' y='14' width='7' height='7' rx='1'></rect></svg>";
-                                                    }
-                                                    var restoreColor = layoutBtn.canRestore
-                                                        ? (layoutBtn.hovered ? Theme.svg(Theme.primaryHighlight) : Theme.svg(Theme.iconWarn))
-                                                        : Theme.svg(Theme.iconMuted);
-                                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + restoreColor + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='7' rx='1'></rect><rect x='14' y='3' width='7' height='7' rx='1'></rect><rect x='3' y='14' width='7' height='7' rx='1'></rect><line x1='17.5' y1='14' x2='17.5' y2='21'></line><line x1='14' y1='17.5' x2='21' y2='17.5'></line></svg>";
-                                                }
-                                            }
-                                        }
-
-                                        background: Item {
-                                            Rectangle {
-                                                anchors.fill: parent
-                                                anchors.margins: 1
-                                                radius: 4
-                                                color: layoutBtn.layoutExists
-                                                    ? "#282dd4bf"
-                                                    : (layoutBtn.canRestore
-                                                        ? (layoutBtn.pressed ? Theme.rgba(Theme.primary, 0.33) : (layoutBtn.hovered ? "#38ff7a00" : "transparent"))
-                                                        : "transparent")
-                                                Behavior on color { ColorAnimation { duration: 110 } }
-                                            }
-                                            Rectangle {
-                                                visible: layoutBtn.layoutExists
-                                                anchors.left: parent.left
-                                                anchors.right: parent.right
-                                                anchors.bottom: parent.bottom
-                                                anchors.leftMargin: 5
-                                                anchors.rightMargin: 5
-                                                anchors.bottomMargin: 1
-                                                height: 2
-                                                radius: 1
-                                                color: "#2dd4bf"
-                                            }
-                                        }
-
-                                        onClicked: {
-                                            if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.restoreRecorderLayout) {
-                                                rootWindow.restoreRecorderLayout(modelData.ip);
-                                                rootPanel.layoutRevision++;
-                                            }
-                                        }
-                                    }
-
-                                    MouseArea {
-                                        id: layoutBtnHover
-                                        anchors.fill: parent
-                                        visible: !layoutBtn.enabled
-                                        hoverEnabled: true
-                                        acceptedButtons: Qt.NoButton
-                                    }
-
-                                    ToolTip.delay: Compact.toolTipDelay
-                                    ToolTip.timeout: Compact.toolTipTimeout
-                                    ToolTip.visible: layoutBtnHover.containsMouse || layoutBtn.hovered
-                                    ToolTip.text: layoutBtn.layoutExists
-                                        ? qsTr("LNG_00782")
-                                        : (layoutBtn.canRestore ? qsTr("LNG_00783") : qsTr("LNG_00784"))
-                                }
-
-                                Rectangle {
-                                    width: 1
-                                    height: 16
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    color: Theme.rgba(Theme.textMuted, 0.25)
-                                }
-
-                                Button {
-                                    id: listBtn
-                                    implicitWidth: 30
-                                    implicitHeight: 28
-                                    padding: 0
-                                    horizontalPadding: 0
-                                    verticalPadding: 0
-
-                                    contentItem: Item {
-                                        Image {
-                                            anchors.centerIn: parent
-                                            width: 15
-                                            height: 15
-                                            fillMode: Image.PreserveAspectFit
-                                            sourceSize: Qt.size(32, 32)
-                                            source: {
-                                                var colorStr = listBtn.hovered ? Theme.svg(Theme.purpleHover) : Theme.svg(Theme.purple);
-                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2' ry='2'></rect><line x1='8' y1='21' x2='16' y2='21'></line><line x1='12' y1='17' x2='12' y2='21'></line></svg>";
-                                            }
-                                        }
-                                    }
-
-                                    background: Item {
-                                        Rectangle {
-                                            anchors.fill: parent
-                                            anchors.margins: 1
-                                            radius: 4
-                                            color: listBtn.pressed ? "#55a855f7" : (listBtn.hovered ? "#38a855f7" : "transparent")
-                                            Behavior on color { ColorAnimation { duration: 110 } }
-                                        }
-                                    }
-
-                                    onClicked: {
-                                        rootPanel.openCamerasWindow(modelData);
-                                    }
-
-                                    ToolTip.delay: Compact.toolTipDelay
-                                    ToolTip.timeout: Compact.toolTipTimeout
-                                    ToolTip.visible: listBtn.hovered
-                                    ToolTip.text: qsTr("LNG_00081")
-                                }
-
-                                Rectangle {
-                                    width: 1
-                                    height: 16
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    color: Theme.rgba(Theme.textMuted, 0.25)
-                                }
-
-                                Button {
-                                    id: ptzToggleBtn
-                                    implicitWidth: 30
-                                    implicitHeight: 28
-                                    padding: 0
-                                    horizontalPadding: 0
-                                    verticalPadding: 0
-                                    focusPolicy: Qt.NoFocus
-                                    readonly property bool ptzDisabled: !!modelData.disablePtz
-
-                                    contentItem: Item {
-                                        Image {
-                                            anchors.centerIn: parent
-                                            width: 15
-                                            height: 15
-                                            fillMode: Image.PreserveAspectFit
-                                            sourceSize: Qt.size(32, 32)
-                                            source: {
-                                                var colorStr = ptzToggleBtn.ptzDisabled
-                                                    ? Theme.svg(Theme.danger)
-                                                    : (ptzToggleBtn.hovered ? Theme.svg(Theme.okHover) : Theme.svg(Theme.ok));
-                                                var slash = ptzToggleBtn.ptzDisabled
-                                                    ? "<line x1='3' y1='3' x2='21' y2='21' stroke='" + Theme.svg(Theme.iconDanger) + "' stroke-width='2.5'></line>"
-                                                    : "";
-                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
-                                                       "<polyline points='5 9 2 12 5 15'></polyline><polyline points='9 5 12 2 15 5'></polyline>" +
-                                                       "<polyline points='15 19 12 22 9 19'></polyline><polyline points='19 9 22 12 19 15'></polyline>" +
-                                                       "<line x1='2' y1='12' x2='22' y2='12'></line><line x1='12' y1='2' x2='12' y2='22'></line>" +
-                                                       slash + "</svg>";
-                                            }
-                                        }
-                                    }
-
-                                    background: Item {
-                                        Rectangle {
-                                            anchors.fill: parent
-                                            anchors.margins: 1
-                                            radius: 4
-                                            color: ptzToggleBtn.ptzDisabled
-                                                ? ((ptzToggleBtn.pressed || ptzToggleBtn.hovered) ? Theme.rgba(Theme.danger, 0.33) : "#38ef4444")
-                                                : (ptzToggleBtn.pressed ? "#5522c55e" : (ptzToggleBtn.hovered ? "#3822c55e" : "transparent"))
-                                            Behavior on color { ColorAnimation { duration: 110 } }
-                                        }
-                                        Rectangle {
-                                            visible: ptzToggleBtn.ptzDisabled
-                                            anchors.left: parent.left
-                                            anchors.right: parent.right
-                                            anchors.bottom: parent.bottom
-                                            anchors.leftMargin: 5
-                                            anchors.rightMargin: 5
-                                            anchors.bottomMargin: 1
-                                            height: 2
-                                            radius: 1
-                                            color: Theme.danger
-                                        }
-                                    }
-
-                                    onClicked: {
-                                        rootPanel.toggleRecorderPtz(index);
-                                    }
-
-                                    ToolTip.delay: Compact.toolTipDelay
-                                    ToolTip.timeout: Compact.toolTipTimeout
-                                    ToolTip.visible: ptzToggleBtn.hovered
-                                    ToolTip.text: ptzToggleBtn.ptzDisabled ? qsTr("LNG_00774") : qsTr("LNG_00773")
-                                }
-
-                                Rectangle {
-                                    width: 1
-                                    height: 16
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    color: Theme.rgba(Theme.textMuted, 0.25)
-                                }
-
-                                Button {
-                                    id: editBtn
-                                    implicitWidth: 30
-                                    implicitHeight: 28
-                                    padding: 0
-                                    horizontalPadding: 0
-                                    verticalPadding: 0
-                                    readonly property bool isEditingThis: rootPanel.editingIndex === index
-
-                                    contentItem: Item {
-                                        Image {
-                                            anchors.centerIn: parent
-                                            width: 15
-                                            height: 15
-                                            fillMode: Image.PreserveAspectFit
-                                            sourceSize: Qt.size(32, 32)
-                                            source: {
-                                                var colorStr = (editBtn.hovered || editBtn.isEditingThis) ? Theme.svg(Theme.primaryHighlight) : Theme.svg(Theme.iconPrimary);
-                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='16 3 21 8 8 21 3 21 3 16 16 3'></polygon></svg>";
-                                            }
-                                        }
-                                    }
-
-                                    background: Item {
-                                        Rectangle {
-                                            anchors.fill: parent
-                                            anchors.margins: 1
-                                            radius: 4
-                                            color: editBtn.isEditingThis
-                                                ? ((editBtn.pressed || editBtn.hovered) ? Theme.rgba(Theme.primary, 0.33) : "#40ff7a00")
-                                                : (editBtn.pressed ? Theme.rgba(Theme.primary, 0.33) : (editBtn.hovered ? "#38ff7a00" : "transparent"))
-                                            Behavior on color { ColorAnimation { duration: 110 } }
-                                        }
-                                        Rectangle {
-                                            visible: editBtn.isEditingThis
-                                            anchors.left: parent.left
-                                            anchors.right: parent.right
-                                            anchors.bottom: parent.bottom
-                                            anchors.leftMargin: 5
-                                            anchors.rightMargin: 5
-                                            anchors.bottomMargin: 1
-                                            height: 2
-                                            radius: 1
-                                            color: Theme.primary
-                                        }
-                                    }
-
-                                    onClicked: {
-                                        // Populate input fields for editing
-                                        nameField.text = modelData.name || "";
-                                        ipField.text = modelData.ip;
-                                        portField.text = modelData.sdkPort || modelData.port || "8000";
-                                        httpPortField.text = modelData.httpPort || (modelData.port == 8000 ? "80" : modelData.port) || "80";
-                                        rtspPortField.text = modelData.rtspPort || "554";
-                                        userField.text = modelData.username;
-                                        passField.text = modelData.password;
-                                        streamKeyField.text = modelData.streamKey || "";
-                                        rootPanel.revealStreamKey = false;
-
-                                        if (modelData.rtspTransport === "tcp") {
-                                            rtspTransportField.currentIndex = 1;
-                                        } else if (modelData.rtspTransport === "udp") {
-                                            rtspTransportField.currentIndex = 2;
-                                        } else {
-                                            rtspTransportField.currentIndex = 0;
-                                        }
-                                        remoteRecorderCheckBox.checked = !!modelData.remoteRecorder;
-                                        rootPanel.hasPortTestResult = false;
-                                        rootPanel.statusMessage = "";
-
-                                        rootPanel.editingIndex = index;
-                                    }
-
-                                    ToolTip.delay: Compact.toolTipDelay
-                                    ToolTip.timeout: Compact.toolTipTimeout
-                                    ToolTip.visible: editBtn.hovered
-                                    ToolTip.text: qsTr("LNG_00080")
-                                }
-
-                                Rectangle {
-                                    width: 1
-                                    height: 16
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    color: Theme.rgba(Theme.textMuted, 0.25)
-                                }
-
-                                Button {
-                                    id: delBtn
-                                    implicitWidth: 30
-                                    implicitHeight: 28
-                                    padding: 0
-                                    horizontalPadding: 0
-                                    verticalPadding: 0
-
-                                    contentItem: Item {
-                                        Image {
-                                            anchors.centerIn: parent
-                                            width: 15
-                                            height: 15
-                                            fillMode: Image.PreserveAspectFit
-                                            sourceSize: Qt.size(32, 32)
-                                            source: {
-                                                var colorStr = delBtn.hovered ? Theme.svg(Theme.iconDanger) : Theme.svg(Theme.iconDanger);
-                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='3 6 5 6 21 6'></polyline><path d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'></path><line x1='10' y1='11' x2='10' y2='17'></line><line x1='14' y1='11' x2='14' y2='17'></line></svg>";
-                                            }
-                                        }
-                                    }
-
-                                    background: Item {
-                                        Rectangle {
-                                            anchors.fill: parent
-                                            anchors.margins: 1
-                                            radius: 4
-                                            color: delBtn.pressed ? Theme.rgba(Theme.danger, 0.40) : (delBtn.hovered ? "#44ef4444" : "transparent")
-                                            Behavior on color { ColorAnimation { duration: 110 } }
-                                        }
-                                    }
-
-                                    onClicked: {
-                                        deleteConfirmDialog1.targetIndex = index;
-                                        deleteConfirmDialog1.targetIp = modelData.ip;
-                                        deleteConfirmDialog1.open();
-                                    }
-
-                                    ToolTip.delay: Compact.toolTipDelay
-                                    ToolTip.timeout: Compact.toolTipTimeout
-                                    ToolTip.visible: delBtn.hovered
-                                    ToolTip.text: qsTr("LNG_00079")
-                                }
-                            }
                         }
+                        onClicked: rootPanel.saveEditedRecorderWithoutDiscovery()
+                    }
+
+                    Button {
+                        id: cancelFormBtn
+                        visible: rootPanel.recorders.length > 0
+                        text: qsTr("LNG_00004")
+                        padding: 0
+                        leftPadding: 12
+                        rightPadding: 12
+                        implicitHeight: Math.max(34, Theme.controlHeight)
+                        implicitWidth: cancelFormTxt.implicitWidth + leftPadding + rightPadding
+                        hoverEnabled: true
+
+                        contentItem: Text {
+                            id: cancelFormTxt
+                            text: cancelFormBtn.text
+                            color: Theme.textPrimary
+                            font.pixelSize: Theme.settingsBodyFontSize
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
+                        }
+                        background: Rectangle {
+                            radius: Theme.radiusMd
+                            color: cancelFormBtn.pressed ? Theme.bgPressed : (cancelFormBtn.hovered ? Theme.bgHover : "transparent")
+                            border.color: cancelFormBtn.hovered ? Theme.borderHover : Theme.border
+                            border.width: 1
+                        }
+                        onClicked: rootPanel.cancelForm()
                     }
                 }
             }

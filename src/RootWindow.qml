@@ -2777,6 +2777,71 @@ ApplicationWindow {
         openPlaybackWindow(null, -1, "");
     }
 
+    function openDownloadDialog() {
+        var cams = [];
+        var seen = {};
+        var model = Utils.currentModel();
+        if (model) {
+            var count = (typeof model.count === "function") ? model.count() : (model.count || 0);
+            for (var i = 0; i < count; ++i) {
+                var vp = model.get(i);
+                if (!vp) continue;
+                var rawUrl = String(vp.url || "").trim();
+                if (rawUrl.indexOf("hikvision://") !== 0) {
+                    rawUrl = String(vp.secondaryUrl || "").trim();
+                }
+                if (rawUrl.indexOf("hikvision://") !== 0) continue;
+                var rest = rawUrl.substring(12);
+                var slashIdx = rest.indexOf("/");
+                if (slashIdx === -1) continue;
+                var recIp = rest.substring(0, slashIdx).trim();
+                var chId = parseInt(rest.substring(slashIdx + 1), 10);
+                if (recIp === "" || isNaN(chId)) continue;
+                var key = recIp + "/" + chId;
+                if (seen[key]) continue;
+                seen[key] = true;
+                var rec = findRecorderByIp(recIp);
+                if (!rec) continue;
+                var camName = "Ch " + chId;
+                if (rec.cameras) {
+                    for (var c = 0; c < rec.cameras.length; ++c) {
+                        if (String(rec.cameras[c].channelId) === String(chId)) {
+                            var cn = String(rec.cameras[c].customName || "").trim();
+                            var nm = String(rec.cameras[c].name || "").trim();
+                            camName = cn !== "" ? cn : (nm !== "" ? nm : camName);
+                            break;
+                        }
+                    }
+                }
+                var sdkPort = parseInt(rec.sdkPort || rec.port || 8000, 10) || 8000;
+                var httpPort = parseInt(rec.httpPort || (rec.port == 8000 ? 80 : rec.port) || 80, 10) || 80;
+                var rtspPort = parseInt(rec.rtspPort || 554, 10) || 554;
+                if (!rec.ip || String(rec.ip).trim() === "") continue;
+                cams.push({
+                    ip: String(rec.ip).trim(),
+                    port: sdkPort,
+                    sdkPort: sdkPort,
+                    httpPort: httpPort,
+                    rtspPort: rtspPort,
+                    remoteRecorder: !!rec.remoteRecorder,
+                    username: rec.username || "",
+                    password: rec.password || "",
+                    channelId: chId,
+                    recorderName: (rec.name && String(rec.name).trim() !== "") ? String(rec.name).trim() : recIp,
+                    cameraName: camName,
+                    downloadEnabled: true
+                });
+            }
+        }
+        if (cams.length > 0) {
+            liveDownloadDialog.activeCamerasList = cams;
+            liveDownloadDialog.targetDate = new Date();
+            liveDownloadDialog.open();
+        } else {
+            openPlaybackWindowEmpty();
+        }
+    }
+
     Component {
         id: nvrCamerasWindowComponent
         NvrCamerasWindow {}
@@ -3138,31 +3203,33 @@ ApplicationWindow {
         readonly property real topInset: isFullWidthBar ? 0 : Theme.topBarTopHiddenInset
         readonly property real radiusVal: Theme.topBarRadius
         readonly property real leftSectionHeight: Theme.topBarHeight + topInset
-        readonly property bool hasGridExtension: !generalSettings.lockGridSize
+        readonly property bool hasGridExtension: !viewsOnLeft && !generalSettings.lockGridSize
         readonly property real quitBtnWidth: Theme.topBarButtonSize
         readonly property real winControlsWidth: windowControlsRow.implicitWidth
-        readonly property real secToolsWidth: secondaryToolsRow.implicitWidth
+        readonly property real moreBtnWidth: viewsOnLeft ? Theme.topBarButtonSize : 0
+        readonly property real dockToolsWidth: dockToolsRow.implicitWidth
+        readonly property real statusToolsWidth: statusToolsRow.implicitWidth
         readonly property real labeledToolsWidth: cloudLabeledToolsRow.implicitWidth
         readonly property real cloudWinDividerSpace: viewsOnLeft ? (Theme.topBarSpacing + 1 + Theme.topBarSpacing) : 0
         readonly property real cloudToolsDividerSpace: viewsOnLeft ? (Theme.topBarSpacing + 1 + Theme.topBarSpacing) : 0
-        readonly property real leftSectionWidth: Theme.topBarPaddingX + quitBtnWidth + Theme.topBarSpacing + winControlsWidth + Theme.topBarSpacing + secToolsWidth + Theme.topBarSpacing + labeledToolsWidth + (hasGridExtension ? 4 : (viewsArea.hasAnyViews ? 4 : Theme.topBarPaddingX))
+        readonly property real leftSectionWidth: Theme.topBarPaddingX + quitBtnWidth + Theme.topBarSpacing + winControlsWidth + Theme.topBarSpacing + dockToolsWidth + Theme.topBarSpacing + statusToolsWidth + Theme.topBarSpacing + labeledToolsWidth + (hasGridExtension ? 4 : (viewsArea.hasAnyViews ? 4 : Theme.topBarPaddingX))
 
         readonly property real gridButtonSize: Theme.topBarGridButtonSize
         readonly property real gridSpacing: Theme.topBarGridSpacing
         readonly property real contentGridWidth: 3 * gridButtonSize + 2 * gridSpacing
         readonly property real contentGridHeight: Theme.topBarButtonSize + 4 + Theme.topBarButtonSize + 4 + (3 * gridButtonSize + 2 * gridSpacing)
-        readonly property real gridSectionWidth: hasGridExtension ? (contentGridWidth + 22) : (Theme.topBarButtonSize + 12)
+        readonly property real gridSectionWidth: viewsOnLeft ? 0 : (hasGridExtension ? (contentGridWidth + 22) : (Theme.topBarButtonSize + 12))
         readonly property real gridSectionHeight: hasGridExtension ? (contentGridHeight + (isFullWidthBar ? 14 : 26)) : leftSectionHeight
 
         readonly property real xGrid: isFullWidthBar
-            ? (viewsOnLeft ? (width - Theme.topBarPaddingX - quitBtnWidth - Theme.topBarSpacing - winControlsWidth - cloudWinDividerSpace - gridSectionWidth) : leftSectionWidth)
+            ? (viewsOnLeft ? width : leftSectionWidth)
             : leftSectionWidth
         readonly property real xViews: isFullWidthBar
             ? (viewsOnLeft ? 0 : (leftSectionWidth + gridSectionWidth))
             : (xGrid + gridSectionWidth)
 
         // Dynamic views width: available space in window before hitting margins
-        readonly property real rightControlsTotalWidth: Theme.topBarPaddingX + quitBtnWidth + Theme.topBarSpacing + winControlsWidth + cloudWinDividerSpace + gridSectionWidth + Theme.topBarSpacing + secToolsWidth + cloudToolsDividerSpace + labeledToolsWidth
+        readonly property real rightControlsTotalWidth: Theme.topBarPaddingX + quitBtnWidth + Theme.topBarSpacing + winControlsWidth + cloudWinDividerSpace + moreBtnWidth + Theme.topBarSpacing + dockToolsWidth + Theme.topBarSpacing + statusToolsWidth + cloudToolsDividerSpace + labeledToolsWidth
         readonly property real availViewsWidth: isFullWidthBar
             ? Math.max(150, rootWindow.width - (viewsOnLeft ? rightControlsTotalWidth : (leftSectionWidth + gridSectionWidth)) - Theme.topBarPaddingX * 2 - 16)
             : Math.max(150, (rootWindow.width - 48) - xViews - 36)
@@ -3225,7 +3292,7 @@ ApplicationWindow {
 
         // In dock mode slides down to y: -topInset so top rounded corners stay off-screen;
         // in fullwidth mode slides cleanly to y: 0.
-        readonly property bool isShown: !rootWindow.topBarAutoCollapse || hoverArea.containsMouse || rootWindow.pointerInTopBar || keepVisibleTimer.running
+        readonly property bool isShown: !rootWindow.topBarAutoCollapse || hoverArea.containsMouse || rootWindow.pointerInTopBar || keepVisibleTimer.running || cloudMoreMenu.visible
         y: isShown ? -topInset : -height
 
         Behavior on y {
@@ -3240,7 +3307,7 @@ ApplicationWindow {
             id: fullWidthBarBg
             visible: topToolBar.isFullWidthBar
             anchors.fill: parent
-            color: (rootWindow.effectiveTopBarOverlapMode === "push")
+            color: (!Theme.topBarAllowTransparency || rootWindow.effectiveTopBarOverlapMode === "push")
                 ? Theme.topBarBgColor
                 : Theme.rgba(Theme.topBarBgColor, Math.max(0.0, Math.min(1.0, (100 - rootWindow.liveTopBarBgTransparency) / 100.0)))
 
@@ -3282,7 +3349,9 @@ ApplicationWindow {
 
                 strokeWidth: -1
                 strokeColor: "transparent"
-                fillColor: Theme.rgba(Theme.topBarBgColor, Math.max(0.0, Math.min(1.0, (100 - rootWindow.liveTopBarBgTransparency) / 100.0)))
+                fillColor: !Theme.topBarAllowTransparency
+                    ? Theme.topBarBgColor
+                    : Theme.rgba(Theme.topBarBgColor, Math.max(0.0, Math.min(1.0, (100 - rootWindow.liveTopBarBgTransparency) / 100.0)))
                 capStyle: ShapePath.RoundCap
                 joinStyle: ShapePath.RoundJoin
 
@@ -3397,7 +3466,7 @@ ApplicationWindow {
             y: 0
             width: topToolBar.gridSectionWidth
             height: topToolBar.gridSectionHeight
-            visible: topToolBar.hasGridExtension
+            visible: !topToolBar.viewsOnLeft && topToolBar.hasGridExtension
             hoverEnabled: true
             acceptedButtons: Qt.AllButtons
             onWheel: wheel.accepted = true
@@ -3417,6 +3486,7 @@ ApplicationWindow {
         // Quit button: far-left solid red pill in KVision dock; far-right quiet button (red on hover) in Cloud fullwidth
         Button {
             id: quitButton
+            padding: 0
             x: topToolBar.viewsOnLeft ? (topToolBar.width - Theme.topBarPaddingX - width) : Theme.topBarPaddingX
             y: topToolBar.topInset + Math.round((Theme.topBarHeight - Theme.topBarButtonSize) * 0.5)
             width: Theme.topBarButtonSize
@@ -3443,11 +3513,17 @@ ApplicationWindow {
             onClicked: {
                 quitConfirmDialog.open();
             }
+
+            ToolTip.delay: Compact.toolTipDelay
+            ToolTip.timeout: Compact.toolTipTimeout
+            ToolTip.visible: quitButton.hovered
+            ToolTip.text: qsTr("LNG_01127")
         }
 
         // Window controls row: always [Pin] [Full] [Min] left-to-right (matching cloudit24 & KVision)
         RowLayout {
             id: windowControlsRow
+            width: implicitWidth
             x: topToolBar.viewsOnLeft ? (quitButton.x - Theme.topBarSpacing - width) : (quitButton.x + quitButton.width + Theme.topBarSpacing)
             y: topToolBar.topInset
             height: Theme.topBarHeight
@@ -3455,28 +3531,35 @@ ApplicationWindow {
 
             Button {
                 id: pinButton
+                padding: 0
                 Layout.preferredWidth: Theme.topBarButtonSize
                 Layout.preferredHeight: Theme.topBarButtonSize
                 Layout.alignment: Qt.AlignVCenter
 
                 property bool isPinned: !rootWindow.topBarAutoCollapse
 
-                contentItem: Image {
-                    anchors.centerIn: parent
-                    width: 16
-                    height: 16
-                    rotation: pinButton.isPinned ? 0 : -45
+                contentItem: Item {
+                    Image {
+                        anchors.centerIn: parent
+                        width: Theme.topBarButtonIconSize
+                        height: Theme.topBarButtonIconSize
+                        sourceSize: Qt.size(width * 2, height * 2)
+                        fillMode: Image.PreserveAspectFit
+                        smooth: true
+                        mipmap: true
+                        rotation: pinButton.isPinned ? 0 : -45
 
-                    Behavior on rotation {
-                        NumberAnimation { duration: 150; easing.type: Easing.InOutQuad }
-                    }
+                        Behavior on rotation {
+                            NumberAnimation { duration: 150; easing.type: Easing.InOutQuad }
+                        }
 
-                    source: {
-                        var colorStr = Theme.svg(pinButton.isPinned ? Theme.iconPinActive : (pinButton.hovered ? Theme.iconPinHover : Theme.iconPin));
-                        if (pinButton.isPinned) {
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + colorStr + "' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' x2='12' y1='17' y2='22'></line><path d='M5 17h14v-1.76a2 2 0 0 0-.44-1.24l-2.78-3.56A2 2 0 0 1 15 9.2V5a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4.2a2 2 0 0 1-.78 1.24L5.44 14a2 2 0 0 0-.44 1.24Z'></path></svg>";
-                        } else {
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' x2='12' y1='17' y2='22'></line><path d='M5 17h14v-1.76a2 2 0 0 0-.44-1.24l-2.78-3.56A2 2 0 0 1 15 9.2V5a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4.2a2 2 0 0 1-.78 1.24L5.44 14a2 2 0 0 0-.44 1.24Z'></path></svg>";
+                        source: {
+                            var colorStr = Theme.svg(pinButton.isPinned ? Theme.iconPinActive : (pinButton.hovered ? Theme.iconPinHover : Theme.iconPin));
+                            if (pinButton.isPinned) {
+                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + colorStr + "' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' x2='12' y1='17' y2='22'></line><path d='M5 17h14v-1.76a2 2 0 0 0-.44-1.24l-2.78-3.56A2 2 0 0 1 15 9.2V5a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4.2a2 2 0 0 1-.78 1.24L5.44 14a2 2 0 0 0-.44 1.24Z'></path></svg>";
+                            } else {
+                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' x2='12' y1='17' y2='22'></line><path d='M5 17h14v-1.76a2 2 0 0 0-.44-1.24l-2.78-3.56A2 2 0 0 1 15 9.2V5a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4.2a2 2 0 0 1-.78 1.24L5.44 14a2 2 0 0 0-.44 1.24Z'></path></svg>";
+                            }
                         }
                     }
                 }
@@ -3507,22 +3590,29 @@ ApplicationWindow {
 
             Button {
                 id: fullScreenBtn
+                padding: 0
                 Layout.preferredWidth: Theme.topBarButtonSize
                 Layout.preferredHeight: Theme.topBarButtonSize
                 Layout.alignment: Qt.AlignVCenter
 
                 property bool isActive: Context.config.fullScreen
 
-                contentItem: Image {
-                    anchors.centerIn: parent
-                    width: 16
-                    height: 16
-                    source: {
-                        var colorStr = Theme.svg(fullScreenBtn.hovered ? Theme.iconFullscreenHover : (fullScreenBtn.isActive ? Theme.iconFullscreenActive : Theme.iconFullscreen));
-                        if (fullScreenBtn.isActive) {
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='m14 10 7-7m-7 7h6m-6 0V4M10 14 3 21m7-7H4m6 0v6M14 14l7 7m-7-7v6m0-6h6M10 10 3 3m7 7V4m0 6H4'></path></svg>";
-                        } else {
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='m21 21-6-6m6 6V15m0 6h-6M3 3l6 6M3 3v6M3 3h6M3 21l6-6M3 21v-6M3 21h6M21 3l-6 6M21 3v6M21 3h-6'></path></svg>";
+                contentItem: Item {
+                    Image {
+                        anchors.centerIn: parent
+                        width: Theme.topBarButtonIconSize
+                        height: Theme.topBarButtonIconSize
+                        sourceSize: Qt.size(width * 2, height * 2)
+                        fillMode: Image.PreserveAspectFit
+                        smooth: true
+                        mipmap: true
+                        source: {
+                            var colorStr = Theme.svg(fullScreenBtn.hovered ? Theme.iconFullscreenHover : (fullScreenBtn.isActive ? Theme.iconFullscreenActive : Theme.iconFullscreen));
+                            if (fullScreenBtn.isActive) {
+                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='m14 10 7-7m-7 7h6m-6 0V4M10 14 3 21m7-7H4m6 0v6M14 14l7 7m-7-7v6m0-6h6M10 10 3 3m7 7V4m0 6H4'></path></svg>";
+                            } else {
+                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='m21 21-6-6m6 6V15m0 6h-6M3 3l6 6M3 3v6M3 3h6M3 21l6-6M3 21v-6M3 21h6M21 3l-6 6M21 3v6M21 3h-6'></path></svg>";
+                            }
                         }
                     }
                 }
@@ -3546,17 +3636,27 @@ ApplicationWindow {
 
             Button {
                 id: minimizeButton
+                padding: 0
                 Layout.preferredWidth: Theme.topBarButtonSize
                 Layout.preferredHeight: Theme.topBarButtonSize
                 Layout.alignment: Qt.AlignVCenter
 
-                contentItem: Image {
-                    anchors.centerIn: parent
-                    width: 16
-                    height: 16
-                    source: {
-                        var colorStr = Theme.svg(minimizeButton.hovered ? Theme.iconMinimizeHover : Theme.iconMinimize);
-                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='5' y1='19' x2='19' y2='19'></line><line x1='12' y1='5' x2='12' y2='14'></line><polyline points='7 10 12 15 17 10'></polyline></svg>";
+                contentItem: Item {
+                    Image {
+                        anchors.centerIn: parent
+                        width: Theme.topBarButtonIconSize
+                        height: Theme.topBarButtonIconSize
+                        sourceSize: Qt.size(width * 2, height * 2)
+                        fillMode: Image.PreserveAspectFit
+                        smooth: true
+                        mipmap: true
+                        source: {
+                            var colorStr = Theme.svg(minimizeButton.hovered ? Theme.iconMinimizeHover : Theme.iconMinimize);
+                            if (topToolBar.viewsOnLeft) {
+                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 18h14'></path></svg>";
+                            }
+                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='5' y1='19' x2='19' y2='19'></line><line x1='12' y1='5' x2='12' y2='14'></line><polyline points='7 10 12 15 17 10'></polyline></svg>";
+                        }
                     }
                 }
 
@@ -3578,7 +3678,7 @@ ApplicationWindow {
             }
         }
 
-        // Divider between grid selector and window controls in Cloud fullwidth mode
+        // Divider between tool icons and window controls in Cloud fullwidth mode
         Rectangle {
             id: cloudWinDivider
             visible: topToolBar.viewsOnLeft
@@ -3589,25 +3689,334 @@ ApplicationWindow {
             color: Theme.topBarDividerColor
         }
 
-        // Secondary tools row (Settings, New Window, Instructions, Stats, NVR status)
+        // Cloud "More" button (•••) opening Action + Grid size popup menu
+        Button {
+            id: moreButton
+            padding: 0
+            visible: topToolBar.viewsOnLeft
+            x: cloudWinDivider.x - Theme.topBarSpacing - width
+            y: topToolBar.topInset + Math.round((Theme.topBarHeight - Theme.topBarButtonSize) * 0.5)
+            width: Theme.topBarButtonSize
+            height: Theme.topBarButtonSize
+            hoverEnabled: true
+
+            contentItem: Item {
+                Image {
+                    anchors.centerIn: parent
+                    width: Theme.topBarButtonIconSize
+                    height: Theme.topBarButtonIconSize
+                    sourceSize: Qt.size(width * 2, height * 2)
+                    fillMode: Image.PreserveAspectFit
+                    smooth: true
+                    mipmap: true
+                    source: {
+                        var colorStr = Theme.svg(cloudMoreMenu.visible ? Theme.iconActive : (moreButton.hovered ? Theme.iconHover : Theme.iconDefault));
+                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + colorStr + "'><circle cx='5' cy='12' r='1.7'/><circle cx='12' cy='12' r='1.7'/><circle cx='19' cy='12' r='1.7'/></svg>";
+                    }
+                }
+            }
+
+            background: Rectangle {
+                color: cloudMoreMenu.visible
+                    ? Theme.bgSelected
+                    : (moreButton.pressed ? Theme.topBarButtonBgPressed : (moreButton.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg))
+                radius: Theme.topBarButtonRadius
+                border.color: cloudMoreMenu.visible
+                    ? Theme.accent
+                    : (moreButton.hovered ? Theme.borderHover : Theme.topBarButtonBorder)
+                border.width: cloudMoreMenu.visible ? 1 : Theme.topBarButtonBorderWidth
+            }
+
+            onClicked: {
+                if (cloudMoreMenu.visible) {
+                    cloudMoreMenu.close();
+                } else {
+                    cloudMoreMenu.open();
+                }
+            }
+
+            ToolTip.delay: Compact.toolTipDelay
+            ToolTip.timeout: Compact.toolTipTimeout
+            ToolTip.visible: moreButton.hovered && !cloudMoreMenu.visible
+            ToolTip.text: qsTr("LNG_01122")
+
+            Popup {
+                id: cloudMoreMenu
+                x: moreButton.width - width
+                y: moreButton.height + 6
+                width: 256
+                padding: 12
+                closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
+
+                background: Rectangle {
+                    color: Theme.bgPopup
+                    border.color: Theme.borderStrong
+                    border.width: 1
+                    radius: Theme.radiusLg
+                }
+
+                contentItem: ColumnLayout {
+                    spacing: 4
+
+                    // New window
+                    Button {
+                        id: menuNewWinBtn
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 36
+                        leftPadding: 8
+                        rightPadding: 8
+                        hoverEnabled: true
+
+                        contentItem: RowLayout {
+                            spacing: 10
+                            Item {
+                                Layout.preferredWidth: 18
+                                Layout.preferredHeight: 18
+                                Image {
+                                    anchors.centerIn: parent
+                                    width: 18
+                                    height: 18
+                                    sourceSize: Qt.size(36, 36)
+                                    fillMode: Image.PreserveAspectFit
+                                    smooth: true
+                                    mipmap: true
+                                    source: {
+                                        var c = Theme.svg(Theme.textPrimary);
+                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='7' width='12' height='10' rx='1.5'/><path d='M9 7V5.5A1.5 1.5 0 0 1 10.5 4h9A1.5 1.5 0 0 1 21 5.5v7A1.5 1.5 0 0 1 19.5 14H15'/></svg>";
+                                    }
+                                }
+                            }
+                            Text {
+                                text: qsTr("LNG_01123")
+                                color: Theme.textPrimary
+                                font.pixelSize: Theme.fontSizeMd
+                                elide: Text.ElideRight
+                                Layout.fillWidth: true
+                            }
+                        }
+
+                        background: Rectangle {
+                            radius: Theme.radiusMd
+                            color: menuNewWinBtn.pressed ? Theme.bgPressed : (menuNewWinBtn.hovered ? Theme.bgHover : "transparent")
+                        }
+
+                        onClicked: {
+                            cloudMoreMenu.close();
+                            rootWindow.openAuxiliaryWindow();
+                        }
+                    }
+
+                    // Layout tools
+                    Button {
+                        id: menuToolsBtn
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 36
+                        leftPadding: 8
+                        rightPadding: 8
+                        hoverEnabled: true
+
+                        contentItem: RowLayout {
+                            spacing: 10
+                            Item {
+                                Layout.preferredWidth: 18
+                                Layout.preferredHeight: 18
+                                Image {
+                                    anchors.centerIn: parent
+                                    width: 18
+                                    height: 18
+                                    sourceSize: Qt.size(36, 36)
+                                    fillMode: Image.PreserveAspectFit
+                                    smooth: true
+                                    mipmap: true
+                                    source: {
+                                        var c = Theme.svg(Theme.textPrimary);
+                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2'/><line x1='12' y1='3' x2='12' y2='21'/><line x1='3' y1='12' x2='21' y2='12'/></svg>";
+                                    }
+                                }
+                            }
+                            Text {
+                                text: qsTr("LNG_01125")
+                                color: Theme.textPrimary
+                                font.pixelSize: Theme.fontSizeMd
+                                elide: Text.ElideRight
+                                Layout.fillWidth: true
+                            }
+                        }
+
+                        background: Rectangle {
+                            radius: Theme.radiusMd
+                            color: menuToolsBtn.pressed ? Theme.bgPressed : (menuToolsBtn.hovered ? Theme.bgHover : "transparent")
+                        }
+
+                        onClicked: {
+                            cloudMoreMenu.close();
+                            toolsWindow.visible = !toolsWindow.visible;
+                            if (toolsWindow.visible) {
+                                toolsWindow.raise();
+                                toolsWindow.requestActivate();
+                            }
+                        }
+                    }
+
+                    // Program user manual
+                    Button {
+                        id: menuManualBtn
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 36
+                        leftPadding: 8
+                        rightPadding: 8
+                        hoverEnabled: true
+
+                        contentItem: RowLayout {
+                            spacing: 10
+                            Item {
+                                Layout.preferredWidth: 18
+                                Layout.preferredHeight: 18
+                                Image {
+                                    anchors.centerIn: parent
+                                    width: 18
+                                    height: 18
+                                    sourceSize: Qt.size(36, 36)
+                                    fillMode: Image.PreserveAspectFit
+                                    smooth: true
+                                    mipmap: true
+                                    source: {
+                                        var c = Theme.svg(Theme.textPrimary);
+                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/><path d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/></svg>";
+                                    }
+                                }
+                            }
+                            Text {
+                                text: qsTr("LNG_00013")
+                                color: Theme.textPrimary
+                                font.pixelSize: Theme.fontSizeMd
+                                elide: Text.ElideRight
+                                Layout.fillWidth: true
+                            }
+                        }
+
+                        background: Rectangle {
+                            radius: Theme.radiusMd
+                            color: menuManualBtn.pressed ? Theme.bgPressed : (menuManualBtn.hovered ? Theme.bgHover : "transparent")
+                        }
+
+                        onClicked: {
+                            cloudMoreMenu.close();
+                            instructionsWindow.show();
+                            instructionsWindow.raise();
+                            instructionsWindow.requestActivate();
+                        }
+                    }
+
+                    // Grid size section heading (no divider, matching cloudit24)
+                    Text {
+                        text: qsTr("LNG_01124")
+                        color: Theme.textMuted
+                        font.pixelSize: Theme.fontSizeMd
+                        Layout.topMargin: 8
+                        Layout.leftMargin: 4
+                        Layout.fillWidth: true
+                    }
+
+                    // Lock grid options checkbox
+                    CheckBox {
+                        id: cloudLockGridCheck
+                        text: qsTr("LNG_00588")
+                        font.pixelSize: Theme.fontSizeBase
+                        checked: generalSettings.lockGridSize
+                        Layout.fillWidth: true
+                        onToggled: {
+                            generalSettings.lockGridSize = checked;
+                            Context.writeSetting("", "lockGridSize", checked);
+                        }
+                    }
+
+                    // 3x3 Grid size matrix
+                    GridLayout {
+                        columns: 3
+                        rowSpacing: 6
+                        columnSpacing: 6
+                        Layout.fillWidth: true
+                        Layout.topMargin: 4
+
+                        Repeater {
+                            model: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+                            delegate: Button {
+                                id: cloudGridBtn
+                                property int gridSize: modelData
+                                property bool isActive: {
+                                    try {
+                                        var curr = Utils.currentModel();
+                                        return curr && curr.size.width === gridSize && curr.size.height === gridSize;
+                                    } catch(e) {
+                                        return false;
+                                    }
+                                }
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: 36
+                                enabled: !generalSettings.lockGridSize
+                                opacity: enabled ? 1.0 : 0.50
+                                hoverEnabled: true
+
+                                contentItem: Text {
+                                    text: cloudGridBtn.gridSize + "x" + cloudGridBtn.gridSize
+                                    font.pixelSize: Theme.fontSizeMd
+                                    font.weight: cloudGridBtn.isActive ? Font.DemiBold : Font.Normal
+                                    color: Theme.textPrimary
+                                    horizontalAlignment: Text.AlignHCenter
+                                    verticalAlignment: Text.AlignVCenter
+                                }
+
+                                background: Rectangle {
+                                    color: cloudGridBtn.isActive
+                                        ? Theme.bgSelected
+                                        : (cloudGridBtn.pressed ? Theme.bgPressed : (cloudGridBtn.hovered ? Theme.bgHover : "transparent"))
+                                    radius: Theme.radiusMd
+                                    border.color: cloudGridBtn.isActive
+                                        ? Theme.accent
+                                        : (cloudGridBtn.hovered ? Theme.borderHover : Theme.border)
+                                    border.width: 1
+                                }
+
+                                onClicked: {
+                                    try {
+                                        var curr = Utils.currentModel();
+                                        if (curr) {
+                                            curr.size = Qt.size(cloudGridBtn.gridSize, cloudGridBtn.gridSize);
+                                        }
+                                    } catch(e) {
+                                        console.log("[Grid Selector Error] Failed to change grid size:", e);
+                                    }
+                                    cloudMoreMenu.close();
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Dock tools row: Options (always visible), New Window & Instructions (KVision dock only; in Cloud they live inside cloudMoreMenu)
         RowLayout {
-            id: secondaryToolsRow
-            x: topToolBar.viewsOnLeft ? (topToolBar.xGrid - Theme.topBarSpacing - width) : (windowControlsRow.x + windowControlsRow.width + Theme.topBarSpacing)
+            id: dockToolsRow
+            width: implicitWidth
+            x: topToolBar.viewsOnLeft ? (moreButton.x - Theme.topBarSpacing - width) : (windowControlsRow.x + windowControlsRow.width + Theme.topBarSpacing)
             y: topToolBar.topInset
             height: Theme.topBarHeight
             spacing: Theme.topBarSpacing
 
             Button {
                 id: optionsButton
+                padding: 0
                 Layout.preferredWidth: Theme.topBarButtonSize
                 Layout.preferredHeight: Theme.topBarButtonSize
                 Layout.alignment: Qt.AlignVCenter
-                z: rootWindow.showUpdateGlow ? 2 : 0
+                z: (!topToolBar.viewsOnLeft && rootWindow.showUpdateGlow) ? 2 : 0
 
                 contentItem: Item {
                     anchors.fill: parent
 
-                    // Outer green pulsing glow wave when a new version is available
+                    // Outer green pulsing glow wave when a new version is available (KVision dock only)
                     Rectangle {
                         id: optionsUpdateGlowOuter
                         anchors.centerIn: parent
@@ -3616,24 +4025,24 @@ ApplicationWindow {
                         radius: 15
                         color: Theme.ok
                         opacity: 0.0
-                        visible: rootWindow.showUpdateGlow
+                        visible: !topToolBar.viewsOnLeft && rootWindow.showUpdateGlow
 
                         SequentialAnimation on scale {
-                            running: rootWindow.showUpdateGlow
+                            running: !topToolBar.viewsOnLeft && rootWindow.showUpdateGlow
                             loops: Animation.Infinite
                             PropertyAnimation { from: 1.0; to: 2.1; duration: 900; easing.type: Easing.OutQuad }
                             PropertyAnimation { from: 2.1; to: 1.0; duration: 900; easing.type: Easing.InQuad }
                         }
 
                         SequentialAnimation on opacity {
-                            running: rootWindow.showUpdateGlow
+                            running: !topToolBar.viewsOnLeft && rootWindow.showUpdateGlow
                             loops: Animation.Infinite
                             PropertyAnimation { from: 0.75; to: 0.0; duration: 900; easing.type: Easing.OutQuad }
                             PropertyAnimation { from: 0.0; to: 0.75; duration: 900; easing.type: Easing.InQuad }
                         }
                     }
 
-                    // Inner bright emerald halo
+                    // Inner bright emerald halo (KVision dock only)
                     Rectangle {
                         id: optionsUpdateGlowInner
                         anchors.centerIn: parent
@@ -3642,17 +4051,17 @@ ApplicationWindow {
                         radius: 15
                         color: Theme.okHover
                         opacity: 0.0
-                        visible: rootWindow.showUpdateGlow
+                        visible: !topToolBar.viewsOnLeft && rootWindow.showUpdateGlow
 
                         SequentialAnimation on scale {
-                            running: rootWindow.showUpdateGlow
+                            running: !topToolBar.viewsOnLeft && rootWindow.showUpdateGlow
                             loops: Animation.Infinite
                             PropertyAnimation { from: 1.0; to: 1.45; duration: 700; easing.type: Easing.OutQuad }
                             PropertyAnimation { from: 1.45; to: 1.0; duration: 700; easing.type: Easing.InQuad }
                         }
 
                         SequentialAnimation on opacity {
-                            running: rootWindow.showUpdateGlow
+                            running: !topToolBar.viewsOnLeft && rootWindow.showUpdateGlow
                             loops: Animation.Infinite
                             PropertyAnimation { from: 0.55; to: 0.12; duration: 700; easing.type: Easing.OutQuad }
                             PropertyAnimation { from: 0.12; to: 0.55; duration: 700; easing.type: Easing.InQuad }
@@ -3662,21 +4071,25 @@ ApplicationWindow {
                     Image {
                         id: optionsGearIcon
                         anchors.centerIn: parent
-                        width: 16
-                        height: 16
-                        sourceSize.width: 32
-                        sourceSize.height: 32
+                        width: Theme.topBarButtonIconSize
+                        height: Theme.topBarButtonIconSize
+                        sourceSize: Qt.size(width * 2, height * 2)
                         fillMode: Image.PreserveAspectFit
+                        smooth: true
+                        mipmap: true
                         source: {
-                            var colorStr = Theme.svg(rootWindow.showUpdateGlow
+                            var colorStr = Theme.svg(rootWindow.showUpdateGlow && !topToolBar.viewsOnLeft
                                 ? (optionsButton.hovered ? Theme.iconOptionsUpdateHover : Theme.iconOptionsUpdate)
                                 : (optionsButton.hovered ? Theme.iconOptionsHover : Theme.iconOptions));
+                            if (topToolBar.viewsOnLeft) {
+                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h9M17 7h3M4 17h3M11 17h9'/><circle cx='15' cy='7' r='2'/><circle cx='9' cy='17' r='2'/></svg>";
+                            }
                             return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='3'></circle><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z'></path></svg>";
                         }
 
                         SequentialAnimation on opacity {
                             id: optionsGearPulseAnim
-                            running: rootWindow.showUpdateGlow
+                            running: !topToolBar.viewsOnLeft && rootWindow.showUpdateGlow
                             loops: Animation.Infinite
                             onRunningChanged: {
                                 if (!running) {
@@ -3687,21 +4100,33 @@ ApplicationWindow {
                             PropertyAnimation { from: 0.55; to: 1.0; duration: 700; easing.type: Easing.InOutQuad }
                         }
                     }
+
+                    // Subtle 10px green update dot badge in Cloud mode
+                    Rectangle {
+                        visible: topToolBar.viewsOnLeft && rootWindow.showUpdateGlow
+                        anchors.top: parent.top
+                        anchors.right: parent.right
+                        anchors.margins: 4
+                        width: 10
+                        height: 10
+                        radius: 5
+                        color: Theme.ok
+                    }
                 }
 
                 background: Rectangle {
-                    color: rootWindow.showUpdateGlow
+                    color: (!topToolBar.viewsOnLeft && rootWindow.showUpdateGlow)
                         ? (optionsButton.pressed ? Theme.okTint : (optionsButton.hovered ? Theme.rgba(Theme.ok, 0.30) : Theme.okTint))
                         : ((topToolBar.viewsOnLeft && optionsWindow.visible)
                             ? Theme.bgSelected
                             : (optionsButton.pressed ? Theme.topBarButtonBgPressed : (optionsButton.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)))
                     radius: Theme.topBarButtonRadius
-                    border.color: rootWindow.showUpdateGlow
+                    border.color: (!topToolBar.viewsOnLeft && rootWindow.showUpdateGlow)
                         ? (optionsButton.hovered ? Theme.okHover : Theme.ok)
                         : ((topToolBar.viewsOnLeft && optionsWindow.visible)
                             ? Theme.accent
-                            : (optionsButton.hovered ? Theme.primaryHighlight : Theme.topBarButtonBorder))
-                    border.width: rootWindow.showUpdateGlow ? 1.5 : ((topToolBar.viewsOnLeft && optionsWindow.visible) ? 1 : Theme.topBarButtonBorderWidth)
+                            : (optionsButton.hovered ? (topToolBar.viewsOnLeft ? Theme.borderHover : Theme.primaryHighlight) : Theme.topBarButtonBorder))
+                    border.width: (!topToolBar.viewsOnLeft && rootWindow.showUpdateGlow) ? 1.5 : ((topToolBar.viewsOnLeft && optionsWindow.visible) ? 1 : Theme.topBarButtonBorderWidth)
                 }
 
                 onClicked: {
@@ -3722,20 +4147,25 @@ ApplicationWindow {
 
             Button {
                 id: newWindowButton
+                padding: 0
+                visible: !topToolBar.viewsOnLeft
                 Layout.preferredWidth: Theme.topBarButtonSize
                 Layout.preferredHeight: Theme.topBarButtonSize
                 Layout.alignment: Qt.AlignVCenter
 
-                contentItem: Image {
-                    anchors.centerIn: parent
-                    width: 16
-                    height: 16
-                    sourceSize.width: 16
-                    sourceSize.height: 16
-                    fillMode: Image.PreserveAspectFit
-                    source: {
-                        var colorStr = Theme.svg(newWindowButton.hovered ? Theme.iconNewWindowHover : Theme.iconNewWindow);
-                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='14' height='12' rx='2' ry='2'></rect><path d='M8 21h8'></path><path d='M12 17v4'></path><path d='M22 8v10a2 2 0 0 1-2 2H10'></path></svg>";
+                contentItem: Item {
+                    Image {
+                        anchors.centerIn: parent
+                        width: Theme.topBarButtonIconSize
+                        height: Theme.topBarButtonIconSize
+                        sourceSize: Qt.size(width * 2, height * 2)
+                        fillMode: Image.PreserveAspectFit
+                        smooth: true
+                        mipmap: true
+                        source: {
+                            var colorStr = Theme.svg(newWindowButton.hovered ? Theme.iconNewWindowHover : Theme.iconNewWindow);
+                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='14' height='12' rx='2' ry='2'></rect><path d='M8 21h8'></path><path d='M12 17v4'></path><path d='M22 8v10a2 2 0 0 1-2 2H10'></path></svg>";
+                        }
                     }
                 }
 
@@ -3758,20 +4188,25 @@ ApplicationWindow {
 
             Button {
                 id: instructionsButton
+                padding: 0
+                visible: !topToolBar.viewsOnLeft
                 Layout.preferredWidth: Theme.topBarButtonSize
                 Layout.preferredHeight: Theme.topBarButtonSize
                 Layout.alignment: Qt.AlignVCenter
 
-                contentItem: Image {
-                    anchors.centerIn: parent
-                    width: 16
-                    height: 16
-                    sourceSize.width: 16
-                    sourceSize.height: 16
-                    fillMode: Image.PreserveAspectFit
-                    source: {
-                        var colorStr = Theme.svg(instructionsButton.hovered ? Theme.iconInstructionsHover : Theme.iconInstructions);
-                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'></path><path d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'></path></svg>";
+                contentItem: Item {
+                    Image {
+                        anchors.centerIn: parent
+                        width: Theme.topBarButtonIconSize
+                        height: Theme.topBarButtonIconSize
+                        sourceSize: Qt.size(width * 2, height * 2)
+                        fillMode: Image.PreserveAspectFit
+                        smooth: true
+                        mipmap: true
+                        source: {
+                            var colorStr = Theme.svg(instructionsButton.hovered ? Theme.iconInstructionsHover : Theme.iconInstructions);
+                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'></path><path d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'></path></svg>";
+                        }
                     }
                 }
 
@@ -3793,22 +4228,39 @@ ApplicationWindow {
                 ToolTip.visible: instructionsButton.hovered
                 ToolTip.text: qsTr("LNG_00013")
             }
+        }
+
+        // Status tools row: System Stats & NVR Status
+        RowLayout {
+            id: statusToolsRow
+            width: implicitWidth
+            x: topToolBar.viewsOnLeft ? (dockToolsRow.x - Theme.topBarSpacing - width) : (dockToolsRow.x + dockToolsRow.width + Theme.topBarSpacing)
+            y: topToolBar.topInset
+            height: Theme.topBarHeight
+            spacing: Theme.topBarSpacing
 
             Button {
                 id: systemStatsSwitch
+                padding: 0
                 checkable: true
                 checked: false
                 Layout.preferredWidth: Theme.topBarButtonSize
                 Layout.preferredHeight: Theme.topBarButtonSize
                 Layout.alignment: Qt.AlignVCenter
 
-                contentItem: Image {
-                    anchors.centerIn: parent
-                    width: 16
-                    height: 16
-                    source: {
-                        var colorStr = Theme.svg(systemStatsSwitch.pressed ? Theme.iconHover : (systemStatsSwitch.checked ? Theme.iconStatsActive : (systemStatsSwitch.hovered ? Theme.iconStatsHover : Theme.iconStats)));
-                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='20' x2='18' y2='10'></line><line x1='12' y1='20' x2='12' y2='4'></line><line x1='6' y1='20' x2='6' y2='14'></line></svg>";
+                contentItem: Item {
+                    Image {
+                        anchors.centerIn: parent
+                        width: Theme.topBarButtonIconSize
+                        height: Theme.topBarButtonIconSize
+                        sourceSize: Qt.size(width * 2, height * 2)
+                        fillMode: Image.PreserveAspectFit
+                        smooth: true
+                        mipmap: true
+                        source: {
+                            var colorStr = Theme.svg(systemStatsSwitch.pressed ? Theme.iconHover : (systemStatsSwitch.checked ? Theme.iconStatsActive : (systemStatsSwitch.hovered ? Theme.iconStatsHover : Theme.iconStats)));
+                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='20' x2='18' y2='10'></line><line x1='12' y1='20' x2='12' y2='4'></line><line x1='6' y1='20' x2='6' y2='14'></line></svg>";
+                        }
                     }
                 }
 
@@ -3829,6 +4281,7 @@ ApplicationWindow {
 
             Button {
                 id: nvrStatusButton
+                padding: 0
                 visible: NvrStatusManager.monitoringEnabled && NvrStatusManager.hasConfiguredRecorders
                 Layout.preferredWidth: Theme.topBarButtonSize
                 Layout.preferredHeight: Theme.topBarButtonSize
@@ -3891,11 +4344,12 @@ ApplicationWindow {
 
                     Image {
                         anchors.centerIn: parent
-                        width: 16
-                        height: 16
-                        sourceSize.width: 16
-                        sourceSize.height: 16
+                        width: Theme.topBarButtonIconSize
+                        height: Theme.topBarButtonIconSize
+                        sourceSize: Qt.size(width * 2, height * 2)
                         fillMode: Image.PreserveAspectFit
+                        smooth: true
+                        mipmap: true
                         source: {
                             var colorStr = Theme.svg((topToolBar.viewsOnLeft && !NvrStatusManager.hasErrors) ? Theme.iconNvrView : Theme.iconNvrStatus);
                             return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='2' width='20' height='8' rx='2' ry='2'></rect><rect x='2' y='14' width='20' height='8' rx='2' ry='2'></rect><line x1='6' y1='6' x2='6.01' y2='6'></line><line x1='6' y1='18' x2='6.01' y2='18'></line></svg>";
@@ -3929,45 +4383,54 @@ ApplicationWindow {
             }
         }
 
-        // Divider between labeled primary tools and secondary tools in Cloud fullwidth mode
+        // Divider between labeled primary tools and status tools in Cloud fullwidth mode
         Rectangle {
             id: cloudToolsDivider
             visible: topToolBar.viewsOnLeft
-            x: secondaryToolsRow.x - Theme.topBarSpacing - 1
+            x: statusToolsRow.x - Theme.topBarSpacing - 1
             y: topToolBar.topInset + Math.round((Theme.topBarHeight - Theme.topBarDividerHeight) * 0.5)
             width: 1
             height: Theme.topBarDividerHeight
             color: Theme.topBarDividerColor
         }
 
-        // Primary labeled tools row (Archive + Search)
+        // Primary labeled tools row (Recordings, Find camera, Download — Download visible in BOTH KVision & Cloud!)
         RowLayout {
             id: cloudLabeledToolsRow
-            x: topToolBar.viewsOnLeft ? (cloudToolsDivider.x - Theme.topBarSpacing - width) : (secondaryToolsRow.x + secondaryToolsRow.width + Theme.topBarSpacing)
+            width: implicitWidth
+            x: topToolBar.viewsOnLeft ? (cloudToolsDivider.x - Theme.topBarSpacing - width) : (statusToolsRow.x + statusToolsRow.width + Theme.topBarSpacing)
             y: topToolBar.topInset
             height: Theme.topBarHeight
             spacing: Theme.topBarSpacing
 
             Button {
                 id: archiveButton
-                leftPadding: topToolBar.showToolLabels ? 10 : 0
-                rightPadding: topToolBar.showToolLabels ? 10 : 0
-                Layout.preferredWidth: topToolBar.showToolLabels ? implicitWidth : Theme.topBarButtonSize
+                padding: 0
+                leftPadding: topToolBar.showToolLabels ? 12 : 0
+                rightPadding: topToolBar.showToolLabels ? 12 : 0
+                implicitWidth: topToolBar.showToolLabels ? (archiveBtnRow.implicitWidth + leftPadding + rightPadding) : Theme.topBarButtonSize
+                Layout.preferredWidth: implicitWidth
                 Layout.preferredHeight: Theme.topBarButtonSize
                 Layout.alignment: Qt.AlignVCenter
 
-                contentItem: Row {
-                    anchors.centerIn: parent
-                    spacing: 6
-                    Image {
+                contentItem: Item {
+                    Row {
+                        id: archiveBtnRow
+                        anchors.centerIn: parent
+                        spacing: topToolBar.showToolLabels ? 6 : 0
+                        Image {
                         anchors.verticalCenter: parent.verticalCenter
-                        width: 16
-                        height: 16
-                        sourceSize.width: 32
-                        sourceSize.height: 32
+                        width: Theme.topBarButtonIconSize
+                        height: Theme.topBarButtonIconSize
+                        sourceSize: Qt.size(width * 2, height * 2)
                         fillMode: Image.PreserveAspectFit
+                        smooth: true
+                        mipmap: true
                         source: {
                             var colorStr = Theme.svg(archiveButton.hovered ? Theme.iconArchiveHover : Theme.iconArchive);
+                            if (topToolBar.viewsOnLeft) {
+                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3.5 2'/></svg>";
+                            }
                             return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12a9 9 0 1 0 3-6.7L3 8'/><path d='M3 3v5h5'/><polygon points='10,8.5 16,12 10,15.5' fill='" + colorStr + "' stroke='" + colorStr + "' stroke-width='1.2' stroke-linejoin='round'/></svg>";
                         }
                     }
@@ -3977,6 +4440,7 @@ ApplicationWindow {
                         text: qsTr("LNG_01117")
                         font.pixelSize: Theme.fontSizeMd
                         color: Theme.textPrimary
+                    }
                     }
                 }
 
@@ -3999,23 +4463,29 @@ ApplicationWindow {
 
             Button {
                 id: topBarSearchBtn
-                leftPadding: topToolBar.showToolLabels ? 10 : 0
-                rightPadding: topToolBar.showToolLabels ? 10 : 0
-                Layout.preferredWidth: topToolBar.showToolLabels ? implicitWidth : Theme.topBarButtonSize
+                padding: 0
+                leftPadding: topToolBar.showToolLabels ? 12 : 0
+                rightPadding: topToolBar.showToolLabels ? 12 : 0
+                implicitWidth: topToolBar.showToolLabels ? (searchBtnRow.implicitWidth + leftPadding + rightPadding) : Theme.topBarButtonSize
+                Layout.preferredWidth: implicitWidth
                 Layout.preferredHeight: Theme.topBarButtonSize
                 Layout.alignment: Qt.AlignVCenter
                 readonly property bool isActive: rootWindow.cameraSearchWindowInstance !== null
 
-                contentItem: Row {
-                    anchors.centerIn: parent
-                    spacing: 6
+                contentItem: Item {
+                    Row {
+                        id: searchBtnRow
+                        anchors.centerIn: parent
+                        spacing: topToolBar.showToolLabels ? 6 : 0
 
-                    Image {
+                        Image {
                         anchors.verticalCenter: parent.verticalCenter
-                        width: 15
-                        height: 15
-                        sourceSize: Qt.size(30, 30)
+                        width: Theme.topBarButtonIconSize
+                        height: Theme.topBarButtonIconSize
+                        sourceSize: Qt.size(width * 2, height * 2)
                         fillMode: Image.PreserveAspectFit
+                        smooth: true
+                        mipmap: true
                         source: {
                             var colorStr = Theme.svg(topBarSearchBtn.isActive ? Theme.iconSearchActive : (topBarSearchBtn.hovered ? Theme.iconSearchHover : Theme.iconSearch));
                             return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg>";
@@ -4027,6 +4497,7 @@ ApplicationWindow {
                         text: qsTr("LNG_01118")
                         font.pixelSize: Theme.fontSizeMd
                         color: Theme.textPrimary
+                    }
                     }
                 }
 
@@ -4046,11 +4517,67 @@ ApplicationWindow {
                 ToolTip.visible: topBarSearchBtn.hovered
                 ToolTip.text: qsTr("LNG_00656") + " (Ctrl+F / Ctrl+S)"
             }
+
+            Button {
+                id: topBarDownloadBtn
+                padding: 0
+                leftPadding: topToolBar.showToolLabels ? 12 : 0
+                rightPadding: topToolBar.showToolLabels ? 12 : 0
+                implicitWidth: topToolBar.showToolLabels ? (downloadBtnRow.implicitWidth + leftPadding + rightPadding) : Theme.topBarButtonSize
+                Layout.preferredWidth: implicitWidth
+                Layout.preferredHeight: Theme.topBarButtonSize
+                Layout.alignment: Qt.AlignVCenter
+                hoverEnabled: true
+
+                contentItem: Item {
+                    Row {
+                        id: downloadBtnRow
+                        anchors.centerIn: parent
+                        spacing: topToolBar.showToolLabels ? 6 : 0
+
+                        Image {
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: Theme.topBarButtonIconSize
+                        height: Theme.topBarButtonIconSize
+                        sourceSize: Qt.size(width * 2, height * 2)
+                        fillMode: Image.PreserveAspectFit
+                        smooth: true
+                        mipmap: true
+                        source: {
+                            var colorStr = Theme.svg(topBarDownloadBtn.hovered ? Theme.iconArchiveHover : Theme.iconArchive);
+                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'><path d='M12 4v11m-5-4.5 5 5 5-5M4 20h16'/></svg>";
+                        }
+                    }
+                    Text {
+                        visible: topToolBar.showToolLabels
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: qsTr("LNG_00021")
+                        font.pixelSize: Theme.fontSizeMd
+                        color: Theme.textPrimary
+                    }
+                    }
+                }
+
+                background: Rectangle {
+                    color: topBarDownloadBtn.pressed ? Theme.topBarButtonBgPressed : (topBarDownloadBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)
+                    radius: Theme.topBarButtonRadius
+                    border.color: topBarDownloadBtn.hovered ? (topToolBar.viewsOnLeft ? Theme.borderHover : Theme.accentBorder) : Theme.topBarButtonBorder
+                    border.width: Theme.topBarButtonBorderWidth
+                }
+
+                onClicked: rootWindow.openDownloadDialog()
+
+                ToolTip.delay: Compact.toolTipDelay
+                ToolTip.timeout: Compact.toolTipTimeout
+                ToolTip.visible: topBarDownloadBtn.hovered
+                ToolTip.text: qsTr("LNG_01121")
+            }
         }
 
-        // Grid expand chevron in top row + 4 expanded rows (More Options in row 1 + 3x3 grid sizes in rows 2-4)
+        // Grid expand chevron in top row + 4 expanded rows (KVision dock only; hidden in Cloud where it lives inside cloudMoreMenu)
         Item {
             id: gridContainer
+            visible: !topToolBar.viewsOnLeft
             x: topToolBar.xGrid
             y: topToolBar.topInset
             width: topToolBar.gridSectionWidth
@@ -4061,7 +4588,7 @@ ApplicationWindow {
             Rectangle {
                 visible: topToolBar.isFullWidthBar && topToolBar.hasGridExtension
                 anchors.fill: parent
-                color: (rootWindow.effectiveTopBarOverlapMode === "push")
+                color: (!Theme.topBarAllowTransparency || rootWindow.effectiveTopBarOverlapMode === "push")
                     ? Theme.topBarBgColor
                     : Theme.rgba(Theme.topBarBgColor, Math.max(0.0, Math.min(1.0, (100 - rootWindow.liveTopBarBgTransparency) / 100.0)))
                 border.color: Theme.topBarHasBottomBorder ? Theme.topBarBorderColor : "transparent"
@@ -4084,19 +4611,22 @@ ApplicationWindow {
                     width: Theme.topBarButtonSize
                     height: Theme.topBarButtonSize
 
-                    contentItem: Image {
-                        anchors.centerIn: parent
-                        width: 16
-                        height: 16
-                        sourceSize.width: 16
-                        sourceSize.height: 16
-                        fillMode: Image.PreserveAspectFit
-                        source: {
-                            var colorStr = Theme.svg(lockGridSwitch.expanded ? Theme.iconGridToggleActive : (lockGridSwitch.hovered ? Theme.iconGridToggleHover : Theme.iconGridToggle));
-                            if (lockGridSwitch.expanded) {
-                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='18 15 12 9 6 15'></polyline></svg>";
+                    contentItem: Item {
+                        Image {
+                            anchors.centerIn: parent
+                            width: Theme.topBarButtonIconSize
+                            height: Theme.topBarButtonIconSize
+                            sourceSize: Qt.size(width * 2, height * 2)
+                            fillMode: Image.PreserveAspectFit
+                            smooth: true
+                            mipmap: true
+                            source: {
+                                var colorStr = Theme.svg(lockGridSwitch.expanded ? Theme.iconGridToggleActive : (lockGridSwitch.hovered ? Theme.iconGridToggleHover : Theme.iconGridToggle));
+                                if (lockGridSwitch.expanded) {
+                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='18 15 12 9 6 15'></polyline></svg>";
+                                }
+                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>";
                             }
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>";
                         }
                     }
 
@@ -4125,16 +4655,19 @@ ApplicationWindow {
                     height: Theme.topBarButtonSize
                     anchors.horizontalCenter: parent.horizontalCenter
 
-                    contentItem: Image {
-                        anchors.centerIn: parent
-                        width: 16
-                        height: 16
-                        sourceSize.width: 16
-                        sourceSize.height: 16
-                        fillMode: Image.PreserveAspectFit
-                        source: {
-                            var colorStr = Theme.svg(moreOptionsButton.hovered ? Theme.iconMoreToolsHover : Theme.iconMoreTools);
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='3' y1='12' x2='21' y2='12'></line><line x1='3' y1='6' x2='21' y2='6'></line><line x1='3' y1='18' x2='21' y2='18'></line></svg>";
+                    contentItem: Item {
+                        Image {
+                            anchors.centerIn: parent
+                            width: Theme.topBarButtonIconSize
+                            height: Theme.topBarButtonIconSize
+                            sourceSize: Qt.size(width * 2, height * 2)
+                            fillMode: Image.PreserveAspectFit
+                            smooth: true
+                            mipmap: true
+                            source: {
+                                var colorStr = Theme.svg(moreOptionsButton.hovered ? Theme.iconMoreToolsHover : Theme.iconMoreTools);
+                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='3' y1='12' x2='21' y2='12'></line><line x1='3' y1='6' x2='21' y2='6'></line><line x1='3' y1='18' x2='21' y2='18'></line></svg>";
+                            }
                         }
                     }
 
@@ -4267,7 +4800,7 @@ ApplicationWindow {
         id: topEdgeErrorIndicator
         width: 54
         height: 28
-        x: topToolBar.x + secondaryToolsRow.x + nvrStatusButton.x + nvrStatusButton.width / 2 - width / 2
+        x: topToolBar.x + statusToolsRow.x + nvrStatusButton.x + nvrStatusButton.width / 2 - width / 2
         anchors.top: parent.top
         color: "transparent"
         z: 100000 // On top of everything
@@ -4822,6 +5355,20 @@ ApplicationWindow {
         return newIndex;
     }
 
+    function showRecorderView(ip) {
+        var idx = findNvrLayoutIndex(ip);
+        if (idx < 0) return false;
+        var m = layoutsCollectionModel.get(idx);
+        if (m && m.visible === false) {
+            m.visible = true;
+        }
+        stackLayout.currentIndex = idx;
+        if (typeof optionsWindow !== "undefined" && optionsWindow) {
+            optionsWindow.close();
+        }
+        return true;
+    }
+
     function restoreRecorderLayout(ip) {
         var needle = String(ip || "").trim();
         if (needle === "") return -1;
@@ -5011,6 +5558,11 @@ ApplicationWindow {
     ToolsWindow {
         id: toolsWindow
         visible: false
+    }
+
+    DownloadDialog {
+        id: liveDownloadDialog
+        parent: Overlay.overlay
     }
 
     // Premium semi-transparent draggable panel for system stats

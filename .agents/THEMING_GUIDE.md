@@ -245,7 +245,8 @@ Every SVG icon color is controlled via dedicated tokens so a theme can either ke
 | `viewsAlignment` | `Theme.topBarViewsAlignment` | `"right"` | `"right"` = controls left, views right; `"left"` = views left, controls right (in `"fullwidth"` mode) |
 | `showToolLabels` | `Theme.topBarShowToolLabels` | `false` | Hook for themes showing text labels beside top bar icons |
 | `showToolLabelsMinWidth` | `Theme.topBarShowToolLabelsMinWidth` | `1200` | Responsive width threshold for `showToolLabels` |
-| `bgColor` | `Theme.topBarBgColor` | `#121214` | Base bar background color (combined with user transparency slider) |
+| `allowTransparency` | `Theme.topBarAllowTransparency` | `true` | Controls whether user top-bar transparency slider applies (`false` locks solid `bgColor` across all windows and disables the slider in Settings — e.g. Cloud themes) |
+| `bgColor` | `Theme.topBarBgColor` | `#121214` | Base bar background color (combined with user transparency slider when `allowTransparency` is `true`) |
 | `borderColor` | `Theme.topBarBorderColor` | `#2a3540` | Bottom border color in `"fullwidth"` mode |
 | `hasBottomBorder` | `Theme.topBarHasBottomBorder` | `false` | Draw 1px bottom border under full-width bar |
 | `dividerColor` / `dividerHeight` | `Theme.topBarDivider*` | `#2a3540` / `20` | Vertical divider between sections |
@@ -269,9 +270,11 @@ When creating a **light theme**, window/dialog chrome becomes bright while video
 
 ---
 
-### 3.6 `typography` & `metrics` — Sizes, Radii & Structural Dimensions
+### 3.6 `typography`, `metrics` & `settings` — Sizes, Radii & Options Layout
 
 - **`typography`**: `fontFamily`, `sizeXs` (9), `sizeSm` (10), `sizeBase` (12), `sizeMd` (13), `sizeLg` (16), `sizeTitle` (18), `sizeHero` (24).
+- **`settings`**: Controls the Options window layout, navigation style, card titles, padding, and typography (`"classic"` KVision indented sidebar with left accent stripe & accent headers vs `"cloud"` flush-left flat sidebar, `248px` width, compact horizontal logo header, Layout Tools nav entry, Dark/Light quick toggle, card titles placed cleanly inside framed panels, and `18px`/`15px`/`13px` typography):
+  - `style` (`Theme.settingsStyle`), `sidebarWidth`, `sidebarPadding`, `navSpacing`, `navItemHeight`, `navSubItemHeight`, `navNestedItemHeight`, `navFontSize`, `navSubFontSize`, `pageTitleSize`, `pageTitleUseAccent` (`Theme.settingsPageTitleColor`), `sectionTitleSize`, `sectionTitleUseAccent` (`Theme.settingsSectionTitleColor`), `sectionTitleInsideCard`, `bodyFontSize`, `hintFontSize`, `cardPadding`, `cardRadius`, `pageMarginX`, `pageSpacing`.
 - **`metrics`**:
   - Spacing: `spacingXs`, `spacingSm`, `spacingMd`, `spacingLg`, `spacingXl`, `buttonPadding`, `contentPadding`, `panelPadding`, `dialogPadding`.
   - Radii: `radiusXs`, `radiusSm`, `radiusMd`, `radiusLg`, `radiusXl`, `buttonRadius` (`-1` = pill `height/2`, `>= 0` = fixed px like `6`), `cardRadius`, `dialogRadius`, `inputRadius`.

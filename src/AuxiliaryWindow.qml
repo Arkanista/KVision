@@ -277,7 +277,7 @@ ThemedWindow {
         height: Math.max(Theme.topBarAuxHeight, Math.max(hasGridExtension ? (auxGridColumn.implicitHeight + 14) : Theme.topBarAuxHeight, Theme.badgeViewStyle === "tab" ? auxViewsArea.contentHeight : (auxViewsArea.contentHeight + 14)))
         anchors.left: parent.left
         anchors.right: parent.right
-        color: (Theme.topBarStyle === "fullwidth" && rootWindow && rootWindow.effectiveTopBarOverlapMode === "push")
+        color: (!Theme.topBarAllowTransparency || (Theme.topBarStyle === "fullwidth" && rootWindow && rootWindow.effectiveTopBarOverlapMode === "push"))
             ? Theme.topBarBgColor
             : Theme.rgba(Theme.topBarBgColor, Math.max(0.0, Math.min(1.0, (100 - (rootWindow ? rootWindow.liveTopBarBgTransparency : 20)) / 100.0)))
         z: 9999
@@ -344,16 +344,19 @@ ThemedWindow {
                     Layout.preferredHeight: Theme.topBarButtonSize
                     Layout.alignment: Qt.AlignVCenter
 
-                    contentItem: Image {
-                        anchors.centerIn: parent
-                        width: Theme.topBarButtonIconSize
-                        height: Theme.topBarButtonIconSize
-                        sourceSize.width: Theme.topBarButtonIconSize * 2
-                        sourceSize.height: Theme.topBarButtonIconSize * 2
-                        fillMode: Image.PreserveAspectFit
-                        source: {
-                            var colorStr = Theme.svg(optionsButton.hovered ? Theme.iconOptionsHover : Theme.iconOptions);
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='3'></circle><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z'></path></svg>";
+                    contentItem: Item {
+                        Image {
+                            anchors.centerIn: parent
+                            width: Theme.topBarButtonIconSize
+                            height: Theme.topBarButtonIconSize
+                            sourceSize: Qt.size(width * 2, height * 2)
+                            fillMode: Image.PreserveAspectFit
+                            smooth: true
+                            mipmap: true
+                            source: {
+                                var colorStr = Theme.svg(optionsButton.hovered ? Theme.iconOptionsHover : Theme.iconOptions);
+                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='3'></circle><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z'></path></svg>";
+                            }
                         }
                     }
 
@@ -386,16 +389,19 @@ ThemedWindow {
                     Layout.preferredHeight: Theme.topBarButtonSize
                     Layout.alignment: Qt.AlignVCenter
 
-                    contentItem: Image {
-                        anchors.centerIn: parent
-                        width: Theme.topBarButtonIconSize
-                        height: Theme.topBarButtonIconSize
-                        sourceSize.width: Theme.topBarButtonIconSize * 2
-                        sourceSize.height: Theme.topBarButtonIconSize * 2
-                        fillMode: Image.PreserveAspectFit
-                        source: {
-                            var colorStr = Theme.svg(newWindowButton.hovered ? Theme.iconNewWindowHover : Theme.iconNewWindow);
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='14' height='12' rx='2' ry='2'></rect><path d='M8 21h8'></path><path d='M12 17v4'></path><path d='M22 8v10a2 2 0 0 1-2 2H10'></path></svg>";
+                    contentItem: Item {
+                        Image {
+                            anchors.centerIn: parent
+                            width: Theme.topBarButtonIconSize
+                            height: Theme.topBarButtonIconSize
+                            sourceSize: Qt.size(width * 2, height * 2)
+                            fillMode: Image.PreserveAspectFit
+                            smooth: true
+                            mipmap: true
+                            source: {
+                                var colorStr = Theme.svg(newWindowButton.hovered ? Theme.iconNewWindowHover : Theme.iconNewWindow);
+                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='14' height='12' rx='2' ry='2'></rect><path d='M8 21h8'></path><path d='M12 17v4'></path><path d='M22 8v10a2 2 0 0 1-2 2H10'></path></svg>";
+                            }
                         }
                     }
 
@@ -422,16 +428,19 @@ ThemedWindow {
                     Layout.preferredHeight: Theme.topBarButtonSize
                     Layout.alignment: Qt.AlignVCenter
 
-                    contentItem: Image {
-                        anchors.centerIn: parent
-                        width: Theme.topBarButtonIconSize
-                        height: Theme.topBarButtonIconSize
-                        sourceSize.width: Theme.topBarButtonIconSize * 2
-                        sourceSize.height: Theme.topBarButtonIconSize * 2
-                        fillMode: Image.PreserveAspectFit
-                        source: {
-                            var colorStr = Theme.svg(instructionsButton.hovered ? Theme.iconInstructionsHover : Theme.iconInstructions);
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'></path><path d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'></path></svg>";
+                    contentItem: Item {
+                        Image {
+                            anchors.centerIn: parent
+                            width: Theme.topBarButtonIconSize
+                            height: Theme.topBarButtonIconSize
+                            sourceSize: Qt.size(width * 2, height * 2)
+                            fillMode: Image.PreserveAspectFit
+                            smooth: true
+                            mipmap: true
+                            source: {
+                                var colorStr = Theme.svg(instructionsButton.hovered ? Theme.iconInstructionsHover : Theme.iconInstructions);
+                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'></path><path d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'></path></svg>";
+                            }
                         }
                     }
 
@@ -477,16 +486,22 @@ ThemedWindow {
 
                         property bool isActive: auxWindow.visibility === Window.FullScreen
 
-                        contentItem: Image {
-                            anchors.centerIn: parent
-                            width: 14
-                            height: 14
-                            source: {
-                                var colorStr = Theme.svg(fullScreenBtn.isActive ? Theme.textOnPrimary : (fullScreenBtn.hovered ? Theme.iconHover : Theme.iconMuted));
-                                if (fullScreenBtn.isActive) {
-                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M4 10h6V4m10 6h-6V4M4 14h6v6m10-6h-6v6'></path></svg>";
-                                } else {
-                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3'></path></svg>";
+                        contentItem: Item {
+                            Image {
+                                anchors.centerIn: parent
+                                width: 14
+                                height: 14
+                                sourceSize: Qt.size(width * 2, height * 2)
+                                fillMode: Image.PreserveAspectFit
+                                smooth: true
+                                mipmap: true
+                                source: {
+                                    var colorStr = Theme.svg(fullScreenBtn.isActive ? Theme.textOnPrimary : (fullScreenBtn.hovered ? Theme.iconHover : Theme.iconMuted));
+                                    if (fullScreenBtn.isActive) {
+                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M4 10h6V4m10 6h-6V4M4 14h6v6m10-6h-6v6'></path></svg>";
+                                    } else {
+                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3'></path></svg>";
+                                    }
                                 }
                             }
                         }
@@ -525,19 +540,22 @@ ThemedWindow {
                             height: Theme.topBarGridButtonSize
                             anchors.horizontalCenter: parent.horizontalCenter
 
-                            contentItem: Image {
-                                anchors.centerIn: parent
-                                width: Theme.topBarButtonIconSize
-                                height: Theme.topBarButtonIconSize
-                                sourceSize.width: Theme.topBarButtonIconSize * 2
-                                sourceSize.height: Theme.topBarButtonIconSize * 2
-                                fillMode: Image.PreserveAspectFit
-                                source: {
-                                    var colorStr = Theme.svg(lockGridSwitch.expanded ? Theme.iconGridToggleActive : (lockGridSwitch.hovered ? Theme.iconGridToggleHover : Theme.iconGridToggle));
-                                    if (lockGridSwitch.expanded) {
-                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='18 15 12 9 6 15'></polyline></svg>";
+                            contentItem: Item {
+                                Image {
+                                    anchors.centerIn: parent
+                                    width: Theme.topBarButtonIconSize
+                                    height: Theme.topBarButtonIconSize
+                                    sourceSize: Qt.size(width * 2, height * 2)
+                                    fillMode: Image.PreserveAspectFit
+                                    smooth: true
+                                    mipmap: true
+                                    source: {
+                                        var colorStr = Theme.svg(lockGridSwitch.expanded ? Theme.iconGridToggleActive : (lockGridSwitch.hovered ? Theme.iconGridToggleHover : Theme.iconGridToggle));
+                                        if (lockGridSwitch.expanded) {
+                                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='18 15 12 9 6 15'></polyline></svg>";
+                                        }
+                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>";
                                     }
-                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>";
                                 }
                             }
 
@@ -568,16 +586,19 @@ ThemedWindow {
                             height: Theme.topBarGridButtonSize
                             anchors.horizontalCenter: parent.horizontalCenter
 
-                            contentItem: Image {
-                                anchors.centerIn: parent
-                                width: Theme.topBarButtonIconSize
-                                height: Theme.topBarButtonIconSize
-                                sourceSize.width: Theme.topBarButtonIconSize * 2
-                                sourceSize.height: Theme.topBarButtonIconSize * 2
-                                fillMode: Image.PreserveAspectFit
-                                source: {
-                                    var colorStr = Theme.svg(moreOptionsButton.hovered ? Theme.iconMoreToolsHover : Theme.iconMoreTools);
-                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='3' y1='12' x2='21' y2='12'></line><line x1='3' y1='6' x2='21' y2='6'></line><line x1='3' y1='18' x2='21' y2='18'></line></svg>";
+                            contentItem: Item {
+                                Image {
+                                    anchors.centerIn: parent
+                                    width: Theme.topBarButtonIconSize
+                                    height: Theme.topBarButtonIconSize
+                                    sourceSize: Qt.size(width * 2, height * 2)
+                                    fillMode: Image.PreserveAspectFit
+                                    smooth: true
+                                    mipmap: true
+                                    source: {
+                                        var colorStr = Theme.svg(moreOptionsButton.hovered ? Theme.iconMoreToolsHover : Theme.iconMoreTools);
+                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='3' y1='12' x2='21' y2='12'></line><line x1='3' y1='6' x2='21' y2='6'></line><line x1='3' y1='18' x2='21' y2='18'></line></svg>";
+                                    }
                                 }
                             }
 

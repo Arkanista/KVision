@@ -144,7 +144,7 @@ RootWindow.qml (Primary Window) / AuxiliaryWindow.qml (Multi-Monitor Auxiliary W
 │   ├── Decoding & Quality tab (Global CPU/Auto GPU, maxGpuSlots, allowGpuInAuxiliary, showDecodingDetails, Global Auto/Main/Sub stream switch)
 │   ├── Remote Control tab (HTTPS/HTTP toggle, port, credentials, custom cert/key, clickable LAN URLs, restart)
 │   ├── Views & Layout Groups manager (per-layout Default/GPU/CPU toggle & Restore NVR view action)
-│   └── Recorders list (NvrSettingsPanel.qml, NvrCamerasWindow.qml with live thumbnails, per-camera enable/disable, PTZ toggle, video fit toggle)
+│   └── Recorders list (NvrSettingsPanel.qml, RecorderCard.qml, NvrCamerasWindow.qml with live thumbnails, per-camera enable/disable, PTZ toggle, video fit toggle)
 ├── RootWindow.qml Stats Overlay (dual-line CPU %, GPU %, VRAM, and NET rolling charts)
 ├── remote.html (LAN Web Remote Control UI: main + per-aux-window cards, fullscreen, live grid preview & snapshots, per-layout decoding, dual-line stats modal, overlay/context-menu checkboxes, config export/import)
 ├── ToolsWindow.qml (Layout & Grid Tools: Video Fit sync/reset, Resize grid, Merge/Split Selected Cell, Esc-to-close)

@@ -267,6 +267,7 @@ QtObject {
     readonly property string topBarViewsAlignment: spec.topBar.viewsAlignment
     readonly property bool topBarShowToolLabels: spec.topBar.showToolLabels === true
     readonly property int topBarShowToolLabelsMinWidth: spec.topBar.showToolLabelsMinWidth
+    readonly property bool topBarAllowTransparency: spec.topBar.allowTransparency !== false
     readonly property color topBarBgColor: spec.topBar.bgColor
     readonly property color topBarBorderColor: spec.topBar.borderColor
     readonly property color topBarDividerColor: spec.topBar.dividerColor
@@ -375,6 +376,26 @@ QtObject {
 
     readonly property int toolTipDelay: spec.metrics.toolTipDelay
     readonly property int toolTipTimeout: spec.metrics.toolTipTimeout
+
+    // ---- Settings Panel Layout & Typography ----
+    readonly property string settingsStyle: spec.settings.style
+    readonly property int settingsSidebarPadding: spec.settings.sidebarPadding
+    readonly property int settingsNavSpacing: spec.settings.navSpacing
+    readonly property int settingsNavSubItemHeight: spec.settings.navSubItemHeight
+    readonly property int settingsNavNestedItemHeight: spec.settings.navNestedItemHeight
+    readonly property int settingsNavFontSize: spec.settings.navFontSize
+    readonly property int settingsNavSubFontSize: spec.settings.navSubFontSize
+    readonly property int settingsPageTitleSize: spec.settings.pageTitleSize
+    readonly property color settingsPageTitleColor: spec.settings.pageTitleUseAccent ? accent : textPrimary
+    readonly property int settingsSectionTitleSize: spec.settings.sectionTitleSize
+    readonly property color settingsSectionTitleColor: spec.settings.sectionTitleUseAccent ? accent : textPrimary
+    readonly property bool settingsSectionTitleInsideCard: spec.settings.sectionTitleInsideCard === true
+    readonly property int settingsBodyFontSize: spec.settings.bodyFontSize
+    readonly property int settingsHintFontSize: spec.settings.hintFontSize
+    readonly property int settingsCardPadding: spec.settings.cardPadding
+    readonly property real settingsCardRadius: spec.settings.cardRadius
+    readonly property int settingsPageMarginX: spec.settings.pageMarginX
+    readonly property int settingsPageSpacing: spec.settings.pageSpacing
 
     // ---- Theme Control & Helpers ----
     function setTheme(themeId) {

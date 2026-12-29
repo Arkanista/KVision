@@ -273,6 +273,7 @@ var DEFAULT_THEME = {
         viewsAlignment: "right", // "right" | "left"
         showToolLabels: false,
         showToolLabelsMinWidth: 1200,
+        allowTransparency: true,
         bgColor: "#121214",
         borderColor: "#2a3540",
         dividerColor: "#2a3540",
@@ -386,6 +387,29 @@ var DEFAULT_THEME = {
 
         toolTipDelay: 500,
         toolTipTimeout: 3000
+    },
+
+    settings: {
+        style: "classic",
+        sidebarWidth: 220,
+        sidebarPadding: 16,
+        navSpacing: 8,
+        navItemHeight: 40,
+        navSubItemHeight: 34,
+        navNestedItemHeight: 30,
+        navFontSize: 12,
+        navSubFontSize: 11,
+        pageTitleSize: 16,
+        pageTitleUseAccent: true,
+        sectionTitleSize: 12,
+        sectionTitleUseAccent: true,
+        sectionTitleInsideCard: false,
+        bodyFontSize: 12,
+        hintFontSize: 11,
+        cardPadding: 10,
+        cardRadius: 8,
+        pageMarginX: 24,
+        pageSpacing: 20
     }
 };
 
@@ -515,6 +539,15 @@ var KVISION_GREY_THEME = {
     },
 
     badges: {
+        viewBg: "#424242",
+        viewBgHover: "#545454",
+        viewBgPressed: "#333333",
+        viewBorder: "#626262",
+        viewBorderHover: "#7a7a7a",
+        groupPillBg: "#424242",
+        groupPillBgHover: "#545454",
+        groupPillBorder: "#626262",
+        groupPillBorderHover: "#7a7a7a",
         chipBg: "#525252",
         chipBorder: "#6c6c6c",
         chipText: "#eeeeee",
@@ -545,6 +578,16 @@ var KVISION_GREY_THEME = {
         warn: "#fbbf24",
         danger: "#f87171",
         info: "#38bdf8"
+    },
+
+    topBar: {
+        bgColor: "#2c2c2c",
+        borderColor: "#585858",
+        dividerColor: "#585858",
+        buttonBg: "#424242",
+        buttonBgHover: "#565656",
+        buttonBgPressed: "#333333",
+        buttonBorder: "#5e5e5e"
     },
 
     metrics: {
@@ -680,6 +723,33 @@ var KVISION_LIGHT_THEME = {
     },
 
     badges: {
+        viewBg: "#e2e8f0",
+        viewBgHover: "#d4dde8",
+        viewBgPressed: "#c4cfdd",
+        viewBgActive: "#0f766e",
+        viewBorder: "#94a3b8",
+        viewBorderHover: "#64748b",
+        viewBorderActive: "#0f766e",
+        viewText: "#1e293b",
+        viewTextHover: "#0f172a",
+        viewTextActive: "#ffffff",
+        viewTextCustom: "#0f172a",
+        groupPillBg: "#e2e8f0",
+        groupPillBgHover: "#d4dde8",
+        groupPillBgActive: "#ccfbf1",
+        groupPillBgActiveHover: "#b5f5ec",
+        groupPillBorder: "#94a3b8",
+        groupPillBorderHover: "#64748b",
+        groupPillBorderActive: "#0f766e",
+        groupTitleText: "#1e293b",
+        groupTitleTextHover: "#0f172a",
+        groupTitleTextActive: "#0f766e",
+        groupSubtitleText: "#115e59",
+        groupChevron: "#475569",
+        groupChevronHover: "#0f766e",
+        groupFrameBorder: "#94a3b8",
+        groupFrameBorderHover: "#64748b",
+        groupFrameBorderActive: "#0f766e",
         chipBg: "#eef2f6",
         chipBorder: "#cbd5e1",
         chipText: "#1e293b",
@@ -709,7 +779,42 @@ var KVISION_LIGHT_THEME = {
         ok: "#15803d",
         warn: "#b45309",
         danger: "#dc2626",
-        info: "#0369a1"
+        info: "#0369a1",
+
+        pin: "#e2e8f0",
+        pinHover: "#ffffff",
+        pinActive: "#2dd4bf",
+        stats: "#e2e8f0",
+        statsHover: "#ffffff",
+        statsActive: "#4ade80",
+        search: "#e2e8f0",
+        searchHover: "#2dd4bf",
+        searchActive: "#2dd4bf",
+        gridToggle: "#e2e8f0",
+        gridToggleHover: "#ffffff",
+        moreTools: "#e2e8f0",
+        moreToolsHover: "#ffffff",
+        sidebar: "#e2e8f0",
+        sidebarHover: "#ffffff",
+        sidebarActive: "#2dd4bf",
+        nvrView: "#334155",
+        nvrViewCustom: "#1e293b",
+        nvrViewHover: "#0f172a",
+        nvrViewLed: "#0f766e",
+        group: "#475569",
+        groupActive: "#0f766e",
+        groupHover: "#0f172a",
+        groupAccent: "#c2410c"
+    },
+
+    topBar: {
+        bgColor: "#cfd8e3",
+        borderColor: "#94a3b8",
+        dividerColor: "#94a3b8",
+        buttonBg: "#475569",
+        buttonBgHover: "#334155",
+        buttonBgPressed: "#1e293b",
+        buttonBorder: "#64748b"
     },
 
     metrics: {
@@ -865,7 +970,7 @@ var CLOUD_DARK_THEME = {
         viewBold: false,
         viewFontSize: 15,
         viewHeight: 52,
-        viewPaddingX: 12,
+        viewPaddingX: 14,
         viewIconSpacing: 6,
 
         groupPillBg: "#2a2a2a",
@@ -970,6 +1075,7 @@ var CLOUD_DARK_THEME = {
         viewsAlignment: "left",
         showToolLabels: true,
         showToolLabelsMinWidth: 1200,
+        allowTransparency: false,
         bgColor: "#171717",
         borderColor: "#404040",
         dividerColor: "#404040",
@@ -982,6 +1088,7 @@ var CLOUD_DARK_THEME = {
         paddingX: 8,
         spacing: 4,
         buttonSize: 36,
+        buttonIconSize: 18,
         buttonRadius: 6,
         buttonBg: "transparent",
         buttonBgHover: "#383838",
@@ -1022,14 +1129,37 @@ var CLOUD_DARK_THEME = {
     metrics: {
         controlHeight: 36,
         inputHeight: 36,
-        settingsSidebarWidth: 236,
-        settingsNavItemHeight: 42,
+        settingsSidebarWidth: 248,
+        settingsNavItemHeight: 36,
         buttonRadius: 6,
         cardRadius: 6,
         dialogRadius: 6,
         inputRadius: 6,
         gridCellEmptyBorder: "#383838",
         gridCellActiveBorder: "#57c0e6"
+    },
+
+    settings: {
+        style: "cloud",
+        sidebarWidth: 248,
+        sidebarPadding: 12,
+        navSpacing: 2,
+        navItemHeight: 36,
+        navSubItemHeight: 34,
+        navNestedItemHeight: 32,
+        navFontSize: 15,
+        navSubFontSize: 15,
+        pageTitleSize: 18,
+        pageTitleUseAccent: false,
+        sectionTitleSize: 15,
+        sectionTitleUseAccent: false,
+        sectionTitleInsideCard: true,
+        bodyFontSize: 15,
+        hintFontSize: 13,
+        cardPadding: 16,
+        cardRadius: 6,
+        pageMarginX: 24,
+        pageSpacing: 20
     }
 };
 
@@ -1179,7 +1309,7 @@ var CLOUD_LIGHT_THEME = {
         viewBold: false,
         viewFontSize: 15,
         viewHeight: 52,
-        viewPaddingX: 12,
+        viewPaddingX: 14,
         viewIconSpacing: 6,
 
         groupPillBg: "#fdfdfd",
@@ -1284,6 +1414,7 @@ var CLOUD_LIGHT_THEME = {
         viewsAlignment: "left",
         showToolLabels: true,
         showToolLabelsMinWidth: 1200,
+        allowTransparency: false,
         bgColor: "#f7f7f7",
         borderColor: "#d1d1d1",
         dividerColor: "#d1d1d1",
@@ -1296,6 +1427,7 @@ var CLOUD_LIGHT_THEME = {
         paddingX: 8,
         spacing: 4,
         buttonSize: 36,
+        buttonIconSize: 18,
         buttonRadius: 6,
         buttonBg: "transparent",
         buttonBgHover: "#e4e4e4",
@@ -1337,14 +1469,37 @@ var CLOUD_LIGHT_THEME = {
     metrics: {
         controlHeight: 36,
         inputHeight: 36,
-        settingsSidebarWidth: 236,
-        settingsNavItemHeight: 42,
+        settingsSidebarWidth: 248,
+        settingsNavItemHeight: 36,
         buttonRadius: 6,
         cardRadius: 6,
         dialogRadius: 6,
         inputRadius: 6,
         gridCellEmptyBorder: "#c4c4c4",
         gridCellActiveBorder: "#005e8f"
+    },
+
+    settings: {
+        style: "cloud",
+        sidebarWidth: 248,
+        sidebarPadding: 12,
+        navSpacing: 2,
+        navItemHeight: 36,
+        navSubItemHeight: 34,
+        navNestedItemHeight: 32,
+        navFontSize: 15,
+        navSubFontSize: 15,
+        pageTitleSize: 18,
+        pageTitleUseAccent: false,
+        sectionTitleSize: 15,
+        sectionTitleUseAccent: false,
+        sectionTitleInsideCard: true,
+        bodyFontSize: 15,
+        hintFontSize: 13,
+        cardPadding: 16,
+        cardRadius: 6,
+        pageMarginX: 24,
+        pageSpacing: 20
     }
 };
 

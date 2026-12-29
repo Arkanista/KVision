@@ -44,7 +44,9 @@ Button {
                 visible: control.iconSource !== ""
                 width: control.text !== "" ? (control.isMini ? 10 : (control.isSmall ? 12 : Theme.iconSizeMd)) : (control.isMini ? 16 : (control.isSmall ? 22 : Theme.iconSizeXl))
                 height: control.text !== "" ? (control.isMini ? 10 : (control.isSmall ? 12 : Theme.iconSizeMd)) : (control.isMini ? 16 : (control.isSmall ? 22 : Theme.iconSizeXl))
-                sourceSize: Qt.size(width, height)
+                sourceSize: Qt.size(Math.max(1, Math.round(width * 2)), Math.max(1, Math.round(height * 2)))
+                smooth: true
+                mipmap: true
                 anchors.verticalCenter: parent.verticalCenter
             }
 
@@ -55,6 +57,7 @@ Button {
                 font.pixelSize: control.isMini ? Theme.fontSizeXs : (control.isSmall ? Theme.fontSizeSm : Theme.fontSizeMd)
                 color: control.isCeladon ? Theme.textOnAccent : (control.isPrimary ? Theme.textOnPrimary : Theme.textPrimary)
                 verticalAlignment: Text.AlignVCenter
+                anchors.verticalCenter: parent.verticalCenter
             }
         }
     }

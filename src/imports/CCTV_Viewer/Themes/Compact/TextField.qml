@@ -51,6 +51,7 @@ T.TextField {
 
     padding: 6
     leftPadding: padding + 4
+    rightPadding: padding + 4
 
     color: control.palette.text
     selectionColor: control.palette.highlight

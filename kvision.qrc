@@ -104,6 +104,7 @@
         <file alias="Compact/ToolTip.qml">src/imports/CCTV_Viewer/Themes/Compact/ToolTip.qml</file>
         <file>images/github.svg</file>
         <file>src/NvrSettingsPanel.qml</file>
+        <file>src/RecorderCard.qml</file>
         <file>src/ViewGroupsPanel.qml</file>
         <file>src/CameraRenameWindow.qml</file>
         <file>src/CameraSearchWindow.qml</file>

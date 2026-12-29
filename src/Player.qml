@@ -1961,7 +1961,7 @@ FocusScope {
             }
             radius: Theme.osdRadius
             
-            implicitWidth: contentLayout.width + 8
+            implicitWidth: contentLayout.width + (Theme.osdBorderWidth === 0 ? 12 : 8)
             implicitHeight: contentLayout.height + 4
             
             Row {
@@ -2098,7 +2098,7 @@ FocusScope {
             }
             radius: Theme.osdRadius
 
-            implicitWidth: decodingInfoText.implicitWidth + 8
+            implicitWidth: decodingInfoText.implicitWidth + (Theme.osdBorderWidth === 0 ? 12 : 8)
             implicitHeight: decodingInfoText.implicitHeight + 4
 
             Text {
@@ -2148,7 +2148,7 @@ FocusScope {
             }
             radius: Theme.osdRadius
             
-            implicitWidth: cameraInfoText.implicitWidth + 8
+            implicitWidth: cameraInfoText.implicitWidth + (Theme.osdBorderWidth === 0 ? 12 : 8)
             implicitHeight: cameraInfoText.implicitHeight + 4
             
             Text {
