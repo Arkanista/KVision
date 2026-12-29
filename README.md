@@ -40,6 +40,10 @@
 | :---: | :---: |
 | <a href="images/screenshot_themes_cloud_light.png"><img src="images/screenshot_themes_cloud_light.png" width="380" alt="Cloud Light Theme: Color Themes"/></a> | <a href="images/screenshot_remote_control_cloud_light.png"><img src="images/screenshot_remote_control_cloud_light.png" width="380" alt="Cloud Light Theme: HTTPS Remote Control"/></a> |
 
+| Web Remote Control Panel (HTTPS) | Web Remote Control: Live Grid Preview |
+| :---: | :---: |
+| <a href="images/screenshot_webui_panel.jpg"><img src="images/screenshot_webui_panel.jpg" height="320" alt="Web Remote Control Panel (HTTPS)"/></a> | <a href="images/screenshot_webui_grid_preview.jpg"><img src="images/screenshot_webui_grid_preview.jpg" width="380" alt="Web Remote Control: Live Grid Preview"/></a> |
+
 | Synchronized Archive Playback & Timeline | NVR Camera List & Thumbnails |
 | :---: | :---: |
 | <a href="images/screenshot_archive_playback.png"><img src="images/screenshot_archive_playback.png" width="380" alt="Synchronized Archive Playback & Timeline"/></a> | <a href="images/screenshot_nvr_cameras.png"><img src="images/screenshot_nvr_cameras.png" width="380" alt="NVR Camera List & Thumbnails"/></a> |
