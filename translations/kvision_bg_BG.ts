@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Коригирани замръзвания/сривове на потребителския интерфейс на работния плот при промяна на езика, конфликт на отдалечено рестартиране в единичен екземпляр, интегрирано четене на статистика на GPU /proc/&lt;pid&gt;/fdinfo, именуване на оформлението на NVR по подразбиране в уеб панела и инструменти за оформление и мрежа, обвиване на версията на страничната лента на настройките и запазване на размера на прозореца при преходи на цял екран/увеличаване.</translation>
-        </message></context>
+        </message><message><source>LNG_01117</source><translation>Записи</translation></message><message><source>LNG_01118</source><translation>Намерете</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

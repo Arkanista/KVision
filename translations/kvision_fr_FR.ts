@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Correction du blocage/plantage de l'interface utilisateur du bureau lors d'un changement de langue, d'un conflit d'instance unique lors du redémarrage à distance, de la lecture des statistiques du GPU /proc/&lt;pid&gt;/fdinfo intégré, de la dénomination de la disposition NVR par défaut dans le panneau Web et des outils de mise en page et de grille, de l'habillage de la version de la barre latérale des paramètres et de la persistance de la taille de la fenêtre lors des transitions plein écran/agrandissement.</translation>
-        </message></context>
+        </message><message><source>LNG_01117</source><translation>Enregistrements</translation></message><message><source>LNG_01118</source><translation>Trouver</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

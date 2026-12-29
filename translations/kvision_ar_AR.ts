@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>تتجمد/تتعطل واجهة مستخدم سطح المكتب الثابتة عند تغيير اللغة، وتعارض مثيل واحد لإعادة التشغيل عن بُعد، وقراءة إحصائيات GPU /proc/&lt;pid&gt;/fdinfo المدمجة، وتسمية تخطيط NVR الافتراضية في لوحة الويب وأدوات التخطيط والشبكة، والتفاف إصدار الشريط الجانبي للإعدادات، واستمرار حجم النافذة عبر ملء الشاشة/تعظيم التحولات.</translation>
-        </message></context>
+        </message><message><source>LNG_01117</source><translation>التسجيلات</translation></message><message><source>LNG_01118</source><translation>يجد</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

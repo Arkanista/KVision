@@ -6,6 +6,7 @@ import CCTV_Viewer.Themes 1.0
 // reactively track the active KVision Theme.
 ApplicationWindow {
     color: Theme.bgWindow
+    font.pixelSize: Theme.fontSizeBase
 
     palette {
         window: Theme.bgWindow

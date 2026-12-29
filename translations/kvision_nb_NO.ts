@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Fikset skrivebordsgrensesnittet fryser/krasjer ved språkendring, ekstern omstart av enkeltforekomstkonflikt, integrert GPU /proc/&lt;pid&gt;/fdinfo-statistikklesing, standard NVR-layoutnavn i nettpanelet og layout- og rutenettverktøy, innpakning av sidefeltversjon for innstillinger og vedvarende vindusstørrelse på tvers av fullskjerms-/maksimeringsoverganger.</translation>
-        </message></context>
+        </message><message><source>LNG_01117</source><translation>Opptak</translation></message><message><source>LNG_01118</source><translation>Finne</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

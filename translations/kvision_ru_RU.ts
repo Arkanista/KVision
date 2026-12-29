@@ -130,7 +130,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Исправлены зависания/сбои пользовательского интерфейса рабочего стола при смене языка, конфликт удаленного перезапуска в одном экземпляре, встроенное чтение статистики графического процессора /proc/&lt;pid&gt;/fdinfo, именование макета NVR по умолчанию на веб-панели и в инструментах макета и сетки, перенос версий боковой панели настроек и сохранение размера окна при переходах в полноэкранный режим/максимум.</translation>
-        </message></context>
+        </message><message><source>LNG_01117</source><translation>Записи</translation></message><message><source>LNG_01118</source><translation>Находить</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Fast skrivbordsgränssnitt fryser/kraschar vid språkändring, fjärrstart av en instans konflikt, integrerad GPU /proc/&lt;pid&gt;/fdinfo statistikläsning, namngivning av standard NVR-layout i webbpanelen och Layout &amp; Grid Tools, Inställningars sidofältsversioner och fönsterstorleksbeständighet över helskärms-/maximera övergångar.</translation>
-        </message></context>
+        </message><message><source>LNG_01117</source><translation>Inspelningar</translation></message><message><source>LNG_01118</source><translation>Hitta</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

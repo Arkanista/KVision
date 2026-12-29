@@ -1096,7 +1096,7 @@ FocusScope {
                     Button {
                         id: btnRecorders
                         Layout.fillWidth: true
-                        height: 40
+                        height: Theme.settingsNavItemHeight
                         hoverEnabled: true
 
                         background: Rectangle {
@@ -1141,7 +1141,7 @@ FocusScope {
                                 text: qsTr("LNG_00313")
                                 color: tabsColumn.activeIndex === 2 ? Theme.accent : (btnRecorders.hovered ? Theme.textPrimary : Theme.textMuted)
                                 font {
-                                    pixelSize: 12
+                                    pixelSize: Theme.fontSizeBase
                                     bold: tabsColumn.activeIndex === 2
                                 }
                                 Layout.fillWidth: true
@@ -1155,7 +1155,7 @@ FocusScope {
                     Button {
                         id: btnPresets
                         Layout.fillWidth: true
-                        height: 40
+                        height: Theme.settingsNavItemHeight
                         hoverEnabled: true
 
                         background: Rectangle {
@@ -1200,7 +1200,7 @@ FocusScope {
                                 text: qsTr("LNG_00312")
                                 color: tabsColumn.activeIndex === 3 ? Theme.accent : (btnPresets.hovered ? Theme.textPrimary : Theme.textMuted)
                                 font {
-                                    pixelSize: 12
+                                    pixelSize: Theme.fontSizeBase
                                     bold: tabsColumn.activeIndex === 3
                                 }
                                 Layout.fillWidth: true
@@ -1275,7 +1275,7 @@ FocusScope {
                     Button {
                         id: btnSettings
                         Layout.fillWidth: true
-                        height: 40
+                        height: Theme.settingsNavItemHeight
                         hoverEnabled: true
 
                         background: Rectangle {
@@ -1320,7 +1320,7 @@ FocusScope {
                                 text: qsTr("LNG_00311")
                                 color: tabsColumn.activeIndex === 5 ? Theme.accent : (btnSettings.hovered ? Theme.textPrimary : Theme.textMuted)
                                 font {
-                                    pixelSize: 12
+                                    pixelSize: Theme.fontSizeBase
                                     bold: tabsColumn.activeIndex === 5
                                 }
                                 Layout.fillWidth: true
@@ -1579,7 +1579,7 @@ FocusScope {
                     Button {
                         id: btnImportExport
                         Layout.fillWidth: true
-                        height: 40
+                        height: Theme.settingsNavItemHeight
                         hoverEnabled: true
 
                         background: Rectangle {
@@ -1624,7 +1624,7 @@ FocusScope {
                                 text: qsTr("LNG_00551")
                                 color: tabsColumn.activeIndex === 7 ? Theme.accent : (btnImportExport.hovered ? Theme.textPrimary : Theme.textMuted)
                                 font {
-                                    pixelSize: 12
+                                    pixelSize: Theme.fontSizeBase
                                     bold: tabsColumn.activeIndex === 7
                                 }
                                 Layout.fillWidth: true
@@ -1638,7 +1638,7 @@ FocusScope {
                     Button {
                         id: btnChangelog
                         Layout.fillWidth: true
-                        height: 40
+                        height: Theme.settingsNavItemHeight
                         hoverEnabled: true
 
                         background: Rectangle {
@@ -1683,7 +1683,7 @@ FocusScope {
                                 text: qsTr("LNG_00310")
                                 color: tabsColumn.activeIndex === 8 ? Theme.accent : (btnChangelog.hovered ? Theme.textPrimary : Theme.textMuted)
                                 font {
-                                    pixelSize: 12
+                                    pixelSize: Theme.fontSizeBase
                                     bold: tabsColumn.activeIndex === 8
                                 }
                                 Layout.fillWidth: true
@@ -1697,7 +1697,7 @@ FocusScope {
                     Button {
                         id: btnAbout
                         Layout.fillWidth: true
-                        height: 40
+                        height: Theme.settingsNavItemHeight
                         hoverEnabled: true
 
                         background: Rectangle {
@@ -1738,7 +1738,7 @@ FocusScope {
                                 text: qsTr("LNG_01079")
                                 color: tabsColumn.activeIndex === 11 ? Theme.accent : (btnAbout.hovered ? Theme.textPrimary : Theme.textMuted)
                                 font {
-                                    pixelSize: 12
+                                    pixelSize: Theme.fontSizeBase
                                     bold: tabsColumn.activeIndex === 11
                                 }
                                 Layout.fillWidth: true

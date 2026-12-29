@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Behoben: Einfrieren/Abstürze der Desktop-Benutzeroberfläche bei Sprachwechsel, Remote-Neustart-Einzelinstanzkonflikt, integriertes GPU-/proc/&lt;pid&gt;/fdinfo-Statistiklesen, standardmäßige Benennung des NVR-Layouts im Web-Panel und in den Layout- und Raster-Tools, Seitenumbruch in der Einstellungen-Seitenleiste und Persistenz der Fenstergröße bei Vollbild-/Maximierungsübergängen.</translation>
-        </message></context>
+        </message><message><source>LNG_01117</source><translation>Aufnahmen</translation></message><message><source>LNG_01118</source><translation>Finden</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Risolti i problemi di blocco/arresto anomalo dell'interfaccia utente desktop al cambio di lingua, conflitto di istanza singola di riavvio remoto, lettura integrata delle statistiche GPU /proc/&lt;pid&gt;/fdinfo, denominazione del layout NVR predefinito nel pannello Web e Strumenti di layout e griglia, avvolgimento della versione della barra laterale Impostazioni e persistenza delle dimensioni della finestra durante le transizioni a schermo intero/massimizzazione.</translation>
-        </message></context>
+        </message><message><source>LNG_01117</source><translation>Registrazioni</translation></message><message><source>LNG_01118</source><translation>Trovare</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

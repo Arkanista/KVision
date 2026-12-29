@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Probleem opgelost dat de gebruikersinterface van de desktop vastloopt/crasht bij taalverandering, conflicten bij het op afstand herstarten van één exemplaar, geïntegreerde GPU /proc/&lt;pid&gt;/fdinfo statistieken lezen, standaard NVR-indelingsnaamgeving in het webpaneel en lay-out- en rasterhulpmiddelen, versie-inloop in de zijbalk van Instellingen en persistentie van venstergrootte over overgangen op volledig scherm/maximalisatie.</translation>
-        </message></context>
+        </message><message><source>LNG_01117</source><translation>Opnames</translation></message><message><source>LNG_01118</source><translation>Vinden</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Dil değişikliği sırasında masaüstü kullanıcı arayüzünün donması/çökmesi, uzaktan yeniden başlatma tek örnek çakışması, entegre GPU /proc/&lt;pid&gt;/fdinfo istatistik okuması, web panelinde ve Düzen ve Izgara Araçları, Ayarlar kenar çubuğu sürüm sarmada varsayılan NVR düzeni adlandırması ve tam ekran/en üst düzeye çıkarma geçişlerinde pencere boyutunun kalıcılığı düzeltildi.</translation>
-        </message></context>
+        </message><message><source>LNG_01117</source><translation>Kayıtlar</translation></message><message><source>LNG_01118</source><translation>Bulmak</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

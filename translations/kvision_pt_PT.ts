@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Corrigidos congelamentos/travamentos da interface de usuário da área de trabalho na mudança de idioma, conflito de instância única de reinicialização remota, leitura integrada de estatísticas de GPU /proc/&lt;pid&gt;/fdinfo, nomenclatura de layout NVR padrão no painel da web e ferramentas de layout e grade, ajuste de versão da barra lateral de configurações e persistência de tamanho de janela em transições de tela cheia/maximização.</translation>
-        </message></context>
+        </message><message><source>LNG_01117</source><translation>Gravações</translation></message><message><source>LNG_01118</source><translation>Encontrar</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

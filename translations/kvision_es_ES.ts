@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Se corrigió que la interfaz de usuario del escritorio se congelara/bloqueara al cambiar de idioma, reinicio remoto por conflicto de instancia única, lectura de estadísticas de GPU /proc/&lt;pid&gt;/fdinfo integrada, nomenclatura de diseño de NVR predeterminada en el panel web y herramientas de diseño y cuadrícula, ajuste de versiones de la barra lateral de configuración y persistencia del tamaño de la ventana en transiciones de pantalla completa/maximizar.</translation>
-        </message></context>
+        </message><message><source>LNG_01117</source><translation>Grabaciones</translation></message><message><source>LNG_01118</source><translation>Encontrar</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

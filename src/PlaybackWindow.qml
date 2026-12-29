@@ -2155,7 +2155,7 @@ ThemedWindow {
                                     }
                                     return isFetching ? "..." : "—";
                                 }
-                                color: (spanData !== undefined && spanData.earliestMs > 0) ? modelData.color : "#6d7f90"
+                                color: (spanData !== undefined && spanData.earliestMs > 0) ? modelData.color : Theme.textMuted
                                 font.pixelSize: 11
                                 font.bold: (spanData !== undefined && spanData.earliestMs > 0)
                                 Layout.alignment: Qt.AlignVCenter
@@ -2501,9 +2501,9 @@ ThemedWindow {
                         }
 
                         background: Rectangle {
-                            color: !clearSearchButton.enabled ? "transparent" : (clearSearchButton.pressed ? Theme.bgPressed : (clearSearchButton.hovered ? "#20ff0000" : Theme.bgSurface))
+                            color: !clearSearchButton.enabled ? "transparent" : (clearSearchButton.pressed ? Theme.bgPressed : (clearSearchButton.hovered ? Theme.dangerTint : Theme.bgSurface))
                             radius: 15
-                            border.color: !clearSearchButton.enabled ? Theme.bgSurface : (clearSearchButton.hovered ? Theme.dangerHover : Theme.border)
+                            border.color: !clearSearchButton.enabled ? "transparent" : (clearSearchButton.hovered ? Theme.dangerHover : Theme.border)
                             border.width: 1
                         }
 
@@ -2576,6 +2576,8 @@ ThemedWindow {
                                     Layout.fillWidth: true
                                     height: 28
                                     color: headerMouseArea.containsMouse ? Theme.bgHover : Theme.bgSurface
+                                    border.color: headerMouseArea.containsMouse ? Theme.borderHover : Theme.border
+                                    border.width: 1
                                     radius: 4
 
                                     readonly property var retData: rootWindow.recorderRetentionCache[recorderObj.ip]
@@ -2839,15 +2841,15 @@ ThemedWindow {
                                                      width: 15
                                                      height: 15
                                                      source: {
-                                                         var colorStr = addButton.hovered ? Theme.svg(Theme.iconFullscreenActive) : Theme.svg(Theme.iconMuted);
+                                                         var colorStr = addButton.hovered ? Theme.svg(Theme.badgeChipOkText) : Theme.svg(Theme.iconMuted);
                                                          return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='12' y1='5' x2='12' y2='19'></line><line x1='5' y1='12' x2='19' y2='12'></line></svg>";
                                                      }
                                                  }
 
                                                  background: Rectangle {
-                                                     color: addButton.pressed ? Theme.bgPressed : (addButton.hovered ? Theme.bgHover : Theme.rgba(Theme.bgSurface, 0.84))
+                                                     color: addButton.pressed ? Theme.bgPressed : (addButton.hovered ? Theme.bgHover : Theme.bgSurface)
                                                      radius: 6
-                                                     border.color: addButton.hovered ? Theme.okBright : Theme.border
+                                                     border.color: addButton.hovered ? Theme.okBorder : Theme.border
                                                      border.width: 1
                                                  }
 
@@ -2883,7 +2885,7 @@ ThemedWindow {
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
-                color: "black"
+                color: Theme.bgWindow
                 
                 Item {
                     id: videoContainer
@@ -2907,8 +2909,8 @@ ThemedWindow {
                                 id: tileContainer
                                 Layout.fillWidth: true
                                 Layout.fillHeight: true
-                                color: "black"
-                                border.color: slotData ? playbackWindow.getSlotColor(index) : ((index === selectedPlayerIndex) ? Theme.accent : Theme.bgSurface)
+                                color: slotData ? Theme.bgCanvas : Theme.bgEmptyCanvas
+                                border.color: slotData ? playbackWindow.getSlotColor(index) : ((index === selectedPlayerIndex) ? Theme.accent : Theme.gridCellEmptyBorder)
                                 border.width: 1
                                 z: fullScreen ? 100 : 1
                                 
@@ -3459,7 +3461,7 @@ ThemedWindow {
                                             radius: 6
                                             color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBgColor) ? rootWindow.actionBarBgColor() : Theme.bgPressed
                                             border.color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBorderColor) ? rootWindow.actionBarBorderColor() : Theme.rgba(Theme.border, 0.60)
-                                            border.width: 1
+                                            border.width: Theme.osdBorderWidth
                                             visible: tileContainer.isAudible
 
                                             Row {
@@ -3616,7 +3618,7 @@ ThemedWindow {
                                             radius: 6
                                             color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBgColor) ? rootWindow.actionBarBgColor() : Theme.bgPressed
                                             border.color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBorderColor) ? rootWindow.actionBarBorderColor() : Theme.rgba(Theme.border, 0.60)
-                                            border.width: 1
+                                            border.width: Theme.osdBorderWidth
 
                                             Row {
                                                 id: archiveActionBarRow
@@ -4057,12 +4059,12 @@ ThemedWindow {
                                     z: 15
                                     visible: slotData !== null
                                     
-                                    color: Theme.osdBgStrong
+                                    color: Theme.osdBorderWidth === 0 ? Theme.osdBg : Theme.osdBgStrong
                                     border {
                                         color: (index === selectedPlayerIndex) ? Theme.osdAccent : Theme.primary
-                                        width: 1
+                                        width: Theme.osdBorderWidth
                                     }
-                                    radius: 4
+                                    radius: Theme.osdRadius
                                     
                                     implicitWidth: cameraInfoContent.implicitWidth + 12
                                     implicitHeight: cameraInfoContent.implicitHeight + 6
@@ -4119,12 +4121,12 @@ ThemedWindow {
                                     z: 15
                                     visible: slotData !== null
                                     
-                                    color: Theme.rgba(Theme.bgSidebar, 0.67)
+                                    color: Theme.osdBorderWidth === 0 ? Theme.osdBg : Theme.osdBgStrong
                                     border {
-                                        color: (index === selectedPlayerIndex) ? Theme.okBright : "#8800dd00"
-                                        width: 1
+                                        color: Theme.osdOk
+                                        width: Theme.osdBorderWidth
                                     }
-                                    radius: 4
+                                    radius: Theme.osdRadius
                                     
                                     implicitWidth: timestampText.implicitWidth + 12
                                     implicitHeight: timestampText.implicitHeight + 6
@@ -4136,7 +4138,7 @@ ThemedWindow {
                                             var t = new Date(playheadTimeMs);
                                             return Qt.formatDateTime(t, "yyyy-MM-dd HH:mm:ss");
                                         }
-                                        color: Theme.okBright
+                                        color: Theme.osdOk
                                         font {
                                             pixelSize: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.viewSettings) ? rootWindow.viewSettings.viewportBadgeFontSize : 11
                                             bold: true
@@ -4455,7 +4457,7 @@ ThemedWindow {
                                 }
                                 background: Rectangle {
                                     radius: height / 2
-                                    color: timeJumpField.activeFocus ? "#141d24" : (timeJumpField.hovered ? Theme.bgHover : Theme.bgSurface)
+                                    color: timeJumpField.activeFocus ? Theme.bgInput : (timeJumpField.hovered ? Theme.bgHover : Theme.bgSurface)
                                     border.color: timeJumpField.activeFocus ? Theme.accent : (timeJumpField.hovered ? Theme.textMuted : Theme.border)
                                     border.width: 1
                                 }
@@ -5192,7 +5194,9 @@ ThemedWindow {
         height: Theme.topBarHeight + topInset
         width: isFullWidthBar ? parent.width : (topRowLayout.implicitWidth + Theme.topBarPaddingX * 2)
         anchors.horizontalCenter: parent.horizontalCenter
-        color: Theme.rgba(Theme.topBarBgColor, Math.max(0.0, Math.min(1.0, (100 - ((typeof rootWindow !== "undefined" && rootWindow) ? rootWindow.liveTopBarBgTransparency : 40)) / 100.0)))
+        color: (topToolBar.isFullWidthBar && typeof rootWindow !== "undefined" && rootWindow && rootWindow.effectiveTopBarOverlapMode === "push")
+            ? Theme.topBarBgColor
+            : Theme.rgba(Theme.topBarBgColor, Math.max(0.0, Math.min(1.0, (100 - ((typeof rootWindow !== "undefined" && rootWindow) ? rootWindow.liveTopBarBgTransparency : 40)) / 100.0)))
         z: 9999
         radius: isFullWidthBar ? 0 : Theme.topBarRadius
 
@@ -5240,13 +5244,13 @@ ThemedWindow {
                 anchors.right: parent.right
                 anchors.leftMargin: 12
                 anchors.rightMargin: 12
-                height: 44
+                height: Theme.topBarHeight
                 spacing: 6
 
                 Button {
                     id: closeButton
-                    Layout.preferredWidth: 30
-                    Layout.preferredHeight: 30
+                    Layout.preferredWidth: Theme.topBarButtonSize
+                    Layout.preferredHeight: Theme.topBarButtonSize
                     Layout.alignment: Qt.AlignVCenter
 
                     contentItem: Text {
@@ -5260,7 +5264,7 @@ ThemedWindow {
 
                     background: Rectangle {
                         color: closeButton.pressed ? Theme.dangerPressed : (closeButton.hovered ? Theme.dangerHover : Theme.dangerBase)
-                        radius: 15
+                        radius: Theme.topBarButtonRadius
                     }
 
                     onClicked: {
@@ -5275,8 +5279,8 @@ ThemedWindow {
 
                 Button {
                     id: pinButton
-                    Layout.preferredWidth: 30
-                    Layout.preferredHeight: 30
+                    Layout.preferredWidth: Theme.topBarButtonSize
+                    Layout.preferredHeight: Theme.topBarButtonSize
                     Layout.alignment: Qt.AlignVCenter
                     hoverEnabled: true
 
@@ -5305,12 +5309,12 @@ ThemedWindow {
                     }
 
                     background: Rectangle {
-                        color: pinButton.pressed ? Theme.bgPressed : (pinButton.hovered ? Theme.bgHover : Theme.bgSurface)
-                        radius: 15
+                        color: pinButton.pressed ? Theme.topBarButtonBgPressed : (pinButton.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)
+                        radius: Theme.topBarButtonRadius
                         border.color: pinButton.isPinned
                             ? (pinButton.hovered ? Theme.primaryHover : Theme.primary)
-                            : (pinButton.hovered ? Theme.borderHover : Theme.border)
-                        border.width: 1
+                            : (pinButton.hovered ? Theme.borderHover : Theme.topBarButtonBorder)
+                        border.width: pinButton.isPinned ? 1 : Theme.topBarButtonBorderWidth
                     }
 
                     onClicked: {
@@ -5325,8 +5329,8 @@ ThemedWindow {
 
                 Button {
                     id: fullScreenBtn
-                    Layout.preferredWidth: 30
-                    Layout.preferredHeight: 30
+                    Layout.preferredWidth: Theme.topBarButtonSize
+                    Layout.preferredHeight: Theme.topBarButtonSize
                     Layout.alignment: Qt.AlignVCenter
                     hoverEnabled: true
 
@@ -5337,7 +5341,7 @@ ThemedWindow {
                         width: 16
                         height: 16
                         source: {
-                            var colorStr = fullScreenBtn.hovered ? Theme.svg(Theme.iconAccent) : (fullScreenBtn.isActive ? Theme.svg(Theme.iconAccent) : "%2300b09b");
+                            var colorStr = fullScreenBtn.hovered ? Theme.svg(Theme.iconAccent) : (fullScreenBtn.isActive ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconFullscreen));
                             if (fullScreenBtn.isActive) {
                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='m14 10 7-7m-7 7h6m-6 0V4M10 14 3 21m7-7H4m6 0v6M14 14l7 7m-7-7v6m0-6h6M10 10 3 3m7 7V4m0 6H4'></path></svg>";
                             } else {
@@ -5347,10 +5351,10 @@ ThemedWindow {
                     }
 
                     background: Rectangle {
-                        color: fullScreenBtn.pressed ? Theme.bgPressed : (fullScreenBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                        radius: 15
-                        border.color: fullScreenBtn.hovered ? Theme.accent : Theme.border
-                        border.width: 1
+                        color: fullScreenBtn.pressed ? Theme.topBarButtonBgPressed : (fullScreenBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)
+                        radius: Theme.topBarButtonRadius
+                        border.color: fullScreenBtn.hovered ? Theme.accent : Theme.topBarButtonBorder
+                        border.width: fullScreenBtn.hovered ? 1 : Theme.topBarButtonBorderWidth
                     }
 
                     onClicked: {
@@ -5365,8 +5369,8 @@ ThemedWindow {
 
                 Button {
                     id: sidebarToggleBtn
-                    Layout.preferredWidth: 30
-                    Layout.preferredHeight: 30
+                    Layout.preferredWidth: Theme.topBarButtonSize
+                    Layout.preferredHeight: Theme.topBarButtonSize
                     Layout.alignment: Qt.AlignVCenter
                     hoverEnabled: true
 
@@ -5379,8 +5383,8 @@ ThemedWindow {
                         fillMode: Image.PreserveAspectFit
                         source: {
                             var colorStr = playbackWindow.sidebarVisible
-                                ? (sidebarToggleBtn.hovered ? Theme.svg(Theme.iconAccent) : "%2300b4d8")
-                                : (sidebarToggleBtn.hovered ? Theme.svg(Theme.iconMuted) : "%235a738e");
+                                ? (sidebarToggleBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconSidebarActive))
+                                : (sidebarToggleBtn.hovered ? Theme.svg(Theme.iconSidebarHover) : Theme.svg(Theme.iconSidebar));
                             if (playbackWindow.sidebarVisible) {
                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2' ry='2'></rect><line x1='9' y1='3' x2='9' y2='21'></line><path d='M3 3h6v18H3z' fill='" + colorStr + "' fill-opacity='0.2'></path></svg>";
                             } else {
@@ -5390,12 +5394,12 @@ ThemedWindow {
                     }
 
                     background: Rectangle {
-                        color: sidebarToggleBtn.pressed ? Theme.bgPressed : (sidebarToggleBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                        radius: 15
+                        color: sidebarToggleBtn.pressed ? Theme.topBarButtonBgPressed : (sidebarToggleBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)
+                        radius: Theme.topBarButtonRadius
                         border.color: playbackWindow.sidebarVisible
-                            ? (sidebarToggleBtn.hovered ? Theme.accent : Theme.infoBright)
-                            : (sidebarToggleBtn.hovered ? Theme.textMuted : Theme.border)
-                        border.width: 1
+                            ? (sidebarToggleBtn.hovered ? Theme.accentHover : Theme.accent)
+                            : (sidebarToggleBtn.hovered ? Theme.borderHover : Theme.topBarButtonBorder)
+                        border.width: (playbackWindow.sidebarVisible || sidebarToggleBtn.hovered) ? 1 : Theme.topBarButtonBorderWidth
                     }
 
                     onClicked: {
@@ -5410,8 +5414,8 @@ ThemedWindow {
 
                 Button {
                     id: timelineToggleBtn
-                    Layout.preferredWidth: 30
-                    Layout.preferredHeight: 30
+                    Layout.preferredWidth: Theme.topBarButtonSize
+                    Layout.preferredHeight: Theme.topBarButtonSize
                     Layout.alignment: Qt.AlignVCenter
                     hoverEnabled: true
 
@@ -5424,8 +5428,8 @@ ThemedWindow {
                         fillMode: Image.PreserveAspectFit
                         source: {
                             var colorStr = !playbackWindow.hideTimelineOption
-                                ? (timelineToggleBtn.hovered ? "%232ecc71" : "%2320bf6b")
-                                : (timelineToggleBtn.hovered ? Theme.svg(Theme.iconMuted) : "%235a738e");
+                                ? (timelineToggleBtn.hovered ? Theme.svg(Theme.okHover) : Theme.svg(Theme.ok))
+                                : (timelineToggleBtn.hovered ? Theme.svg(Theme.iconHover) : Theme.svg(Theme.iconMuted));
                             if (!playbackWindow.hideTimelineOption) {
                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg>";
                             } else {
@@ -5435,12 +5439,12 @@ ThemedWindow {
                     }
 
                     background: Rectangle {
-                        color: timelineToggleBtn.pressed ? Theme.bgPressed : (timelineToggleBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                        radius: 15
+                        color: timelineToggleBtn.pressed ? Theme.topBarButtonBgPressed : (timelineToggleBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)
+                        radius: Theme.topBarButtonRadius
                         border.color: !playbackWindow.hideTimelineOption
-                            ? (timelineToggleBtn.hovered ? Theme.ok : "#20bf6b")
-                            : (timelineToggleBtn.hovered ? Theme.textMuted : Theme.border)
-                        border.width: 1
+                            ? (timelineToggleBtn.hovered ? Theme.okHover : Theme.okBorder)
+                            : (timelineToggleBtn.hovered ? Theme.borderHover : Theme.topBarButtonBorder)
+                        border.width: (!playbackWindow.hideTimelineOption || timelineToggleBtn.hovered) ? 1 : Theme.topBarButtonBorderWidth
                     }
 
                     onClicked: {
@@ -5464,8 +5468,8 @@ ThemedWindow {
 
                 Button {
                     id: openRecordingsFolderBtn
-                    Layout.preferredWidth: 30
-                    Layout.preferredHeight: 30
+                    Layout.preferredWidth: Theme.topBarButtonSize
+                    Layout.preferredHeight: Theme.topBarButtonSize
                     Layout.alignment: Qt.AlignVCenter
                     hoverEnabled: true
 
@@ -5483,10 +5487,10 @@ ThemedWindow {
                     }
 
                     background: Rectangle {
-                        color: openRecordingsFolderBtn.pressed ? Theme.bgPressed : (openRecordingsFolderBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                        radius: 15
-                        border.color: openRecordingsFolderBtn.hovered ? Theme.accent : Theme.border
-                        border.width: 1
+                        color: openRecordingsFolderBtn.pressed ? Theme.topBarButtonBgPressed : (openRecordingsFolderBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)
+                        radius: Theme.topBarButtonRadius
+                        border.color: openRecordingsFolderBtn.hovered ? Theme.accent : Theme.topBarButtonBorder
+                        border.width: openRecordingsFolderBtn.hovered ? 1 : Theme.topBarButtonBorderWidth
                     }
 
                     onClicked: {
@@ -5504,8 +5508,8 @@ ThemedWindow {
 
                 Button {
                     id: openSnapshotsFolderBtn
-                    Layout.preferredWidth: 30
-                    Layout.preferredHeight: 30
+                    Layout.preferredWidth: Theme.topBarButtonSize
+                    Layout.preferredHeight: Theme.topBarButtonSize
                     Layout.alignment: Qt.AlignVCenter
                     hoverEnabled: true
 
@@ -5523,10 +5527,10 @@ ThemedWindow {
                     }
 
                     background: Rectangle {
-                        color: openSnapshotsFolderBtn.pressed ? Theme.bgPressed : (openSnapshotsFolderBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                        radius: 15
-                        border.color: openSnapshotsFolderBtn.hovered ? Theme.primary : Theme.border
-                        border.width: 1
+                        color: openSnapshotsFolderBtn.pressed ? Theme.topBarButtonBgPressed : (openSnapshotsFolderBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)
+                        radius: Theme.topBarButtonRadius
+                        border.color: openSnapshotsFolderBtn.hovered ? Theme.primary : Theme.topBarButtonBorder
+                        border.width: openSnapshotsFolderBtn.hovered ? 1 : Theme.topBarButtonBorderWidth
                     }
 
                     onClicked: {
@@ -5556,8 +5560,8 @@ ThemedWindow {
                     delegate: Button {
                         id: gridBtn
                         text: modelData
-                        Layout.preferredWidth: 34
-                        Layout.preferredHeight: 30
+                        Layout.preferredWidth: Math.max(34, Theme.topBarButtonSize + 4)
+                        Layout.preferredHeight: Theme.topBarButtonSize
                         Layout.alignment: Qt.AlignVCenter
                         hoverEnabled: true
 
@@ -5579,10 +5583,10 @@ ThemedWindow {
                         }
 
                         background: Rectangle {
-                            color: gridBtn.isActive ? Theme.accent : (gridBtn.pressed ? Theme.bgPressed : (gridBtn.hovered ? Theme.bgHover : Theme.bgSurface))
-                            radius: 15
-                            border.color: gridBtn.isActive ? Theme.accent : (gridBtn.hovered ? Theme.textMuted : Theme.border)
-                            border.width: 1
+                            color: gridBtn.isActive ? Theme.accent : (gridBtn.pressed ? Theme.topBarButtonBgPressed : (gridBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg))
+                            radius: Theme.topBarButtonRadius
+                            border.color: gridBtn.isActive ? Theme.accent : (gridBtn.hovered ? Theme.borderHover : Theme.topBarButtonBorder)
+                            border.width: (gridBtn.isActive || gridBtn.hovered) ? 1 : Theme.topBarButtonBorderWidth
                         }
 
                         onClicked: {
