@@ -4,35 +4,30 @@ All notable changes to this project will be documented in this file.
 
 ## [3.4.2] - 2026-12-29
 
-KVision VMS **3.4.2** adds live timeline scrubbing and cached frame previews to both Archive Playback and 30-minute Quick Playback, introduces smooth momentum gliding and touchpad scrolling on the Archive timeline, fixes mouse drag-selection inside text inputs across scrollable panels, and hardens the in-app manual and packaging.
+KVision VMS **3.4.2** makes reviewing recordings feel much faster and smoother, with live picture previews while dragging the timeline in both **Archive Playback** and **30-minute Quick Playback**, natural gliding timeline navigation, smoother mouse text selection across settings and dialogs, and general polish.
 
-### Live Timeline Scrubbing & Preview Cache (Archive & Quick Playback)
+### Live Picture Previews While Dragging (Archive & Quick Playback)
 
-* **Instant visual preview while dragging**: Dragging the red playhead in **Archive Playback** or the 30-minute **Quick Playback** slider in Live View now displays frames at the hovered timestamp across loaded cameras instead of waiting until you release the pointer. Dragging over unrecorded intervals clears the image and shows a clear "no recording" status.
-* **Fast in-place seeks with automatic fallback**: KVision seeks directly within the open recording via `NET_DVR_PLAYSETTIME` (and `PlayM4_ResetSourceBuffer`) when supported by the recorder, and automatically falls back to reopening the recording per position if the recorder refuses, ignores the request, or omits usable frame timestamps (`PlayM4_GetSystemTime`).
-* **Local LRU JPEG preview cache**: Watched frames (~1 frame/s) are stored in memory as compact JPEGs so scrubbing back over previously viewed footage responds instantly without re-querying the NVR (audio is muted while scrubbing).
-* **Configurable under Settings → Playback**: Toggle live scrubbing previews (`playbackScrubPreview`, default on), adjust stored preview width (`160–1920 px`, default `640 px`), and set per-camera cache memory (`8–1024 MB`, default `64 MB`).
-* **Note on NVRs with mechanical hard drives (HDD)**: Responsiveness when scrubbing uncached footage depends on disk seek times, keyframe intervals, and NVR load — your results may vary when using mechanical drives in NVRs. Previously viewed frames in the local cache stay instant, and live preview while dragging can be turned off anytime under *Settings → Playback* while keeping the gliding timeline.
+* **See the footage as you drag**: Grabbing and dragging the red playhead in **Archive Playback** — or the 30-minute **Quick Playback** slider right inside a live camera tile — now shows the picture for that moment across all loaded cameras in real time, instead of waiting until you let go. Dragging over gaps without footage clears the image and shows a clear "no recording" notice.
+* **Instant scrubbing over already-seen moments**: Frames you have already viewed are kept in memory so sliding back and forth over the same part of a recording responds immediately without waiting for the recorder (audio stays muted while dragging).
+* **Faster jumps with automatic compatibility**: Where your recorder supports jumping directly within an open recording, KVision uses it for quicker updates; on older or stricter recorders, it automatically falls back to standard playback requests.
+* **Customizable in Settings → Playback**: You can turn live preview while dragging on or off at any time, and adjust the preview image width (`160–1920 px`, default `640 px`) and preview memory per camera (`8–1024 MB`, default `64 MB`).
+* **Note on NVRs with mechanical hard drives (HDD)**: Responsiveness when dragging across uncached footage depends on drive seek speed and recorder load — your results may vary when using mechanical drives in NVRs. Previously viewed moments in memory remain instant, and you can disable live preview anytime under *Settings → Playback* while keeping smooth timeline scrolling.
 
-### Gliding Archive Timeline & Touchpad Navigation
+### Smooth, Gliding Archive Timeline
 
-* **Smooth momentum & incremental zoom**: Releasing the Archive timeline while dragging now lets it glide smoothly and decelerate (clicking stops it). Wheel and touchpad zooming operates smoothly in small steps around the cursor.
-* **Horizontal scrolling & edge auto-pan**: Scroll horizontally with a touchpad or `Shift` + mouse wheel, and hold the dragged playhead near the left or right edge to automatically pan the timeline.
+* **Natural momentum & gentle zooming**: Releasing the Archive timeline while dragging lets it glide smoothly and slow to a stop (click anywhere to stop it immediately). Zooming with the mouse wheel or touchpad now scales smoothly in fine steps around your cursor.
+* **Easy horizontal scrolling & edge panning**: Scroll sideways using a touchpad or `Shift` + mouse wheel, and hold the dragged playhead near the left or right edge to automatically scroll further through the day.
 
-### Reliable Text Selection in Input Fields
+### Smoother Text Selection & Everyday Polish
 
-* **No more stolen drag-selections**: Added `KVisionApplication` event handling in `src/main.cpp` to stop enclosing `Flickable`/`ScrollView` containers from stealing mouse grab when selecting text inside `TextInput`/`TextEdit` controls with slight vertical cursor drift.
-* **Consistent theme styling & I-beam cursor**: Added themed selection colors (`Theme.accent` / `Theme.textOnAccent`), I-beam hover cursor, and `selectByMouse: true` across `Compact/TextField.qml`, new `Compact/TextArea.qml` (registered in `kvision.qrc`), the `OptionsPanel.qml` badge font-size spinbox input, and the `ViewGroupsPanel.qml` group rename field.
-
-### Manual, Packaging & Developer Tools
-
-* **Manual formatting fix**: Protected fenced code blocks in `InstructionsWindow.qml` from Markdown heading parsing and disabled horizontal overflow.
-* **AppImage SDK discovery fix**: Narrowed Hikvision SDK directory lookup in `tools/build_appimage.sh` to `$APPDIR/usr/lib` so non-library `usr/share/kvision` assets are never mistaken for the SDK directory.
-* **Optional unit tests & fake recorder**: Added `-DKVISION_BUILD_TESTS=ON` with `tests/test_scrubbing.cpp` (13 checks covering `PlaybackScrubber` and `PreviewFrameCache`) and a Linux stand-in Hikvision SDK simulator (`tests/fake_recorder.cpp` / `tests/fake_recorder.sh`) for testing playback and scrubbing without hardware.
+* **Reliable mouse text selection everywhere**: Fixed an issue where selecting text with the mouse inside scrollable settings pages could accidentally start scrolling instead of highlighting text. Text fields, multi-line boxes, numeric inputs, and group rename fields now show a proper text cursor and clear theme-matched selection highlights.
+* **Cleaner built-in User Manual**: Fixed formatting of code blocks in the in-app manual and removed unwanted horizontal scrolling.
+* **Packaging & developer improvements**: Hardened Linux AppImage packaging and added optional automated playback tests and a recorder simulator for testing without hardware.
 
 ### Acknowledgements
 
-* Thanks to **cloudit24/KVision** for the original `PlaybackScrubber`, `PreviewFrameCache`, `TimelineGlide`, and `fake_recorder` implementation adapted for KVision (extended with Qt 5.12 compatibility, native `Theme.*` styling, 23-language localization, and Quick Playback integration).
+* Special thanks to **cloudit24/KVision** for the original live-scrubbing and gliding-timeline design adapted and expanded for KVision.
 
 ## [3.4.1] - 2026-12-29
 
