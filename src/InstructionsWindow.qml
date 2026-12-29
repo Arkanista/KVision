@@ -8,7 +8,7 @@ import CCTV_Viewer.Themes 1.0
 ThemedWindow {
     id: instructionsWindow
     title: qsTr("LNG_00057")
-    width: 750
+    width: 820
     height: 800
     minimumWidth: 400
     minimumHeight: 500
@@ -63,9 +63,15 @@ ThemedWindow {
         // Split raw markdown into lines to find the matching header line
         var lines = rawMarkdownText.split("\n");
         var charCount = 0;
+        var inCodeBlock = false;
         for (var i = 0; i < lines.length; i++) {
             var line = lines[i];
-            if (line.startsWith("#")) {
+            if (/^\s*```/.test(line)) {
+                inCodeBlock = !inCodeBlock;
+                charCount += line.length + 1;
+                continue;
+            }
+            if (!inCodeBlock && line.startsWith("#")) {
                 var cleanHeader = line.toLowerCase().replace(/[^a-z0-9ąéćęłńóśźż]/gi, "");
                 // Match if either contains the other
                 if (cleanHeader.indexOf(cleanAnchor) !== -1 || cleanAnchor.indexOf(cleanHeader) !== -1) {
@@ -80,8 +86,14 @@ ThemedWindow {
         if (numMatch) {
             var prefixRe = new RegExp("^##\\s+" + numMatch[1] + "\\.");
             charCount = 0;
+            inCodeBlock = false;
             for (var j = 0; j < lines.length; j++) {
-                if (prefixRe.test(lines[j])) {
+                if (/^\s*```/.test(lines[j])) {
+                    inCodeBlock = !inCodeBlock;
+                    charCount += lines[j].length + 1;
+                    continue;
+                }
+                if (!inCodeBlock && prefixRe.test(lines[j])) {
                     return charCount;
                 }
                 charCount += lines[j].length + 1;
@@ -231,6 +243,38 @@ ThemedWindow {
             .replace(/</g, "&lt;")
             .replace(/>/g, "&gt;");
             
+        var cAccent = Theme.svgHex(Theme.accent);
+        var cPrimary = Theme.svgHex(Theme.primary);
+        var cBright = Theme.svgHex(Theme.textBright);
+        var cPanel = Theme.svgHex(Theme.bgPanel);
+        var cBorder = Theme.svgHex(Theme.border);
+
+        // Extract fenced code blocks first so shell # comments, *, links, etc. are never parsed as Markdown
+        var codeBlocks = [];
+        html = html.replace(/```[a-zA-Z0-9_+-]*[ \t]*\n?([\s\S]*?)```/g, function(match, code) {
+            var cleaned = code.replace(/^\n+|\n+$/g, "");
+            var idx = codeBlocks.length;
+            codeBlocks.push(
+                "<pre style='white-space: pre-wrap; background-color: " + cPanel
+                + "; color: " + cBright
+                + "; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 12px; line-height: 130%; margin-top: 6px; margin-bottom: 6px;'>"
+                + cleaned + "</pre>"
+            );
+            return "@@CODEBLOCK_" + idx + "@@";
+        });
+
+        // Extract inline code before Markdown inline formatting (bold/links/lists)
+        var inlineCodes = [];
+        html = html.replace(/`([^`\n]+)`/g, function(match, code) {
+            var idx = inlineCodes.length;
+            inlineCodes.push(
+                "<code style='background-color: " + cPanel + "; color: " + cPrimary
+                + "; padding: 1px 3px; border-radius: 2px; font-family: monospace;'>"
+                + code + "</code>"
+            );
+            return "@@INLINECODE_" + idx + "@@";
+        });
+
         // Replace {ICON:name} placeholders with base64 embedded SVGs
         html = html.replace(/\{ICON:(.*?)\}/g, function(match, iconName) {
             return getIconHtml(iconName);
@@ -238,17 +282,11 @@ ThemedWindow {
 
         html = html.replace(/(?:^&gt;.*(?:\n|$))+/gm, quoteToHtml);
         html = html.replace(/(?:^\|.*\|[ \t]*(?:\n|$))+/gm, tableToHtml);
-            
-        var cAccent = Theme.svgHex(Theme.accent);
-        var cPrimary = Theme.svgHex(Theme.primary);
-        var cBright = Theme.svgHex(Theme.textBright);
-        var cPanel = Theme.svgHex(Theme.bgPanel);
-        var cBorder = Theme.svgHex(Theme.border);
 
         // Headers: # Header -> <h1>Header</h1> (lower margins to fix chapter spacing)
         html = html.replace(/^#\s+(.+)$/gm, "<h1 style='color: " + cAccent + "; font-size: 18px; font-weight: bold; margin-top: 14px; margin-bottom: 6px;'>$1</h1>");
         html = html.replace(/^##\s+(.+)$/gm, "<h2 style='color: " + cAccent + "; font-size: 15px; font-weight: bold; margin-top: 12px; margin-bottom: 4px;'>$1</h2>");
-        html = html.replace(/^###\s+(.+)$/gm, "<h3 style='color: " + cPrimary + "; font-size: 12px; font-weight: bold; margin-top: 10px; margin-bottom: 2px;'>$1</h3>");
+        html = html.replace(/^###\s+(.+)$/gm, "<h3 style='color: " + cPrimary + "; font-size: 13px; font-weight: bold; margin-top: 10px; margin-bottom: 2px;'>$1</h3>");
         html = html.replace(/^####\s+(.+)$/gm, "<h4 style='color: " + cBright + "; font-size: 12px; font-weight: bold; margin-top: 10px; margin-bottom: 2px;'>$1</h4>");
         
         // Bold: **text** -> <b>text</b>
@@ -256,12 +294,6 @@ ThemedWindow {
         
         // Markdown Links: [text](#link) -> <a href='#link'>text</a>
         html = html.replace(/\[(.*?)\]\((.*?)\)/g, "<a href='$2' style='color: " + cAccent + "; text-decoration: none; font-weight: bold;'>$1</a>");
-        
-        // Code blocks: ```bash ... ``` -> <pre>...</pre>
-        html = html.replace(/```(?:bash|js|json)?([\s\S]*?)```/g, "<pre style='background-color: " + cPanel + "; color: " + cBright + "; padding: 8px; border-radius: 4px; font-family: monospace; line-height: 130%;'>$1</pre>");
-        
-        // Inline code: `code` -> <code>code</code>
-        html = html.replace(/`(.*?)`/g, "<code style='background-color: " + cPanel + "; color: " + cPrimary + "; padding: 1px 3px; border-radius: 2px; font-family: monospace;'>$1</code>");
         
         // Numbered lists: 1. item -> <div style='color: ...; margin-left: 12px; margin-bottom: 3px;'>1. item</div>
         html = html.replace(/^\s*(\d+)\.\s+(.+)$/gm, "<div style='color: " + cBright + "; margin-left: 12px; margin-bottom: 3px;'>$1. $2</div>");
@@ -274,6 +306,14 @@ ThemedWindow {
         
         // Tighten paragraph line breaks (single <br/> for \n\n instead of double)
         html = html.replace(/\n\n/g, "<br/>");
+
+        // Restore extracted inline code and fenced code blocks verbatim
+        html = html.replace(/@@INLINECODE_(\d+)@@/g, function(_, idx) {
+            return inlineCodes[Number(idx)];
+        });
+        html = html.replace(/@@CODEBLOCK_(\d+)@@/g, function(_, idx) {
+            return codeBlocks[Number(idx)];
+        });
         
         // Clean up redundant breaks around headers, code blocks, tables and horizontal rules
         html = html.replace(/(<\/h[1-4]>|<\/pre>|<\/table>|<hr[^>]*\/?>)\s*(?:<br\s*\/?>\s*)+/gi, "$1");
@@ -287,12 +327,14 @@ ThemedWindow {
         anchors.fill: parent
         anchors.margins: 20
         clip: true
+        contentWidth: availableWidth
+        ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
 
         Text {
             id: instructionsText
-            width: scroll.width - 24
+            width: Math.max(200, scroll.availableWidth - 16)
             textFormat: Text.RichText
-            wrapMode: Text.WordWrap
+            wrapMode: Text.Wrap
             horizontalAlignment: Text.AlignLeft
             color: Theme.textBright
             font {
