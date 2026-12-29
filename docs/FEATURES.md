@@ -15,7 +15,7 @@ Complete feature reference for **KVision VMS** through **v3.4.1**.
 - [HTTPS Web Remote Control & Security](#-https-web-remote-control--security)
 - [Multi-Threaded System Statistics Panel](#-multi-threaded-system-statistics-panel)
 - [System Integration, Settings, Shortcuts & Demo Mode](#-system-integration-settings-shortcuts--demo-mode)
-- [How Layout Grouping Works](#%EF%B8%8F-how-layout-grouping-works-settings--layout-groups)
+- [How Layout Grouping Works](#-how-layout-grouping-works-settings--layout-groups)
 
 ---
 
