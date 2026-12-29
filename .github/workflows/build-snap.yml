@@ -13,6 +13,11 @@ on:
         type: string
         required: false
         default: "beta"
+      metadata_from_run_id:
+        description: "Sync Snap Store metadata only from an existing build-snap run ID (skips build)"
+        type: string
+        required: false
+        default: ""
   workflow_call:
     inputs:
       publish_store:
@@ -37,10 +42,12 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   build-snap:
     name: Snap (amd64)
+    if: ${{ inputs.metadata_from_run_id == '' }}
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository with submodules
@@ -79,3 +86,37 @@ jobs:
         with:
           snap: ${{ steps.snap_build.outputs.snap }}
           release: ${{ inputs.release_channel || 'stable' }}
+
+      - name: Sync Snap Store metadata
+        if: inputs.publish_store == true && steps.check_store.outputs.configured == 'true'
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        run: |
+          snapcraft upload-metadata "${{ steps.snap_build.outputs.snap }}" --force
+
+  sync-metadata:
+    name: Sync Snap Store Metadata
+    if: github.event_name == 'workflow_dispatch' && inputs.metadata_from_run_id != ''
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download built snap artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p snap-artifact
+          gh run download "${{ inputs.metadata_from_run_id }}" \
+            -R "${{ github.repository }}" \
+            -n kvision-snap \
+            -D snap-artifact
+          ls -lh snap-artifact/
+
+      - name: Install snapcraft
+        run: sudo snap install snapcraft --classic
+
+      - name: Upload metadata to Snap Store
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        run: |
+          SNAP_FILE="$(ls snap-artifact/*.snap | head -n 1)"
+          test -n "$SNAP_FILE"
+          snapcraft upload-metadata "$SNAP_FILE" --force
