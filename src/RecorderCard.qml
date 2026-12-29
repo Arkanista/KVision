@@ -36,12 +36,23 @@ Item {
     }
     readonly property bool encrypted: String((recorder && recorder.streamKey) ? recorder.streamKey : "").trim() !== ""
     readonly property bool hasProblem: !!(status && status.hasError)
-    readonly property int tileColumns: Math.max(2, Math.floor((Math.max(280, width) + 4) / 144))
+    readonly property real innerWidth: Math.max(80, width - Theme.settingsRecorderCardPadX * 2)
+    readonly property int tileColumns: Math.max(2, Math.floor((Math.max(280, innerWidth) + 4) / 144))
     readonly property int shownTiles: cameras.length <= tileColumns * 2 ? cameras.length : tileColumns * 2 - 1
 
-    implicitHeight: body.implicitHeight + 36
+    implicitHeight: body.implicitHeight + Theme.settingsRecorderCardPadY * 2 + (Theme.settingsRecorderCardFramed ? 0 : 4)
 
     Rectangle {
+        anchors.fill: parent
+        visible: Theme.settingsRecorderCardFramed
+        color: Theme.bgPanel
+        border.color: Theme.borderCard
+        border.width: 1
+        radius: Theme.settingsCardRadius
+    }
+
+    Rectangle {
+        visible: !Theme.settingsRecorderCardFramed
         width: parent.width
         height: 1
         color: Theme.borderDivider
@@ -49,8 +60,9 @@ Item {
 
     ColumnLayout {
         id: body
-        y: 16
-        width: parent.width
+        x: Theme.settingsRecorderCardPadX
+        y: Theme.settingsRecorderCardPadY
+        width: Math.max(0, parent.width - Theme.settingsRecorderCardPadX * 2)
         spacing: 12
 
         // Header: recorder name + IP on left, [View] [Edit] [•••] on right
@@ -66,9 +78,9 @@ Item {
                     text: (root.recorder && root.recorder.name && String(root.recorder.name).trim() !== "")
                         ? root.recorder.name
                         : (root.recorder ? (root.recorder.ip || "") : "")
-                    color: Theme.textPrimary
-                    font.pixelSize: Theme.settingsSectionTitleSize
-                    font.weight: Font.DemiBold
+                    color: Theme.settingsSectionTitleColor
+                    font.pixelSize: Math.max(14, Theme.settingsSectionTitleSize)
+                    font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
                     elide: Text.ElideRight
                     Layout.fillWidth: true
                 }
@@ -84,7 +96,7 @@ Item {
 
             SettingsButton {
                 id: viewBtn
-                variant: "secondary"
+                variant: Theme.settingsRecorderViewBtnVariant
                 size: "sm"
                 text: qsTr("LNG_01135")
                 enabled: root.cameras.length > 0
@@ -126,9 +138,9 @@ Item {
                 }
                 background: Rectangle {
                     radius: Theme.radiusMd
-                    color: moreMenu.visible ? Theme.bgSelected : (moreBtn.pressed ? Theme.bgPressed : (moreBtn.hovered ? Theme.bgHover : "transparent"))
-                    border.color: moreMenu.visible ? Theme.accent : "transparent"
-                    border.width: moreMenu.visible ? 1 : 0
+                    color: moreMenu.visible ? Theme.bgSelected : (moreBtn.pressed ? Theme.bgPressed : (moreBtn.hovered ? Theme.bgHover : (Theme.settingsRecorderMoreBtnFramed ? Theme.bgSurface : "transparent")))
+                    border.color: moreMenu.visible ? Theme.accent : (moreBtn.hovered ? Theme.borderHover : (Theme.settingsRecorderMoreBtnFramed ? Theme.border : "transparent"))
+                    border.width: (moreMenu.visible || Theme.settingsRecorderMoreBtnFramed) ? 1 : 0
                 }
                 onClicked: moreMenu.visible ? moreMenu.close() : moreMenu.open()
 
@@ -273,94 +285,158 @@ Item {
         // Facts row: status, camera count, stream key encryption, thumbnail generation progress
         Flow {
             Layout.fillWidth: true
-            spacing: 18
+            spacing: Theme.settingsRecorderFactsAsChips ? 8 : 18
 
-            Row {
-                spacing: 6
-                Image {
-                    width: 14
-                    height: 14
-                    sourceSize: Qt.size(28, 28)
-                    smooth: true
-                    mipmap: true
-                    fillMode: Image.PreserveAspectFit
-                    anchors.verticalCenter: parent.verticalCenter
-                    source: {
-                        var col = Theme.svg(root.hasProblem ? Theme.danger : (root.signedIn ? Theme.ok : Theme.textMuted));
-                        var bodySvg = root.hasProblem
-                            ? "<path d='M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'/><line x1='12' y1='9' x2='12' y2='13'/><circle cx='12' cy='17' r='0.5' fill='" + col + "'/>"
-                            : (root.signedIn
-                                ? "<polyline points='20 6 9 17 4 12'/>"
-                                : "<circle cx='12' cy='12' r='9'/><line x1='12' y1='8' x2='12' y2='12'/><circle cx='12' cy='16' r='0.5' fill='" + col + "'/>");
-                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + col + "' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'>" + bodySvg + "</svg>";
+            Rectangle {
+                implicitWidth: statusFactRow.implicitWidth + (Theme.settingsRecorderFactsAsChips ? 16 : 0)
+                implicitHeight: Theme.settingsRecorderFactsAsChips ? 24 : statusFactRow.implicitHeight
+                radius: Theme.badgeChipRadius
+                color: !Theme.settingsRecorderFactsAsChips ? "transparent"
+                    : (root.hasProblem ? Theme.badgeChipDangerBg : (root.signedIn ? Theme.badgeChipOkBg : Theme.badgeChipBg))
+                border.color: !Theme.settingsRecorderFactsAsChips ? "transparent"
+                    : (root.hasProblem ? Theme.badgeChipDangerBorder : (root.signedIn ? Theme.badgeChipOkBorder : Theme.badgeChipBorder))
+                border.width: Theme.settingsRecorderFactsAsChips ? Theme.badgeChipBorderWidth : 0
+
+                Row {
+                    id: statusFactRow
+                    anchors.centerIn: parent
+                    spacing: 6
+                    Image {
+                        width: 14
+                        height: 14
+                        sourceSize: Qt.size(28, 28)
+                        smooth: true
+                        mipmap: true
+                        fillMode: Image.PreserveAspectFit
+                        anchors.verticalCenter: parent.verticalCenter
+                        source: {
+                            var col = Theme.svg(root.hasProblem
+                                ? (Theme.settingsRecorderFactsAsChips ? Theme.badgeChipDangerText : Theme.danger)
+                                : (root.signedIn ? (Theme.settingsRecorderFactsAsChips ? Theme.badgeChipOkText : Theme.ok) : Theme.textMuted));
+                            var bodySvg = root.hasProblem
+                                ? "<path d='M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'/><line x1='12' y1='9' x2='12' y2='13'/><circle cx='12' cy='17' r='0.5' fill='" + col + "'/>"
+                                : (root.signedIn
+                                    ? "<polyline points='20 6 9 17 4 12'/>"
+                                    : "<circle cx='12' cy='12' r='9'/><line x1='12' y1='8' x2='12' y2='12'/><circle cx='12' cy='16' r='0.5' fill='" + col + "'/>");
+                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + col + "' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'>" + bodySvg + "</svg>";
+                        }
+                    }
+                    Text {
+                        text: root.hasProblem ? qsTr("LNG_01139") : (root.signedIn ? qsTr("LNG_01137") : qsTr("LNG_01138"))
+                        color: root.hasProblem
+                            ? (Theme.settingsRecorderFactsAsChips ? Theme.badgeChipDangerText : Theme.danger)
+                            : (root.signedIn ? (Theme.settingsRecorderFactsAsChips ? Theme.badgeChipOkText : Theme.ok) : (Theme.settingsRecorderFactsAsChips ? Theme.badgeChipText : Theme.textMuted))
+                        font.pixelSize: Theme.settingsRecorderFactsAsChips ? Theme.fontSizeSm : Theme.settingsBodyFontSize
+                        font.bold: Theme.settingsRecorderFactsAsChips
+                        anchors.verticalCenter: parent.verticalCenter
                     }
                 }
-                Text {
-                    text: root.hasProblem ? qsTr("LNG_01139") : (root.signedIn ? qsTr("LNG_01137") : qsTr("LNG_01138"))
-                    color: root.hasProblem ? Theme.danger : (root.signedIn ? Theme.ok : Theme.textMuted)
-                    font.pixelSize: Theme.settingsBodyFontSize
-                    anchors.verticalCenter: parent.verticalCenter
+            }
+
+            Rectangle {
+                id: camsChip
+                implicitWidth: camsFactRow.implicitWidth + (Theme.settingsRecorderFactsAsChips ? 16 : 0)
+                implicitHeight: Theme.settingsRecorderFactsAsChips ? 24 : camsFactRow.implicitHeight
+                radius: Theme.badgeChipRadius
+                color: !Theme.settingsRecorderFactsAsChips ? "transparent"
+                    : (camsChipMouse.containsMouse ? Theme.bgSelected : Theme.badgeChipAccentBg)
+                border.color: !Theme.settingsRecorderFactsAsChips ? "transparent"
+                    : (camsChipMouse.containsMouse ? Theme.accent : Theme.badgeChipAccentBorder)
+                border.width: Theme.settingsRecorderFactsAsChips ? Theme.badgeChipBorderWidth : 0
+
+                Row {
+                    id: camsFactRow
+                    anchors.centerIn: parent
+                    spacing: 6
+                    Image {
+                        width: 14
+                        height: 14
+                        sourceSize: Qt.size(28, 28)
+                        smooth: true
+                        mipmap: true
+                        fillMode: Image.PreserveAspectFit
+                        anchors.verticalCenter: parent.verticalCenter
+                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.settingsRecorderFactsAsChips ? Theme.badgeChipAccentText : Theme.textPrimary) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='6' width='15' height='12' rx='2'/><path d='m22 8-5 4 5 4V8z'/></svg>"
+                    }
+                    Text {
+                        text: qsTr("LNG_01140").arg(root.cameras.length)
+                        color: Theme.settingsRecorderFactsAsChips ? Theme.badgeChipAccentText : Theme.textPrimary
+                        font.pixelSize: Theme.settingsRecorderFactsAsChips ? Theme.fontSizeSm : Theme.settingsBodyFontSize
+                        font.bold: Theme.settingsRecorderFactsAsChips
+                        anchors.verticalCenter: parent.verticalCenter
+                    }
+                }
+
+                MouseArea {
+                    id: camsChipMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: root.openCameraList()
                 }
             }
 
-            Row {
-                spacing: 6
-                Image {
-                    width: 14
-                    height: 14
-                    sourceSize: Qt.size(28, 28)
-                    smooth: true
-                    mipmap: true
-                    fillMode: Image.PreserveAspectFit
-                    anchors.verticalCenter: parent.verticalCenter
-                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.textPrimary) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='6' width='15' height='12' rx='2'/><path d='m22 8-5 4 5 4V8z'/></svg>"
-                }
-                Text {
-                    text: qsTr("LNG_01140").arg(root.cameras.length)
-                    color: Theme.textPrimary
-                    font.pixelSize: Theme.settingsBodyFontSize
-                    anchors.verticalCenter: parent.verticalCenter
-                }
-            }
-
-            Row {
+            Rectangle {
                 visible: root.encrypted
-                spacing: 6
-                Image {
-                    width: 14
-                    height: 14
-                    sourceSize: Qt.size(28, 28)
-                    smooth: true
-                    mipmap: true
-                    fillMode: Image.PreserveAspectFit
-                    anchors.verticalCenter: parent.verticalCenter
-                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.textPrimary) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='11' width='14' height='10' rx='2'/><path d='M8 11V7a4 4 0 0 1 8 0v4'/></svg>"
-                }
-                Text {
-                    text: qsTr("LNG_01142")
-                    color: Theme.textPrimary
-                    font.pixelSize: Theme.settingsBodyFontSize
-                    anchors.verticalCenter: parent.verticalCenter
+                implicitWidth: encFactRow.implicitWidth + (Theme.settingsRecorderFactsAsChips ? 16 : 0)
+                implicitHeight: Theme.settingsRecorderFactsAsChips ? 24 : encFactRow.implicitHeight
+                radius: Theme.badgeChipRadius
+                color: Theme.settingsRecorderFactsAsChips ? Theme.badgeChipWarnBg : "transparent"
+                border.color: Theme.settingsRecorderFactsAsChips ? Theme.badgeChipWarnBorder : "transparent"
+                border.width: Theme.settingsRecorderFactsAsChips ? Theme.badgeChipBorderWidth : 0
+
+                Row {
+                    id: encFactRow
+                    anchors.centerIn: parent
+                    spacing: 6
+                    Image {
+                        width: 14
+                        height: 14
+                        sourceSize: Qt.size(28, 28)
+                        smooth: true
+                        mipmap: true
+                        fillMode: Image.PreserveAspectFit
+                        anchors.verticalCenter: parent.verticalCenter
+                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.settingsRecorderFactsAsChips ? Theme.badgeChipWarnText : Theme.textPrimary) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='11' width='14' height='10' rx='2'/><path d='M8 11V7a4 4 0 0 1 8 0v4'/></svg>"
+                    }
+                    Text {
+                        text: qsTr("LNG_01142")
+                        color: Theme.settingsRecorderFactsAsChips ? Theme.badgeChipWarnText : Theme.textPrimary
+                        font.pixelSize: Theme.settingsRecorderFactsAsChips ? Theme.fontSizeSm : Theme.settingsBodyFontSize
+                        font.bold: Theme.settingsRecorderFactsAsChips
+                        anchors.verticalCenter: parent.verticalCenter
+                    }
                 }
             }
 
-            Row {
+            Rectangle {
                 visible: !!root.thumbnailProgress
-                spacing: 6
-                Rectangle {
-                    width: 8
-                    height: 8
-                    radius: 4
-                    color: Theme.accent
-                    anchors.verticalCenter: parent.verticalCenter
-                }
-                Text {
-                    text: root.thumbnailProgress
-                        ? qsTr("LNG_00646").arg(root.thumbnailProgress.completed).arg(root.thumbnailProgress.total).arg(root.thumbnailProgress.percent)
-                        : ""
-                    color: Theme.textMuted
-                    font.pixelSize: Theme.settingsHintFontSize
-                    anchors.verticalCenter: parent.verticalCenter
+                implicitWidth: thumbFactRow.implicitWidth + (Theme.settingsRecorderFactsAsChips ? 16 : 0)
+                implicitHeight: Theme.settingsRecorderFactsAsChips ? 24 : thumbFactRow.implicitHeight
+                radius: Theme.badgeChipRadius
+                color: Theme.settingsRecorderFactsAsChips ? Theme.badgeChipBg : "transparent"
+                border.color: Theme.settingsRecorderFactsAsChips ? Theme.badgeChipBorder : "transparent"
+                border.width: Theme.settingsRecorderFactsAsChips ? Theme.badgeChipBorderWidth : 0
+
+                Row {
+                    id: thumbFactRow
+                    anchors.centerIn: parent
+                    spacing: 6
+                    Rectangle {
+                        width: 8
+                        height: 8
+                        radius: 4
+                        color: Theme.accent
+                        anchors.verticalCenter: parent.verticalCenter
+                    }
+                    Text {
+                        text: root.thumbnailProgress
+                            ? qsTr("LNG_00646").arg(root.thumbnailProgress.completed).arg(root.thumbnailProgress.total).arg(root.thumbnailProgress.percent)
+                            : ""
+                        color: Theme.settingsRecorderFactsAsChips ? Theme.badgeChipText : Theme.textMuted
+                        font.pixelSize: Theme.settingsRecorderFactsAsChips ? Theme.fontSizeSm : Theme.settingsHintFontSize
+                        anchors.verticalCenter: parent.verticalCenter
+                    }
                 }
             }
         }
@@ -389,7 +465,7 @@ Item {
                 model: root.shownTiles
                 delegate: Rectangle {
                     readonly property var camera: root.cameras[index]
-                    readonly property real tileW: Math.max(80, (root.width - 4 * (root.tileColumns - 1)) / root.tileColumns)
+                    readonly property real tileW: Math.max(80, (root.innerWidth - 4 * (root.tileColumns - 1)) / root.tileColumns)
 
                     Layout.preferredWidth: tileW
                     Layout.preferredHeight: tileW * 9 / 16
@@ -430,7 +506,7 @@ Item {
             Button {
                 id: allCamsBtn
                 visible: root.cameras.length > root.shownTiles
-                readonly property real tileW: Math.max(80, (root.width - 4 * (root.tileColumns - 1)) / root.tileColumns)
+                readonly property real tileW: Math.max(80, (root.innerWidth - 4 * (root.tileColumns - 1)) / root.tileColumns)
                 Layout.preferredWidth: tileW
                 Layout.preferredHeight: tileW * 9 / 16
                 padding: 6
@@ -438,7 +514,7 @@ Item {
 
                 contentItem: Text {
                     text: qsTr("LNG_01141").arg(root.cameras.length)
-                    color: Theme.textPrimary
+                    color: allCamsBtn.hovered ? Theme.accent : Theme.textPrimary
                     font.pixelSize: Theme.settingsBodyFontSize
                     wrapMode: Text.WordWrap
                     horizontalAlignment: Text.AlignHCenter
@@ -447,7 +523,7 @@ Item {
                 background: Rectangle {
                     radius: Theme.radiusMd
                     color: allCamsBtn.pressed ? Theme.bgPressed : (allCamsBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                    border.color: allCamsBtn.hovered ? Theme.borderHover : Theme.border
+                    border.color: allCamsBtn.hovered ? Theme.accent : Theme.border
                     border.width: 1
                 }
                 onClicked: root.openCameraList()

@@ -5,7 +5,7 @@ import CCTV_Viewer.Themes 1.0
 Button {
     id: control
 
-    // Variants: "primary" | "secondary" | "ghost" | "toggle" | "ok" | "warn" | "danger"
+    // Variants: "primary" | "accentTint" | "secondary" | "ghost" | "toggle" | "ok" | "warn" | "danger"
     property string variant: "secondary"
     // Sizes: "md" | "sm" | "xs"
     property string size: "md"
@@ -13,7 +13,7 @@ Button {
     property string activeTone: "accent"
     property string iconSource: ""
     property int iconSize: size === "xs" ? 12 : (size === "sm" ? 13 : 15)
-    property bool boldText: (variant === "primary" || isActive)
+    property bool boldText: (variant === "primary" || variant === "accentTint" || isActive)
 
     readonly property bool isActive: checked || highlighted
     readonly property int resolvedFontSize: size === "xs"
@@ -39,6 +39,9 @@ Button {
         }
         if (control.variant === "primary") {
             return control.pressed ? Theme.accentPressed : (control.hovered ? Theme.accentHover : Theme.accent);
+        }
+        if (control.variant === "accentTint") {
+            return control.pressed ? Theme.rgba(Theme.accent, 0.28) : (control.hovered ? Theme.bgSelected : Theme.accentTint);
         }
         if (control.variant === "ok") {
             return control.pressed ? Theme.btnOkPressed : (control.hovered ? Theme.btnOkHover : Theme.btnOkBg);
@@ -83,6 +86,9 @@ Button {
         if (control.variant === "primary") {
             return control.hovered ? Theme.accentHover : Theme.accent;
         }
+        if (control.variant === "accentTint") {
+            return control.hovered ? Theme.accent : Theme.accentBorder;
+        }
         if (control.variant === "ok") {
             return control.hovered ? Theme.okBright : Theme.btnOkHover;
         }
@@ -112,6 +118,7 @@ Button {
             return Theme.textDisabled;
         }
         if (control.variant === "primary") return Theme.textOnAccent;
+        if (control.variant === "accentTint") return Theme.accent;
         if (control.variant === "ok") return Theme.textOnOk;
         if (control.variant === "warn") return Theme.warn;
         if (control.variant === "danger") return (control.hovered || control.pressed) ? Theme.textOnDanger : Theme.danger;

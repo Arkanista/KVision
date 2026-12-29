@@ -631,7 +631,7 @@ ColumnLayout {
         ColumnLayout {
             id: recordersListCol
             visible: rootPanel.recorders.length > 0
-            spacing: 0
+            spacing: Theme.settingsRecorderCardSpacing
             Layout.row: (rootPanel.formVisible && !rootPanel.sideBySide) ? 1 : 0
             Layout.column: 0
             Layout.fillWidth: true
@@ -691,7 +691,7 @@ ColumnLayout {
             id: formCard
             visible: rootPanel.formVisible
             color: Theme.bgPanel
-            border.color: Theme.border
+            border.color: Theme.borderCard
             border.width: 1
             radius: Theme.settingsCardRadius
             implicitHeight: formCol.implicitHeight + 40

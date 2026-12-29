@@ -430,6 +430,13 @@ QtObject {
     readonly property real settingsCardRadius: spec.settings.cardRadius
     readonly property int settingsPageMarginX: spec.settings.pageMarginX
     readonly property int settingsPageSpacing: spec.settings.pageSpacing
+    readonly property bool settingsRecorderCardFramed: spec.settings.recorderCardFramed === true
+    readonly property int settingsRecorderCardSpacing: spec.settings.recorderCardSpacing
+    readonly property int settingsRecorderCardPadX: spec.settings.recorderCardPadX
+    readonly property int settingsRecorderCardPadY: spec.settings.recorderCardPadY
+    readonly property bool settingsRecorderFactsAsChips: spec.settings.recorderFactsAsChips === true
+    readonly property string settingsRecorderViewBtnVariant: spec.settings.recorderViewBtnVariant
+    readonly property bool settingsRecorderMoreBtnFramed: spec.settings.recorderMoreBtnFramed === true
 
     function resolveRole(roleName) {
         if (roleName === "bgSelected") return bgSelected;

@@ -443,7 +443,14 @@ var DEFAULT_THEME = {
         cardPadding: 10,
         cardRadius: 8,
         pageMarginX: 24,
-        pageSpacing: 20
+        pageSpacing: 20,
+        recorderCardFramed: true,
+        recorderCardSpacing: 12,
+        recorderCardPadX: 14,
+        recorderCardPadY: 14,
+        recorderFactsAsChips: true,
+        recorderViewBtnVariant: "accentTint",
+        recorderMoreBtnFramed: true
     }
 };
 
@@ -1227,7 +1234,14 @@ var CLOUD_DARK_THEME = {
         cardPadding: 16,
         cardRadius: 6,
         pageMarginX: 24,
-        pageSpacing: 20
+        pageSpacing: 20,
+        recorderCardFramed: false,
+        recorderCardSpacing: 0,
+        recorderCardPadX: 0,
+        recorderCardPadY: 16,
+        recorderFactsAsChips: false,
+        recorderViewBtnVariant: "secondary",
+        recorderMoreBtnFramed: false
     }
 };
 
@@ -1601,7 +1615,14 @@ var CLOUD_LIGHT_THEME = {
         cardPadding: 16,
         cardRadius: 6,
         pageMarginX: 24,
-        pageSpacing: 20
+        pageSpacing: 20,
+        recorderCardFramed: false,
+        recorderCardSpacing: 0,
+        recorderCardPadX: 0,
+        recorderCardPadY: 16,
+        recorderFactsAsChips: false,
+        recorderViewBtnVariant: "secondary",
+        recorderMoreBtnFramed: false
     }
 };
 
