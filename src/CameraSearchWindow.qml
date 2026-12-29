@@ -7,7 +7,7 @@ import CCTV_Viewer.Core 1.0
 import CCTV_Viewer.Utils 1.0
 import CCTV_Viewer.Themes 1.0
 
-Window {
+ThemedWindow {
     id: searchWin
 
     width: 660
@@ -15,7 +15,7 @@ Window {
     minimumWidth: 480
     minimumHeight: headerHeight
     maximumHeight: maxScreenHeight
-    color: "#0f151b"
+    color: Theme.bgWindow
     title: qsTr("LNG_00656")
 
     readonly property int headerHeight: 74
@@ -96,7 +96,10 @@ Window {
                 var layout = collection.get(li);
                 if (!layout || layout.visible === false) continue;
                 var viewLabel = rootWindow.formatLayoutViewLabel ? rootWindow.formatLayoutViewLabel(li, layout) : (layout.name || ("View " + (li + 1)));
-                var viewColor = (layout.badgeColor && String(layout.badgeColor).trim() !== "") ? String(layout.badgeColor).trim() : "#cfd8dc";
+                var rawViewColor = (layout.badgeColor && String(layout.badgeColor).trim() !== "") ? String(layout.badgeColor).trim() : "";
+                var viewColor = rawViewColor !== ""
+                    ? ((!Theme.isDark && Theme.isLightColor(rawViewColor)) ? Theme.svgHex(Theme.tint(rawViewColor, Theme.textPrimary, 0.55)) : rawViewColor)
+                    : Theme.svgHex(Theme.textSecondary);
                 var entry = { label: viewLabel, color: viewColor };
                 var vpCount = typeof layout.count === "function" ? layout.count() : (layout.count || 0);
                 for (var vi = 0; vi < vpCount; ++vi) {
@@ -188,6 +191,13 @@ Window {
         filteredResults = out;
     }
 
+    Connections {
+        target: Theme
+        function onCurrentThemeIdChanged() {
+            searchWin.rebuildIndex();
+        }
+    }
+
     Component.onCompleted: {
         rebuildIndex();
         if (typeof rootWindow !== "undefined" && rootWindow) {
@@ -244,8 +254,8 @@ Window {
             Layout.fillWidth: true
             Layout.preferredHeight: 40
             placeholderText: qsTr("LNG_00657")
-            placeholderTextColor: "#6c7a89"
-            color: "white"
+            placeholderTextColor: Theme.textDisabled
+            color: Theme.textPrimary
             font.pixelSize: 13
             selectByMouse: true
             leftPadding: 36
@@ -257,9 +267,9 @@ Window {
             }
 
             background: Rectangle {
-                color: "#151d24"
+                color: Theme.bgSurfaceAlt
                 radius: 6
-                border.color: searchField.activeFocus ? "#00f5d4" : "#2a3540"
+                border.color: searchField.activeFocus ? Theme.accent : Theme.border
                 border.width: 1
             }
 
@@ -271,7 +281,7 @@ Window {
                 height: 16
                 sourceSize: Qt.size(32, 32)
                 fillMode: Image.PreserveAspectFit
-                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg>"
+                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconAccent) + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg>"
             }
 
             Button {
@@ -283,14 +293,14 @@ Window {
                 width: 24
                 height: 24
                 background: Rectangle {
-                    color: clearBtn.hovered ? "#2a3540" : "transparent"
+                    color: clearBtn.pressed ? Theme.bgPressed : (clearBtn.hovered ? Theme.bgHover : "transparent")
                     radius: 4
                 }
                 contentItem: Image {
                     anchors.centerIn: parent
                     width: 12
                     height: 12
-                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238898a6' stroke-width='2.5' stroke-linecap='round'><line x1='18' y1='6' x2='6' y2='18'/><line x1='6' y1='6' x2='18' y2='18'/></svg>"
+                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconMuted) + "' stroke-width='2.5' stroke-linecap='round'><line x1='18' y1='6' x2='6' y2='18'/><line x1='6' y1='6' x2='18' y2='18'/></svg>"
                 }
                 onClicked: {
                     searchField.text = "";
@@ -305,7 +315,7 @@ Window {
             Layout.fillWidth: true
             Layout.preferredHeight: 36
             text: qsTr("LNG_00658")
-            color: "#8898a6"
+            color: Theme.textMuted
             font.pixelSize: 12
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
@@ -332,8 +342,9 @@ Window {
                 width: resultsListView.width - (resultsListView.ScrollBar.vertical.visible ? 18 : 0)
                 height: searchWin.rowHeight
                 radius: 6
-                color: rowHover.containsMouse || addBtn.hovered ? "#1a232c" : "#141a21"
-                border.color: rowHover.containsMouse || addBtn.hovered ? "#00f5d4" : "#2a3540"
+                readonly property bool isRowHovered: rowHover.containsMouse || locateBtn.hovered || playBtn.hovered || addBtn.hovered
+                color: resultRow.isRowHovered ? Theme.bgHover : Theme.bgPanel
+                border.color: resultRow.isRowHovered ? Theme.accent : Theme.border
                 border.width: 1
 
                 MouseArea {
@@ -383,7 +394,7 @@ Window {
                         Layout.preferredWidth: 96
                         Layout.fillHeight: true
                         radius: 4
-                        color: "#0b1015"
+                        color: Theme.bgSidebar
                         clip: true
 
                         Image {
@@ -399,11 +410,11 @@ Window {
                         Rectangle {
                             anchors.fill: parent
                             visible: thumbImg.status === Image.Error || thumbImg.status === Image.Null
-                            color: "#151c24"
+                            color: Theme.bgSurfaceAlt
                             Text {
                                 anchors.centerIn: parent
                                 text: "CH " + modelData.channelId
-                                color: "#5a6b7c"
+                                color: Theme.textDisabled
                                 font.pixelSize: 10
                                 font.bold: true
                             }
@@ -422,7 +433,7 @@ Window {
 
                             Text {
                                 text: modelData.displayName
-                                color: "#eeeeee"
+                                color: Theme.textBright
                                 font.pixelSize: 12
                                 font.bold: true
                                 elide: Text.ElideRight
@@ -433,7 +444,7 @@ Window {
                                 id: sysNameText
                                 visible: modelData.customName !== "" && modelData.systemName !== "" && modelData.customName !== modelData.systemName
                                 text: "(" + modelData.systemName + ")"
-                                color: "#8898a6"
+                                color: Theme.textMuted
                                 font.pixelSize: 11
                                 elide: Text.ElideRight
                                 Layout.maximumWidth: 220
@@ -446,7 +457,7 @@ Window {
 
                             Text {
                                 text: modelData.recorderName
-                                color: "#00f5d4"
+                                color: Theme.accent
                                 font.pixelSize: 11
                                 font.bold: true
                                 elide: Text.ElideRight
@@ -454,7 +465,7 @@ Window {
 
                             Text {
                                 text: "•"
-                                color: "#5a6b7c"
+                                color: Theme.textDisabled
                                 font.pixelSize: 11
                             }
 
@@ -464,7 +475,7 @@ Window {
                                 text: modelData.hasViews
                                       ? (searchWin.escapeHtml(qsTr("LNG_00663")) + " " + modelData.viewsRichText)
                                       : qsTr("LNG_00659")
-                                color: modelData.hasViews ? "#8898a6" : "#6c7a89"
+                                color: modelData.hasViews ? Theme.textMuted : Theme.textDisabled
                                 font.pixelSize: 11
                                 elide: Text.ElideRight
                             }
@@ -496,16 +507,16 @@ Window {
                                 sourceSize: Qt.size(36, 36)
                                 fillMode: Image.PreserveAspectFit
                                 source: {
-                                    var colorStr = !locateBtn.enabled ? "%2355606d" : (locateBtn.hovered ? "%23ffbe80" : "%238898a6");
+                                    var colorStr = !locateBtn.enabled ? Theme.svg(Theme.textDisabled) : (locateBtn.hovered ? Theme.svg(Theme.primary) : Theme.svg(Theme.iconMuted));
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='7'/><circle cx='12' cy='12' r='2.5'/><line x1='12' y1='2' x2='12' y2='5'/><line x1='12' y1='19' x2='12' y2='22'/><line x1='2' y1='12' x2='5' y2='12'/><line x1='19' y1='12' x2='22' y2='12'/></svg>";
                                 }
                             }
                         }
 
                         background: Rectangle {
-                            color: locateBtn.pressed ? "#cc121214" : (locateBtn.hovered ? "#3a4550" : "#d51c242c")
+                            color: locateBtn.pressed ? Theme.bgPressed : (locateBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                             radius: 6
-                            border.color: locateBtn.hovered ? "#ffbe80" : "#2a3540"
+                            border.color: locateBtn.hovered ? Theme.primary : Theme.border
                             border.width: 1
                         }
 
@@ -551,14 +562,14 @@ Window {
                             ColorOverlay {
                                 anchors.fill: playBtnIcon
                                 source: playBtnIcon
-                                color: playBtn.hovered ? "#00f5d4" : "#8898a6"
+                                color: playBtn.hovered ? Theme.accent : Theme.textMuted
                             }
                         }
 
                         background: Rectangle {
-                            color: playBtn.pressed ? "#cc121214" : (playBtn.hovered ? "#3a4550" : "#d51c242c")
+                            color: playBtn.pressed ? Theme.bgPressed : (playBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                             radius: 6
-                            border.color: playBtn.hovered ? "#00f5d4" : "#2a3540"
+                            border.color: playBtn.hovered ? Theme.accent : Theme.border
                             border.width: 1
                         }
 
@@ -597,16 +608,16 @@ Window {
                                 sourceSize: Qt.size(36, 36)
                                 fillMode: Image.PreserveAspectFit
                                 source: {
-                                    var colorStr = addBtn.hovered ? "%2300ff66" : "%238898a6";
+                                    var colorStr = addBtn.hovered ? Theme.svg(Theme.badgeChipOkText) : Theme.svg(Theme.iconMuted);
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='12' y1='5' x2='12' y2='19'></line><line x1='5' y1='12' x2='19' y2='12'></line></svg>";
                                 }
                             }
                         }
 
                         background: Rectangle {
-                            color: addBtn.pressed ? "#cc121214" : (addBtn.hovered ? "#3a4550" : "#d51c242c")
+                            color: addBtn.pressed ? Theme.bgPressed : (addBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                             radius: 6
-                            border.color: addBtn.hovered ? "#00ff66" : "#2a3540"
+                            border.color: addBtn.hovered ? Theme.okBorder : Theme.border
                             border.width: 1
                         }
 

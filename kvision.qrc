@@ -65,6 +65,13 @@
         <file>src/Player.qml</file>
         <file>src/ViewportsLayout.qml</file>
         <file>src/OptionsPanel.qml</file>
+        <file>src/SettingsNavButton.qml</file>
+        <file>src/SettingsCard.qml</file>
+        <file>src/TopBarToolButton.qml</file>
+        <file>src/MainTopBarDock.qml</file>
+        <file>src/MainTopBarFullWidth.qml</file>
+        <file>src/ArchiveTopBarDock.qml</file>
+        <file>src/ArchiveTopBarFullWidth.qml</file>
         <file>src/ConfirmDialog.qml</file>
         <file>src/DownloadDialog.qml</file>
         <file>src/NvrStatusDialog.qml</file>
@@ -92,6 +99,11 @@
         <file>src/imports/CCTV_Viewer/Utils/utils.js</file>
         <file>src/imports/CCTV_Viewer/Themes/qmldir</file>
         <file>src/imports/CCTV_Viewer/Themes/Compact.qml</file>
+        <file>src/imports/CCTV_Viewer/Themes/ThemePresets.js</file>
+        <file>src/imports/CCTV_Viewer/Themes/TopBarIcons.js</file>
+        <file>src/imports/CCTV_Viewer/Themes/Theme.qml</file>
+        <file>src/imports/CCTV_Viewer/Themes/ThemeIcon.qml</file>
+        <file>src/imports/CCTV_Viewer/Themes/ThemedWindow.qml</file>
         <file alias="Compact/Button.qml">src/imports/CCTV_Viewer/Themes/Compact/Button.qml</file>
         <file alias="Compact/Frame.qml">src/imports/CCTV_Viewer/Themes/Compact/Frame.qml</file>
         <file alias="Compact/GroupBox.qml">src/imports/CCTV_Viewer/Themes/Compact/GroupBox.qml</file>
@@ -100,6 +112,8 @@
         <file alias="Compact/ToolTip.qml">src/imports/CCTV_Viewer/Themes/Compact/ToolTip.qml</file>
         <file>images/github.svg</file>
         <file>src/NvrSettingsPanel.qml</file>
+        <file>src/RecorderCard.qml</file>
+        <file>src/SettingsButton.qml</file>
         <file>src/ViewGroupsPanel.qml</file>
         <file>src/CameraRenameWindow.qml</file>
         <file>src/CameraSearchWindow.qml</file>

@@ -67,6 +67,9 @@ Configuration uses **`QSettings::IniFormat`** on all platforms:
 | `[View]` | `hoverControlIcons` | `bool` | `true` | Show hover action buttons on tiles. |
 | `[View]` | `showInfoOnHoverOnly` | `bool` | `false` | Hide camera info badge unless hovered. |
 | `[View]` | `showTopBarByDefault` | `bool` | `true` | Keep top navigation bar visible. |
+| `[View]` | `topBarOverlapMode` | `string` | `"theme"` | Top bar overlap mode: `"theme"` (follow active theme default), `"overlay"` (float over camera grid), or `"push"` (shrink camera grid proportionally without covering cameras). |
+| `[View]` | `theme` | `string` | `"default"` | Active UI theme ID registered in `ThemePresets.js` (`"default"`, `"kvision-grey"`, `"kvision-light"`). Syncs live across main and auxiliary processes. |
+| `[View]` | `webUiTheme` | `string` | `"follow"` | LAN WebUI theme ID: `"follow"` (automatically matches `[View]/theme`) or any registered theme ID (`"default"`, `"kvision-grey"`, `"kvision-light"`). |
 | `[View]` | `topBarTriggerHeight` | `int` | `12` | Top-edge hover trigger height (px, 1–200) for auto-hidden top bar. |
 | `[View]` | `topBarPersistenceMs` | `int` | `500` | Hide delay (ms, 0–10000) after leaving auto-hidden top bar. |
 | `[View]` | `topBarBgTransparency` | `int` | `40` | Top bar background transparency percentage. |

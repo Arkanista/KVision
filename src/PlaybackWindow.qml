@@ -11,7 +11,7 @@ import Qt.labs.settings 1.0
 import Qt.labs.platform 1.1 as Platform
 
 
-Window {
+ThemedWindow {
     id: playbackWindow
     width: 950
     height: 650
@@ -33,8 +33,50 @@ Window {
 
     property bool sidebarVisible: true
     property bool topBarAutoCollapse: (typeof rootWindow !== "undefined" && rootWindow) ? !rootWindow.viewSettings.showTopBarByDefault : false
+    property bool pointerInTopBar: false
     property bool hideTimelineOption: false
     readonly property bool isBottomPanelFloating: (fullScreenPlayerIndex !== -1) || (playbackWindow.visibility === Window.FullScreen)
+
+    function triggerTopBarHideDelay() {
+        var persistenceMs = (typeof rootWindow !== "undefined" && rootWindow && rootWindow.viewSettings) ? rootWindow.viewSettings.topBarPersistenceMs : 500;
+        if (persistenceMs > 0) {
+            keepVisibleTimer.start();
+        } else {
+            keepVisibleTimer.stop();
+        }
+    }
+
+    EventFilter {
+        id: playbackTopBarPointerFilter
+        target: playbackWindow
+        eventTypes: ["MouseMove", "Leave"]
+        onEventFiltered: {
+            if (properties.type === "Leave") {
+                if (playbackWindow.pointerInTopBar) {
+                    playbackWindow.pointerInTopBar = false;
+                    if (playbackWindow.topBarAutoCollapse && !hoverArea.containsMouse && !topToolBar.barContainsMouse) {
+                        playbackWindow.triggerTopBarHideDelay();
+                    }
+                }
+                return;
+            }
+            var mx = properties.x;
+            var my = properties.y;
+            var triggerH = (typeof rootWindow !== "undefined" && rootWindow && rootWindow.viewSettings) ? rootWindow.viewSettings.topBarTriggerHeight : 12;
+            var activeTop = (hoverArea.containsMouse || playbackWindow.pointerInTopBar || topToolBar.barContainsMouse || keepVisibleTimer.running) ? -topToolBar.topInset : topToolBar.barY;
+            var insideTopTrigger = (my >= 0 && my <= triggerH);
+            var insideBar = (mx >= topToolBar.barX && mx <= topToolBar.barX + topToolBar.barWidth && my >= activeTop && my <= activeTop + topToolBar.barHeight);
+            var nowInside = insideTopTrigger || insideBar;
+            if (nowInside !== playbackWindow.pointerInTopBar) {
+                playbackWindow.pointerInTopBar = nowInside;
+                if (nowInside) {
+                    keepVisibleTimer.stop();
+                } else if (playbackWindow.topBarAutoCollapse && !hoverArea.containsMouse && !topToolBar.barContainsMouse) {
+                    playbackWindow.triggerTopBarHideDelay();
+                }
+            }
+        }
+    }
 
     Timer {
         id: keepVisibleTimer
@@ -147,7 +189,7 @@ Window {
     property int fetchedYear: -1
     property int fetchedMonth: -1
 
-    color: "#0a0f14"
+    color: Theme.bgWindow
 
     property var monthNames: [qsTr("LNG_00185"), qsTr("LNG_00184"), qsTr("LNG_00183"), qsTr("LNG_00182"), qsTr("LNG_00181"), qsTr("LNG_00180"), qsTr("LNG_00179"), qsTr("LNG_00178"), qsTr("LNG_00177"), qsTr("LNG_00176"), qsTr("LNG_00175"), qsTr("LNG_00174")]
 
@@ -201,7 +243,9 @@ Window {
         prefetchActiveCameras();
     }
     property int selectedPlayerIndex: 0
-    readonly property var channelColors: ["#00f5d4", "#e0aaff", "#70e000", "#ff5c8a"]
+    readonly property var channelColors: Theme.isDark
+        ? [Theme.svgHex(Theme.accent), "#e0aaff", "#70e000", "#ff5c8a"]
+        : [Theme.svgHex(Theme.accent), "#7c3aed", "#15803d", "#db2777"]
     property var recordersList: []
     property var pendingInitialSeek: ({})
     property var activeFastSearches: ({})
@@ -338,7 +382,7 @@ Window {
     }
 
     function getSlotColor(slotIndex) {
-        if (slotIndex < 0) return "#1c242c";
+        if (slotIndex < 0) return Theme.bgSurface;
         return channelColors[slotIndex % channelColors.length];
     }
 
@@ -1942,8 +1986,8 @@ Window {
         }
         height: 410 + (loadedCamEntries.length > 0 ? (loadedCamEntries.length * 22 + 20) : 0)
         background: Rectangle { 
-            color: "#151d24"
-            border.color: "#00f5d4"
+            color: Theme.bgSurfaceAlt
+            border.color: Theme.accent
             border.width: 1
             radius: 6
         }
@@ -2004,7 +2048,7 @@ Window {
                     text: ""
                     isSmall: true
                     iconSource: {
-                        var colorStr = hovered ? "%2300f5d4" : "%238898a6"
+                        var colorStr = hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                         return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='15 18 9 12 15 6'></polyline></svg>"
                     }
                     onClicked: {
@@ -2026,7 +2070,7 @@ Window {
                 
                 Text {
                     text: qsTr("LNG_00173")
-                    color: "#8898a6"
+                    color: Theme.textMuted
                     font.bold: true
                     font.pixelSize: 15
                     Layout.fillWidth: true
@@ -2037,7 +2081,7 @@ Window {
                     text: ""
                     isSmall: true
                     iconSource: {
-                        var colorStr = hovered ? "%2300f5d4" : "%238898a6"
+                        var colorStr = hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                         return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='9 18 15 12 9 6'></polyline></svg>"
                     }
                     onClicked: {
@@ -2062,8 +2106,8 @@ Window {
                 Layout.fillWidth: true
                 visible: calendarPopup.loadedCamEntries.length > 0
                 implicitHeight: retentionCol.implicitHeight + 12
-                color: "#0f151b"
-                border.color: "#24313e"
+                color: Theme.bgWindow
+                border.color: Theme.border
                 border.width: 1
                 radius: 6
 
@@ -2095,7 +2139,7 @@ Window {
 
                             Text {
                                 text: modelData.cam.cameraName || ("CH " + modelData.cam.channelId)
-                                color: "#dbe5ee"
+                                color: Theme.textSecondary
                                 font.pixelSize: 11
                                 font.bold: true
                                 elide: Text.ElideRight
@@ -2113,7 +2157,7 @@ Window {
                                     }
                                     return isFetching ? "..." : "—";
                                 }
-                                color: (spanData !== undefined && spanData.earliestMs > 0) ? modelData.color : "#6d7f90"
+                                color: (spanData !== undefined && spanData.earliestMs > 0) ? modelData.color : Theme.textMuted
                                 font.pixelSize: 11
                                 font.bold: (spanData !== undefined && spanData.earliestMs > 0)
                                 Layout.alignment: Qt.AlignVCenter
@@ -2134,7 +2178,7 @@ Window {
                     
                     Text {
                         text: playbackWindow.monthNames[calendarPopup.leftMonth] + " " + calendarPopup.leftYear
-                        color: "white"
+                        color: Theme.textPrimary
                         font.bold: true
                         font.pixelSize: 16
                         Layout.fillWidth: true
@@ -2150,7 +2194,7 @@ Window {
                         Repeater {
                             model: [QT_TR_NOOP("LNG_00172"), QT_TR_NOOP("LNG_00171"), QT_TR_NOOP("LNG_00170"), QT_TR_NOOP("LNG_00169"), QT_TR_NOOP("LNG_00168"), QT_TR_NOOP("LNG_00167"), QT_TR_NOOP("LNG_00166")]
                             Text { 
-                                text: qsTr(modelData); color: "#8898a6"; font.bold: true; 
+                                text: qsTr(modelData); color: Theme.textMuted; font.bold: true; 
                                 horizontalAlignment: Text.AlignHCenter; 
                                 Layout.preferredWidth: 34
                             }
@@ -2183,8 +2227,8 @@ Window {
                                 color: {
                                     if (modelData === 0) return "transparent"
                                     var isCurrent = (calendarPopup.leftYear === currentDate.getFullYear() && calendarPopup.leftMonth === currentDate.getMonth() && modelData === currentDate.getDate())
-                                    if (isCurrent) return "#33ffffff"
-                                    return leftDayMouseArea.containsMouse ? "#1affffff" : "transparent"
+                                    if (isCurrent) return Theme.bgSelected
+                                    return leftDayMouseArea.containsMouse ? Theme.bgHover : "transparent"
                                 }
                                 border.color: "transparent"
                                 border.width: 0
@@ -2195,7 +2239,7 @@ Window {
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     anchors.top: parent.top
                                     anchors.topMargin: 5
-                                    color: leftDayCell.availableColors.length > 0 ? "white" : "#8898a6"
+                                    color: leftDayCell.availableColors.length > 0 ? Theme.textPrimary : Theme.textMuted
                                     font.bold: leftDayCell.availableColors.length > 0
                                 }
 
@@ -2241,7 +2285,7 @@ Window {
                 Rectangle {
                     width: 1
                     Layout.fillHeight: true
-                    color: "#445566"
+                    color: Theme.borderStrong
                 }
                 
                 ColumnLayout {
@@ -2250,7 +2294,7 @@ Window {
                     
                     Text {
                         text: playbackWindow.monthNames[calendarPopup.rightMonth] + " " + calendarPopup.rightYear
-                        color: "white"
+                        color: Theme.textPrimary
                         font.bold: true
                         font.pixelSize: 16
                         Layout.fillWidth: true
@@ -2266,7 +2310,7 @@ Window {
                         Repeater {
                             model: [QT_TR_NOOP("LNG_00172"), QT_TR_NOOP("LNG_00171"), QT_TR_NOOP("LNG_00170"), QT_TR_NOOP("LNG_00169"), QT_TR_NOOP("LNG_00168"), QT_TR_NOOP("LNG_00167"), QT_TR_NOOP("LNG_00166")]
                             Text { 
-                                text: qsTr(modelData); color: "#8898a6"; font.bold: true; 
+                                text: qsTr(modelData); color: Theme.textMuted; font.bold: true; 
                                 horizontalAlignment: Text.AlignHCenter; 
                                 Layout.preferredWidth: 34
                             }
@@ -2299,8 +2343,8 @@ Window {
                                 color: {
                                     if (modelData === 0) return "transparent"
                                     var isCurrent = (calendarPopup.rightYear === currentDate.getFullYear() && calendarPopup.rightMonth === currentDate.getMonth() && modelData === currentDate.getDate())
-                                    if (isCurrent) return "#33ffffff"
-                                    return rightDayMouseArea.containsMouse ? "#1affffff" : "transparent"
+                                    if (isCurrent) return Theme.bgSelected
+                                    return rightDayMouseArea.containsMouse ? Theme.bgHover : "transparent"
                                 }
                                 border.color: "transparent"
                                 border.width: 0
@@ -2311,7 +2355,7 @@ Window {
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     anchors.top: parent.top
                                     anchors.topMargin: 5
-                                    color: rightDayCell.availableColors.length > 0 ? "white" : "#8898a6"
+                                    color: rightDayCell.availableColors.length > 0 ? Theme.textPrimary : Theme.textMuted
                                     font.bold: rightDayCell.availableColors.length > 0
                                 }
 
@@ -2366,12 +2410,12 @@ Window {
                     
                     Text {
                         text: "⚡"
-                        color: "#00f5d4"
+                        color: Theme.accent
                         font.pixelSize: 11
                     }
                     Text {
                         text: qsTr("LNG_00165")
-                        color: "#8898a6"
+                        color: Theme.textMuted
                         font.pixelSize: 11
                     }
                 }
@@ -2381,34 +2425,34 @@ Window {
 
     RowLayout {
         anchors.fill: parent
-        anchors.topMargin: 0
+        anchors.topMargin: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.effectiveTopBarOverlapMode === "push") ? topToolBar.visiblePushHeight : 0
         spacing: 0
 
         // Left Sidebar: Camera List
         Rectangle {
             id: sidebarPanel
             Layout.fillHeight: true
-            width: sidebarVisible ? 280 : 0
+            width: sidebarVisible ? Theme.playbackSidebarWidth : 0
             visible: sidebarVisible
-            color: "#0b0f13"
+            color: Theme.bgSidebar
             
             // Separation line
             Rectangle {
                 anchors.right: parent.right
                 width: 1
                 height: parent.height
-                color: "#1c242c"
+                color: Theme.borderDivider
             }
             
             ColumnLayout {
                 anchors.fill: parent
                 anchors.margins: 10
-                anchors.topMargin: 44
+                anchors.topMargin: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.effectiveTopBarOverlapMode === "push") ? 10 : (topToolBar.isShown ? Theme.topBarHeight : 10)
                 spacing: 8
                 
                 Text {
                     text: qsTr("LNG_00164")
-                    color: "white"
+                    color: Theme.textPrimary
                     font.bold: true
                     font.pixelSize: 13
                     Layout.fillWidth: true
@@ -2427,13 +2471,13 @@ Window {
                         Layout.preferredHeight: 30
                         placeholderText: qsTr("LNG_00163")
                         selectByMouse: true
-                        color: "white"
+                        color: Theme.textPrimary
                         font.pixelSize: 11
                         
                         background: Rectangle {
-                            color: "#0f151b"
+                            color: Theme.bgWindow
                             radius: 4
-                            border.color: cameraSearchField.activeFocus ? "#00f5d4" : "#2a3540"
+                            border.color: cameraSearchField.activeFocus ? Theme.accent : Theme.border
                             border.width: 1
                         }
                     }
@@ -2445,23 +2489,26 @@ Window {
                         Layout.alignment: Qt.AlignVCenter
                         enabled: cameraSearchField.text.trim() !== ""
 
-                        contentItem: Image {
-                            anchors.centerIn: parent
-                            width: 14
-                            height: 14
-                            sourceSize.width: 14
-                            sourceSize.height: 14
-                            fillMode: Image.PreserveAspectFit
-                            source: {
-                                var colorStr = !clearSearchButton.enabled ? "%23445464" : (clearSearchButton.hovered ? "%23ff4d4d" : "%238898a6");
-                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='6' x2='6' y2='18'></line><line x1='6' y1='6' x2='18' y2='18'></line></svg>";
+                        contentItem: Item {
+                            Image {
+                                anchors.centerIn: parent
+                                width: 14
+                                height: 14
+                                sourceSize: Qt.size(width * 2, height * 2)
+                                fillMode: Image.PreserveAspectFit
+                                smooth: true
+                                mipmap: true
+                                source: {
+                                    var colorStr = !clearSearchButton.enabled ? Theme.svg(Theme.textDisabled) : (clearSearchButton.hovered ? Theme.svg(Theme.iconDanger) : Theme.svg(Theme.iconMuted));
+                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='6' x2='6' y2='18'></line><line x1='6' y1='6' x2='18' y2='18'></line></svg>";
+                                }
                             }
                         }
 
                         background: Rectangle {
-                            color: !clearSearchButton.enabled ? "transparent" : (clearSearchButton.pressed ? "#cc121214" : (clearSearchButton.hovered ? "#20ff0000" : "#1c242c"))
+                            color: !clearSearchButton.enabled ? "transparent" : (clearSearchButton.pressed ? Theme.bgPressed : (clearSearchButton.hovered ? Theme.dangerTint : Theme.bgSurface))
                             radius: 15
-                            border.color: !clearSearchButton.enabled ? "#1c242c" : (clearSearchButton.hovered ? "#ff4d4d" : "#2a3540")
+                            border.color: !clearSearchButton.enabled ? "transparent" : (clearSearchButton.hovered ? Theme.dangerHover : Theme.border)
                             border.width: 1
                         }
 
@@ -2533,7 +2580,9 @@ Window {
                                     id: headerRect
                                     Layout.fillWidth: true
                                     height: 28
-                                    color: headerMouseArea.containsMouse ? "#202c39" : "#141c24"
+                                    color: headerMouseArea.containsMouse ? Theme.bgHover : Theme.bgSurface
+                                    border.color: headerMouseArea.containsMouse ? Theme.borderHover : Theme.border
+                                    border.width: 1
                                     radius: 4
 
                                     readonly property var retData: rootWindow.recorderRetentionCache[recorderObj.ip]
@@ -2547,14 +2596,14 @@ Window {
 
                                         Text {
                                             text: recorderGroup.expanded ? "▼" : "▶"
-                                            color: headerMouseArea.containsMouse ? "#00f5d4" : "#8898a6"
+                                            color: headerMouseArea.containsMouse ? Theme.accent : Theme.textMuted
                                             font.pixelSize: 10
                                             Layout.alignment: Qt.AlignVCenter
                                         }
 
                                         Text {
                                             text: (recorderObj.name ? recorderObj.name : recorderObj.ip) + " (" + recorderObj.ip + ")"
-                                            color: headerMouseArea.containsMouse ? "#ffffff" : "#e2e8f0"
+                                            color: headerMouseArea.containsMouse ? Theme.textPrimary : Theme.textSecondary
                                             font.bold: true
                                             font.pixelSize: 11
                                             elide: Text.ElideRight
@@ -2567,8 +2616,8 @@ Window {
                                             implicitWidth: retRow.implicitWidth + 10
                                             implicitHeight: 18
                                             radius: 4
-                                            color: "#1b2836"
-                                            border.color: "#2a3d4e"
+                                            color: Theme.badgeChipAccentBg
+                                            border.color: Theme.badgeChipAccentBorder
                                             border.width: 1
                                             Layout.alignment: Qt.AlignVCenter
 
@@ -2581,15 +2630,16 @@ Window {
                                                     anchors.verticalCenter: parent.verticalCenter
                                                     width: 10
                                                     height: 10
-                                                    sourceSize.width: 10
-                                                    sourceSize.height: 10
-                                                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg>"
+                                                    sourceSize: Qt.size(width * 2, height * 2)
+                                                    smooth: true
+                                                    mipmap: true
+                                                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconAccent) + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg>"
                                                 }
 
                                                 Text {
                                                     anchors.verticalCenter: parent.verticalCenter
                                                     text: headerRect.hasRetention ? formatCompactRetention(headerRect.retData.earliestMs) : ""
-                                                    color: "#00f5d4"
+                                                    color: Theme.accent
                                                     font.pixelSize: 9
                                                     font.bold: true
                                                 }
@@ -2626,7 +2676,7 @@ Window {
                                         Layout.fillWidth: true
                                         visible: recorderGroup.expanded && cameraMatches(modelData, cameraSearchField.text.trim().toLowerCase(), recorderGroup.recorderObj)
                                         height: visible ? 62 : 0
-                                        color: itemMouseArea.containsMouse ? "#1c242c" : "transparent"
+                                        color: itemMouseArea.containsMouse ? Theme.bgHover : "transparent"
                                         radius: 4
                                         
                                         property var parentRecorder: recorderGroup.recorderObj
@@ -2704,7 +2754,7 @@ Window {
                                             Rectangle {
                                                 width: 96
                                                 height: 54
-                                                color: "#05080c"
+                                                color: Theme.bgCanvas
                                                 radius: 3
                                                 clip: true
                                                 
@@ -2717,9 +2767,9 @@ Window {
                                                 
                                                 Rectangle {
                                                     anchors.fill: parent
-                                                    color: "#3300f5d4"
+                                                    color: Theme.rgba(Theme.accent, 0.20)
                                                     visible: isCameraInGrid(parentRecorder.ip, modelData.channelId)
-                                                    border.color: "#00f5d4"
+                                                    border.color: Theme.accent
                                                     border.width: 1
                                                     radius: 3
                                                 }
@@ -2730,7 +2780,7 @@ Window {
                                                 spacing: 2
                                                                                    Text {
                                                      text: modelData.customName || modelData.name || ("Kamera " + modelData.channelId)
-                                                     color: isCameraInGrid(parentRecorder.ip, modelData.channelId) ? "#00f5d4" : "white"
+                                                     color: isCameraInGrid(parentRecorder.ip, modelData.channelId) ? Theme.accent : Theme.textPrimary
                                                      font.pixelSize: 11
                                                      font.bold: isCameraInGrid(parentRecorder.ip, modelData.channelId)
                                                      wrapMode: Text.Wrap
@@ -2744,7 +2794,7 @@ Window {
 
                                                      Text {
                                                          text: "CH " + (modelData.channelId < 10 ? "0" + modelData.channelId : modelData.channelId)
-                                                         color: "#8898a6"
+                                                         color: Theme.textMuted
                                                          font.pixelSize: 9
                                                          Layout.alignment: Qt.AlignVCenter
                                                      }
@@ -2755,8 +2805,8 @@ Window {
                                                          implicitWidth: 16
                                                          implicitHeight: 14
                                                          radius: 3
-                                                         color: "#26ffe600"
-                                                         border.color: "#80ffe600"
+                                                         color: Theme.warnTint
+                                                         border.color: Theme.warnBorder
                                                          border.width: 1
                                                          Layout.alignment: Qt.AlignVCenter
 
@@ -2764,9 +2814,10 @@ Window {
                                                              anchors.centerIn: parent
                                                              width: 10
                                                              height: 10
-                                                             sourceSize.width: 10
-                                                             sourceSize.height: 10
-                                                             source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffe600' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='5' r='2'></circle><path d='m9 20 2-6 3 2 2 4'></path><path d='M7 11l4-2 3 2 3-2'></path><path d='M3 7c1-1.5 2.5-1.5 3.5 0'></path><path d='M17.5 7c1-1.5 2.5-1.5 3.5 0'></path></svg>"
+                                                             sourceSize: Qt.size(width * 2, height * 2)
+                                                             smooth: true
+                                                             mipmap: true
+                                                             source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.warnHover) + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='5' r='2'></circle><path d='m9 20 2-6 3 2 2 4'></path><path d='M7 11l4-2 3 2 3-2'></path><path d='M3 7c1-1.5 2.5-1.5 3.5 0'></path><path d='M17.5 7c1-1.5 2.5-1.5 3.5 0'></path></svg>"
                                                          }
 
                                                          MouseArea {
@@ -2792,20 +2843,26 @@ Window {
                                                  Layout.alignment: Qt.AlignVCenter
                                                  Layout.rightMargin: 6
 
-                                                 contentItem: Image {
-                                                     anchors.centerIn: parent
-                                                     width: 15
-                                                     height: 15
-                                                     source: {
-                                                         var colorStr = addButton.hovered ? "%2300ff66" : "%238898a6";
-                                                         return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='12' y1='5' x2='12' y2='19'></line><line x1='5' y1='12' x2='19' y2='12'></line></svg>";
+                                                 contentItem: Item {
+                                                     Image {
+                                                         anchors.centerIn: parent
+                                                         width: 15
+                                                         height: 15
+                                                         sourceSize: Qt.size(width * 2, height * 2)
+                                                         fillMode: Image.PreserveAspectFit
+                                                         smooth: true
+                                                         mipmap: true
+                                                         source: {
+                                                             var colorStr = addButton.hovered ? Theme.svg(Theme.badgeChipOkText) : Theme.svg(Theme.iconDefault);
+                                                             return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='12' y1='5' x2='12' y2='19'></line><line x1='5' y1='12' x2='19' y2='12'></line></svg>";
+                                                         }
                                                      }
                                                  }
 
                                                  background: Rectangle {
-                                                     color: addButton.pressed ? "#cc121214" : (addButton.hovered ? "#3a4550" : "#d51c242c")
+                                                     color: addButton.pressed ? Theme.bgPressed : (addButton.hovered ? Theme.bgHover : Theme.bgSurface)
                                                      radius: 6
-                                                     border.color: addButton.hovered ? "#00ff66" : "#2a3540"
+                                                     border.color: addButton.hovered ? Theme.okBorder : Theme.border
                                                      border.width: 1
                                                  }
 
@@ -2841,7 +2898,7 @@ Window {
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
-                color: "black"
+                color: Theme.bgWindow
                 
                 Item {
                     id: videoContainer
@@ -2865,9 +2922,9 @@ Window {
                                 id: tileContainer
                                 Layout.fillWidth: true
                                 Layout.fillHeight: true
-                                color: "black"
-                                border.color: slotData ? playbackWindow.getSlotColor(index) : ((index === selectedPlayerIndex) ? "#00f5d4" : "#1c242c")
-                                border.width: 1
+                                color: slotData ? Theme.bgCanvas : Theme.bgEmptyCanvas
+                                border.color: slotData ? playbackWindow.getSlotColor(index) : ((index === selectedPlayerIndex) ? Theme.accent : Theme.border)
+                                border.width: slotData ? 1 : ((index === selectedPlayerIndex) ? 1 : 0)
                                 z: fullScreen ? 100 : 1
                                 
                                 property bool isDestroying: false
@@ -3286,8 +3343,8 @@ Window {
                                         y: Math.min(zoomMouseArea.startY, zoomMouseArea.currentY)
                                         width: Math.abs(zoomMouseArea.startX - zoomMouseArea.currentX)
                                         height: Math.abs(zoomMouseArea.startY - zoomMouseArea.currentY)
-                                        color: "#3300f5d4"
-                                        border.color: "#00f5d4"
+                                        color: Theme.rgba(Theme.accent, 0.20)
+                                        border.color: Theme.accent
                                         border.width: 1
                                     }
 
@@ -3415,9 +3472,9 @@ Window {
                                             height: 28
                                             width: volumeRow.implicitWidth + 8
                                             radius: 6
-                                            color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBgColor) ? rootWindow.actionBarBgColor() : "#cc121214"
-                                            border.color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBorderColor) ? rootWindow.actionBarBorderColor() : "#992a3540"
-                                            border.width: 1
+                                            color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBgColor) ? rootWindow.actionBarBgColor() : Theme.bgPressed
+                                            border.color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBorderColor) ? rootWindow.actionBarBorderColor() : Theme.rgba(Theme.border, 0.60)
+                                            border.width: Theme.osdBorderWidth
                                             visible: tileContainer.isAudible
 
                                             Row {
@@ -3437,7 +3494,7 @@ Window {
                                                             anchors.fill: parent
                                                             anchors.margins: 1
                                                             radius: 4
-                                                            color: muteMouseArea.pressed ? "#55ef4444" : (muteMouseArea.containsMouse ? "#38ef4444" : "transparent")
+                                                            color: muteMouseArea.pressed ? Theme.rgba(Theme.osdDanger, 0.36) : (muteMouseArea.containsMouse ? Theme.rgba(Theme.osdDanger, 0.24) : "transparent")
                                                             Behavior on color { ColorAnimation { duration: 110 } }
                                                         }
                                                     }
@@ -3445,7 +3502,7 @@ Window {
                                                     contentItem: Image {
                                                         sourceSize: Qt.size(32, 32)
                                                         fillMode: Image.PreserveAspectFit
-                                                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4d4d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><line x1='23' y1='9' x2='17' y2='15'></line><line x1='17' y1='9' x2='23' y2='15'></line></svg>"
+                                                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdDanger) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><line x1='23' y1='9' x2='17' y2='15'></line><line x1='17' y1='9' x2='23' y2='15'></line></svg>"
                                                     }
 
                                                     MouseArea {
@@ -3490,18 +3547,18 @@ Window {
                                                         width: volumeSlider.availableWidth
                                                         height: implicitHeight
                                                         radius: 2
-                                                        color: "#1c242c"
+                                                        color: Theme.rgba(Theme.osdTextMuted, 0.30)
 
                                                         Rectangle {
                                                             width: volumeSlider.visualPosition * parent.width
                                                             height: parent.height
-                                                            color: "#00f5d4"
+                                                            color: Theme.osdAccent
                                                             radius: 2
                                                             layer.enabled: true
                                                             layer.effect: Glow {
                                                                 radius: 4
                                                                 samples: 8
-                                                                color: "#00f5d4"
+                                                                color: Theme.osdAccent
                                                                 transparentBorder: true
                                                             }
                                                         }
@@ -3513,8 +3570,8 @@ Window {
                                                         implicitWidth: 12
                                                         implicitHeight: 12
                                                         radius: 6
-                                                        color: volumeSlider.pressed ? "#ff9a00" : (sliderMouseArea.containsMouse ? "#ffaa00" : "#ff7a00")
-                                                        border.color: "#ffffff"
+                                                        color: volumeSlider.pressed ? Theme.sliderHandlePressed : (sliderMouseArea.containsMouse ? Theme.sliderHandleHover : Theme.osdAccent)
+                                                        border.color: Theme.osdText
                                                         border.width: volumeSlider.pressed ? 2 : 1
                                                     }
 
@@ -3537,7 +3594,7 @@ Window {
                                                             anchors.fill: parent
                                                             anchors.margins: 1
                                                             radius: 4
-                                                            color: maxVolMouseArea.pressed ? "#5500f5d4" : (maxVolMouseArea.containsMouse ? "#3800f5d4" : "transparent")
+                                                            color: maxVolMouseArea.pressed ? Theme.rgba(Theme.osdAccent, 0.33) : (maxVolMouseArea.containsMouse ? Theme.rgba(Theme.osdAccent, 0.22) : "transparent")
                                                             Behavior on color { ColorAnimation { duration: 110 } }
                                                         }
                                                     }
@@ -3545,7 +3602,7 @@ Window {
                                                     contentItem: Image {
                                                         sourceSize: Qt.size(32, 32)
                                                         fillMode: Image.PreserveAspectFit
-                                                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><path d='M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07'></path></svg>"
+                                                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdAccent) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><path d='M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07'></path></svg>"
                                                     }
 
                                                     MouseArea {
@@ -3572,9 +3629,9 @@ Window {
                                             height: 28
                                             width: archiveActionBarRow.implicitWidth + 2
                                             radius: 6
-                                            color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBgColor) ? rootWindow.actionBarBgColor() : "#cc121214"
-                                            border.color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBorderColor) ? rootWindow.actionBarBorderColor() : "#992a3540"
-                                            border.width: 1
+                                            color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBgColor) ? rootWindow.actionBarBgColor() : Theme.bgPressed
+                                            border.color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBorderColor) ? rootWindow.actionBarBorderColor() : Theme.rgba(Theme.border, 0.60)
+                                            border.width: Theme.osdBorderWidth
 
                                             Row {
                                                 id: archiveActionBarRow
@@ -3602,8 +3659,8 @@ Window {
                                                             anchors.fill: parent
                                                             anchors.margins: 1
                                                             radius: 4
-                                                            color: (snapshotBadge.isSavingSnapshot || snapshotMouseAreaBtn.pressed) ? "#55ff7a00" :
-                                                                (snapshotMouseAreaBtn.containsMouse ? "#38ff7a00" : "transparent")
+                                                            color: (snapshotBadge.isSavingSnapshot || snapshotMouseAreaBtn.pressed) ? Theme.rgba(Theme.osdWarn, 0.33) :
+                                                                (snapshotMouseAreaBtn.containsMouse ? Theme.rgba(Theme.osdWarn, 0.22) : "transparent")
                                                             Behavior on color { ColorAnimation { duration: 110 } }
                                                         }
                                                         Rectangle {
@@ -3616,7 +3673,7 @@ Window {
                                                             anchors.bottomMargin: 1
                                                             height: 2
                                                             radius: 1
-                                                            color: "#ff7a00"
+                                                            color: Theme.osdWarn
                                                         }
                                                     }
 
@@ -3624,8 +3681,8 @@ Window {
                                                         sourceSize: Qt.size(32, 32)
                                                         fillMode: Image.PreserveAspectFit
                                                         source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
-                                                            ((snapshotBadge.isSavingSnapshot || snapshotMouseAreaBtn.pressed) ? "%23ff7a00" :
-                                                             (snapshotMouseAreaBtn.containsMouse ? "%23ff9f1c" : "%23e2e8f0")) +
+                                                            ((snapshotBadge.isSavingSnapshot || snapshotMouseAreaBtn.pressed) ? Theme.svg(Theme.osdWarn) :
+                                                             (snapshotMouseAreaBtn.containsMouse ? Theme.svg(Theme.osdWarn) : Theme.svg(Theme.osdTextMuted))) +
                                                             "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'></path><circle cx='12' cy='13' r='4'></circle></svg>"
                                                     }
 
@@ -3683,7 +3740,7 @@ Window {
                                                     width: 1
                                                     height: 16
                                                     anchors.verticalCenter: parent.verticalCenter
-                                                    color: "#408898a6"
+                                                    color: Theme.rgba(Theme.osdTextMuted, 0.28)
                                                 }
 
                                                 Control {
@@ -3712,7 +3769,7 @@ Window {
                                                             anchors.bottomMargin: 1
                                                             height: 2
                                                             radius: 1
-                                                            color: "#a855f7"
+                                                            color: "#c084fc"
                                                         }
                                                     }
 
@@ -3721,7 +3778,7 @@ Window {
                                                         fillMode: Image.PreserveAspectFit
                                                         source: (tileContainer.isOneToOne || oneToOneMouseAreaBtn.containsMouse || oneToOneMouseAreaBtn.pressed) ?
                                                             "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c084fc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='%23c084fc' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='%23c084fc' stroke='none'></circle></svg>" :
-                                                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2e8f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='%23e2e8f0' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='%23e2e8f0' stroke='none'></circle></svg>"
+                                                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdTextMuted) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='" + Theme.svg(Theme.osdTextMuted) + "' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='" + Theme.svg(Theme.osdTextMuted) + "' stroke='none'></circle></svg>"
                                                     }
 
                                                     MouseArea {
@@ -3744,7 +3801,7 @@ Window {
                                                     width: 1
                                                     height: 16
                                                     anchors.verticalCenter: parent.verticalCenter
-                                                    color: "#408898a6"
+                                                    color: Theme.rgba(Theme.osdTextMuted, 0.28)
                                                 }
 
                                                 Control {
@@ -3759,10 +3816,10 @@ Window {
                                                             anchors.margins: 1
                                                             radius: 4
                                                             color: tileContainer.isZoomed ?
-                                                                (zoomMouseAreaBtn.pressed ? "#70ef4444" : (zoomMouseAreaBtn.containsMouse ? "#55ef4444" : "#38ef4444")) :
+                                                                (zoomMouseAreaBtn.pressed ? Theme.rgba(Theme.osdDanger, 0.42) : (zoomMouseAreaBtn.containsMouse ? Theme.rgba(Theme.osdDanger, 0.32) : Theme.rgba(Theme.osdDanger, 0.25))) :
                                                                 (tileContainer.isZoomSelectionMode ?
-                                                                    ((zoomMouseAreaBtn.pressed || zoomMouseAreaBtn.containsMouse) ? "#5500f5d4" : "#4000f5d4") :
-                                                                    (zoomMouseAreaBtn.pressed ? "#5500f5d4" : (zoomMouseAreaBtn.containsMouse ? "#3800f5d4" : "transparent"))
+                                                                    ((zoomMouseAreaBtn.pressed || zoomMouseAreaBtn.containsMouse) ? Theme.rgba(Theme.osdAccent, 0.33) : Theme.rgba(Theme.osdAccent, 0.25)) :
+                                                                    (zoomMouseAreaBtn.pressed ? Theme.rgba(Theme.osdAccent, 0.33) : (zoomMouseAreaBtn.containsMouse ? Theme.rgba(Theme.osdAccent, 0.22) : "transparent"))
                                                                 )
                                                             Behavior on color { ColorAnimation { duration: 110 } }
                                                         }
@@ -3776,7 +3833,7 @@ Window {
                                                             anchors.bottomMargin: 1
                                                             height: 2
                                                             radius: 1
-                                                            color: tileContainer.isZoomed ? "#ef4444" : "#00f5d4"
+                                                            color: tileContainer.isZoomed ? Theme.osdDanger : Theme.osdAccent
                                                         }
                                                     }
 
@@ -3784,10 +3841,10 @@ Window {
                                                         sourceSize: Qt.size(32, 32)
                                                         fillMode: Image.PreserveAspectFit
                                                         source: tileContainer.isZoomed ?
-                                                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4d4d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
+                                                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdDanger) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
                                                             ((tileContainer.isZoomSelectionMode || zoomMouseAreaBtn.containsMouse || zoomMouseAreaBtn.pressed) ?
-                                                                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
-                                                                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2e8f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>"
+                                                                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdAccent) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
+                                                                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdTextMuted) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>"
                                                             )
                                                     }
 
@@ -3820,7 +3877,7 @@ Window {
                                                     width: 1
                                                     height: 16
                                                     anchors.verticalCenter: parent.verticalCenter
-                                                    color: "#408898a6"
+                                                    color: Theme.rgba(Theme.osdTextMuted, 0.28)
                                                 }
 
                                                 Control {
@@ -3835,8 +3892,8 @@ Window {
                                                             anchors.margins: 1
                                                             radius: 4
                                                             color: tileContainer.fullScreen ?
-                                                                ((fullScreenMouseAreaBtn.pressed || fullScreenMouseAreaBtn.containsMouse) ? "#5500f5d4" : "#4000f5d4") :
-                                                                (fullScreenMouseAreaBtn.pressed ? "#5500f5d4" : (fullScreenMouseAreaBtn.containsMouse ? "#3800f5d4" : "transparent"))
+                                                                ((fullScreenMouseAreaBtn.pressed || fullScreenMouseAreaBtn.containsMouse) ? Theme.rgba(Theme.osdAccent, 0.33) : Theme.rgba(Theme.osdAccent, 0.25)) :
+                                                                (fullScreenMouseAreaBtn.pressed ? Theme.rgba(Theme.osdAccent, 0.33) : (fullScreenMouseAreaBtn.containsMouse ? Theme.rgba(Theme.osdAccent, 0.22) : "transparent"))
                                                             Behavior on color { ColorAnimation { duration: 110 } }
                                                         }
                                                         Rectangle {
@@ -3849,7 +3906,7 @@ Window {
                                                             anchors.bottomMargin: 1
                                                             height: 2
                                                             radius: 1
-                                                            color: "#00f5d4"
+                                                            color: Theme.osdAccent
                                                         }
                                                     }
 
@@ -3857,10 +3914,10 @@ Window {
                                                         sourceSize: Qt.size(32, 32)
                                                         fillMode: Image.PreserveAspectFit
                                                         source: tileContainer.fullScreen ?
-                                                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 14h6v6m10-6h-6v6M4 10h6V4m10 6h-6V4'></path></svg>" :
+                                                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdAccent) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 14h6v6m10-6h-6v6M4 10h6V4m10 6h-6V4'></path></svg>" :
                                                             ((fullScreenMouseAreaBtn.containsMouse || fullScreenMouseAreaBtn.pressed) ?
-                                                                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3'></path></svg>" :
-                                                                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2e8f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3'></path></svg>"
+                                                                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdAccent) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3'></path></svg>" :
+                                                                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdTextMuted) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3'></path></svg>"
                                                             )
                                                     }
 
@@ -3889,7 +3946,7 @@ Window {
                                                     width: 1
                                                     height: 16
                                                     anchors.verticalCenter: parent.verticalCenter
-                                                    color: "#408898a6"
+                                                    color: Theme.rgba(Theme.osdTextMuted, 0.28)
                                                 }
 
                                                 Control {
@@ -3903,7 +3960,7 @@ Window {
                                                             anchors.fill: parent
                                                             anchors.margins: 1
                                                             radius: 4
-                                                            color: closeViewportMouseAreaBtn.pressed ? "#66ef4444" : (closeViewportMouseAreaBtn.containsMouse ? "#44ef4444" : "transparent")
+                                                            color: closeViewportMouseAreaBtn.pressed ? Theme.rgba(Theme.osdDanger, 0.40) : (closeViewportMouseAreaBtn.containsMouse ? Theme.rgba(Theme.osdDanger, 0.28) : "transparent")
                                                             Behavior on color { ColorAnimation { duration: 110 } }
                                                         }
                                                     }
@@ -3912,7 +3969,7 @@ Window {
                                                         sourceSize: Qt.size(32, 32)
                                                         fillMode: Image.PreserveAspectFit
                                                         source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
-                                                            ((closeViewportMouseAreaBtn.containsMouse || closeViewportMouseAreaBtn.pressed) ? "%23ff4d4d" : "%23e2e8f0") +
+                                                            ((closeViewportMouseAreaBtn.containsMouse || closeViewportMouseAreaBtn.pressed) ? Theme.svg(Theme.osdDanger) : Theme.svg(Theme.osdTextMuted)) +
                                                             "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='6' x2='6' y2='18'></line><line x1='6' y1='6' x2='18' y2='18'></line></svg>"
                                                     }
 
@@ -3940,15 +3997,15 @@ Window {
                                 Rectangle {
                                     id: emptyPlaceholder
                                     anchors.fill: parent
-                                    anchors.margins: 1
+                                    anchors.margins: isSelected ? 1 : 0
                                     visible: slotData === null
-                                    color: isSelected ? "#11171e" : "#0d131a"
+                                    color: isSelected ? Theme.bgSelected : Theme.bgEmptyCanvas
                                     
                                     Rectangle {
                                         anchors.fill: parent
                                         anchors.margins: 8
                                         color: "transparent"
-                                        border.color: isSelected ? "#00f5d4" : "#24313c"
+                                        border.color: isSelected ? Theme.accent : Theme.border
                                         border.width: 1
                                         radius: 6
                                     }
@@ -3963,13 +4020,13 @@ Window {
                                             height: 36
                                             radius: 18
                                             color: "transparent"
-                                            border.color: isSelected ? "#00f5d4" : "#556b7c"
+                                            border.color: isSelected ? Theme.accent : Theme.borderStrong
                                             border.width: 1
                                             Layout.alignment: Qt.AlignHCenter
                                             
                                             Text {
                                                 text: "+"
-                                                color: isSelected ? "#00f5d4" : "#556b7c"
+                                                color: isSelected ? Theme.accent : Theme.textMuted
                                                 font.pixelSize: 20
                                                 font.bold: true
                                                 anchors.centerIn: parent
@@ -3987,7 +4044,7 @@ Window {
                                         
                                         Text {
                                             text: qsTr("LNG_00147")
-                                            color: isSelected ? "#00f5d4" : "#8898a6"
+                                            color: isSelected ? Theme.accent : Theme.textSecondary
                                             font.bold: true
                                             font.pixelSize: 12
                                             Layout.alignment: Qt.AlignHCenter
@@ -3995,7 +4052,7 @@ Window {
                                         
                                         Text {
                                             text: qsTr("LNG_00146")
-                                            color: "#556b7c"
+                                            color: Theme.textMuted
                                             font.pixelSize: 10
                                             Layout.alignment: Qt.AlignHCenter
                                             horizontalAlignment: Text.AlignHCenter
@@ -4015,12 +4072,12 @@ Window {
                                     z: 15
                                     visible: slotData !== null
                                     
-                                    color: "#66121214"
+                                    color: Theme.osdBadgeBg
                                     border {
-                                        color: (index === selectedPlayerIndex) ? "#00f5d4" : "#ff7a00"
-                                        width: 1
+                                        color: (index === selectedPlayerIndex) ? Theme.osdAccent : Theme.primary
+                                        width: Theme.osdBorderWidth
                                     }
-                                    radius: 4
+                                    radius: Theme.osdRadius
                                     
                                     implicitWidth: cameraInfoContent.implicitWidth + 12
                                     implicitHeight: cameraInfoContent.implicitHeight + 6
@@ -4034,12 +4091,12 @@ Window {
                                             width: 6
                                             height: 6
                                             radius: 3
-                                            color: (index === selectedPlayerIndex) ? "#00f5d4" : "#8898a6"
+                                            color: (index === selectedPlayerIndex) ? Theme.osdAccent : Theme.osdTextMuted
                                         }
                                         
                                         Text {
                                             text: slotData ? (slotData.cameraName + " (" + slotData.recorderName + " CH " + (slotData.channelId < 10 ? "0" + slotData.channelId : slotData.channelId) + ")") : ""
-                                            color: (index === selectedPlayerIndex) ? "#00f5d4" : "#eeeeee"
+                                            color: (index === selectedPlayerIndex) ? Theme.osdAccent : Theme.osdText
                                             font {
                                                 pixelSize: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.viewSettings) ? rootWindow.viewSettings.viewportBadgeFontSize : 8
                                                 bold: true
@@ -4049,13 +4106,13 @@ Window {
                                         Rectangle {
                                             width: 1
                                             height: Math.max(7, ((typeof rootWindow !== "undefined" && rootWindow && rootWindow.viewSettings) ? rootWindow.viewSettings.viewportBadgeFontSize : 8) - 1)
-                                            color: (index === selectedPlayerIndex) ? "#4400f5d4" : "#448898a6"
+                                            color: (index === selectedPlayerIndex) ? Theme.rgba(Theme.osdAccent, 0.35) : Theme.rgba(Theme.osdTextMuted, 0.30)
                                             Layout.alignment: Qt.AlignVCenter
                                         }
                                         
                                         Text {
                                             text: (playerItem ? playerItem.fps : 0) + " FPS | HikSDK"
-                                            color: "#eeeeee"
+                                            color: Theme.osdText
                                             font {
                                                 pixelSize: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.viewSettings) ? rootWindow.viewSettings.viewportBadgeFontSize : 8
                                                 bold: true
@@ -4077,12 +4134,12 @@ Window {
                                     z: 15
                                     visible: slotData !== null
                                     
-                                    color: "#aa121214"
+                                    color: Theme.osdBadgeBg
                                     border {
-                                        color: (index === selectedPlayerIndex) ? "#00ff66" : "#8800dd00"
-                                        width: 1
+                                        color: Theme.osdOk
+                                        width: Theme.osdBorderWidth
                                     }
-                                    radius: 4
+                                    radius: Theme.osdRadius
                                     
                                     implicitWidth: timestampText.implicitWidth + 12
                                     implicitHeight: timestampText.implicitHeight + 6
@@ -4094,7 +4151,7 @@ Window {
                                             var t = new Date(playheadTimeMs);
                                             return Qt.formatDateTime(t, "yyyy-MM-dd HH:mm:ss");
                                         }
-                                        color: "#00ff66"
+                                        color: Theme.osdOk
                                         font {
                                             pixelSize: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.viewSettings) ? rootWindow.viewSettings.viewportBadgeFontSize : 11
                                             bold: true
@@ -4107,8 +4164,8 @@ Window {
                                     anchors.fill: parent
                                     z: 95
                                     visible: archiveDrag.active && archiveDrag.mode === "viewport" && archiveDrag.sourceIndex === index
-                                    color: "#550a0f14"
-                                    border.color: "#ff7a00"
+                                    color: Theme.rgba(Theme.bgSidebar, 0.33)
+                                    border.color: Theme.primary
                                     border.width: 2
                                 }
 
@@ -4119,8 +4176,8 @@ Window {
                                     readonly property bool isDropTarget: archiveDrag.active
                                                                          && archiveDrag.targetIndex === index
                                                                          && !(archiveDrag.mode === "viewport" && archiveDrag.sourceIndex === index)
-                                    color: isDropTarget ? "#3000f5d4" : "transparent"
-                                    border.color: isDropTarget ? "#00f5d4" : "transparent"
+                                    color: isDropTarget ? Theme.rgba(Theme.accent, 0.19) : "transparent"
+                                    border.color: isDropTarget ? Theme.accent : "transparent"
                                     border.width: 2
 
                                     Behavior on color { ColorAnimation { duration: 120 } }
@@ -4138,9 +4195,18 @@ Window {
                 anchors.right: parent.right
                 y: isBottomPanelShowed ? (parent.height - height) : parent.height
                 height: showMotionOverlay ? (74 + Math.max(0, (getLoadedCameras().length - 1) * 11)) : (70 + Math.max(0, (getLoadedCameras().length - 1) * 8))
-                color: (playbackWindow.visibility === Window.FullScreen) ? "#441c242c" : "#991c242c"
+                color: (playbackWindow.visibility === Window.FullScreen) ? Theme.rgba(Theme.bgPanel, 0.90) : Theme.bgPanel
                 visible: true
                 z: 200
+
+                Rectangle {
+                    anchors.top: parent.top
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    height: 1
+                    color: Theme.border
+                    z: 2
+                }
 
                 Behavior on y {
                     NumberAnimation {
@@ -4182,7 +4248,7 @@ Window {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = prevDayBtn.hovered ? "%2300f5d4" : "%238898a6"
+                                    var colorStr = prevDayBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='15 18 9 12 15 6'></polyline></svg>"
                                 }
                                 onClicked: {
@@ -4202,7 +4268,7 @@ Window {
                                 id: calendarButton
                                 text: Qt.formatDate(currentDate, "yyyy-MM-dd")
                                 iconSource: {
-                                    var colorStr = calendarButton.hovered ? "%2300f5d4" : "%238898a6"
+                                    var colorStr = calendarButton.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2' ry='2'></rect><line x1='16' y1='2' x2='16' y2='6'></line><line x1='8' y1='2' x2='8' y2='6'></line><line x1='3' y1='10' x2='21' y2='10'></line><path d='M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01'></path></svg>"
                                 }
                                 isSmall: true
@@ -4222,7 +4288,7 @@ Window {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = nextDayBtn.hovered ? "%2300f5d4" : "%238898a6"
+                                    var colorStr = nextDayBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='9 18 15 12 9 6'></polyline></svg>"
                                 }
                                 onClicked: {
@@ -4242,7 +4308,7 @@ Window {
                                 id: todayBtn
                                 text: qsTr("LNG_00142")
                                 iconSource: {
-                                    var colorStr = todayBtn.hovered ? "%2300f5d4" : "%238898a6"
+                                    var colorStr = todayBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2' ry='2'></rect><line x1='16' y1='2' x2='16' y2='6'></line><line x1='8' y1='2' x2='8' y2='6'></line><line x1='3' y1='10' x2='21' y2='10'></line><circle cx='12' cy='16' r='2' fill='" + colorStr + "'></circle></svg>"
                                 }
                                 isSmall: true
@@ -4264,7 +4330,7 @@ Window {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = refreshBtn.hovered ? "%2300f5d4" : "%238898a6"
+                                    var colorStr = refreshBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M23 4v6h-6'></path><path d='M20.49 15a9 9 0 1 1-2.12-9.36L23 10'></path></svg>"
                                 }
                                 onClicked: {
@@ -4292,7 +4358,7 @@ Window {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = zoom1hBtn.hovered ? "%2300f5d4" : "%238898a6"
+                                    var colorStr = zoom1hBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 14 14' opacity='0.4'></polyline><text x='12' y='15.5' font-family='sans-serif' font-size='9.5' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>1h</text></svg>"
                                 }
                                 onClicked: zoomToLast(1)
@@ -4306,7 +4372,7 @@ Window {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = zoom8hBtn.hovered ? "%2300f5d4" : "%238898a6"
+                                    var colorStr = zoom8hBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 14 14' opacity='0.4'></polyline><text x='12' y='15.5' font-family='sans-serif' font-size='9.5' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>8h</text></svg>"
                                 }
                                 onClicked: zoomToLast(8)
@@ -4320,7 +4386,7 @@ Window {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = zoom24hBtn.hovered ? "%2300f5d4" : "%238898a6"
+                                    var colorStr = zoom24hBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2' ry='2'></rect><line x1='16' y1='2' x2='16' y2='6'></line><line x1='8' y1='2' x2='8' y2='6'></line><line x1='3' y1='10' x2='21' y2='10'></line><text x='12' y='18' font-family='sans-serif' font-size='8.5' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>24h</text></svg>"
                                 }
                                 onClicked: {
@@ -4338,7 +4404,7 @@ Window {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = centerBtn.hovered ? "%2300f5d4" : "%238898a6"
+                                    var colorStr = centerBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><circle cx='12' cy='12' r='3'></circle><line x1='12' y1='1' x2='12' y2='4'></line><line x1='12' y1='20' x2='12' y2='23'></line><line x1='1' y1='12' x2='4' y2='12'></line><line x1='20' y1='12' x2='23' y2='12'></line></svg>"
                                 }
                                 onClicked: {
@@ -4358,7 +4424,7 @@ Window {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = motionOverlayBtn.hovered ? "%2300f5d4" : (playbackWindow.showMotionOverlay ? "%23ffe600" : "%238898a6")
+                                    var colorStr = motionOverlayBtn.hovered ? Theme.svg(Theme.iconAccent) : (playbackWindow.showMotionOverlay ? Theme.svg(Theme.warnHover) : Theme.svg(Theme.iconDefault))
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='5' r='2'></circle><path d='m9 20 2-6 3 2 2 4'></path><path d='M7 11l4-2 3 2 3-2'></path><path d='M3 7c1-1.5 2.5-1.5 3.5 0'></path><path d='M17.5 7c1-1.5 2.5-1.5 3.5 0'></path></svg>"
                                 }
                                 onClicked: {
@@ -4381,7 +4447,7 @@ Window {
                                 placeholderText: "HH:mm"
                                 validator: RegExpValidator { regExp: /^\d{0,2}:?\d{0,2}$/ }
                                 selectByMouse: true
-                                color: "white"
+                                color: Theme.textPrimary
                                 font.bold: true
                                 font.pixelSize: 11
                                 horizontalAlignment: TextInput.AlignHCenter
@@ -4403,9 +4469,9 @@ Window {
                                     }
                                 }
                                 background: Rectangle {
-                                    radius: height / 2
-                                    color: timeJumpField.activeFocus ? "#141d24" : (timeJumpField.hovered ? "#3a4550" : "#1c242c")
-                                    border.color: timeJumpField.activeFocus ? "#00f5d4" : (timeJumpField.hovered ? "#8898a6" : "#2a3540")
+                                    radius: Theme.buttonRadius >= 0 ? Theme.buttonRadius : height / 2
+                                    color: timeJumpField.activeFocus ? Theme.bgInput : (timeJumpField.hovered ? Theme.bgHover : Theme.bgSurface)
+                                    border.color: timeJumpField.activeFocus ? Theme.accent : (timeJumpField.hovered ? Theme.textMuted : Theme.border)
                                     border.width: 1
                                 }
                                 ToolTip.delay: Compact.toolTipDelay
@@ -4432,7 +4498,7 @@ Window {
                         RowLayout {
                             spacing: 3
                             Layout.fillWidth: false
-                            Text { text: qsTr("LNG_00135"); color: "white"; font.bold: true; font.pixelSize: 10 }
+                            Text { text: qsTr("LNG_00135"); color: Theme.textPrimary; font.bold: true; font.pixelSize: 10 }
                             
                             Repeater {
                                 model: [1, 2, 4]
@@ -4441,7 +4507,7 @@ Window {
                                     text: ""
                                     isSmall: true
                                     iconSource: {
-                                        var colorStr = speedBtn.hovered ? "%2300f5d4" : (playbackWindow.playbackSpeed === modelData ? "%23ffffff" : "%238898a6")
+                                        var colorStr = playbackWindow.playbackSpeed === modelData ? Theme.svg(Theme.textOnPrimary) : (speedBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault))
                                         return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text x='12' y='16' font-family='sans-serif' font-size='10.5' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>" + modelData + "x</text></svg>"
                                     }
                                     isPrimary: playbackWindow.playbackSpeed === modelData
@@ -4465,7 +4531,7 @@ Window {
                                 text: qsTr("LNG_00021")
                                 isSmall: true
                                 isCeladon: true
-                                iconSource: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121214' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'></path><polyline points='7 10 12 15 17 10'></polyline><line x1='12' y1='15' x2='12' y2='3'></line></svg>"
+                                iconSource: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconOnAccent) + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'></path><polyline points='7 10 12 15 17 10'></polyline><line x1='12' y1='15' x2='12' y2='3'></line></svg>"
                                 enabled: getLoadedCameras().length > 0
                                 onClicked: {
                                     var entries = getLoadedCameraEntries();
@@ -4499,7 +4565,7 @@ Window {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = rw60Btn.hovered ? "%2300f5d4" : "%238898a6"
+                                    var colorStr = rw60Btn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3a9 9 0 1 0 6.36 2.64'></path><polyline points='12 7 12 3 8 3'></polyline><text x='12' y='15' font-family='sans-serif' font-size='9' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>60</text></svg>"
                                 }
                                 onClicked: jumpTime(-60000)
@@ -4513,7 +4579,7 @@ Window {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = rw45Btn.hovered ? "%2300f5d4" : "%238898a6"
+                                    var colorStr = rw45Btn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3a9 9 0 1 0 6.36 2.64'></path><polyline points='12 7 12 3 8 3'></polyline><text x='12' y='15' font-family='sans-serif' font-size='9' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>45</text></svg>"
                                 }
                                 onClicked: jumpTime(-45000)
@@ -4527,7 +4593,7 @@ Window {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = rw15Btn.hovered ? "%2300f5d4" : "%238898a6"
+                                    var colorStr = rw15Btn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3a9 9 0 1 0 6.36 2.64'></path><polyline points='12 7 12 3 8 3'></polyline><text x='12' y='15' font-family='sans-serif' font-size='9' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>15</text></svg>"
                                 }
                                 onClicked: jumpTime(-15000)
@@ -4542,7 +4608,7 @@ Window {
                                 isSmall: true
                                 isPrimary: true
                                 iconSource: {
-                                    var colorStr = "%23ffffff"
+                                    var colorStr = Theme.svg(Theme.textOnPrimary)
                                     if (isPlaying) {
                                         return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + colorStr + "' stroke='none'><rect x='6' y='4' width='4' height='16' rx='1'></rect><rect x='14' y='4' width='4' height='16' rx='1'></rect></svg>"
                                     } else {
@@ -4560,7 +4626,7 @@ Window {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = ff15Btn.hovered ? "%2300f5d4" : "%238898a6"
+                                    var colorStr = ff15Btn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3a9 9 0 1 1-6.36 2.64'></path><polyline points='12 7 12 3 16 3'></polyline><text x='12' y='15' font-family='sans-serif' font-size='9' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>15</text></svg>"
                                 }
                                 onClicked: jumpTime(15000)
@@ -4574,7 +4640,7 @@ Window {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = ff45Btn.hovered ? "%2300f5d4" : "%238898a6"
+                                    var colorStr = ff45Btn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3a9 9 0 1 1-6.36 2.64'></path><polyline points='12 7 12 3 16 3'></polyline><text x='12' y='15' font-family='sans-serif' font-size='9' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>45</text></svg>"
                                 }
                                 onClicked: jumpTime(45000)
@@ -4588,7 +4654,7 @@ Window {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = ff60Btn.hovered ? "%2300f5d4" : "%238898a6"
+                                    var colorStr = ff60Btn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3a9 9 0 1 1-6.36 2.64'></path><polyline points='12 7 12 3 16 3'></polyline><text x='12' y='15' font-family='sans-serif' font-size='9' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>60</text></svg>"
                                 }
                                 onClicked: jumpTime(60000)
@@ -4610,34 +4676,40 @@ Window {
 
                             property bool isPinned: !playbackWindow.hideTimelineOption
 
-                            contentItem: Image {
-                                anchors.centerIn: parent
-                                width: 16
-                                height: 16
-                                rotation: bottomPinButton.isPinned ? 0 : -45
+                            contentItem: Item {
+                                Image {
+                                    anchors.centerIn: parent
+                                    width: 16
+                                    height: 16
+                                    sourceSize: Qt.size(width * 2, height * 2)
+                                    fillMode: Image.PreserveAspectFit
+                                    smooth: true
+                                    mipmap: true
+                                    rotation: bottomPinButton.isPinned ? 0 : -45
 
-                                Behavior on rotation {
-                                    NumberAnimation { duration: 150; easing.type: Easing.InOutQuad }
-                                }
+                                    Behavior on rotation {
+                                        NumberAnimation { duration: 150; easing.type: Easing.InOutQuad }
+                                    }
 
-                                source: {
-                                    var colorStr = bottomPinButton.isPinned
-                                        ? (bottomPinButton.hovered ? "%23ffb703" : "%23ff7a00")
-                                        : (bottomPinButton.hovered ? "%23ffcc66" : "%23e0a96d");
-                                    if (bottomPinButton.isPinned) {
-                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + colorStr + "' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' x2='12' y1='17' y2='22'></line><path d='M5 17h14v-1.76a2 2 0 0 0-.44-1.24l-2.78-3.56A2 2 0 0 1 15 9.2V5a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4.2a2 2 0 0 1-.78 1.24L5.44 14a2 2 0 0 0-.44 1.24Z'></path></svg>";
-                                    } else {
-                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' x2='12' y1='17' y2='22'></line><path d='M5 17h14v-1.76a2 2 0 0 0-.44-1.24l-2.78-3.56A2 2 0 0 1 15 9.2V5a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4.2a2 2 0 0 1-.78 1.24L5.44 14a2 2 0 0 0-.44 1.24Z'></path></svg>";
+                                    source: {
+                                        var colorStr = bottomPinButton.isPinned
+                                            ? (bottomPinButton.hovered ? Theme.svg(Theme.primaryHover) : Theme.svg(Theme.iconPrimary))
+                                            : (bottomPinButton.hovered ? Theme.svg(Theme.iconHover) : Theme.svg(Theme.iconDefault));
+                                        if (bottomPinButton.isPinned) {
+                                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + colorStr + "' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' x2='12' y1='17' y2='22'></line><path d='M5 17h14v-1.76a2 2 0 0 0-.44-1.24l-2.78-3.56A2 2 0 0 1 15 9.2V5a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4.2a2 2 0 0 1-.78 1.24L5.44 14a2 2 0 0 0-.44 1.24Z'></path></svg>";
+                                        } else {
+                                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' x2='12' y1='17' y2='22'></line><path d='M5 17h14v-1.76a2 2 0 0 0-.44-1.24l-2.78-3.56A2 2 0 0 1 15 9.2V5a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4.2a2 2 0 0 1-.78 1.24L5.44 14a2 2 0 0 0-.44 1.24Z'></path></svg>";
+                                        }
                                     }
                                 }
                             }
 
                             background: Rectangle {
-                                color: bottomPinButton.pressed ? "#cc121214" : (bottomPinButton.hovered ? "#3a4550" : "#1c242c")
-                                radius: 15
+                                color: bottomPinButton.pressed ? Theme.bgPressed : (bottomPinButton.hovered ? Theme.bgHover : Theme.bgSurface)
+                                radius: Theme.buttonRadius >= 0 ? Theme.buttonRadius : height / 2
                                 border.color: bottomPinButton.isPinned
-                                    ? (bottomPinButton.hovered ? "#ffb703" : "#ff7a00")
-                                    : (bottomPinButton.hovered ? "#e0a96d" : "#2a3540")
+                                    ? (bottomPinButton.hovered ? Theme.primaryHover : Theme.primary)
+                                    : (bottomPinButton.hovered ? Theme.borderHover : Theme.border)
                                 border.width: 1
                             }
 
@@ -4662,6 +4734,11 @@ Window {
                         
                         onWidthChanged: requestPaint()
                         onHeightChanged: requestPaint()
+
+                        Connections {
+                            target: Theme
+                            function onCurrentThemeIdChanged() { timeline.requestPaint(); }
+                        }
                         
                         property var segments: []
                         
@@ -4669,14 +4746,14 @@ Window {
                             var ctx = getContext("2d")
                             ctx.clearRect(0, 0, width, height)
                             
-                            ctx.fillStyle = (playbackWindow.visibility === Window.FullScreen) ? "transparent" : "#660a0f14"
+                            ctx.fillStyle = Theme.svgHex(Theme.timelineBg)
                             ctx.fillRect(0, 0, width, height)
                             
                             var viewDurationMs = zoomHours * 3600000
                             var msPerPixel = viewDurationMs / width
                             var sodTime = currentDate.getTime()
                              if (playbackWindow.recorderInfo) {
-                                 ctx.fillStyle = "rgba(0, 245, 212, 0.08)"
+                                 ctx.fillStyle = Theme.rgba(Theme.accent, Theme.isDark ? 0.09 : 0.14)
                                  var bgStartDate = new Date(sodTime + panOffsetMs)
                                  bgStartDate.setHours(0, 0, 0, 0)
                                  var bgEndDate = new Date(sodTime + panOffsetMs + viewDurationMs)
@@ -4782,7 +4859,7 @@ Window {
                                     if (playbackWindow.showMotionOverlay) {
                                         var camMotion = rootWindow.playbackMotionCache[cacheKey]
                                         if (camMotion && camMotion.length > 0) {
-                                            ctx.fillStyle = "#ffe600"
+                                            ctx.fillStyle = Theme.svgHex(Theme.timelineMotionBar)
                                             for (var mk = 0; mk < camMotion.length; mk++) {
                                                 var mSeg = camMotion[mk]
                                                 var mSegStartMs = mSeg.startTime + camClockOffsetMs
@@ -4806,18 +4883,18 @@ Window {
                                     }
                                 }
                                 
-                                // Draw dark backing tag and text label on the left
+                                // Draw themed backing tag and text label on the left
                                 var labelText = cam.cameraName || ("CH " + cam.channelId)
                                 ctx.font = "9px sans-serif"
                                 var textW = ctx.measureText(labelText).width
-                                ctx.fillStyle = "rgba(10, 15, 20, 0.85)"
+                                ctx.fillStyle = Theme.rgba(Theme.bgPanel, 0.90)
                                 ctx.fillRect(4, barY, textW + 8, 7)
-                                ctx.fillStyle = "#ffffff"
+                                ctx.fillStyle = Theme.svgHex(Theme.textPrimary)
                                 ctx.fillText(labelText, 8, barY + 6)
                             }
                             
                             // Draw day boundaries
-                            ctx.strokeStyle = "#445566"
+                            ctx.strokeStyle = Theme.svgHex(Theme.borderStrong)
                             ctx.lineWidth = 2
                             ctx.beginPath()
                             for (var dayOffset = -5; dayOffset <= 5; dayOffset++) {
@@ -4826,7 +4903,7 @@ Window {
                                 if (dx >= 0 && dx <= width) {
                                     ctx.moveTo(dx, 0)
                                     ctx.lineTo(dx, height)
-                                    ctx.fillStyle = "#ffaa00"
+                                    ctx.fillStyle = Theme.svgHex(Theme.primary)
                                     ctx.font = "12px sans-serif"
                                     var d = new Date(currentDate.getTime() + dayMs)
                                     ctx.fillText(Qt.formatDate(d, "yyyy-MM-dd"), dx + 5, 15)
@@ -4835,7 +4912,7 @@ Window {
                             ctx.stroke()
                             
                             // Draw hour markers (shifted up by barsTotalHeight)
-                            ctx.fillStyle = "#8898a6"
+                            ctx.fillStyle = Theme.svgHex(Theme.textSecondary)
                             ctx.font = "10px sans-serif"
                             var startHour = Math.floor(panOffsetMs / 3600000)
                             var endHour = Math.ceil((panOffsetMs + viewDurationMs) / 3600000)
@@ -4868,7 +4945,7 @@ Window {
                             }
 
                             if (minuteInterval > 0) {
-                                ctx.fillStyle = "#556677"
+                                ctx.fillStyle = Theme.svgHex(Theme.borderStrong)
                                 var startMin = Math.floor(panOffsetMs / 60000);
                                 var endMin = Math.ceil((panOffsetMs + viewDurationMs) / 60000);
                                 for (var m = startMin; m <= endMin; m++) {
@@ -4881,7 +4958,7 @@ Window {
                                         ctx.fillRect(mx, height - barsTotalHeight - 8, 1, 8);
                                         if (labelInterval > 0 && m % labelInterval === 0) {
                                             ctx.save();
-                                            ctx.fillStyle = "#667788";
+                                            ctx.fillStyle = Theme.svgHex(Theme.textMuted);
                                             ctx.font = "8px sans-serif";
                                             var displayM = ((m % 60) + 60) % 60;
                                             var mStr = (displayM < 10 ? "0" : "") + displayM;
@@ -4901,14 +4978,19 @@ Window {
                             if (activePlayheadMs !== undefined) {
                                 var px = (activePlayheadMs - panOffsetMs) / msPerPixel
                                 if (px >= 0 && px <= width) {
-                                    ctx.fillStyle = "red"
+                                    ctx.fillStyle = Theme.svgHex(Theme.timelinePlayhead)
                                     ctx.fillRect(px, 0, 2, height)
                                     
                                     if (mouseArea.isDraggingPlayhead) {
-                                        ctx.fillStyle = "white"
                                         ctx.font = "bold 12px sans-serif"
                                         var pt = new Date(currentDate.getTime() + activePlayheadMs)
-                                        ctx.fillText(Qt.formatTime(pt, "hh:mm:ss"), px + 5, Math.max(12, height - barsTotalHeight - 5))
+                                        var ptText = Qt.formatTime(pt, "hh:mm:ss")
+                                        var ptW = ctx.measureText(ptText).width
+                                        var ptY = Math.max(14, height - barsTotalHeight - 5)
+                                        ctx.fillStyle = Theme.rgba(Theme.bgPopup, 0.92)
+                                        ctx.fillRect(px + 3, ptY - 12, ptW + 8, 15)
+                                        ctx.fillStyle = Theme.svgHex(Theme.textPrimary)
+                                        ctx.fillText(ptText, px + 7, ptY)
                                     }
                                 }
                             }
@@ -4922,9 +5004,9 @@ Window {
                                 var boxY = isCompact ? (height - boxH) / 2 : 20;
                                 var r = isCompact ? 6 : 12;
                                 
-                                // Elegant glassmorphic background pill
-                                ctx.fillStyle = "rgba(10, 15, 20, 0.85)"
-                                ctx.strokeStyle = "rgba(0, 245, 212, 0.6)"
+                                // Elegant themed background pill
+                                ctx.fillStyle = Theme.rgba(Theme.bgPopup, 0.92)
+                                ctx.strokeStyle = Theme.svgHex(Theme.accent)
                                 ctx.lineWidth = 1
                                 ctx.beginPath()
                                 if (typeof ctx.roundRect === "function") {
@@ -4950,13 +5032,13 @@ Window {
                                 ctx.rotate(Date.now() / 150)
                                 ctx.beginPath()
                                 ctx.arc(0, 0, isCompact ? 5 : 8, 0, Math.PI * 1.5)
-                                ctx.strokeStyle = "#00f5d4"
+                                ctx.strokeStyle = Theme.svgHex(Theme.accent)
                                 ctx.lineWidth = isCompact ? 1.5 : 2
                                 ctx.stroke()
                                 ctx.restore()
 
                                 // Text inside pill
-                                ctx.fillStyle = "#00f5d4"
+                                ctx.fillStyle = Theme.svgHex(Theme.accent)
                                 ctx.font = isCompact ? "bold 8px sans-serif" : "bold 10px sans-serif"
                                 var text = qsTr("LNG_00122")
                                 var textW = ctx.measureText(text).width
@@ -5123,419 +5205,73 @@ Window {
         }
     }
 
-    // Sleek premium horizontal top bar for settings and grid layout options (DOCK)
-    Rectangle {
+    // Theme-selected archive top bar component loaded declaratively via Theme.topBarArchiveComponent
+    Item {
         id: topToolBar
-        height: 56
-        width: topRowLayout.implicitWidth + 24
-        anchors.horizontalCenter: parent.horizontalCenter
-        color: Qt.rgba(0x12 / 255.0, 0x12 / 255.0, 0x14 / 255.0, Math.max(0.0, Math.min(1.0, (100 - ((typeof rootWindow !== "undefined" && rootWindow) ? rootWindow.liveTopBarBgTransparency : 40)) / 100.0)))
+        anchors.fill: parent
         z: 9999
-        radius: 12
 
-        // Slides down to y: -12 so that the top 12px (containing top rounded corners) is off-screen,
-        // leaving only the bottom rounded corners visible at the top edge of the window.
-        y: (!playbackWindow.topBarAutoCollapse || hoverArea.containsMouse || topToolBarMouseArea.containsMouse || keepVisibleTimer.running) ? -12 : -height
+        readonly property real topInset: topBarLoader.item ? topBarLoader.item.topInset : 0
+        readonly property real barX: topBarLoader.item ? topBarLoader.item.x : 0
+        readonly property real barY: topBarLoader.item ? topBarLoader.item.y : 0
+        readonly property real barWidth: topBarLoader.item ? topBarLoader.item.width : 0
+        readonly property real barHeight: topBarLoader.item ? topBarLoader.item.height : 0
+        readonly property bool barContainsMouse: topBarLoader.item ? topBarLoader.item.barContainsMouse : false
+        readonly property real visiblePushHeight: topBarLoader.item ? topBarLoader.item.visiblePushHeight : 0
+        readonly property bool isShown: !playbackWindow.topBarAutoCollapse
+            || hoverArea.containsMouse
+            || playbackWindow.pointerInTopBar
+            || barContainsMouse
+            || keepVisibleTimer.running
 
-        Behavior on y {
-            NumberAnimation {
-                duration: 200
-                easing.type: Easing.OutCubic
+        Loader {
+            id: topBarLoader
+            x: 0
+            y: 0
+            source: Theme.topBarArchiveComponent
+
+            onLoaded: {
+                if (!item) return;
+                item.containerWidth = Qt.binding(function() { return topToolBar.width; });
+                item.barAutoCollapse = Qt.binding(function() { return playbackWindow.topBarAutoCollapse; });
+                item.sidebarVisible = Qt.binding(function() { return playbackWindow.sidebarVisible; });
+                item.hideTimelineOption = Qt.binding(function() { return playbackWindow.hideTimelineOption; });
+                item.isFullScreen = Qt.binding(function() { return playbackWindow.visibility === Window.FullScreen; });
+                item.gridColumns = Qt.binding(function() { return gridLayoutColumns; });
+                item.gridRows = Qt.binding(function() { return gridLayoutRows; });
+                item.isShown = Qt.binding(function() { return topToolBar.isShown; });
+                item.topBarTransparency = Qt.binding(function() {
+                    if (typeof rootWindow !== "undefined" && rootWindow) {
+                        return rootWindow.effectiveTopBarOverlapMode === "push" ? 0 : rootWindow.liveTopBarBgTransparency;
+                    }
+                    return 40;
+                });
             }
         }
 
-        MouseArea {
-            id: topToolBarMouseArea
-            anchors.bottom: parent.bottom
-            anchors.left: parent.left
-            anchors.right: parent.right
-            height: 44
-            hoverEnabled: true
-            onContainsMouseChanged: {
-                if (containsMouse) {
-                    keepVisibleTimer.stop();
-                } else if (!hoverArea.containsMouse) {
-                    var persistenceMs = (typeof rootWindow !== "undefined" && rootWindow && rootWindow.viewSettings) ? rootWindow.viewSettings.topBarPersistenceMs : 500;
-                    if (persistenceMs > 0) {
-                        keepVisibleTimer.start();
-                    } else {
-                        keepVisibleTimer.stop();
-                    }
+        Connections {
+            target: topBarLoader.item
+            function onRequestClose() { playbackWindow.close(); }
+            function onTogglePin() { playbackWindow.topBarAutoCollapse = !playbackWindow.topBarAutoCollapse; }
+            function onToggleFullScreen() { toggleWindowFullScreen(); }
+            function onToggleSidebar() { playbackWindow.sidebarVisible = !playbackWindow.sidebarVisible; }
+            function onToggleTimeline() { playbackWindow.hideTimelineOption = !playbackWindow.hideTimelineOption; }
+            function onOpenRecordingsFolder() {
+                var path = getVideoPath();
+                if (path !== "") {
+                    Context.openLocalFolder(path);
                 }
             }
-
-            RowLayout {
-                id: topRowLayout
-                anchors.bottom: parent.bottom
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.leftMargin: 12
-                anchors.rightMargin: 12
-                height: 44
-                spacing: 6
-
-                Button {
-                    id: closeButton
-                    Layout.preferredWidth: 30
-                    Layout.preferredHeight: 30
-                    Layout.alignment: Qt.AlignVCenter
-
-                    contentItem: Text {
-                        text: "✕"
-                        font.bold: true
-                        font.pixelSize: 14
-                        color: "white"
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                    }
-
-                    background: Rectangle {
-                        color: closeButton.pressed ? "#cc2929" : (closeButton.hovered ? "#ff4d4d" : "#d63333")
-                        radius: 15
-                    }
-
-                    onClicked: {
-                        playbackWindow.close();
-                    }
-
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: closeButton.hovered
-                    ToolTip.text: qsTr("LNG_00121")
+            function onOpenSnapshotsFolder() {
+                var path = getSnapshotPath();
+                if (path !== "") {
+                    Context.openLocalFolder(path);
                 }
-
-                Button {
-                    id: pinButton
-                    Layout.preferredWidth: 30
-                    Layout.preferredHeight: 30
-                    Layout.alignment: Qt.AlignVCenter
-                    hoverEnabled: true
-
-                    property bool isPinned: !playbackWindow.topBarAutoCollapse
-
-                    contentItem: Image {
-                        anchors.centerIn: parent
-                        width: 16
-                        height: 16
-                        rotation: pinButton.isPinned ? 0 : -45
-
-                        Behavior on rotation {
-                            NumberAnimation { duration: 150; easing.type: Easing.InOutQuad }
-                        }
-
-                        source: {
-                            var colorStr = pinButton.isPinned
-                                ? (pinButton.hovered ? "%23ffb703" : "%23ff7a00")
-                                : (pinButton.hovered ? "%23ffcc66" : "%23e0a96d");
-                            if (pinButton.isPinned) {
-                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + colorStr + "' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' x2='12' y1='17' y2='22'></line><path d='M5 17h14v-1.76a2 2 0 0 0-.44-1.24l-2.78-3.56A2 2 0 0 1 15 9.2V5a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4.2a2 2 0 0 1-.78 1.24L5.44 14a2 2 0 0 0-.44 1.24Z'></path></svg>";
-                            } else {
-                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' x2='12' y1='17' y2='22'></line><path d='M5 17h14v-1.76a2 2 0 0 0-.44-1.24l-2.78-3.56A2 2 0 0 1 15 9.2V5a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4.2a2 2 0 0 1-.78 1.24L5.44 14a2 2 0 0 0-.44 1.24Z'></path></svg>";
-                            }
-                        }
-                    }
-
-                    background: Rectangle {
-                        color: pinButton.pressed ? "#cc121214" : (pinButton.hovered ? "#3a4550" : "#1c242c")
-                        radius: 15
-                        border.color: pinButton.isPinned
-                            ? (pinButton.hovered ? "#ffb703" : "#ff7a00")
-                            : (pinButton.hovered ? "#e0a96d" : "#2a3540")
-                        border.width: 1
-                    }
-
-                    onClicked: {
-                        playbackWindow.topBarAutoCollapse = !playbackWindow.topBarAutoCollapse;
-                    }
-
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: pinButton.hovered
-                    ToolTip.text: pinButton.isPinned ? qsTr("LNG_00120") : qsTr("LNG_00119")
-                }
-
-                Button {
-                    id: fullScreenBtn
-                    Layout.preferredWidth: 30
-                    Layout.preferredHeight: 30
-                    Layout.alignment: Qt.AlignVCenter
-                    hoverEnabled: true
-
-                    property bool isActive: playbackWindow.visibility === Window.FullScreen
-
-                    contentItem: Image {
-                        anchors.centerIn: parent
-                        width: 16
-                        height: 16
-                        source: {
-                            var colorStr = fullScreenBtn.hovered ? "%2300f5d4" : (fullScreenBtn.isActive ? "%2300f5d4" : "%2300b09b");
-                            if (fullScreenBtn.isActive) {
-                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='m14 10 7-7m-7 7h6m-6 0V4M10 14 3 21m7-7H4m6 0v6M14 14l7 7m-7-7v6m0-6h6M10 10 3 3m7 7V4m0 6H4'></path></svg>";
-                            } else {
-                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='m21 21-6-6m6 6V15m0 6h-6M3 3l6 6M3 3v6M3 3h6M3 21l6-6M3 21v-6M3 21h6M21 3l-6 6M21 3v6M21 3h-6'></path></svg>";
-                            }
-                        }
-                    }
-
-                    background: Rectangle {
-                        color: fullScreenBtn.pressed ? "#cc121214" : (fullScreenBtn.hovered ? "#3a4550" : "#1c242c")
-                        radius: 15
-                        border.color: fullScreenBtn.hovered ? "#00f5d4" : "#2a3540"
-                        border.width: 1
-                    }
-
-                    onClicked: {
-                        toggleWindowFullScreen();
-                    }
-
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: fullScreenBtn.hovered
-                    ToolTip.text: fullScreenBtn.isActive ? qsTr("LNG_00118") : qsTr("LNG_00117")
-                }
-
-                Button {
-                    id: sidebarToggleBtn
-                    Layout.preferredWidth: 30
-                    Layout.preferredHeight: 30
-                    Layout.alignment: Qt.AlignVCenter
-                    hoverEnabled: true
-
-                    contentItem: Image {
-                        anchors.centerIn: parent
-                        width: 16
-                        height: 16
-                        sourceSize.width: 16
-                        sourceSize.height: 16
-                        fillMode: Image.PreserveAspectFit
-                        source: {
-                            var colorStr = playbackWindow.sidebarVisible
-                                ? (sidebarToggleBtn.hovered ? "%2300f5d4" : "%2300b4d8")
-                                : (sidebarToggleBtn.hovered ? "%238898a6" : "%235a738e");
-                            if (playbackWindow.sidebarVisible) {
-                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2' ry='2'></rect><line x1='9' y1='3' x2='9' y2='21'></line><path d='M3 3h6v18H3z' fill='" + colorStr + "' fill-opacity='0.2'></path></svg>";
-                            } else {
-                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2' ry='2' stroke-dasharray='4,3'></rect></svg>";
-                            }
-                        }
-                    }
-
-                    background: Rectangle {
-                        color: sidebarToggleBtn.pressed ? "#cc121214" : (sidebarToggleBtn.hovered ? "#3a4550" : "#1c242c")
-                        radius: 15
-                        border.color: playbackWindow.sidebarVisible
-                            ? (sidebarToggleBtn.hovered ? "#00f5d4" : "#00b4d8")
-                            : (sidebarToggleBtn.hovered ? "#8898a6" : "#2a3540")
-                        border.width: 1
-                    }
-
-                    onClicked: {
-                        playbackWindow.sidebarVisible = !playbackWindow.sidebarVisible;
-                    }
-
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: sidebarToggleBtn.hovered
-                    ToolTip.text: playbackWindow.sidebarVisible ? qsTr("LNG_00116") : qsTr("LNG_00115")
-                }
-
-                Button {
-                    id: timelineToggleBtn
-                    Layout.preferredWidth: 30
-                    Layout.preferredHeight: 30
-                    Layout.alignment: Qt.AlignVCenter
-                    hoverEnabled: true
-
-                    contentItem: Image {
-                        anchors.centerIn: parent
-                        width: 16
-                        height: 16
-                        sourceSize.width: 16
-                        sourceSize.height: 16
-                        fillMode: Image.PreserveAspectFit
-                        source: {
-                            var colorStr = !playbackWindow.hideTimelineOption
-                                ? (timelineToggleBtn.hovered ? "%232ecc71" : "%2320bf6b")
-                                : (timelineToggleBtn.hovered ? "%238898a6" : "%235a738e");
-                            if (!playbackWindow.hideTimelineOption) {
-                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg>";
-                            } else {
-                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline><line x1='4' y1='4' x2='20' y2='20'></line></svg>";
-                            }
-                        }
-                    }
-
-                    background: Rectangle {
-                        color: timelineToggleBtn.pressed ? "#cc121214" : (timelineToggleBtn.hovered ? "#3a4550" : "#1c242c")
-                        radius: 15
-                        border.color: !playbackWindow.hideTimelineOption
-                            ? (timelineToggleBtn.hovered ? "#2ecc71" : "#20bf6b")
-                            : (timelineToggleBtn.hovered ? "#8898a6" : "#2a3540")
-                        border.width: 1
-                    }
-
-                    onClicked: {
-                        playbackWindow.hideTimelineOption = !playbackWindow.hideTimelineOption;
-                    }
-
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: timelineToggleBtn.hovered
-                    ToolTip.text: playbackWindow.hideTimelineOption ? qsTr("LNG_00114") : qsTr("LNG_00113")
-                }
-
-                Rectangle {
-                    width: 1
-                    height: 20
-                    color: "#2a3540"
-                    Layout.alignment: Qt.AlignVCenter
-                    Layout.leftMargin: 6
-                    Layout.rightMargin: 6
-                }
-
-                Button {
-                    id: openRecordingsFolderBtn
-                    Layout.preferredWidth: 30
-                    Layout.preferredHeight: 30
-                    Layout.alignment: Qt.AlignVCenter
-                    hoverEnabled: true
-
-                    contentItem: Image {
-                        anchors.centerIn: parent
-                        width: 18
-                        height: 18
-                        sourceSize.width: 18
-                        sourceSize.height: 18
-                        fillMode: Image.PreserveAspectFit
-                        source: {
-                            var colorStr = openRecordingsFolderBtn.hovered ? "%2300f5d4" : "%238898a6";
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 7l-7 5 7 5V7z'></path><rect x='1' y='5' width='15' height='14' rx='2' ry='2'></rect></svg>";
-                        }
-                    }
-
-                    background: Rectangle {
-                        color: openRecordingsFolderBtn.pressed ? "#cc121214" : (openRecordingsFolderBtn.hovered ? "#3a4550" : "#1c242c")
-                        radius: 15
-                        border.color: openRecordingsFolderBtn.hovered ? "#00f5d4" : "#2a3540"
-                        border.width: 1
-                    }
-
-                    onClicked: {
-                        var path = getVideoPath();
-                        if (path !== "") {
-                            Context.openLocalFolder(path);
-                        }
-                    }
-
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: openRecordingsFolderBtn.hovered
-                    ToolTip.text: qsTr("LNG_00112")
-                }
-
-                Button {
-                    id: openSnapshotsFolderBtn
-                    Layout.preferredWidth: 30
-                    Layout.preferredHeight: 30
-                    Layout.alignment: Qt.AlignVCenter
-                    hoverEnabled: true
-
-                    contentItem: Image {
-                        anchors.centerIn: parent
-                        width: 18
-                        height: 18
-                        sourceSize.width: 18
-                        sourceSize.height: 18
-                        fillMode: Image.PreserveAspectFit
-                        source: {
-                            var colorStr = openSnapshotsFolderBtn.hovered ? "%23ff7a00" : "%238898a6";
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'></path><circle cx='12' cy='13' r='4'></circle></svg>";
-                        }
-                    }
-
-                    background: Rectangle {
-                        color: openSnapshotsFolderBtn.pressed ? "#cc121214" : (openSnapshotsFolderBtn.hovered ? "#3a4550" : "#1c242c")
-                        radius: 15
-                        border.color: openSnapshotsFolderBtn.hovered ? "#ff7a00" : "#2a3540"
-                        border.width: 1
-                    }
-
-                    onClicked: {
-                        var path = getSnapshotPath();
-                        if (path !== "") {
-                            Context.openLocalFolder(path);
-                        }
-                    }
-
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: openSnapshotsFolderBtn.hovered
-                    ToolTip.text: qsTr("LNG_00111")
-                }
-
-                Rectangle {
-                    width: 1
-                    height: 20
-                    color: "#2a3540"
-                    Layout.alignment: Qt.AlignVCenter
-                    Layout.leftMargin: 6
-                    Layout.rightMargin: 6
-                }
-
-                Repeater {
-                    model: ["1x1", "1x2", "2x1", "2x2"]
-                    delegate: Button {
-                        id: gridBtn
-                        text: modelData
-                        Layout.preferredWidth: 34
-                        Layout.preferredHeight: 30
-                        Layout.alignment: Qt.AlignVCenter
-                        hoverEnabled: true
-
-                        property bool isActive: {
-                            if (modelData === "1x1") return gridLayoutColumns === 1 && gridLayoutRows === 1;
-                            if (modelData === "1x2") return gridLayoutColumns === 1 && gridLayoutRows === 2;
-                            if (modelData === "2x1") return gridLayoutColumns === 2 && gridLayoutRows === 1;
-                            if (modelData === "2x2") return gridLayoutColumns === 2 && gridLayoutRows === 2;
-                            return false;
-                        }
-
-                        contentItem: Text {
-                            text: gridBtn.text
-                            font.bold: true
-                            font.pixelSize: 10
-                            color: gridBtn.isActive ? "#121214" : (gridBtn.hovered ? "#ffffff" : "#8898a6")
-                            horizontalAlignment: Text.AlignHCenter
-                            verticalAlignment: Text.AlignVCenter
-                        }
-
-                        background: Rectangle {
-                            color: gridBtn.isActive ? "#00f5d4" : (gridBtn.pressed ? "#cc121214" : (gridBtn.hovered ? "#3a4550" : "#1c242c"))
-                            radius: 15
-                            border.color: gridBtn.isActive ? "#00f5d4" : (gridBtn.hovered ? "#8898a6" : "#2a3540")
-                            border.width: 1
-                        }
-
-                        onClicked: {
-                            if (modelData === "1x1") {
-                                gridLayoutColumns = 1;
-                                gridLayoutRows = 1;
-                            } else if (modelData === "1x2") {
-                                gridLayoutColumns = 1;
-                                gridLayoutRows = 2;
-                            } else if (modelData === "2x1") {
-                                gridLayoutColumns = 2;
-                                gridLayoutRows = 1;
-                            } else if (modelData === "2x2") {
-                                gridLayoutColumns = 2;
-                                gridLayoutRows = 2;
-                            }
-
-                            var maxCams = gridLayoutColumns * gridLayoutRows;
-                            resizeActivePlayersList(maxCams);
-                        }
-                    }
-                }
+            }
+            function onSetGridDimensions(cols, rows) {
+                gridLayoutColumns = cols;
+                gridLayoutRows = rows;
+                resizeActivePlayersList(cols * rows);
             }
         }
     }
@@ -5548,17 +5284,13 @@ Window {
         anchors.left: parent.left
         anchors.right: parent.right
         hoverEnabled: true
+        acceptedButtons: Qt.NoButton
         z: 9998
         onContainsMouseChanged: {
             if (containsMouse) {
                 keepVisibleTimer.stop();
-            } else if (!topToolBarMouseArea.containsMouse) {
-                var persistenceMs = (typeof rootWindow !== "undefined" && rootWindow && rootWindow.viewSettings) ? rootWindow.viewSettings.topBarPersistenceMs : 500;
-                if (persistenceMs > 0) {
-                    keepVisibleTimer.start();
-                } else {
-                    keepVisibleTimer.stop();
-                }
+            } else if (!topToolBar.barContainsMouse && !playbackWindow.pointerInTopBar) {
+                playbackWindow.triggerTopBarHideDelay();
             }
         }
     }
@@ -5572,11 +5304,11 @@ Window {
         width: archiveDragGhostRow.implicitWidth + 16
         height: archiveDragGhostRow.implicitHeight + 10
         radius: 6
-        color: "#eb151d24"
+        color: Theme.rgba(Theme.bgPopup, 0.94)
         border.width: 1
         border.color: (archiveDrag.targetIndex >= 0 && !(archiveDrag.mode === "viewport" && archiveDrag.targetIndex === archiveDrag.sourceIndex))
-                      ? "#00f5d4"
-                      : "#ff7a00"
+                      ? Theme.accent
+                      : Theme.primary
 
         RowLayout {
             id: archiveDragGhostRow
@@ -5588,7 +5320,7 @@ Window {
                 Layout.preferredHeight: 13
                 source: {
                     var validTarget = (archiveDrag.targetIndex >= 0 && !(archiveDrag.mode === "viewport" && archiveDrag.targetIndex === archiveDrag.sourceIndex));
-                    var c = validTarget ? "%2300f5d4" : "%23ff7a00";
+                    var c = validTarget ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconPrimary);
                     if (archiveDrag.mode === "sidebar") {
                         return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'><path d='M23 7l-7 5 7 5V7z'/><rect x='1' y='5' width='15' height='14' rx='2' ry='2'/></svg>";
                     }
@@ -5598,7 +5330,7 @@ Window {
 
             Text {
                 text: archiveDrag.label
-                color: "#eeeeee"
+                color: Theme.textBright
                 font.pixelSize: 11
                 font.bold: true
                 elide: Text.ElideRight

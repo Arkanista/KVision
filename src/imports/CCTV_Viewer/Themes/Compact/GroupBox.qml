@@ -73,6 +73,6 @@ T.GroupBox {
         height: parent.height - control.topPadding + control.bottomPadding
 
         color: "transparent"
-        border.color: control.palette.mid
+        border.color: Theme.borderCard
     }
 }

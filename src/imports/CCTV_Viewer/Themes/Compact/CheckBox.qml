@@ -62,12 +62,12 @@ T.CheckBox {
         x: control.text ? (control.mirrored ? control.width - width - control.rightPadding : control.leftPadding) : control.leftPadding + (control.availableWidth - width) / 2
         y: control.topPadding + (control.availableHeight - height) / 2
 
-        color: control.down ? "#1c2833"
-             : (control.checkState !== Qt.Unchecked ? "#102a2a"
-             : (control.hovered ? "#162029" : "#0f151b"))
+        color: control.down ? Theme.checkBgDown
+             : (control.checkState !== Qt.Unchecked ? Theme.checkBgChecked
+             : (control.hovered ? Theme.checkBgHover : Theme.checkBg))
         border.width: (control.visualFocus || control.checkState !== Qt.Unchecked) ? 1.5 : 1
-        border.color: (control.checkState !== Qt.Unchecked || control.visualFocus) ? "#00f5d4"
-                    : (control.hovered ? "#5a6b7c" : "#3a4856")
+        border.color: (control.checkState !== Qt.Unchecked || control.visualFocus) ? Theme.checkBorderChecked
+                    : (control.hovered ? Theme.checkBorderHover : Theme.checkBorder)
         opacity: control.enabled ? 1.0 : 0.45
 
         Image {
@@ -76,7 +76,7 @@ T.CheckBox {
             width: 12
             height: 12
             sourceSize: Qt.size(24, 24)
-            source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'></polyline></svg>"
+            source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.checkMark) + "' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'></polyline></svg>"
             visible: control.checkState === Qt.Checked
         }
 
@@ -86,7 +86,7 @@ T.CheckBox {
             width: 10
             height: 2
             radius: 1
-            color: "#00f5d4"
+            color: Theme.checkMark
             visible: control.checkState === Qt.PartiallyChecked
         }
     }
@@ -97,7 +97,7 @@ T.CheckBox {
 
         text: control.text
         font: control.font
-        color: "#ffffff"
+        color: Theme.textPrimary
         opacity: control.enabled ? 1.0 : 0.5
     }
 }

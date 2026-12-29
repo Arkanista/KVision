@@ -74,7 +74,7 @@ T.ToolTip {
 
     background: Rectangle {
         radius: Compact.radius
-        border.color: control.palette.mid
-        color: control.palette.toolTipBase
+        border.color: Theme.border
+        color: Theme.bgPopup
     }
 }

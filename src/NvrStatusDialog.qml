@@ -25,14 +25,14 @@ Dialog {
     }
 
     background: Rectangle {
-        color: "#1c242c"
-        border.color: "#2a3540"
+        color: Theme.bgSurface
+        border.color: Theme.border
         border.width: 1
         radius: 8
     }
 
     header: Rectangle {
-        color: "#0f151b"
+        color: Theme.bgWindow
         height: 42
         implicitHeight: 42
         radius: 8
@@ -41,14 +41,14 @@ Dialog {
             anchors.bottom: parent.bottom
             width: parent.width
             height: 4
-            color: "#0f151b"
+            color: Theme.bgWindow
         }
 
         Rectangle {
             anchors.bottom: parent.bottom
             width: parent.width
             height: 1
-            color: "#2a3540"
+            color: Theme.border
         }
 
         Text {
@@ -56,7 +56,7 @@ Dialog {
             anchors.leftMargin: 16
             anchors.verticalCenter: parent.verticalCenter
             text: qsTr("LNG_00110")
-            color: "#00f5d4"
+            color: Theme.accent
             font.bold: true
             font.pixelSize: 13
         }
@@ -81,7 +81,7 @@ Dialog {
 
             Text {
                 text: qsTr("LNG_00109")
-                color: "#8898a6"
+                color: Theme.textMuted
                 font.pixelSize: 11
             }
         }
@@ -93,8 +93,8 @@ Dialog {
             Layout.fillHeight: true
             implicitHeight: recorderListView.contentHeight + topPadding + bottomPadding
             background: Rectangle {
-                color: "#0f151b"
-                border.color: "#2a3540"
+                color: Theme.bgWindow
+                border.color: Theme.border
                 border.width: 1
                 radius: 6
             }
@@ -114,8 +114,8 @@ Dialog {
                 delegate: Rectangle {
                     width: recorderListView.width - (recorderScrollBar.visible ? 16 : 0)
                     implicitHeight: recorderColumn.implicitHeight + 20
-                    color: "#1c242c"
-                    border.color: modelData.hasError ? "#ff4d4d" : "#2a3540"
+                    color: Theme.bgSurface
+                    border.color: modelData.hasError ? Theme.dangerHover : Theme.border
                     border.width: 1
                     radius: 6
 
@@ -136,7 +136,7 @@ Dialog {
                                 width: 8
                                 height: 8
                                 radius: 4
-                                color: modelData.hasError ? "#ff4d4d" : "#22c55e"
+                                color: modelData.hasError ? Theme.dangerHover : Theme.ok
                                 Layout.alignment: Qt.AlignVCenter
                             }
 
@@ -147,7 +147,7 @@ Dialog {
 
                                 Text {
                                     text: modelData.name + " (" + modelData.ip + ")"
-                                    color: "white"
+                                    color: Theme.textPrimary
                                     font.bold: true
                                     font.pixelSize: 11
                                     Layout.fillWidth: true
@@ -155,7 +155,7 @@ Dialog {
 
                                 Text {
                                     text: qsTr("LNG_00108") + (modelData.lastCheck ? modelData.lastCheck : qsTr("LNG_00107"))
-                                    color: "#8898a6"
+                                    color: Theme.textMuted
                                     font.pixelSize: 10
                                     Layout.fillWidth: true
                                 }
@@ -176,14 +176,14 @@ Dialog {
                                 height: 20
                                 radius: 4
                                 color: modelData.hasError ? "#33ff4d4d" : "#3322c55e"
-                                border.color: modelData.hasError ? "#ff4d4d" : "#22c55e"
+                                border.color: modelData.hasError ? Theme.dangerHover : Theme.ok
                                 border.width: 1
                                 Layout.alignment: Qt.AlignVCenter
 
                                 Text {
                                     anchors.centerIn: parent
                                     text: modelData.hasError ? qsTr("LNG_00105") : qsTr("LNG_00104")
-                                    color: modelData.hasError ? "#ff4d4d" : "#22c55e"
+                                    color: modelData.hasError ? Theme.dangerHover : Theme.ok
                                     font.bold: true
                                     font.pixelSize: 10
                                 }
@@ -200,14 +200,14 @@ Dialog {
 
                                 Text {
                                     text: "•"
-                                    color: "#ff4d4d"
+                                    color: Theme.dangerHover
                                     font.bold: true
                                     font.pixelSize: 11
                                 }
 
                                 Text {
                                     text: modelData.target ? (modelData.target + ": " + modelData.details) : modelData.details
-                                    color: "#ff4d4d"
+                                    color: Theme.dangerHover
                                     font.pixelSize: 11
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
@@ -234,14 +234,14 @@ Dialog {
                 width: 48
                 height: 48
                 radius: 24
-                color: "#0f151b"
-                border.color: "#2a3540"
+                color: Theme.bgWindow
+                border.color: Theme.border
                 border.width: 2
 
                 Text {
                     anchors.centerIn: parent
                     text: "i"
-                    color: "#8898a6"
+                    color: Theme.textMuted
                     font.bold: true
                     font.pixelSize: 24
                 }
@@ -250,7 +250,7 @@ Dialog {
             Text {
                 Layout.alignment: Qt.AlignHCenter
                 text: qsTr("LNG_00103")
-                color: "white"
+                color: Theme.textPrimary
                 font.pixelSize: 12
                 font.bold: true
             }
@@ -258,7 +258,7 @@ Dialog {
             Text {
                 Layout.alignment: Qt.AlignHCenter
                 text: qsTr("LNG_00102")
-                color: "#8898a6"
+                color: Theme.textMuted
                 font.pixelSize: 11
                 horizontalAlignment: Text.AlignHCenter
             }
@@ -267,8 +267,8 @@ Dialog {
 
     footer: Rectangle {
         implicitHeight: 48
-        color: "#0f151b"
-        border.color: "#2a3540"
+        color: Theme.bgWindow
+        border.color: Theme.border
         border.width: 1
         radius: 8
 
@@ -278,7 +278,7 @@ Dialog {
             anchors.right: parent.right
             anchors.margins: 1
             height: 4
-            color: "#0f151b"
+            color: Theme.bgWindow
         }
 
         RowLayout {
@@ -298,14 +298,14 @@ Dialog {
                 contentItem: Text {
                     text: checkNowBtn.text
                     font.bold: true
-                    color: checkNowBtn.enabled ? "white" : "#8898a6"
+                    color: checkNowBtn.enabled ? Theme.textPrimary : Theme.textMuted
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    color: checkNowBtn.pressed ? "#1a2530" : (checkNowBtn.hovered ? "#2d3a4a" : "#1c242c")
+                    color: checkNowBtn.pressed ? Theme.bgPressed : (checkNowBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                     radius: 4
-                    border.color: "#ff7a00"
+                    border.color: Theme.primary
                     border.width: 1
                 }
                 onClicked: {
@@ -326,14 +326,14 @@ Dialog {
                 contentItem: Text {
                     text: closeBtn.text
                     font.bold: true
-                    color: "white"
+                    color: Theme.textPrimary
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    color: closeBtn.pressed ? "#2a3540" : (closeBtn.hovered ? "#3a4550" : "#222c36")
+                    color: closeBtn.pressed ? Theme.bgPressed : (closeBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                     radius: 4
-                    border.color: "#2a3540"
+                    border.color: Theme.border
                     border.width: 1
                 }
                 onClicked: nvrStatusDialog.close()

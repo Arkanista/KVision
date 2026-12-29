@@ -175,6 +175,7 @@ FocusScope {
     readonly property string liveQuality: root.isQuickPlayback ? "MAIN" : (root.activeIsSubStream ? "SUB" : "MAIN")
     readonly property string liveProtocol: {
         if (root.isDemoViewport) return "Demo";
+        if (root.useSdkLive) return "HikSDK";
         if (root.isHikvision && typeof hikPlayerSettings !== "undefined" && !hikPlayerSettings.useRealStreams) return "HikSDK";
         if (!root.isHikvision && root.source.toString().indexOf("http") === 0) return "HTTP";
         return "RTSP";
@@ -239,7 +240,7 @@ FocusScope {
     
     readonly property var playbackState: activePlayerIndex === 1 ? qmlAvPlayer1.playbackState : qmlAvPlayer2.playbackState
     readonly property var status: activePlayerIndex === 1 ? qmlAvPlayer1.status : qmlAvPlayer2.status
-    readonly property bool activeIsSubStream: isDemoViewport ? isSubStream : (activePlayerIndex === 1 ? qmlAvPlayer1.isSubStreamOfPlayer : qmlAvPlayer2.isSubStreamOfPlayer)
+    readonly property bool activeIsSubStream: (isDemoViewport || useSdkLive) ? isSubStream : (activePlayerIndex === 1 ? qmlAvPlayer1.isSubStreamOfPlayer : qmlAvPlayer2.isSubStreamOfPlayer)
     property string source: ""
     
     readonly property bool isHikvision: String(source).indexOf("hikvision://") !== -1
@@ -258,6 +259,7 @@ FocusScope {
     property int reconnectAttempts: 0
     property int consecutiveSubStreamFailures: 0
     property bool subStreamEverPresented: false
+    property bool relaxedProbeActive: false
     property string username: ""
     property string password: ""
     property int channelId: 1
@@ -476,6 +478,7 @@ FocusScope {
             }
             
             console.log("[Player] Seamless switch timer triggered: Switching activePlayerIndex from " + activePlayerIndex + " to " + targetPlayerIndex);
+            seamlessSwitchTimeoutTimer.stop();
             
             oldPlayer.muted = true;
             player.muted = root.muted;
@@ -490,6 +493,45 @@ FocusScope {
                 }
             });
         }
+    }
+
+    Timer {
+        id: seamlessSwitchTimeoutTimer
+        interval: 8000
+        repeat: false
+        onTriggered: {
+            if (!root.visible || root.isQuickPlayback || root.pausedForArchive || root.activeStreamUrl === "") {
+                return;
+            }
+            console.log("[Player] Seamless switch timed out waiting for first frame; releasing old stream and retrying target URL.");
+            seamlessSwitchTimer.stop();
+            qmlAvPlayer1.source = "";
+            qmlAvPlayer1.isSubStreamOfPlayer = false;
+            qmlAvPlayer2.source = "";
+            qmlAvPlayer2.isSubStreamOfPlayer = false;
+            activePlayerIndex = 1;
+            if (!root.isRemoteRecorder && !root.rtspPortUnreachable) {
+                root.relaxedProbeActive = true;
+            }
+            qmlAvPlayer1.hwAccelPriority = root.isFullScreen;
+            qmlAvPlayer1.isSubStreamOfPlayer = root.isSubStream;
+            qmlAvPlayer1.source = root.activeStreamUrl;
+            qmlAvPlayer1.play();
+        }
+    }
+
+    function scheduleAutoReconnect(overrideDelayMs) {
+        if (activeStreamUrl === "" || root.isQuickPlayback || root.pausedForArchive || autoReconnectTimer.running) {
+            return;
+        }
+        var backoffMs = (overrideDelayMs !== undefined && overrideDelayMs >= 0)
+                      ? overrideDelayMs
+                      : (root.isRemoteRecorder
+                          ? Math.min(3000 * Math.pow(2, root.reconnectAttempts), 15000)
+                          : 5000);
+        autoReconnectTimer.interval = backoffMs;
+        console.log("[Player] Stream lost connection. Starting auto-reconnect timer (" + backoffMs + " ms).");
+        autoReconnectTimer.start();
     }
 
     Timer {
@@ -518,13 +560,20 @@ FocusScope {
         onTriggered: {
             if (activeStreamUrl !== "" && !root.isQuickPlayback && !root.pausedForArchive) {
                 var activePlayer = activePlayerIndex === 1 ? qmlAvPlayer1 : qmlAvPlayer2;
-                if (activePlayer.status === MediaPlayer.LoadingMedia || activePlayer.status === MediaPlayer.LoadedMedia || activePlayer.status === MediaPlayer.Buffered) {
+                if (activePlayer.status === MediaPlayer.Loading || activePlayer.status === MediaPlayer.Loaded || activePlayer.status === MediaPlayer.Buffering || activePlayer.status === MediaPlayer.Buffered) {
                     console.log("[Player] Stream is already loading/loaded, skipping reconnect.");
                     return;
                 }
+                var inactivePlayer = activePlayerIndex === 1 ? qmlAvPlayer2 : qmlAvPlayer1;
+                inactivePlayer.source = "";
+                inactivePlayer.isSubStreamOfPlayer = false;
                 root.reconnectAttempts = Math.min(root.reconnectAttempts + 1, 4);
                 console.log("[Player] Auto-reconnecting stream: " + activeCameraId + " (attempt " + root.reconnectAttempts + ")");
                 activePlayer.source = "";
+                if (!root.isRemoteRecorder && !root.rtspPortUnreachable) {
+                    root.relaxedProbeActive = true;
+                }
+                activePlayer.isSubStreamOfPlayer = root.isSubStream;
                 activePlayer.source = activeStreamUrl;
                 activePlayer.play();
             } else {
@@ -856,6 +905,7 @@ FocusScope {
             staggerStartTimer.pendingUrl = "";
             autoReconnectTimer.stop();
             seamlessSwitchTimer.stop();
+            seamlessSwitchTimeoutTimer.stop();
             qmlAvPlayer1.source = "";
             qmlAvPlayer1.isSubStreamOfPlayer = false;
             qmlAvPlayer2.source = "";
@@ -875,6 +925,7 @@ FocusScope {
             staggerStartTimer.pendingUrl = "";
             autoReconnectTimer.stop();
             seamlessSwitchTimer.stop();
+            seamlessSwitchTimeoutTimer.stop();
             qmlAvPlayer1.source = "";
             qmlAvPlayer1.isSubStreamOfPlayer = false;
             qmlAvPlayer2.source = "";
@@ -891,6 +942,7 @@ FocusScope {
             staggerStartTimer.pendingUrl = "";
             autoReconnectTimer.stop();
             seamlessSwitchTimer.stop();
+            seamlessSwitchTimeoutTimer.stop();
             qmlAvPlayer1.source = "";
             qmlAvPlayer1.isSubStreamOfPlayer = false;
             qmlAvPlayer2.source = "";
@@ -930,6 +982,7 @@ FocusScope {
             activeStreamUrl = "";
             activeCameraId = "";
             seamlessSwitchTimer.stop();
+            seamlessSwitchTimeoutTimer.stop();
             return;
         }
 
@@ -954,6 +1007,7 @@ FocusScope {
             if (String(activePlayer.source) === newUrl && activePlayer.playbackState === MediaPlayer.PlayingState) {
                 console.log("[Player] Active player already playing target URL: " + newUrl + ". Cancelling pending quality switch.");
                 seamlessSwitchTimer.stop();
+                seamlessSwitchTimeoutTimer.stop();
                 inactivePlayer.source = "";
                 inactivePlayer.isSubStreamOfPlayer = false;
                 activeStreamUrl = newUrl;
@@ -966,15 +1020,18 @@ FocusScope {
             inactivePlayer.source = newUrl;
             inactivePlayer.play();
             activeStreamUrl = newUrl;
+            seamlessSwitchTimeoutTimer.restart();
         } else {
             console.log("[Player] Different camera: switching immediately to URL: " + newUrl);
             seamlessSwitchTimer.stop();
+            seamlessSwitchTimeoutTimer.stop();
             staggerStartTimer.stop();
             autoReconnectTimer.stop();
             if (newCameraId !== activeCameraId) {
                 root.reconnectAttempts = 0;
                 root.consecutiveSubStreamFailures = 0;
                 root.subStreamEverPresented = false;
+                root.relaxedProbeActive = false;
                 root.rtspPortUnreachable = false;
             }
             activePlayerIndex = 1;
@@ -1023,6 +1080,17 @@ FocusScope {
         }
     }
 
+    function handleFramePresented(playerIndex) {
+        root.reconnectAttempts = 0;
+        root.rtspPortUnreachable = false;
+        var curSub = playerIndex === 1 ? qmlAvPlayer1.isSubStreamOfPlayer : qmlAvPlayer2.isSubStreamOfPlayer;
+        if (curSub) {
+            root.subStreamEverPresented = true;
+            root.consecutiveSubStreamFailures = 0;
+        }
+        checkSeamlessSwitch(playerIndex);
+    }
+
     function handlePlayerStatus(playerIndex, status) {
         if (status === MediaPlayer.InvalidMedia || status === MediaPlayer.EndOfMedia) {
             if (status === MediaPlayer.InvalidMedia && root.isHikvision && root.recorderIp !== "") {
@@ -1036,32 +1104,16 @@ FocusScope {
                     }
                 }
             }
-            if (playerIndex === activePlayerIndex && activeStreamUrl !== "" && !root.isQuickPlayback && !root.pausedForArchive) {
-                if (!autoReconnectTimer.running) {
-                    var backoffMs = root.isRemoteRecorder
-                                  ? Math.min(3000 * Math.pow(2, root.reconnectAttempts), 15000)
-                                  : 5000;
-                    autoReconnectTimer.interval = backoffMs;
-                    console.log("[Player] Stream lost connection. Starting auto-reconnect timer (" + backoffMs + " ms).");
-                    autoReconnectTimer.start();
-                }
+            if (playerIndex === activePlayerIndex) {
+                scheduleAutoReconnect();
             }
-        } else if (status === MediaPlayer.LoadedMedia || status === MediaPlayer.Buffered || status === MediaPlayer.PlayingState) {
+        } else if (status === MediaPlayer.Loaded || status === MediaPlayer.Buffered) {
             if (playerIndex === activePlayerIndex) {
                 autoReconnectTimer.stop();
             }
+            root.rtspPortUnreachable = false;
 
-            if (status === MediaPlayer.Buffered) {
-                root.reconnectAttempts = 0;
-                root.rtspPortUnreachable = false;
-                var curSub = playerIndex === 1 ? qmlAvPlayer1.isSubStreamOfPlayer : qmlAvPlayer2.isSubStreamOfPlayer;
-                if (curSub) {
-                    root.subStreamEverPresented = true;
-                    root.consecutiveSubStreamFailures = 0;
-                }
-            }
-
-            if (status === MediaPlayer.LoadedMedia && root.isHikvision && typeof HikvisionManager !== "undefined") {
+            if (status === MediaPlayer.Loaded && root.isHikvision && typeof HikvisionManager !== "undefined" && HikvisionManager.isLogged(root.recorderIp)) {
                 var isSub = playerIndex === 1 ? qmlAvPlayer1.isSubStreamOfPlayer : qmlAvPlayer2.isSubStreamOfPlayer;
                 console.log("[Player] Stream Loaded. Requesting I-Frame on camera: " + root.channelId + " (sub=" + isSub + ")");
                 HikvisionManager.forceIFrame(root.recorderIp, root.sdkPort || root.recorderPort || 8000, root.username, root.password, root.channelId, isSub);
@@ -1075,22 +1127,24 @@ FocusScope {
         if (playerIndex === activePlayerIndex) {
             return;
         }
+
+        var targetPlayer = playerIndex === 1 ? qmlAvPlayer1 : qmlAvPlayer2;
+        if (String(targetPlayer.source) !== activeStreamUrl) {
+            return;
+        }
         
         if (status === MediaPlayer.Buffered) {
             checkSeamlessSwitch(playerIndex);
         }
-        else if (status === MediaPlayer.InvalidMedia) {
-            console.log("[Player] Seamless switch failed: Inactive player " + playerIndex + " failed to load. Switching to show error.");
+        else if (status === MediaPlayer.InvalidMedia || status === MediaPlayer.EndOfMedia) {
+            console.log("[Player] Seamless switch failed: Inactive player " + playerIndex + " failed to load. Releasing old stream and scheduling retry.");
+            seamlessSwitchTimer.stop();
+            seamlessSwitchTimeoutTimer.stop();
+            var oldPlayer = playerIndex === 1 ? qmlAvPlayer2 : qmlAvPlayer1;
+            oldPlayer.source = "";
+            oldPlayer.isSubStreamOfPlayer = false;
             activePlayerIndex = playerIndex;
-            
-            var targetIndex = playerIndex;
-            Qt.callLater(function() {
-                if (activePlayerIndex === targetIndex) {
-                    var oldPlayer = targetIndex === 1 ? qmlAvPlayer2 : qmlAvPlayer1;
-                    oldPlayer.source = "";
-                    oldPlayer.isSubStreamOfPlayer = false;
-                }
-            });
+            scheduleAutoReconnect(root.reconnectAttempts === 0 ? 1500 : undefined);
         }
     }
 
@@ -1174,6 +1228,8 @@ FocusScope {
         } else {
             timer.stop();
             hwSwitchTimer.stop();
+            seamlessSwitchTimer.stop();
+            seamlessSwitchTimeoutTimer.stop();
             staggerStartTimer.stop();
             staggerStartTimer.pendingUrl = "";
             autoReconnectTimer.stop();
@@ -1328,6 +1384,8 @@ FocusScope {
         }
         timer.stop();
         hwSwitchTimer.stop();
+        seamlessSwitchTimer.stop();
+        seamlessSwitchTimeoutTimer.stop();
         staggerStartTimer.stop();
         staggerStartTimer.pendingUrl = "";
         autoReconnectTimer.stop();
@@ -1584,7 +1642,7 @@ FocusScope {
             property int activeStatus: activePlayerIndex === 1 ? qmlAvPlayer1.status : qmlAvPlayer2.status
             property bool isPendingStagger: staggerStartTimer.running
             property bool isError: !isPendingStagger && (activeStatus === MediaPlayer.InvalidMedia || activeStatus === MediaPlayer.EndOfMedia || activeStatus === MediaPlayer.NoMedia)
-            property string themeColor: isError ? "#e74c3c" : "#00f5d4"
+            property string themeColor: isError ? "#e74c3c" : Theme.osdAccent
             property string themeIcon: isError ? "\u26A0" : "\u21BB"
             
             anchors.centerIn: parent
@@ -1629,7 +1687,7 @@ FocusScope {
                 width: restoringRow.width + 30
                 height: restoringRow.height + 20
                 color: "#cc000000"
-                border.color: "#00f5d4"
+                border.color: Theme.osdAccent
                 border.width: 1
                 radius: 8
 
@@ -1639,13 +1697,13 @@ FocusScope {
                     spacing: 8
                     Text {
                         text: "\u21BB" // Refresh/Loading icon
-                        color: "#00f5d4"
+                        color: Theme.osdAccent
                         font.pixelSize: 18
                         anchors.verticalCenter: parent.verticalCenter
                     }
                     Text {
                         text: qsTr("LNG_00194")
-                        color: "#00f5d4"
+                        color: Theme.osdAccent
                         font.bold: true
                         font.pixelSize: 14
                         anchors.verticalCenter: parent.verticalCenter
@@ -1666,7 +1724,7 @@ FocusScope {
                 width: Math.min(parent.width - 16, archivePausedText.implicitWidth + 48)
                 height: Math.max(32, archivePausedText.implicitHeight + 16)
                 color: "#cc000000"
-                border.color: "#2a3540"
+                border.color: Theme.osdBorder
                 border.width: 1
                 radius: 8
 
@@ -1676,7 +1734,7 @@ FocusScope {
                     anchors.rightMargin: 12
                     spacing: 8
                     Image {
-                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='6' y='4' width='4' height='16' rx='1'></rect><rect x='14' y='4' width='4' height='16' rx='1'></rect></svg>"
+                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconAccent) + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='6' y='4' width='4' height='16' rx='1'></rect><rect x='14' y='4' width='4' height='16' rx='1'></rect></svg>"
                         sourceSize.width: 16
                         sourceSize.height: 16
                         Layout.preferredWidth: 16
@@ -1686,7 +1744,7 @@ FocusScope {
                     Text {
                         id: archivePausedText
                         text: qsTr("LNG_00754")
-                        color: "#cfd8dc"
+                        color: Theme.osdTextMuted
                         font.bold: true
                         font.pixelSize: 12
                         elide: Text.ElideRight
@@ -1730,6 +1788,12 @@ FocusScope {
                     avOpts["demuxer_timeout"] = 20000000;
                     avOpts["rtsp_transport"] = "tcp";
                     delete avOpts["fflags"];
+                } else if (root.relaxedProbeActive) {
+                    var curAnalyze = Number(avOpts["analyzeduration"]) || 0;
+                    var curProbe = Number(avOpts["probesize"]) || 0;
+                    avOpts["analyzeduration"] = Math.max(curAnalyze, 2000000);
+                    avOpts["probesize"] = Math.max(curProbe, 1500000);
+                    delete avOpts["fflags"];
                 }
                 if (typeof generalSettings !== "undefined" && generalSettings.disableAudio) {
                     avOpts["allowed_media_types"] = "video";
@@ -1758,7 +1822,7 @@ FocusScope {
 
             onFramePresentedChanged: {
                 if (framePresented) {
-                    checkSeamlessSwitch(1);
+                    handleFramePresented(1);
                 }
             }
 
@@ -1800,6 +1864,12 @@ FocusScope {
                     avOpts2["demuxer_timeout"] = 20000000;
                     avOpts2["rtsp_transport"] = "tcp";
                     delete avOpts2["fflags"];
+                } else if (root.relaxedProbeActive) {
+                    var curAnalyze2 = Number(avOpts2["analyzeduration"]) || 0;
+                    var curProbe2 = Number(avOpts2["probesize"]) || 0;
+                    avOpts2["analyzeduration"] = Math.max(curAnalyze2, 2000000);
+                    avOpts2["probesize"] = Math.max(curProbe2, 1500000);
+                    delete avOpts2["fflags"];
                 }
                 if (typeof generalSettings !== "undefined" && generalSettings.disableAudio) {
                     avOpts2["allowed_media_types"] = "video";
@@ -1828,7 +1898,7 @@ FocusScope {
 
             onFramePresentedChanged: {
                 if (framePresented) {
-                    checkSeamlessSwitch(2);
+                    handleFramePresented(2);
                 }
             }
 
@@ -1884,14 +1954,14 @@ FocusScope {
             
             visible: (!viewSettings.showInfoOnHoverOnly || playerHoverArea.containsMouse) && viewSettings.showChannelStatus && (root.isQuickPlayback ? true : ((root.source !== "") && (root.isHikvision ? (root.recorderIp !== "") : (playbackState === MediaPlayer.PlayingState || status === MediaPlayer.Buffered || status === MediaPlayer.Buffering || status === MediaPlayer.Loading))))
             
-            color: "#66121214"
+            color: Theme.osdBadgeBg
             border {
-                color: root.isQuickPlayback ? "#00f5d4" : (root.activeIsSubStream ? "#ff7a00" : "#00f5d4")
-                width: 1
+                color: root.isQuickPlayback ? Theme.osdAccent : (root.activeIsSubStream ? Theme.primary : Theme.osdAccent)
+                width: Theme.osdBorderWidth
             }
-            radius: 4
+            radius: Theme.osdRadius
             
-            implicitWidth: contentLayout.width + 8
+            implicitWidth: contentLayout.width + Theme.osdBadgePadX
             implicitHeight: contentLayout.height + 4
             
             Row {
@@ -1903,14 +1973,14 @@ FocusScope {
                     text: {
                         var quality = root.isQuickPlayback ? "MAIN" : (root.activeIsSubStream ? "SUB" : "MAIN");
                         var protocol = "RTSP";
-                        if (root.isHikvision && typeof hikPlayerSettings !== "undefined" && !hikPlayerSettings.useRealStreams) {
+                        if (root.useSdkLive || (root.isHikvision && typeof hikPlayerSettings !== "undefined" && !hikPlayerSettings.useRealStreams)) {
                             protocol = "HikSDK";
                         } else if (!root.isHikvision && root.source.toString().indexOf("http") === 0) {
                             protocol = "HTTP";
                         }
                         return quality + " | " + protocol;
                     }
-                    color: root.activeIsSubStream && !root.isQuickPlayback ? "#ff7a00" : "#00f5d4"
+                    color: (root.activeIsSubStream && !root.isQuickPlayback) ? Theme.osdBadgeSubText : Theme.osdBadgeMainText
                     font {
                         pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                         bold: true
@@ -1920,14 +1990,14 @@ FocusScope {
                 Rectangle {
                     width: 1
                     height: Math.max(7, (typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8) - 1)
-                    color: root.activeIsSubStream && !root.isQuickPlayback ? "#44ff7a00" : "#4400f5d4"
+                    color: (root.activeIsSubStream && !root.isQuickPlayback) ? Theme.osdBadgeDividerSub : Theme.osdBadgeDividerMain
                     anchors.verticalCenter: parent.verticalCenter
                 }
                 
                 Text {
                     visible: root.isQuickPlayback
                     text: root.quickPlaybackSpeed + "x"
-                    color: "#ff7a00"
+                    color: Theme.osdBadgeSubText
                     font {
                         pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                         bold: true
@@ -1938,7 +2008,7 @@ FocusScope {
                     visible: root.isQuickPlayback
                     width: 1
                     height: Math.max(7, (typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8) - 1)
-                    color: "#44ff7a00"
+                    color: Theme.osdBadgeDividerSub
                     anchors.verticalCenter: parent.verticalCenter
                 }
 
@@ -1962,7 +2032,7 @@ FocusScope {
                         }
                         return fpsVal + " FPS";
                     }
-                    color: "#eeeeee"
+                    color: Theme.osdText
                     font {
                         pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                         bold: true
@@ -1972,18 +2042,18 @@ FocusScope {
                 Rectangle {
                     width: 1
                     height: Math.max(7, (typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8) - 1)
-                    color: root.activeIsSubStream && !root.isQuickPlayback ? "#44ff7a00" : "#4400f5d4"
+                    color: (root.activeIsSubStream && !root.isQuickPlayback) ? Theme.osdBadgeDividerSub : Theme.osdBadgeDividerMain
                     anchors.verticalCenter: parent.verticalCenter
-                    visible: root.isQuickPlayback ? false : (!root.isHikvision || hikPlayerSettings.useRealStreams)
+                    visible: (root.isQuickPlayback || root.useSdkLive) ? false : (!root.isHikvision || hikPlayerSettings.useRealStreams)
                 }
                 
                 Text {
                     text: root.isDemoViewport ? (root.activeIsSubStream ? "420 kbps" : "1.85 Mbps") : bitrateTimer.bitrateText
-                    color: "#eeeeee"
+                    color: Theme.osdText
                     font {
                         pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                     }
-                    visible: root.isQuickPlayback ? false : (!root.isHikvision || hikPlayerSettings.useRealStreams)
+                    visible: (root.isQuickPlayback || root.useSdkLive) ? false : (!root.isHikvision || hikPlayerSettings.useRealStreams)
                 }
 
                 Rectangle {
@@ -1996,7 +2066,7 @@ FocusScope {
 
                 Text {
                     text: root.activeHwDecoding ? "GPU" : "CPU"
-                    color: root.activeHwDecoding ? "#22c55e" : "#94a3b8"
+                    color: root.activeHwDecoding ? Theme.osdOk : Theme.osdTextMuted
                     font {
                         pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                         bold: true
@@ -2021,14 +2091,14 @@ FocusScope {
                      && viewSettings.showDecodingDetails
                      && (root.isQuickPlayback ? true : ((root.source !== "") && (root.isHikvision ? (root.recorderIp !== "") : (playbackState === MediaPlayer.PlayingState || status === MediaPlayer.Buffered || status === MediaPlayer.Buffering || status === MediaPlayer.Loading))))
 
-            color: "#66121214"
+            color: Theme.osdBadgeBg
             border {
-                color: root.activeHwDecoding ? "#22c55e" : "#64748b"
-                width: 1
+                color: root.activeHwDecoding ? Theme.osdOk : "#64748b"
+                width: Theme.osdBorderWidth
             }
-            radius: 4
+            radius: Theme.osdRadius
 
-            implicitWidth: decodingInfoText.implicitWidth + 8
+            implicitWidth: decodingInfoText.implicitWidth + Theme.osdBadgePadX
             implicitHeight: decodingInfoText.implicitHeight + 4
 
             Text {
@@ -2049,7 +2119,7 @@ FocusScope {
                     }
                     return parts.join(" | ");
                 }
-                color: root.activeHwDecoding ? "#bbf7d0" : "#cbd5e1"
+                color: root.activeHwDecoding ? Theme.osdOk : Theme.osdText
                 font {
                     pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                     bold: true
@@ -2071,21 +2141,21 @@ FocusScope {
             
             visible: (!viewSettings.showInfoOnHoverOnly || playerHoverArea.containsMouse) && viewSettings.showCameraInfo && root.isHikvision && root.cameraNameInfo !== ""
             
-            color: "#66121214"
+            color: Theme.osdBadgeBg
             border {
-                color: "#ff7a00"
-                width: 1
+                color: Theme.primary
+                width: Theme.osdBorderWidth
             }
-            radius: 4
+            radius: Theme.osdRadius
             
-            implicitWidth: cameraInfoText.implicitWidth + 8
+            implicitWidth: cameraInfoText.implicitWidth + Theme.osdBadgePadX
             implicitHeight: cameraInfoText.implicitHeight + 4
             
             Text {
                 id: cameraInfoText
                 anchors.centerIn: parent
                 text: root.cameraNameInfo
-                color: "#eeeeee"
+                color: Theme.osdText
                 font {
                     pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                     bold: true
@@ -2244,8 +2314,8 @@ FocusScope {
             y: Math.min(zoomMouseArea.startY, zoomMouseArea.currentY)
             width: Math.abs(zoomMouseArea.startX - zoomMouseArea.currentX)
             height: Math.abs(zoomMouseArea.startY - zoomMouseArea.currentY)
-            color: "#3300f5d4" // translucent cyan
-            border.color: "#00f5d4" // solid cyan border
+            color: Theme.rgba(Theme.accent, 0.20) // translucent cyan
+            border.color: Theme.osdAccent // solid cyan border
             border.width: 1
         }
 
@@ -2287,9 +2357,9 @@ FocusScope {
                     height: 28
                     width: volumeRow.implicitWidth + 8
                     radius: 6
-                    color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBgColor) ? rootWindow.actionBarBgColor() : "#cc121214"
-                    border.color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBorderColor) ? rootWindow.actionBarBorderColor() : "#992a3540"
-                    border.width: 1
+                    color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBgColor) ? rootWindow.actionBarBgColor() : Theme.osdBgStrong
+                    border.color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBorderColor) ? rootWindow.actionBarBorderColor() : Theme.rgba(Theme.osdBorder, 0.60)
+                    border.width: Theme.osdBorderWidth
                     visible: root.isFullScreen && root.hasAudio
 
                     Row {
@@ -2318,7 +2388,7 @@ FocusScope {
                             contentItem: Image {
                                 sourceSize: Qt.size(32, 32)
                                 fillMode: Image.PreserveAspectFit
-                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4d4d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><line x1='23' y1='9' x2='17' y2='15'></line><line x1='17' y1='9' x2='23' y2='15'></line></svg>"
+                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconDanger) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><line x1='23' y1='9' x2='17' y2='15'></line><line x1='17' y1='9' x2='23' y2='15'></line></svg>"
                             }
 
                             MouseArea {
@@ -2369,18 +2439,18 @@ FocusScope {
                                 width: volumeSlider.availableWidth
                                 height: implicitHeight
                                 radius: 2
-                                color: "#1c242c"
+                                color: Theme.bgSurface
 
                                 Rectangle {
                                     width: volumeSlider.visualPosition * parent.width
                                     height: parent.height
-                                    color: "#00f5d4"
+                                    color: Theme.osdAccent
                                     radius: 2
                                     layer.enabled: true
                                     layer.effect: Glow {
                                         radius: 4
                                         samples: 8
-                                        color: "#00f5d4"
+                                        color: Theme.osdAccent
                                         transparentBorder: true
                                     }
                                 }
@@ -2392,8 +2462,8 @@ FocusScope {
                                 implicitWidth: 12
                                 implicitHeight: 12
                                 radius: 6
-                                color: volumeSlider.pressed ? "#ff9a00" : (sliderMouseArea.containsMouse ? "#ffaa00" : "#ff7a00")
-                                border.color: "#ffffff"
+                                color: volumeSlider.pressed ? Theme.sliderHandlePressed : (sliderMouseArea.containsMouse ? Theme.sliderHandleHover : Theme.primary)
+                                border.color: Theme.osdText
                                 border.width: volumeSlider.pressed ? 2 : 1
                             }
 
@@ -2423,7 +2493,7 @@ FocusScope {
                                     anchors.fill: parent
                                     anchors.margins: 1
                                     radius: 4
-                                    color: maxVolMouseArea.pressed ? "#5500f5d4" : (maxVolMouseArea.containsMouse ? "#3800f5d4" : "transparent")
+                                    color: maxVolMouseArea.pressed ? Theme.rgba(Theme.accent, 0.33) : (maxVolMouseArea.containsMouse ? "#3800f5d4" : "transparent")
                                     Behavior on color { ColorAnimation { duration: 110 } }
                                 }
                             }
@@ -2431,7 +2501,7 @@ FocusScope {
                             contentItem: Image {
                                 sourceSize: Qt.size(32, 32)
                                 fillMode: Image.PreserveAspectFit
-                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><path d='M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07'></path></svg>"
+                                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconAccent) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><path d='M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07'></path></svg>"
                             }
 
                             MouseArea {
@@ -2463,9 +2533,9 @@ FocusScope {
                     height: 28
                     width: actionBarRow.implicitWidth + 2
                     radius: 6
-                    color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBgColor) ? rootWindow.actionBarBgColor() : "#cc121214"
-                    border.color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBorderColor) ? rootWindow.actionBarBorderColor() : "#992a3540"
-                    border.width: 1
+                    color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBgColor) ? rootWindow.actionBarBgColor() : Theme.osdBgStrong
+                    border.color: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.actionBarBorderColor) ? rootWindow.actionBarBorderColor() : Theme.rgba(Theme.osdBorder, 0.60)
+                    border.width: Theme.osdBorderWidth
                     visible: root.source !== ""
 
                     Row {
@@ -2510,7 +2580,7 @@ FocusScope {
                                     anchors.bottomMargin: 1
                                     height: 2
                                     radius: 1
-                                    color: "#ff7a00"
+                                    color: Theme.primary
                                 }
                             }
 
@@ -2518,8 +2588,8 @@ FocusScope {
                                 sourceSize: Qt.size(32, 32)
                                 fillMode: Image.PreserveAspectFit
                                 source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
-                                    ((snapshotBadge.isSavingSnapshot || snapshotMouseAreaBtn.pressed) ? "%23ff7a00" :
-                                     (snapshotMouseAreaBtn.containsMouse ? "%23ff9f1c" : "%23e2e8f0")) +
+                                    ((snapshotBadge.isSavingSnapshot || snapshotMouseAreaBtn.pressed) ? Theme.svg(Theme.iconPrimary) :
+                                     (snapshotMouseAreaBtn.containsMouse ? Theme.svg(Theme.iconWarn) : Theme.svg(Theme.osdTextMuted))) +
                                     "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'></path><circle cx='12' cy='13' r='4'></circle></svg>"
                             }
 
@@ -2544,7 +2614,7 @@ FocusScope {
                             width: 1
                             height: 16
                             anchors.verticalCenter: parent.verticalCenter
-                            color: "#408898a6"
+                            color: Theme.rgba(Theme.textMuted, 0.25)
                             visible: playbackBadge.visible
                         }
 
@@ -2572,7 +2642,7 @@ FocusScope {
                                 sourceSize: Qt.size(32, 32)
                                 fillMode: Image.PreserveAspectFit
                                 source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
-                                    (playbackMouseAreaBtn.pressed ? "%237dd3fc" : (playbackMouseAreaBtn.containsMouse ? "%2338bdf8" : "%23e2e8f0")) +
+                                    (playbackMouseAreaBtn.pressed ? Theme.svg(Theme.infoHover) : (playbackMouseAreaBtn.containsMouse ? Theme.svg(Theme.iconInfo) : Theme.svg(Theme.osdTextMuted))) +
                                     "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='5 3 19 12 5 21 5 3'></polygon></svg>"
                             }
 
@@ -2608,7 +2678,7 @@ FocusScope {
                             width: 1
                             height: 16
                             anchors.verticalCenter: parent.verticalCenter
-                            color: "#408898a6"
+                            color: Theme.rgba(Theme.textMuted, 0.25)
                             visible: quickPlaybackToggleBadge.visible
                         }
 
@@ -2642,7 +2712,7 @@ FocusScope {
                                     anchors.bottomMargin: 1
                                     height: 2
                                     radius: 1
-                                    color: "#22c55e"
+                                    color: Theme.osdOk
                                 }
                             }
 
@@ -2650,7 +2720,7 @@ FocusScope {
                                 sourceSize: Qt.size(32, 32)
                                 fillMode: Image.PreserveAspectFit
                                 source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
-                                    ((root.isQuickPlayback || quickPlaybackToggleMouseArea.containsMouse || quickPlaybackToggleMouseArea.pressed) ? "%234ade80" : "%23e2e8f0") +
+                                    ((root.isQuickPlayback || quickPlaybackToggleMouseArea.containsMouse || quickPlaybackToggleMouseArea.pressed) ? Theme.svg(Theme.iconOptionsUpdate) : Theme.svg(Theme.osdTextMuted)) +
                                     "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 2v6h6'></path><path d='M3 13a9 9 0 1 0 3-7.7L3 8'></path></svg>"
                             }
 
@@ -2675,7 +2745,7 @@ FocusScope {
                             width: 1
                             height: 16
                             anchors.verticalCenter: parent.verticalCenter
-                            color: "#408898a6"
+                            color: Theme.rgba(Theme.textMuted, 0.25)
                             visible: oneToOneBadge.visible
                         }
 
@@ -2708,7 +2778,7 @@ FocusScope {
                                     anchors.bottomMargin: 1
                                     height: 2
                                     radius: 1
-                                    color: "#a855f7"
+                                    color: Theme.purple
                                 }
                             }
 
@@ -2716,8 +2786,8 @@ FocusScope {
                                 sourceSize: Qt.size(32, 32)
                                 fillMode: Image.PreserveAspectFit
                                 source: (root.isOneToOne || oneToOneMouseAreaBtn.containsMouse || oneToOneMouseAreaBtn.pressed) ?
-                                    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c084fc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='%23c084fc' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='%23c084fc' stroke='none'></circle></svg>" :
-                                    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2e8f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='%23e2e8f0' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='%23e2e8f0' stroke='none'></circle></svg>"
+                                    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconNewWindowHover) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='" + Theme.svg(Theme.iconNewWindowHover) + "' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='" + Theme.svg(Theme.iconNewWindowHover) + "' stroke='none'></circle></svg>" :
+                                    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdTextMuted) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='" + Theme.svg(Theme.osdTextMuted) + "' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='" + Theme.svg(Theme.osdTextMuted) + "' stroke='none'></circle></svg>"
                             }
 
                             MouseArea {
@@ -2741,7 +2811,7 @@ FocusScope {
                             width: 1
                             height: 16
                             anchors.verticalCenter: parent.verticalCenter
-                            color: "#408898a6"
+                            color: Theme.rgba(Theme.textMuted, 0.25)
                             visible: ptzBadge.visible
                         }
 
@@ -2760,8 +2830,8 @@ FocusScope {
                                     anchors.margins: 1
                                     radius: 4
                                     color: root.ptzMode ?
-                                        ((ptzMouseAreaBtn.pressed || ptzMouseAreaBtn.containsMouse) ? "#5500f5d4" : "#4000f5d4") :
-                                        (ptzMouseAreaBtn.pressed ? "#5500f5d4" : (ptzMouseAreaBtn.containsMouse ? "#3800f5d4" : "transparent"))
+                                        ((ptzMouseAreaBtn.pressed || ptzMouseAreaBtn.containsMouse) ? Theme.rgba(Theme.accent, 0.33) : "#4000f5d4") :
+                                        (ptzMouseAreaBtn.pressed ? Theme.rgba(Theme.accent, 0.33) : (ptzMouseAreaBtn.containsMouse ? "#3800f5d4" : "transparent"))
                                     Behavior on color { ColorAnimation { duration: 110 } }
                                 }
                                 Rectangle {
@@ -2774,7 +2844,7 @@ FocusScope {
                                     anchors.bottomMargin: 1
                                     height: 2
                                     radius: 1
-                                    color: "#00f5d4"
+                                    color: Theme.osdAccent
                                 }
                             }
 
@@ -2783,7 +2853,7 @@ FocusScope {
                                 sourceSize: Qt.size(32, 32)
                                 fillMode: Image.PreserveAspectFit
                                 source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
-                                        ((root.ptzMode || ptzMouseAreaBtn.containsMouse || ptzMouseAreaBtn.pressed) ? "%2300f5d4" : "%23e2e8f0") +
+                                        ((root.ptzMode || ptzMouseAreaBtn.containsMouse || ptzMouseAreaBtn.pressed) ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.osdTextMuted)) +
                                         "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='5 9 2 12 5 15'></polyline><polyline points='9 5 12 2 15 5'></polyline><polyline points='15 19 12 22 9 19'></polyline><polyline points='19 9 22 12 19 15'></polyline><line x1='2' y1='12' x2='22' y2='12'></line><line x1='12' y1='2' x2='12' y2='22'></line></svg>"
                             }
 
@@ -2810,7 +2880,7 @@ FocusScope {
                             width: 1
                             height: 16
                             anchors.verticalCenter: parent.verticalCenter
-                            color: "#408898a6"
+                            color: Theme.rgba(Theme.textMuted, 0.25)
                             visible: zoomBadge.visible
                         }
 
@@ -2831,8 +2901,8 @@ FocusScope {
                                     color: root.isZoomed ?
                                         (zoomMouseAreaBtn.pressed ? "#70ef4444" : (zoomMouseAreaBtn.containsMouse ? "#55ef4444" : "#38ef4444")) :
                                         (root.isZoomSelectionMode ?
-                                            ((zoomMouseAreaBtn.pressed || zoomMouseAreaBtn.containsMouse) ? "#5500f5d4" : "#4000f5d4") :
-                                            (zoomMouseAreaBtn.pressed ? "#5500f5d4" : (zoomMouseAreaBtn.containsMouse ? "#3800f5d4" : "transparent"))
+                                            ((zoomMouseAreaBtn.pressed || zoomMouseAreaBtn.containsMouse) ? Theme.rgba(Theme.accent, 0.33) : "#4000f5d4") :
+                                            (zoomMouseAreaBtn.pressed ? Theme.rgba(Theme.accent, 0.33) : (zoomMouseAreaBtn.containsMouse ? "#3800f5d4" : "transparent"))
                                         )
                                     Behavior on color { ColorAnimation { duration: 110 } }
                                 }
@@ -2846,7 +2916,7 @@ FocusScope {
                                     anchors.bottomMargin: 1
                                     height: 2
                                     radius: 1
-                                    color: root.isZoomed ? "#ef4444" : "#00f5d4"
+                                    color: root.isZoomed ? Theme.osdDanger : Theme.osdAccent
                                 }
                             }
 
@@ -2854,10 +2924,10 @@ FocusScope {
                                 sourceSize: Qt.size(32, 32)
                                 fillMode: Image.PreserveAspectFit
                                 source: root.isZoomed ?
-                                    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4d4d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
+                                    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconDanger) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
                                     ((root.isZoomSelectionMode || zoomMouseAreaBtn.containsMouse || zoomMouseAreaBtn.pressed) ?
-                                        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
-                                        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2e8f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>"
+                                        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconAccent) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
+                                        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdTextMuted) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>"
                                     )
                             }
 
@@ -2917,7 +2987,7 @@ FocusScope {
                 : Math.max(padMargin, (parent.height - scaledH) / 2)
             z: 50
 
-            readonly property string arrowSvg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 15 12 9 18 15'></polyline></svg>"
+            readonly property string arrowSvg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconHover) + "' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 15 12 9 18 15'></polyline></svg>"
 
             // Corner grip handle to drag the PTZ pad anywhere inside the viewport (double-click resets position)
             Rectangle {
@@ -2928,7 +2998,7 @@ FocusScope {
                 width: 20
                 height: 20
                 radius: 10
-                color: dragHandleArea.pressed ? "#5500f5d4" : (dragHandleArea.containsMouse ? "#3a4550" : "#cc121214")
+                color: dragHandleArea.pressed ? Theme.rgba(Theme.accent, 0.33) : (dragHandleArea.containsMouse ? Theme.bgHover : Theme.osdBgStrong)
                 border.color: dragHandleArea.pressed || dragHandleArea.containsMouse ? "#cc00f5d4" : "#802a3540"
                 border.width: 1
 
@@ -2938,7 +3008,7 @@ FocusScope {
                     height: 12
                     sourceSize: Qt.size(24, 24)
                     source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" +
-                            ((dragHandleArea.pressed || dragHandleArea.containsMouse) ? "%2300f5d4" : "%23ffffff") +
+                            ((dragHandleArea.pressed || dragHandleArea.containsMouse) ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconHover)) +
                             "'><circle cx='9' cy='6' r='1.7'></circle><circle cx='15' cy='6' r='1.7'></circle><circle cx='9' cy='12' r='1.7'></circle><circle cx='15' cy='12' r='1.7'></circle><circle cx='9' cy='18' r='1.7'></circle><circle cx='15' cy='18' r='1.7'></circle></svg>"
                 }
 
@@ -2989,7 +3059,7 @@ FocusScope {
                 width: 20
                 height: 20
                 radius: 10
-                color: closePadArea.pressed ? "#55ff3333" : (closePadArea.containsMouse ? "#3a4550" : "#cc121214")
+                color: closePadArea.pressed ? "#55ff3333" : (closePadArea.containsMouse ? Theme.bgHover : Theme.osdBgStrong)
                 border.color: closePadArea.pressed || closePadArea.containsMouse ? "#ccff3333" : "#802a3540"
                 border.width: 1
 
@@ -2999,7 +3069,7 @@ FocusScope {
                     height: 10
                     sourceSize: Qt.size(24, 24)
                     source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
-                            ((closePadArea.pressed || closePadArea.containsMouse) ? "%23ff3333" : "%23ffffff") +
+                            ((closePadArea.pressed || closePadArea.containsMouse) ? Theme.svg(Theme.iconDanger) : Theme.svg(Theme.iconHover)) +
                             "' stroke-width='3' stroke-linecap='round'><line x1='5' y1='5' x2='19' y2='19'></line><line x1='19' y1='5' x2='5' y2='19'></line></svg>"
                 }
 
@@ -3056,7 +3126,7 @@ FocusScope {
                         width: 44
                         height: 44
                         radius: width / 2
-                        color: padArea.pressed ? "#5500f5d4" : (padArea.containsMouse ? "#3a4550" : "transparent")
+                        color: padArea.pressed ? Theme.rgba(Theme.accent, 0.33) : (padArea.containsMouse ? Theme.bgHover : "transparent")
                         border.color: padArea.pressed || padArea.containsMouse ? "#cc00f5d4" : "transparent"
                         border.width: 1
                         opacity: diagonal ? 0.75 : 1.0
@@ -3092,14 +3162,14 @@ FocusScope {
                     width: 36
                     height: 36
                     radius: 18
-                    color: speedArea.containsMouse ? "#3a4550" : "#cc121214"
+                    color: speedArea.containsMouse ? Theme.bgHover : Theme.osdBgStrong
                     border.color: "#cc8898a6"
                     border.width: 1
 
                     Text {
                         anchors.centerIn: parent
                         text: root.ptzSpeed
-                        color: "#00f5d4"
+                        color: Theme.osdAccent
                         font.bold: true
                         font.pixelSize: 14
                     }
@@ -3141,14 +3211,14 @@ FocusScope {
                         width: 34
                         height: 28
                         radius: 14
-                        color: zoomPadArea.pressed ? "#5500f5d4" : (zoomPadArea.containsMouse ? "#3a4550" : "#cc121214")
+                        color: zoomPadArea.pressed ? Theme.rgba(Theme.accent, 0.33) : (zoomPadArea.containsMouse ? Theme.bgHover : Theme.osdBgStrong)
                         border.color: zoomPadArea.pressed || zoomPadArea.containsMouse ? "#cc00f5d4" : "#802a3540"
                         border.width: 1
 
                         Text {
                             anchors.centerIn: parent
                             text: modelData.label
-                            color: "#ffffff"
+                            color: Theme.osdText
                             font.bold: true
                             font.pixelSize: 16
                         }
@@ -3181,14 +3251,14 @@ FocusScope {
                 height: demoPtzReadout.implicitHeight + 4
                 radius: 4
                 color: "#aa121214"
-                border.color: "#8000f5d4"
-                border.width: 1
+                border.color: Theme.rgba(Theme.accent, 0.50)
+                border.width: Theme.osdBorderWidth
 
                 Text {
                     id: demoPtzReadout
                     anchors.centerIn: parent
                     text: "P:" + Math.round(root.demoPtzPan * 90) + "° T:" + Math.round(root.demoPtzTilt * 45) + "° " + root.demoPtzZoom.toFixed(1) + "x"
-                    color: "#00f5d4"
+                    color: Theme.osdAccent
                     font.pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                     font.bold: true
                 }
@@ -3204,8 +3274,17 @@ FocusScope {
                 bottom: parent.bottom
             }
             height: 46
-            color: root.isFullScreen ? "#801c242c" : "#661c242c"
+            color: Theme.rgba(Theme.osdActionBarBgBase, root.isFullScreen ? 0.84 : 0.78)
             visible: root.isQuickPlayback
+
+            Rectangle {
+                anchors.top: parent.top
+                anchors.left: parent.left
+                anchors.right: parent.right
+                height: 1
+                color: Theme.osdBorder
+                z: 2
+            }
 
             MouseArea {
                 anchors.fill: parent
@@ -3266,7 +3345,7 @@ FocusScope {
 
                 background: Rectangle {
                     anchors.fill: parent
-                    color: "#330a0a0c"
+                    color: Theme.rgba(Theme.osdBgStrong, 0.85)
 
                     Canvas {
                         id: qpTimelineCanvas
@@ -3278,7 +3357,7 @@ FocusScope {
                             var clockOffsetMs = root.getQuickPlaybackClockOffsetMs();
 
                             // 1. Availability segments
-                            ctx.fillStyle = root.isFullScreen ? "rgba(0, 245, 212, 0.55)" : "rgba(0, 245, 212, 0.45)";
+                            ctx.fillStyle = Theme.rgba(Theme.osdAccent, root.isFullScreen ? 0.55 : 0.45);
                             for (var k = 0; k < root.quickPlaybackSegments.length; k++) {
                                 var seg = root.quickPlaybackSegments[k];
                                 if (!seg) continue;
@@ -3293,11 +3372,11 @@ FocusScope {
                                 }
                             }
 
-                            // 1b. Classic Motion detection markers (thin top line in vivid yellow)
+                            // 1b. Classic Motion detection markers (thin top line in vivid amber)
                             if (root.quickPlaybackActivationTime && root.quickPlaybackMotionSegments.length > 0) {
                                 var mWindowStartMs = root.quickPlaybackActivationTime.getTime() - 1800000;
                                 var mWindowEndMs = root.quickPlaybackActivationTime.getTime();
-                                ctx.fillStyle = "#ffe600";
+                                ctx.fillStyle = Theme.svgHex(Theme.osdWarn);
                                 for (var mk = 0; mk < root.quickPlaybackMotionSegments.length; mk++) {
                                     var mSeg = root.quickPlaybackMotionSegments[mk];
                                     if (!mSeg) continue;
@@ -3322,7 +3401,7 @@ FocusScope {
                                 var d = new Date(mMs);
                                 var isFiveMin = (d.getMinutes() % 5 === 0);
                                 
-                                ctx.fillStyle = isFiveMin ? "#ffffff" : "rgba(255, 255, 255, 0.5)";
+                                ctx.fillStyle = isFiveMin ? Theme.svgHex(Theme.osdText) : "rgba(255, 255, 255, 0.5)";
                                 var tickHeight = isFiveMin ? 6 : 3;
                                 ctx.fillRect(tx, height - tickHeight, 1, tickHeight);
                                 
@@ -3338,10 +3417,15 @@ FocusScope {
                                     ctx.fillText(timeStr, tx - 12 + 1, height - 8 + 1);
                                     
                                     // White foreground text
-                                    ctx.fillStyle = "#ffffff";
+                                    ctx.fillStyle = Theme.svgHex(Theme.osdText);
                                     ctx.fillText(timeStr, tx - 12, height - 8);
                                 }
                             }
+                        }
+
+                        Connections {
+                            target: Theme
+                            function onCurrentThemeIdChanged() { qpTimelineCanvas.requestPaint(); }
                         }
 
                         Connections {
@@ -3364,7 +3448,7 @@ FocusScope {
                     Rectangle {
                         width: qpSlider.visualPosition * parent.width
                         height: parent.height
-                        color: "#00f5d4"
+                        color: Theme.osdAccent
                         opacity: 0.1
                     }
                 }
@@ -3374,7 +3458,7 @@ FocusScope {
                     y: qpSlider.topPadding
                     implicitWidth: 2
                     implicitHeight: 18
-                    color: "red"
+                    color: Theme.osdDanger
                 }
             }
 
@@ -3397,12 +3481,18 @@ FocusScope {
                     isMini: true
                     isTransparent: true
                     iconSource: {
-                        var colorStr = "%23ffffff";
+                        var colorStr = Theme.svg(qpPlayPauseBtn.hovered ? Theme.osdAccent : Theme.osdText);
                         if (root.isQuickPlaybackPaused) {
                             return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + colorStr + "' stroke='none'><polygon points='8 5 19 12 8 19 8 5'></polygon></svg>";
                         } else {
                             return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + colorStr + "' stroke='none'><rect x='6' y='4' width='4' height='16' rx='1'></rect><rect x='14' y='4' width='4' height='16' rx='1'></rect></svg>";
                         }
+                    }
+                    background: Rectangle {
+                        color: qpPlayPauseBtn.pressed ? Theme.rgba(Theme.osdText, 0.22) : (qpPlayPauseBtn.hovered ? Theme.rgba(Theme.osdText, 0.14) : "transparent")
+                        radius: height / 2
+                        border.color: qpPlayPauseBtn.hovered ? Theme.osdAccent : Theme.rgba(Theme.osdText, 0.22)
+                        border.width: 1
                     }
                     onClicked: {
                         root.isQuickPlaybackPaused = !root.isQuickPlaybackPaused;
@@ -3425,7 +3515,7 @@ FocusScope {
                 Text {
                     id: qpTimeDisplay
                     Layout.minimumWidth: 100
-                    color: "#ffffff"
+                    color: Theme.osdText
                     font.pixelSize: 11
                     font.bold: true
                     visible: parent.width > 250
@@ -3444,6 +3534,20 @@ FocusScope {
                     text: root.quickPlaybackSpeed + "x"
                     isMini: true
                     isTransparent: true
+                    contentItem: Text {
+                        text: qpSpeedBtn.text
+                        color: qpSpeedBtn.hovered ? Theme.osdAccent : Theme.osdText
+                        font.bold: true
+                        font.pixelSize: Theme.fontSizeXs
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+                    }
+                    background: Rectangle {
+                        color: qpSpeedBtn.pressed ? Theme.rgba(Theme.osdText, 0.22) : (qpSpeedBtn.hovered ? Theme.rgba(Theme.osdText, 0.14) : "transparent")
+                        radius: height / 2
+                        border.color: qpSpeedBtn.hovered ? Theme.osdAccent : Theme.rgba(Theme.osdText, 0.22)
+                        border.width: 1
+                    }
                     onClicked: {
                         if (root.quickPlaybackSpeed === 1) root.quickPlaybackSpeed = 2;
                         else if (root.quickPlaybackSpeed === 2) root.quickPlaybackSpeed = 4;
@@ -3463,7 +3567,7 @@ FocusScope {
                     focusPolicy: Qt.NoFocus
                     isMini: true
                     isTransparent: false
-                    iconSource: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='6' x2='6' y2='18'></line><line x1='6' y1='6' x2='18' y2='18'></line></svg>"
+                    iconSource: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconOnDanger) + "' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='6' x2='6' y2='18'></line><line x1='6' y1='6' x2='18' y2='18'></line></svg>"
                     background: Rectangle {
                         color: qpCloseBtn.pressed
                             ? "rgba(185, 28, 28, 0.95)"
@@ -3512,12 +3616,18 @@ FocusScope {
         if (activeStreamUrl !== "" && !root.isQuickPlayback && !root.pausedForArchive) {
             console.log("[Player] Manual reload triggered for: " + activeCameraId);
             seamlessSwitchTimer.stop();
+            seamlessSwitchTimeoutTimer.stop();
+            autoReconnectTimer.stop();
+            root.consecutiveSubStreamFailures = 0;
+            root.subStreamEverPresented = false;
+            root.reconnectAttempts = 0;
             var inactivePlayer = activePlayerIndex === 1 ? qmlAvPlayer2 : qmlAvPlayer1;
             inactivePlayer.source = "";
             inactivePlayer.isSubStreamOfPlayer = false;
             var activePlayer = activePlayerIndex === 1 ? qmlAvPlayer1 : qmlAvPlayer2;
             activePlayer.hwAccelPriority = root.isFullScreen;
             activePlayer.source = "";
+            activePlayer.isSubStreamOfPlayer = root.isSubStream;
             activePlayer.source = activeStreamUrl;
             activePlayer.play();
         }
@@ -3529,13 +3639,14 @@ FocusScope {
         staggerStartTimer.stop();
         staggerStartTimer.pendingUrl = "";
         autoReconnectTimer.stop();
+        seamlessSwitchTimer.stop();
+        seamlessSwitchTimeoutTimer.stop();
         qmlAvPlayer1.source = "";
         qmlAvPlayer1.isSubStreamOfPlayer = false;
         qmlAvPlayer2.source = "";
         qmlAvPlayer2.isSubStreamOfPlayer = false;
         activeStreamUrl = "";
         activeCameraId = "";
-        seamlessSwitchTimer.stop();
     }
 
     function parseUri(uri) {

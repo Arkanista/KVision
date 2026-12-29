@@ -40,7 +40,31 @@ ApplicationWindow {
     property double lastRecordersSaveTime: 0
     property bool isSyncing: false
     property bool topBarAutoCollapse: !viewSettings.showTopBarByDefault
+    property bool systemStatsVisible: false
+    readonly property string effectiveTopBarOverlapMode: (viewSettings.topBarOverlapMode === "overlay" || viewSettings.topBarOverlapMode === "push") ? viewSettings.topBarOverlapMode : Theme.topBarDefaultOverlapMode
     readonly property bool isPlaybackWindowOpen: Boolean(playbackWindowLoader.active && playbackWindowLoader.item && playbackWindowLoader.item.visible)
+
+    color: Theme.bgWindow
+    font.pixelSize: Theme.fontSizeBase
+    palette {
+        window: Theme.bgWindow
+        windowText: Theme.textPrimary
+        base: Theme.bgInput
+        alternateBase: Theme.bgPanel
+        text: Theme.textPrimary
+        button: Theme.bgSurface
+        buttonText: Theme.textPrimary
+        brightText: Theme.textPrimary
+        highlight: Theme.accent
+        highlightedText: Theme.textOnAccent
+        light: Theme.bgSurface
+        midlight: Theme.bgHover
+        mid: Theme.border
+        dark: Theme.bgSidebar
+        shadow: "black"
+        toolTipBase: Theme.bgPopup
+        toolTipText: Theme.textPrimary
+    }
 
     onClosing: {
         if (!closeAccepted) {
@@ -1017,17 +1041,17 @@ ApplicationWindow {
                 layoutsList.push({
                     index: i,
                     name: rootWindow.formatLayoutViewLabel(i, m),
-                    badgeColor: (m.badgeColor && m.badgeColor !== "") ? String(m.badgeColor) : "#00f5d4",
+                    badgeColor: (m.badgeColor && m.badgeColor !== "") ? String(m.badgeColor) : Theme.accent,
                     videoDecodingMode: (m.videoDecodingMode ? String(m.videoDecodingMode) : "")
                 });
             }
             var mainCurrentLayoutName = "";
-            var mainCurrentLayoutBadgeColor = "#00f5d4";
+            var mainCurrentLayoutBadgeColor = Theme.accent;
             if (stackLayout.currentIndex >= 0 && stackLayout.currentIndex < layoutsCollectionModel.count) {
                 var curM = layoutsCollectionModel.get(stackLayout.currentIndex);
                 if (curM) {
                     mainCurrentLayoutName = rootWindow.formatLayoutViewLabel(stackLayout.currentIndex, curM);
-                    mainCurrentLayoutBadgeColor = (curM.badgeColor && curM.badgeColor !== "") ? String(curM.badgeColor) : "#00f5d4";
+                    mainCurrentLayoutBadgeColor = (curM.badgeColor && curM.badgeColor !== "") ? String(curM.badgeColor) : Theme.accent;
                 }
             }
             var mainGpuActive = 0;
@@ -1100,6 +1124,7 @@ ApplicationWindow {
                 fullScreen: Context.config.fullScreen,
                 view: {
                     showTopBarByDefault: viewSettings.showTopBarByDefault,
+                    topBarOverlapMode: viewSettings.topBarOverlapMode,
                     showChannelStatus: viewSettings.showChannelStatus,
                     showCameraInfo: viewSettings.showCameraInfo,
                     showDecodingDetails: viewSettings.showDecodingDetails,
@@ -1107,6 +1132,12 @@ ApplicationWindow {
                     showInfoOnHoverOnly: viewSettings.showInfoOnHoverOnly,
                     viewportBadgeFontSize: viewSettings.viewportBadgeFontSize
                 },
+                theme: Theme.currentThemeId,
+                webUiTheme: Theme.webUiThemeId,
+                effectiveWebUiTheme: Theme.effectiveWebUiThemeId(),
+                availableThemes: Theme.availableThemes,
+                webUiThemeTokens: Theme.webUiTokensFor(Theme.effectiveWebUiThemeId()),
+                allWebUiThemeTokens: Theme.allWebUiThemeSpecs(),
                 contextMenu: {
                     enableContextMenu: generalSettings.enableContextMenu,
                     allowSwappingViewports: generalSettings.allowSwappingViewports,
@@ -1211,6 +1242,15 @@ ApplicationWindow {
                     nvrCheckNow: qsTranslate("NvrStatusDialog", "LNG_00101"),
                     enableDiagLogs: qsTranslate("OptionsPanel", "LNG_00549"),
                     viewportBadgeFontSize: qsTranslate("OptionsPanel", "LNG_00654"),
+                    themeSection: qsTranslate("OptionsPanel", "LNG_01101"),
+                    uiTheme: qsTranslate("OptionsPanel", "LNG_01102"),
+                    webUiTheme: qsTranslate("OptionsPanel", "LNG_01110"),
+                    followDesktopTheme: qsTranslate("OptionsPanel", "LNG_01111"),
+                    topBarOverlapMode: qsTranslate("OptionsPanel", "LNG_01104"),
+                    topBarModeTheme: qsTranslate("OptionsPanel", "LNG_01105"),
+                    topBarModeOverlay: qsTranslate("OptionsPanel", "LNG_01106"),
+                    topBarModePush: qsTranslate("OptionsPanel", "LNG_01107"),
+                    themeShort: qsTr("LNG_01116"),
                     rememberWindowPlacement: qsTranslate("OptionsPanel", "LNG_01006"),
                     rememberAuxiliaryLayouts: qsTranslate("OptionsPanel", "LNG_01013"),
                     resetWindowPlacements: qsTranslate("OptionsPanel", "LNG_01008"),
@@ -1526,6 +1566,15 @@ ApplicationWindow {
                     viewSettings.viewportBadgeFontSize = fsVal;
                     Context.writeSetting("View", "viewportBadgeFontSize", fsVal);
                 }
+            } else if (name === "set-theme") {
+                Theme.setTheme(value);
+            } else if (name === "set-webui-theme") {
+                Theme.setWebUiTheme(value);
+            } else if (name === "top-bar-overlap-mode") {
+                if (value === "theme" || value === "overlay" || value === "push") {
+                    viewSettings.topBarOverlapMode = value;
+                    Context.writeSetting("View", "topBarOverlapMode", value);
+                }
             } else if (name === "restart") {
                 remoteRestartTimer.skipFlush = false;
                 rootWindow.performCleanRestart(false);
@@ -1810,6 +1859,13 @@ ApplicationWindow {
         var diskShowDecodingDetails = Context.readSetting("View", "showDecodingDetails", false);
         if (viewSettings.showDecodingDetails !== diskShowDecodingDetails) {
             viewSettings.showDecodingDetails = diskShowDecodingDetails;
+        }
+        var diskTopBarOverlapMode = String(Context.readSetting("View", "topBarOverlapMode", "theme"));
+        if (diskTopBarOverlapMode !== "theme" && diskTopBarOverlapMode !== "overlay" && diskTopBarOverlapMode !== "push") {
+            diskTopBarOverlapMode = "theme";
+        }
+        if (viewSettings.topBarOverlapMode !== diskTopBarOverlapMode) {
+            viewSettings.topBarOverlapMode = diskTopBarOverlapMode;
         }
     }
 
@@ -2452,7 +2508,8 @@ ApplicationWindow {
                 }
             }
 
-            // 4. Check and live-reload View Settings
+            // 4. Check and live-reload Theme & View Settings
+            Theme.reloadFromConfig();
             rootWindow.loadViewSettings();
             rootWindow.loadViewportSettings();
             var defaultStr = "{\"analyzeduration\":100000,\"probesize\":500000,\"fflags\":\"nobuffer\",\"flags\":\"low_delay\",\"stimeout\":5000000,\"rtsp_transport\":\"tcp\"}";
@@ -2572,13 +2629,13 @@ ApplicationWindow {
 
     function actionBarBgColor() {
         var alpha = Math.max(0.0, Math.min(1.0, (100 - rootWindow.liveActionBarBgTransparency) / 100.0));
-        return Qt.rgba(0x12 / 255.0, 0x12 / 255.0, 0x14 / 255.0, alpha);
+        return Theme.rgba(Theme.osdActionBarBgBase, alpha);
     }
 
     function actionBarBorderColor() {
         var t = Math.max(0.0, Math.min(1.0, (100 - rootWindow.liveActionBarBgTransparency) / 100.0));
         var alpha = (t <= 0.001) ? 0.0 : Math.max(0.18, t * 0.75);
-        return Qt.rgba(0x2a / 255.0, 0x35 / 255.0, 0x40 / 255.0, alpha);
+        return Theme.rgba(Theme.osdActionBarBorderBase, alpha);
     }
 
     QtObject {
@@ -2597,6 +2654,7 @@ ApplicationWindow {
         property bool disableViewportZoomAnimation: false
         property int viewportBadgeFontSize: 8
         property bool showDecodingDetails: false
+        property string topBarOverlapMode: "theme" // "theme" | "overlay" | "push"
         onTopBarBgTransparencyChanged: rootWindow.liveTopBarBgTransparency = topBarBgTransparency
         onActionBarBgTransparencyChanged: rootWindow.liveActionBarBgTransparency = actionBarBgTransparency
         Component.onCompleted: {
@@ -2718,6 +2776,71 @@ ApplicationWindow {
 
     function openPlaybackWindowEmpty() {
         openPlaybackWindow(null, -1, "");
+    }
+
+    function openDownloadDialog() {
+        var cams = [];
+        var seen = {};
+        var model = Utils.currentModel();
+        if (model) {
+            var count = (typeof model.count === "function") ? model.count() : (model.count || 0);
+            for (var i = 0; i < count; ++i) {
+                var vp = model.get(i);
+                if (!vp) continue;
+                var rawUrl = String(vp.url || "").trim();
+                if (rawUrl.indexOf("hikvision://") !== 0) {
+                    rawUrl = String(vp.secondaryUrl || "").trim();
+                }
+                if (rawUrl.indexOf("hikvision://") !== 0) continue;
+                var rest = rawUrl.substring(12);
+                var slashIdx = rest.indexOf("/");
+                if (slashIdx === -1) continue;
+                var recIp = rest.substring(0, slashIdx).trim();
+                var chId = parseInt(rest.substring(slashIdx + 1), 10);
+                if (recIp === "" || isNaN(chId)) continue;
+                var key = recIp + "/" + chId;
+                if (seen[key]) continue;
+                seen[key] = true;
+                var rec = findRecorderByIp(recIp);
+                if (!rec) continue;
+                var camName = "Ch " + chId;
+                if (rec.cameras) {
+                    for (var c = 0; c < rec.cameras.length; ++c) {
+                        if (String(rec.cameras[c].channelId) === String(chId)) {
+                            var cn = String(rec.cameras[c].customName || "").trim();
+                            var nm = String(rec.cameras[c].name || "").trim();
+                            camName = cn !== "" ? cn : (nm !== "" ? nm : camName);
+                            break;
+                        }
+                    }
+                }
+                var sdkPort = parseInt(rec.sdkPort || rec.port || 8000, 10) || 8000;
+                var httpPort = parseInt(rec.httpPort || (rec.port == 8000 ? 80 : rec.port) || 80, 10) || 80;
+                var rtspPort = parseInt(rec.rtspPort || 554, 10) || 554;
+                if (!rec.ip || String(rec.ip).trim() === "") continue;
+                cams.push({
+                    ip: String(rec.ip).trim(),
+                    port: sdkPort,
+                    sdkPort: sdkPort,
+                    httpPort: httpPort,
+                    rtspPort: rtspPort,
+                    remoteRecorder: !!rec.remoteRecorder,
+                    username: rec.username || "",
+                    password: rec.password || "",
+                    channelId: chId,
+                    recorderName: (rec.name && String(rec.name).trim() !== "") ? String(rec.name).trim() : recIp,
+                    cameraName: camName,
+                    downloadEnabled: true
+                });
+            }
+        }
+        if (cams.length > 0) {
+            liveDownloadDialog.activeCamerasList = cams;
+            liveDownloadDialog.targetDate = new Date();
+            liveDownloadDialog.open();
+        } else {
+            openPlaybackWindowEmpty();
+        }
     }
 
     Component {
@@ -3023,7 +3146,7 @@ ApplicationWindow {
         eventTypes: ["MouseMove", "MouseButtonRelease", "Leave"]
         onEventFiltered: {
             if (properties.type === "Leave") {
-                viewsArea.clearPointer();
+                if (topToolBar.viewsArea) topToolBar.viewsArea.clearPointer();
                 if (rootWindow.pointerInTopBar) {
                     rootWindow.pointerInTopBar = false;
                     if (rootWindow.topBarAutoCollapse && !hoverArea.containsMouse) {
@@ -3033,14 +3156,14 @@ ApplicationWindow {
                 return;
             }
             if (properties.type === "MouseButtonRelease") {
-                viewsArea.scheduleSceneClick(properties.x, properties.y);
+                if (topToolBar.viewsArea) topToolBar.viewsArea.scheduleSceneClick(properties.x, properties.y);
                 return;
             }
             var mx = properties.x;
             var my = properties.y;
             var insideTopTrigger = (my >= 0 && my <= viewSettings.topBarTriggerHeight);
             var insideBar = topToolBar.containsPointInWindow(mx, my);
-            viewsArea.updatePointerScenePos(mx, my, insideBar);
+            if (topToolBar.viewsArea) topToolBar.viewsArea.updatePointerScenePos(mx, my, insideBar);
             var nowInside = insideTopTrigger || insideBar;
             if (nowInside !== rootWindow.pointerInTopBar) {
                 rootWindow.pointerInTopBar = nowInside;
@@ -3072,984 +3195,116 @@ ApplicationWindow {
         }
     }
 
-    // Sleek premium horizontal top bar for settings and grid layout options (DOCK)
+    // Theme-selected top bar component loaded declaratively via Theme.topBarMainComponent
     Item {
         id: topToolBar
-        readonly property real radiusVal: 12
-        readonly property real leftSectionHeight: 56
-        readonly property bool hasGridExtension: !generalSettings.lockGridSize
-        readonly property real leftSectionWidth: 12 + topRowLayout.implicitWidth + (hasGridExtension ? 4 : (viewsArea.hasAnyViews ? 4 : 12))
-
-        readonly property real gridButtonSize: 30
-        readonly property real gridSpacing: 4
-        readonly property real contentGridWidth: 3 * gridButtonSize + 2 * gridSpacing
-        readonly property real contentGridHeight: 30 + 4 + 30 + 4 + (3 * gridButtonSize + 2 * gridSpacing)
-        readonly property real gridSectionWidth: hasGridExtension ? (contentGridWidth + 22) : (gridButtonSize + 12)
-        readonly property real gridSectionHeight: hasGridExtension ? (contentGridHeight + 26) : leftSectionHeight
-
-        readonly property real xGrid: leftSectionWidth
-        readonly property real xViews: xGrid + gridSectionWidth
-
-        // Dynamic views width: available space in window before hitting margins
-        readonly property real availViewsWidth: Math.max(150, (rootWindow.width - 48) - xViews - 36)
-        // Wrapping threshold: wrap dynamically when hitting available width or a comfortable ratio
-        readonly property real maxViewsWidth: Math.max(150, Math.min(availViewsWidth, Math.max(500, rootWindow.width * 0.55)))
-
-        readonly property real contentViewsWidth: Math.ceil(viewsArea.contentWidth)
-        readonly property real contentViewsHeight: Math.ceil(viewsArea.contentHeight)
-
-        readonly property real viewsSectionHeight: viewsArea.hasAnyViews ? Math.max(56, contentViewsHeight + 26) : leftSectionHeight
-        readonly property bool hasExtension: viewsArea.hasAnyViews && viewsSectionHeight > leftSectionHeight
-        readonly property real viewsSectionWidth: viewsArea.hasAnyViews ? (contentViewsWidth + (hasExtension ? 22 : 16)) : 0
-        readonly property real endHeight: viewsArea.hasAnyViews ? viewsSectionHeight : gridSectionHeight
-
-        height: Math.max(leftSectionHeight, Math.max(gridSectionHeight, viewsSectionHeight))
-        width: xViews + viewsSectionWidth
-        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.fill: parent
         z: 9999
 
+        readonly property var viewsArea: topBarLoader.item ? topBarLoader.item.viewsAreaItem : null
+        readonly property real topInset: topBarLoader.item ? topBarLoader.item.topInset : 0
+        readonly property real barY: topBarLoader.item ? topBarLoader.item.y : 0
+        readonly property real visiblePushHeight: topBarLoader.item ? topBarLoader.item.visiblePushHeight : 0
+        readonly property bool isShown: !rootWindow.topBarAutoCollapse
+            || hoverArea.containsMouse
+            || rootWindow.pointerInTopBar
+            || keepVisibleTimer.running
+            || (topBarLoader.item && topBarLoader.item.menuOpen === true)
+        readonly property real nvrIndicatorCenterX: topBarLoader.item ? topBarLoader.item.nvrIndicatorCenterX : (rootWindow.width * 0.5)
+        readonly property real optionsIndicatorCenterX: topBarLoader.item ? topBarLoader.item.optionsIndicatorCenterX : (rootWindow.width * 0.5)
+
         function containsPointInWindow(mx, my) {
-            var activeTop = (hoverArea.containsMouse || rootWindow.pointerInTopBar || keepVisibleTimer.running) ? -12 : topToolBar.y;
-            var lx = mx - topToolBar.x;
-            var ly = my - activeTop;
-            if (lx < 0 || lx > topToolBar.width || ly < 0) {
-                return false;
-            }
-            if (viewsArea.hasAnyViews && lx >= topToolBar.xViews) {
-                return ly <= topToolBar.viewsSectionHeight;
-            }
-            if (topToolBar.hasGridExtension && lx >= topToolBar.xGrid) {
-                return ly <= topToolBar.gridSectionHeight;
-            }
-            return ly <= topToolBar.leftSectionHeight;
+            return topBarLoader.item ? topBarLoader.item.containsPointInWindow(mx, my) : false;
         }
 
-        // Slides down to y: -12 so that the top 12px (containing top rounded corners) is off-screen,
-        // leaving only the bottom rounded corners visible at the top edge of the window.
-        readonly property bool isShown: !rootWindow.topBarAutoCollapse || hoverArea.containsMouse || rootWindow.pointerInTopBar || keepVisibleTimer.running
-        y: isShown ? -12 : -height
-
-        Behavior on y {
-            NumberAnimation {
-                duration: 200
-                easing.type: Easing.OutCubic
-            }
-        }
-
-        Shape {
-            id: topToolBarShape
-            anchors.fill: parent
-            layer.enabled: true
-            layer.samples: 4
-
-            ShapePath {
-                id: topToolBarPath
-                readonly property real inset: 0
-                readonly property real w: topToolBar.width
-                readonly property real h1: topToolBar.leftSectionHeight
-                readonly property real h2: topToolBar.gridSectionHeight
-                readonly property real h3: topToolBar.endHeight
-                readonly property real x1: topToolBar.xGrid
-                readonly property real x2: topToolBar.xViews
-                readonly property real r: topToolBar.radiusVal
-
-                readonly property bool hasStepV: viewsArea.hasAnyViews && Math.abs(h3 - h2) > 0.5
-                readonly property bool stepVUp: h3 > h2
-                readonly property real crV: hasStepV ? Math.min(r, Math.abs(h3 - h2) / 2) : 0.01
-
-                readonly property bool hasStepG: topToolBar.hasGridExtension && Math.abs(h2 - h1) > 0.5
-                readonly property real crG: hasStepG ? Math.min(r, Math.abs(h2 - h1) / 2) : 0.01
-
-                readonly property real idleX2: Math.min(w - r, Math.max(r + inset, x1 + topToolBar.gridSectionWidth / 2))
-
-                strokeWidth: -1
-                strokeColor: "transparent"
-                fillColor: Qt.rgba(0x12 / 255.0, 0x12 / 255.0, 0x14 / 255.0, Math.max(0.0, Math.min(1.0, (100 - rootWindow.liveTopBarBgTransparency) / 100.0)))
-                capStyle: ShapePath.RoundCap
-                joinStyle: ShapePath.RoundJoin
-
-                startX: topToolBarPath.inset
-                startY: 0
-
-                // Top edge
-                PathLine { x: topToolBarPath.w; y: 0 }
-
-                // Right edge down
-                PathLine { x: topToolBarPath.w; y: topToolBarPath.h3 - topToolBarPath.r }
-
-                // Bottom-right outer corner
-                PathArc {
-                    x: topToolBarPath.w - topToolBarPath.r
-                    y: topToolBarPath.h3
-                    radiusX: topToolBarPath.r
-                    radiusY: topToolBarPath.r
-                    direction: PathArc.Clockwise
-                }
-
-                // Bottom edge of views tray to boundary x2
-                PathLine {
-                    x: topToolBarPath.hasStepV ? (topToolBarPath.x2 + topToolBarPath.crV) : topToolBarPath.idleX2
-                    y: topToolBarPath.hasStepV ? topToolBarPath.h3 : topToolBarPath.h2
-                }
-
-                // Transition corner 1 at x2 (outer clockwise if stepping up, inner concave if stepping down)
-                PathArc {
-                    x: topToolBarPath.hasStepV ? topToolBarPath.x2 : topToolBarPath.idleX2
-                    y: topToolBarPath.hasStepV ? (topToolBarPath.stepVUp ? (topToolBarPath.h3 - topToolBarPath.crV) : (topToolBarPath.h3 + topToolBarPath.crV)) : topToolBarPath.h2
-                    radiusX: topToolBarPath.crV
-                    radiusY: topToolBarPath.crV
-                    direction: (!topToolBarPath.hasStepV || topToolBarPath.stepVUp) ? PathArc.Clockwise : PathArc.Counterclockwise
-                }
-
-                // Vertical segment at x2
-                PathLine {
-                    x: topToolBarPath.hasStepV ? topToolBarPath.x2 : topToolBarPath.idleX2
-                    y: topToolBarPath.hasStepV ? (topToolBarPath.stepVUp ? (topToolBarPath.h2 + topToolBarPath.crV) : (topToolBarPath.h2 - topToolBarPath.crV)) : topToolBarPath.h2
-                }
-
-                // Transition corner 2 at x2 into height h2
-                PathArc {
-                    x: topToolBarPath.hasStepV ? (topToolBarPath.x2 - topToolBarPath.crV) : topToolBarPath.idleX2
-                    y: topToolBarPath.h2
-                    radiusX: topToolBarPath.crV
-                    radiusY: topToolBarPath.crV
-                    direction: (!topToolBarPath.hasStepV || topToolBarPath.stepVUp) ? PathArc.Counterclockwise : PathArc.Clockwise
-                }
-
-                // Bottom edge of grid tray to boundary x1
-                PathLine {
-                    x: topToolBarPath.hasStepG ? (topToolBarPath.x1 + topToolBarPath.crG) : (topToolBarPath.r + topToolBarPath.inset)
-                    y: topToolBarPath.h2
-                }
-
-                // Outer bottom-left corner of grid tray (when extended downwards)
-                PathArc {
-                    x: topToolBarPath.hasStepG ? topToolBarPath.x1 : (topToolBarPath.r + topToolBarPath.inset)
-                    y: topToolBarPath.hasStepG ? (topToolBarPath.h2 - topToolBarPath.crG) : topToolBarPath.h2
-                    radiusX: topToolBarPath.crG
-                    radiusY: topToolBarPath.crG
-                    direction: PathArc.Clockwise
-                }
-
-                // Vertical left edge of grid tray going up
-                PathLine {
-                    x: topToolBarPath.hasStepG ? topToolBarPath.x1 : (topToolBarPath.r + topToolBarPath.inset)
-                    y: topToolBarPath.hasStepG ? (topToolBarPath.h1 + topToolBarPath.crG) : topToolBarPath.h1
-                }
-
-                // Inner concave rounded transition into bottom of left section
-                PathArc {
-                    x: topToolBarPath.hasStepG ? (topToolBarPath.x1 - topToolBarPath.crG) : (topToolBarPath.r + topToolBarPath.inset)
-                    y: topToolBarPath.h1
-                    radiusX: topToolBarPath.crG
-                    radiusY: topToolBarPath.crG
-                    direction: PathArc.Counterclockwise
-                }
-
-                // Bottom edge of left section
-                PathLine { x: topToolBarPath.r + topToolBarPath.inset; y: topToolBarPath.h1 }
-
-                // Bottom-left outer corner
-                PathArc {
-                    x: topToolBarPath.inset
-                    y: topToolBarPath.h1 - topToolBarPath.r
-                    radiusX: topToolBarPath.r
-                    radiusY: topToolBarPath.r
-                    direction: PathArc.Clockwise
-                }
-
-                // Left edge up
-                PathLine { x: topToolBarPath.inset; y: 0 }
-            }
-        }
-
-        // Absorb hover, clicks & wheel on the painted dock sections so underlying viewports don't react
-        MouseArea {
+        Loader {
+            id: topBarLoader
             x: 0
             y: 0
-            width: topToolBar.leftSectionWidth
-            height: topToolBar.leftSectionHeight
-            hoverEnabled: true
-            acceptedButtons: Qt.AllButtons
-            onWheel: wheel.accepted = true
-        }
-
-        MouseArea {
-            x: topToolBar.xGrid
-            y: 0
-            width: topToolBar.gridSectionWidth
-            height: topToolBar.gridSectionHeight
-            visible: topToolBar.hasGridExtension
-            hoverEnabled: true
-            acceptedButtons: Qt.AllButtons
-            onWheel: wheel.accepted = true
-        }
-
-        MouseArea {
-            x: topToolBar.xViews
-            y: 0
-            width: topToolBar.viewsSectionWidth
-            height: topToolBar.viewsSectionHeight
-            visible: viewsArea.hasAnyViews
-            hoverEnabled: true
-            acceptedButtons: Qt.AllButtons
-            onWheel: wheel.accepted = true
-        }
-
-        RowLayout {
-            id: topRowLayout
-            x: 12
-            y: 12
-            height: 44
-            spacing: 6
-
-            Button {
-                id: quitButton
-                Layout.preferredWidth: 30
-                Layout.preferredHeight: 30
-                Layout.alignment: Qt.AlignVCenter
-
-                contentItem: Text {
-                    text: "✕"
-                    font.bold: true
-                    font.pixelSize: 14
-                    color: "white"
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                }
-
-                background: Rectangle {
-                    color: quitButton.pressed ? "#cc2929" : (quitButton.hovered ? "#ff4d4d" : "#d63333")
-                    radius: 15
-                }
-
-                onClicked: {
-                    quitConfirmDialog.open();
-                }
-            }
-
-            Button {
-                id: pinButton
-                Layout.preferredWidth: 30
-                Layout.preferredHeight: 30
-                Layout.alignment: Qt.AlignVCenter
-
-                property bool isPinned: !rootWindow.topBarAutoCollapse
-
-                contentItem: Image {
-                    anchors.centerIn: parent
-                    width: 16
-                    height: 16
-                    rotation: pinButton.isPinned ? 0 : -45
-
-                    Behavior on rotation {
-                        NumberAnimation { duration: 150; easing.type: Easing.InOutQuad }
-                    }
-
-                    source: {
-                        var colorStr = pinButton.hovered ? "white" : "%238898a6";
-                        if (pinButton.isPinned) {
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + colorStr + "' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' x2='12' y1='17' y2='22'></line><path d='M5 17h14v-1.76a2 2 0 0 0-.44-1.24l-2.78-3.56A2 2 0 0 1 15 9.2V5a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4.2a2 2 0 0 1-.78 1.24L5.44 14a2 2 0 0 0-.44 1.24Z'></path></svg>";
-                        } else {
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' x2='12' y1='17' y2='22'></line><path d='M5 17h14v-1.76a2 2 0 0 0-.44-1.24l-2.78-3.56A2 2 0 0 1 15 9.2V5a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4.2a2 2 0 0 1-.78 1.24L5.44 14a2 2 0 0 0-.44 1.24Z'></path></svg>";
-                        }
-                    }
-                }
-
-                background: Rectangle {
-                    color: pinButton.pressed ? "#cc121214" : (pinButton.hovered ? "#3a4550" : "#1c242c")
-                    radius: 15
-                    border.color: pinButton.hovered ? "#8898a6" : "#2a3540"
-                    border.width: 1
-                }
-
-                onClicked: {
-                    rootWindow.topBarAutoCollapse = !rootWindow.topBarAutoCollapse;
-                    if (rootWindow.topBarAutoCollapse) {
-                        keepVisibleTimer.restart();
-                    }
-                }
-
-                ToolTip.delay: Compact.toolTipDelay
-                ToolTip.timeout: Compact.toolTipTimeout
-                ToolTip.visible: pinButton.hovered
-                ToolTip.text: pinButton.isPinned ? qsTr("LNG_00120") : qsTr("LNG_00119")
-            }
-
-            Button {
-                id: fullScreenBtn
-                Layout.preferredWidth: 30
-                Layout.preferredHeight: 30
-                Layout.alignment: Qt.AlignVCenter
-
-                property bool isActive: Context.config.fullScreen
-
-                contentItem: Image {
-                    anchors.centerIn: parent
-                    width: 16
-                    height: 16
-                    source: {
-                        var colorStr = fullScreenBtn.hovered ? "%2300ff66" : (fullScreenBtn.isActive ? "%2300ff66" : "%2300cc52");
-                        if (fullScreenBtn.isActive) {
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='m14 10 7-7m-7 7h6m-6 0V4M10 14 3 21m7-7H4m6 0v6M14 14l7 7m-7-7v6m0-6h6M10 10 3 3m7 7V4m0 6H4'></path></svg>";
-                        } else {
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='m21 21-6-6m6 6V15m0 6h-6M3 3l6 6M3 3v6M3 3h6M3 21l6-6M3 21v-6M3 21h6M21 3l-6 6M21 3v6M21 3h-6'></path></svg>";
-                        }
-                    }
-                }
-
-                background: Rectangle {
-                    color: fullScreenBtn.pressed ? "#cc121214" : (fullScreenBtn.hovered ? "#3a4550" : "#1c242c")
-                    radius: 15
-                    border.color: fullScreenBtn.hovered ? "#00ff66" : "#2a3540"
-                    border.width: 1
-                }
-
-                onClicked: {
-                    Context.config.fullScreen = !Context.config.fullScreen;
-                }
-
-                ToolTip.delay: Compact.toolTipDelay
-                ToolTip.timeout: Compact.toolTipTimeout
-                ToolTip.visible: fullScreenBtn.hovered
-                ToolTip.text: qsTr("LNG_00011")
-            }
-
-            Button {
-                id: minimizeButton
-                Layout.preferredWidth: 30
-                Layout.preferredHeight: 30
-                Layout.alignment: Qt.AlignVCenter
-
-                contentItem: Image {
-                    anchors.centerIn: parent
-                    width: 16
-                    height: 16
-                    source: {
-                        var colorStr = minimizeButton.hovered ? "%2333ccff" : "%2300c8ff";
-                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='5' y1='19' x2='19' y2='19'></line><line x1='12' y1='5' x2='12' y2='14'></line><polyline points='7 10 12 15 17 10'></polyline></svg>";
-                    }
-                }
-
-                background: Rectangle {
-                    color: minimizeButton.pressed ? "#cc121214" : (minimizeButton.hovered ? "#3a4550" : "#1c242c")
-                    radius: 15
-                    border.color: minimizeButton.hovered ? "#00c8ff" : "#2a3540"
-                    border.width: 1
-                }
-
-                onClicked: {
-                    rootWindow.showMinimized();
-                }
-
-                ToolTip.delay: Compact.toolTipDelay
-                ToolTip.timeout: Compact.toolTipTimeout
-                ToolTip.visible: minimizeButton.hovered
-                ToolTip.text: qsTr("LNG_00218")
-            }
-
-            Button {
-                id: optionsButton
-                Layout.preferredWidth: 30
-                Layout.preferredHeight: 30
-                Layout.alignment: Qt.AlignVCenter
-                z: rootWindow.showUpdateGlow ? 2 : 0
-
-                contentItem: Item {
-                    anchors.fill: parent
-
-                    // Outer green pulsing glow wave when a new version is available
-                    Rectangle {
-                        id: optionsUpdateGlowOuter
-                        anchors.centerIn: parent
-                        width: 30
-                        height: 30
-                        radius: 15
-                        color: "#22c55e"
-                        opacity: 0.0
-                        visible: rootWindow.showUpdateGlow
-
-                        SequentialAnimation on scale {
-                            running: rootWindow.showUpdateGlow
-                            loops: Animation.Infinite
-                            PropertyAnimation { from: 1.0; to: 2.1; duration: 900; easing.type: Easing.OutQuad }
-                            PropertyAnimation { from: 2.1; to: 1.0; duration: 900; easing.type: Easing.InQuad }
-                        }
-
-                        SequentialAnimation on opacity {
-                            running: rootWindow.showUpdateGlow
-                            loops: Animation.Infinite
-                            PropertyAnimation { from: 0.75; to: 0.0; duration: 900; easing.type: Easing.OutQuad }
-                            PropertyAnimation { from: 0.0; to: 0.75; duration: 900; easing.type: Easing.InQuad }
-                        }
-                    }
-
-                    // Inner bright emerald halo
-                    Rectangle {
-                        id: optionsUpdateGlowInner
-                        anchors.centerIn: parent
-                        width: 30
-                        height: 30
-                        radius: 15
-                        color: "#4ade80"
-                        opacity: 0.0
-                        visible: rootWindow.showUpdateGlow
-
-                        SequentialAnimation on scale {
-                            running: rootWindow.showUpdateGlow
-                            loops: Animation.Infinite
-                            PropertyAnimation { from: 1.0; to: 1.45; duration: 700; easing.type: Easing.OutQuad }
-                            PropertyAnimation { from: 1.45; to: 1.0; duration: 700; easing.type: Easing.InQuad }
-                        }
-
-                        SequentialAnimation on opacity {
-                            running: rootWindow.showUpdateGlow
-                            loops: Animation.Infinite
-                            PropertyAnimation { from: 0.55; to: 0.12; duration: 700; easing.type: Easing.OutQuad }
-                            PropertyAnimation { from: 0.12; to: 0.55; duration: 700; easing.type: Easing.InQuad }
-                        }
-                    }
-
-                    Image {
-                        id: optionsGearIcon
-                        anchors.centerIn: parent
-                        width: 16
-                        height: 16
-                        sourceSize.width: 32
-                        sourceSize.height: 32
-                        fillMode: Image.PreserveAspectFit
-                        source: {
-                            var colorStr = rootWindow.showUpdateGlow
-                                ? (optionsButton.hovered ? "%2386efac" : "%234ade80")
-                                : (optionsButton.hovered ? "%23ff9e00" : "%23ff7a00");
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='3'></circle><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z'></path></svg>";
-                        }
-
-                        SequentialAnimation on opacity {
-                            id: optionsGearPulseAnim
-                            running: rootWindow.showUpdateGlow
-                            loops: Animation.Infinite
-                            onRunningChanged: {
-                                if (!running) {
-                                    optionsGearIcon.opacity = 1.0;
-                                }
-                            }
-                            PropertyAnimation { from: 1.0; to: 0.55; duration: 700; easing.type: Easing.InOutQuad }
-                            PropertyAnimation { from: 0.55; to: 1.0; duration: 700; easing.type: Easing.InOutQuad }
-                        }
-                    }
-                }
-
-                background: Rectangle {
-                    color: rootWindow.showUpdateGlow
-                        ? (optionsButton.pressed ? "#0c2e1c" : (optionsButton.hovered ? "#154a2e" : "#0f3622"))
-                        : (optionsButton.pressed ? "#cc121214" : (optionsButton.hovered ? "#3a4550" : "#1c242c"))
-                    radius: 15
-                    border.color: rootWindow.showUpdateGlow
-                        ? (optionsButton.hovered ? "#86efac" : "#22c55e")
-                        : (optionsButton.hovered ? "#ff9e00" : "#2a3540")
-                    border.width: rootWindow.showUpdateGlow ? 1.5 : 1
-                }
-
-                onClicked: {
-                    optionsWindow.visible = !optionsWindow.visible;
-                    if (optionsWindow.visible) {
-                        optionsWindow.raise();
-                        optionsWindow.requestActivate();
-                    }
-                }
-
-                ToolTip.delay: Compact.toolTipDelay
-                ToolTip.timeout: Compact.toolTipTimeout
-                ToolTip.visible: optionsButton.hovered
-                ToolTip.text: rootWindow.hasNewVersion
-                    ? (qsTr("LNG_00015") + "\n" + qsTr("LNG_00309").arg(rootWindow.newVersionString))
-                    : qsTr("LNG_00015")
-            }
-
-            Button {
-                id: newWindowButton
-                Layout.preferredWidth: 30
-                Layout.preferredHeight: 30
-                Layout.alignment: Qt.AlignVCenter
-
-                contentItem: Image {
-                    anchors.centerIn: parent
-                    width: 16
-                    height: 16
-                    sourceSize.width: 16
-                    sourceSize.height: 16
-                    fillMode: Image.PreserveAspectFit
-                    source: {
-                        var colorStr = newWindowButton.hovered ? "%23c084fc" : "%23a855f7";
-                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='14' height='12' rx='2' ry='2'></rect><path d='M8 21h8'></path><path d='M12 17v4'></path><path d='M22 8v10a2 2 0 0 1-2 2H10'></path></svg>";
-                    }
-                }
-
-                background: Rectangle {
-                    color: newWindowButton.pressed ? "#cc121214" : (newWindowButton.hovered ? "#3a4550" : "#1c242c")
-                    radius: 15
-                    border.color: newWindowButton.hovered ? "#c084fc" : "#2a3540"
-                    border.width: 1
-                }
-
-                onClicked: {
-                    rootWindow.openAuxiliaryWindow();
-                }
-
-                ToolTip.delay: Compact.toolTipDelay
-                ToolTip.timeout: Compact.toolTipTimeout
-                ToolTip.visible: newWindowButton.hovered
-                ToolTip.text: qsTr("LNG_00014")
-            }
-
-            Button {
-                id: archiveButton
-                Layout.preferredWidth: 30
-                Layout.preferredHeight: 30
-                Layout.alignment: Qt.AlignVCenter
-
-                contentItem: Image {
-                    anchors.centerIn: parent
-                    width: 16
-                    height: 16
-                    sourceSize.width: 32
-                    sourceSize.height: 32
-                    fillMode: Image.PreserveAspectFit
-                    source: {
-                        var colorStr = archiveButton.hovered ? "%235efce8" : "%2300f5d4";
-                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12a9 9 0 1 0 3-6.7L3 8'/><path d='M3 3v5h5'/><polygon points='10,8.5 16,12 10,15.5' fill='" + colorStr + "' stroke='" + colorStr + "' stroke-width='1.2' stroke-linejoin='round'/></svg>";
-                    }
-                }
-
-                background: Rectangle {
-                    color: archiveButton.pressed ? "#cc121214" : (archiveButton.hovered ? "#3a4550" : "#1c242c")
-                    radius: 15
-                    border.color: archiveButton.hovered ? "#00f5d4" : "#2a3540"
-                    border.width: 1
-                }
-
-                onClicked: {
-                    rootWindow.openPlaybackWindowEmpty();
-                }
-
-                ToolTip.delay: Compact.toolTipDelay
-                ToolTip.timeout: Compact.toolTipTimeout
-                ToolTip.visible: archiveButton.hovered
-                ToolTip.text: qsTr("LNG_00217")
-            }
-
-            Button {
-                id: instructionsButton
-                Layout.preferredWidth: 30
-                Layout.preferredHeight: 30
-                Layout.alignment: Qt.AlignVCenter
-
-                contentItem: Image {
-                    anchors.centerIn: parent
-                    width: 16
-                    height: 16
-                    sourceSize.width: 16
-                    sourceSize.height: 16
-                    fillMode: Image.PreserveAspectFit
-                    source: {
-                        var colorStr = instructionsButton.hovered ? "%23facc15" : "%23eab308";
-                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'></path><path d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'></path></svg>";
-                    }
-                }
-
-                background: Rectangle {
-                    color: instructionsButton.pressed ? "#cc121214" : (instructionsButton.hovered ? "#3a4550" : "#1c242c")
-                    radius: 15
-                    border.color: instructionsButton.hovered ? "#facc15" : "#2a3540"
-                    border.width: 1
-                }
-
-                onClicked: {
-                    instructionsWindow.show();
-                    instructionsWindow.raise();
-                    instructionsWindow.requestActivate();
-                }
-
-                ToolTip.delay: Compact.toolTipDelay
-                ToolTip.timeout: Compact.toolTipTimeout
-                ToolTip.visible: instructionsButton.hovered
-                ToolTip.text: qsTr("LNG_00013")
-            }
-
-            Button {
-                id: systemStatsSwitch
-                checkable: true
-                checked: false
-                Layout.preferredWidth: 30
-                Layout.preferredHeight: 30
-                Layout.alignment: Qt.AlignVCenter
-
-                contentItem: Image {
-                    anchors.centerIn: parent
-                    width: 16
-                    height: 16
-                    source: {
-                        var colorStr = systemStatsSwitch.pressed ? "%23ffffff" : (systemStatsSwitch.checked ? "%2300ff66" : (systemStatsSwitch.hovered ? "%23ffffff" : "%238898a6"));
-                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='20' x2='18' y2='10'></line><line x1='12' y1='20' x2='12' y2='4'></line><line x1='6' y1='20' x2='6' y2='14'></line></svg>";
-                    }
-                }
-
-                background: Rectangle {
-                    color: systemStatsSwitch.pressed ? "#cc121214" : (systemStatsSwitch.checked ? "#cc004d1a" : (systemStatsSwitch.hovered ? "#3a4550" : "#1c242c"))
-                    radius: 15
-                    border.color: systemStatsSwitch.checked ? "#00ff66" : (systemStatsSwitch.hovered ? "#8898a6" : "#2a3540")
-                    border.width: 1
-                }
-
-                ToolTip.delay: Compact.toolTipDelay
-                ToolTip.timeout: Compact.toolTipTimeout
-                ToolTip.visible: systemStatsSwitch.hovered
-                ToolTip.text: systemStatsSwitch.checked ? qsTr("LNG_00216") : qsTr("LNG_00215")
-            }
-
-            Button {
-                id: nvrStatusButton
-                visible: NvrStatusManager.monitoringEnabled && NvrStatusManager.hasConfiguredRecorders
-                Layout.preferredWidth: 30
-                Layout.preferredHeight: 30
-                Layout.alignment: Qt.AlignVCenter
-
-                contentItem: Item {
-                    anchors.fill: parent
-
-                    // Pulsing glow background when there are errors (Outer large wave)
-                    Rectangle {
-                        id: pulseGlow
-                        anchors.centerIn: parent
-                        width: 30
-                        height: 30
-                        radius: 15
-                        color: "#ef4444"
-                        opacity: 0.0
-                        visible: NvrStatusManager.hasErrors
-
-                        SequentialAnimation on scale {
-                            running: NvrStatusManager.hasErrors
-                            loops: Animation.Infinite
-                            PropertyAnimation { from: 1.0; to: 2.3; duration: 800; easing.type: Easing.OutQuad }
-                            PropertyAnimation { from: 2.3; to: 1.0; duration: 800; easing.type: Easing.InQuad }
-                        }
-
-                        SequentialAnimation on opacity {
-                            running: NvrStatusManager.hasErrors
-                            loops: Animation.Infinite
-                            PropertyAnimation { from: 0.85; to: 0.0; duration: 800; easing.type: Easing.OutQuad }
-                            PropertyAnimation { from: 0.0; to: 0.85; duration: 800; easing.type: Easing.InQuad }
-                        }
-                    }
-
-                    // Secondary pulsing glow (Inner fast ripple)
-                    Rectangle {
-                        id: pulseGlowInner
-                        anchors.centerIn: parent
-                        width: 30
-                        height: 30
-                        radius: 15
-                        color: "#ef4444"
-                        opacity: 0.0
-                        visible: NvrStatusManager.hasErrors
-
-                        SequentialAnimation on scale {
-                            running: NvrStatusManager.hasErrors
-                            loops: Animation.Infinite
-                            PropertyAnimation { from: 1.0; to: 1.6; duration: 600; easing.type: Easing.OutQuad }
-                            PropertyAnimation { from: 1.6; to: 1.0; duration: 600; easing.type: Easing.InQuad }
-                        }
-
-                        SequentialAnimation on opacity {
-                            running: NvrStatusManager.hasErrors
-                            loops: Animation.Infinite
-                            PropertyAnimation { from: 0.6; to: 0.1; duration: 600; easing.type: Easing.OutQuad }
-                            PropertyAnimation { from: 0.1; to: 0.6; duration: 600; easing.type: Easing.InQuad }
-                        }
-                    }
-
-                    Image {
-                        anchors.centerIn: parent
-                        width: 16
-                        height: 16
-                        sourceSize.width: 16
-                        sourceSize.height: 16
-                        fillMode: Image.PreserveAspectFit
-                        source: {
-                            var colorStr = "%23121214";
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='2' width='20' height='8' rx='2' ry='2'></rect><rect x='2' y='14' width='20' height='8' rx='2' ry='2'></rect><line x1='6' y1='6' x2='6.01' y2='6'></line><line x1='6' y1='18' x2='6.01' y2='18'></line></svg>";
-                        }
-                    }
-                }
-
-                background: Rectangle {
-                    color: {
-                        if (NvrStatusManager.hasErrors) {
-                            return nvrStatusButton.pressed ? "#b91c1c" : (nvrStatusButton.hovered ? "#ef4444" : "#dc2626");
-                        } else {
-                            return nvrStatusButton.pressed ? "#15803d" : (nvrStatusButton.hovered ? "#22c55e" : "#16a34a");
-                        }
-                    }
-                    radius: 15
-                    border.color: NvrStatusManager.hasErrors ? "#ef4444" : "#22c55e"
-                    border.width: 1
-                }
-
-                onClicked: {
-                    nvrStatusDialog.open();
-                }
-
-                ToolTip.delay: Compact.toolTipDelay
-                ToolTip.timeout: Compact.toolTipTimeout
-                ToolTip.visible: nvrStatusButton.hovered
-                ToolTip.text: NvrStatusManager.hasErrors ? qsTr("LNG_00214") : qsTr("LNG_00213")
-            }
-
-            Button {
-                id: topBarSearchBtn
-                padding: 0
-                Layout.preferredWidth: 30
-                Layout.preferredHeight: 30
-                Layout.alignment: Qt.AlignVCenter
-                readonly property bool isActive: rootWindow.cameraSearchWindowInstance !== null
-
-                contentItem: Item {
-                    implicitWidth: 30
-                    implicitHeight: 30
-
-                    Image {
-                        anchors.centerIn: parent
-                        width: 15
-                        height: 15
-                        sourceSize: Qt.size(30, 30)
-                        fillMode: Image.PreserveAspectFit
-                        source: {
-                            var colorStr = (topBarSearchBtn.isActive || topBarSearchBtn.hovered) ? "%2300f5d4" : "%238898a6";
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg>";
-                        }
-                    }
-                }
-
-                background: Rectangle {
-                    color: topBarSearchBtn.pressed ? "#cc121214" : (topBarSearchBtn.isActive ? "#102a2a" : (topBarSearchBtn.hovered ? "#3a4550" : "#1c242c"))
-                    radius: 15
-                    border.color: (topBarSearchBtn.isActive || topBarSearchBtn.hovered) ? "#00f5d4" : "#2a3540"
-                    border.width: 1
-                }
-
-                onClicked: rootWindow.toggleCameraSearchWindow()
-
-                ToolTip.delay: Compact.toolTipDelay
-                ToolTip.timeout: Compact.toolTipTimeout
-                ToolTip.visible: topBarSearchBtn.hovered
-                ToolTip.text: qsTr("LNG_00656") + " (Ctrl+F / Ctrl+S)"
-            }
-
-            Rectangle {
-                width: 1
-                height: 20
-                color: "#2a3540"
-                Layout.alignment: Qt.AlignVCenter
-                visible: nvrStatusButton.visible
+            source: Theme.topBarMainComponent
+
+            onLoaded: {
+                if (!item) return;
+                item.containerWidth = Qt.binding(function() { return topToolBar.width; });
+                item.hostWindow = Qt.binding(function() { return rootWindow; });
+                item.barAutoCollapse = Qt.binding(function() { return rootWindow.topBarAutoCollapse; });
+                item.pointerActive = Qt.binding(function() { return hoverArea.containsMouse || rootWindow.pointerInTopBar || keepVisibleTimer.running; });
+                item.isShown = Qt.binding(function() { return topToolBar.isShown; });
+                item.topBarTransparency = Qt.binding(function() { return rootWindow.effectiveTopBarOverlapMode === "push" ? 0 : rootWindow.liveTopBarBgTransparency; });
+                item.lockGridSize = Qt.binding(function() { return generalSettings.lockGridSize; });
+                item.systemStatsVisible = Qt.binding(function() { return rootWindow.systemStatsVisible; });
+                item.hasNewVersion = Qt.binding(function() { return rootWindow.hasNewVersion; });
+                item.newVersionString = Qt.binding(function() { return rootWindow.newVersionString; });
+                item.showUpdateGlow = Qt.binding(function() { return rootWindow.showUpdateGlow; });
+                item.searchWindowOpen = Qt.binding(function() { return rootWindow.cameraSearchWindowInstance !== null; });
+                item.optionsVisible = Qt.binding(function() { return optionsWindow.visible; });
+                item.nvrMonitoringEnabled = Qt.binding(function() { return NvrStatusManager.monitoringEnabled; });
+                item.nvrHasConfigured = Qt.binding(function() { return NvrStatusManager.hasConfiguredRecorders; });
+                item.nvrHasErrors = Qt.binding(function() { return NvrStatusManager.hasErrors; });
+                item.topBarSections = Qt.binding(function() { return rootWindow.topBarSections; });
+                item.currentLayoutIndex = Qt.binding(function() { return stackLayout.currentIndex; });
             }
         }
 
-        // Grid expand chevron in top row + 4 expanded rows (More Options in row 1 + 3x3 grid sizes in rows 2-4)
-        Item {
-            id: gridContainer
-            x: topToolBar.xGrid
-            y: 12
-            width: topToolBar.gridSectionWidth
-            height: topToolBar.hasGridExtension ? (topToolBar.contentGridHeight + 14) : 44
-
-            Column {
-                id: gridColumn
-                anchors.top: parent.top
-                anchors.topMargin: 7
-                anchors.horizontalCenter: parent.horizontalCenter
-                spacing: 4
-
-                Button {
-                    id: lockGridSwitch
-                    property bool expanded: !generalSettings.lockGridSize
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    width: 30
-                    height: 30
-
-                    contentItem: Image {
-                        anchors.centerIn: parent
-                        width: 16
-                        height: 16
-                        sourceSize.width: 16
-                        sourceSize.height: 16
-                        fillMode: Image.PreserveAspectFit
-                        source: {
-                            var colorStr = lockGridSwitch.expanded ? "white" : (lockGridSwitch.hovered ? "white" : "%238898a6");
-                            if (lockGridSwitch.expanded) {
-                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='18 15 12 9 6 15'></polyline></svg>";
-                            }
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>";
-                        }
-                    }
-
-                    background: Rectangle {
-                        color: lockGridSwitch.expanded ? "#ff7a00" : (lockGridSwitch.pressed ? "#cc121214" : (lockGridSwitch.hovered ? "#3a4550" : "#1c242c"))
-                        radius: 15
-                        border.color: lockGridSwitch.expanded ? "#ff9e00" : (lockGridSwitch.hovered ? "#8898a6" : "#2a3540")
-                        border.width: 1
-                    }
-
-                    onClicked: {
-                        generalSettings.lockGridSize = !generalSettings.lockGridSize;
-                        Context.writeSetting("", "lockGridSize", generalSettings.lockGridSize);
-                    }
-
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: lockGridSwitch.hovered
-                    ToolTip.text: lockGridSwitch.expanded ? qsTr("LNG_00588") : qsTr("LNG_00589")
-                }
-
-                Button {
-                    id: moreOptionsButton
-                    visible: topToolBar.hasGridExtension
-                    width: 30
-                    height: 30
-                    anchors.horizontalCenter: parent.horizontalCenter
-
-                    contentItem: Image {
-                        anchors.centerIn: parent
-                        width: 16
-                        height: 16
-                        sourceSize.width: 16
-                        sourceSize.height: 16
-                        fillMode: Image.PreserveAspectFit
-                        source: {
-                            var colorStr = moreOptionsButton.hovered ? "white" : "%238898a6";
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='3' y1='12' x2='21' y2='12'></line><line x1='3' y1='6' x2='21' y2='6'></line><line x1='3' y1='18' x2='21' y2='18'></line></svg>";
-                        }
-                    }
-
-                    background: Rectangle {
-                        color: moreOptionsButton.pressed ? "#cc121214" : (moreOptionsButton.hovered ? "#3a4550" : "#1c242c")
-                        radius: 15
-                        border.color: moreOptionsButton.hovered ? "#ff9e00" : "#2a3540"
-                        border.width: 1
-                    }
-
-                    onClicked: {
-                        toolsWindow.visible = !toolsWindow.visible;
-                        if (toolsWindow.visible) {
-                            toolsWindow.raise();
-                            toolsWindow.requestActivate();
-                        }
-                    }
-
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: moreOptionsButton.hovered
-                    ToolTip.text: qsTr("LNG_00009")
-                }
-
-                Grid {
-                    id: gridSizeMatrix
-                    visible: topToolBar.hasGridExtension
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    columns: 3
-                    rows: 3
-                    spacing: topToolBar.gridSpacing
-
-                Repeater {
-                    model: [1, 2, 3, 4, 5, 6, 7, 8, 9]
-                    delegate: Button {
-                        id: gridBtn
-                        property int gridSize: modelData
-                        text: gridSize + "x" + gridSize
-                        width: topToolBar.gridButtonSize
-                        height: topToolBar.gridButtonSize
-
-                        // Highlight if this is the current active size!
-                        property bool isActive: {
-                            try {
-                                var curr = Utils.currentModel();
-                                return curr && curr.size.width === gridSize && curr.size.height === gridSize;
-                            } catch(e) {
-                                return false;
-                            }
-                        }
-
-                        contentItem: Text {
-                            text: gridBtn.text
-                            font.bold: true
-                            font.pixelSize: 10
-                            color: gridBtn.isActive ? "white" : (gridBtn.hovered ? "#ffffff" : "#8898a6")
-                            horizontalAlignment: Text.AlignHCenter
-                            verticalAlignment: Text.AlignVCenter
-                        }
-
-                        background: Rectangle {
-                            color: gridBtn.isActive ? "#ff7a00" : (gridBtn.pressed ? "#cc121214" : (gridBtn.hovered ? "#3a4550" : "#1c242c"))
-                            radius: 15
-                            border.color: gridBtn.isActive ? "#ff9e00" : (gridBtn.hovered ? "#8898a6" : "#2a3540")
-                            border.width: 1
-                        }
-
-                        onClicked: {
-                            try {
-                                var curr = Utils.currentModel();
-                                if (curr) {
-                                    curr.size = Qt.size(gridSize, gridSize);
-                                }
-                            } catch(e) {
-                                console.log("[Grid Selector Error] Failed to change grid size:", e);
-                            }
-                        }
-                    }
+        Connections {
+            target: topBarLoader.item
+            function onRequestQuit() { quitConfirmDialog.open(); }
+            function onTogglePin() {
+                rootWindow.topBarAutoCollapse = !rootWindow.topBarAutoCollapse;
+                if (rootWindow.topBarAutoCollapse) {
+                    keepVisibleTimer.restart();
                 }
             }
-        }
-        }
-
-        Rectangle {
-            id: viewsDivider
-            x: topToolBar.xViews - (topToolBar.hasGridExtension ? 0 : 1)
-            y: 24
-            width: 1
-            height: 20
-            color: "#2a3540"
-            visible: viewsArea.hasAnyViews
-        }
-
-        Item {
-            id: viewsContainer
-            x: topToolBar.xViews + (topToolBar.hasExtension ? 10 : 8)
-            y: 12
-            width: topToolBar.contentViewsWidth
-            height: topToolBar.contentViewsHeight + 14
-            visible: viewsArea.hasAnyViews
-
-            TopBarViewsArea {
-                id: viewsArea
-                anchors.top: parent.top
-                anchors.topMargin: 7
-                anchors.left: parent.left
-                sections: rootWindow.topBarSections
-                currentLayoutIndex: stackLayout.currentIndex
-                maxFlowWidth: topToolBar.maxViewsWidth
-                alignRight: true
-                barVisible: topToolBar.isShown
-                onActivateLayout: function(layoutIndex) {
-                    if (!rootWindow.isLayoutIndexVisible(layoutIndex)) return;
-                    if (stackLayout.currentIndex === layoutIndex) {
-                        stackLayout.currentIndex = -1;
+            function onToggleFullScreen() { Context.config.fullScreen = !Context.config.fullScreen; }
+            function onRequestMinimize() { rootWindow.showMinimized(); }
+            function onToggleOptions() {
+                optionsWindow.visible = !optionsWindow.visible;
+                if (optionsWindow.visible) {
+                    optionsWindow.raise();
+                    optionsWindow.requestActivate();
+                }
+            }
+            function onOpenNewWindow() { rootWindow.openAuxiliaryWindow(); }
+            function onOpenInstructions() {
+                instructionsWindow.show();
+                instructionsWindow.raise();
+                instructionsWindow.requestActivate();
+            }
+            function onToggleStats() { rootWindow.systemStatsVisible = !rootWindow.systemStatsVisible; }
+            function onOpenNvrStatus() { nvrStatusDialog.open(); }
+            function onOpenArchive() { rootWindow.openPlaybackWindowEmpty(); }
+            function onToggleSearch() { rootWindow.toggleCameraSearchWindow(); }
+            function onOpenDownload() { rootWindow.openDownloadDialog(); }
+            function onToggleLockGrid() {
+                generalSettings.lockGridSize = !generalSettings.lockGridSize;
+                Context.writeSetting("", "lockGridSize", generalSettings.lockGridSize);
+            }
+            function onToggleTools() {
+                toolsWindow.visible = !toolsWindow.visible;
+                if (toolsWindow.visible) {
+                    toolsWindow.raise();
+                    toolsWindow.requestActivate();
+                }
+            }
+            function onSetGridSize(n) {
+                try {
+                    var curr = Utils.currentModel();
+                    if (curr) {
+                        curr.size = Qt.size(n, n);
                     }
-                    stackLayout.currentIndex = layoutIndex;
+                } catch(e) {
+                    console.log("[Grid Selector Error] Failed to change grid size:", e);
                 }
-                onSetGroupCollapsedByDefault: function(groupName, collapsed) {
-                    rootWindow.setGroupCollapsedByDefault(groupName, collapsed);
+            }
+            function onActivateLayout(layoutIndex) {
+                if (!rootWindow.isLayoutIndexVisible(layoutIndex)) return;
+                if (stackLayout.currentIndex === layoutIndex) {
+                    stackLayout.currentIndex = -1;
                 }
+                stackLayout.currentIndex = layoutIndex;
+            }
+            function onSetGroupCollapsedByDefault(groupName, collapsed) {
+                rootWindow.setGroupCollapsedByDefault(groupName, collapsed);
             }
         }
     }
@@ -4059,13 +3314,13 @@ ApplicationWindow {
         id: topEdgeErrorIndicator
         width: 54
         height: 28
-        x: topToolBar.x + 12 + nvrStatusButton.x + nvrStatusButton.width / 2 - width / 2
+        x: topToolBar.nvrIndicatorCenterX - width / 2
         anchors.top: parent.top
         color: "transparent"
         z: 100000 // On top of everything
 
         visible: NvrStatusManager.monitoringEnabled && NvrStatusManager.hasConfiguredRecorders && NvrStatusManager.hasErrors
-        opacity: (topToolBar.y < -12) ? 1.0 : 0.0
+        opacity: (topToolBar.barY < -topToolBar.topInset) ? 1.0 : 0.0
         Behavior on opacity {
             NumberAnimation { duration: 200 }
         }
@@ -4075,7 +3330,7 @@ ApplicationWindow {
             width: 54
             height: 54
             radius: 27
-            color: errorEdgeMouseArea.containsMouse ? "#ef4444" : "#dc2626"
+            color: errorEdgeMouseArea.containsMouse ? Theme.danger : Theme.dangerDark
             border.width: 0
             anchors.horizontalCenter: parent.horizontalCenter
             y: -28 // Leaves 26px cleanly visible below the top edge
@@ -4086,19 +3341,19 @@ ApplicationWindow {
                 width: 54
                 height: 54
                 radius: 27
-                color: "#ef4444"
+                color: Theme.danger
                 anchors.centerIn: parent
                 z: -1
 
                 SequentialAnimation on scale {
-                    running: topEdgeErrorIndicator.visible && (topToolBar.y < -12)
+                    running: topEdgeErrorIndicator.visible && (topToolBar.barY < -topToolBar.topInset)
                     loops: Animation.Infinite
                     PropertyAnimation { from: 1.0; to: 2.3; duration: 800; easing.type: Easing.OutQuad }
                     PropertyAnimation { from: 2.3; to: 1.0; duration: 800; easing.type: Easing.InQuad }
                 }
 
                 SequentialAnimation on opacity {
-                    running: topEdgeErrorIndicator.visible && (topToolBar.y < -12)
+                    running: topEdgeErrorIndicator.visible && (topToolBar.barY < -topToolBar.topInset)
                     loops: Animation.Infinite
                     PropertyAnimation { from: 0.85; to: 0.0; duration: 800; easing.type: Easing.OutQuad }
                     PropertyAnimation { from: 0.0; to: 0.85; duration: 800; easing.type: Easing.InQuad }
@@ -4110,19 +3365,19 @@ ApplicationWindow {
                 width: 54
                 height: 54
                 radius: 27
-                color: "#ef4444"
+                color: Theme.danger
                 anchors.centerIn: parent
                 z: -2
 
                 SequentialAnimation on scale {
-                    running: topEdgeErrorIndicator.visible && (topToolBar.y < -12)
+                    running: topEdgeErrorIndicator.visible && (topToolBar.barY < -topToolBar.topInset)
                     loops: Animation.Infinite
                     PropertyAnimation { from: 1.0; to: 1.6; duration: 600; easing.type: Easing.OutQuad }
                     PropertyAnimation { from: 1.6; to: 1.0; duration: 600; easing.type: Easing.InQuad }
                 }
 
                 SequentialAnimation on opacity {
-                    running: topEdgeErrorIndicator.visible && (topToolBar.y < -12)
+                    running: topEdgeErrorIndicator.visible && (topToolBar.barY < -topToolBar.topInset)
                     loops: Animation.Infinite
                     PropertyAnimation { from: 0.6; to: 0.1; duration: 600; easing.type: Easing.OutQuad }
                     PropertyAnimation { from: 0.1; to: 0.6; duration: 600; easing.type: Easing.InQuad }
@@ -4138,13 +3393,13 @@ ApplicationWindow {
                 sourceSize.width: 38
                 sourceSize.height: 38
                 fillMode: Image.PreserveAspectFit
-                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z' fill='%23ffffff'/><rect x='11' y='8.5' width='2' height='6' rx='1' fill='%23dc2626'/><circle cx='12' cy='17.2' r='1.2' fill='%23dc2626'/></svg>"
+                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z' fill='" + Theme.svg(Theme.iconHover) + "'/><rect x='11' y='8.5' width='2' height='6' rx='1' fill='" + Theme.svg(Theme.dangerDark) + "'/><circle cx='12' cy='17.2' r='1.2' fill='" + Theme.svg(Theme.dangerDark) + "'/></svg>"
             }
 
             MouseArea {
                 id: errorEdgeMouseArea
                 anchors.fill: parent
-                enabled: topToolBar.y < -12
+                enabled: topToolBar.barY < -topToolBar.topInset
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
                 onClicked: {
@@ -4164,13 +3419,13 @@ ApplicationWindow {
         id: topEdgeUpdateIndicator
         width: 54
         height: 28
-        x: topToolBar.x + 12 + optionsButton.x + optionsButton.width / 2 - width / 2
+        x: topToolBar.optionsIndicatorCenterX - width / 2
         anchors.top: parent.top
         color: "transparent"
         z: 100000
 
         visible: rootWindow.showUpdateGlow
-        opacity: (topToolBar.y < -12) ? 1.0 : 0.0
+        opacity: (topToolBar.barY < -topToolBar.topInset) ? 1.0 : 0.0
         Behavior on opacity {
             NumberAnimation { duration: 200 }
         }
@@ -4180,7 +3435,7 @@ ApplicationWindow {
             width: 54
             height: 54
             radius: 27
-            color: updateEdgeMouseArea.containsMouse ? "#22c55e" : "#16a34a"
+            color: updateEdgeMouseArea.containsMouse ? Theme.ok : Theme.okDark
             border.width: 0
             anchors.horizontalCenter: parent.horizontalCenter
             y: -28 // Leaves 26px cleanly visible below the top edge
@@ -4191,19 +3446,19 @@ ApplicationWindow {
                 width: 54
                 height: 54
                 radius: 27
-                color: "#22c55e"
+                color: Theme.ok
                 anchors.centerIn: parent
                 z: -1
 
                 SequentialAnimation on scale {
-                    running: topEdgeUpdateIndicator.visible && (topToolBar.y < -12)
+                    running: topEdgeUpdateIndicator.visible && (topToolBar.barY < -topToolBar.topInset)
                     loops: Animation.Infinite
                     PropertyAnimation { from: 1.0; to: 2.0; duration: 1100; easing.type: Easing.OutQuad }
                     PropertyAnimation { from: 2.0; to: 1.0; duration: 1100; easing.type: Easing.InQuad }
                 }
 
                 SequentialAnimation on opacity {
-                    running: topEdgeUpdateIndicator.visible && (topToolBar.y < -12)
+                    running: topEdgeUpdateIndicator.visible && (topToolBar.barY < -topToolBar.topInset)
                     loops: Animation.Infinite
                     PropertyAnimation { from: 0.65; to: 0.0; duration: 1100; easing.type: Easing.OutQuad }
                     PropertyAnimation { from: 0.0; to: 0.65; duration: 1100; easing.type: Easing.InQuad }
@@ -4215,19 +3470,19 @@ ApplicationWindow {
                 width: 54
                 height: 54
                 radius: 27
-                color: "#4ade80"
+                color: Theme.okHover
                 anchors.centerIn: parent
                 z: -2
 
                 SequentialAnimation on scale {
-                    running: topEdgeUpdateIndicator.visible && (topToolBar.y < -12)
+                    running: topEdgeUpdateIndicator.visible && (topToolBar.barY < -topToolBar.topInset)
                     loops: Animation.Infinite
                     PropertyAnimation { from: 1.0; to: 1.45; duration: 850; easing.type: Easing.OutQuad }
                     PropertyAnimation { from: 1.45; to: 1.0; duration: 850; easing.type: Easing.InQuad }
                 }
 
                 SequentialAnimation on opacity {
-                    running: topEdgeUpdateIndicator.visible && (topToolBar.y < -12)
+                    running: topEdgeUpdateIndicator.visible && (topToolBar.barY < -topToolBar.topInset)
                     loops: Animation.Infinite
                     PropertyAnimation { from: 0.5; to: 0.1; duration: 850; easing.type: Easing.OutQuad }
                     PropertyAnimation { from: 0.1; to: 0.5; duration: 850; easing.type: Easing.InQuad }
@@ -4244,10 +3499,10 @@ ApplicationWindow {
                 sourceSize.width: 36
                 sourceSize.height: 36
                 fillMode: Image.PreserveAspectFit
-                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M12 4v12'/><polyline points='7 11 12 16 17 11'/><line x1='5' y1='20' x2='19' y2='20'/></svg>"
+                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconHover) + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M12 4v12'/><polyline points='7 11 12 16 17 11'/><line x1='5' y1='20' x2='19' y2='20'/></svg>"
 
                 SequentialAnimation on opacity {
-                    running: topEdgeUpdateIndicator.visible && (topToolBar.y < -12)
+                    running: topEdgeUpdateIndicator.visible && (topToolBar.barY < -topToolBar.topInset)
                     loops: Animation.Infinite
                     onRunningChanged: {
                         if (!running) {
@@ -4262,7 +3517,7 @@ ApplicationWindow {
             MouseArea {
                 id: updateEdgeMouseArea
                 anchors.fill: parent
-                enabled: topToolBar.y < -12
+                enabled: topToolBar.barY < -topToolBar.topInset
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
                 onClicked: {
@@ -4282,27 +3537,35 @@ ApplicationWindow {
     Item {
         anchors.fill: parent
 
+        // Canvas backdrop so pushing down a centered dock bar never reveals unstyled space
+        Rectangle {
+            anchors.fill: parent
+            color: (rootWindow.effectiveTopBarOverlapMode === "push") ? Theme.topBarBgColor : Theme.bgCanvas
+        }
+
         // Dark fallback canvas when no visible view is active in main window
         Rectangle {
             anchors.fill: parent
-            color: "#0f151b"
+            anchors.topMargin: rootWindow.effectiveTopBarOverlapMode === "push" ? topToolBar.visiblePushHeight : 0
+            color: Theme.bgEmptyCanvas
             visible: !Context.isAuxiliary && stackLayout.currentIndex === -1
         }
 
         // Placeholder when no view is selected in auxiliary window
         Rectangle {
             anchors.fill: parent
-            color: "#0f151b"
+            anchors.topMargin: rootWindow.effectiveTopBarOverlapMode === "push" ? topToolBar.visiblePushHeight : 0
+            color: Theme.bgEmptyCanvas
             visible: Context.isAuxiliary && stackLayout.currentIndex === -1
 
-            // Seledynowa ramka wewnątrz pustego pola (matching the archive viewport placeholder style)
+            // Accent frame inside empty placeholder
             Rectangle {
                 anchors.fill: parent
                 anchors.margins: 16
                 color: "transparent"
-                border.color: "#00f5d4"
+                border.color: Theme.accent
                 border.width: 1.5
-                radius: 8
+                radius: Theme.cardRadius
             }
 
             ColumnLayout {
@@ -4315,21 +3578,21 @@ ApplicationWindow {
                     Layout.alignment: Qt.AlignHCenter
                     sourceSize: Qt.size(64, 64)
                     fillMode: Image.PreserveAspectFit
-                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2' ry='2'></rect><line x1='8' y1='21' x2='16' y2='21'></line><line x1='12' y1='17' x2='12' y2='21'></line></svg>"
+                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.accent) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2' ry='2'></rect><line x1='8' y1='21' x2='16' y2='21'></line><line x1='12' y1='17' x2='12' y2='21'></line></svg>"
                 }
 
                 Text {
                     text: qsTr("LNG_00017")
-                    color: "#00f5d4"
+                    color: Theme.accent
                     font.bold: true
-                    font.pixelSize: 18
+                    font.pixelSize: Theme.fontSizeTitle
                     Layout.alignment: Qt.AlignHCenter
                 }
 
                 Text {
                     text: qsTr("LNG_00016")
-                    color: "#8898a6"
-                    font.pixelSize: 12
+                    color: Theme.textMuted
+                    font.pixelSize: Theme.fontSizeBase
                     Layout.alignment: Qt.AlignHCenter
                 }
             }
@@ -4342,6 +3605,7 @@ ApplicationWindow {
             property int currentIndex: -1
             readonly property int count: layoutRepeater.count
             anchors.fill: parent
+            anchors.topMargin: rootWindow.effectiveTopBarOverlapMode === "push" ? topToolBar.visiblePushHeight : 0
 
             onCurrentIndexChanged: {
                 if (rootWindow.isStartupComplete && !rootWindow.isMovingLayout) {
@@ -4382,13 +3646,14 @@ ApplicationWindow {
     }
 
     // Separate utility Window for options (OptionsPanel contents)
-    Window {
+    ThemedWindow {
         id: optionsWindow
         title: qsTr("LNG_00210")
         width: Math.round(rootWindow.width * 0.85)
         height: Math.round(rootWindow.height * 0.85)
         visible: false
-        color: "#0f151b"
+        color: Theme.bgWindow
+    font.pixelSize: Theme.fontSizeBase
 
         onVisibleChanged: {
             if (optionsPanelLoader.item) {
@@ -4604,6 +3869,20 @@ ApplicationWindow {
         return newIndex;
     }
 
+    function showRecorderView(ip) {
+        var idx = findNvrLayoutIndex(ip);
+        if (idx < 0) return false;
+        var m = layoutsCollectionModel.get(idx);
+        if (m && m.visible === false) {
+            m.visible = true;
+        }
+        stackLayout.currentIndex = idx;
+        if (typeof optionsWindow !== "undefined" && optionsWindow) {
+            optionsWindow.close();
+        }
+        return true;
+    }
+
     function restoreRecorderLayout(ip) {
         var needle = String(ip || "").trim();
         if (needle === "") return -1;
@@ -4690,6 +3969,9 @@ ApplicationWindow {
         Context.writeSetting("View", "disableViewportZoomAnimation", viewSettings.disableViewportZoomAnimation);
         Context.writeSetting("View", "viewportBadgeFontSize", viewSettings.viewportBadgeFontSize);
         Context.writeSetting("View", "showDecodingDetails", viewSettings.showDecodingDetails);
+        Context.writeSetting("View", "topBarOverlapMode", viewSettings.topBarOverlapMode);
+        Context.writeSetting("View", "theme", Theme.currentThemeId);
+        Context.writeSetting("View", "webUiTheme", Theme.webUiThemeId);
 
         Context.writeSetting("Viewport", "noUnmuteWhenFullScreen", viewportSettings.noUnmuteWhenFullScreen);
 
@@ -4792,6 +4074,11 @@ ApplicationWindow {
         visible: false
     }
 
+    DownloadDialog {
+        id: liveDownloadDialog
+        parent: Overlay.overlay
+    }
+
     // Premium semi-transparent draggable panel for system stats
     Rectangle {
         id: statsPanel
@@ -4799,12 +4086,12 @@ ApplicationWindow {
         height: 410
         x: 20
         y: 60
-        color: "#59121214" // 35% opacity dark background for better readability
-        border.color: "#00ff66"
+        color: Theme.rgba(Theme.osdActionBarBgBase, 0.35) // 35% opacity dark background for better readability
+        border.color: Theme.osdOk
         border.width: 1
         radius: 8
         z: 99999
-        visible: systemStatsSwitch.checked
+        visible: rootWindow.systemStatsVisible
 
         property int minWidth: 250
         property int minHeight: 280
@@ -4928,7 +4215,7 @@ ApplicationWindow {
                 
                 Text {
                     text: qsTr("LNG_00208")
-                    color: "#00ff66"
+                    color: Theme.osdOk
                     font.bold: true
                     font.pixelSize: 13
                     Layout.fillWidth: true
@@ -4942,7 +4229,7 @@ ApplicationWindow {
                     sourceSize.height: 24
                     fillMode: Image.PreserveAspectFit
                     source: {
-                        var colorStr = dragArea.pressed ? "%23ffffff" : (dragArea.containsMouse ? "%2300ffd8" : "%2300ff66");
+                        var colorStr = dragArea.pressed ? Theme.svg(Theme.osdText) : (dragArea.containsMouse ? Theme.svg(Theme.osdAccent) : Theme.svg(Theme.osdOk));
                         return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><circle cx='9' cy='5' r='1.5'></circle><circle cx='9' cy='12' r='1.5'></circle><circle cx='9' cy='19' r='1.5'></circle><circle cx='15' cy='5' r='1.5'></circle><circle cx='15' cy='12' r='1.5'></circle><circle cx='15' cy='19' r='1.5'></circle></svg>";
                     }
 
@@ -4978,14 +4265,14 @@ ApplicationWindow {
 
                 Text {
                     text: qsTr("LNG_00206") + SystemStats.ramUsage.toFixed(1) + " MB"
-                    color: "#00ff66"
+                    color: Theme.osdOk
                     font.pixelSize: 11
                     font.bold: true
                 }
 
                 Text {
                     text: qsTr("LNG_00205") + SystemStats.vramUsage.toFixed(1) + " MB"
-                    color: "#00ff66"
+                    color: Theme.osdOk
                     font.pixelSize: 11
                     font.bold: true
                 }
@@ -4995,7 +4282,7 @@ ApplicationWindow {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: qsTr("LNG_01068") + ": " + statsPanel.formatUptime(SystemStats.systemUptimeSeconds)
-                color: "#00ff66"
+                color: Theme.osdOk
                 font.pixelSize: 11
                 font.bold: true
             }
@@ -5006,7 +4293,7 @@ ApplicationWindow {
 
                 Text {
                     text: qsTr("LNG_00204")
-                    color: "#00ff66"
+                    color: Theme.osdOk
                     font.pixelSize: 11
                     font.bold: true
                 }
@@ -5017,12 +4304,12 @@ ApplicationWindow {
                     width: 7
                     height: 7
                     radius: 3.5
-                    color: "#ff9f1c"
+                    color: Theme.osdWarn
                 }
 
                 Text {
                     text: qsTr("LNG_00925") + ": " + SystemStats.totalCpuUsage.toFixed(1) + "%"
-                    color: "#ff9f1c"
+                    color: Theme.osdWarn
                     font.pixelSize: 10
                     font.bold: true
                 }
@@ -5031,13 +4318,13 @@ ApplicationWindow {
                     width: 7
                     height: 7
                     radius: 3.5
-                    color: "#00ff66"
+                    color: Theme.osdOk
                     Layout.leftMargin: 6
                 }
 
                 Text {
                     text: "KVision: " + SystemStats.cpuUsage.toFixed(1) + "%"
-                    color: "#00ff66"
+                    color: Theme.osdOk
                     font.pixelSize: 10
                     font.bold: true
                 }
@@ -5115,8 +4402,8 @@ ApplicationWindow {
                     }
 
                     // Global system CPU (orange) behind KVision CPU (green)
-                    drawCpuSeries(statsPanel.cpuTotalHistory, "#ff9f1c", "rgba(255, 159, 28, 0.22)", "rgba(255, 159, 28, 0.02)");
-                    drawCpuSeries(statsPanel.cpuHistory, "#00ff66", "rgba(0, 255, 102, 0.35)", "rgba(0, 255, 102, 0.03)");
+                    drawCpuSeries(statsPanel.cpuTotalHistory, Theme.osdWarn, "rgba(255, 159, 28, 0.22)", "rgba(255, 159, 28, 0.02)");
+                    drawCpuSeries(statsPanel.cpuHistory, Theme.osdOk, "rgba(0, 255, 102, 0.35)", "rgba(0, 255, 102, 0.03)");
                 }
             }
 
@@ -5126,7 +4413,7 @@ ApplicationWindow {
 
                 Text {
                     text: qsTr("LNG_00203")
-                    color: "#00ff66"
+                    color: Theme.osdOk
                     font.pixelSize: 11
                     font.bold: true
                 }
@@ -5137,12 +4424,12 @@ ApplicationWindow {
                     width: 7
                     height: 7
                     radius: 3.5
-                    color: "#ff9f1c"
+                    color: Theme.osdWarn
                 }
 
                 Text {
                     text: qsTr("LNG_00925") + ": " + SystemStats.totalGpuUsage.toFixed(1) + "%"
-                    color: "#ff9f1c"
+                    color: Theme.osdWarn
                     font.pixelSize: 10
                     font.bold: true
                 }
@@ -5151,13 +4438,13 @@ ApplicationWindow {
                     width: 7
                     height: 7
                     radius: 3.5
-                    color: "#00ff66"
+                    color: Theme.osdOk
                     Layout.leftMargin: 6
                 }
 
                 Text {
                     text: "KVision: " + SystemStats.gpuUsage.toFixed(1) + "%"
-                    color: "#00ff66"
+                    color: Theme.osdOk
                     font.pixelSize: 10
                     font.bold: true
                 }
@@ -5235,8 +4522,8 @@ ApplicationWindow {
                     }
 
                     // Global system GPU (orange) behind KVision GPU (green)
-                    drawGpuSeries(statsPanel.gpuTotalHistory, "#ff9f1c", "rgba(255, 159, 28, 0.22)", "rgba(255, 159, 28, 0.02)");
-                    drawGpuSeries(statsPanel.gpuHistory, "#00ff66", "rgba(0, 255, 102, 0.35)", "rgba(0, 255, 102, 0.03)");
+                    drawGpuSeries(statsPanel.gpuTotalHistory, Theme.osdWarn, "rgba(255, 159, 28, 0.22)", "rgba(255, 159, 28, 0.02)");
+                    drawGpuSeries(statsPanel.gpuHistory, Theme.osdOk, "rgba(0, 255, 102, 0.35)", "rgba(0, 255, 102, 0.03)");
                 }
             }
 
@@ -5246,7 +4533,7 @@ ApplicationWindow {
 
                 Text {
                     text: qsTr("LNG_00205")
-                    color: "#00ff66"
+                    color: Theme.osdOk
                     font.pixelSize: 11
                     font.bold: true
                 }
@@ -5257,13 +4544,13 @@ ApplicationWindow {
                     width: 7
                     height: 7
                     radius: 3.5
-                    color: "#ff9f1c"
+                    color: Theme.osdWarn
                 }
 
                 Text {
                     text: qsTr("LNG_00925") + ": " + statsPanel.formatVram(SystemStats.totalVramUsage) +
                           (SystemStats.vramCapacity > 0 ? " / " + statsPanel.formatVram(SystemStats.vramCapacity) : "")
-                    color: "#ff9f1c"
+                    color: Theme.osdWarn
                     font.pixelSize: 10
                     font.bold: true
                 }
@@ -5272,13 +4559,13 @@ ApplicationWindow {
                     width: 7
                     height: 7
                     radius: 3.5
-                    color: "#00ff66"
+                    color: Theme.osdOk
                     Layout.leftMargin: 6
                 }
 
                 Text {
                     text: "KVision: " + statsPanel.formatVram(SystemStats.vramUsage)
-                    color: "#00ff66"
+                    color: Theme.osdOk
                     font.pixelSize: 10
                     font.bold: true
                 }
@@ -5372,9 +4659,9 @@ ApplicationWindow {
                     }
 
                     // 1. Total GPU VRAM (orange) drawn first
-                    drawSeries(statsPanel.vramTotalHistory, "#ff9f1c", "rgba(255, 159, 28, 0.22)", "rgba(255, 159, 28, 0.02)");
+                    drawSeries(statsPanel.vramTotalHistory, Theme.osdWarn, "rgba(255, 159, 28, 0.22)", "rgba(255, 159, 28, 0.02)");
                     // 2. KVision VRAM (green) drawn on top
-                    drawSeries(statsPanel.vramAppHistory, "#00ff66", "rgba(0, 255, 102, 0.30)", "rgba(0, 255, 102, 0.03)");
+                    drawSeries(statsPanel.vramAppHistory, Theme.osdOk, "rgba(0, 255, 102, 0.30)", "rgba(0, 255, 102, 0.03)");
 
                     // Subtle top-right scale label
                     ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
@@ -5387,7 +4674,7 @@ ApplicationWindow {
 
             Text {
                 text: qsTr("LNG_00202") + (SystemStats.netUsage >= 1.0 ? SystemStats.netUsage.toFixed(1) + " Mbps" : (SystemStats.netUsage * 1000.0).toFixed(0) + " kbps")
-                color: "#00ff66"
+                color: Theme.osdOk
                 font.pixelSize: 11
                 font.bold: true
             }
@@ -5463,7 +4750,7 @@ ApplicationWindow {
 
                         // 2. Stroke graph line on top
                         ctx.beginPath();
-                        ctx.strokeStyle = "#00ff66";
+                        ctx.strokeStyle = Theme.svgHex(Theme.osdOk);
                         ctx.lineWidth = 1.8; // thicker line for visibility
                         ctx.moveTo(startX, height - (statsPanel.netHistory[0] / maxVal) * height);
                         for (var i = 1; i < statsPanel.netHistory.length; i++) {
@@ -5764,8 +5051,8 @@ ApplicationWindow {
         anchors.centerIn: parent
         width: loadingRow.implicitWidth + 40
         height: loadingRow.implicitHeight + 24
-        color: "#cc121214"
-        border.color: "#00f5d4"
+        color: Theme.bgPressed
+        border.color: Theme.accent
         border.width: 1.5
         radius: 8
         z: 999999
@@ -5777,7 +5064,7 @@ ApplicationWindow {
             spacing: 16
 
             Image {
-                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2.5' stroke-linecap='round'><path d='M12 2a10 10 0 1 0 10 10'></path></svg>"
+                source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconAccent) + "' stroke-width='2.5' stroke-linecap='round'><path d='M12 2a10 10 0 1 0 10 10'></path></svg>"
                 Layout.preferredWidth: 24
                 Layout.preferredHeight: 24
                 fillMode: Image.PreserveAspectFit
@@ -5793,7 +5080,7 @@ ApplicationWindow {
 
             Text {
                 text: qsTr("LNG_00201")
-                color: "white"
+                color: Theme.textPrimary
                 font.bold: true
                 font.pixelSize: 13
             }
@@ -5829,8 +5116,8 @@ ApplicationWindow {
         width: Math.min(parent.width * 0.72, 560)
         height: 210
         radius: 14
-        color: "#e60f151b"
-        border.color: "#00f5d4"
+        color: Theme.rgba(Theme.bgWindow, 0.90)
+        border.color: Theme.accent
         border.width: 3
 
         ColumnLayout {
@@ -5842,7 +5129,7 @@ ApplicationWindow {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
                 text: Context.isAuxiliary ? ("#" + Context.auxiliaryId) : "MAIN"
-                color: "#00f5d4"
+                color: Theme.accent
                 font.pixelSize: 64
                 font.bold: true
             }
@@ -5852,7 +5139,7 @@ ApplicationWindow {
                 text: Context.isAuxiliary
                     ? (qsTr("LNG_00940").arg(Context.auxiliaryId))
                     : qsTr("LNG_00942")
-                color: "#ffffff"
+                color: Theme.textPrimary
                 font.pixelSize: 18
                 font.bold: true
                 elide: Text.ElideRight
@@ -5862,7 +5149,7 @@ ApplicationWindow {
                 horizontalAlignment: Text.AlignHCenter
                 text: (rootWindow.screen ? rootWindow.screen.name : "")
                     + (rootWindow.screen ? ("  •  " + rootWindow.screen.width + "×" + rootWindow.screen.height) : "")
-                color: "#94a3b8"
+                color: Theme.textMuted
                 font.pixelSize: 13
                 elide: Text.ElideRight
             }
