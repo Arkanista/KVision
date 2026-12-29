@@ -2,6 +2,41 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.4.0] - 2026-12-29
+
+KVision VMS **3.4.0** brings a complete visual overhaul with **five built-in color themes** for both the desktop app and the built-in Web Remote Control panel, a flexible **top bar display mode** that can slide down without covering your cameras, a **redesigned Recorders page** with live thumbnails and smooth drag-and-drop reordering, plus stronger live stream reliability and broad everyday polish.
+
+### Five Color Themes & Synchronized Web Remote Control
+
+* **Choose the look that fits your control room**: Switch instantly — without restarting — between **KVision Dark** (the classic dark slate look), **KVision Grey** (neutral balanced mid-gray), **KVision Light** (bright, high-contrast daytime theme), **Cloud Dark**, and **Cloud Light** (clean, calm neutral layouts with subtle borders and flat view tabs).
+* **Dedicated Color Themes settings page**: All appearance options now live neatly under **Settings → User Interface → Color Themes**, complete with a live palette preview and wider dropdown menus where every option fits comfortably without clipping.
+* **Consistent Web Remote Control theming**: Your browser-based remote panel can automatically follow your desktop theme or use its own independent theme selection, keeping cards, buttons, checkboxes, grid previews, audit log rows, and charts legible and visually matched across dark and light modes.
+* **Dark, readable video overlays in every theme**: Camera titles, status labels, timestamps, quick playback controls, and PTZ overlays stay crisp and legible over live video even when using bright light themes.
+
+### Flexible Top Bar Modes (Overlay & Push) and Cloud Layout
+
+* **Never hide the top row of cameras**: Choose between **Overlay** (the bar floats over the top of the video grid), **Push** (the camera grid smoothly shrinks proportionally as the bar slides down so nothing is covered), or follow the selected theme's default. This behavior applies consistently across the main window, auxiliary multi-monitor windows, and the Archive playback window.
+* **Cloud full-width navigation bar**: Cloud Dark and Cloud Light feature a streamlined edge-to-edge top bar with left-aligned view tabs, clear labeled shortcuts, a compact overflow menu with an integrated 3×3 grid size selector and lock toggle, and a solid opaque background for maximum clarity.
+* **Direct Download shortcut everywhere**: A dedicated **Download** button is now immediately accessible from the main top bar in all themes, alongside a quick **Return to live view** shortcut inside Settings and clear **Layout Tools** access.
+
+### Redesigned Recorders Management with Thumbnails & Drag-and-Drop
+
+* **At-a-glance recorder cards**: Each configured recorder now shows its connection state, active camera count (clickable to open the full camera list), encryption indicator, thumbnail generation progress, and a two-row grid of live camera preview thumbnails.
+* **Consistent styling per theme**: In KVision themes, recorder cards are framed with matching borders, accent headings, colored status and camera chips, and an accented **View** button; in Cloud themes, they keep a clean, borderless flat layout separated by subtle dividers.
+* **Smooth drag-and-drop reordering across all themes**: Grab the 6-dot handle beside any recorder name to drag the entire card block into a new position. A crisp horizontal insertion bar clearly highlights the exact gap where the recorder will land, preventing cards from overlapping or jumping out of place.
+* **Responsive Add / Edit form**: On wide windows the Add/Edit recorder form sits conveniently on the right side; on narrower windows it automatically moves to the top so you never have to scroll to the bottom of the list to edit a recorder.
+
+### Stream Reliability, Playback & Everyday Polish
+
+* **More reliable SUB/MAIN stream switching**: Tightened live stream handling and recovery so cameras switch smoothly between main and sub streams and reconnect reliably instead of occasionally showing video on only one stream.
+* **Rock-solid enlarged camera positioning**: Fixed a subtle vertical shift that could leave an enlarged camera view offset by a few pixels after the top bar slid in and out in Push mode, and eliminated 1-pixel alignment seams along window edges when the bar is hidden.
+* **Archive playback & download polish**: Matched empty viewport backgrounds, borders, timeline colors, and top bar layout inside the Archive window across light and dark themes, improved download progress text contrast for every recorder color, and fixed an issue where starting a download from the top bar button could report login error 7.
+* **Sharper icons & cleaner dialogs**: Replaced pixelated icons in Cloud themes with crisp scalable vectors, added comfortable inner spacing in dropdown selections, refreshed contrast across the About tab, search highlights, and system stats panel, restored the native system cursor behavior, and resolved minor layout warnings.
+
+### Thanks
+
+* Special thanks to **cloudit24/KVision** for the inspiration behind the Cloud Dark and Cloud Light visual style, the full-width top bar layout, and the redesigned thumbnail-based Recorders page.
+
 ## [3.3.4] - 2026-12-28
 
 KVision VMS **3.3.4** introduces significantly smaller Windows packages via a trimmed cross-compiled FFmpeg 8.1.4 build, fixes Markdown rendering and missing icons in the in-app User Manual window, refreshes all 22 language manuals through v3.3.3, strengthens Linux D-Bus keep-awake recovery, and fixes the GitHub button icon in the *About* tab.

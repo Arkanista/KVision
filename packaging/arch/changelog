@@ -1,3 +1,10 @@
+3.4.0
+  * Added five built-in color themes (KVision Dark, KVision Grey, KVision Light, Cloud Dark, Cloud Light) with a dedicated Color Themes settings tab, live palette preview, and matching Web Remote Control theming
+  * Added flexible top bar display modes (Overlay vs Push shrinking the camera grid without covering video) across main, auxiliary, and archive windows, plus a Cloud full-width top bar, compact overflow menu, and a direct Download button on the main toolbar
+  * Redesigned the Recorders page with status and camera count badges, two-row camera thumbnail previews, theme-matched card/chip styling, a responsive Add/Edit form, and smooth global drag-and-drop card reordering with a gap-based drop indicator
+  * Improved SUB/MAIN live stream switching reliability and fixed enlarged viewport drift and 1-pixel top bar alignment seams in Push/auto-hide modes
+  * Polished Archive playback styling, download progress contrast, dropdown padding, vector icon sharpness, light-theme contrast across About/Search/WebUI, Settings Return-to-live-view shortcut, and download login handling (fixing error 7)
+
 3.3.4
   * Build Windows packages with a trimmed cross-compiled FFmpeg 8.1.4 (tools/build_ffmpeg_windows.sh), keeping all native decoders, AV1 (dav1d), GPU decoding, TLS, and MP4 export while reducing unpacked size from ~304 MB to ~136 MB and bundling FFmpeg/x264/dav1d licenses
   * Fix InstructionsWindow.qml rendering (callouts, tables, #### headings, clickable https links with pointer cursor, RTL/Arabic alignment, stripped raw HTML badge lines, missing quick_play/ptz/search/nvr_status icons, and numbered-section TOC fallback)
