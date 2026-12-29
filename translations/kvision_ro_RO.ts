@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>S-au remediat blocarea/blocarea interfeței de utilizare pentru desktop la schimbarea limbii, conflictul de repornire de la distanță cu o singură instanță, citirea statisticilor GPU integrată /proc/&lt;pid&gt;/fdinfo, denumirea implicită a aspectului NVR în panoul web și Instrumente de aspect și grilă, împachetarea versiunii din bara laterală de setări și persistența dimensiunii ferestrei pe tot ecranul/tranzițiile de maximizare.</translation>
-        </message><message><source>LNG_01117</source><translation>Înregistrări</translation></message><message><source>LNG_01118</source><translation>Găsi</translation></message></context>
+        </message><message><source>LNG_01117</source><translation>Înregistrări</translation></message><message><source>LNG_01118</source><translation>Găsi</translation></message><message><source>LNG_01119</source><translation>Cronologie</translation></message><message><source>LNG_01120</source><translation>Instantanee</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

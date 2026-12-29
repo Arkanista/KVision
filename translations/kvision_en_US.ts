@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Fixed desktop UI freezes/crashes on language change, remote restart single-instance conflict, integrated GPU /proc/&lt;pid&gt;/fdinfo stats reading, default NVR layout naming in the web panel and Layout &amp; Grid Tools, Settings sidebar version wrapping, and window size persistence across fullscreen/maximize transitions.</translation>
-        </message><message><source>LNG_01117</source><translation>Recordings</translation></message><message><source>LNG_01118</source><translation>Find</translation></message></context>
+        </message><message><source>LNG_01117</source><translation>Recordings</translation></message><message><source>LNG_01118</source><translation>Find</translation></message><message><source>LNG_01119</source><translation>Timeline</translation></message><message><source>LNG_01120</source><translation>Snapshots</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

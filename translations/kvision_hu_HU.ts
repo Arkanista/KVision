@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Javítva az asztali felhasználói felület lefagyása/összeomlása nyelvváltoztatáskor, távoli újraindítási egypéldányos ütközés, integrált GPU /proc/&lt;pid&gt;/fdinfo statisztikaolvasás, alapértelmezett NVR elrendezés elnevezése a webpanelen és az Elrendezés és rács eszközök, a Beállítások oldalsáv verziójának burkolása, valamint az ablakméret fennmaradása a teljes képernyőn/maximális átmeneteken.</translation>
-        </message><message><source>LNG_01117</source><translation>Felvételek</translation></message><message><source>LNG_01118</source><translation>Lelet</translation></message></context>
+        </message><message><source>LNG_01117</source><translation>Felvételek</translation></message><message><source>LNG_01118</source><translation>Lelet</translation></message><message><source>LNG_01119</source><translation>Idővonal</translation></message><message><source>LNG_01120</source><translation>Pillanatképek</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

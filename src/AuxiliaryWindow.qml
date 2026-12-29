@@ -633,7 +633,7 @@ ThemedWindow {
                                         text: gridBtn.text
                                         font.bold: true
                                         font.pixelSize: 10
-                                        color: gridBtn.enabled ? (gridBtn.isActive ? Theme.textOnPrimary : (gridBtn.hovered ? Theme.textPrimary : Theme.textMuted)) : Theme.textDisabled
+                                        color: gridBtn.enabled ? (gridBtn.isActive ? Theme.textOnPrimary : (gridBtn.hovered ? Theme.badgeViewTextHover : Theme.badgeViewText)) : Theme.textDisabled
                                         horizontalAlignment: Text.AlignHCenter
                                         verticalAlignment: Text.AlignVCenter
                                     }
@@ -662,7 +662,7 @@ ThemedWindow {
                 // Right-aligned Existing Views/Presets selector
                 Text {
                     text: qsTr("LNG_00008")
-                    color: Theme.textMuted
+                    color: Theme.badgeViewText
                     font.bold: true
                     font.pixelSize: 11
                     Layout.alignment: Qt.AlignVCenter

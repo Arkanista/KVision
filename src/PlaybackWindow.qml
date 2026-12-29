@@ -2910,8 +2910,8 @@ ThemedWindow {
                                 Layout.fillWidth: true
                                 Layout.fillHeight: true
                                 color: slotData ? Theme.bgCanvas : Theme.bgEmptyCanvas
-                                border.color: slotData ? playbackWindow.getSlotColor(index) : ((index === selectedPlayerIndex) ? Theme.accent : Theme.gridCellEmptyBorder)
-                                border.width: 1
+                                border.color: slotData ? playbackWindow.getSlotColor(index) : ((index === selectedPlayerIndex) ? Theme.accent : Theme.border)
+                                border.width: slotData ? 1 : ((index === selectedPlayerIndex) ? 1 : 0)
                                 z: fullScreen ? 100 : 1
                                 
                                 property bool isDestroying: false
@@ -3984,7 +3984,7 @@ ThemedWindow {
                                 Rectangle {
                                     id: emptyPlaceholder
                                     anchors.fill: parent
-                                    anchors.margins: 1
+                                    anchors.margins: isSelected ? 1 : 0
                                     visible: slotData === null
                                     color: isSelected ? Theme.bgSelected : Theme.bgEmptyCanvas
                                     
@@ -3992,7 +3992,7 @@ ThemedWindow {
                                         anchors.fill: parent
                                         anchors.margins: 8
                                         color: "transparent"
-                                        border.color: isSelected ? Theme.accent : Theme.gridCellEmptyBorder
+                                        border.color: isSelected ? Theme.accent : Theme.border
                                         border.width: 1
                                         radius: 6
                                     }
@@ -5190,9 +5190,12 @@ ThemedWindow {
     Rectangle {
         id: topToolBar
         readonly property bool isFullWidthBar: Theme.topBarStyle === "fullwidth"
+        readonly property bool showToolLabels: isFullWidthBar && Theme.topBarShowToolLabels && width >= Theme.topBarShowToolLabelsMinWidth
         readonly property real topInset: isFullWidthBar ? 0 : Theme.topBarTopHiddenInset
+        readonly property real dockDividerW: 1 + 12
+        readonly property real dockTotalWidth: Theme.topBarPaddingX * 2 + closeButton.width + Theme.topBarSpacing + archiveWinControlsRow.implicitWidth + Theme.topBarSpacing + archiveToolsRow.implicitWidth + dockDividerW + archiveFoldersRow.implicitWidth + dockDividerW + archiveGridRow.implicitWidth
         height: Theme.topBarHeight + topInset
-        width: isFullWidthBar ? parent.width : (topRowLayout.implicitWidth + Theme.topBarPaddingX * 2)
+        width: isFullWidthBar ? parent.width : dockTotalWidth
         anchors.horizontalCenter: parent.horizontalCenter
         color: (topToolBar.isFullWidthBar && typeof rootWindow !== "undefined" && rootWindow && rootWindow.effectiveTopBarOverlapMode === "push")
             ? Theme.topBarBgColor
@@ -5237,45 +5240,57 @@ ThemedWindow {
                 }
             }
 
-            RowLayout {
-                id: topRowLayout
-                anchors.bottom: parent.bottom
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.leftMargin: 12
-                anchors.rightMargin: 12
-                height: Theme.topBarHeight
-                spacing: 6
+            readonly property real dockStartX: Theme.topBarPaddingX
+            readonly property real dockWinX: dockStartX + closeButton.width + Theme.topBarSpacing
+            readonly property real dockToolsX: dockWinX + archiveWinControlsRow.implicitWidth + Theme.topBarSpacing
+            readonly property real dockFoldersX: dockToolsX + archiveToolsRow.implicitWidth + 13
+            readonly property real dockGridX: dockFoldersX + archiveFoldersRow.implicitWidth + 13
+            readonly property real fullWinRightX: parent.width - Theme.topBarPaddingX - closeButton.width - Theme.topBarSpacing - archiveWinControlsRow.implicitWidth
+            readonly property real fullFoldersRightX: fullWinRightX - Theme.topBarSpacing - 1 - Theme.topBarSpacing - archiveFoldersRow.implicitWidth
 
-                Button {
-                    id: closeButton
-                    Layout.preferredWidth: Theme.topBarButtonSize
-                    Layout.preferredHeight: Theme.topBarButtonSize
-                    Layout.alignment: Qt.AlignVCenter
+            // Close button: far-left solid red pill in KVision dock; far-right quiet button (red on hover) in Cloud fullwidth
+            Button {
+                id: closeButton
+                x: topToolBar.isFullWidthBar ? (parent.width - Theme.topBarPaddingX - width) : Theme.topBarPaddingX
+                anchors.verticalCenter: parent.verticalCenter
+                width: Theme.topBarButtonSize
+                height: Theme.topBarButtonSize
 
-                    contentItem: Text {
-                        text: "✕"
-                        font.bold: true
-                        font.pixelSize: 14
-                        color: Theme.textOnDanger
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                    }
-
-                    background: Rectangle {
-                        color: closeButton.pressed ? Theme.dangerPressed : (closeButton.hovered ? Theme.dangerHover : Theme.dangerBase)
-                        radius: Theme.topBarButtonRadius
-                    }
-
-                    onClicked: {
-                        playbackWindow.close();
-                    }
-
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: closeButton.hovered
-                    ToolTip.text: qsTr("LNG_00121")
+                contentItem: Text {
+                    text: "✕"
+                    font.bold: !topToolBar.isFullWidthBar
+                    font.pixelSize: Theme.fontSizeBase + 2
+                    color: topToolBar.isFullWidthBar
+                        ? (closeButton.hovered || closeButton.pressed ? Theme.danger : Theme.textPrimary)
+                        : Theme.textOnDanger
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
                 }
+
+                background: Rectangle {
+                    color: topToolBar.isFullWidthBar
+                        ? (closeButton.pressed ? Theme.topBarButtonBgPressed : (closeButton.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg))
+                        : (closeButton.pressed ? Theme.dangerPressed : (closeButton.hovered ? Theme.dangerHover : Theme.dangerBase))
+                    radius: Theme.topBarButtonRadius
+                }
+
+                onClicked: {
+                    playbackWindow.close();
+                }
+
+                ToolTip.delay: Compact.toolTipDelay
+                ToolTip.timeout: Compact.toolTipTimeout
+                ToolTip.visible: closeButton.hovered
+                ToolTip.text: qsTr("LNG_00121")
+            }
+
+            // Window controls: always [Pin] [Fullscreen] left-to-right
+            RowLayout {
+                id: archiveWinControlsRow
+                x: topToolBar.isFullWidthBar ? (closeButton.x - Theme.topBarSpacing - width) : (closeButton.x + closeButton.width + Theme.topBarSpacing)
+                anchors.verticalCenter: parent.verticalCenter
+                height: Theme.topBarHeight
+                spacing: Theme.topBarSpacing
 
                 Button {
                     id: pinButton
@@ -5298,8 +5313,8 @@ ThemedWindow {
 
                         source: {
                             var colorStr = pinButton.isPinned
-                                ? (pinButton.hovered ? Theme.svg(Theme.primaryHover) : Theme.svg(Theme.iconPrimary))
-                                : (pinButton.hovered ? Theme.svg(Theme.iconHover) : Theme.svg(Theme.iconMuted));
+                                ? (topToolBar.isFullWidthBar ? Theme.svg(Theme.iconPinActive) : (pinButton.hovered ? Theme.svg(Theme.primaryHover) : Theme.svg(Theme.iconPrimary)))
+                                : (pinButton.hovered ? Theme.svg(Theme.iconPinHover) : Theme.svg(Theme.iconPin));
                             if (pinButton.isPinned) {
                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + colorStr + "' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' x2='12' y1='17' y2='22'></line><path d='M5 17h14v-1.76a2 2 0 0 0-.44-1.24l-2.78-3.56A2 2 0 0 1 15 9.2V5a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4.2a2 2 0 0 1-.78 1.24L5.44 14a2 2 0 0 0-.44 1.24Z'></path></svg>";
                             } else {
@@ -5309,11 +5324,15 @@ ThemedWindow {
                     }
 
                     background: Rectangle {
-                        color: pinButton.pressed ? Theme.topBarButtonBgPressed : (pinButton.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)
+                        color: (topToolBar.isFullWidthBar && pinButton.isPinned)
+                            ? Theme.bgSelected
+                            : (pinButton.pressed ? Theme.topBarButtonBgPressed : (pinButton.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg))
                         radius: Theme.topBarButtonRadius
-                        border.color: pinButton.isPinned
-                            ? (pinButton.hovered ? Theme.primaryHover : Theme.primary)
-                            : (pinButton.hovered ? Theme.borderHover : Theme.topBarButtonBorder)
+                        border.color: (topToolBar.isFullWidthBar && pinButton.isPinned)
+                            ? Theme.accent
+                            : (pinButton.isPinned
+                                ? (pinButton.hovered ? Theme.primaryHover : Theme.primary)
+                                : (pinButton.hovered ? Theme.borderHover : Theme.topBarButtonBorder))
                         border.width: pinButton.isPinned ? 1 : Theme.topBarButtonBorderWidth
                     }
 
@@ -5341,7 +5360,9 @@ ThemedWindow {
                         width: 16
                         height: 16
                         source: {
-                            var colorStr = fullScreenBtn.hovered ? Theme.svg(Theme.iconAccent) : (fullScreenBtn.isActive ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconFullscreen));
+                            var colorStr = topToolBar.isFullWidthBar
+                                ? Theme.svg(fullScreenBtn.isActive ? Theme.iconFullscreenActive : (fullScreenBtn.hovered ? Theme.iconFullscreenHover : Theme.iconFullscreen))
+                                : (fullScreenBtn.hovered ? Theme.svg(Theme.iconAccent) : (fullScreenBtn.isActive ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconFullscreen)));
                             if (fullScreenBtn.isActive) {
                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='m14 10 7-7m-7 7h6m-6 0V4M10 14 3 21m7-7H4m6 0v6M14 14l7 7m-7-7v6m0-6h6M10 10 3 3m7 7V4m0 6H4'></path></svg>";
                             } else {
@@ -5353,8 +5374,8 @@ ThemedWindow {
                     background: Rectangle {
                         color: fullScreenBtn.pressed ? Theme.topBarButtonBgPressed : (fullScreenBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)
                         radius: Theme.topBarButtonRadius
-                        border.color: fullScreenBtn.hovered ? Theme.accent : Theme.topBarButtonBorder
-                        border.width: fullScreenBtn.hovered ? 1 : Theme.topBarButtonBorderWidth
+                        border.color: fullScreenBtn.hovered ? (topToolBar.isFullWidthBar ? Theme.borderHover : Theme.accent) : Theme.topBarButtonBorder
+                        border.width: (!topToolBar.isFullWidthBar && fullScreenBtn.hovered) ? 1 : Theme.topBarButtonBorderWidth
                     }
 
                     onClicked: {
@@ -5366,131 +5387,66 @@ ThemedWindow {
                     ToolTip.visible: fullScreenBtn.hovered
                     ToolTip.text: fullScreenBtn.isActive ? qsTr("LNG_00118") : qsTr("LNG_00117")
                 }
+            }
 
-                Button {
-                    id: sidebarToggleBtn
-                    Layout.preferredWidth: Theme.topBarButtonSize
-                    Layout.preferredHeight: Theme.topBarButtonSize
-                    Layout.alignment: Qt.AlignVCenter
-                    hoverEnabled: true
+            Rectangle {
+                id: archiveCloudWinDivider
+                visible: topToolBar.isFullWidthBar
+                x: archiveWinControlsRow.x - Theme.topBarSpacing - 1
+                anchors.verticalCenter: parent.verticalCenter
+                width: 1
+                height: Theme.topBarDividerHeight
+                color: Theme.topBarDividerColor
+            }
 
-                    contentItem: Image {
-                        anchors.centerIn: parent
-                        width: 16
-                        height: 16
-                        sourceSize.width: 16
-                        sourceSize.height: 16
-                        fillMode: Image.PreserveAspectFit
-                        source: {
-                            var colorStr = playbackWindow.sidebarVisible
-                                ? (sidebarToggleBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconSidebarActive))
-                                : (sidebarToggleBtn.hovered ? Theme.svg(Theme.iconSidebarHover) : Theme.svg(Theme.iconSidebar));
-                            if (playbackWindow.sidebarVisible) {
-                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2' ry='2'></rect><line x1='9' y1='3' x2='9' y2='21'></line><path d='M3 3h6v18H3z' fill='" + colorStr + "' fill-opacity='0.2'></path></svg>";
-                            } else {
-                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2' ry='2' stroke-dasharray='4,3'></rect></svg>";
-                            }
-                        }
-                    }
-
-                    background: Rectangle {
-                        color: sidebarToggleBtn.pressed ? Theme.topBarButtonBgPressed : (sidebarToggleBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)
-                        radius: Theme.topBarButtonRadius
-                        border.color: playbackWindow.sidebarVisible
-                            ? (sidebarToggleBtn.hovered ? Theme.accentHover : Theme.accent)
-                            : (sidebarToggleBtn.hovered ? Theme.borderHover : Theme.topBarButtonBorder)
-                        border.width: (playbackWindow.sidebarVisible || sidebarToggleBtn.hovered) ? 1 : Theme.topBarButtonBorderWidth
-                    }
-
-                    onClicked: {
-                        playbackWindow.sidebarVisible = !playbackWindow.sidebarVisible;
-                    }
-
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: sidebarToggleBtn.hovered
-                    ToolTip.text: playbackWindow.sidebarVisible ? qsTr("LNG_00116") : qsTr("LNG_00115")
-                }
-
-                Button {
-                    id: timelineToggleBtn
-                    Layout.preferredWidth: Theme.topBarButtonSize
-                    Layout.preferredHeight: Theme.topBarButtonSize
-                    Layout.alignment: Qt.AlignVCenter
-                    hoverEnabled: true
-
-                    contentItem: Image {
-                        anchors.centerIn: parent
-                        width: 16
-                        height: 16
-                        sourceSize.width: 16
-                        sourceSize.height: 16
-                        fillMode: Image.PreserveAspectFit
-                        source: {
-                            var colorStr = !playbackWindow.hideTimelineOption
-                                ? (timelineToggleBtn.hovered ? Theme.svg(Theme.okHover) : Theme.svg(Theme.ok))
-                                : (timelineToggleBtn.hovered ? Theme.svg(Theme.iconHover) : Theme.svg(Theme.iconMuted));
-                            if (!playbackWindow.hideTimelineOption) {
-                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg>";
-                            } else {
-                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline><line x1='4' y1='4' x2='20' y2='20'></line></svg>";
-                            }
-                        }
-                    }
-
-                    background: Rectangle {
-                        color: timelineToggleBtn.pressed ? Theme.topBarButtonBgPressed : (timelineToggleBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)
-                        radius: Theme.topBarButtonRadius
-                        border.color: !playbackWindow.hideTimelineOption
-                            ? (timelineToggleBtn.hovered ? Theme.okHover : Theme.okBorder)
-                            : (timelineToggleBtn.hovered ? Theme.borderHover : Theme.topBarButtonBorder)
-                        border.width: (!playbackWindow.hideTimelineOption || timelineToggleBtn.hovered) ? 1 : Theme.topBarButtonBorderWidth
-                    }
-
-                    onClicked: {
-                        playbackWindow.hideTimelineOption = !playbackWindow.hideTimelineOption;
-                    }
-
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: timelineToggleBtn.hovered
-                    ToolTip.text: playbackWindow.hideTimelineOption ? qsTr("LNG_00114") : qsTr("LNG_00113")
-                }
-
-                Rectangle {
-                    width: 1
-                    height: 20
-                    color: Theme.border
-                    Layout.alignment: Qt.AlignVCenter
-                    Layout.leftMargin: 6
-                    Layout.rightMargin: 6
-                }
+            // Folders row: Recordings & Snapshots
+            RowLayout {
+                id: archiveFoldersRow
+                x: topToolBar.isFullWidthBar ? parent.fullFoldersRightX : parent.dockFoldersX
+                anchors.verticalCenter: parent.verticalCenter
+                height: Theme.topBarHeight
+                spacing: Theme.topBarSpacing
 
                 Button {
                     id: openRecordingsFolderBtn
-                    Layout.preferredWidth: Theme.topBarButtonSize
+                    leftPadding: topToolBar.showToolLabels ? 10 : 0
+                    rightPadding: topToolBar.showToolLabels ? 10 : 0
+                    Layout.preferredWidth: topToolBar.showToolLabels ? implicitWidth : Theme.topBarButtonSize
                     Layout.preferredHeight: Theme.topBarButtonSize
                     Layout.alignment: Qt.AlignVCenter
                     hoverEnabled: true
 
-                    contentItem: Image {
+                    contentItem: Row {
                         anchors.centerIn: parent
-                        width: 18
-                        height: 18
-                        sourceSize.width: 18
-                        sourceSize.height: 18
-                        fillMode: Image.PreserveAspectFit
-                        source: {
-                            var colorStr = openRecordingsFolderBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted);
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 7l-7 5 7 5V7z'></path><rect x='1' y='5' width='15' height='14' rx='2' ry='2'></rect></svg>";
+                        spacing: 6
+                        Image {
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: 18
+                            height: 18
+                            sourceSize.width: 18
+                            sourceSize.height: 18
+                            fillMode: Image.PreserveAspectFit
+                            source: {
+                                var colorStr = topToolBar.isFullWidthBar
+                                    ? Theme.svg(openRecordingsFolderBtn.hovered ? Theme.iconHover : Theme.iconDefault)
+                                    : (openRecordingsFolderBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted));
+                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 7l-7 5 7 5V7z'></path><rect x='1' y='5' width='15' height='14' rx='2' ry='2'></rect></svg>";
+                            }
+                        }
+                        Text {
+                            visible: topToolBar.showToolLabels
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: qsTr("LNG_01117")
+                            font.pixelSize: Theme.fontSizeMd
+                            color: Theme.textPrimary
                         }
                     }
 
                     background: Rectangle {
                         color: openRecordingsFolderBtn.pressed ? Theme.topBarButtonBgPressed : (openRecordingsFolderBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)
                         radius: Theme.topBarButtonRadius
-                        border.color: openRecordingsFolderBtn.hovered ? Theme.accent : Theme.topBarButtonBorder
-                        border.width: openRecordingsFolderBtn.hovered ? 1 : Theme.topBarButtonBorderWidth
+                        border.color: openRecordingsFolderBtn.hovered ? (topToolBar.isFullWidthBar ? Theme.borderHover : Theme.accent) : Theme.topBarButtonBorder
+                        border.width: (!topToolBar.isFullWidthBar && openRecordingsFolderBtn.hovered) ? 1 : Theme.topBarButtonBorderWidth
                     }
 
                     onClicked: {
@@ -5508,29 +5464,44 @@ ThemedWindow {
 
                 Button {
                     id: openSnapshotsFolderBtn
-                    Layout.preferredWidth: Theme.topBarButtonSize
+                    leftPadding: topToolBar.showToolLabels ? 10 : 0
+                    rightPadding: topToolBar.showToolLabels ? 10 : 0
+                    Layout.preferredWidth: topToolBar.showToolLabels ? implicitWidth : Theme.topBarButtonSize
                     Layout.preferredHeight: Theme.topBarButtonSize
                     Layout.alignment: Qt.AlignVCenter
                     hoverEnabled: true
 
-                    contentItem: Image {
+                    contentItem: Row {
                         anchors.centerIn: parent
-                        width: 18
-                        height: 18
-                        sourceSize.width: 18
-                        sourceSize.height: 18
-                        fillMode: Image.PreserveAspectFit
-                        source: {
-                            var colorStr = openSnapshotsFolderBtn.hovered ? Theme.svg(Theme.iconPrimary) : Theme.svg(Theme.iconMuted);
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'></path><circle cx='12' cy='13' r='4'></circle></svg>";
+                        spacing: 6
+                        Image {
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: 18
+                            height: 18
+                            sourceSize.width: 18
+                            sourceSize.height: 18
+                            fillMode: Image.PreserveAspectFit
+                            source: {
+                                var colorStr = topToolBar.isFullWidthBar
+                                    ? Theme.svg(openSnapshotsFolderBtn.hovered ? Theme.iconHover : Theme.iconDefault)
+                                    : (openSnapshotsFolderBtn.hovered ? Theme.svg(Theme.iconPrimary) : Theme.svg(Theme.iconMuted));
+                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'></path><circle cx='12' cy='13' r='4'></circle></svg>";
+                            }
+                        }
+                        Text {
+                            visible: topToolBar.showToolLabels
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: qsTr("LNG_01120")
+                            font.pixelSize: Theme.fontSizeMd
+                            color: Theme.textPrimary
                         }
                     }
 
                     background: Rectangle {
                         color: openSnapshotsFolderBtn.pressed ? Theme.topBarButtonBgPressed : (openSnapshotsFolderBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)
                         radius: Theme.topBarButtonRadius
-                        border.color: openSnapshotsFolderBtn.hovered ? Theme.primary : Theme.topBarButtonBorder
-                        border.width: openSnapshotsFolderBtn.hovered ? 1 : Theme.topBarButtonBorderWidth
+                        border.color: openSnapshotsFolderBtn.hovered ? (topToolBar.isFullWidthBar ? Theme.borderHover : Theme.primary) : Theme.topBarButtonBorder
+                        border.width: (!topToolBar.isFullWidthBar && openSnapshotsFolderBtn.hovered) ? 1 : Theme.topBarButtonBorderWidth
                     }
 
                     onClicked: {
@@ -5545,23 +5516,179 @@ ThemedWindow {
                     ToolTip.visible: openSnapshotsFolderBtn.hovered
                     ToolTip.text: qsTr("LNG_00111")
                 }
+            }
 
-                Rectangle {
-                    width: 1
-                    height: 20
-                    color: Theme.border
+            Rectangle {
+                id: archiveToolsDivider
+                x: topToolBar.isFullWidthBar
+                    ? (parent.fullFoldersRightX - Theme.topBarSpacing - 1)
+                    : (parent.dockFoldersX - 7)
+                anchors.verticalCenter: parent.verticalCenter
+                width: 1
+                height: Theme.topBarDividerHeight
+                color: Theme.topBarDividerColor
+            }
+
+            // Toggle tools row: Sidebar & Timeline
+            RowLayout {
+                id: archiveToolsRow
+                x: topToolBar.isFullWidthBar
+                    ? (parent.fullFoldersRightX - Theme.topBarSpacing - 1 - Theme.topBarSpacing - width)
+                    : parent.dockToolsX
+                anchors.verticalCenter: parent.verticalCenter
+                height: Theme.topBarHeight
+                spacing: Theme.topBarSpacing
+
+                Button {
+                    id: sidebarToggleBtn
+                    leftPadding: topToolBar.showToolLabels ? 10 : 0
+                    rightPadding: topToolBar.showToolLabels ? 10 : 0
+                    Layout.preferredWidth: topToolBar.showToolLabels ? implicitWidth : Theme.topBarButtonSize
+                    Layout.preferredHeight: Theme.topBarButtonSize
                     Layout.alignment: Qt.AlignVCenter
-                    Layout.leftMargin: 6
-                    Layout.rightMargin: 6
+                    hoverEnabled: true
+
+                    contentItem: Row {
+                        anchors.centerIn: parent
+                        spacing: 6
+                        Image {
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: 16
+                            height: 16
+                            sourceSize.width: 16
+                            sourceSize.height: 16
+                            fillMode: Image.PreserveAspectFit
+                            source: {
+                                var colorStr = topToolBar.isFullWidthBar
+                                    ? Theme.svg(playbackWindow.sidebarVisible ? Theme.iconSidebarActive : (sidebarToggleBtn.hovered ? Theme.iconHover : Theme.iconDefault))
+                                    : (playbackWindow.sidebarVisible
+                                        ? (sidebarToggleBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconSidebarActive))
+                                        : (sidebarToggleBtn.hovered ? Theme.svg(Theme.iconSidebarHover) : Theme.svg(Theme.iconSidebar)));
+                                if (playbackWindow.sidebarVisible) {
+                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2' ry='2'></rect><line x1='9' y1='3' x2='9' y2='21'></line><path d='M3 3h6v18H3z' fill='" + colorStr + "' fill-opacity='0.2'></path></svg>";
+                                } else {
+                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2' ry='2' stroke-dasharray='4,3'></rect></svg>";
+                                }
+                            }
+                        }
+                        Text {
+                            visible: topToolBar.showToolLabels
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: qsTr("LNG_00164")
+                            font.pixelSize: Theme.fontSizeMd
+                            color: Theme.textPrimary
+                        }
+                    }
+
+                    background: Rectangle {
+                        color: (topToolBar.isFullWidthBar && playbackWindow.sidebarVisible)
+                            ? Theme.bgSelected
+                            : (sidebarToggleBtn.pressed ? Theme.topBarButtonBgPressed : (sidebarToggleBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg))
+                        radius: Theme.topBarButtonRadius
+                        border.color: playbackWindow.sidebarVisible
+                            ? (sidebarToggleBtn.hovered ? Theme.accentHover : Theme.accent)
+                            : (sidebarToggleBtn.hovered ? Theme.borderHover : Theme.topBarButtonBorder)
+                        border.width: (playbackWindow.sidebarVisible || (!topToolBar.isFullWidthBar && sidebarToggleBtn.hovered)) ? 1 : Theme.topBarButtonBorderWidth
+                    }
+
+                    onClicked: {
+                        playbackWindow.sidebarVisible = !playbackWindow.sidebarVisible;
+                    }
+
+                    ToolTip.delay: Compact.toolTipDelay
+                    ToolTip.timeout: Compact.toolTipTimeout
+                    ToolTip.visible: sidebarToggleBtn.hovered
+                    ToolTip.text: playbackWindow.sidebarVisible ? qsTr("LNG_00116") : qsTr("LNG_00115")
                 }
+
+                Button {
+                    id: timelineToggleBtn
+                    leftPadding: topToolBar.showToolLabels ? 10 : 0
+                    rightPadding: topToolBar.showToolLabels ? 10 : 0
+                    Layout.preferredWidth: topToolBar.showToolLabels ? implicitWidth : Theme.topBarButtonSize
+                    Layout.preferredHeight: Theme.topBarButtonSize
+                    Layout.alignment: Qt.AlignVCenter
+                    hoverEnabled: true
+
+                    contentItem: Row {
+                        anchors.centerIn: parent
+                        spacing: 6
+                        Image {
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: 16
+                            height: 16
+                            sourceSize.width: 16
+                            sourceSize.height: 16
+                            fillMode: Image.PreserveAspectFit
+                            source: {
+                                var colorStr = topToolBar.isFullWidthBar
+                                    ? Theme.svg(!playbackWindow.hideTimelineOption ? Theme.iconActive : (timelineToggleBtn.hovered ? Theme.iconHover : Theme.iconDefault))
+                                    : (!playbackWindow.hideTimelineOption
+                                        ? (timelineToggleBtn.hovered ? Theme.svg(Theme.okHover) : Theme.svg(Theme.ok))
+                                        : (timelineToggleBtn.hovered ? Theme.svg(Theme.iconHover) : Theme.svg(Theme.iconMuted)));
+                                if (!playbackWindow.hideTimelineOption) {
+                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg>";
+                                } else {
+                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline><line x1='4' y1='4' x2='20' y2='20'></line></svg>";
+                                }
+                            }
+                        }
+                        Text {
+                            visible: topToolBar.showToolLabels
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: qsTr("LNG_01119")
+                            font.pixelSize: Theme.fontSizeMd
+                            color: Theme.textPrimary
+                        }
+                    }
+
+                    background: Rectangle {
+                        color: (topToolBar.isFullWidthBar && !playbackWindow.hideTimelineOption)
+                            ? Theme.bgSelected
+                            : (timelineToggleBtn.pressed ? Theme.topBarButtonBgPressed : (timelineToggleBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg))
+                        radius: Theme.topBarButtonRadius
+                        border.color: !playbackWindow.hideTimelineOption
+                            ? (topToolBar.isFullWidthBar ? Theme.accent : (timelineToggleBtn.hovered ? Theme.okHover : Theme.okBorder))
+                            : (timelineToggleBtn.hovered ? Theme.borderHover : Theme.topBarButtonBorder)
+                        border.width: (!playbackWindow.hideTimelineOption || (!topToolBar.isFullWidthBar && timelineToggleBtn.hovered)) ? 1 : Theme.topBarButtonBorderWidth
+                    }
+
+                    onClicked: {
+                        playbackWindow.hideTimelineOption = !playbackWindow.hideTimelineOption;
+                    }
+
+                    ToolTip.delay: Compact.toolTipDelay
+                    ToolTip.timeout: Compact.toolTipTimeout
+                    ToolTip.visible: timelineToggleBtn.hovered
+                    ToolTip.text: playbackWindow.hideTimelineOption ? qsTr("LNG_00114") : qsTr("LNG_00113")
+                }
+            }
+
+            Rectangle {
+                id: archiveGridDivider
+                visible: !topToolBar.isFullWidthBar
+                x: parent.dockGridX - 7
+                anchors.verticalCenter: parent.verticalCenter
+                width: 1
+                height: Theme.topBarDividerHeight
+                color: Theme.topBarDividerColor
+            }
+
+            // Grid layout selector: flush flat tabs on left in Cloud fullwidth; rounded pills on right in KVision dock
+            RowLayout {
+                id: archiveGridRow
+                x: topToolBar.isFullWidthBar ? Theme.topBarPaddingX : parent.dockGridX
+                anchors.verticalCenter: parent.verticalCenter
+                height: Theme.topBarHeight
+                spacing: topToolBar.isFullWidthBar ? 0 : Theme.topBarSpacing
 
                 Repeater {
                     model: ["1x1", "1x2", "2x1", "2x2"]
                     delegate: Button {
                         id: gridBtn
                         text: modelData
-                        Layout.preferredWidth: Math.max(34, Theme.topBarButtonSize + 4)
-                        Layout.preferredHeight: Theme.topBarButtonSize
+                        Layout.preferredWidth: topToolBar.isFullWidthBar ? 54 : Math.max(34, Theme.topBarButtonSize + 4)
+                        Layout.preferredHeight: topToolBar.isFullWidthBar ? Theme.topBarHeight : Theme.topBarButtonSize
                         Layout.alignment: Qt.AlignVCenter
                         hoverEnabled: true
 
@@ -5575,18 +5702,28 @@ ThemedWindow {
 
                         contentItem: Text {
                             text: gridBtn.text
-                            font.bold: true
-                            font.pixelSize: 10
-                            color: gridBtn.isActive ? Theme.textOnAccent : (gridBtn.hovered ? Theme.textPrimary : Theme.textMuted)
+                            font.bold: !topToolBar.isFullWidthBar
+                            font.pixelSize: topToolBar.isFullWidthBar ? Theme.badgeViewFontSize : 10
+                            color: gridBtn.isActive ? Theme.badgeViewTextActive : (gridBtn.hovered ? Theme.badgeViewTextHover : Theme.badgeViewText)
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
                         }
 
                         background: Rectangle {
-                            color: gridBtn.isActive ? Theme.accent : (gridBtn.pressed ? Theme.topBarButtonBgPressed : (gridBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg))
-                            radius: Theme.topBarButtonRadius
-                            border.color: gridBtn.isActive ? Theme.accent : (gridBtn.hovered ? Theme.borderHover : Theme.topBarButtonBorder)
-                            border.width: (gridBtn.isActive || gridBtn.hovered) ? 1 : Theme.topBarButtonBorderWidth
+                            color: gridBtn.isActive
+                                ? Theme.badgeViewBgActive
+                                : (gridBtn.pressed ? Theme.topBarButtonBgPressed : (gridBtn.hovered ? Theme.topBarButtonBgHover : (topToolBar.isFullWidthBar ? "transparent" : Theme.topBarButtonBg)))
+                            radius: topToolBar.isFullWidthBar ? 0 : Theme.topBarButtonRadius
+                            border.color: topToolBar.isFullWidthBar ? "transparent" : (gridBtn.isActive ? Theme.badgeViewBorderActive : (gridBtn.hovered ? Theme.borderHover : Theme.topBarButtonBorder))
+                            border.width: topToolBar.isFullWidthBar ? 0 : ((gridBtn.isActive || gridBtn.hovered) ? 1 : Theme.topBarButtonBorderWidth)
+
+                            Rectangle {
+                                visible: topToolBar.isFullWidthBar && gridBtn.isActive
+                                anchors.bottom: parent.bottom
+                                width: parent.width
+                                height: Theme.badgeViewUnderlineHeight
+                                color: Theme.badgeViewBorderActive
+                            }
                         }
 
                         onClicked: {

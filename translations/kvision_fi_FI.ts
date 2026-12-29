@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Korjattu työpöydän käyttöliittymä jumiutuu/kaatuu kielen vaihdon yhteydessä, etäkäynnistyksen yksittäistapausristiriita, integroitu GPU /proc/&lt;pid&gt;/fdinfo tilastojen lukeminen, oletusarvoinen NVR-asettelun nimeäminen verkkopaneelissa ja Layout &amp; Grid Tools -työkaluissa, Asetukset-sivupalkin version kääre ja ikkunan koon pysyvyys koko näytössä / maksimoi siirtymät.</translation>
-        </message><message><source>LNG_01117</source><translation>Tallenteet</translation></message><message><source>LNG_01118</source><translation>Löytää</translation></message></context>
+        </message><message><source>LNG_01117</source><translation>Tallenteet</translation></message><message><source>LNG_01118</source><translation>Löytää</translation></message><message><source>LNG_01119</source><translation>Aikajana</translation></message><message><source>LNG_01120</source><translation>Tilannekuvat</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

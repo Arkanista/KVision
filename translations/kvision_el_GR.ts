@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Διορθώθηκε το πάγωμα/κόψιμο της διεπαφής χρήστη της επιφάνειας εργασίας κατά την αλλαγή γλώσσας, η απομακρυσμένη επανεκκίνηση διένεξης μιας παρουσίας, η ενσωματωμένη ανάγνωση στατιστικών GPU /proc/&lt;pid&gt;/fdinfo, η προεπιλεγμένη ονομασία διάταξης NVR στον πίνακα ιστού και τα Εργαλεία διάταξης και πλέγματος, η αναδίπλωση της πλευρικής γραμμής ρυθμίσεων και η διατήρηση μεγέθους παραθύρου σε πλήρη οθόνη/max.</translation>
-        </message><message><source>LNG_01117</source><translation>Ηχογραφήσεις</translation></message><message><source>LNG_01118</source><translation>Εύρημα</translation></message></context>
+        </message><message><source>LNG_01117</source><translation>Ηχογραφήσεις</translation></message><message><source>LNG_01118</source><translation>Εύρημα</translation></message><message><source>LNG_01119</source><translation>Χρονολόγιο</translation></message><message><source>LNG_01120</source><translation>Στιγμιότυπα</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

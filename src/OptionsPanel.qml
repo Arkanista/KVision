@@ -1013,7 +1013,7 @@ FocusScope {
                                 ColorOverlay {
                                     anchors.fill: imgViewport
                                     source: imgViewport
-                                    color: tabsColumn.activeIndex === 0 ? Theme.accent : (btnViewport.hovered ? Theme.iconSidebarHover : Theme.textMuted)
+                                    color: tabsColumn.activeIndex === 0 ? Theme.accent : (btnViewport.hovered ? Theme.iconHover : Theme.textMuted)
                                     cached: true
                                 }
                             }
@@ -1073,7 +1073,7 @@ FocusScope {
                                 ColorOverlay {
                                     anchors.fill: imgTools
                                     source: imgTools
-                                    color: tabsColumn.activeIndex === 1 ? Theme.accent : (btnTools.hovered ? Theme.iconSidebarHover : Theme.textMuted)
+                                    color: tabsColumn.activeIndex === 1 ? Theme.accent : (btnTools.hovered ? Theme.iconHover : Theme.textMuted)
                                     cached: true
                                 }
                             }
@@ -1132,7 +1132,7 @@ FocusScope {
                                 ColorOverlay {
                                     anchors.fill: imgRecorders
                                     source: imgRecorders
-                                    color: tabsColumn.activeIndex === 2 ? Theme.accent : (btnRecorders.hovered ? Theme.iconSidebarHover : Theme.textMuted)
+                                    color: tabsColumn.activeIndex === 2 ? Theme.accent : (btnRecorders.hovered ? Theme.iconHover : Theme.textMuted)
                                     cached: true
                                 }
                             }
@@ -1191,7 +1191,7 @@ FocusScope {
                                 ColorOverlay {
                                     anchors.fill: imgPresets
                                     source: imgPresets
-                                    color: tabsColumn.activeIndex === 3 ? Theme.accent : (btnPresets.hovered ? Theme.iconSidebarHover : Theme.textMuted)
+                                    color: tabsColumn.activeIndex === 3 ? Theme.accent : (btnPresets.hovered ? Theme.iconHover : Theme.textMuted)
                                     cached: true
                                 }
                             }
@@ -1251,7 +1251,7 @@ FocusScope {
                                 ColorOverlay {
                                     anchors.fill: imgViewGroups
                                     source: imgViewGroups
-                                    color: tabsColumn.activeIndex === 4 ? Theme.accent : (btnViewGroups.hovered ? Theme.iconSidebarHover : Theme.textMuted)
+                                    color: tabsColumn.activeIndex === 4 ? Theme.accent : (btnViewGroups.hovered ? Theme.iconHover : Theme.textMuted)
                                     cached: true
                                 }
                             }
@@ -1311,7 +1311,7 @@ FocusScope {
                                 ColorOverlay {
                                     anchors.fill: imgSettings
                                     source: imgSettings
-                                    color: tabsColumn.activeIndex === 5 ? Theme.accent : (btnSettings.hovered ? Theme.iconSidebarHover : Theme.textMuted)
+                                    color: tabsColumn.activeIndex === 5 ? Theme.accent : (btnSettings.hovered ? Theme.iconHover : Theme.textMuted)
                                     cached: true
                                 }
                             }
@@ -1371,7 +1371,7 @@ FocusScope {
                                 ColorOverlay {
                                     anchors.fill: imgUiSettings
                                     source: imgUiSettings
-                                    color: tabsColumn.activeIndex === 6 ? Theme.accent : (btnUiSettings.hovered ? Theme.iconSidebarHover : Theme.textMuted)
+                                    color: tabsColumn.activeIndex === 6 ? Theme.accent : (btnUiSettings.hovered ? Theme.iconHover : Theme.textMuted)
                                     cached: true
                                 }
                             }
@@ -1425,7 +1425,7 @@ FocusScope {
                                 sourceSize.height: 24
                                 fillMode: Image.PreserveAspectFit
                                 source: {
-                                    var c = Theme.svg(tabsColumn.activeIndex === 12 ? Theme.iconAccent : (btnColorThemes.hovered ? Theme.iconSidebarHover : Theme.iconSidebar));
+                                    var c = Theme.svg(tabsColumn.activeIndex === 12 ? Theme.iconAccent : (btnColorThemes.hovered ? Theme.iconHover : Theme.iconMuted));
                                     return "data:image/svg+xml;utf8," +
                                            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
                                            "<circle cx='13.5' cy='6.5' r='1.5' fill='" + c + "'/>" +
@@ -1615,7 +1615,7 @@ FocusScope {
                                 ColorOverlay {
                                     anchors.fill: imgImportExport
                                     source: imgImportExport
-                                    color: tabsColumn.activeIndex === 7 ? Theme.accent : (btnImportExport.hovered ? Theme.iconSidebarHover : Theme.textMuted)
+                                    color: tabsColumn.activeIndex === 7 ? Theme.accent : (btnImportExport.hovered ? Theme.iconHover : Theme.textMuted)
                                     cached: true
                                 }
                             }
@@ -1674,7 +1674,7 @@ FocusScope {
                                 ColorOverlay {
                                     anchors.fill: imgChangelog
                                     source: imgChangelog
-                                    color: tabsColumn.activeIndex === 8 ? Theme.accent : (btnChangelog.hovered ? Theme.iconSidebarHover : Theme.textMuted)
+                                    color: tabsColumn.activeIndex === 8 ? Theme.accent : (btnChangelog.hovered ? Theme.iconHover : Theme.textMuted)
                                     cached: true
                                 }
                             }

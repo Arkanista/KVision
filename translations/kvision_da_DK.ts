@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Fixed desktop UI fryser/nedbrud ved sprogændring, fjerngenstart af enkeltforekomst konflikt, integreret GPU /proc/&lt;pid&gt;/fdinfo statistiklæsning, standard NVR-layoutnavngivning i webpanelet og Layout &amp; Grid Tools, Indstillingssidebjælkeversionsindpakning og vinduesstørrelse persistens på tværs af fuldskærms-/maksimeringsovergange.</translation>
-        </message><message><source>LNG_01117</source><translation>Optagelser</translation></message><message><source>LNG_01118</source><translation>Finde</translation></message></context>
+        </message><message><source>LNG_01117</source><translation>Optagelser</translation></message><message><source>LNG_01118</source><translation>Finde</translation></message><message><source>LNG_01119</source><translation>Tidslinje</translation></message><message><source>LNG_01120</source><translation>Snapshots</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

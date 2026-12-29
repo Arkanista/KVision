@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Opraveno zamrzání/selhání uživatelského rozhraní desktopu při změně jazyka, konflikt při vzdáleném restartu v jedné instanci, integrované čtení statistik GPU /proc/&lt;pid&gt;/fdinfo, výchozí pojmenování rozvržení NVR na webovém panelu a nástrojích pro rozložení a mřížku, zalamování verzí postranního panelu Nastavení a zachování velikosti okna přes přechody na celou obrazovku/maximalizace.</translation>
-        </message><message><source>LNG_01117</source><translation>Nahrávky</translation></message><message><source>LNG_01118</source><translation>Nalézt</translation></message></context>
+        </message><message><source>LNG_01117</source><translation>Nahrávky</translation></message><message><source>LNG_01118</source><translation>Nalézt</translation></message><message><source>LNG_01119</source><translation>Časová osa</translation></message><message><source>LNG_01120</source><translation>Snímky</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

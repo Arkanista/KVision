@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Виправлено зависання/збій інтерфейсу користувача робочого столу під час зміни мови, конфлікт одиничного примірника віддаленого перезапуску, зчитування статистики /proc/&lt;pid&gt;/fdinfo вбудованого графічного процесора, іменування макета NVR за замовчуванням на веб-панелі та в інструментах макета та сітки, перенесення версій бічної панелі налаштувань і збереження розміру вікна між повноекранним переходом/розгортанням.</translation>
-        </message><message><source>LNG_01117</source><translation>Записи</translation></message><message><source>LNG_01118</source><translation>знайти</translation></message></context>
+        </message><message><source>LNG_01117</source><translation>Записи</translation></message><message><source>LNG_01118</source><translation>знайти</translation></message><message><source>LNG_01119</source><translation>Хронологія</translation></message><message><source>LNG_01120</source><translation>моментальні знімки</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

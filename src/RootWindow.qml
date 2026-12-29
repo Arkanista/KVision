@@ -3139,10 +3139,13 @@ ApplicationWindow {
         readonly property real radiusVal: Theme.topBarRadius
         readonly property real leftSectionHeight: Theme.topBarHeight + topInset
         readonly property bool hasGridExtension: !generalSettings.lockGridSize
+        readonly property real quitBtnWidth: Theme.topBarButtonSize
         readonly property real winControlsWidth: windowControlsRow.implicitWidth
-        readonly property real appToolsWidth: appToolsRow.implicitWidth
+        readonly property real secToolsWidth: secondaryToolsRow.implicitWidth
+        readonly property real labeledToolsWidth: cloudLabeledToolsRow.implicitWidth
         readonly property real cloudWinDividerSpace: viewsOnLeft ? (Theme.topBarSpacing + 1 + Theme.topBarSpacing) : 0
-        readonly property real leftSectionWidth: Theme.topBarPaddingX + winControlsWidth + Theme.topBarSpacing + appToolsWidth + (hasGridExtension ? 4 : (viewsArea.hasAnyViews ? 4 : Theme.topBarPaddingX))
+        readonly property real cloudToolsDividerSpace: viewsOnLeft ? (Theme.topBarSpacing + 1 + Theme.topBarSpacing) : 0
+        readonly property real leftSectionWidth: Theme.topBarPaddingX + quitBtnWidth + Theme.topBarSpacing + winControlsWidth + Theme.topBarSpacing + secToolsWidth + Theme.topBarSpacing + labeledToolsWidth + (hasGridExtension ? 4 : (viewsArea.hasAnyViews ? 4 : Theme.topBarPaddingX))
 
         readonly property real gridButtonSize: Theme.topBarGridButtonSize
         readonly property real gridSpacing: Theme.topBarGridSpacing
@@ -3152,14 +3155,14 @@ ApplicationWindow {
         readonly property real gridSectionHeight: hasGridExtension ? (contentGridHeight + (isFullWidthBar ? 14 : 26)) : leftSectionHeight
 
         readonly property real xGrid: isFullWidthBar
-            ? (viewsOnLeft ? (width - Theme.topBarPaddingX - winControlsWidth - cloudWinDividerSpace - gridSectionWidth) : leftSectionWidth)
+            ? (viewsOnLeft ? (width - Theme.topBarPaddingX - quitBtnWidth - Theme.topBarSpacing - winControlsWidth - cloudWinDividerSpace - gridSectionWidth) : leftSectionWidth)
             : leftSectionWidth
         readonly property real xViews: isFullWidthBar
             ? (viewsOnLeft ? 0 : (leftSectionWidth + gridSectionWidth))
             : (xGrid + gridSectionWidth)
 
         // Dynamic views width: available space in window before hitting margins
-        readonly property real rightControlsTotalWidth: Theme.topBarPaddingX + winControlsWidth + cloudWinDividerSpace + gridSectionWidth + Theme.topBarSpacing + appToolsWidth
+        readonly property real rightControlsTotalWidth: Theme.topBarPaddingX + quitBtnWidth + Theme.topBarSpacing + winControlsWidth + cloudWinDividerSpace + gridSectionWidth + Theme.topBarSpacing + secToolsWidth + cloudToolsDividerSpace + labeledToolsWidth
         readonly property real availViewsWidth: isFullWidthBar
             ? Math.max(150, rootWindow.width - (viewsOnLeft ? rightControlsTotalWidth : (leftSectionWidth + gridSectionWidth)) - Theme.topBarPaddingX * 2 - 16)
             : Math.max(150, (rootWindow.width - 48) - xViews - 36)
@@ -3411,43 +3414,44 @@ ApplicationWindow {
             onWheel: wheel.accepted = true
         }
 
-        // Window controls row (Quit/Pin/Full/Min on left in KVision dock; Min/Full/Pin/Quit at right edge in Cloud fullwidth)
+        // Quit button: far-left solid red pill in KVision dock; far-right quiet button (red on hover) in Cloud fullwidth
+        Button {
+            id: quitButton
+            x: topToolBar.viewsOnLeft ? (topToolBar.width - Theme.topBarPaddingX - width) : Theme.topBarPaddingX
+            y: topToolBar.topInset + Math.round((Theme.topBarHeight - Theme.topBarButtonSize) * 0.5)
+            width: Theme.topBarButtonSize
+            height: Theme.topBarButtonSize
+
+            contentItem: Text {
+                text: "✕"
+                font.bold: !topToolBar.viewsOnLeft
+                font.pixelSize: Theme.fontSizeBase + 2
+                color: topToolBar.viewsOnLeft
+                    ? (quitButton.hovered || quitButton.pressed ? Theme.danger : Theme.textPrimary)
+                    : Theme.textOnDanger
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+            }
+
+            background: Rectangle {
+                color: topToolBar.viewsOnLeft
+                    ? (quitButton.pressed ? Theme.topBarButtonBgPressed : (quitButton.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg))
+                    : (quitButton.pressed ? Theme.dangerPressed : (quitButton.hovered ? Theme.dangerHover : Theme.dangerBase))
+                radius: Theme.topBarButtonRadius
+            }
+
+            onClicked: {
+                quitConfirmDialog.open();
+            }
+        }
+
+        // Window controls row: always [Pin] [Full] [Min] left-to-right (matching cloudit24 & KVision)
         RowLayout {
             id: windowControlsRow
-            x: topToolBar.viewsOnLeft ? (topToolBar.width - Theme.topBarPaddingX - width) : Theme.topBarPaddingX
+            x: topToolBar.viewsOnLeft ? (quitButton.x - Theme.topBarSpacing - width) : (quitButton.x + quitButton.width + Theme.topBarSpacing)
             y: topToolBar.topInset
             height: Theme.topBarHeight
             spacing: Theme.topBarSpacing
-            layoutDirection: topToolBar.viewsOnLeft ? Qt.RightToLeft : Qt.LeftToRight
-
-            Button {
-                id: quitButton
-                Layout.preferredWidth: Theme.topBarButtonSize
-                Layout.preferredHeight: Theme.topBarButtonSize
-                Layout.alignment: Qt.AlignVCenter
-
-                contentItem: Text {
-                    text: "✕"
-                    font.bold: true
-                    font.pixelSize: Theme.fontSizeBase + 2
-                    color: topToolBar.viewsOnLeft
-                        ? (quitButton.hovered || quitButton.pressed ? Theme.textOnDanger : Theme.iconMuted)
-                        : Theme.textOnDanger
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                }
-
-                background: Rectangle {
-                    color: topToolBar.viewsOnLeft
-                        ? (quitButton.pressed ? Theme.dangerPressed : (quitButton.hovered ? Theme.dangerHover : Theme.topBarButtonBg))
-                        : (quitButton.pressed ? Theme.dangerPressed : (quitButton.hovered ? Theme.dangerHover : Theme.dangerBase))
-                    radius: Theme.topBarButtonRadius
-                }
-
-                onClicked: {
-                    quitConfirmDialog.open();
-                }
-            }
 
             Button {
                 id: pinButton
@@ -3478,10 +3482,14 @@ ApplicationWindow {
                 }
 
                 background: Rectangle {
-                    color: pinButton.pressed ? Theme.topBarButtonBgPressed : (pinButton.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)
+                    color: (topToolBar.viewsOnLeft && pinButton.isPinned)
+                        ? Theme.bgSelected
+                        : (pinButton.pressed ? Theme.topBarButtonBgPressed : (pinButton.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg))
                     radius: Theme.topBarButtonRadius
-                    border.color: pinButton.hovered ? Theme.borderHover : Theme.topBarButtonBorder
-                    border.width: Theme.topBarButtonBorderWidth
+                    border.color: (topToolBar.viewsOnLeft && pinButton.isPinned)
+                        ? Theme.accent
+                        : (pinButton.hovered ? Theme.borderHover : Theme.topBarButtonBorder)
+                    border.width: (topToolBar.viewsOnLeft && pinButton.isPinned) ? 1 : Theme.topBarButtonBorderWidth
                 }
 
                 onClicked: {
@@ -3581,9 +3589,9 @@ ApplicationWindow {
             color: Theme.topBarDividerColor
         }
 
-        // App tools row
+        // Secondary tools row (Settings, New Window, Instructions, Stats, NVR status)
         RowLayout {
-            id: appToolsRow
+            id: secondaryToolsRow
             x: topToolBar.viewsOnLeft ? (topToolBar.xGrid - Theme.topBarSpacing - width) : (windowControlsRow.x + windowControlsRow.width + Theme.topBarSpacing)
             y: topToolBar.topInset
             height: Theme.topBarHeight
@@ -3684,12 +3692,16 @@ ApplicationWindow {
                 background: Rectangle {
                     color: rootWindow.showUpdateGlow
                         ? (optionsButton.pressed ? Theme.okTint : (optionsButton.hovered ? Theme.rgba(Theme.ok, 0.30) : Theme.okTint))
-                        : (optionsButton.pressed ? Theme.topBarButtonBgPressed : (optionsButton.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg))
+                        : ((topToolBar.viewsOnLeft && optionsWindow.visible)
+                            ? Theme.bgSelected
+                            : (optionsButton.pressed ? Theme.topBarButtonBgPressed : (optionsButton.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)))
                     radius: Theme.topBarButtonRadius
                     border.color: rootWindow.showUpdateGlow
                         ? (optionsButton.hovered ? Theme.okHover : Theme.ok)
-                        : (optionsButton.hovered ? Theme.primaryHighlight : Theme.topBarButtonBorder)
-                    border.width: rootWindow.showUpdateGlow ? 1.5 : Theme.topBarButtonBorderWidth
+                        : ((topToolBar.viewsOnLeft && optionsWindow.visible)
+                            ? Theme.accent
+                            : (optionsButton.hovered ? Theme.primaryHighlight : Theme.topBarButtonBorder))
+                    border.width: rootWindow.showUpdateGlow ? 1.5 : ((topToolBar.viewsOnLeft && optionsWindow.visible) ? 1 : Theme.topBarButtonBorderWidth)
                 }
 
                 onClicked: {
@@ -3742,55 +3754,6 @@ ApplicationWindow {
                 ToolTip.timeout: Compact.toolTipTimeout
                 ToolTip.visible: newWindowButton.hovered
                 ToolTip.text: qsTr("LNG_00014")
-            }
-
-            Button {
-                id: archiveButton
-                leftPadding: topToolBar.showToolLabels ? 10 : 0
-                rightPadding: topToolBar.showToolLabels ? 10 : 0
-                Layout.preferredWidth: topToolBar.showToolLabels ? implicitWidth : Theme.topBarButtonSize
-                Layout.preferredHeight: Theme.topBarButtonSize
-                Layout.alignment: Qt.AlignVCenter
-
-                contentItem: Row {
-                    anchors.centerIn: parent
-                    spacing: 6
-                    Image {
-                        anchors.verticalCenter: parent.verticalCenter
-                        width: 16
-                        height: 16
-                        sourceSize.width: 32
-                        sourceSize.height: 32
-                        fillMode: Image.PreserveAspectFit
-                        source: {
-                            var colorStr = Theme.svg(archiveButton.hovered ? Theme.iconArchiveHover : Theme.iconArchive);
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12a9 9 0 1 0 3-6.7L3 8'/><path d='M3 3v5h5'/><polygon points='10,8.5 16,12 10,15.5' fill='" + colorStr + "' stroke='" + colorStr + "' stroke-width='1.2' stroke-linejoin='round'/></svg>";
-                        }
-                    }
-                    Text {
-                        visible: topToolBar.showToolLabels
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: qsTr("LNG_01117")
-                        font.pixelSize: Theme.fontSizeBase
-                        color: archiveButton.hovered ? Theme.textPrimary : Theme.textMuted
-                    }
-                }
-
-                background: Rectangle {
-                    color: archiveButton.pressed ? Theme.topBarButtonBgPressed : (archiveButton.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)
-                    radius: Theme.topBarButtonRadius
-                    border.color: archiveButton.hovered ? Theme.accent : Theme.topBarButtonBorder
-                    border.width: Theme.topBarButtonBorderWidth
-                }
-
-                onClicked: {
-                    rootWindow.openPlaybackWindowEmpty();
-                }
-
-                ToolTip.delay: Compact.toolTipDelay
-                ToolTip.timeout: Compact.toolTipTimeout
-                ToolTip.visible: archiveButton.hovered
-                ToolTip.text: qsTr("LNG_00217")
             }
 
             Button {
@@ -3850,10 +3813,12 @@ ApplicationWindow {
                 }
 
                 background: Rectangle {
-                    color: systemStatsSwitch.pressed ? Theme.topBarButtonBgPressed : (systemStatsSwitch.checked ? (Theme.isDark ? Theme.rgba(Theme.okDark, 0.45) : Theme.okTint) : (systemStatsSwitch.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg))
+                    color: (topToolBar.viewsOnLeft && systemStatsSwitch.checked)
+                        ? Theme.bgSelected
+                        : (systemStatsSwitch.pressed ? Theme.topBarButtonBgPressed : (systemStatsSwitch.checked ? (Theme.isDark ? Theme.rgba(Theme.okDark, 0.45) : Theme.okTint) : (systemStatsSwitch.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)))
                     radius: Theme.topBarButtonRadius
-                    border.color: systemStatsSwitch.checked ? Theme.okBright : (systemStatsSwitch.hovered ? Theme.borderHover : Theme.topBarButtonBorder)
-                    border.width: Theme.topBarButtonBorderWidth
+                    border.color: systemStatsSwitch.checked ? (topToolBar.viewsOnLeft ? Theme.accent : Theme.okBright) : (systemStatsSwitch.hovered ? Theme.borderHover : Theme.topBarButtonBorder)
+                    border.width: (topToolBar.viewsOnLeft && systemStatsSwitch.checked) ? 1 : Theme.topBarButtonBorderWidth
                 }
 
                 ToolTip.delay: Compact.toolTipDelay
@@ -3962,6 +3927,75 @@ ApplicationWindow {
                 ToolTip.visible: nvrStatusButton.hovered
                 ToolTip.text: NvrStatusManager.hasErrors ? qsTr("LNG_00214") : qsTr("LNG_00213")
             }
+        }
+
+        // Divider between labeled primary tools and secondary tools in Cloud fullwidth mode
+        Rectangle {
+            id: cloudToolsDivider
+            visible: topToolBar.viewsOnLeft
+            x: secondaryToolsRow.x - Theme.topBarSpacing - 1
+            y: topToolBar.topInset + Math.round((Theme.topBarHeight - Theme.topBarDividerHeight) * 0.5)
+            width: 1
+            height: Theme.topBarDividerHeight
+            color: Theme.topBarDividerColor
+        }
+
+        // Primary labeled tools row (Archive + Search)
+        RowLayout {
+            id: cloudLabeledToolsRow
+            x: topToolBar.viewsOnLeft ? (cloudToolsDivider.x - Theme.topBarSpacing - width) : (secondaryToolsRow.x + secondaryToolsRow.width + Theme.topBarSpacing)
+            y: topToolBar.topInset
+            height: Theme.topBarHeight
+            spacing: Theme.topBarSpacing
+
+            Button {
+                id: archiveButton
+                leftPadding: topToolBar.showToolLabels ? 10 : 0
+                rightPadding: topToolBar.showToolLabels ? 10 : 0
+                Layout.preferredWidth: topToolBar.showToolLabels ? implicitWidth : Theme.topBarButtonSize
+                Layout.preferredHeight: Theme.topBarButtonSize
+                Layout.alignment: Qt.AlignVCenter
+
+                contentItem: Row {
+                    anchors.centerIn: parent
+                    spacing: 6
+                    Image {
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 16
+                        height: 16
+                        sourceSize.width: 32
+                        sourceSize.height: 32
+                        fillMode: Image.PreserveAspectFit
+                        source: {
+                            var colorStr = Theme.svg(archiveButton.hovered ? Theme.iconArchiveHover : Theme.iconArchive);
+                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12a9 9 0 1 0 3-6.7L3 8'/><path d='M3 3v5h5'/><polygon points='10,8.5 16,12 10,15.5' fill='" + colorStr + "' stroke='" + colorStr + "' stroke-width='1.2' stroke-linejoin='round'/></svg>";
+                        }
+                    }
+                    Text {
+                        visible: topToolBar.showToolLabels
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: qsTr("LNG_01117")
+                        font.pixelSize: Theme.fontSizeMd
+                        color: Theme.textPrimary
+                    }
+                }
+
+                background: Rectangle {
+                    color: archiveButton.pressed ? Theme.topBarButtonBgPressed : (archiveButton.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)
+                    radius: Theme.topBarButtonRadius
+                    border.color: archiveButton.hovered ? Theme.borderHover : Theme.topBarButtonBorder
+                    border.width: Theme.topBarButtonBorderWidth
+                }
+
+                onClicked: {
+                    rootWindow.openPlaybackWindowEmpty();
+                }
+
+                ToolTip.delay: Compact.toolTipDelay
+                ToolTip.timeout: Compact.toolTipTimeout
+                ToolTip.visible: archiveButton.hovered
+                ToolTip.text: qsTr("LNG_00217")
+            }
 
             Button {
                 id: topBarSearchBtn
@@ -3991,16 +4025,18 @@ ApplicationWindow {
                         visible: topToolBar.showToolLabels
                         anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("LNG_01118")
-                        font.pixelSize: Theme.fontSizeBase
-                        color: topBarSearchBtn.isActive || topBarSearchBtn.hovered ? Theme.textPrimary : Theme.textMuted
+                        font.pixelSize: Theme.fontSizeMd
+                        color: Theme.textPrimary
                     }
                 }
 
                 background: Rectangle {
-                    color: topBarSearchBtn.pressed ? Theme.topBarButtonBgPressed : (topBarSearchBtn.isActive ? Theme.accentTint : (topBarSearchBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg))
+                    color: (topToolBar.viewsOnLeft && topBarSearchBtn.isActive)
+                        ? Theme.bgSelected
+                        : (topBarSearchBtn.pressed ? Theme.topBarButtonBgPressed : (topBarSearchBtn.isActive ? Theme.accentTint : (topBarSearchBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)))
                     radius: Theme.topBarButtonRadius
-                    border.color: (topBarSearchBtn.isActive || topBarSearchBtn.hovered) ? Theme.accentBorder : Theme.topBarButtonBorder
-                    border.width: Theme.topBarButtonBorderWidth
+                    border.color: (topBarSearchBtn.isActive || topBarSearchBtn.hovered) ? (topToolBar.viewsOnLeft && topBarSearchBtn.isActive ? Theme.accent : Theme.accentBorder) : Theme.topBarButtonBorder
+                    border.width: (topToolBar.viewsOnLeft && topBarSearchBtn.isActive) ? 1 : Theme.topBarButtonBorderWidth
                 }
 
                 onClicked: rootWindow.toggleCameraSearchWindow()
@@ -4009,14 +4045,6 @@ ApplicationWindow {
                 ToolTip.timeout: Compact.toolTipTimeout
                 ToolTip.visible: topBarSearchBtn.hovered
                 ToolTip.text: qsTr("LNG_00656") + " (Ctrl+F / Ctrl+S)"
-            }
-
-            Rectangle {
-                width: 1
-                height: 20
-                color: Theme.border
-                Layout.alignment: Qt.AlignVCenter
-                visible: nvrStatusButton.visible
             }
         }
 
@@ -4162,16 +4190,16 @@ ApplicationWindow {
                             text: gridBtn.text
                             font.bold: true
                             font.pixelSize: 10
-                            color: gridBtn.isActive ? Theme.textOnPrimary : (gridBtn.hovered ? Theme.textPrimary : Theme.textMuted)
+                            color: gridBtn.isActive ? Theme.textOnPrimary : (gridBtn.hovered ? Theme.badgeViewTextHover : Theme.badgeViewText)
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
                         }
 
                         background: Rectangle {
-                            color: gridBtn.isActive ? Theme.primary : (gridBtn.pressed ? Theme.bgPressed : (gridBtn.hovered ? Theme.bgHover : Theme.bgSurface))
-                            radius: 15
-                            border.color: gridBtn.isActive ? Theme.primaryHighlight : (gridBtn.hovered ? Theme.textMuted : Theme.border)
-                            border.width: 1
+                            color: gridBtn.isActive ? Theme.primary : (gridBtn.pressed ? Theme.topBarButtonBgPressed : (gridBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg))
+                            radius: Theme.topBarButtonRadius
+                            border.color: gridBtn.isActive ? Theme.primaryHighlight : (gridBtn.hovered ? Theme.borderHover : Theme.topBarButtonBorder)
+                            border.width: (gridBtn.isActive || gridBtn.hovered) ? 1 : Theme.topBarButtonBorderWidth
                         }
 
                         onClicked: {
@@ -4239,7 +4267,7 @@ ApplicationWindow {
         id: topEdgeErrorIndicator
         width: 54
         height: 28
-        x: topToolBar.x + appToolsRow.x + nvrStatusButton.x + nvrStatusButton.width / 2 - width / 2
+        x: topToolBar.x + secondaryToolsRow.x + nvrStatusButton.x + nvrStatusButton.width / 2 - width / 2
         anchors.top: parent.top
         color: "transparent"
         z: 100000 // On top of everything

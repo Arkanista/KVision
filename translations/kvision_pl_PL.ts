@@ -146,7 +146,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Naprawiono zawieszanie/crash GUI przy zmianie języka, konflikt ponownego uruchomienia z panelu webowego, odczyt statystyk zintegrowanego GPU z /proc/&lt;pid&gt;/fdinfo, nazewnictwo domyślnych układów NVR w panelu webowym i Narzędziach układu i siatki, zawijanie numeru wersji w Ustawieniach oraz zapamiętywanie rozmiaru okna po pełnym ekranie i maksymalizacji.</translation>
-        </message><message><source>LNG_01117</source><translation>Nagrania</translation></message><message><source>LNG_01118</source><translation>Szukaj</translation></message></context>
+        </message><message><source>LNG_01117</source><translation>Nagrania</translation></message><message><source>LNG_01118</source><translation>Szukaj</translation></message><message><source>LNG_01119</source><translation>Oś czasu</translation></message><message><source>LNG_01120</source><translation>Zrzuty</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>
