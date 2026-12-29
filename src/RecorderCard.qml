@@ -14,6 +14,12 @@ Item {
     property var status: null            // entry of NvrStatusManager.checkedRecorders, or null
     property var thumbnailProgress: null // { completed, total, percent } while thumbnails are being generated
     property bool canCreateView: false
+    property Item dragWrapper: null
+    property bool isBeingDragged: false
+    property bool isDropTarget: false
+    property bool dropAbove: false
+    property bool dropBelow: false
+    property real pushOffsetY: 0
 
     signal openView()
     signal openCameraList()
@@ -23,6 +29,10 @@ Item {
     signal togglePtz()
     signal move(int offset)
     signal removeRequested()
+    signal dragStarted(real cardTopY, real pointerY)
+    signal dragMoved(real pointerY)
+    signal dragFinished()
+    signal dragCanceled()
 
     readonly property var cameras: {
         var list = (recorder && recorder.cameras) ? recorder.cameras : [];
@@ -41,14 +51,43 @@ Item {
     readonly property int shownTiles: cameras.length <= tileColumns * 2 ? cameras.length : tileColumns * 2 - 1
 
     implicitHeight: body.implicitHeight + Theme.settingsRecorderCardPadY * 2 + (Theme.settingsRecorderCardFramed ? 0 : 4)
+    opacity: isBeingDragged ? 0.35 : 1.0
+    z: isBeingDragged ? 1 : 2
+
+    transform: Translate {
+        y: root.pushOffsetY
+        Behavior on y {
+            NumberAnimation { duration: 135; easing.type: Easing.OutCubic }
+        }
+    }
 
     Rectangle {
         anchors.fill: parent
         visible: Theme.settingsRecorderCardFramed
         color: Theme.bgPanel
-        border.color: Theme.borderCard
-        border.width: 1
+        border.color: root.isBeingDragged ? Theme.accent : (root.isDropTarget ? Theme.accent : Theme.borderCard)
+        border.width: (root.isBeingDragged || root.isDropTarget) ? 1.5 : 1
         radius: Theme.settingsCardRadius
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        visible: root.isDropTarget
+        color: Theme.accentTint
+        opacity: 0.45
+        radius: Theme.settingsCardRadius
+    }
+
+    Rectangle {
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: root.dropAbove ? parent.top : undefined
+        anchors.bottom: root.dropBelow ? parent.bottom : undefined
+        height: 3
+        radius: 1.5
+        color: Theme.accent
+        visible: root.isDropTarget
+        z: 5
     }
 
     Rectangle {
@@ -65,10 +104,62 @@ Item {
         width: Math.max(0, parent.width - Theme.settingsRecorderCardPadX * 2)
         spacing: 12
 
-        // Header: recorder name + IP on left, [View] [Edit] [•••] on right
+        // Header: drag grip + recorder name + IP on left, [View] [Edit] [•••] on right
         RowLayout {
             Layout.fillWidth: true
             spacing: 8
+
+            Item {
+                id: dragGripHandle
+                visible: root.count > 1
+                Layout.preferredWidth: 24
+                Layout.preferredHeight: 32
+                Layout.alignment: Qt.AlignVCenter
+
+                Image {
+                    anchors.centerIn: parent
+                    width: 14
+                    height: 14
+                    sourceSize: Qt.size(28, 28)
+                    smooth: true
+                    mipmap: true
+                    fillMode: Image.PreserveAspectFit
+                    source: {
+                        var c = (dragGripMouse.containsMouse || root.isBeingDragged) ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.textMuted);
+                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + c + "'>" +
+                               "<circle cx='9' cy='5' r='1.8'/><circle cx='15' cy='5' r='1.8'/>" +
+                               "<circle cx='9' cy='12' r='1.8'/><circle cx='15' cy='12' r='1.8'/>" +
+                               "<circle cx='9' cy='19' r='1.8'/><circle cx='15' cy='19' r='1.8'/></svg>";
+                    }
+                }
+
+                MouseArea {
+                    id: dragGripMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    preventStealing: true
+                    cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+
+                    onPressed: {
+                        if (!root.dragWrapper) return;
+                        var cardPt = root.mapToItem(root.dragWrapper, 0, 0);
+                        var ptrPt = dragGripMouse.mapToItem(root.dragWrapper, mouse.x, mouse.y);
+                        root.dragStarted(cardPt.y, ptrPt.y);
+                    }
+                    onPositionChanged: {
+                        if (!pressed || !root.dragWrapper) return;
+                        var ptrPt = dragGripMouse.mapToItem(root.dragWrapper, mouse.x, mouse.y);
+                        root.dragMoved(ptrPt.y);
+                    }
+                    onReleased: root.dragFinished()
+                    onCanceled: root.dragCanceled()
+
+                    ToolTip.delay: Compact.toolTipDelay
+                    ToolTip.timeout: Compact.toolTipTimeout
+                    ToolTip.visible: dragGripMouse.containsMouse && !root.isBeingDragged
+                    ToolTip.text: qsTr("LNG_00631")
+                }
+            }
 
             ColumnLayout {
                 spacing: 2

@@ -56,10 +56,13 @@ Item {
         ? Math.max(Theme.topBarHeight, contentViewsHeight + (Theme.badgeViewStyle === "tab" ? 0 : 14))
         : Theme.topBarHeight
     readonly property real pushBaseHeight: viewsSectionHeight
-    readonly property real visiblePushHeight: Math.max(0, y + pushBaseHeight)
+    readonly property real visiblePushHeight: Math.round(Math.max(0, y + pushBaseHeight))
     readonly property real maxViewsWidth: Math.max(150, width - rightControlsRow.implicitWidth - Theme.topBarPaddingX * 2 - 16)
     readonly property real nvrIndicatorCenterX: nvrStatusButton.visible ? nvrStatusButton.mapToItem(root, nvrStatusButton.width * 0.5, 0).x : width * 0.5
     readonly property real optionsIndicatorCenterX: optionsButton.mapToItem(root, optionsButton.width * 0.5, 0).x
+
+    property bool animReady: false
+    Component.onCompleted: Qt.callLater(function() { animReady = true; })
 
     x: 0
     width: containerWidth
@@ -67,6 +70,7 @@ Item {
     y: isShown ? 0 : -height
 
     Behavior on y {
+        enabled: root.animReady
         NumberAnimation {
             duration: Theme.topBarAnimDurationMs
             easing.type: Easing.OutCubic
@@ -81,12 +85,13 @@ Item {
 
     Rectangle {
         anchors.fill: parent
+        visible: (root.y + root.height) > 0.5
         color: !Theme.topBarAllowTransparency
             ? Theme.topBarBgColor
             : Theme.rgba(Theme.topBarBgColor, Math.max(0.0, Math.min(1.0, (100 - root.topBarTransparency) / 100.0)))
 
         Rectangle {
-            visible: Theme.topBarHasBottomBorder
+            visible: Theme.topBarHasBottomBorder && (root.y + root.height) > 0.5
             anchors.bottom: parent.bottom
             width: parent.width
             height: 1

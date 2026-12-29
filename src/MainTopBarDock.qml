@@ -73,9 +73,12 @@ Item {
     readonly property real viewsSectionWidth: viewsArea.hasAnyViews ? (contentViewsWidth + (hasExtension ? 22 : 16)) : 0
     readonly property real endHeight: viewsArea.hasAnyViews ? viewsSectionHeight : gridSectionHeight
     readonly property real pushBaseHeight: Math.max(leftSectionHeight, viewsArea.hasAnyViews ? viewsSectionHeight : leftSectionHeight)
-    readonly property real visiblePushHeight: Math.max(0, y + pushBaseHeight)
+    readonly property real visiblePushHeight: Math.round(Math.max(0, y + pushBaseHeight))
     readonly property real nvrIndicatorCenterX: x + statusToolsRow.x + nvrStatusButton.x + nvrStatusButton.width * 0.5
     readonly property real optionsIndicatorCenterX: x + dockToolsRow.x + optionsButton.x + optionsButton.width * 0.5
+
+    property bool animReady: false
+    Component.onCompleted: Qt.callLater(function() { animReady = true; })
 
     x: Math.round((containerWidth - width) * 0.5)
     width: xViews + viewsSectionWidth
@@ -83,6 +86,7 @@ Item {
     y: isShown ? -topInset : -height
 
     Behavior on y {
+        enabled: root.animReady
         NumberAnimation {
             duration: Theme.topBarAnimDurationMs
             easing.type: Easing.OutCubic

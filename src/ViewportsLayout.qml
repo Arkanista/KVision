@@ -766,8 +766,8 @@ FocusScope {
     GridLayout {
         id: layout
 
-        width: (root.width / root.height <= d.layoutRatio) ? root.width : root.height * d.layoutRatio;
-        height: (root.width / root.height < d.layoutRatio) ? root.width / d.layoutRatio : root.height;
+        width: Math.min(root.width, Math.round((root.width / root.height <= d.layoutRatio) ? root.width : root.height * d.layoutRatio));
+        height: Math.min(root.height, Math.round((root.width / root.height < d.layoutRatio) ? root.width / d.layoutRatio : root.height));
         columns: root.size.width
         rows: root.size.height
         columnSpacing: 0
@@ -868,10 +868,10 @@ FocusScope {
 
                             PropertyChanges {
                                 target: viewport
-                                // HACK: Вводим зависимость от размера container для того,
-                                // чтобы инициировать пересчет позиции viewport при изменении размера GridLayout.
-                                x: container.width ? -container.mapToItem(layout, 0, 0).x : 0
-                                y: container.height ? -container.mapToItem(layout, 0, 0).y : 0
+                                // Direct parent-relative coordinates react immediately to GridLayout resizes
+                                // (e.g., when top bar push mode slides in/out or window resizes).
+                                x: -container.x
+                                y: -container.y
                                 width: layout.width
                                 height: layout.height
                             }

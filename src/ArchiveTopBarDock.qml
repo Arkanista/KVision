@@ -26,7 +26,10 @@ Rectangle {
 
     readonly property bool barContainsMouse: barMouseArea.containsMouse
     readonly property real topInset: Theme.topBarTopHiddenInset
-    readonly property real visiblePushHeight: Math.max(0, y + height)
+    readonly property real visiblePushHeight: Math.round(Math.max(0, y + height))
+
+    property bool animReady: false
+    Component.onCompleted: Qt.callLater(function() { animReady = true; })
 
     height: Theme.topBarHeight + topInset
     width: contentRow.implicitWidth + Theme.topBarPaddingX * 2
@@ -38,6 +41,7 @@ Rectangle {
     y: isShown ? -topInset : -height
 
     Behavior on y {
+        enabled: root.animReady
         NumberAnimation {
             duration: Theme.topBarAnimDurationMs
             easing.type: Easing.OutCubic

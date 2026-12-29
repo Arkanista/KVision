@@ -28,16 +28,21 @@ Rectangle {
     readonly property bool barContainsMouse: barMouseArea.containsMouse
     readonly property bool showToolLabels: Theme.topBarShowToolLabels && width >= Theme.topBarShowToolLabelsMinWidth
     readonly property real topInset: 0
-    readonly property real visiblePushHeight: Math.max(0, y + height)
+    readonly property real visiblePushHeight: Math.round(Math.max(0, y + height))
+
+    property bool animReady: false
+    Component.onCompleted: Qt.callLater(function() { animReady = true; })
 
     height: Theme.topBarHeight
     width: containerWidth
     color: !Theme.topBarAllowTransparency
         ? Theme.topBarBgColor
         : Theme.rgba(Theme.topBarBgColor, Math.max(0.0, Math.min(1.0, (100 - root.topBarTransparency) / 100.0)))
+    opacity: (y + height) > 0.5 ? 1.0 : 0.0
     y: isShown ? 0 : -height
 
     Behavior on y {
+        enabled: root.animReady
         NumberAnimation {
             duration: Theme.topBarAnimDurationMs
             easing.type: Easing.OutCubic
@@ -45,7 +50,7 @@ Rectangle {
     }
 
     Rectangle {
-        visible: Theme.topBarHasBottomBorder
+        visible: Theme.topBarHasBottomBorder && (root.y + root.height) > 0.5
         anchors.bottom: parent.bottom
         width: parent.width
         height: 1
