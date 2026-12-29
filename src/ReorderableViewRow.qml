@@ -226,7 +226,7 @@ Item {
         // Color button
         Button {
             id: colorBtn
-            implicitHeight: 28
+            implicitHeight: Math.max(28, Theme.controlHeightSm - 2)
             implicitWidth: colorBtnRow.implicitWidth + 16
             onClicked: {
                 if (colorPopup.opened) {
@@ -259,8 +259,8 @@ Item {
             }
             background: Rectangle {
                 color: colorBtn.pressed ? Theme.bgPressed : (colorBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                radius: 6
-                border.color: (root.layout && root.layout.badgeColor && root.layout.badgeColor !== "") ? root.layout.badgeColor : (colorBtn.hovered ? Theme.accent : Theme.border)
+                radius: Theme.radiusMd
+                border.color: (root.layout && root.layout.badgeColor && root.layout.badgeColor !== "") ? root.layout.badgeColor : (colorBtn.hovered ? Theme.borderHover : Theme.border)
                 border.width: 1
             }
 
@@ -333,7 +333,7 @@ Item {
 
                         Button {
                             Layout.fillWidth: true
-                            implicitHeight: 28
+                            implicitHeight: Math.max(28, Theme.controlHeightSm - 2)
                             text: qsTr("LNG_00661")
                             contentItem: Text {
                                 text: parent.text
@@ -345,9 +345,9 @@ Item {
                             }
                             background: Rectangle {
                                 color: parent.hovered ? Theme.bgHover : Theme.bgSurface
-                                border.color: Theme.border
+                                border.color: parent.hovered ? Theme.borderHover : Theme.border
                                 border.width: 1
-                                radius: 4
+                                radius: Theme.radiusMd
                             }
                             onClicked: {
                                 if (root.layout) {
@@ -362,7 +362,7 @@ Item {
 
                         Button {
                             Layout.fillWidth: true
-                            implicitHeight: 28
+                            implicitHeight: Math.max(28, Theme.controlHeightSm - 2)
                             text: qsTr("LNG_00662")
                             contentItem: Text {
                                 text: parent.text
@@ -376,7 +376,7 @@ Item {
                                 color: parent.hovered ? Theme.bgHover : Theme.bgSurface
                                 border.color: Theme.accent
                                 border.width: 1
-                                radius: 4
+                                radius: Theme.radiusMd
                             }
                             onClicked: {
                                 customColorDialog.color = (root.layout && root.layout.badgeColor && root.layout.badgeColor !== "") ? root.layout.badgeColor : Theme.accent;
@@ -406,7 +406,7 @@ Item {
         Button {
             id: hwDecodeBtn
             implicitWidth: 64
-            implicitHeight: 28
+            implicitHeight: Math.max(28, Theme.controlHeightSm - 2)
             readonly property string mode: (root.layout && root.layout.videoDecodingMode) ? String(root.layout.videoDecodingMode) : ""
             readonly property string accentHex: mode === "gpu" ? Theme.ok : (mode === "cpu" ? Theme.textMuted : Theme.info)
             readonly property string strokeEnc: mode === "gpu" ? Theme.svg(Theme.iconOk) : (mode === "cpu" ? Theme.svg(Theme.textMuted) : Theme.svg(Theme.iconInfo))
@@ -454,15 +454,15 @@ Item {
             }
             background: Rectangle {
                 color: hwDecodeBtn.mode === "gpu"
-                    ? (hwDecodeBtn.hovered ? Theme.okTint : Theme.okTint)
+                    ? (hwDecodeBtn.hovered ? Theme.rgba(Theme.ok, 0.22) : Theme.okTint)
                     : (hwDecodeBtn.mode === "cpu"
                         ? (hwDecodeBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                         : (hwDecodeBtn.hovered ? Theme.bgSelected : Theme.infoTint))
-                radius: 6
+                radius: Theme.radiusMd
                 border.color: hwDecodeBtn.mode === "gpu"
                     ? Theme.ok
                     : (hwDecodeBtn.mode === "cpu"
-                        ? (hwDecodeBtn.hovered ? Theme.borderHover : Theme.textSubtle)
+                        ? (hwDecodeBtn.hovered ? Theme.borderHover : Theme.border)
                         : (hwDecodeBtn.hovered ? Theme.infoHover : Theme.info))
                 border.width: hwDecodeBtn.mode === "" ? 1 : 1.2
             }
@@ -514,8 +514,8 @@ Item {
         // Activate button
         Button {
             id: activateBtn
-            implicitWidth: 28
-            implicitHeight: 28
+            implicitWidth: Math.max(28, Theme.controlHeightSm - 2)
+            implicitHeight: Math.max(28, Theme.controlHeightSm - 2)
             enabled: root.layout ? !!root.layout.visible : true
             opacity: enabled ? 1.0 : 0.35
             highlighted: root.isCurrent
@@ -535,8 +535,8 @@ Item {
             }
             background: Rectangle {
                 color: !activateBtn.enabled ? Theme.bgPanel : (activateBtn.pressed ? Theme.bgPressed : (activateBtn.highlighted ? Theme.primary : (activateBtn.hovered ? Theme.bgHover : Theme.bgSurface)))
-                radius: 6
-                border.color: !activateBtn.enabled ? Theme.bgSurface : (activateBtn.highlighted ? Theme.primaryHighlight : (activateBtn.hovered ? Theme.textMuted : Theme.border))
+                radius: Theme.radiusMd
+                border.color: !activateBtn.enabled ? Theme.bgSurface : (activateBtn.highlighted ? Theme.primaryHighlight : (activateBtn.hovered ? Theme.borderHover : Theme.border))
                 border.width: 1
             }
             ToolTip.delay: Compact.toolTipDelay
@@ -548,8 +548,8 @@ Item {
         // Delete button
         Button {
             id: delBtn
-            implicitWidth: 28
-            implicitHeight: 28
+            implicitWidth: Math.max(28, Theme.controlHeightSm - 2)
+            implicitHeight: Math.max(28, Theme.controlHeightSm - 2)
             visible: root.showDelete
             contentItem: Image {
                 anchors.centerIn: parent
@@ -561,8 +561,8 @@ Item {
                 }
             }
             background: Rectangle {
-                color: delBtn.pressed ? "#40ff0000" : (delBtn.hovered ? "#20ff0000" : "transparent")
-                radius: 6
+                color: delBtn.pressed ? Theme.rgba(Theme.danger, 0.30) : (delBtn.hovered ? Theme.dangerTint : "transparent")
+                radius: Theme.radiusMd
                 border.color: delBtn.hovered ? Theme.dangerHover : Theme.border
                 border.width: 1
             }

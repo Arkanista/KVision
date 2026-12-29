@@ -82,60 +82,22 @@ Item {
                 }
             }
 
-            Button {
+            SettingsButton {
                 id: viewBtn
+                variant: "secondary"
+                size: "sm"
                 text: qsTr("LNG_01135")
                 enabled: root.cameras.length > 0
-                padding: 0
-                leftPadding: 12
-                rightPadding: 12
-                implicitHeight: Math.max(30, Theme.controlHeight - 2)
-                implicitWidth: viewBtnText.implicitWidth + leftPadding + rightPadding
                 Layout.alignment: Qt.AlignTop
-                hoverEnabled: true
-
-                contentItem: Text {
-                    id: viewBtnText
-                    text: viewBtn.text
-                    color: viewBtn.enabled ? Theme.textPrimary : Theme.textDisabled
-                    font.pixelSize: Theme.settingsBodyFontSize
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                }
-                background: Rectangle {
-                    radius: Theme.radiusMd
-                    color: viewBtn.pressed ? Theme.bgPressed : (viewBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                    border.color: viewBtn.hovered ? Theme.borderHover : Theme.border
-                    border.width: 1
-                }
                 onClicked: root.openView()
             }
 
-            Button {
+            SettingsButton {
                 id: editBtn
+                variant: "secondary"
+                size: "sm"
                 text: qsTr("LNG_01136")
-                padding: 0
-                leftPadding: 12
-                rightPadding: 12
-                implicitHeight: Math.max(30, Theme.controlHeight - 2)
-                implicitWidth: editBtnText.implicitWidth + leftPadding + rightPadding
                 Layout.alignment: Qt.AlignTop
-                hoverEnabled: true
-
-                contentItem: Text {
-                    id: editBtnText
-                    text: editBtn.text
-                    color: Theme.textPrimary
-                    font.pixelSize: Theme.settingsBodyFontSize
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                }
-                background: Rectangle {
-                    radius: Theme.radiusMd
-                    color: editBtn.pressed ? Theme.bgPressed : (editBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                    border.color: editBtn.hovered ? Theme.borderHover : Theme.border
-                    border.width: 1
-                }
                 onClicked: root.edit()
             }
 
@@ -483,7 +445,7 @@ Item {
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    radius: 4
+                    radius: Theme.radiusMd
                     color: allCamsBtn.pressed ? Theme.bgPressed : (allCamsBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                     border.color: allCamsBtn.hovered ? Theme.borderHover : Theme.border
                     border.width: 1

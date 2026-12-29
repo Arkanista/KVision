@@ -200,30 +200,15 @@ ThemedWindow {
                                     { mode: "fit", label: QT_TR_NOOP("LNG_00787") },
                                     { mode: "stretch", label: QT_TR_NOOP("LNG_00788") }
                                 ]
-                                delegate: Button {
+                                delegate: SettingsButton {
                                     id: globalFillBtn
+                                    variant: "toggle"
+                                    size: "md"
                                     text: qsTr(modelData.label)
                                     highlighted: generalSettings.videoFillMode === modelData.mode
                                     Layout.fillWidth: true
                                     Layout.preferredWidth: 1
                                     Layout.minimumWidth: 0
-                                    implicitHeight: 32
-                                    contentItem: Text {
-                                        text: globalFillBtn.text
-                                        color: globalFillBtn.highlighted ? Theme.accent : Theme.textSecondary
-                                        font.bold: globalFillBtn.highlighted
-                                        font.pixelSize: 11
-                                        elide: Text.ElideRight
-                                        horizontalAlignment: Text.AlignHCenter
-                                        verticalAlignment: Text.AlignVCenter
-                                    }
-                                    background: Rectangle {
-                                        radius: 6
-                                        implicitHeight: 32
-                                        color: globalFillBtn.down ? Theme.bgPressed : (globalFillBtn.highlighted ? Theme.bgSelected : (globalFillBtn.hovered ? Theme.bgHover : Theme.bgSurface))
-                                        border.color: globalFillBtn.highlighted ? Theme.accent : (globalFillBtn.hovered ? Theme.borderStrong : Theme.border)
-                                        border.width: globalFillBtn.highlighted ? 1.5 : 1
-                                    }
                                     onClicked: {
                                         generalSettings.videoFillMode = modelData.mode;
                                         Context.writeSetting("", "videoFillMode", modelData.mode);
@@ -266,32 +251,16 @@ ThemedWindow {
                                     { mode: "fit", label: QT_TR_NOOP("LNG_00787") },
                                     { mode: "stretch", label: QT_TR_NOOP("LNG_00788") }
                                 ]
-                                delegate: Button {
+                                delegate: SettingsButton {
                                     id: vpFillBtn
+                                    variant: "toggle"
+                                    size: "sm"
                                     text: qsTr(modelData.label)
                                     enabled: toolsWindow.activeItem !== null
                                     highlighted: toolsWindow.activeItem !== null && (String(toolsWindow.activeItem.videoFillMode || "") === modelData.mode)
                                     Layout.fillWidth: true
                                     Layout.preferredWidth: 1
                                     Layout.minimumWidth: 0
-                                    implicitHeight: 30
-                                    opacity: enabled ? 1.0 : 0.45
-                                    contentItem: Text {
-                                        text: vpFillBtn.text
-                                        color: vpFillBtn.highlighted ? Theme.accent : Theme.textSecondary
-                                        font.bold: vpFillBtn.highlighted
-                                        font.pixelSize: 10
-                                        elide: Text.ElideRight
-                                        horizontalAlignment: Text.AlignHCenter
-                                        verticalAlignment: Text.AlignVCenter
-                                    }
-                                    background: Rectangle {
-                                        radius: 5
-                                        implicitHeight: 30
-                                        color: vpFillBtn.down ? Theme.bgPressed : (vpFillBtn.highlighted ? Theme.bgSelected : (vpFillBtn.hovered ? Theme.bgHover : Theme.bgSurface))
-                                        border.color: vpFillBtn.highlighted ? Theme.accent : (vpFillBtn.hovered ? Theme.borderStrong : Theme.border)
-                                        border.width: vpFillBtn.highlighted ? 1.5 : 1
-                                    }
                                     onClicked: {
                                         if (toolsWindow.activeItem) {
                                             toolsWindow.activeItem.videoFillMode = modelData.mode;
@@ -302,30 +271,15 @@ ThemedWindow {
                             }
                         }
 
-                        Button {
+                        SettingsButton {
                             id: resetOverridesBtn
+                            variant: "warn"
+                            size: "sm"
                             text: qsTr("LNG_00822").arg(toolsWindow.overrideCount)
                             visible: toolsWindow.overrideCount > 0
                             enabled: toolsWindow.activeModel !== null && toolsWindow.overrideCount > 0
                             Layout.fillWidth: true
-                            implicitHeight: 28
                             Layout.topMargin: 2
-                            contentItem: Text {
-                                text: resetOverridesBtn.text
-                                color: resetOverridesBtn.hovered ? Theme.textPrimary : Theme.primaryHighlight
-                                font.pixelSize: 11
-                                font.bold: true
-                                elide: Text.ElideRight
-                                horizontalAlignment: Text.AlignHCenter
-                                verticalAlignment: Text.AlignVCenter
-                            }
-                            background: Rectangle {
-                                radius: 5
-                                implicitHeight: 28
-                                color: resetOverridesBtn.pressed ? Theme.primaryTint : (resetOverridesBtn.hovered ? Theme.primaryTint : Theme.primaryTint)
-                                border.color: resetOverridesBtn.hovered ? Theme.primaryHighlight : Theme.warnBorder
-                                border.width: 1
-                            }
                             onClicked: {
                                 toolsWindow.refreshOverrideCount();
                                 if (toolsWindow.activeModel && toolsWindow.overrideCount > 0) {
@@ -364,31 +318,17 @@ ThemedWindow {
                                     { mode: "gpu", label: QT_TR_NOOP("LNG_00857") },
                                     { mode: "cpu", label: QT_TR_NOOP("LNG_00858") }
                                 ]
-                                delegate: Button {
+                                delegate: SettingsButton {
                                     id: layoutHwBtn
+                                    variant: "toggle"
+                                    size: "sm"
+                                    activeTone: modelData.mode === "gpu" ? "ok" : "accent"
                                     text: qsTr(modelData.label)
                                     enabled: toolsWindow.activeModel !== null
                                     highlighted: toolsWindow.activeModel !== null && (String(toolsWindow.activeModel.videoDecodingMode || "") === modelData.mode)
                                     Layout.fillWidth: true
                                     Layout.preferredWidth: 1
                                     Layout.minimumWidth: 0
-                                    implicitHeight: 30
-                                    contentItem: Text {
-                                        text: layoutHwBtn.text
-                                        color: !layoutHwBtn.enabled ? Theme.textDisabled : (layoutHwBtn.highlighted ? (modelData.mode === "gpu" ? Theme.ok : Theme.accent) : Theme.textSecondary)
-                                        font.bold: layoutHwBtn.highlighted
-                                        font.pixelSize: 11
-                                        elide: Text.ElideRight
-                                        horizontalAlignment: Text.AlignHCenter
-                                        verticalAlignment: Text.AlignVCenter
-                                    }
-                                    background: Rectangle {
-                                        radius: 6
-                                        implicitHeight: 30
-                                        color: layoutHwBtn.down ? Theme.bgPressed : (layoutHwBtn.highlighted ? (modelData.mode === "gpu" ? Theme.okTint : Theme.bgSelected) : (layoutHwBtn.hovered ? Theme.bgHover : Theme.bgSurface))
-                                        border.color: !layoutHwBtn.enabled ? Theme.bgSurface : (layoutHwBtn.highlighted ? (modelData.mode === "gpu" ? Theme.ok : Theme.accent) : (layoutHwBtn.hovered ? Theme.borderStrong : Theme.border))
-                                        border.width: layoutHwBtn.highlighted ? 1.5 : 1
-                                    }
                                     onClicked: {
                                         if (toolsWindow.activeModel) {
                                             toolsWindow.activeModel.videoDecodingMode = modelData.mode;
@@ -567,8 +507,10 @@ ThemedWindow {
                                     }
                                 }
 
-                                Button {
+                                SettingsButton {
                                     id: gridCellBtn
+                                    variant: "toggle"
+                                    size: "sm"
                                     text: size
                                     highlighted: toolsWindow.activeModel !== null && toolsWindow.activeModel.size === str2size(size)
                                     enabled: !generalSettings.lockGridSize
@@ -579,22 +521,6 @@ ThemedWindow {
                                         }
                                     }
                                     onPressAndHold: divisionTextField.edit()
-
-                                    background: Rectangle {
-                                        color: gridCellBtn.pressed ? Theme.bgPressed : (gridCellBtn.highlighted ? Theme.primary : (gridCellBtn.hovered ? Theme.bgHover : Theme.bgSurface))
-                                        radius: 6
-                                        border.color: gridCellBtn.highlighted ? Theme.primaryHighlight : (gridCellBtn.hovered ? Theme.textMuted : Theme.border)
-                                        border.width: 1
-                                        opacity: gridCellBtn.enabled ? 1.0 : 0.4
-                                    }
-                                    contentItem: Text {
-                                        text: gridCellBtn.text
-                                        color: gridCellBtn.enabled ? (gridCellBtn.highlighted ? Theme.textOnPrimary : (gridCellBtn.hovered ? Theme.textPrimary : Theme.textSecondary)) : Theme.textDisabled
-                                        font.bold: gridCellBtn.highlighted
-                                        font.pixelSize: 11
-                                        horizontalAlignment: Text.AlignHCenter
-                                        verticalAlignment: Text.AlignVCenter
-                                    }
 
                                     ToolTip.delay: Compact.toolTipDelay
                                     ToolTip.timeout: Compact.toolTipTimeout
@@ -684,61 +610,31 @@ ThemedWindow {
                         Layout.fillWidth: true
                         spacing: 8
 
-                        Button {
+                        SettingsButton {
                             id: btnMergeCells
+                            variant: "primary"
+                            size: "md"
                             text: qsTr("LNG_00292")
                             enabled: toolsWindow.activeLayout ? toolsWindow.activeLayout.mergeCells(true) : false
                             Layout.fillWidth: true
                             Layout.preferredWidth: 1
                             Layout.minimumWidth: 0
-                            implicitHeight: 34
                             onClicked: if (toolsWindow.activeLayout) toolsWindow.activeLayout.mergeCells()
-                            background: Rectangle {
-                                color: !btnMergeCells.enabled ? Theme.bgSurfaceAlt : (btnMergeCells.pressed ? Theme.btnOkPressed : (btnMergeCells.hovered ? Theme.btnOkHover : Theme.btnOkBg))
-                                radius: 6
-                                border.color: !btnMergeCells.enabled ? Theme.border : (btnMergeCells.hovered ? Theme.okBright : Theme.btnOkHover)
-                                border.width: 1
-                                opacity: btnMergeCells.enabled ? 1.0 : 0.45
-                            }
-                            contentItem: Text {
-                                text: btnMergeCells.text
-                                color: btnMergeCells.enabled ? Theme.textOnOk : Theme.textDisabled
-                                font.bold: btnMergeCells.enabled
-                                font.pixelSize: 11
-                                elide: Text.ElideRight
-                                horizontalAlignment: Text.AlignHCenter
-                                verticalAlignment: Text.AlignVCenter
-                            }
                         }
 
-                        Button {
+                        SettingsButton {
                             id: btnSplitCell
+                            variant: "secondary"
+                            size: "md"
                             text: qsTr("LNG_00824")
                             enabled: toolsWindow.activeItem !== null && (toolsWindow.activeItem.columnSpan > 1 || toolsWindow.activeItem.rowSpan > 1)
                             Layout.fillWidth: true
                             Layout.preferredWidth: 1
                             Layout.minimumWidth: 0
-                            implicitHeight: 34
                             onClicked: {
                                 if (toolsWindow.activeLayout && toolsWindow.activeVpIdx >= 0) {
                                     toolsWindow.activeLayout.splitAt(toolsWindow.activeVpIdx);
                                 }
-                            }
-                            background: Rectangle {
-                                color: !btnSplitCell.enabled ? Theme.bgSurfaceAlt : (btnSplitCell.pressed ? Theme.infoHover : (btnSplitCell.hovered ? Theme.infoBright : Theme.info))
-                                radius: 6
-                                border.color: !btnSplitCell.enabled ? Theme.border : (btnSplitCell.hovered ? Theme.infoHover : Theme.info)
-                                border.width: 1
-                                opacity: btnSplitCell.enabled ? 1.0 : 0.45
-                            }
-                            contentItem: Text {
-                                text: btnSplitCell.text
-                                color: btnSplitCell.enabled ? (Theme.isDark ? Theme.textOnAccent : "#ffffff") : Theme.textDisabled
-                                font.bold: btnSplitCell.enabled
-                                font.pixelSize: 11
-                                elide: Text.ElideRight
-                                horizontalAlignment: Text.AlignHCenter
-                                verticalAlignment: Text.AlignVCenter
                             }
                         }
                     }
@@ -789,76 +685,47 @@ ThemedWindow {
                         Layout.fillWidth: true
                         enabled: toolsUnlockSwitch.checked && toolsWindow.activeModel !== null
 
-                        Button {
+                        SettingsButton {
                             id: btn16_9
+                            variant: "toggle"
+                            size: "md"
                             text: qsTr("LNG_00459")
                             highlighted: toolsWindow.activeModel !== null && toolsWindow.activeModel.aspectRatio === Qt.size(16, 9)
                             Layout.fillWidth: true
                             Layout.preferredWidth: 1
                             Layout.minimumWidth: 0
-                            implicitHeight: 32
-                            opacity: enabled ? 1.0 : 0.45
                             onClicked: {
                                 if (toolsWindow.activeModel) {
                                     toolsWindow.activeModel.aspectRatio = Qt.size(16, 9);
                                     rootWindow.setRootWindowRatio(toolsWindow.activeModel.aspectRatio);
                                 }
                             }
-                            background: Rectangle {
-                                color: btn16_9.pressed ? Theme.bgPressed : (btn16_9.highlighted ? Theme.infoBright : (btn16_9.hovered ? Theme.bgHover : Theme.bgSurface))
-                                radius: 6
-                                border.color: btn16_9.highlighted ? Theme.accent : (btn16_9.hovered ? Theme.textMuted : Theme.border)
-                                border.width: 1
-                            }
-                            contentItem: Text {
-                                text: btn16_9.text
-                                color: btn16_9.highlighted ? (Theme.isDark ? Theme.textOnAccent : "#ffffff") : (btn16_9.hovered ? Theme.textPrimary : Theme.textMuted)
-                                font.bold: btn16_9.highlighted
-                                font.pixelSize: 11
-                                elide: Text.ElideRight
-                                horizontalAlignment: Text.AlignHCenter
-                                verticalAlignment: Text.AlignVCenter
-                            }
                         }
-                        Button {
+                        SettingsButton {
                             id: btn4_3
+                            variant: "toggle"
+                            size: "md"
                             text: qsTr("LNG_00458")
                             highlighted: toolsWindow.activeModel !== null && toolsWindow.activeModel.aspectRatio === Qt.size(4, 3)
                             Layout.fillWidth: true
                             Layout.preferredWidth: 1
                             Layout.minimumWidth: 0
-                            implicitHeight: 32
-                            opacity: enabled ? 1.0 : 0.45
                             onClicked: {
                                 if (toolsWindow.activeModel) {
                                     toolsWindow.activeModel.aspectRatio = Qt.size(4, 3);
                                     rootWindow.setRootWindowRatio(toolsWindow.activeModel.aspectRatio);
                                 }
                             }
-                            background: Rectangle {
-                                color: btn4_3.pressed ? Theme.bgPressed : (btn4_3.highlighted ? Theme.infoBright : (btn4_3.hovered ? Theme.bgHover : Theme.bgSurface))
-                                radius: 6
-                                border.color: btn4_3.highlighted ? Theme.accent : (btn4_3.hovered ? Theme.textMuted : Theme.border)
-                                border.width: 1
-                            }
-                            contentItem: Text {
-                                text: btn4_3.text
-                                color: btn4_3.highlighted ? (Theme.isDark ? Theme.textOnAccent : "#ffffff") : (btn4_3.hovered ? Theme.textPrimary : Theme.textMuted)
-                                font.bold: btn4_3.highlighted
-                                font.pixelSize: 11
-                                elide: Text.ElideRight
-                                horizontalAlignment: Text.AlignHCenter
-                                verticalAlignment: Text.AlignVCenter
-                            }
                         }
                     }
 
-                    Button {
+                    SettingsButton {
                         id: btnFullScreen
+                        variant: "toggle"
+                        size: "md"
                         text: qsTr("LNG_00011")
                         highlighted: toolsWindow.isActiveWindowFullScreen
                         Layout.fillWidth: true
-                        implicitHeight: 32
                         onClicked: {
                             if (toolsWindow.isAuxActive) {
                                 var aux = rootWindow.activeLayoutWindow;
@@ -866,20 +733,6 @@ ThemedWindow {
                             } else {
                                 Context.config.fullScreen = !Context.config.fullScreen;
                             }
-                        }
-                        background: Rectangle {
-                            color: btnFullScreen.pressed ? Theme.bgPressed : (btnFullScreen.highlighted ? Theme.infoBright : (btnFullScreen.hovered ? Theme.bgHover : Theme.bgSurface))
-                            radius: 6
-                            border.color: btnFullScreen.highlighted ? Theme.accent : (btnFullScreen.hovered ? Theme.textMuted : Theme.border)
-                            border.width: 1
-                        }
-                        contentItem: Text {
-                            text: btnFullScreen.text
-                            color: btnFullScreen.highlighted ? (Theme.isDark ? Theme.textOnAccent : "#ffffff") : (btnFullScreen.hovered ? Theme.textPrimary : Theme.textMuted)
-                            font.bold: btnFullScreen.highlighted
-                            font.pixelSize: 11
-                            horizontalAlignment: Text.AlignHCenter
-                            verticalAlignment: Text.AlignVCenter
                         }
                     }
                 }

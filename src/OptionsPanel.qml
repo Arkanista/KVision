@@ -1413,10 +1413,9 @@ FocusScope {
                         onClicked: tabsColumn.selectTab(4)
                     }
 
-                        // Layout Tools Page Button (visible in Cloud menu layout, matching cloudit24)
+                        // Layout Tools Page Button
                     Button {
                         id: btnTools
-                        visible: Theme.settingsStyle === "cloud"
                         Layout.fillWidth: true
                         Layout.rightMargin: tabsColumn.activeIndex === 1 ? 0 : (Theme.settingsSidebarPadding + 10)
                         height: Theme.settingsNavItemHeight
@@ -2142,73 +2141,6 @@ FocusScope {
                     }
                 }
 
-                // Cloud sidebar footer: quick Dark/Light toggle
-                RowLayout {
-                    visible: Theme.settingsStyle === "cloud"
-                    Layout.fillWidth: true
-                    Layout.rightMargin: Theme.settingsSidebarPadding + 10
-                    spacing: 8
-
-                    Text {
-                        text: qsTr("LNG_01116")
-                        color: Theme.textMuted
-                        font.pixelSize: Theme.settingsNavFontSize
-                        Layout.fillWidth: true
-                    }
-
-                    Button {
-                        id: cloudThemeDarkBtn
-                        text: qsTr("LNG_01131")
-                        Layout.preferredHeight: 34
-                        leftPadding: 12
-                        rightPadding: 12
-                        hoverEnabled: true
-                        readonly property bool selected: Theme.currentThemeId === "cloud-dark"
-
-                        contentItem: Text {
-                            text: cloudThemeDarkBtn.text
-                            color: Theme.textPrimary
-                            font.pixelSize: Theme.fontSizeBase
-                            font.weight: cloudThemeDarkBtn.selected ? Font.DemiBold : Font.Normal
-                            horizontalAlignment: Text.AlignHCenter
-                            verticalAlignment: Text.AlignVCenter
-                        }
-                        background: Rectangle {
-                            radius: Theme.radiusMd
-                            color: cloudThemeDarkBtn.selected ? Theme.bgSelected : (cloudThemeDarkBtn.hovered ? Theme.bgHover : "transparent")
-                            border.color: cloudThemeDarkBtn.selected ? Theme.accent : Theme.borderStrong
-                            border.width: 1
-                        }
-                        onClicked: Theme.setTheme("cloud-dark")
-                    }
-
-                    Button {
-                        id: cloudThemeLightBtn
-                        text: qsTr("LNG_01132")
-                        Layout.preferredHeight: 34
-                        leftPadding: 12
-                        rightPadding: 12
-                        hoverEnabled: true
-                        readonly property bool selected: Theme.currentThemeId === "cloud-light"
-
-                        contentItem: Text {
-                            text: cloudThemeLightBtn.text
-                            color: Theme.textPrimary
-                            font.pixelSize: Theme.fontSizeBase
-                            font.weight: cloudThemeLightBtn.selected ? Font.DemiBold : Font.Normal
-                            horizontalAlignment: Text.AlignHCenter
-                            verticalAlignment: Text.AlignVCenter
-                        }
-                        background: Rectangle {
-                            radius: Theme.radiusMd
-                            color: cloudThemeLightBtn.selected ? Theme.bgSelected : (cloudThemeLightBtn.hovered ? Theme.bgHover : "transparent")
-                            border.color: cloudThemeLightBtn.selected ? Theme.accent : Theme.borderStrong
-                            border.width: 1
-                        }
-                        onClicked: Theme.setTheme("cloud-light")
-                    }
-                }
-
                 // Classic KVision pulsing update ring
                 MouseArea {
                     id: updateArea
@@ -2446,28 +2378,14 @@ FocusScope {
                                 anchors.fill: parent
                                 spacing: 12
 
-                                Button {
+                                SettingsButton {
                                     id: muteViewportBtn
+                                    variant: "toggle"
+                                    size: "md"
                                     text: qsTr("LNG_00301")
                                     enabled: configUnlockSwitch.checked && (rootOptionsPanel.currentViewportIndex >= 0 && Utils.currentLayout() ? Utils.currentLayout().get(rootOptionsPanel.currentViewportIndex).hasAudio : false)
                                     highlighted: !(rootOptionsPanel.currentViewportIndex >= 0 && Utils.currentModel() && Utils.currentModel().get(rootOptionsPanel.currentViewportIndex).volume > 0 || !viewportSettings.noUnmuteWhenFullScreen && Utils.currentLayout() && Utils.currentLayout().fullScreenIndex >= 0)
                                     Layout.fillWidth: true
-                                    contentItem: Text {
-                                        text: muteViewportBtn.text
-                                        color: !muteViewportBtn.enabled ? Theme.textDisabled : (muteViewportBtn.highlighted ? Theme.accent : Theme.textPrimary)
-                                        font.bold: muteViewportBtn.highlighted
-                                        font.pixelSize: 12
-                                        horizontalAlignment: Text.AlignHCenter
-                                        verticalAlignment: Text.AlignVCenter
-                                    }
-                                    background: Rectangle {
-                                        radius: 6
-                                        implicitWidth: 100
-                                        implicitHeight: 40
-                                        color: muteViewportBtn.down ? Theme.bgPressed : (muteViewportBtn.checked || muteViewportBtn.highlighted ? Theme.bgSelected : (muteViewportBtn.hovered ? Theme.bgHover : Theme.bgSurface))
-                                        border.color: muteViewportBtn.highlighted ? Theme.accent : (muteViewportBtn.hovered ? Theme.borderHover : Theme.border)
-                                        border.width: muteViewportBtn.highlighted || muteViewportBtn.visualFocus ? 1.5 : 1
-                                    }
                                     onClicked: {
                                         if (rootOptionsPanel.currentViewportIndex >= 0) {
                                             if (Utils.currentModel().get(rootOptionsPanel.currentViewportIndex).volume > 0) {
@@ -2698,28 +2616,14 @@ FocusScope {
                                         }
                                     }
 
-                                    Button {
+                                    SettingsButton {
                                         id: divisionGridBtn
+                                        variant: "toggle"
+                                        size: "md"
                                         text: size
                                         highlighted: Utils.currentModel() && Utils.currentModel().size === str2size(size)
                                         enabled: !generalSettings.lockGridSize
                                         anchors.fill: parent
-                                        contentItem: Text {
-                                            text: divisionGridBtn.text
-                                            color: !divisionGridBtn.enabled ? Theme.textDisabled : (divisionGridBtn.highlighted ? Theme.textOnPrimary : Theme.textPrimary)
-                                            font.bold: divisionGridBtn.highlighted
-                                            font.pixelSize: 12
-                                            horizontalAlignment: Text.AlignHCenter
-                                            verticalAlignment: Text.AlignVCenter
-                                        }
-                                        background: Rectangle {
-                                            radius: 6
-                                            implicitWidth: 100
-                                            implicitHeight: 40
-                                            color: divisionGridBtn.down ? Theme.bgPressed : (divisionGridBtn.checked || divisionGridBtn.highlighted ? Theme.primary : (divisionGridBtn.hovered ? Theme.bgHover : Theme.bgSurface))
-                                            border.color: divisionGridBtn.highlighted ? Theme.primaryHighlight : (divisionGridBtn.hovered ? Theme.borderHover : Theme.border)
-                                            border.width: divisionGridBtn.highlighted || divisionGridBtn.visualFocus ? 1.5 : 1
-                                        }
                                         onClicked: {
                                             if (Utils.currentModel()) {
                                                 Utils.currentModel().size = str2size(size);
@@ -2806,27 +2710,13 @@ FocusScope {
                                 spacing: 12
                                 Layout.fillWidth: true
 
-                                Button {
+                                SettingsButton {
                                     id: aspectRatio169Btn
+                                    variant: "toggle"
+                                    size: "md"
                                     text: "16:9 Aspect Ratio"
                                     highlighted: Utils.currentModel() && Utils.currentModel().aspectRatio === Qt.size(16, 9)
                                     Layout.fillWidth: true
-                                    contentItem: Text {
-                                        text: aspectRatio169Btn.text
-                                        color: aspectRatio169Btn.highlighted ? Theme.textOnAccent : Theme.textPrimary
-                                        font.bold: aspectRatio169Btn.highlighted
-                                        font.pixelSize: 12
-                                        horizontalAlignment: Text.AlignHCenter
-                                        verticalAlignment: Text.AlignVCenter
-                                    }
-                                    background: Rectangle {
-                                        radius: 6
-                                        implicitWidth: 100
-                                        implicitHeight: 40
-                                        color: aspectRatio169Btn.down ? Theme.bgPressed : (aspectRatio169Btn.checked || aspectRatio169Btn.highlighted ? Theme.accent : (aspectRatio169Btn.hovered ? Theme.bgHover : Theme.bgSurface))
-                                        border.color: aspectRatio169Btn.highlighted ? Theme.accentHover : (aspectRatio169Btn.hovered ? Theme.borderHover : Theme.border)
-                                        border.width: aspectRatio169Btn.highlighted || aspectRatio169Btn.visualFocus ? 1.5 : 1
-                                    }
                                     onClicked: {
                                         if (Utils.currentModel()) {
                                             Utils.currentModel().aspectRatio = Qt.size(16, 9);
@@ -2834,27 +2724,13 @@ FocusScope {
                                         }
                                     }
                                 }
-                                Button {
+                                SettingsButton {
                                     id: aspectRatio43Btn
+                                    variant: "toggle"
+                                    size: "md"
                                     text: "4:3 Aspect Ratio"
                                     highlighted: Utils.currentModel() && Utils.currentModel().aspectRatio === Qt.size(4, 3)
                                     Layout.fillWidth: true
-                                    contentItem: Text {
-                                        text: aspectRatio43Btn.text
-                                        color: aspectRatio43Btn.highlighted ? Theme.textOnAccent : Theme.textPrimary
-                                        font.bold: aspectRatio43Btn.highlighted
-                                        font.pixelSize: 12
-                                        horizontalAlignment: Text.AlignHCenter
-                                        verticalAlignment: Text.AlignVCenter
-                                    }
-                                    background: Rectangle {
-                                        radius: 6
-                                        implicitWidth: 100
-                                        implicitHeight: 40
-                                        color: aspectRatio43Btn.down ? Theme.bgPressed : (aspectRatio43Btn.checked || aspectRatio43Btn.highlighted ? Theme.accent : (aspectRatio43Btn.hovered ? Theme.bgHover : Theme.bgSurface))
-                                        border.color: aspectRatio43Btn.highlighted ? Theme.accentHover : (aspectRatio43Btn.hovered ? Theme.borderHover : Theme.border)
-                                        border.width: aspectRatio43Btn.highlighted || aspectRatio43Btn.visualFocus ? 1.5 : 1
-                                    }
                                     onClicked: {
                                         if (Utils.currentModel()) {
                                             Utils.currentModel().aspectRatio = Qt.size(4, 3);
@@ -2864,27 +2740,13 @@ FocusScope {
                                 }
                             }
 
-                            Button {
+                            SettingsButton {
                                 id: fullscreenModeBtn
+                                variant: "toggle"
+                                size: "md"
                                 text: qsTr("LNG_00011")
                                 highlighted: Context.config.fullScreen
                                 Layout.fillWidth: true
-                                contentItem: Text {
-                                    text: fullscreenModeBtn.text
-                                    color: fullscreenModeBtn.highlighted ? Theme.textOnAccent : Theme.textPrimary
-                                    font.bold: fullscreenModeBtn.highlighted
-                                    font.pixelSize: 12
-                                    horizontalAlignment: Text.AlignHCenter
-                                    verticalAlignment: Text.AlignVCenter
-                                }
-                                background: Rectangle {
-                                    radius: 6
-                                    implicitWidth: 100
-                                    implicitHeight: 40
-                                    color: fullscreenModeBtn.down ? Theme.bgPressed : (fullscreenModeBtn.checked || fullscreenModeBtn.highlighted ? Theme.accent : (fullscreenModeBtn.hovered ? Theme.bgHover : Theme.bgSurface))
-                                    border.color: fullscreenModeBtn.highlighted ? Theme.accentHover : (fullscreenModeBtn.hovered ? Theme.borderHover : Theme.border)
-                                    border.width: fullscreenModeBtn.highlighted || fullscreenModeBtn.visualFocus ? 1.5 : 1
-                                }
                                 onClicked: Context.config.fullScreen = !Context.config.fullScreen
                             }
                         }
@@ -2921,27 +2783,13 @@ FocusScope {
                             anchors.fill: parent
                             spacing: 10
 
-                            Button {
+                            SettingsButton {
                                 id: mergeCellsBtn
+                                variant: "primary"
+                                size: "md"
                                 text: qsTr("LNG_00292")
                                 enabled: Utils.currentLayout() ? Utils.currentLayout().mergeCells(true) : false
                                 Layout.fillWidth: true
-                                contentItem: Text {
-                                    text: mergeCellsBtn.text
-                                    color: mergeCellsBtn.enabled ? Theme.textOnOk : Theme.textDisabled
-                                    font.bold: mergeCellsBtn.enabled
-                                    font.pixelSize: 12
-                                    horizontalAlignment: Text.AlignHCenter
-                                    verticalAlignment: Text.AlignVCenter
-                                }
-                                background: Rectangle {
-                                    radius: 6
-                                    implicitWidth: 100
-                                    implicitHeight: 40
-                                    color: !mergeCellsBtn.enabled ? Theme.bgSurfaceAlt : (mergeCellsBtn.down ? Theme.btnOkPressed : (mergeCellsBtn.hovered ? Theme.btnOkHover : Theme.btnOkBg))
-                                    border.color: !mergeCellsBtn.enabled ? Theme.border : (mergeCellsBtn.hovered ? Theme.okBright : Theme.btnOkHover)
-                                    border.width: 1
-                                }
                                 onClicked: if (Utils.currentLayout()) Utils.currentLayout().mergeCells()
                             }
                         }
@@ -3147,30 +2995,17 @@ FocusScope {
                                 }
                             }
 
-                            Button {
+                            SettingsButton {
                                 id: addNvrPresetBtn
+                                variant: "primary"
+                                size: "md"
                                 text: qsTr("LNG_00275")
                                 Layout.fillWidth: true
-                                implicitHeight: 32
                                 onClicked: {
                                     var l = layoutsCollectionModel.append();
                                     l.size = Qt.size(2, 2);
                                     l.isNvrPreset = true;
                                     stackLayout.currentIndex = layoutsCollectionModel.count - 1;
-                                }
-                                background: Rectangle {
-                                    color: addNvrPresetBtn.pressed ? Theme.btnOkPressed : (addNvrPresetBtn.hovered ? Theme.btnOkHover : Theme.btnOkBg)
-                                    radius: 6
-                                    border.color: addNvrPresetBtn.hovered ? Theme.okBright : Theme.btnOkHover
-                                    border.width: 1
-                                }
-                                contentItem: Text {
-                                    text: addNvrPresetBtn.text
-                                    color: Theme.textOnOk
-                                    font.bold: true
-                                    font.pixelSize: 11
-                                    horizontalAlignment: Text.AlignHCenter
-                                    verticalAlignment: Text.AlignVCenter
                                 }
                             }
                         }
@@ -3237,28 +3072,15 @@ FocusScope {
                                 }
                             }
 
-                            Button {
+                            SettingsButton {
                                 id: addPresetBtn
+                                variant: "primary"
+                                size: "md"
                                 text: qsTr("LNG_00285")
                                 Layout.fillWidth: true
-                                implicitHeight: 32
                                 onClicked: {
                                     var l = layoutsCollectionModel.append();
                                     l.size = Qt.size(3, 3);
-                                }
-                                background: Rectangle {
-                                    color: addPresetBtn.pressed ? Theme.btnOkPressed : (addPresetBtn.hovered ? Theme.btnOkHover : Theme.btnOkBg)
-                                    radius: 6
-                                    border.color: addPresetBtn.hovered ? Theme.okBright : Theme.btnOkHover
-                                    border.width: 1
-                                }
-                                contentItem: Text {
-                                    text: addPresetBtn.text
-                                    color: Theme.textOnOk
-                                    font.bold: true
-                                    font.pixelSize: 11
-                                    horizontalAlignment: Text.AlignHCenter
-                                    verticalAlignment: Text.AlignVCenter
                                 }
                             }
                         }
@@ -3569,27 +3391,11 @@ FocusScope {
                                 Layout.fillWidth: true
                                 spacing: 10
 
-                                Button {
+                                SettingsButton {
                                     id: resetWindowPositionsButton
+                                    variant: "secondary"
+                                    size: "sm"
                                     text: qsTr("LNG_01008")
-                                    Layout.preferredHeight: 30
-                                    leftPadding: 14
-                                    rightPadding: 14
-
-                                    contentItem: Text {
-                                        text: resetWindowPositionsButton.text
-                                        color: Theme.textPrimary
-                                        font.pixelSize: 12
-                                        horizontalAlignment: Text.AlignHCenter
-                                        verticalAlignment: Text.AlignVCenter
-                                    }
-
-                                    background: Rectangle {
-                                        color: resetWindowPositionsButton.pressed ? Theme.bgPressed : (resetWindowPositionsButton.hovered ? Theme.bgHover : Theme.bgSurface)
-                                        border.color: resetWindowPositionsButton.hovered ? Theme.accent : Theme.border
-                                        radius: 4
-                                    }
-
                                     onClicked: {
                                         rootWindow.resetAllWindowPlacements();
                                         resetPlacementFeedbackText.visible = true;
@@ -3647,30 +3453,12 @@ FocusScope {
                                 Layout.fillWidth: true
                                 spacing: 12
 
-                                Button {
+                                SettingsButton {
                                     id: manualUpdateCheckButton
+                                    variant: "secondary"
+                                    size: "sm"
                                     text: qsTr("LNG_00696")
                                     enabled: !(typeof rootWindow !== "undefined" && rootWindow && rootWindow.isCheckingUpdates)
-                                    Layout.preferredHeight: 30
-                                    leftPadding: 14
-                                    rightPadding: 14
-
-                                    contentItem: Text {
-                                        text: manualUpdateCheckButton.text
-                                        color: manualUpdateCheckButton.enabled ? Theme.textPrimary : Theme.textMuted
-                                        font.pixelSize: 12
-                                        font.bold: true
-                                        horizontalAlignment: Text.AlignHCenter
-                                        verticalAlignment: Text.AlignVCenter
-                                    }
-
-                                    background: Rectangle {
-                                        color: !manualUpdateCheckButton.enabled ? Theme.bgPanel : (manualUpdateCheckButton.pressed ? Theme.bgPressed : (manualUpdateCheckButton.hovered ? Theme.bgHover : Theme.bgSurface))
-                                        radius: 6
-                                        border.color: manualUpdateCheckButton.hovered && manualUpdateCheckButton.enabled ? Theme.accent : Theme.border
-                                        border.width: 1
-                                    }
-
                                     onClicked: {
                                         if (typeof rootWindow !== "undefined" && rootWindow) {
                                             rootWindow.checkForUpdates(true);
@@ -3751,27 +3539,12 @@ FocusScope {
                                         }
                                     }
 
-                                    Button {
+                                    SettingsButton {
                                         id: saveUpdateChannelBtn
+                                        variant: "primary"
+                                        size: "sm"
                                         text: qsTr("LNG_00895")
                                         enabled: unlockUpdateChannelCheckbox.checked
-                                        Layout.preferredHeight: 30
-                                        leftPadding: 12
-                                        rightPadding: 12
-                                        contentItem: Text {
-                                            text: saveUpdateChannelBtn.text
-                                            color: saveUpdateChannelBtn.enabled ? Theme.accent : Theme.textDisabled
-                                            font.pixelSize: 12
-                                            font.bold: true
-                                            horizontalAlignment: Text.AlignHCenter
-                                            verticalAlignment: Text.AlignVCenter
-                                        }
-                                        background: Rectangle {
-                                            color: !saveUpdateChannelBtn.enabled ? Theme.bgPanel : (saveUpdateChannelBtn.hovered ? Theme.accentTint : Theme.bgSelected)
-                                            radius: 6
-                                            border.color: saveUpdateChannelBtn.enabled ? Theme.accent : Theme.bgSurface
-                                            border.width: 1
-                                        }
                                         onClicked: {
                                             if (rootWindow.setUpdateChannel(updateChannelField.text)) {
                                                 updateChannelSection.feedbackOk = true;
@@ -3784,27 +3557,12 @@ FocusScope {
                                         }
                                     }
 
-                                    Button {
+                                    SettingsButton {
                                         id: resetUpdateChannelBtn
+                                        variant: "secondary"
+                                        size: "sm"
                                         text: qsTr("LNG_00896")
                                         enabled: unlockUpdateChannelCheckbox.checked
-                                        Layout.preferredHeight: 30
-                                        leftPadding: 12
-                                        rightPadding: 12
-                                        contentItem: Text {
-                                            text: resetUpdateChannelBtn.text
-                                            color: resetUpdateChannelBtn.enabled ? Theme.textBright : Theme.textDisabled
-                                            font.pixelSize: 12
-                                            font.bold: true
-                                            horizontalAlignment: Text.AlignHCenter
-                                            verticalAlignment: Text.AlignVCenter
-                                        }
-                                        background: Rectangle {
-                                            color: !resetUpdateChannelBtn.enabled ? Theme.bgPanel : (resetUpdateChannelBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                                            radius: 6
-                                            border.color: resetUpdateChannelBtn.enabled ? Theme.border : Theme.bgSurface
-                                            border.width: 1
-                                        }
                                         onClicked: {
                                             rootWindow.setUpdateChannel("");
                                             updateChannelField.text = "";
@@ -4326,23 +4084,14 @@ FocusScope {
                                             }
                                         }
 
-                                        Button {
+                                        SettingsButton {
                                             id: btnBrowseSnapshot
+                                            variant: "secondary"
+                                            size: "sm"
                                             text: "..."
-                                            Layout.preferredWidth: 32
-                                            Layout.preferredHeight: 30
-                                            contentItem: Text {
-                                                text: btnBrowseSnapshot.text
-                                                font.bold: true
-                                                color: Theme.textPrimary
-                                                horizontalAlignment: Text.AlignHCenter
-                                                verticalAlignment: Text.AlignVCenter
-                                            }
-                                            background: Rectangle {
-                                                color: btnBrowseSnapshot.pressed ? Theme.bgPressed : (btnBrowseSnapshot.hovered ? Theme.bgHover : Theme.bgSurface)
-                                                radius: 6
-                                                border.color: Theme.border
-                                            }
+                                            Layout.preferredWidth: 36
+                                            leftPadding: 0
+                                            rightPadding: 0
                                             onClicked: {
                                                  var initial = snapshotPathField.text;
                                                  if (!Context.dirExists(initial)) {
@@ -4389,23 +4138,14 @@ FocusScope {
                                             }
                                         }
 
-                                        Button {
+                                        SettingsButton {
                                             id: btnBrowseVideo
+                                            variant: "secondary"
+                                            size: "sm"
                                             text: "..."
-                                            Layout.preferredWidth: 32
-                                            Layout.preferredHeight: 30
-                                            contentItem: Text {
-                                                text: btnBrowseVideo.text
-                                                font.bold: true
-                                                color: Theme.textPrimary
-                                                horizontalAlignment: Text.AlignHCenter
-                                                verticalAlignment: Text.AlignVCenter
-                                            }
-                                            background: Rectangle {
-                                                color: btnBrowseVideo.pressed ? Theme.bgPressed : (btnBrowseVideo.hovered ? Theme.bgHover : Theme.bgSurface)
-                                                radius: 6
-                                                border.color: Theme.border
-                                            }
+                                            Layout.preferredWidth: 36
+                                            leftPadding: 0
+                                            rightPadding: 0
                                             onClicked: {
                                                  var initial = videoPathField.text;
                                                  if (!Context.dirExists(initial)) {
@@ -4447,30 +4187,15 @@ FocusScope {
                                                 { mode: "default", label: QT_TR_NOOP("LNG_00809") },
                                                 { mode: "custom", label: QT_TR_NOOP("LNG_00810") }
                                             ]
-                                            delegate: Button {
+                                            delegate: SettingsButton {
                                                 id: tempModeBtn
+                                                variant: "toggle"
+                                                size: "md"
                                                 text: qsTr(modelData.label)
                                                 highlighted: generalSettings.downloadTempMode === modelData.mode
                                                 Layout.fillWidth: true
                                                 Layout.preferredWidth: 1
                                                 Layout.minimumWidth: 0
-                                                implicitHeight: 32
-                                                contentItem: Text {
-                                                    text: tempModeBtn.text
-                                                    color: tempModeBtn.highlighted ? Theme.accent : Theme.textSecondary
-                                                    font.bold: tempModeBtn.highlighted
-                                                    font.pixelSize: 12
-                                                    elide: Text.ElideRight
-                                                    horizontalAlignment: Text.AlignHCenter
-                                                    verticalAlignment: Text.AlignVCenter
-                                                }
-                                                background: Rectangle {
-                                                    radius: 6
-                                                    implicitHeight: 32
-                                                    color: tempModeBtn.down ? Theme.bgPressed : (tempModeBtn.highlighted ? Theme.bgSelected : (tempModeBtn.hovered ? Theme.bgHover : Theme.bgSurface))
-                                                    border.color: tempModeBtn.highlighted ? Theme.accent : (tempModeBtn.hovered ? Theme.borderStrong : Theme.border)
-                                                    border.width: tempModeBtn.highlighted ? 1.5 : 1
-                                                }
                                                 onClicked: setPersistedSetting(generalSettings, "", "downloadTempMode", modelData.mode)
                                             }
                                         }
@@ -4502,23 +4227,14 @@ FocusScope {
                                             }
                                         }
 
-                                        Button {
+                                        SettingsButton {
                                             id: btnBrowseDownloadTemp
+                                            variant: "secondary"
+                                            size: "sm"
                                             text: "..."
-                                            Layout.preferredWidth: 32
-                                            Layout.preferredHeight: 30
-                                            contentItem: Text {
-                                                text: btnBrowseDownloadTemp.text
-                                                font.bold: true
-                                                color: Theme.textPrimary
-                                                horizontalAlignment: Text.AlignHCenter
-                                                verticalAlignment: Text.AlignVCenter
-                                            }
-                                            background: Rectangle {
-                                                color: btnBrowseDownloadTemp.pressed ? Theme.bgPressed : (btnBrowseDownloadTemp.hovered ? Theme.bgHover : Theme.bgSurface)
-                                                radius: 6
-                                                border.color: Theme.border
-                                            }
+                                            Layout.preferredWidth: 36
+                                            leftPadding: 0
+                                            rightPadding: 0
                                             onClicked: {
                                                 var initial = downloadTempPathField.text;
                                                 if (!Context.dirExists(initial)) {
@@ -4547,10 +4263,10 @@ FocusScope {
                                 Layout.fillWidth: true
                                 spacing: 8
 
-                                CctvButton {
+                                SettingsButton {
+                                    variant: "primary"
+                                    size: "md"
                                     text: qsTr("LNG_00234")
-                                    isCeladon: true
-                                    cornerRadius: 6
                                     Layout.fillWidth: true
                                     onClicked: {
                                         var path = Context.sanitizePlatformPath(generalSettings.snapshotPath, Context.defaultPicturesPath());
@@ -4558,10 +4274,10 @@ FocusScope {
                                     }
                                 }
 
-                                CctvButton {
+                                SettingsButton {
+                                    variant: "primary"
+                                    size: "md"
                                     text: qsTr("LNG_00233")
-                                    isCeladon: true
-                                    cornerRadius: 6
                                     Layout.fillWidth: true
                                     onClicked: {
                                         var path = Context.sanitizePlatformPath(generalSettings.videoPath, Context.defaultMoviesPath());
@@ -4650,10 +4366,10 @@ FocusScope {
                                         }
                                     }
 
-                                    CctvButton {
+                                    SettingsButton {
+                                        variant: "primary"
+                                        size: "md"
                                         Layout.fillWidth: true
-                                        isCeladon: true
-                                        cornerRadius: 6
                                         text: qsTr("LNG_00229")
                                         onClicked: {
                                             var opts = layoutsCollectionSettings.toJSValue("defaultAVFormatOptions");
@@ -5062,30 +4778,15 @@ FocusScope {
                                             { mode: "fit", label: QT_TR_NOOP("LNG_00787") },
                                             { mode: "stretch", label: QT_TR_NOOP("LNG_00788") }
                                         ]
-                                        delegate: Button {
+                                        delegate: SettingsButton {
                                             id: fillModeBtn
+                                            variant: "toggle"
+                                            size: "md"
                                             text: qsTr(modelData.label)
                                             highlighted: generalSettings.videoFillMode === modelData.mode
                                             Layout.fillWidth: true
                                             Layout.preferredWidth: 1
                                             Layout.minimumWidth: 0
-                                            implicitHeight: 34
-                                            contentItem: Text {
-                                                text: fillModeBtn.text
-                                                color: fillModeBtn.highlighted ? Theme.accent : Theme.textSecondary
-                                                font.bold: fillModeBtn.highlighted
-                                                font.pixelSize: 12
-                                                elide: Text.ElideRight
-                                                horizontalAlignment: Text.AlignHCenter
-                                                verticalAlignment: Text.AlignVCenter
-                                            }
-                                            background: Rectangle {
-                                                radius: 6
-                                                implicitHeight: 34
-                                                color: fillModeBtn.down ? Theme.bgPressed : (fillModeBtn.highlighted ? Theme.bgSelected : (fillModeBtn.hovered ? Theme.bgHover : Theme.bgSurface))
-                                                border.color: fillModeBtn.highlighted ? Theme.accent : (fillModeBtn.hovered ? Theme.borderStrong : Theme.border)
-                                                border.width: fillModeBtn.highlighted ? 1.5 : 1
-                                            }
                                             onClicked: setPersistedSetting(generalSettings, "", "videoFillMode", modelData.mode)
                                         }
                                     }
@@ -5109,43 +4810,16 @@ FocusScope {
                                         implicitHeight: resetViewportFillBtn.implicitHeight
                                         Layout.preferredHeight: 30
 
-                                        Button {
+                                        SettingsButton {
                                             id: resetViewportFillBtn
+                                            variant: "warn"
+                                            size: "sm"
                                             anchors.verticalCenter: parent.verticalCenter
-                                            leftPadding: 12
-                                            rightPadding: 12
-                                            implicitHeight: 30
                                             enabled: rootOptionsPanel.viewportFillOverridesCount > 0
-                                            opacity: enabled ? 1.0 : 0.45
                                             text: rootOptionsPanel.viewportFillOverridesCount > 0
                                                   ? (qsTr("LNG_00827") + " (" + rootOptionsPanel.viewportFillOverridesCount + ")")
                                                   : qsTr("LNG_00827")
-
-                                            contentItem: RowLayout {
-                                                spacing: 6
-                                                Image {
-                                                    Layout.preferredWidth: 13
-                                                    Layout.preferredHeight: 13
-                                                    fillMode: Image.PreserveAspectFit
-                                                    sourceSize: Qt.size(26, 26)
-                                                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.primaryHighlight) + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><polyline points='1 4 1 10 7 10'/><path d='M3.51 15a9 9 0 1 0 2.13-9.36L1 10'/></svg>"
-                                                }
-                                                Text {
-                                                    text: resetViewportFillBtn.text
-                                                    color: resetViewportFillBtn.hovered && resetViewportFillBtn.enabled ? Theme.textPrimary : Theme.primaryHighlight
-                                                    font.pixelSize: 11
-                                                    font.bold: true
-                                                    horizontalAlignment: Text.AlignHCenter
-                                                    verticalAlignment: Text.AlignVCenter
-                                                }
-                                            }
-                                            background: Rectangle {
-                                                radius: 6
-                                                implicitHeight: 30
-                                                color: resetViewportFillBtn.pressed ? Theme.primaryTint : (resetViewportFillBtn.hovered && resetViewportFillBtn.enabled ? Theme.primaryTint : Theme.primaryTint)
-                                                border.color: resetViewportFillBtn.hovered && resetViewportFillBtn.enabled ? Theme.primaryHighlight : Theme.warnBorder
-                                                border.width: 1
-                                            }
+                                            iconSource: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.warn) + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><polyline points='1 4 1 10 7 10'/><path d='M3.51 15a9 9 0 1 0 2.13-9.36L1 10'/></svg>"
                                             onClicked: {
                                                 rootOptionsPanel.refreshViewportFillOverridesCount();
                                                 if (rootOptionsPanel.viewportFillOverridesCount > 0) {
@@ -5910,10 +5584,10 @@ FocusScope {
                                 Layout.fillWidth: true
                             }
 
-                            CctvButton {
+                            SettingsButton {
+                                variant: "primary"
+                                size: "md"
                                 text: qsTr("LNG_00555")
-                                isCeladon: true
-                                cornerRadius: 6
                                 Layout.fillWidth: true
                                 onClicked: {
                                     if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.flushSettingsToDisk) {
@@ -5971,10 +5645,10 @@ FocusScope {
                                 Layout.fillWidth: true
                             }
 
-                            CctvButton {
+                            SettingsButton {
+                                variant: "primary"
+                                size: "md"
                                 text: qsTr("LNG_00558")
-                                isCeladon: true
-                                cornerRadius: 6
                                 Layout.fillWidth: true
                                 onClicked: {
                                     var sourcePath = Context.selectImportConfigFile(qsTr("LNG_00558"), Context.configDirPath());
@@ -6045,10 +5719,10 @@ FocusScope {
                                 }
                             }
 
-                            CctvButton {
+                            SettingsButton {
+                                variant: "primary"
+                                size: "md"
                                 text: qsTr("LNG_00560")
-                                isCeladon: true
-                                cornerRadius: 6
                                 Layout.fillWidth: true
                                 onClicked: {
                                     var dirPath = Context.configDirPath();
@@ -6264,28 +5938,15 @@ FocusScope {
 
                                 Repeater {
                                     model: ["cpu", "auto"]
-                                    delegate: Button {
+                                    delegate: SettingsButton {
                                         id: gpuModeBtn
+                                        variant: "toggle"
+                                        size: "md"
+                                        activeTone: modelData === "auto" ? "ok" : "accent"
                                         text: modelData === "cpu" ? qsTr("LNG_00838") : qsTr("LNG_00839")
                                         highlighted: generalSettings.videoDecodingMode === modelData
                                         Layout.fillWidth: true
                                         Layout.preferredWidth: 1
-                                        implicitHeight: 34
-                                        contentItem: Text {
-                                            text: gpuModeBtn.text
-                                            color: gpuModeBtn.highlighted ? (modelData === "auto" ? Theme.ok : Theme.accent) : Theme.textSecondary
-                                            font.bold: gpuModeBtn.highlighted
-                                            font.pixelSize: 12
-                                            elide: Text.ElideRight
-                                            horizontalAlignment: Text.AlignHCenter
-                                            verticalAlignment: Text.AlignVCenter
-                                        }
-                                        background: Rectangle {
-                                            radius: 6
-                                            color: gpuModeBtn.down ? Theme.bgPressed : (gpuModeBtn.highlighted ? (modelData === "auto" ? Theme.okTint : Theme.bgSelected) : (gpuModeBtn.hovered ? Theme.bgHover : Theme.bgSurface))
-                                            border.color: gpuModeBtn.highlighted ? (modelData === "auto" ? Theme.ok : Theme.accent) : Theme.border
-                                            border.width: gpuModeBtn.highlighted ? 1.5 : 1
-                                        }
                                         onClicked: {
                                             setPersistedSetting(generalSettings, "", "videoDecodingMode", modelData);
                                             if (modelData === "auto" && !VideoDecoding.checked && !VideoDecoding.checking) {
@@ -6315,25 +5976,15 @@ FocusScope {
                                     RowLayout {
                                         spacing: 4
 
-                                        Button {
+                                        SettingsButton {
                                             id: maxGpuSlotsMinus
-                                            implicitWidth: 26
-                                            implicitHeight: 28
+                                            variant: "secondary"
+                                            size: "sm"
+                                            implicitWidth: 30
+                                            leftPadding: 0
+                                            rightPadding: 0
+                                            text: "\u2212"
                                             enabled: generalSettings.maxGpuSlots > 1
-                                            contentItem: Text {
-                                                text: "\u2212"
-                                                color: maxGpuSlotsMinus.enabled ? (maxGpuSlotsMinus.hovered ? Theme.accent : Theme.textSecondary) : Theme.textSubtle
-                                                font.pixelSize: 13
-                                                font.bold: true
-                                                horizontalAlignment: Text.AlignHCenter
-                                                verticalAlignment: Text.AlignVCenter
-                                            }
-                                            background: Rectangle {
-                                                radius: 4
-                                                color: maxGpuSlotsMinus.down ? Theme.bgSelected : (maxGpuSlotsMinus.hovered && maxGpuSlotsMinus.enabled ? Theme.border : Theme.bgSurface)
-                                                border.color: maxGpuSlotsMinus.hovered && maxGpuSlotsMinus.enabled ? Theme.accent : Theme.border
-                                                border.width: 1
-                                            }
                                             onClicked: {
                                                 var next = Math.max(1, generalSettings.maxGpuSlots - 1);
                                                 setPersistedSetting(generalSettings, "", "maxGpuSlots", next);
@@ -6376,25 +6027,15 @@ FocusScope {
                                             }
                                         }
 
-                                        Button {
+                                        SettingsButton {
                                             id: maxGpuSlotsPlus
-                                            implicitWidth: 26
-                                            implicitHeight: 28
+                                            variant: "secondary"
+                                            size: "sm"
+                                            implicitWidth: 30
+                                            leftPadding: 0
+                                            rightPadding: 0
+                                            text: "+"
                                             enabled: generalSettings.maxGpuSlots < 64
-                                            contentItem: Text {
-                                                text: "+"
-                                                color: maxGpuSlotsPlus.enabled ? (maxGpuSlotsPlus.hovered ? Theme.accent : Theme.textSecondary) : Theme.textSubtle
-                                                font.pixelSize: 13
-                                                font.bold: true
-                                                horizontalAlignment: Text.AlignHCenter
-                                                verticalAlignment: Text.AlignVCenter
-                                            }
-                                            background: Rectangle {
-                                                radius: 4
-                                                color: maxGpuSlotsPlus.down ? Theme.bgSelected : (maxGpuSlotsPlus.hovered && maxGpuSlotsPlus.enabled ? Theme.border : Theme.bgSurface)
-                                                border.color: maxGpuSlotsPlus.hovered && maxGpuSlotsPlus.enabled ? Theme.accent : Theme.border
-                                                border.width: 1
-                                            }
                                             onClicked: {
                                                 var next = Math.min(64, generalSettings.maxGpuSlots + 1);
                                                 setPersistedSetting(generalSettings, "", "maxGpuSlots", next);
@@ -6435,25 +6076,15 @@ FocusScope {
                                 RowLayout {
                                     spacing: 4
 
-                                    Button {
+                                    SettingsButton {
                                         id: maxGpuStreamsMinus
-                                        implicitWidth: 26
-                                        implicitHeight: 28
+                                        variant: "secondary"
+                                        size: "sm"
+                                        implicitWidth: 30
+                                        leftPadding: 0
+                                        rightPadding: 0
+                                        text: "\u2212"
                                         enabled: generalSettings.maxGpuStreams > 1
-                                        contentItem: Text {
-                                            text: "\u2212"
-                                            color: maxGpuStreamsMinus.enabled ? (maxGpuStreamsMinus.hovered ? Theme.accent : Theme.textSecondary) : Theme.textSubtle
-                                            font.pixelSize: 13
-                                            font.bold: true
-                                            horizontalAlignment: Text.AlignHCenter
-                                            verticalAlignment: Text.AlignVCenter
-                                        }
-                                        background: Rectangle {
-                                            radius: 4
-                                            color: maxGpuStreamsMinus.down ? Theme.bgSelected : (maxGpuStreamsMinus.hovered && maxGpuStreamsMinus.enabled ? Theme.border : Theme.bgSurface)
-                                            border.color: maxGpuStreamsMinus.hovered && maxGpuStreamsMinus.enabled ? Theme.accent : Theme.border
-                                            border.width: 1
-                                        }
                                         onClicked: {
                                             var next = Math.max(1, generalSettings.maxGpuStreams - 1);
                                             setPersistedSetting(generalSettings, "", "maxGpuStreams", next);
@@ -6494,25 +6125,15 @@ FocusScope {
                                         }
                                     }
 
-                                    Button {
+                                    SettingsButton {
                                         id: maxGpuStreamsPlus
-                                        implicitWidth: 26
-                                        implicitHeight: 28
+                                        variant: "secondary"
+                                        size: "sm"
+                                        implicitWidth: 30
+                                        leftPadding: 0
+                                        rightPadding: 0
+                                        text: "+"
                                         enabled: generalSettings.maxGpuStreams < 64
-                                        contentItem: Text {
-                                            text: "+"
-                                            color: maxGpuStreamsPlus.enabled ? (maxGpuStreamsPlus.hovered ? Theme.accent : Theme.textSecondary) : Theme.textSubtle
-                                            font.pixelSize: 13
-                                            font.bold: true
-                                            horizontalAlignment: Text.AlignHCenter
-                                            verticalAlignment: Text.AlignVCenter
-                                        }
-                                        background: Rectangle {
-                                            radius: 4
-                                            color: maxGpuStreamsPlus.down ? Theme.bgSelected : (maxGpuStreamsPlus.hovered && maxGpuStreamsPlus.enabled ? Theme.border : Theme.bgSurface)
-                                            border.color: maxGpuStreamsPlus.hovered && maxGpuStreamsPlus.enabled ? Theme.accent : Theme.border
-                                            border.width: 1
-                                        }
                                         onClicked: {
                                             var next = Math.min(64, generalSettings.maxGpuStreams + 1);
                                             setPersistedSetting(generalSettings, "", "maxGpuStreams", next);
@@ -6642,35 +6263,15 @@ FocusScope {
 
                                 Repeater {
                                     model: ["normal", "eco", "ultra_eco"]
-                                    delegate: Button {
+                                    delegate: SettingsButton {
                                         id: perfBtn
+                                        variant: "toggle"
+                                        size: "md"
+                                        activeTone: modelData === "eco" ? "ok" : (modelData === "ultra_eco" ? "primary" : "accent")
                                         text: modelData === "normal" ? qsTr("LNG_00958") : (modelData === "eco" ? (qsTr("LNG_00959") + " (" + generalSettings.ecoMaxFps + " FPS)") : qsTr("LNG_00960"))
                                         highlighted: generalSettings.performanceProfile === modelData
                                         Layout.fillWidth: true
                                         Layout.preferredWidth: 1
-                                        implicitHeight: 34
-                                        contentItem: Text {
-                                            text: perfBtn.text
-                                            color: perfBtn.highlighted
-                                                ? (modelData === "eco" ? Theme.ok : (modelData === "ultra_eco" ? Theme.primaryTextSoft : Theme.accent))
-                                                : Theme.textSecondary
-                                            font.bold: perfBtn.highlighted
-                                            font.pixelSize: 12
-                                            elide: Text.ElideRight
-                                            horizontalAlignment: Text.AlignHCenter
-                                            verticalAlignment: Text.AlignVCenter
-                                        }
-                                        background: Rectangle {
-                                            radius: 6
-                                            color: perfBtn.down ? Theme.bgPressed
-                                                : (perfBtn.highlighted
-                                                    ? (modelData === "eco" ? Theme.okTint : (modelData === "ultra_eco" ? Theme.primaryTint : Theme.bgSelected))
-                                                    : (perfBtn.hovered ? Theme.bgHover : Theme.bgSurface))
-                                            border.color: perfBtn.highlighted
-                                                ? (modelData === "eco" ? Theme.ok : (modelData === "ultra_eco" ? Theme.primary : Theme.accent))
-                                                : Theme.border
-                                            border.width: perfBtn.highlighted ? 1.5 : 1
-                                        }
                                         onClicked: setPersistedSetting(generalSettings, "", "performanceProfile", modelData)
                                     }
                                 }
@@ -6692,28 +6293,16 @@ FocusScope {
                                     spacing: 4
                                     Repeater {
                                         model: [5, 8, 10, 12, 15]
-                                        delegate: Button {
+                                        delegate: SettingsButton {
                                             id: ecoFpsBtn
+                                            variant: "toggle"
+                                            size: "sm"
+                                            activeTone: "ok"
                                             text: String(modelData)
                                             highlighted: generalSettings.ecoMaxFps === modelData
-                                            implicitWidth: 38
-                                            implicitHeight: 28
-                                            contentItem: Text {
-                                                text: ecoFpsBtn.text
-                                                color: ecoFpsBtn.highlighted ? Theme.ok : Theme.textSecondary
-                                                font.bold: ecoFpsBtn.highlighted
-                                                font.pixelSize: 11
-                                                horizontalAlignment: Text.AlignHCenter
-                                                verticalAlignment: Text.AlignVCenter
-                                            }
-                                            background: Rectangle {
-                                                radius: 5
-                                                color: ecoFpsBtn.down ? Theme.bgPressed
-                                                    : (ecoFpsBtn.highlighted ? Theme.okTint
-                                                        : (ecoFpsBtn.hovered ? Theme.bgHover : Theme.bgSurface))
-                                                border.color: ecoFpsBtn.highlighted ? Theme.ok : Theme.border
-                                                border.width: ecoFpsBtn.highlighted ? 1.5 : 1
-                                            }
+                                            implicitWidth: 42
+                                            leftPadding: 0
+                                            rightPadding: 0
                                             onClicked: setPersistedSetting(generalSettings, "", "ecoMaxFps", modelData)
                                         }
                                     }
@@ -6791,28 +6380,14 @@ FocusScope {
 
                                 Repeater {
                                     model: ["auto", "main", "sub"]
-                                    delegate: Button {
+                                    delegate: SettingsButton {
                                         id: gStreamBtn
+                                        variant: "toggle"
+                                        size: "md"
                                         text: modelData === "auto" ? qsTr("LNG_00862") : (modelData === "main" ? qsTr("LNG_00863") : qsTr("LNG_00864"))
                                         highlighted: generalSettings.liveStreamMode === modelData
                                         Layout.fillWidth: true
                                         Layout.preferredWidth: 1
-                                        implicitHeight: 34
-                                        contentItem: Text {
-                                            text: gStreamBtn.text
-                                            color: gStreamBtn.highlighted ? Theme.accent : Theme.textSecondary
-                                            font.bold: gStreamBtn.highlighted
-                                            font.pixelSize: 12
-                                            elide: Text.ElideRight
-                                            horizontalAlignment: Text.AlignHCenter
-                                            verticalAlignment: Text.AlignVCenter
-                                        }
-                                        background: Rectangle {
-                                            radius: 6
-                                            color: gStreamBtn.down ? Theme.bgPressed : (gStreamBtn.highlighted ? Theme.bgSelected : (gStreamBtn.hovered ? Theme.bgHover : Theme.bgSurface))
-                                            border.color: gStreamBtn.highlighted ? Theme.accent : Theme.border
-                                            border.width: gStreamBtn.highlighted ? 1.5 : 1
-                                        }
                                         onClicked: rootWindow.setLiveStreamModeForAll(modelData)
                                     }
                                 }
@@ -7141,31 +6716,16 @@ FocusScope {
 
                                 Repeater {
                                     model: [true, false]
-                                    delegate: Button {
+                                    delegate: SettingsButton {
                                         id: protoBtn
+                                        variant: "toggle"
+                                        size: "md"
+                                        activeTone: modelData ? "ok" : "warn"
                                         text: modelData ? qsTr("LNG_00900") : qsTr("LNG_00901")
                                         enabled: !RemoteControl.running
                                         highlighted: remotePageCol.selectedUseHttps === modelData
                                         Layout.fillWidth: true
                                         Layout.preferredWidth: 1
-                                        implicitHeight: 34
-                                        contentItem: Text {
-                                            text: protoBtn.text
-                                            color: !protoBtn.enabled && !protoBtn.highlighted ? Theme.textDisabled
-                                                   : (protoBtn.highlighted ? (modelData ? Theme.ok : Theme.warn) : Theme.textSecondary)
-                                            font.bold: protoBtn.highlighted
-                                            font.pixelSize: 12
-                                            elide: Text.ElideRight
-                                            horizontalAlignment: Text.AlignHCenter
-                                            verticalAlignment: Text.AlignVCenter
-                                        }
-                                        background: Rectangle {
-                                            radius: 6
-                                            color: protoBtn.highlighted ? (modelData ? Theme.okTint : Theme.primaryTint)
-                                                   : (protoBtn.hovered && protoBtn.enabled ? Theme.border : Theme.bgSurface)
-                                            border.color: protoBtn.highlighted ? (modelData ? Theme.ok : Theme.warn) : Theme.border
-                                            border.width: protoBtn.highlighted ? 1.5 : 1
-                                        }
                                         onClicked: {
                                             remotePageCol.selectedUseHttps = modelData;
                                             remotePageCol.persistDraft();
@@ -7202,27 +6762,12 @@ FocusScope {
                                     Layout.fillWidth: true
                                     spacing: 10
 
-                                    Button {
+                                    SettingsButton {
                                         id: regenCertBtn
+                                        variant: "secondary"
+                                        size: "sm"
                                         text: qsTr("LNG_00904")
                                         enabled: !RemoteControl.running && RemoteControl.sslSupported
-                                        implicitHeight: 30
-                                        leftPadding: 14
-                                        rightPadding: 14
-                                        contentItem: Text {
-                                            text: regenCertBtn.text
-                                            color: regenCertBtn.enabled ? Theme.textBright : Theme.textDisabled
-                                            font.pixelSize: 12
-                                            font.bold: true
-                                            horizontalAlignment: Text.AlignHCenter
-                                            verticalAlignment: Text.AlignVCenter
-                                        }
-                                        background: Rectangle {
-                                            radius: 6
-                                            color: !regenCertBtn.enabled ? Theme.bgPanel : (regenCertBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                                            border.color: regenCertBtn.hovered && regenCertBtn.enabled ? Theme.accent : Theme.border
-                                            border.width: 1
-                                        }
                                         onClicked: {
                                             remotePageCol.certRegenOk = RemoteControl.regenerateSelfSignedCert();
                                             remotePageCol.startFailed = !remotePageCol.certRegenOk;
@@ -7411,34 +6956,21 @@ FocusScope {
                                         }
                                     }
 
-                                    Button {
+                                    SettingsButton {
                                         id: rcEyeBtn
-                                        implicitWidth: 32
-                                        implicitHeight: 30
+                                        variant: "secondary"
+                                        size: "sm"
+                                        implicitWidth: 34
+                                        leftPadding: 0
+                                        rightPadding: 0
+                                        iconSize: 15
                                         enabled: rcPassField.text.length > 0
-                                        contentItem: Item {
-                                            Image {
-                                                anchors.centerIn: parent
-                                                width: 15
-                                                height: 15
-                                                sourceSize: Qt.size(width * 2, height * 2)
-                                                fillMode: Image.PreserveAspectFit
-                                                smooth: true
-                                                mipmap: true
-                                                opacity: rcEyeBtn.enabled ? 1.0 : 0.4
-                                                source: {
-                                                    var c = rcEyeBtn.hovered && rcEyeBtn.enabled ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted);
-                                                    if (remotePageCol.showPassword) {
-                                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z'/><circle cx='12' cy='12' r='3'/></svg>";
-                                                    }
-                                                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94'/><path d='M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19'/><line x1='1' y1='1' x2='23' y2='23'/></svg>";
-                                                }
+                                        iconSource: {
+                                            var c = rcEyeBtn.hovered && rcEyeBtn.enabled ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted);
+                                            if (remotePageCol.showPassword) {
+                                                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z'/><circle cx='12' cy='12' r='3'/></svg>";
                                             }
-                                        }
-                                        background: Rectangle {
-                                            radius: 4
-                                            color: rcEyeBtn.hovered && rcEyeBtn.enabled ? Theme.bgHover : Theme.bgSurface
-                                            border.color: Theme.border
+                                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94'/><path d='M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19'/><line x1='1' y1='1' x2='23' y2='23'/></svg>";
                                         }
                                         onClicked: remotePageCol.showPassword = !remotePageCol.showPassword
                                         ToolTip.delay: Compact.toolTipDelay
@@ -7467,13 +6999,12 @@ FocusScope {
                                 }
                             }
 
-                            CctvButton {
+                            SettingsButton {
                                 id: rcToggleBtn
+                                variant: RemoteControl.running ? "danger" : "primary"
+                                size: "md"
                                 Layout.fillWidth: true
-                                Layout.preferredHeight: 36
                                 text: RemoteControl.running ? qsTr("LNG_00874") : qsTr("LNG_00873")
-                                isCeladon: !RemoteControl.running
-                                cornerRadius: 6
                                 enabled: RemoteControl.running
                                          || ((!remotePageCol.selectedUseHttps || RemoteControl.sslSupported)
                                              && rcUserField.acceptableInput && rcPortField.acceptableInput
@@ -7556,26 +7087,11 @@ FocusScope {
                                         }
                                     }
 
-                                    Button {
+                                    SettingsButton {
                                         id: copyUrlBtn
+                                        variant: "ok"
+                                        size: "sm"
                                         text: remotePageCol.copiedFeedback ? qsTr("LNG_00910") : qsTr("LNG_00909")
-                                        implicitHeight: 28
-                                        leftPadding: 12
-                                        rightPadding: 12
-                                        contentItem: Text {
-                                            text: copyUrlBtn.text
-                                            color: Theme.ok
-                                            font.pixelSize: 11
-                                            font.bold: true
-                                            horizontalAlignment: Text.AlignHCenter
-                                            verticalAlignment: Text.AlignVCenter
-                                        }
-                                        background: Rectangle {
-                                            radius: 5
-                                            color: copyUrlBtn.hovered ? Theme.okTint : Theme.okTint
-                                            border.color: Theme.ok
-                                            border.width: 1
-                                        }
                                         onClicked: {
                                             if (RemoteControl.addresses.length > 0) {
                                                 Clipboard.setText(RemoteControl.addresses[0]);
@@ -7767,13 +7283,12 @@ FocusScope {
                                 Layout.fillWidth: true
                                 spacing: 10
 
-                                CctvButton {
+                                SettingsButton {
                                     id: applyAclBtn
+                                    variant: "primary"
+                                    size: "md"
                                     text: qsTr("LNG_00972")
-                                    isCeladon: true
-                                    cornerRadius: 6
-                                    implicitHeight: 32
-                                    implicitWidth: 160
+                                    Layout.minimumWidth: 160
                                     enabled: remotePageCol.allowValidation.valid && remotePageCol.blockValidation.valid
                                     onClicked: {
                                         remotePageCol.commitAclIfValid(true);
@@ -7853,23 +7368,12 @@ FocusScope {
                                         font.bold: true
                                         Layout.fillWidth: true
                                     }
-                                    Button {
+                                    SettingsButton {
                                         id: clearBlockedBtn
+                                        variant: "secondary"
+                                        size: "xs"
                                         text: qsTr("LNG_00981")
-                                        implicitHeight: 22
-                                        leftPadding: 8
-                                        rightPadding: 8
                                         onClicked: RemoteControl.clearRecentBlockedIps()
-                                        contentItem: Text {
-                                            text: clearBlockedBtn.text
-                                            color: clearBlockedBtn.hovered ? Theme.textPrimary : Theme.textMuted
-                                            font.pixelSize: 10
-                                        }
-                                        background: Rectangle {
-                                            radius: 4
-                                            color: clearBlockedBtn.hovered ? Theme.bgHover : Theme.bgSurface
-                                            border.color: Theme.border
-                                        }
                                     }
                                 }
 
@@ -7901,23 +7405,11 @@ FocusScope {
                                                 Layout.fillWidth: true
                                                 elide: Text.ElideRight
                                             }
-                                            Button {
+                                            SettingsButton {
                                                 id: quickAllowBtn
+                                                variant: "ok"
+                                                size: "xs"
                                                 text: qsTr("LNG_00980")
-                                                implicitHeight: 20
-                                                leftPadding: 8
-                                                rightPadding: 8
-                                                contentItem: Text {
-                                                    text: quickAllowBtn.text
-                                                    color: quickAllowBtn.hovered ? Theme.textOnOk : Theme.ok
-                                                    font.pixelSize: 10
-                                                    font.bold: true
-                                                }
-                                                background: Rectangle {
-                                                    radius: 4
-                                                    color: quickAllowBtn.hovered ? Theme.btnOkBg : Theme.okTint
-                                                    border.color: Theme.ok
-                                                }
                                                 onClicked: {
                                                     var cur = rcAllowIpsArea.text.trim();
                                                     rcAllowIpsArea.text = cur === "" ? modelData.ip : (cur + "\n" + modelData.ip);
@@ -7984,29 +7476,14 @@ FocusScope {
 
                                 Repeater {
                                     model: ["all", "auth", "action", "blocked"]
-                                    delegate: Button {
+                                    delegate: SettingsButton {
                                         id: auditCatBtn
+                                        variant: "toggle"
+                                        size: "sm"
                                         text: modelData === "all" ? qsTr("LNG_00992")
                                               : (modelData === "auth" ? qsTr("LNG_00993")
                                                  : (modelData === "action" ? qsTr("LNG_00994") : qsTr("LNG_00995")))
                                         highlighted: remotePageCol.auditLogCategory === modelData
-                                        implicitHeight: 28
-                                        leftPadding: 10
-                                        rightPadding: 10
-                                        contentItem: Text {
-                                            text: auditCatBtn.text
-                                            color: auditCatBtn.highlighted ? Theme.accent : Theme.textSecondary
-                                            font.bold: auditCatBtn.highlighted
-                                            font.pixelSize: 11
-                                            horizontalAlignment: Text.AlignHCenter
-                                            verticalAlignment: Text.AlignVCenter
-                                        }
-                                        background: Rectangle {
-                                            radius: 5
-                                            color: auditCatBtn.highlighted ? Theme.bgSelected : (auditCatBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                                            border.color: auditCatBtn.highlighted ? Theme.accent : Theme.border
-                                            border.width: auditCatBtn.highlighted ? 1.5 : 1
-                                        }
                                         onClicked: {
                                             remotePageCol.auditLogCategory = modelData;
                                             remotePageCol.refreshAuditLogs();
@@ -8030,26 +7507,11 @@ FocusScope {
                                     }
                                 }
 
-                                Button {
+                                SettingsButton {
                                     id: rcAuditRefreshBtn
+                                    variant: "secondary"
+                                    size: "sm"
                                     text: qsTr("LNG_00997")
-                                    implicitHeight: 28
-                                    leftPadding: 12
-                                    rightPadding: 12
-                                    contentItem: Text {
-                                        text: rcAuditRefreshBtn.text
-                                        color: rcAuditRefreshBtn.hovered ? Theme.accent : Theme.textSecondary
-                                        font.pixelSize: 11
-                                        font.bold: true
-                                        horizontalAlignment: Text.AlignHCenter
-                                        verticalAlignment: Text.AlignVCenter
-                                    }
-                                    background: Rectangle {
-                                        radius: 5
-                                        color: rcAuditRefreshBtn.hovered ? Theme.bgHover : Theme.bgSurface
-                                        border.color: rcAuditRefreshBtn.hovered ? Theme.accent : Theme.border
-                                        border.width: 1
-                                    }
                                     onClicked: {
                                         RemoteControl.reloadAuditLogs();
                                         remotePageCol.refreshAuditLogs();
@@ -8411,60 +7873,32 @@ FocusScope {
                                 Layout.fillWidth: true
                                 spacing: 12
 
-                                Button {
+                                SettingsButton {
                                     id: aboutGithubBtn
-                                    height: 36
-                                    leftPadding: 14
-                                    rightPadding: 14
-                                    hoverEnabled: true
-
-                                    background: Rectangle {
-                                        color: aboutGithubBtn.pressed ? Theme.bgPressed : (aboutGithubBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                                        radius: 6
-                                        border.color: aboutGithubBtn.hovered ? Theme.accent : Theme.border
-                                        border.width: 1
-                                    }
-
-                                    contentItem: RowLayout {
-                                        spacing: 8
-
-                                        Image {
-                                            Layout.preferredWidth: 16
-                                            Layout.preferredHeight: 16
-                                            sourceSize: Qt.size(width * 2, height * 2)
-                                            smooth: true
-                                            mipmap: true
-                                            fillMode: Image.PreserveAspectFit
-                                            source: "data:image/svg+xml;utf8," +
-                                                    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + Theme.svg(Theme.textPrimary) + "'>" +
-                                                    "<path d='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12'/></svg>"
-                                        }
-
-                                        Text {
-                                            text: qsTr("LNG_01087")
-                                            color: Theme.textPrimary
-                                            font.pixelSize: 12
-                                            font.bold: true
-                                        }
-                                    }
-
+                                    variant: "secondary"
+                                    size: "md"
+                                    text: qsTr("LNG_01087")
+                                    iconSize: 16
+                                    iconSource: "data:image/svg+xml;utf8," +
+                                                "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + Theme.svg(Theme.textPrimary) + "'>" +
+                                                "<path d='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12'/></svg>"
                                     onClicked: Qt.openUrlExternally("https://github.com/Arkanista/KVision")
                                 }
 
                                 Button {
                                     id: aboutCoffeeBtn
-                                    height: 36
+                                    implicitHeight: Math.max(34, Theme.controlHeight)
                                     leftPadding: 14
                                     rightPadding: 14
                                     hoverEnabled: true
 
                                     background: Rectangle {
                                         color: aboutCoffeeBtn.pressed ? "#E6C700" : (aboutCoffeeBtn.hovered ? "#FFE84D" : "#FFDD00")
-                                        radius: 6
+                                        radius: Theme.radiusMd
                                     }
 
                                     contentItem: RowLayout {
-                                        spacing: 8
+                                        spacing: 6
 
                                         Image {
                                             Layout.preferredWidth: 16
@@ -8485,8 +7919,8 @@ FocusScope {
                                         Text {
                                             text: qsTr("LNG_01088")
                                             color: "#111111"
-                                            font.pixelSize: 12
-                                            font.bold: true
+                                            font.pixelSize: Theme.settingsStyle === "cloud" ? Theme.fontSizeBase : Theme.fontSizeMd
+                                            font.weight: Font.DemiBold
                                         }
                                     }
 
@@ -8607,29 +8041,11 @@ FocusScope {
                                                 Layout.fillWidth: true
                                             }
 
-                                            Button {
+                                            SettingsButton {
                                                 id: copyKvisionCtlBtn
-                                                height: 22
-                                                leftPadding: 10
-                                                rightPadding: 10
-                                                hoverEnabled: true
-
-                                                background: Rectangle {
-                                                    color: pageAboutLayout.copiedKvisionCtl ? Theme.okTint : (copyKvisionCtlBtn.pressed ? Theme.bgPressed : (copyKvisionCtlBtn.hovered ? Theme.bgHover : Theme.bgSurface))
-                                                    border.color: pageAboutLayout.copiedKvisionCtl ? Theme.okBorder : (copyKvisionCtlBtn.hovered ? Theme.accent : Theme.border)
-                                                    border.width: 1
-                                                    radius: 4
-                                                }
-
-                                                contentItem: Text {
-                                                    text: pageAboutLayout.copiedKvisionCtl ? qsTr("LNG_01096") : qsTr("LNG_01095")
-                                                    color: pageAboutLayout.copiedKvisionCtl ? Theme.badgeChipOkText : (copyKvisionCtlBtn.hovered ? Theme.textPrimary : Theme.textSecondary)
-                                                    font.pixelSize: 10
-                                                    font.bold: true
-                                                    horizontalAlignment: Text.AlignHCenter
-                                                    verticalAlignment: Text.AlignVCenter
-                                                }
-
+                                                variant: pageAboutLayout.copiedKvisionCtl ? "ok" : "secondary"
+                                                size: "xs"
+                                                text: pageAboutLayout.copiedKvisionCtl ? qsTr("LNG_01096") : qsTr("LNG_01095")
                                                 onClicked: {
                                                     Clipboard.setText(kvisionCtlCmdText.text);
                                                     pageAboutLayout.copiedKvisionCtl = true;
@@ -9351,25 +8767,12 @@ FocusScope {
                 Layout.fillWidth: true
             }
 
-            Button {
+            SettingsButton {
+                variant: "secondary"
+                size: "sm"
                 text: qsTr("LNG_00886")
                 Layout.alignment: Qt.AlignRight
-                implicitWidth: 96
-                implicitHeight: 30
-                contentItem: Text {
-                    text: parent.text
-                    color: Theme.textBright
-                    font.pixelSize: 12
-                    font.bold: true
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                }
-                background: Rectangle {
-                    color: parent.hovered ? Theme.bgHover : Theme.bgSurface
-                    border.color: Theme.accent
-                    border.width: 1
-                    radius: 6
-                }
+                Layout.minimumWidth: 96
                 onClicked: gpuInfoPopup.close()
             }
         }
@@ -9530,27 +8933,11 @@ FocusScope {
                         onTextChanged: importPathsDialog.selectedSnapshotPath = text
                     }
 
-                    Button {
+                    SettingsButton {
                         id: importBrowseSnapshotBtn
+                        variant: "secondary"
+                        size: "sm"
                         text: qsTr("LNG_00705")
-                        Layout.preferredHeight: 32
-                        leftPadding: 12
-                        rightPadding: 12
-
-                        contentItem: Text {
-                            text: importBrowseSnapshotBtn.text
-                            font.pixelSize: 11
-                            font.bold: true
-                            color: Theme.textPrimary
-                            horizontalAlignment: Text.AlignHCenter
-                            verticalAlignment: Text.AlignVCenter
-                        }
-                        background: Rectangle {
-                            color: importBrowseSnapshotBtn.pressed ? Theme.bgPressed : (importBrowseSnapshotBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                            radius: 6
-                            border.color: importBrowseSnapshotBtn.hovered ? Theme.accent : Theme.border
-                            border.width: 1
-                        }
                         onClicked: {
                             var initial = importSnapshotPathField.text;
                             if (!Context.dirExists(initial)) {
@@ -9608,27 +8995,11 @@ FocusScope {
                         onTextChanged: importPathsDialog.selectedVideoPath = text
                     }
 
-                    Button {
+                    SettingsButton {
                         id: importBrowseVideoBtn
+                        variant: "secondary"
+                        size: "sm"
                         text: qsTr("LNG_00705")
-                        Layout.preferredHeight: 32
-                        leftPadding: 12
-                        rightPadding: 12
-
-                        contentItem: Text {
-                            text: importBrowseVideoBtn.text
-                            font.pixelSize: 11
-                            font.bold: true
-                            color: Theme.textPrimary
-                            horizontalAlignment: Text.AlignHCenter
-                            verticalAlignment: Text.AlignVCenter
-                        }
-                        background: Rectangle {
-                            color: importBrowseVideoBtn.pressed ? Theme.bgPressed : (importBrowseVideoBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                            radius: 6
-                            border.color: importBrowseVideoBtn.hovered ? Theme.accent : Theme.border
-                            border.width: 1
-                        }
                         onClicked: {
                             var initial = importVideoPathField.text;
                             if (!Context.dirExists(initial)) {
@@ -9659,49 +9030,19 @@ FocusScope {
                 Layout.fillWidth: true
                 spacing: 8
 
-                Button {
+                SettingsButton {
                     id: importKeepCurrentBtn
+                    variant: "secondary"
+                    size: "sm"
                     text: qsTr("LNG_00706")
-                    Layout.preferredHeight: 28
-                    leftPadding: 10
-                    rightPadding: 10
-
-                    contentItem: Text {
-                        text: importKeepCurrentBtn.text
-                        font.pixelSize: 11
-                        color: Theme.textBright
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                    }
-                    background: Rectangle {
-                        color: importKeepCurrentBtn.pressed ? Theme.bgPressed : (importKeepCurrentBtn.hovered ? Theme.bgHover : Theme.bgPanel)
-                        radius: 6
-                        border.color: importKeepCurrentBtn.hovered ? Theme.accent : Theme.border
-                        border.width: 1
-                    }
                     onClicked: importPathsDialog.setStoragePaths(generalSettings.snapshotPath, generalSettings.videoPath)
                 }
 
-                Button {
+                SettingsButton {
                     id: importSystemDefaultsBtn
+                    variant: "secondary"
+                    size: "sm"
                     text: qsTr("LNG_00707")
-                    Layout.preferredHeight: 28
-                    leftPadding: 10
-                    rightPadding: 10
-
-                    contentItem: Text {
-                        text: importSystemDefaultsBtn.text
-                        font.pixelSize: 11
-                        color: Theme.textBright
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                    }
-                    background: Rectangle {
-                        color: importSystemDefaultsBtn.pressed ? Theme.bgPressed : (importSystemDefaultsBtn.hovered ? Theme.bgHover : Theme.bgPanel)
-                        radius: 6
-                        border.color: importSystemDefaultsBtn.hovered ? Theme.accent : Theme.border
-                        border.width: 1
-                    }
                     onClicked: importPathsDialog.setStoragePaths(Context.defaultPicturesPath(), Context.defaultMoviesPath())
                 }
 
@@ -9732,38 +9073,19 @@ FocusScope {
 
                 Item { Layout.fillWidth: true }
 
-                Button {
+                SettingsButton {
                     id: importCancelBtn
+                    variant: "ghost"
+                    size: "sm"
                     text: qsTr("LNG_00711")
-                    Layout.preferredHeight: 30
-                    leftPadding: 14
-                    rightPadding: 14
-
-                    contentItem: Text {
-                        text: importCancelBtn.text
-                        font.bold: true
-                        font.pixelSize: 12
-                        color: importCancelBtn.pressed ? Theme.textMuted : Theme.textPrimary
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                    }
-                    background: Rectangle {
-                        color: importCancelBtn.pressed ? Theme.bgPressed : (importCancelBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                        radius: 6
-                        border.color: Theme.border
-                        border.width: 1
-                    }
                     onClicked: importPathsDialog.close()
                 }
 
-                CctvButton {
+                SettingsButton {
                     id: importConfirmBtn
+                    variant: "primary"
+                    size: "sm"
                     text: qsTr("LNG_00710")
-                    isCeladon: true
-                    cornerRadius: 6
-                    Layout.preferredHeight: 30
-                    leftPadding: 16
-                    rightPadding: 16
                     onClicked: {
                         var ok = Context.importSettings(
                             importPathsDialog.sourcePath,

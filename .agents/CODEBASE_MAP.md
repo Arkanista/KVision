@@ -139,7 +139,7 @@ This document indexes C++ classes, QML singletons/components, properties, method
 ```text
 RootWindow.qml (Primary Window) / AuxiliaryWindow.qml (Multi-Monitor Auxiliary Window)
 ├── ToolBar / TopBarViewsArea.qml (Top dock with TopBarViewDelegate.qml, TopBarViewButton.qml, ViewGroupsPanel.qml, EventFilter auto-hide)
-├── OptionsPanel.qml (Settings window with StyledScrollBar.qml & ReorderableViewRow.qml)
+├── OptionsPanel.qml (Settings window with StyledScrollBar.qml, SettingsButton.qml & ReorderableViewRow.qml)
 │   ├── General, UI/Video Fit, Keep-Awake/Autostart, Downloads/Temp Folder, Diagnostic Logs, Update settings (incl. custom updateChannel)
 │   ├── Decoding & Quality tab (Global CPU/Auto GPU, maxGpuSlots, allowGpuInAuxiliary, showDecodingDetails, Global Auto/Main/Sub stream switch)
 │   ├── Remote Control tab (HTTPS/HTTP toggle, port, credentials, custom cert/key, clickable LAN URLs, restart)

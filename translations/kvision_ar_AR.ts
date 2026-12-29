@@ -1467,7 +1467,7 @@
             <source>LNG_00826</source>
             <translation>ميزة BETA — قد لا تعمل كما هو متوقع أو قد لا تعمل على الإطلاق.</translation>
         </message>
-    <message><source>LNG_01133</source><translation>إضافة مسجل</translation></message><message><source>LNG_01134</source><translation>تحرير مسجل</translation></message><message><source>LNG_01143</source><translation>متقدم</translation></message><message><source>LNG_01144</source><translation>يعرض</translation></message><message><source>LNG_01145</source><translation>يخفي</translation></message><message><source>LNG_01151</source><translation>اختياري - أدخل رمز التحقق فقط في حالة تمكين تشفير الدفق على المُسجل.</translation></message><message><source>LNG_00004</source><translation>لا</translation></message><message><source>LNG_00291</source><translation>مدير مسجلات NVR/Hikvision</translation></message></context>
+    <message><source>LNG_01133</source><translation>إضافة مسجل</translation></message><message><source>LNG_01134</source><translation>تحرير مسجل</translation></message><message><source>LNG_01143</source><translation>متقدم</translation></message><message><source>LNG_01144</source><translation>يعرض</translation></message><message><source>LNG_01145</source><translation>يخفي</translation></message><message><source>LNG_01151</source><translation>اختياري - أدخل رمز التحقق فقط في حالة تمكين تشفير الدفق على المُسجل.</translation></message><message><source>LNG_00004</source><translation>لا</translation></message><message><source>LNG_00291</source><translation>مدير مسجلات NVR/Hikvision</translation></message><message><source>LNG_01152</source><translation>يلغي</translation></message></context>
     <context>
         <name>NvrStatusDialog</name>
         <message>

@@ -669,28 +669,12 @@ ColumnLayout {
                     Layout.fillWidth: true
                 }
 
-                Button {
+                SettingsButton {
                     id: addSeparatorBtn
+                    variant: "secondary"
+                    size: "sm"
                     text: "+ " + qsTr("LNG_00629")
-                    implicitHeight: 26
-                    leftPadding: 10
-                    rightPadding: 10
                     onClicked: rootPanel.addSeparator()
-
-                    contentItem: Text {
-                        text: addSeparatorBtn.text
-                        color: addSeparatorBtn.hovered ? Theme.accent : Theme.textSecondary
-                        font.pixelSize: 11
-                        font.bold: true
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                    }
-                    background: Rectangle {
-                        radius: 5
-                        color: addSeparatorBtn.hovered ? Theme.bgHover : Theme.bgSurface
-                        border.color: addSeparatorBtn.hovered ? Theme.accent : Theme.border
-                        border.width: 1
-                    }
                 }
             }
 
@@ -990,25 +974,15 @@ ColumnLayout {
                         onAccepted: rootPanel.createGroup(newGroupField.text)
                     }
 
-                    Button {
+                    SettingsButton {
                         id: createGroupBtn
+                        variant: "primary"
+                        size: "sm"
                         text: "+"
                         enabled: newGroupField.text.trim() !== ""
-                        implicitWidth: 30
-                        implicitHeight: 30
-                        contentItem: Text {
-                            text: "+"
-                            font.bold: true
-                            font.pixelSize: 15
-                            color: createGroupBtn.enabled ? Theme.textOnAccent : Theme.textSubtle
-                            horizontalAlignment: Text.AlignHCenter
-                            verticalAlignment: Text.AlignVCenter
-                        }
-                        background: Rectangle {
-                            radius: 5
-                            color: createGroupBtn.enabled ? (createGroupBtn.hovered ? Theme.accentHover : Theme.accent) : Theme.bgSurface
-                            border.color: createGroupBtn.enabled ? Theme.accent : Theme.border
-                        }
+                        implicitWidth: 32
+                        leftPadding: 0
+                        rightPadding: 0
                         onClicked: rootPanel.createGroup(newGroupField.text)
                         ToolTip.delay: Compact.toolTipDelay
                         ToolTip.timeout: Compact.toolTipTimeout
@@ -1189,39 +1163,33 @@ ColumnLayout {
                             }
                         }
 
-                        Button {
+                        SettingsButton {
                             id: saveRenameBtn
+                            variant: "primary"
+                            size: "sm"
                             text: "✓"
                             enabled: renameGroupField.text.trim() !== "" && renameGroupField.text.trim() !== rootPanel.activeGroupName
-                            implicitWidth: 30
-                            implicitHeight: 30
-                            contentItem: Text {
-                                text: "✓"
-                                color: saveRenameBtn.enabled ? Theme.textOnAccent : Theme.textSubtle
-                                font.bold: true
-                                horizontalAlignment: Text.AlignHCenter
-                                verticalAlignment: Text.AlignVCenter
-                            }
-                            background: Rectangle {
-                                radius: 5
-                                color: saveRenameBtn.enabled ? Theme.accent : Theme.bgSurface
-                                border.color: saveRenameBtn.enabled ? Theme.accent : Theme.border
-                            }
+                            implicitWidth: 32
+                            leftPadding: 0
+                            rightPadding: 0
                             onClicked: rootPanel.renameGroup(rootPanel.activeGroupName, renameGroupField.text)
                         }
 
                         Button {
                             id: delGroupBtn
-                            implicitWidth: 30
-                            implicitHeight: 30
+                            implicitWidth: Math.max(30, Theme.controlHeightSm)
+                            implicitHeight: Math.max(30, Theme.controlHeightSm)
                             contentItem: Image {
                                 anchors.centerIn: parent
                                 width: 14
                                 height: 14
+                                sourceSize: Qt.size(28, 28)
+                                smooth: true
+                                mipmap: true
                                 source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(delGroupBtn.hovered ? Theme.iconDanger : Theme.iconMuted) + "' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'><polyline points='3 6 5 6 21 6'></polyline><path d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'></path></svg>"
                             }
                             background: Rectangle {
-                                radius: 5
+                                radius: Theme.radiusMd
                                 color: delGroupBtn.hovered ? Theme.dangerTint : "transparent"
                                 border.color: delGroupBtn.hovered ? Theme.dangerHover : Theme.border
                             }

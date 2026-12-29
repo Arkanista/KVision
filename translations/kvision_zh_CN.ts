@@ -1467,7 +1467,7 @@
             <source>LNG_00826</source>
             <translation>测试版功能 — 可能无法按预期工作或根本无法工作。</translation>
         </message>
-    <message><source>LNG_01133</source><translation>添加录音机</translation></message><message><source>LNG_01134</source><translation>编辑录音机</translation></message><message><source>LNG_01143</source><translation>先进的</translation></message><message><source>LNG_01144</source><translation>展示</translation></message><message><source>LNG_01145</source><translation>隐藏</translation></message><message><source>LNG_01151</source><translation>可选 — 仅当录像机上启用了流加密时才输入验证码。</translation></message><message><source>LNG_00004</source><translation>否</translation></message><message><source>LNG_00291</source><translation>NVR / 海康录像机管理</translation></message></context>
+    <message><source>LNG_01133</source><translation>添加录音机</translation></message><message><source>LNG_01134</source><translation>编辑录音机</translation></message><message><source>LNG_01143</source><translation>先进的</translation></message><message><source>LNG_01144</source><translation>展示</translation></message><message><source>LNG_01145</source><translation>隐藏</translation></message><message><source>LNG_01151</source><translation>可选 — 仅当录像机上启用了流加密时才输入验证码。</translation></message><message><source>LNG_00004</source><translation>否</translation></message><message><source>LNG_00291</source><translation>NVR / 海康录像机管理</translation></message><message><source>LNG_01152</source><translation>取消</translation></message></context>
     <context>
         <name>NvrStatusDialog</name>
         <message>

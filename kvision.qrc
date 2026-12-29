@@ -105,6 +105,7 @@
         <file>images/github.svg</file>
         <file>src/NvrSettingsPanel.qml</file>
         <file>src/RecorderCard.qml</file>
+        <file>src/SettingsButton.qml</file>
         <file>src/ViewGroupsPanel.qml</file>
         <file>src/CameraRenameWindow.qml</file>
         <file>src/CameraSearchWindow.qml</file>

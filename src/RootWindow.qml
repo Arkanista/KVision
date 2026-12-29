@@ -3205,11 +3205,11 @@ ApplicationWindow {
         readonly property real leftSectionHeight: Theme.topBarHeight + topInset
         readonly property bool hasGridExtension: !viewsOnLeft && !generalSettings.lockGridSize
         readonly property real quitBtnWidth: Theme.topBarButtonSize
-        readonly property real winControlsWidth: windowControlsRow.implicitWidth
+        readonly property real winControlsWidth: windowControlsRow.width
         readonly property real moreBtnWidth: viewsOnLeft ? Theme.topBarButtonSize : 0
-        readonly property real dockToolsWidth: dockToolsRow.implicitWidth
-        readonly property real statusToolsWidth: statusToolsRow.implicitWidth
-        readonly property real labeledToolsWidth: cloudLabeledToolsRow.implicitWidth
+        readonly property real dockToolsWidth: dockToolsRow.width
+        readonly property real statusToolsWidth: statusToolsRow.width
+        readonly property real labeledToolsWidth: cloudLabeledToolsRow.width
         readonly property real cloudWinDividerSpace: viewsOnLeft ? (Theme.topBarSpacing + 1 + Theme.topBarSpacing) : 0
         readonly property real cloudToolsDividerSpace: viewsOnLeft ? (Theme.topBarSpacing + 1 + Theme.topBarSpacing) : 0
         readonly property real leftSectionWidth: Theme.topBarPaddingX + quitBtnWidth + Theme.topBarSpacing + winControlsWidth + Theme.topBarSpacing + dockToolsWidth + Theme.topBarSpacing + statusToolsWidth + Theme.topBarSpacing + labeledToolsWidth + (hasGridExtension ? 4 : (viewsArea.hasAnyViews ? 4 : Theme.topBarPaddingX))
@@ -3521,9 +3521,8 @@ ApplicationWindow {
         }
 
         // Window controls row: always [Pin] [Full] [Min] left-to-right (matching cloudit24 & KVision)
-        RowLayout {
+        Row {
             id: windowControlsRow
-            width: implicitWidth
             x: topToolBar.viewsOnLeft ? (quitButton.x - Theme.topBarSpacing - width) : (quitButton.x + quitButton.width + Theme.topBarSpacing)
             y: topToolBar.topInset
             height: Theme.topBarHeight
@@ -3532,9 +3531,11 @@ ApplicationWindow {
             Button {
                 id: pinButton
                 padding: 0
-                Layout.preferredWidth: Theme.topBarButtonSize
-                Layout.preferredHeight: Theme.topBarButtonSize
-                Layout.alignment: Qt.AlignVCenter
+                horizontalPadding: 0
+                verticalPadding: 0
+                width: Theme.topBarButtonSize
+                height: Theme.topBarButtonSize
+                anchors.verticalCenter: parent.verticalCenter
 
                 property bool isPinned: !rootWindow.topBarAutoCollapse
 
@@ -3591,9 +3592,11 @@ ApplicationWindow {
             Button {
                 id: fullScreenBtn
                 padding: 0
-                Layout.preferredWidth: Theme.topBarButtonSize
-                Layout.preferredHeight: Theme.topBarButtonSize
-                Layout.alignment: Qt.AlignVCenter
+                horizontalPadding: 0
+                verticalPadding: 0
+                width: Theme.topBarButtonSize
+                height: Theme.topBarButtonSize
+                anchors.verticalCenter: parent.verticalCenter
 
                 property bool isActive: Context.config.fullScreen
 
@@ -3637,9 +3640,11 @@ ApplicationWindow {
             Button {
                 id: minimizeButton
                 padding: 0
-                Layout.preferredWidth: Theme.topBarButtonSize
-                Layout.preferredHeight: Theme.topBarButtonSize
-                Layout.alignment: Qt.AlignVCenter
+                horizontalPadding: 0
+                verticalPadding: 0
+                width: Theme.topBarButtonSize
+                height: Theme.topBarButtonSize
+                anchors.verticalCenter: parent.verticalCenter
 
                 contentItem: Item {
                     Image {
@@ -3997,9 +4002,8 @@ ApplicationWindow {
         }
 
         // Dock tools row: Options (always visible), New Window & Instructions (KVision dock only; in Cloud they live inside cloudMoreMenu)
-        RowLayout {
+        Row {
             id: dockToolsRow
-            width: implicitWidth
             x: topToolBar.viewsOnLeft ? (moreButton.x - Theme.topBarSpacing - width) : (windowControlsRow.x + windowControlsRow.width + Theme.topBarSpacing)
             y: topToolBar.topInset
             height: Theme.topBarHeight
@@ -4008,13 +4012,14 @@ ApplicationWindow {
             Button {
                 id: optionsButton
                 padding: 0
-                Layout.preferredWidth: Theme.topBarButtonSize
-                Layout.preferredHeight: Theme.topBarButtonSize
-                Layout.alignment: Qt.AlignVCenter
+                horizontalPadding: 0
+                verticalPadding: 0
+                width: Theme.topBarButtonSize
+                height: Theme.topBarButtonSize
+                anchors.verticalCenter: parent.verticalCenter
                 z: (!topToolBar.viewsOnLeft && rootWindow.showUpdateGlow) ? 2 : 0
 
                 contentItem: Item {
-                    anchors.fill: parent
 
                     // Outer green pulsing glow wave when a new version is available (KVision dock only)
                     Rectangle {
@@ -4148,10 +4153,12 @@ ApplicationWindow {
             Button {
                 id: newWindowButton
                 padding: 0
+                horizontalPadding: 0
+                verticalPadding: 0
                 visible: !topToolBar.viewsOnLeft
-                Layout.preferredWidth: Theme.topBarButtonSize
-                Layout.preferredHeight: Theme.topBarButtonSize
-                Layout.alignment: Qt.AlignVCenter
+                width: Theme.topBarButtonSize
+                height: Theme.topBarButtonSize
+                anchors.verticalCenter: parent.verticalCenter
 
                 contentItem: Item {
                     Image {
@@ -4189,10 +4196,12 @@ ApplicationWindow {
             Button {
                 id: instructionsButton
                 padding: 0
+                horizontalPadding: 0
+                verticalPadding: 0
                 visible: !topToolBar.viewsOnLeft
-                Layout.preferredWidth: Theme.topBarButtonSize
-                Layout.preferredHeight: Theme.topBarButtonSize
-                Layout.alignment: Qt.AlignVCenter
+                width: Theme.topBarButtonSize
+                height: Theme.topBarButtonSize
+                anchors.verticalCenter: parent.verticalCenter
 
                 contentItem: Item {
                     Image {
@@ -4231,9 +4240,8 @@ ApplicationWindow {
         }
 
         // Status tools row: System Stats & NVR Status
-        RowLayout {
+        Row {
             id: statusToolsRow
-            width: implicitWidth
             x: topToolBar.viewsOnLeft ? (dockToolsRow.x - Theme.topBarSpacing - width) : (dockToolsRow.x + dockToolsRow.width + Theme.topBarSpacing)
             y: topToolBar.topInset
             height: Theme.topBarHeight
@@ -4242,11 +4250,13 @@ ApplicationWindow {
             Button {
                 id: systemStatsSwitch
                 padding: 0
+                horizontalPadding: 0
+                verticalPadding: 0
                 checkable: true
                 checked: false
-                Layout.preferredWidth: Theme.topBarButtonSize
-                Layout.preferredHeight: Theme.topBarButtonSize
-                Layout.alignment: Qt.AlignVCenter
+                width: Theme.topBarButtonSize
+                height: Theme.topBarButtonSize
+                anchors.verticalCenter: parent.verticalCenter
 
                 contentItem: Item {
                     Image {
@@ -4282,13 +4292,14 @@ ApplicationWindow {
             Button {
                 id: nvrStatusButton
                 padding: 0
+                horizontalPadding: 0
+                verticalPadding: 0
                 visible: NvrStatusManager.monitoringEnabled && NvrStatusManager.hasConfiguredRecorders
-                Layout.preferredWidth: Theme.topBarButtonSize
-                Layout.preferredHeight: Theme.topBarButtonSize
-                Layout.alignment: Qt.AlignVCenter
+                width: Theme.topBarButtonSize
+                height: Theme.topBarButtonSize
+                anchors.verticalCenter: parent.verticalCenter
 
                 contentItem: Item {
-                    anchors.fill: parent
 
                     // Pulsing glow background when there are errors (Outer large wave)
                     Rectangle {
@@ -4395,9 +4406,8 @@ ApplicationWindow {
         }
 
         // Primary labeled tools row (Recordings, Find camera, Download — Download visible in BOTH KVision & Cloud!)
-        RowLayout {
+        Row {
             id: cloudLabeledToolsRow
-            width: implicitWidth
             x: topToolBar.viewsOnLeft ? (cloudToolsDivider.x - Theme.topBarSpacing - width) : (statusToolsRow.x + statusToolsRow.width + Theme.topBarSpacing)
             y: topToolBar.topInset
             height: Theme.topBarHeight
@@ -4406,12 +4416,12 @@ ApplicationWindow {
             Button {
                 id: archiveButton
                 padding: 0
+                verticalPadding: 0
                 leftPadding: topToolBar.showToolLabels ? 12 : 0
                 rightPadding: topToolBar.showToolLabels ? 12 : 0
-                implicitWidth: topToolBar.showToolLabels ? (archiveBtnRow.implicitWidth + leftPadding + rightPadding) : Theme.topBarButtonSize
-                Layout.preferredWidth: implicitWidth
-                Layout.preferredHeight: Theme.topBarButtonSize
-                Layout.alignment: Qt.AlignVCenter
+                width: topToolBar.showToolLabels ? (archiveBtnRow.implicitWidth + leftPadding + rightPadding) : Theme.topBarButtonSize
+                height: Theme.topBarButtonSize
+                anchors.verticalCenter: parent.verticalCenter
 
                 contentItem: Item {
                     Row {
@@ -4464,12 +4474,12 @@ ApplicationWindow {
             Button {
                 id: topBarSearchBtn
                 padding: 0
+                verticalPadding: 0
                 leftPadding: topToolBar.showToolLabels ? 12 : 0
                 rightPadding: topToolBar.showToolLabels ? 12 : 0
-                implicitWidth: topToolBar.showToolLabels ? (searchBtnRow.implicitWidth + leftPadding + rightPadding) : Theme.topBarButtonSize
-                Layout.preferredWidth: implicitWidth
-                Layout.preferredHeight: Theme.topBarButtonSize
-                Layout.alignment: Qt.AlignVCenter
+                width: topToolBar.showToolLabels ? (searchBtnRow.implicitWidth + leftPadding + rightPadding) : Theme.topBarButtonSize
+                height: Theme.topBarButtonSize
+                anchors.verticalCenter: parent.verticalCenter
                 readonly property bool isActive: rootWindow.cameraSearchWindowInstance !== null
 
                 contentItem: Item {
@@ -4521,12 +4531,12 @@ ApplicationWindow {
             Button {
                 id: topBarDownloadBtn
                 padding: 0
+                verticalPadding: 0
                 leftPadding: topToolBar.showToolLabels ? 12 : 0
                 rightPadding: topToolBar.showToolLabels ? 12 : 0
-                implicitWidth: topToolBar.showToolLabels ? (downloadBtnRow.implicitWidth + leftPadding + rightPadding) : Theme.topBarButtonSize
-                Layout.preferredWidth: implicitWidth
-                Layout.preferredHeight: Theme.topBarButtonSize
-                Layout.alignment: Qt.AlignVCenter
+                width: topToolBar.showToolLabels ? (downloadBtnRow.implicitWidth + leftPadding + rightPadding) : Theme.topBarButtonSize
+                height: Theme.topBarButtonSize
+                anchors.verticalCenter: parent.verticalCenter
                 hoverEnabled: true
 
                 contentItem: Item {
@@ -4905,7 +4915,7 @@ ApplicationWindow {
         id: topEdgeUpdateIndicator
         width: 54
         height: 28
-        x: topToolBar.x + 12 + optionsButton.x + optionsButton.width / 2 - width / 2
+        x: topToolBar.x + dockToolsRow.x + optionsButton.x + optionsButton.width / 2 - width / 2
         anchors.top: parent.top
         color: "transparent"
         z: 100000

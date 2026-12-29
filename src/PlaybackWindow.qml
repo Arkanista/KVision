@@ -2048,7 +2048,7 @@ ThemedWindow {
                     text: ""
                     isSmall: true
                     iconSource: {
-                        var colorStr = hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted)
+                        var colorStr = hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                         return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='15 18 9 12 15 6'></polyline></svg>"
                     }
                     onClicked: {
@@ -2081,7 +2081,7 @@ ThemedWindow {
                     text: ""
                     isSmall: true
                     iconSource: {
-                        var colorStr = hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted)
+                        var colorStr = hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                         return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='9 18 15 12 9 6'></polyline></svg>"
                     }
                     onClicked: {
@@ -2853,7 +2853,7 @@ ThemedWindow {
                                                          smooth: true
                                                          mipmap: true
                                                          source: {
-                                                             var colorStr = addButton.hovered ? Theme.svg(Theme.badgeChipOkText) : Theme.svg(Theme.iconMuted);
+                                                             var colorStr = addButton.hovered ? Theme.svg(Theme.badgeChipOkText) : Theme.svg(Theme.iconDefault);
                                                              return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='12' y1='5' x2='12' y2='19'></line><line x1='5' y1='12' x2='19' y2='12'></line></svg>";
                                                          }
                                                      }
@@ -3494,7 +3494,7 @@ ThemedWindow {
                                                             anchors.fill: parent
                                                             anchors.margins: 1
                                                             radius: 4
-                                                            color: muteMouseArea.pressed ? Theme.rgba(Theme.danger, 0.33) : (muteMouseArea.containsMouse ? "#38ef4444" : "transparent")
+                                                            color: muteMouseArea.pressed ? Theme.rgba(Theme.osdDanger, 0.36) : (muteMouseArea.containsMouse ? Theme.rgba(Theme.osdDanger, 0.24) : "transparent")
                                                             Behavior on color { ColorAnimation { duration: 110 } }
                                                         }
                                                     }
@@ -3502,7 +3502,7 @@ ThemedWindow {
                                                     contentItem: Image {
                                                         sourceSize: Qt.size(32, 32)
                                                         fillMode: Image.PreserveAspectFit
-                                                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconDanger) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><line x1='23' y1='9' x2='17' y2='15'></line><line x1='17' y1='9' x2='23' y2='15'></line></svg>"
+                                                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdDanger) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><line x1='23' y1='9' x2='17' y2='15'></line><line x1='17' y1='9' x2='23' y2='15'></line></svg>"
                                                     }
 
                                                     MouseArea {
@@ -3547,18 +3547,18 @@ ThemedWindow {
                                                         width: volumeSlider.availableWidth
                                                         height: implicitHeight
                                                         radius: 2
-                                                        color: Theme.bgSurface
+                                                        color: Theme.rgba(Theme.osdTextMuted, 0.30)
 
                                                         Rectangle {
                                                             width: volumeSlider.visualPosition * parent.width
                                                             height: parent.height
-                                                            color: Theme.accent
+                                                            color: Theme.osdAccent
                                                             radius: 2
                                                             layer.enabled: true
                                                             layer.effect: Glow {
                                                                 radius: 4
                                                                 samples: 8
-                                                                color: Theme.accent
+                                                                color: Theme.osdAccent
                                                                 transparentBorder: true
                                                             }
                                                         }
@@ -3570,8 +3570,8 @@ ThemedWindow {
                                                         implicitWidth: 12
                                                         implicitHeight: 12
                                                         radius: 6
-                                                        color: volumeSlider.pressed ? Theme.sliderHandlePressed : (sliderMouseArea.containsMouse ? Theme.sliderHandleHover : Theme.primary)
-                                                        border.color: Theme.textPrimary
+                                                        color: volumeSlider.pressed ? Theme.sliderHandlePressed : (sliderMouseArea.containsMouse ? Theme.sliderHandleHover : Theme.osdAccent)
+                                                        border.color: Theme.osdText
                                                         border.width: volumeSlider.pressed ? 2 : 1
                                                     }
 
@@ -3594,7 +3594,7 @@ ThemedWindow {
                                                             anchors.fill: parent
                                                             anchors.margins: 1
                                                             radius: 4
-                                                            color: maxVolMouseArea.pressed ? Theme.rgba(Theme.accent, 0.33) : (maxVolMouseArea.containsMouse ? Theme.rgba(Theme.accent, 0.22) : "transparent")
+                                                            color: maxVolMouseArea.pressed ? Theme.rgba(Theme.osdAccent, 0.33) : (maxVolMouseArea.containsMouse ? Theme.rgba(Theme.osdAccent, 0.22) : "transparent")
                                                             Behavior on color { ColorAnimation { duration: 110 } }
                                                         }
                                                     }
@@ -3602,7 +3602,7 @@ ThemedWindow {
                                                     contentItem: Image {
                                                         sourceSize: Qt.size(32, 32)
                                                         fillMode: Image.PreserveAspectFit
-                                                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconAccent) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><path d='M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07'></path></svg>"
+                                                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdAccent) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'></polygon><path d='M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07'></path></svg>"
                                                     }
 
                                                     MouseArea {
@@ -3659,8 +3659,8 @@ ThemedWindow {
                                                             anchors.fill: parent
                                                             anchors.margins: 1
                                                             radius: 4
-                                                            color: (snapshotBadge.isSavingSnapshot || snapshotMouseAreaBtn.pressed) ? Theme.rgba(Theme.primary, 0.33) :
-                                                                (snapshotMouseAreaBtn.containsMouse ? "#38ff7a00" : "transparent")
+                                                            color: (snapshotBadge.isSavingSnapshot || snapshotMouseAreaBtn.pressed) ? Theme.rgba(Theme.osdWarn, 0.33) :
+                                                                (snapshotMouseAreaBtn.containsMouse ? Theme.rgba(Theme.osdWarn, 0.22) : "transparent")
                                                             Behavior on color { ColorAnimation { duration: 110 } }
                                                         }
                                                         Rectangle {
@@ -3673,7 +3673,7 @@ ThemedWindow {
                                                             anchors.bottomMargin: 1
                                                             height: 2
                                                             radius: 1
-                                                            color: Theme.primary
+                                                            color: Theme.osdWarn
                                                         }
                                                     }
 
@@ -3681,8 +3681,8 @@ ThemedWindow {
                                                         sourceSize: Qt.size(32, 32)
                                                         fillMode: Image.PreserveAspectFit
                                                         source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
-                                                            ((snapshotBadge.isSavingSnapshot || snapshotMouseAreaBtn.pressed) ? Theme.svg(Theme.iconPrimary) :
-                                                             (snapshotMouseAreaBtn.containsMouse ? Theme.svg(Theme.iconWarn) : Theme.svg(Theme.osdTextMuted))) +
+                                                            ((snapshotBadge.isSavingSnapshot || snapshotMouseAreaBtn.pressed) ? Theme.svg(Theme.osdWarn) :
+                                                             (snapshotMouseAreaBtn.containsMouse ? Theme.svg(Theme.osdWarn) : Theme.svg(Theme.osdTextMuted))) +
                                                             "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'></path><circle cx='12' cy='13' r='4'></circle></svg>"
                                                     }
 
@@ -3740,7 +3740,7 @@ ThemedWindow {
                                                     width: 1
                                                     height: 16
                                                     anchors.verticalCenter: parent.verticalCenter
-                                                    color: Theme.rgba(Theme.textMuted, 0.25)
+                                                    color: Theme.rgba(Theme.osdTextMuted, 0.28)
                                                 }
 
                                                 Control {
@@ -3769,7 +3769,7 @@ ThemedWindow {
                                                             anchors.bottomMargin: 1
                                                             height: 2
                                                             radius: 1
-                                                            color: Theme.purple
+                                                            color: "#c084fc"
                                                         }
                                                     }
 
@@ -3777,7 +3777,7 @@ ThemedWindow {
                                                         sourceSize: Qt.size(32, 32)
                                                         fillMode: Image.PreserveAspectFit
                                                         source: (tileContainer.isOneToOne || oneToOneMouseAreaBtn.containsMouse || oneToOneMouseAreaBtn.pressed) ?
-                                                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconNewWindowHover) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='" + Theme.svg(Theme.iconNewWindowHover) + "' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='" + Theme.svg(Theme.iconNewWindowHover) + "' stroke='none'></circle></svg>" :
+                                                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c084fc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='%23c084fc' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='%23c084fc' stroke='none'></circle></svg>" :
                                                             "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdTextMuted) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='" + Theme.svg(Theme.osdTextMuted) + "' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='" + Theme.svg(Theme.osdTextMuted) + "' stroke='none'></circle></svg>"
                                                     }
 
@@ -3801,7 +3801,7 @@ ThemedWindow {
                                                     width: 1
                                                     height: 16
                                                     anchors.verticalCenter: parent.verticalCenter
-                                                    color: Theme.rgba(Theme.textMuted, 0.25)
+                                                    color: Theme.rgba(Theme.osdTextMuted, 0.28)
                                                 }
 
                                                 Control {
@@ -3816,10 +3816,10 @@ ThemedWindow {
                                                             anchors.margins: 1
                                                             radius: 4
                                                             color: tileContainer.isZoomed ?
-                                                                (zoomMouseAreaBtn.pressed ? "#70ef4444" : (zoomMouseAreaBtn.containsMouse ? Theme.rgba(Theme.danger, 0.33) : "#38ef4444")) :
+                                                                (zoomMouseAreaBtn.pressed ? Theme.rgba(Theme.osdDanger, 0.42) : (zoomMouseAreaBtn.containsMouse ? Theme.rgba(Theme.osdDanger, 0.32) : Theme.rgba(Theme.osdDanger, 0.25))) :
                                                                 (tileContainer.isZoomSelectionMode ?
-                                                                    ((zoomMouseAreaBtn.pressed || zoomMouseAreaBtn.containsMouse) ? Theme.rgba(Theme.accent, 0.33) : "#4000f5d4") :
-                                                                    (zoomMouseAreaBtn.pressed ? Theme.rgba(Theme.accent, 0.33) : (zoomMouseAreaBtn.containsMouse ? Theme.rgba(Theme.accent, 0.22) : "transparent"))
+                                                                    ((zoomMouseAreaBtn.pressed || zoomMouseAreaBtn.containsMouse) ? Theme.rgba(Theme.osdAccent, 0.33) : Theme.rgba(Theme.osdAccent, 0.25)) :
+                                                                    (zoomMouseAreaBtn.pressed ? Theme.rgba(Theme.osdAccent, 0.33) : (zoomMouseAreaBtn.containsMouse ? Theme.rgba(Theme.osdAccent, 0.22) : "transparent"))
                                                                 )
                                                             Behavior on color { ColorAnimation { duration: 110 } }
                                                         }
@@ -3833,7 +3833,7 @@ ThemedWindow {
                                                             anchors.bottomMargin: 1
                                                             height: 2
                                                             radius: 1
-                                                            color: tileContainer.isZoomed ? Theme.danger : Theme.accent
+                                                            color: tileContainer.isZoomed ? Theme.osdDanger : Theme.osdAccent
                                                         }
                                                     }
 
@@ -3841,9 +3841,9 @@ ThemedWindow {
                                                         sourceSize: Qt.size(32, 32)
                                                         fillMode: Image.PreserveAspectFit
                                                         source: tileContainer.isZoomed ?
-                                                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconDanger) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
+                                                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdDanger) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
                                                             ((tileContainer.isZoomSelectionMode || zoomMouseAreaBtn.containsMouse || zoomMouseAreaBtn.pressed) ?
-                                                                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconAccent) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
+                                                                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdAccent) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
                                                                 "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdTextMuted) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>"
                                                             )
                                                     }
@@ -3877,7 +3877,7 @@ ThemedWindow {
                                                     width: 1
                                                     height: 16
                                                     anchors.verticalCenter: parent.verticalCenter
-                                                    color: Theme.rgba(Theme.textMuted, 0.25)
+                                                    color: Theme.rgba(Theme.osdTextMuted, 0.28)
                                                 }
 
                                                 Control {
@@ -3892,8 +3892,8 @@ ThemedWindow {
                                                             anchors.margins: 1
                                                             radius: 4
                                                             color: tileContainer.fullScreen ?
-                                                                ((fullScreenMouseAreaBtn.pressed || fullScreenMouseAreaBtn.containsMouse) ? Theme.rgba(Theme.accent, 0.33) : "#4000f5d4") :
-                                                                (fullScreenMouseAreaBtn.pressed ? Theme.rgba(Theme.accent, 0.33) : (fullScreenMouseAreaBtn.containsMouse ? Theme.rgba(Theme.accent, 0.22) : "transparent"))
+                                                                ((fullScreenMouseAreaBtn.pressed || fullScreenMouseAreaBtn.containsMouse) ? Theme.rgba(Theme.osdAccent, 0.33) : Theme.rgba(Theme.osdAccent, 0.25)) :
+                                                                (fullScreenMouseAreaBtn.pressed ? Theme.rgba(Theme.osdAccent, 0.33) : (fullScreenMouseAreaBtn.containsMouse ? Theme.rgba(Theme.osdAccent, 0.22) : "transparent"))
                                                             Behavior on color { ColorAnimation { duration: 110 } }
                                                         }
                                                         Rectangle {
@@ -3906,7 +3906,7 @@ ThemedWindow {
                                                             anchors.bottomMargin: 1
                                                             height: 2
                                                             radius: 1
-                                                            color: Theme.accent
+                                                            color: Theme.osdAccent
                                                         }
                                                     }
 
@@ -3914,9 +3914,9 @@ ThemedWindow {
                                                         sourceSize: Qt.size(32, 32)
                                                         fillMode: Image.PreserveAspectFit
                                                         source: tileContainer.fullScreen ?
-                                                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconAccent) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 14h6v6m10-6h-6v6M4 10h6V4m10 6h-6V4'></path></svg>" :
+                                                            "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdAccent) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 14h6v6m10-6h-6v6M4 10h6V4m10 6h-6V4'></path></svg>" :
                                                             ((fullScreenMouseAreaBtn.containsMouse || fullScreenMouseAreaBtn.pressed) ?
-                                                                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconAccent) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3'></path></svg>" :
+                                                                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdAccent) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3'></path></svg>" :
                                                                 "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdTextMuted) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3'></path></svg>"
                                                             )
                                                     }
@@ -3946,7 +3946,7 @@ ThemedWindow {
                                                     width: 1
                                                     height: 16
                                                     anchors.verticalCenter: parent.verticalCenter
-                                                    color: Theme.rgba(Theme.textMuted, 0.25)
+                                                    color: Theme.rgba(Theme.osdTextMuted, 0.28)
                                                 }
 
                                                 Control {
@@ -3960,7 +3960,7 @@ ThemedWindow {
                                                             anchors.fill: parent
                                                             anchors.margins: 1
                                                             radius: 4
-                                                            color: closeViewportMouseAreaBtn.pressed ? Theme.rgba(Theme.danger, 0.40) : (closeViewportMouseAreaBtn.containsMouse ? "#44ef4444" : "transparent")
+                                                            color: closeViewportMouseAreaBtn.pressed ? Theme.rgba(Theme.osdDanger, 0.40) : (closeViewportMouseAreaBtn.containsMouse ? Theme.rgba(Theme.osdDanger, 0.28) : "transparent")
                                                             Behavior on color { ColorAnimation { duration: 110 } }
                                                         }
                                                     }
@@ -3969,7 +3969,7 @@ ThemedWindow {
                                                         sourceSize: Qt.size(32, 32)
                                                         fillMode: Image.PreserveAspectFit
                                                         source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
-                                                            ((closeViewportMouseAreaBtn.containsMouse || closeViewportMouseAreaBtn.pressed) ? Theme.svg(Theme.iconDanger) : Theme.svg(Theme.osdTextMuted)) +
+                                                            ((closeViewportMouseAreaBtn.containsMouse || closeViewportMouseAreaBtn.pressed) ? Theme.svg(Theme.osdDanger) : Theme.svg(Theme.osdTextMuted)) +
                                                             "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='6' x2='6' y2='18'></line><line x1='6' y1='6' x2='18' y2='18'></line></svg>"
                                                     }
 
@@ -4248,7 +4248,7 @@ ThemedWindow {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = prevDayBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted)
+                                    var colorStr = prevDayBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='15 18 9 12 15 6'></polyline></svg>"
                                 }
                                 onClicked: {
@@ -4268,7 +4268,7 @@ ThemedWindow {
                                 id: calendarButton
                                 text: Qt.formatDate(currentDate, "yyyy-MM-dd")
                                 iconSource: {
-                                    var colorStr = calendarButton.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted)
+                                    var colorStr = calendarButton.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2' ry='2'></rect><line x1='16' y1='2' x2='16' y2='6'></line><line x1='8' y1='2' x2='8' y2='6'></line><line x1='3' y1='10' x2='21' y2='10'></line><path d='M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01'></path></svg>"
                                 }
                                 isSmall: true
@@ -4288,7 +4288,7 @@ ThemedWindow {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = nextDayBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted)
+                                    var colorStr = nextDayBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='9 18 15 12 9 6'></polyline></svg>"
                                 }
                                 onClicked: {
@@ -4308,7 +4308,7 @@ ThemedWindow {
                                 id: todayBtn
                                 text: qsTr("LNG_00142")
                                 iconSource: {
-                                    var colorStr = todayBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted)
+                                    var colorStr = todayBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2' ry='2'></rect><line x1='16' y1='2' x2='16' y2='6'></line><line x1='8' y1='2' x2='8' y2='6'></line><line x1='3' y1='10' x2='21' y2='10'></line><circle cx='12' cy='16' r='2' fill='" + colorStr + "'></circle></svg>"
                                 }
                                 isSmall: true
@@ -4330,7 +4330,7 @@ ThemedWindow {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = refreshBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted)
+                                    var colorStr = refreshBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M23 4v6h-6'></path><path d='M20.49 15a9 9 0 1 1-2.12-9.36L23 10'></path></svg>"
                                 }
                                 onClicked: {
@@ -4358,7 +4358,7 @@ ThemedWindow {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = zoom1hBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted)
+                                    var colorStr = zoom1hBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 14 14' opacity='0.4'></polyline><text x='12' y='15.5' font-family='sans-serif' font-size='9.5' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>1h</text></svg>"
                                 }
                                 onClicked: zoomToLast(1)
@@ -4372,7 +4372,7 @@ ThemedWindow {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = zoom8hBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted)
+                                    var colorStr = zoom8hBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 14 14' opacity='0.4'></polyline><text x='12' y='15.5' font-family='sans-serif' font-size='9.5' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>8h</text></svg>"
                                 }
                                 onClicked: zoomToLast(8)
@@ -4386,7 +4386,7 @@ ThemedWindow {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = zoom24hBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted)
+                                    var colorStr = zoom24hBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2' ry='2'></rect><line x1='16' y1='2' x2='16' y2='6'></line><line x1='8' y1='2' x2='8' y2='6'></line><line x1='3' y1='10' x2='21' y2='10'></line><text x='12' y='18' font-family='sans-serif' font-size='8.5' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>24h</text></svg>"
                                 }
                                 onClicked: {
@@ -4404,7 +4404,7 @@ ThemedWindow {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = centerBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted)
+                                    var colorStr = centerBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><circle cx='12' cy='12' r='3'></circle><line x1='12' y1='1' x2='12' y2='4'></line><line x1='12' y1='20' x2='12' y2='23'></line><line x1='1' y1='12' x2='4' y2='12'></line><line x1='20' y1='12' x2='23' y2='12'></line></svg>"
                                 }
                                 onClicked: {
@@ -4424,7 +4424,7 @@ ThemedWindow {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = motionOverlayBtn.hovered ? Theme.svg(Theme.iconAccent) : (playbackWindow.showMotionOverlay ? Theme.svg(Theme.warnHover) : Theme.svg(Theme.iconMuted))
+                                    var colorStr = motionOverlayBtn.hovered ? Theme.svg(Theme.iconAccent) : (playbackWindow.showMotionOverlay ? Theme.svg(Theme.warnHover) : Theme.svg(Theme.iconDefault))
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='5' r='2'></circle><path d='m9 20 2-6 3 2 2 4'></path><path d='M7 11l4-2 3 2 3-2'></path><path d='M3 7c1-1.5 2.5-1.5 3.5 0'></path><path d='M17.5 7c1-1.5 2.5-1.5 3.5 0'></path></svg>"
                                 }
                                 onClicked: {
@@ -4469,7 +4469,7 @@ ThemedWindow {
                                     }
                                 }
                                 background: Rectangle {
-                                    radius: height / 2
+                                    radius: Theme.buttonRadius >= 0 ? Theme.buttonRadius : height / 2
                                     color: timeJumpField.activeFocus ? Theme.bgInput : (timeJumpField.hovered ? Theme.bgHover : Theme.bgSurface)
                                     border.color: timeJumpField.activeFocus ? Theme.accent : (timeJumpField.hovered ? Theme.textMuted : Theme.border)
                                     border.width: 1
@@ -4507,7 +4507,7 @@ ThemedWindow {
                                     text: ""
                                     isSmall: true
                                     iconSource: {
-                                        var colorStr = playbackWindow.playbackSpeed === modelData ? Theme.svg(Theme.textOnPrimary) : (speedBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted))
+                                        var colorStr = playbackWindow.playbackSpeed === modelData ? Theme.svg(Theme.textOnPrimary) : (speedBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault))
                                         return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text x='12' y='16' font-family='sans-serif' font-size='10.5' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>" + modelData + "x</text></svg>"
                                     }
                                     isPrimary: playbackWindow.playbackSpeed === modelData
@@ -4565,7 +4565,7 @@ ThemedWindow {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = rw60Btn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted)
+                                    var colorStr = rw60Btn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3a9 9 0 1 0 6.36 2.64'></path><polyline points='12 7 12 3 8 3'></polyline><text x='12' y='15' font-family='sans-serif' font-size='9' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>60</text></svg>"
                                 }
                                 onClicked: jumpTime(-60000)
@@ -4579,7 +4579,7 @@ ThemedWindow {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = rw45Btn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted)
+                                    var colorStr = rw45Btn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3a9 9 0 1 0 6.36 2.64'></path><polyline points='12 7 12 3 8 3'></polyline><text x='12' y='15' font-family='sans-serif' font-size='9' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>45</text></svg>"
                                 }
                                 onClicked: jumpTime(-45000)
@@ -4593,7 +4593,7 @@ ThemedWindow {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = rw15Btn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted)
+                                    var colorStr = rw15Btn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3a9 9 0 1 0 6.36 2.64'></path><polyline points='12 7 12 3 8 3'></polyline><text x='12' y='15' font-family='sans-serif' font-size='9' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>15</text></svg>"
                                 }
                                 onClicked: jumpTime(-15000)
@@ -4626,7 +4626,7 @@ ThemedWindow {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = ff15Btn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted)
+                                    var colorStr = ff15Btn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3a9 9 0 1 1-6.36 2.64'></path><polyline points='12 7 12 3 16 3'></polyline><text x='12' y='15' font-family='sans-serif' font-size='9' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>15</text></svg>"
                                 }
                                 onClicked: jumpTime(15000)
@@ -4640,7 +4640,7 @@ ThemedWindow {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = ff45Btn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted)
+                                    var colorStr = ff45Btn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3a9 9 0 1 1-6.36 2.64'></path><polyline points='12 7 12 3 16 3'></polyline><text x='12' y='15' font-family='sans-serif' font-size='9' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>45</text></svg>"
                                 }
                                 onClicked: jumpTime(45000)
@@ -4654,7 +4654,7 @@ ThemedWindow {
                                 text: ""
                                 isSmall: true
                                 iconSource: {
-                                    var colorStr = ff60Btn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted)
+                                    var colorStr = ff60Btn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconDefault)
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3a9 9 0 1 1-6.36 2.64'></path><polyline points='12 7 12 3 16 3'></polyline><text x='12' y='15' font-family='sans-serif' font-size='9' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>60</text></svg>"
                                 }
                                 onClicked: jumpTime(60000)
@@ -4694,7 +4694,7 @@ ThemedWindow {
                                     source: {
                                         var colorStr = bottomPinButton.isPinned
                                             ? (bottomPinButton.hovered ? Theme.svg(Theme.primaryHover) : Theme.svg(Theme.iconPrimary))
-                                            : (bottomPinButton.hovered ? Theme.svg(Theme.iconHover) : Theme.svg(Theme.iconMuted));
+                                            : (bottomPinButton.hovered ? Theme.svg(Theme.iconHover) : Theme.svg(Theme.iconDefault));
                                         if (bottomPinButton.isPinned) {
                                             return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + colorStr + "' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' x2='12' y1='17' y2='22'></line><path d='M5 17h14v-1.76a2 2 0 0 0-.44-1.24l-2.78-3.56A2 2 0 0 1 15 9.2V5a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4.2a2 2 0 0 1-.78 1.24L5.44 14a2 2 0 0 0-.44 1.24Z'></path></svg>";
                                         } else {
@@ -4706,7 +4706,7 @@ ThemedWindow {
 
                             background: Rectangle {
                                 color: bottomPinButton.pressed ? Theme.bgPressed : (bottomPinButton.hovered ? Theme.bgHover : Theme.bgSurface)
-                                radius: 15
+                                radius: Theme.buttonRadius >= 0 ? Theme.buttonRadius : height / 2
                                 border.color: bottomPinButton.isPinned
                                     ? (bottomPinButton.hovered ? Theme.primaryHover : Theme.primary)
                                     : (bottomPinButton.hovered ? Theme.borderHover : Theme.border)
@@ -5212,7 +5212,7 @@ ThemedWindow {
         readonly property bool showToolLabels: isFullWidthBar && Theme.topBarShowToolLabels && width >= Theme.topBarShowToolLabelsMinWidth
         readonly property real topInset: isFullWidthBar ? 0 : Theme.topBarTopHiddenInset
         readonly property real dockDividerW: 1 + 12
-        readonly property real dockTotalWidth: Theme.topBarPaddingX * 2 + closeButton.width + Theme.topBarSpacing + archiveWinControlsRow.implicitWidth + Theme.topBarSpacing + archiveToolsRow.implicitWidth + dockDividerW + archiveFoldersRow.implicitWidth + dockDividerW + archiveGridRow.implicitWidth
+        readonly property real dockTotalWidth: Theme.topBarPaddingX * 2 + closeButton.width + Theme.topBarSpacing + archiveWinControlsRow.width + Theme.topBarSpacing + archiveToolsRow.width + dockDividerW + archiveFoldersRow.width + dockDividerW + archiveGridRow.width
         height: Theme.topBarHeight + topInset
         width: isFullWidthBar ? parent.width : dockTotalWidth
         anchors.horizontalCenter: parent.horizontalCenter
@@ -5261,11 +5261,11 @@ ThemedWindow {
 
             readonly property real dockStartX: Theme.topBarPaddingX
             readonly property real dockWinX: dockStartX + closeButton.width + Theme.topBarSpacing
-            readonly property real dockToolsX: dockWinX + archiveWinControlsRow.implicitWidth + Theme.topBarSpacing
-            readonly property real dockFoldersX: dockToolsX + archiveToolsRow.implicitWidth + 13
-            readonly property real dockGridX: dockFoldersX + archiveFoldersRow.implicitWidth + 13
-            readonly property real fullWinRightX: parent.width - Theme.topBarPaddingX - closeButton.width - Theme.topBarSpacing - archiveWinControlsRow.implicitWidth
-            readonly property real fullFoldersRightX: fullWinRightX - Theme.topBarSpacing - 1 - Theme.topBarSpacing - archiveFoldersRow.implicitWidth
+            readonly property real dockToolsX: dockWinX + archiveWinControlsRow.width + Theme.topBarSpacing
+            readonly property real dockFoldersX: dockToolsX + archiveToolsRow.width + 13
+            readonly property real dockGridX: dockFoldersX + archiveFoldersRow.width + 13
+            readonly property real fullWinRightX: parent.width - Theme.topBarPaddingX - closeButton.width - Theme.topBarSpacing - archiveWinControlsRow.width
+            readonly property real fullFoldersRightX: fullWinRightX - Theme.topBarSpacing - 1 - Theme.topBarSpacing - archiveFoldersRow.width
 
             // Close button: far-left solid red pill in KVision dock; far-right quiet button (red on hover) in Cloud fullwidth
             Button {
@@ -5304,9 +5304,8 @@ ThemedWindow {
             }
 
             // Window controls: always [Pin] [Fullscreen] left-to-right
-            RowLayout {
+            Row {
                 id: archiveWinControlsRow
-                width: implicitWidth
                 x: topToolBar.isFullWidthBar ? (closeButton.x - Theme.topBarSpacing - width) : (closeButton.x + closeButton.width + Theme.topBarSpacing)
                 anchors.verticalCenter: parent.verticalCenter
                 height: Theme.topBarHeight
@@ -5314,9 +5313,12 @@ ThemedWindow {
 
                 Button {
                     id: pinButton
-                    Layout.preferredWidth: Theme.topBarButtonSize
-                    Layout.preferredHeight: Theme.topBarButtonSize
-                    Layout.alignment: Qt.AlignVCenter
+                    padding: 0
+                    horizontalPadding: 0
+                    verticalPadding: 0
+                    width: Theme.topBarButtonSize
+                    height: Theme.topBarButtonSize
+                    anchors.verticalCenter: parent.verticalCenter
                     hoverEnabled: true
 
                     property bool isPinned: !playbackWindow.topBarAutoCollapse
@@ -5337,9 +5339,7 @@ ThemedWindow {
                             }
 
                             source: {
-                                var colorStr = pinButton.isPinned
-                                    ? (topToolBar.isFullWidthBar ? Theme.svg(Theme.iconPinActive) : (pinButton.hovered ? Theme.svg(Theme.primaryHover) : Theme.svg(Theme.iconPrimary)))
-                                    : (pinButton.hovered ? Theme.svg(Theme.iconPinHover) : Theme.svg(Theme.iconPin));
+                                var colorStr = Theme.svg(pinButton.isPinned ? Theme.iconPinActive : (pinButton.hovered ? Theme.iconPinHover : Theme.iconPin));
                                 if (pinButton.isPinned) {
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + colorStr + "' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' x2='12' y1='17' y2='22'></line><path d='M5 17h14v-1.76a2 2 0 0 0-.44-1.24l-2.78-3.56A2 2 0 0 1 15 9.2V5a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4.2a2 2 0 0 1-.78 1.24L5.44 14a2 2 0 0 0-.44 1.24Z'></path></svg>";
                                 } else {
@@ -5357,7 +5357,7 @@ ThemedWindow {
                         border.color: (topToolBar.isFullWidthBar && pinButton.isPinned)
                             ? Theme.accent
                             : (pinButton.isPinned
-                                ? (pinButton.hovered ? Theme.primaryHover : Theme.primary)
+                                ? (pinButton.hovered ? Theme.iconPinHover : Theme.iconPinActive)
                                 : (pinButton.hovered ? Theme.borderHover : Theme.topBarButtonBorder))
                         border.width: pinButton.isPinned ? 1 : Theme.topBarButtonBorderWidth
                     }
@@ -5374,9 +5374,12 @@ ThemedWindow {
 
                 Button {
                     id: fullScreenBtn
-                    Layout.preferredWidth: Theme.topBarButtonSize
-                    Layout.preferredHeight: Theme.topBarButtonSize
-                    Layout.alignment: Qt.AlignVCenter
+                    padding: 0
+                    horizontalPadding: 0
+                    verticalPadding: 0
+                    width: Theme.topBarButtonSize
+                    height: Theme.topBarButtonSize
+                    anchors.verticalCenter: parent.verticalCenter
                     hoverEnabled: true
 
                     property bool isActive: playbackWindow.visibility === Window.FullScreen
@@ -5391,9 +5394,7 @@ ThemedWindow {
                             smooth: true
                             mipmap: true
                             source: {
-                                var colorStr = topToolBar.isFullWidthBar
-                                    ? Theme.svg(fullScreenBtn.isActive ? Theme.iconFullscreenActive : (fullScreenBtn.hovered ? Theme.iconFullscreenHover : Theme.iconFullscreen))
-                                    : (fullScreenBtn.hovered ? Theme.svg(Theme.iconAccent) : (fullScreenBtn.isActive ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconFullscreen)));
+                                var colorStr = Theme.svg(fullScreenBtn.hovered ? Theme.iconFullscreenHover : (fullScreenBtn.isActive ? Theme.iconFullscreenActive : Theme.iconFullscreen));
                                 if (fullScreenBtn.isActive) {
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='m14 10 7-7m-7 7h6m-6 0V4M10 14 3 21m7-7H4m6 0v6M14 14l7 7m-7-7v6m0-6h6M10 10 3 3m7 7V4m0 6H4'></path></svg>";
                                 } else {
@@ -5406,7 +5407,7 @@ ThemedWindow {
                     background: Rectangle {
                         color: fullScreenBtn.pressed ? Theme.topBarButtonBgPressed : (fullScreenBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)
                         radius: Theme.topBarButtonRadius
-                        border.color: fullScreenBtn.hovered ? (topToolBar.isFullWidthBar ? Theme.borderHover : Theme.accent) : Theme.topBarButtonBorder
+                        border.color: fullScreenBtn.hovered ? (topToolBar.isFullWidthBar ? Theme.borderHover : Theme.iconFullscreenHover) : Theme.topBarButtonBorder
                         border.width: (!topToolBar.isFullWidthBar && fullScreenBtn.hovered) ? 1 : Theme.topBarButtonBorderWidth
                     }
 
@@ -5432,9 +5433,8 @@ ThemedWindow {
             }
 
             // Folders row: Recordings & Snapshots
-            RowLayout {
+            Row {
                 id: archiveFoldersRow
-                width: implicitWidth
                 x: topToolBar.isFullWidthBar ? parent.fullFoldersRightX : parent.dockFoldersX
                 anchors.verticalCenter: parent.verticalCenter
                 height: Theme.topBarHeight
@@ -5443,12 +5443,12 @@ ThemedWindow {
                 Button {
                     id: openRecordingsFolderBtn
                     padding: 0
+                    verticalPadding: 0
                     leftPadding: topToolBar.showToolLabels ? 12 : 0
                     rightPadding: topToolBar.showToolLabels ? 12 : 0
-                    implicitWidth: topToolBar.showToolLabels ? (recFolderRow.implicitWidth + leftPadding + rightPadding) : Theme.topBarButtonSize
-                    Layout.preferredWidth: implicitWidth
-                    Layout.preferredHeight: Theme.topBarButtonSize
-                    Layout.alignment: Qt.AlignVCenter
+                    width: topToolBar.showToolLabels ? (recFolderRow.implicitWidth + leftPadding + rightPadding) : Theme.topBarButtonSize
+                    height: Theme.topBarButtonSize
+                    anchors.verticalCenter: parent.verticalCenter
                     hoverEnabled: true
 
                     contentItem: Item {
@@ -5467,7 +5467,7 @@ ThemedWindow {
                             source: {
                                 var colorStr = topToolBar.isFullWidthBar
                                     ? Theme.svg(openRecordingsFolderBtn.hovered ? Theme.iconHover : Theme.iconDefault)
-                                    : (openRecordingsFolderBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted));
+                                    : (openRecordingsFolderBtn.hovered ? Theme.svg(Theme.iconArchiveHover) : Theme.svg(Theme.iconArchive));
                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 7l-7 5 7 5V7z'></path><rect x='1' y='5' width='15' height='14' rx='2' ry='2'></rect></svg>";
                             }
                         }
@@ -5484,7 +5484,7 @@ ThemedWindow {
                     background: Rectangle {
                         color: openRecordingsFolderBtn.pressed ? Theme.topBarButtonBgPressed : (openRecordingsFolderBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)
                         radius: Theme.topBarButtonRadius
-                        border.color: openRecordingsFolderBtn.hovered ? (topToolBar.isFullWidthBar ? Theme.borderHover : Theme.accent) : Theme.topBarButtonBorder
+                        border.color: openRecordingsFolderBtn.hovered ? (topToolBar.isFullWidthBar ? Theme.borderHover : Theme.iconArchive) : Theme.topBarButtonBorder
                         border.width: (!topToolBar.isFullWidthBar && openRecordingsFolderBtn.hovered) ? 1 : Theme.topBarButtonBorderWidth
                     }
 
@@ -5504,12 +5504,12 @@ ThemedWindow {
                 Button {
                     id: openSnapshotsFolderBtn
                     padding: 0
+                    verticalPadding: 0
                     leftPadding: topToolBar.showToolLabels ? 12 : 0
                     rightPadding: topToolBar.showToolLabels ? 12 : 0
-                    implicitWidth: topToolBar.showToolLabels ? (snapFolderRow.implicitWidth + leftPadding + rightPadding) : Theme.topBarButtonSize
-                    Layout.preferredWidth: implicitWidth
-                    Layout.preferredHeight: Theme.topBarButtonSize
-                    Layout.alignment: Qt.AlignVCenter
+                    width: topToolBar.showToolLabels ? (snapFolderRow.implicitWidth + leftPadding + rightPadding) : Theme.topBarButtonSize
+                    height: Theme.topBarButtonSize
+                    anchors.verticalCenter: parent.verticalCenter
                     hoverEnabled: true
 
                     contentItem: Item {
@@ -5528,7 +5528,7 @@ ThemedWindow {
                             source: {
                                 var colorStr = topToolBar.isFullWidthBar
                                     ? Theme.svg(openSnapshotsFolderBtn.hovered ? Theme.iconHover : Theme.iconDefault)
-                                    : (openSnapshotsFolderBtn.hovered ? Theme.svg(Theme.iconPrimary) : Theme.svg(Theme.iconMuted));
+                                    : (openSnapshotsFolderBtn.hovered ? Theme.svg(Theme.iconInstructionsHover) : Theme.svg(Theme.iconInstructions));
                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'></path><circle cx='12' cy='13' r='4'></circle></svg>";
                             }
                         }
@@ -5545,7 +5545,7 @@ ThemedWindow {
                     background: Rectangle {
                         color: openSnapshotsFolderBtn.pressed ? Theme.topBarButtonBgPressed : (openSnapshotsFolderBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg)
                         radius: Theme.topBarButtonRadius
-                        border.color: openSnapshotsFolderBtn.hovered ? (topToolBar.isFullWidthBar ? Theme.borderHover : Theme.primary) : Theme.topBarButtonBorder
+                        border.color: openSnapshotsFolderBtn.hovered ? (topToolBar.isFullWidthBar ? Theme.borderHover : Theme.iconInstructions) : Theme.topBarButtonBorder
                         border.width: (!topToolBar.isFullWidthBar && openSnapshotsFolderBtn.hovered) ? 1 : Theme.topBarButtonBorderWidth
                     }
 
@@ -5575,9 +5575,8 @@ ThemedWindow {
             }
 
             // Toggle tools row: Sidebar & Timeline
-            RowLayout {
+            Row {
                 id: archiveToolsRow
-                width: implicitWidth
                 x: topToolBar.isFullWidthBar
                     ? (parent.fullFoldersRightX - Theme.topBarSpacing - 1 - Theme.topBarSpacing - width)
                     : parent.dockToolsX
@@ -5588,12 +5587,12 @@ ThemedWindow {
                 Button {
                     id: sidebarToggleBtn
                     padding: 0
+                    verticalPadding: 0
                     leftPadding: topToolBar.showToolLabels ? 12 : 0
                     rightPadding: topToolBar.showToolLabels ? 12 : 0
-                    implicitWidth: topToolBar.showToolLabels ? (sidebarToggleRow.implicitWidth + leftPadding + rightPadding) : Theme.topBarButtonSize
-                    Layout.preferredWidth: implicitWidth
-                    Layout.preferredHeight: Theme.topBarButtonSize
-                    Layout.alignment: Qt.AlignVCenter
+                    width: topToolBar.showToolLabels ? (sidebarToggleRow.implicitWidth + leftPadding + rightPadding) : Theme.topBarButtonSize
+                    height: Theme.topBarButtonSize
+                    anchors.verticalCenter: parent.verticalCenter
                     hoverEnabled: true
 
                     contentItem: Item {
@@ -5613,7 +5612,7 @@ ThemedWindow {
                                 var colorStr = topToolBar.isFullWidthBar
                                     ? Theme.svg(playbackWindow.sidebarVisible ? Theme.iconSidebarActive : (sidebarToggleBtn.hovered ? Theme.iconHover : Theme.iconDefault))
                                     : (playbackWindow.sidebarVisible
-                                        ? (sidebarToggleBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconSidebarActive))
+                                        ? (sidebarToggleBtn.hovered ? Theme.svg(Theme.iconSidebarHover) : Theme.svg(Theme.iconSidebarActive))
                                         : (sidebarToggleBtn.hovered ? Theme.svg(Theme.iconSidebarHover) : Theme.svg(Theme.iconSidebar)));
                                 if (playbackWindow.sidebarVisible) {
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2' ry='2'></rect><line x1='9' y1='3' x2='9' y2='21'></line><path d='M3 3h6v18H3z' fill='" + colorStr + "' fill-opacity='0.2'></path></svg>";
@@ -5638,7 +5637,7 @@ ThemedWindow {
                             : (sidebarToggleBtn.pressed ? Theme.topBarButtonBgPressed : (sidebarToggleBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg))
                         radius: Theme.topBarButtonRadius
                         border.color: playbackWindow.sidebarVisible
-                            ? (sidebarToggleBtn.hovered ? Theme.accentHover : Theme.accent)
+                            ? (topToolBar.isFullWidthBar ? Theme.accent : (sidebarToggleBtn.hovered ? Theme.iconSidebarHover : Theme.iconSidebarActive))
                             : (sidebarToggleBtn.hovered ? Theme.borderHover : Theme.topBarButtonBorder)
                         border.width: (playbackWindow.sidebarVisible || (!topToolBar.isFullWidthBar && sidebarToggleBtn.hovered)) ? 1 : Theme.topBarButtonBorderWidth
                     }
@@ -5656,12 +5655,12 @@ ThemedWindow {
                 Button {
                     id: timelineToggleBtn
                     padding: 0
+                    verticalPadding: 0
                     leftPadding: topToolBar.showToolLabels ? 12 : 0
                     rightPadding: topToolBar.showToolLabels ? 12 : 0
-                    implicitWidth: topToolBar.showToolLabels ? (timelineToggleRow.implicitWidth + leftPadding + rightPadding) : Theme.topBarButtonSize
-                    Layout.preferredWidth: implicitWidth
-                    Layout.preferredHeight: Theme.topBarButtonSize
-                    Layout.alignment: Qt.AlignVCenter
+                    width: topToolBar.showToolLabels ? (timelineToggleRow.implicitWidth + leftPadding + rightPadding) : Theme.topBarButtonSize
+                    height: Theme.topBarButtonSize
+                    anchors.verticalCenter: parent.verticalCenter
                     hoverEnabled: true
 
                     contentItem: Item {
@@ -5681,8 +5680,8 @@ ThemedWindow {
                                 var colorStr = topToolBar.isFullWidthBar
                                     ? Theme.svg(!playbackWindow.hideTimelineOption ? Theme.iconActive : (timelineToggleBtn.hovered ? Theme.iconHover : Theme.iconDefault))
                                     : (!playbackWindow.hideTimelineOption
-                                        ? (timelineToggleBtn.hovered ? Theme.svg(Theme.okHover) : Theme.svg(Theme.ok))
-                                        : (timelineToggleBtn.hovered ? Theme.svg(Theme.iconHover) : Theme.svg(Theme.iconMuted)));
+                                        ? (timelineToggleBtn.hovered ? Theme.svg(Theme.iconOptionsUpdateHover) : Theme.svg(Theme.iconStatsActive))
+                                        : (timelineToggleBtn.hovered ? Theme.svg(Theme.iconSidebarHover) : Theme.svg(Theme.iconSidebar)));
                                 if (!playbackWindow.hideTimelineOption) {
                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg>";
                                 } else {
@@ -5706,7 +5705,7 @@ ThemedWindow {
                             : (timelineToggleBtn.pressed ? Theme.topBarButtonBgPressed : (timelineToggleBtn.hovered ? Theme.topBarButtonBgHover : Theme.topBarButtonBg))
                         radius: Theme.topBarButtonRadius
                         border.color: !playbackWindow.hideTimelineOption
-                            ? (topToolBar.isFullWidthBar ? Theme.accent : (timelineToggleBtn.hovered ? Theme.okHover : Theme.okBorder))
+                            ? (topToolBar.isFullWidthBar ? Theme.accent : (timelineToggleBtn.hovered ? Theme.iconOptionsUpdateHover : Theme.iconStatsActive))
                             : (timelineToggleBtn.hovered ? Theme.borderHover : Theme.topBarButtonBorder)
                         border.width: (!playbackWindow.hideTimelineOption || (!topToolBar.isFullWidthBar && timelineToggleBtn.hovered)) ? 1 : Theme.topBarButtonBorderWidth
                     }
@@ -5733,9 +5732,8 @@ ThemedWindow {
             }
 
             // Grid layout selector: flush flat tabs on left in Cloud fullwidth; rounded pills on right in KVision dock
-            RowLayout {
+            Row {
                 id: archiveGridRow
-                width: implicitWidth
                 x: topToolBar.isFullWidthBar ? Theme.topBarPaddingX : parent.dockGridX
                 anchors.verticalCenter: parent.verticalCenter
                 height: Theme.topBarHeight
@@ -5745,10 +5743,13 @@ ThemedWindow {
                     model: ["1x1", "1x2", "2x1", "2x2"]
                     delegate: Button {
                         id: gridBtn
+                        padding: 0
+                        horizontalPadding: 0
+                        verticalPadding: 0
                         text: modelData
-                        Layout.preferredWidth: topToolBar.isFullWidthBar ? 54 : Math.max(34, Theme.topBarButtonSize + 4)
-                        Layout.preferredHeight: topToolBar.isFullWidthBar ? Theme.topBarHeight : Theme.topBarButtonSize
-                        Layout.alignment: Qt.AlignVCenter
+                        width: topToolBar.isFullWidthBar ? 54 : Math.max(34, Theme.topBarButtonSize + 4)
+                        height: topToolBar.isFullWidthBar ? Theme.topBarHeight : Theme.topBarButtonSize
+                        anchors.verticalCenter: parent.verticalCenter
                         hoverEnabled: true
 
                         property bool isActive: {
@@ -5771,10 +5772,12 @@ ThemedWindow {
                         background: Rectangle {
                             color: gridBtn.isActive
                                 ? Theme.badgeViewBgActive
-                                : (gridBtn.pressed ? Theme.topBarButtonBgPressed : (gridBtn.hovered ? Theme.topBarButtonBgHover : (topToolBar.isFullWidthBar ? "transparent" : Theme.topBarButtonBg)))
+                                : (topToolBar.isFullWidthBar
+                                    ? (gridBtn.pressed ? Theme.topBarButtonBgPressed : (gridBtn.hovered ? Theme.topBarButtonBgHover : "transparent"))
+                                    : (gridBtn.pressed ? Theme.badgeViewBgPressed : (gridBtn.hovered ? Theme.badgeViewBgHover : Theme.badgeViewBg)))
                             radius: topToolBar.isFullWidthBar ? 0 : Theme.topBarButtonRadius
-                            border.color: topToolBar.isFullWidthBar ? "transparent" : (gridBtn.isActive ? Theme.badgeViewBorderActive : (gridBtn.hovered ? Theme.borderHover : Theme.topBarButtonBorder))
-                            border.width: topToolBar.isFullWidthBar ? 0 : ((gridBtn.isActive || gridBtn.hovered) ? 1 : Theme.topBarButtonBorderWidth)
+                            border.color: topToolBar.isFullWidthBar ? "transparent" : (gridBtn.isActive ? Theme.badgeViewBorderActive : (gridBtn.hovered ? Theme.badgeViewBorderHover : Theme.badgeViewBorder))
+                            border.width: topToolBar.isFullWidthBar ? 0 : 1
 
                             Rectangle {
                                 visible: topToolBar.isFullWidthBar && gridBtn.isActive

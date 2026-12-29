@@ -606,44 +606,14 @@ ColumnLayout {
             Layout.fillWidth: true
         }
 
-        Button {
+        SettingsButton {
             id: addRecorderHeaderBtn
+            variant: "primary"
+            size: "md"
             visible: !rootPanel.formVisible
             text: qsTr("LNG_01133")
-            padding: 0
-            leftPadding: 14
-            rightPadding: 14
-            implicitHeight: Math.max(32, Theme.controlHeight)
-            implicitWidth: addHeaderRow.implicitWidth + leftPadding + rightPadding
-            hoverEnabled: true
-
-            contentItem: Item {
-                Row {
-                    id: addHeaderRow
-                    anchors.centerIn: parent
-                    spacing: 6
-                    Image {
-                        width: 15
-                        height: 15
-                        sourceSize: Qt.size(30, 30)
-                        smooth: true
-                        mipmap: true
-                        anchors.verticalCenter: parent.verticalCenter
-                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.textOnAccent) + "' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><line x1='12' y1='5' x2='12' y2='19'/><line x1='5' y1='12' x2='19' y2='12'/></svg>"
-                    }
-                    Text {
-                        text: addRecorderHeaderBtn.text
-                        color: Theme.textOnAccent
-                        font.pixelSize: Theme.settingsBodyFontSize
-                        font.weight: Font.DemiBold
-                        anchors.verticalCenter: parent.verticalCenter
-                    }
-                }
-            }
-            background: Rectangle {
-                radius: Theme.radiusMd
-                color: addRecorderHeaderBtn.pressed ? Theme.accentPressed : (addRecorderHeaderBtn.hovered ? Theme.accentHover : Theme.accent)
-            }
+            iconSize: 15
+            iconSource: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.textOnAccent) + "' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><line x1='12' y1='5' x2='12' y2='19'/><line x1='5' y1='12' x2='19' y2='12'/></svg>"
             onClicked: rootPanel.startAdding()
         }
     }
@@ -888,31 +858,12 @@ ColumnLayout {
                         }
                     }
 
-                    Button {
+                    SettingsButton {
                         id: revealKeyBtn
+                        variant: "secondary"
+                        size: "md"
                         text: rootPanel.revealStreamKey ? qsTr("LNG_01145") : qsTr("LNG_01144")
-                        padding: 0
-                        leftPadding: 12
-                        rightPadding: 12
-                        implicitHeight: Math.max(34, Theme.inputHeight)
-                        implicitWidth: revealKeyTxt.implicitWidth + leftPadding + rightPadding
                         Layout.alignment: Qt.AlignBottom
-                        hoverEnabled: true
-
-                        contentItem: Text {
-                            id: revealKeyTxt
-                            text: revealKeyBtn.text
-                            color: Theme.textPrimary
-                            font.pixelSize: Theme.settingsBodyFontSize
-                            horizontalAlignment: Text.AlignHCenter
-                            verticalAlignment: Text.AlignVCenter
-                        }
-                        background: Rectangle {
-                            radius: Theme.radiusMd
-                            color: revealKeyBtn.pressed ? Theme.bgPressed : (revealKeyBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                            border.color: revealKeyBtn.hovered ? Theme.borderHover : Theme.border
-                            border.width: 1
-                        }
                         ToolTip.delay: Compact.toolTipDelay
                         ToolTip.timeout: Compact.toolTipTimeout
                         ToolTip.visible: revealKeyBtn.hovered
@@ -1120,27 +1071,12 @@ ColumnLayout {
                         ToolTip.text: qsTr("LNG_00570")
                     }
 
-                    Button {
+                    SettingsButton {
                         id: testPortsBtn
+                        variant: "secondary"
+                        size: "sm"
                         text: rootPanel.isTestingPorts ? qsTr("LNG_00572") : qsTr("LNG_00571")
                         Layout.fillWidth: true
-                        implicitHeight: Math.max(32, Theme.controlHeight)
-                        padding: 0
-                        hoverEnabled: true
-
-                        contentItem: Text {
-                            text: testPortsBtn.text
-                            color: Theme.textPrimary
-                            font.pixelSize: Theme.settingsBodyFontSize
-                            horizontalAlignment: Text.AlignHCenter
-                            verticalAlignment: Text.AlignVCenter
-                        }
-                        background: Rectangle {
-                            radius: Theme.radiusMd
-                            color: testPortsBtn.pressed ? Theme.bgPressed : (testPortsBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                            border.color: testPortsBtn.hovered ? Theme.borderHover : Theme.border
-                            border.width: 1
-                        }
                         onClicked: rootPanel.testPorts()
                     }
 
@@ -1188,85 +1124,29 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 8
 
-                    Button {
+                    SettingsButton {
                         id: connectBtn
+                        variant: "primary"
+                        size: "md"
                         text: rootPanel.isDiscovering ? qsTr("LNG_00092") : (rootPanel.editingIndex === -1 ? qsTr("LNG_00091") : qsTr("LNG_00090"))
-                        padding: 0
-                        leftPadding: 14
-                        rightPadding: 14
-                        implicitHeight: Math.max(34, Theme.controlHeight)
-                        implicitWidth: connectBtnTxt.implicitWidth + leftPadding + rightPadding
-                        hoverEnabled: true
-
-                        contentItem: Text {
-                            id: connectBtnTxt
-                            text: connectBtn.text
-                            color: Theme.textOnAccent
-                            font.pixelSize: Theme.settingsBodyFontSize
-                            font.weight: Font.DemiBold
-                            horizontalAlignment: Text.AlignHCenter
-                            verticalAlignment: Text.AlignVCenter
-                        }
-                        background: Rectangle {
-                            radius: Theme.radiusMd
-                            color: connectBtn.pressed ? Theme.accentPressed : (connectBtn.hovered ? Theme.accentHover : Theme.accent)
-                        }
                         onClicked: rootPanel.connectRecorder()
                     }
 
-                    Button {
+                    SettingsButton {
                         id: saveOnlyBtn
+                        variant: "secondary"
+                        size: "md"
                         visible: rootPanel.editingIndex !== -1
-                        text: qsTr("LNG_00826")
-                        padding: 0
-                        leftPadding: 12
-                        rightPadding: 12
-                        implicitHeight: Math.max(34, Theme.controlHeight)
-                        implicitWidth: saveOnlyTxt.implicitWidth + leftPadding + rightPadding
-                        hoverEnabled: true
-
-                        contentItem: Text {
-                            id: saveOnlyTxt
-                            text: saveOnlyBtn.text
-                            color: Theme.textPrimary
-                            font.pixelSize: Theme.settingsBodyFontSize
-                            horizontalAlignment: Text.AlignHCenter
-                            verticalAlignment: Text.AlignVCenter
-                        }
-                        background: Rectangle {
-                            radius: Theme.radiusMd
-                            color: saveOnlyBtn.pressed ? Theme.bgPressed : (saveOnlyBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                            border.color: saveOnlyBtn.hovered ? Theme.borderHover : Theme.border
-                            border.width: 1
-                        }
+                        text: qsTr("LNG_00632")
                         onClicked: rootPanel.saveEditedRecorderWithoutDiscovery()
                     }
 
-                    Button {
+                    SettingsButton {
                         id: cancelFormBtn
+                        variant: "ghost"
+                        size: "md"
                         visible: rootPanel.recorders.length > 0
-                        text: qsTr("LNG_00004")
-                        padding: 0
-                        leftPadding: 12
-                        rightPadding: 12
-                        implicitHeight: Math.max(34, Theme.controlHeight)
-                        implicitWidth: cancelFormTxt.implicitWidth + leftPadding + rightPadding
-                        hoverEnabled: true
-
-                        contentItem: Text {
-                            id: cancelFormTxt
-                            text: cancelFormBtn.text
-                            color: Theme.textPrimary
-                            font.pixelSize: Theme.settingsBodyFontSize
-                            horizontalAlignment: Text.AlignHCenter
-                            verticalAlignment: Text.AlignVCenter
-                        }
-                        background: Rectangle {
-                            radius: Theme.radiusMd
-                            color: cancelFormBtn.pressed ? Theme.bgPressed : (cancelFormBtn.hovered ? Theme.bgHover : "transparent")
-                            border.color: cancelFormBtn.hovered ? Theme.borderHover : Theme.border
-                            border.width: 1
-                        }
+                        text: qsTr("LNG_01152")
                         onClicked: rootPanel.cancelForm()
                     }
                 }
