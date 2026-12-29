@@ -5,6 +5,7 @@ import CCTV_Viewer.Themes 1.0
 Rectangle {
     id: root
 
+    property real containerWidth: 1280
     property bool barAutoCollapse: false
     property bool sidebarVisible: true
     property bool hideTimelineOption: false
@@ -29,7 +30,7 @@ Rectangle {
 
     height: Theme.topBarHeight + topInset
     width: contentRow.implicitWidth + Theme.topBarPaddingX * 2
-    anchors.horizontalCenter: parent ? parent.horizontalCenter : undefined
+    x: Math.round((containerWidth - width) * 0.5)
     color: !Theme.topBarAllowTransparency
         ? Theme.topBarBgColor
         : Theme.rgba(Theme.topBarBgColor, Math.max(0.0, Math.min(1.0, (100 - root.topBarTransparency) / 100.0)))

@@ -5226,11 +5226,13 @@ ThemedWindow {
 
         Loader {
             id: topBarLoader
-            anchors.fill: parent
+            x: 0
+            y: 0
             source: Theme.topBarArchiveComponent
 
             onLoaded: {
                 if (!item) return;
+                item.containerWidth = Qt.binding(function() { return topToolBar.width; });
                 item.barAutoCollapse = Qt.binding(function() { return playbackWindow.topBarAutoCollapse; });
                 item.sidebarVisible = Qt.binding(function() { return playbackWindow.sidebarVisible; });
                 item.hideTimelineOption = Qt.binding(function() { return playbackWindow.hideTimelineOption; });

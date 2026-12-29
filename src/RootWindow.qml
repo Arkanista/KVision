@@ -3219,11 +3219,13 @@ ApplicationWindow {
 
         Loader {
             id: topBarLoader
-            anchors.fill: parent
+            x: 0
+            y: 0
             source: Theme.topBarMainComponent
 
             onLoaded: {
                 if (!item) return;
+                item.containerWidth = Qt.binding(function() { return topToolBar.width; });
                 item.hostWindow = Qt.binding(function() { return rootWindow; });
                 item.barAutoCollapse = Qt.binding(function() { return rootWindow.topBarAutoCollapse; });
                 item.pointerActive = Qt.binding(function() { return hoverArea.containsMouse || rootWindow.pointerInTopBar || keepVisibleTimer.running; });

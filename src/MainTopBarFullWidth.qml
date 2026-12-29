@@ -11,6 +11,7 @@ Item {
 
     // Context injected by RootWindow
     property var hostWindow: null
+    property real containerWidth: 1280
     property bool barAutoCollapse: false
     property bool pointerActive: false
     property bool isShown: true
@@ -61,7 +62,7 @@ Item {
     readonly property real optionsIndicatorCenterX: optionsButton.mapToItem(root, optionsButton.width * 0.5, 0).x
 
     x: 0
-    width: parent ? parent.width : 1280
+    width: containerWidth
     height: viewsSectionHeight
     y: isShown ? 0 : -height
 

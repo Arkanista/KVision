@@ -11,6 +11,7 @@ Item {
 
     // Context injected by RootWindow
     property var hostWindow: null
+    property real containerWidth: 1280
     property bool barAutoCollapse: false
     property bool pointerActive: false
     property bool isShown: true
@@ -61,8 +62,8 @@ Item {
     readonly property real gridSectionHeight: hasGridExtension ? (contentGridHeight + 26) : leftSectionHeight
     readonly property real xGrid: leftSectionWidth
     readonly property real xViews: xGrid + gridSectionWidth
-    readonly property real availViewsWidth: Math.max(150, ((hostWindow ? hostWindow.width : 1280) - 48) - xViews - 36)
-    readonly property real maxViewsWidth: Math.max(150, Math.min(availViewsWidth, Math.max(500, (hostWindow ? hostWindow.width : 1280) * 0.55)))
+    readonly property real availViewsWidth: Math.max(150, (containerWidth - 48) - xViews - 36)
+    readonly property real maxViewsWidth: Math.max(150, Math.min(availViewsWidth, Math.max(500, containerWidth * 0.55)))
     readonly property real contentViewsWidth: Math.ceil(viewsArea.contentWidth)
     readonly property real contentViewsHeight: Math.ceil(viewsArea.contentHeight)
     readonly property real viewsSectionHeight: viewsArea.hasAnyViews
@@ -76,7 +77,7 @@ Item {
     readonly property real nvrIndicatorCenterX: x + statusToolsRow.x + nvrStatusButton.x + nvrStatusButton.width * 0.5
     readonly property real optionsIndicatorCenterX: x + dockToolsRow.x + optionsButton.x + optionsButton.width * 0.5
 
-    x: parent ? (parent.width - width) * 0.5 : 0
+    x: Math.round((containerWidth - width) * 0.5)
     width: xViews + viewsSectionWidth
     height: Math.max(leftSectionHeight, Math.max(gridSectionHeight, viewsSectionHeight))
     y: isShown ? -topInset : -height
