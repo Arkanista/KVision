@@ -245,7 +245,7 @@ ThemedWindow {
             Layout.preferredHeight: 40
             placeholderText: qsTr("LNG_00657")
             placeholderTextColor: "#6c7a89"
-            color: "white"
+            color: Theme.textPrimary
             font.pixelSize: 13
             selectByMouse: true
             leftPadding: 36
@@ -383,7 +383,7 @@ ThemedWindow {
                         Layout.preferredWidth: 96
                         Layout.fillHeight: true
                         radius: 4
-                        color: "#0b1015"
+                        color: Theme.bgSidebar
                         clip: true
 
                         Image {
@@ -399,7 +399,7 @@ ThemedWindow {
                         Rectangle {
                             anchors.fill: parent
                             visible: thumbImg.status === Image.Error || thumbImg.status === Image.Null
-                            color: "#151c24"
+                            color: Theme.bgSurfaceAlt
                             Text {
                                 anchors.centerIn: parent
                                 text: "CH " + modelData.channelId

@@ -115,7 +115,7 @@ ThemedWindow {
                             width: 8
                             height: 8
                             radius: 4
-                            color: toolsWindow.activeModel ? Theme.accent : "#6b7c8c"
+                            color: toolsWindow.activeModel ? Theme.accent : Theme.textSubtle
                         }
 
                         Text {
@@ -212,7 +212,7 @@ ThemedWindow {
                                         radius: 6
                                         implicitHeight: 32
                                         color: globalFillBtn.down ? Theme.bgPressed : (globalFillBtn.highlighted ? Theme.bgSelected : (globalFillBtn.hovered ? Theme.border : Theme.bgSurface))
-                                        border.color: globalFillBtn.highlighted ? Theme.accent : (globalFillBtn.hovered ? "#4f6272" : Theme.border)
+                                        border.color: globalFillBtn.highlighted ? Theme.accent : (globalFillBtn.hovered ? Theme.borderStrong : Theme.border)
                                         border.width: globalFillBtn.highlighted ? 1.5 : 1
                                     }
                                     onClicked: {
@@ -227,7 +227,7 @@ ThemedWindow {
                     Rectangle {
                         Layout.fillWidth: true
                         height: 1
-                        color: "#22303c"
+                        color: Theme.borderSubtle
                     }
 
                     // Selected viewport override
@@ -280,7 +280,7 @@ ThemedWindow {
                                         radius: 5
                                         implicitHeight: 30
                                         color: vpFillBtn.down ? Theme.bgPressed : (vpFillBtn.highlighted ? Theme.bgSelected : (vpFillBtn.hovered ? Theme.border : Theme.bgSurface))
-                                        border.color: vpFillBtn.highlighted ? Theme.accent : (vpFillBtn.hovered ? "#4f6272" : Theme.border)
+                                        border.color: vpFillBtn.highlighted ? Theme.accent : (vpFillBtn.hovered ? Theme.borderStrong : Theme.border)
                                         border.width: vpFillBtn.highlighted ? 1.5 : 1
                                     }
                                     onClicked: {
@@ -303,7 +303,7 @@ ThemedWindow {
                             Layout.topMargin: 2
                             contentItem: Text {
                                 text: resetOverridesBtn.text
-                                color: resetOverridesBtn.hovered ? Theme.textPrimary : "#ffb74d"
+                                color: resetOverridesBtn.hovered ? Theme.textPrimary : Theme.primaryHighlight
                                 font.pixelSize: 11
                                 font.bold: true
                                 elide: Text.ElideRight
@@ -313,8 +313,8 @@ ThemedWindow {
                             background: Rectangle {
                                 radius: 5
                                 implicitHeight: 28
-                                color: resetOverridesBtn.pressed ? "#3d2614" : (resetOverridesBtn.hovered ? "#4d2f18" : "#261b12")
-                                border.color: resetOverridesBtn.hovered ? "#ff9e2c" : "#6b471e"
+                                color: resetOverridesBtn.pressed ? Theme.primaryTint : (resetOverridesBtn.hovered ? Theme.primaryTint : Theme.primaryTint)
+                                border.color: resetOverridesBtn.hovered ? Theme.primaryHighlight : Theme.warnBorder
                                 border.width: 1
                             }
                             onClicked: {
@@ -329,7 +329,7 @@ ThemedWindow {
                     Rectangle {
                         Layout.fillWidth: true
                         height: 1
-                        color: "#22303c"
+                        color: Theme.borderSubtle
                     }
 
                     // Per-layout GPU / CPU decoding override
@@ -366,7 +366,7 @@ ThemedWindow {
                                     implicitHeight: 30
                                     contentItem: Text {
                                         text: layoutHwBtn.text
-                                        color: !layoutHwBtn.enabled ? "#55606d" : (layoutHwBtn.highlighted ? (modelData.mode === "gpu" ? Theme.ok : Theme.accent) : Theme.textSecondary)
+                                        color: !layoutHwBtn.enabled ? Theme.textDisabled : (layoutHwBtn.highlighted ? (modelData.mode === "gpu" ? Theme.ok : Theme.accent) : Theme.textSecondary)
                                         font.bold: layoutHwBtn.highlighted
                                         font.pixelSize: 11
                                         elide: Text.ElideRight
@@ -377,7 +377,7 @@ ThemedWindow {
                                         radius: 6
                                         implicitHeight: 30
                                         color: layoutHwBtn.down ? Theme.bgPressed : (layoutHwBtn.highlighted ? (modelData.mode === "gpu" ? Theme.okTint : Theme.bgSelected) : (layoutHwBtn.hovered ? Theme.border : Theme.bgSurface))
-                                        border.color: !layoutHwBtn.enabled ? "#202a33" : (layoutHwBtn.highlighted ? (modelData.mode === "gpu" ? Theme.ok : Theme.accent) : (layoutHwBtn.hovered ? "#4f6272" : Theme.border))
+                                        border.color: !layoutHwBtn.enabled ? Theme.bgSurface : (layoutHwBtn.highlighted ? (modelData.mode === "gpu" ? Theme.ok : Theme.accent) : (layoutHwBtn.hovered ? Theme.borderStrong : Theme.border))
                                         border.width: layoutHwBtn.highlighted ? 1.5 : 1
                                     }
                                     onClicked: {
@@ -418,7 +418,7 @@ ThemedWindow {
                         width: 16
                         height: 16
                         radius: 8
-                        color: "white"
+                        color: Theme.textPrimary
 
                         Behavior on x {
                             NumberAnimation { duration: 150 }
@@ -590,7 +590,7 @@ ThemedWindow {
                                     anchors.fill: parent
                                     horizontalAlignment: TextInput.AlignHCenter
                                     selectByMouse: true
-                                    color: "white"
+                                    color: Theme.textPrimary
                                     background: Rectangle {
                                         color: Theme.bgWindow
                                         radius: 6
@@ -667,15 +667,15 @@ ThemedWindow {
                             implicitHeight: 34
                             onClicked: if (toolsWindow.activeLayout) toolsWindow.activeLayout.mergeCells()
                             background: Rectangle {
-                                color: !btnMergeCells.enabled ? Theme.rgba(Theme.bgSurface, 0.80) : (btnMergeCells.pressed ? Theme.bgPressed : (btnMergeCells.hovered ? "#059669" : "#10b981"))
+                                color: !btnMergeCells.enabled ? Theme.rgba(Theme.bgSurface, 0.80) : (btnMergeCells.pressed ? Theme.bgPressed : (btnMergeCells.hovered ? Theme.okDark : Theme.ok))
                                 radius: 6
-                                border.color: !btnMergeCells.enabled ? Theme.border : (btnMergeCells.hovered ? "#34d399" : "#059669")
+                                border.color: !btnMergeCells.enabled ? Theme.border : (btnMergeCells.hovered ? Theme.ok : Theme.okDark)
                                 border.width: 1
                                 opacity: btnMergeCells.enabled ? 1.0 : 0.45
                             }
                             contentItem: Text {
                                 text: btnMergeCells.text
-                                color: btnMergeCells.enabled ? Theme.textPrimary : "#6b7c8c"
+                                color: btnMergeCells.enabled ? Theme.textPrimary : Theme.textSubtle
                                 font.bold: btnMergeCells.enabled
                                 font.pixelSize: 11
                                 elide: Text.ElideRight
@@ -698,15 +698,15 @@ ThemedWindow {
                                 }
                             }
                             background: Rectangle {
-                                color: !btnSplitCell.enabled ? Theme.rgba(Theme.bgSurface, 0.80) : (btnSplitCell.pressed ? Theme.bgPressed : (btnSplitCell.hovered ? "#0284c7" : "#0369a1"))
+                                color: !btnSplitCell.enabled ? Theme.rgba(Theme.bgSurface, 0.80) : (btnSplitCell.pressed ? Theme.bgPressed : (btnSplitCell.hovered ? Theme.info : "#0369a1"))
                                 radius: 6
-                                border.color: !btnSplitCell.enabled ? Theme.border : (btnSplitCell.hovered ? Theme.info : "#0284c7")
+                                border.color: !btnSplitCell.enabled ? Theme.border : (btnSplitCell.hovered ? Theme.info : Theme.info)
                                 border.width: 1
                                 opacity: btnSplitCell.enabled ? 1.0 : 0.45
                             }
                             contentItem: Text {
                                 text: btnSplitCell.text
-                                color: btnSplitCell.enabled ? Theme.textPrimary : "#6b7c8c"
+                                color: btnSplitCell.enabled ? Theme.textPrimary : Theme.textSubtle
                                 font.bold: btnSplitCell.enabled
                                 font.pixelSize: 11
                                 elide: Text.ElideRight
@@ -769,7 +769,7 @@ ThemedWindow {
                                 }
                             }
                             background: Rectangle {
-                                color: btn16_9.pressed ? Theme.bgPressed : (btn16_9.highlighted ? "#00b4d8" : (btn16_9.hovered ? Theme.bgHover : Theme.bgSurface))
+                                color: btn16_9.pressed ? Theme.bgPressed : (btn16_9.highlighted ? Theme.infoBright : (btn16_9.hovered ? Theme.bgHover : Theme.bgSurface))
                                 radius: 6
                                 border.color: btn16_9.highlighted ? Theme.accent : (btn16_9.hovered ? Theme.textMuted : Theme.border)
                                 border.width: 1
@@ -800,7 +800,7 @@ ThemedWindow {
                                 }
                             }
                             background: Rectangle {
-                                color: btn4_3.pressed ? Theme.bgPressed : (btn4_3.highlighted ? "#00b4d8" : (btn4_3.hovered ? Theme.bgHover : Theme.bgSurface))
+                                color: btn4_3.pressed ? Theme.bgPressed : (btn4_3.highlighted ? Theme.infoBright : (btn4_3.hovered ? Theme.bgHover : Theme.bgSurface))
                                 radius: 6
                                 border.color: btn4_3.highlighted ? Theme.accent : (btn4_3.hovered ? Theme.textMuted : Theme.border)
                                 border.width: 1
@@ -832,7 +832,7 @@ ThemedWindow {
                             }
                         }
                         background: Rectangle {
-                            color: btnFullScreen.pressed ? Theme.bgPressed : (btnFullScreen.highlighted ? "#00b4d8" : (btnFullScreen.hovered ? Theme.bgHover : Theme.bgSurface))
+                            color: btnFullScreen.pressed ? Theme.bgPressed : (btnFullScreen.highlighted ? Theme.infoBright : (btnFullScreen.hovered ? Theme.bgHover : Theme.bgSurface))
                             radius: 6
                             border.color: btnFullScreen.highlighted ? Theme.accent : (btnFullScreen.hovered ? Theme.textMuted : Theme.border)
                             border.width: 1

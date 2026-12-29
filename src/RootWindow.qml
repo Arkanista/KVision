@@ -1122,6 +1122,7 @@ ApplicationWindow {
                 fullScreen: Context.config.fullScreen,
                 view: {
                     showTopBarByDefault: viewSettings.showTopBarByDefault,
+                    topBarOverlapMode: viewSettings.topBarOverlapMode,
                     showChannelStatus: viewSettings.showChannelStatus,
                     showCameraInfo: viewSettings.showCameraInfo,
                     showDecodingDetails: viewSettings.showDecodingDetails,
@@ -1129,6 +1130,12 @@ ApplicationWindow {
                     showInfoOnHoverOnly: viewSettings.showInfoOnHoverOnly,
                     viewportBadgeFontSize: viewSettings.viewportBadgeFontSize
                 },
+                theme: Theme.currentThemeId,
+                webUiTheme: Theme.webUiThemeId,
+                effectiveWebUiTheme: Theme.effectiveWebUiThemeId(),
+                availableThemes: Theme.availableThemes,
+                webUiThemeTokens: Theme.webUiTokensFor(Theme.effectiveWebUiThemeId()),
+                allWebUiThemeTokens: Theme.allWebUiThemeSpecs(),
                 contextMenu: {
                     enableContextMenu: generalSettings.enableContextMenu,
                     allowSwappingViewports: generalSettings.allowSwappingViewports,
@@ -1233,6 +1240,15 @@ ApplicationWindow {
                     nvrCheckNow: qsTranslate("NvrStatusDialog", "LNG_00101"),
                     enableDiagLogs: qsTranslate("OptionsPanel", "LNG_00549"),
                     viewportBadgeFontSize: qsTranslate("OptionsPanel", "LNG_00654"),
+                    themeSection: qsTranslate("OptionsPanel", "LNG_01101"),
+                    uiTheme: qsTranslate("OptionsPanel", "LNG_01102"),
+                    webUiTheme: qsTranslate("OptionsPanel", "LNG_01110"),
+                    followDesktopTheme: qsTranslate("OptionsPanel", "LNG_01111"),
+                    topBarOverlapMode: qsTranslate("OptionsPanel", "LNG_01104"),
+                    topBarModeTheme: qsTranslate("OptionsPanel", "LNG_01105"),
+                    topBarModeOverlay: qsTranslate("OptionsPanel", "LNG_01106"),
+                    topBarModePush: qsTranslate("OptionsPanel", "LNG_01107"),
+                    themeShort: qsTr("LNG_01116"),
                     rememberWindowPlacement: qsTranslate("OptionsPanel", "LNG_01006"),
                     rememberAuxiliaryLayouts: qsTranslate("OptionsPanel", "LNG_01013"),
                     resetWindowPlacements: qsTranslate("OptionsPanel", "LNG_01008"),
@@ -1547,6 +1563,15 @@ ApplicationWindow {
                     fsVal = Math.max(1, Math.min(72, fsVal));
                     viewSettings.viewportBadgeFontSize = fsVal;
                     Context.writeSetting("View", "viewportBadgeFontSize", fsVal);
+                }
+            } else if (name === "set-theme") {
+                Theme.setTheme(value);
+            } else if (name === "set-webui-theme") {
+                Theme.setWebUiTheme(value);
+            } else if (name === "top-bar-overlap-mode") {
+                if (value === "theme" || value === "overlay" || value === "push") {
+                    viewSettings.topBarOverlapMode = value;
+                    Context.writeSetting("View", "topBarOverlapMode", value);
                 }
             } else if (name === "restart") {
                 remoteRestartTimer.skipFlush = false;
@@ -3395,7 +3420,7 @@ ApplicationWindow {
                     text: "✕"
                     font.bold: true
                     font.pixelSize: 14
-                    color: "white"
+                    color: Theme.textOnDanger
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                 }
@@ -3628,7 +3653,7 @@ ApplicationWindow {
                         : (optionsButton.pressed ? Theme.bgPressed : (optionsButton.hovered ? Theme.bgHover : Theme.bgSurface))
                     radius: 15
                     border.color: rootWindow.showUpdateGlow
-                        ? (optionsButton.hovered ? "#86efac" : Theme.ok)
+                        ? (optionsButton.hovered ? Theme.okHover : Theme.ok)
                         : (optionsButton.hovered ? Theme.primaryHighlight : Theme.border)
                     border.width: rootWindow.showUpdateGlow ? 1.5 : 1
                 }
@@ -4078,7 +4103,7 @@ ApplicationWindow {
                             text: gridBtn.text
                             font.bold: true
                             font.pixelSize: 10
-                            color: gridBtn.isActive ? "white" : (gridBtn.hovered ? Theme.textPrimary : Theme.textMuted)
+                            color: gridBtn.isActive ? Theme.textOnPrimary : (gridBtn.hovered ? Theme.textPrimary : Theme.textMuted)
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
                         }
@@ -4797,6 +4822,7 @@ ApplicationWindow {
         Context.writeSetting("View", "showDecodingDetails", viewSettings.showDecodingDetails);
         Context.writeSetting("View", "topBarOverlapMode", viewSettings.topBarOverlapMode);
         Context.writeSetting("View", "theme", Theme.currentThemeId);
+        Context.writeSetting("View", "webUiTheme", Theme.webUiThemeId);
 
         Context.writeSetting("Viewport", "noUnmuteWhenFullScreen", viewportSettings.noUnmuteWhenFullScreen);
 
@@ -5900,7 +5926,7 @@ ApplicationWindow {
 
             Text {
                 text: qsTr("LNG_00201")
-                color: "white"
+                color: Theme.textPrimary
                 font.bold: true
                 font.pixelSize: 13
             }

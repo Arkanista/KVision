@@ -102,7 +102,7 @@ ThemedWindow {
                     contentItem: Text {
                         text: closeBtn.text
                         font.bold: true
-                        color: "white"
+                        color: Theme.textOnDanger
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                     }

@@ -385,11 +385,496 @@ var DEFAULT_THEME = {
     }
 };
 
-var THEMES = {
-    "default": DEFAULT_THEME
+var KVISION_GREY_THEME = {
+    id: "kvision-grey",
+    name: "KVision Grey",
+    isDark: true,
+
+    palette: {
+        // Balanced intermediate mid-gray surfaces
+        bgWindow: "#3a3f46",
+        bgPanel: "#454b54",
+        bgSurface: "#525963",
+        bgSurfaceAlt: "#3f454d",
+        bgInput: "#31363d",
+        bgSidebar: "#2f343b",
+        bgPopup: "#454b54",
+        bgDialog: "#454b54",
+        bgDialogHeader: "#363b42",
+        bgHover: "#616975",
+        bgHoverSubtle: "#4c535d",
+        bgPressed: "#2a2f35",
+        bgSelected: "#2c4c54",
+        bgCanvas: "#000000",
+        bgEmptyCanvas: "#3a3f46",
+
+        // Borders & dividers
+        border: "#666f7a",
+        borderSubtle: "#545c66",
+        borderStrong: "#7d8794",
+        borderHover: "#a6b0bd",
+        borderFocus: "#f59e0b",
+        borderAccent: "#2dd4bf",
+        borderCard: "#636c77",
+        borderDivider: "#5c6570",
+
+        // Text
+        textPrimary: "#f8fafc",
+        textBright: "#eef2f6",
+        textSecondary: "#d6dde6",
+        textMuted: "#cbd5e1",
+        textSubtle: "#b5c0cc",
+        textDisabled: "#75808d",
+        textOnAccent: "#111827",
+        textOnPrimary: "#111827",
+        textOnDanger: "#ffffff",
+
+        // Brand & actions
+        accent: "#2dd4bf",
+        accentHover: "#5eead4",
+        accentPressed: "#14b8a6",
+        accentMuted: "#14b8a6",
+        accentTint: "#25484c",
+        accentBorder: "#2dd4bf",
+        primary: "#f59e0b",
+        primaryHover: "#fbbf24",
+        primaryPressed: "#d97706",
+        primaryHighlight: "#fbbf24",
+        primaryTextSoft: "#fde68a",
+        primaryTint: "#4d3a1f",
+
+        // Semantic status
+        ok: "#4ade80",
+        okBright: "#4ade80",
+        okHover: "#86efac",
+        okDark: "#16a34a",
+        okPressed: "#15803d",
+        okTint: "#254233",
+        okBorder: "#4ade80",
+        warn: "#fbbf24",
+        warnBright: "#facc15",
+        warnHover: "#fde047",
+        warnTint: "#4a3e22",
+        warnBorder: "#fbbf24",
+        danger: "#f87171",
+        dangerBase: "#dc2626",
+        dangerHover: "#ef4444",
+        dangerPressed: "#b91c1c",
+        dangerDark: "#dc2626",
+        dangerDeep: "#991b1b",
+        dangerBright: "#f87171",
+        dangerTint: "#522b2e",
+        dangerBorder: "#f87171",
+        info: "#38bdf8",
+        infoBright: "#38bdf8",
+        infoHover: "#7dd3fc",
+        infoTint: "#233c4f",
+        purple: "#c084fc",
+        purpleHover: "#d8b4fe",
+
+        // CheckBox / Slider / ScrollBar
+        checkBg: "#31363d",
+        checkBgHover: "#404650",
+        checkBgChecked: "#25484c",
+        checkBgDown: "#2a2f35",
+        checkBorder: "#7d8794",
+        checkBorderHover: "#a6b0bd",
+        checkBorderChecked: "#2dd4bf",
+        checkMark: "#2dd4bf",
+        sliderTrack: "#31363d",
+        sliderFill: "#2dd4bf",
+        sliderHandle: "#f59e0b",
+        sliderHandleHover: "#fbbf24",
+        sliderHandlePressed: "#d97706",
+        sliderHandleBorder: "#f8fafc",
+        scrollTrack: "#31363d",
+        scrollBorder: "#5c6570",
+        scrollThumb: "#7c8694",
+        scrollThumbHover: "#5eead4",
+        scrollThumbPressed: "#2dd4bf",
+
+        // Charts / Stats / Timeline
+        chartCpu: "#2dd4bf",
+        chartCpuTotal: "#38bdf8",
+        chartGpu: "#4ade80",
+        chartGpuTotal: "#c084fc",
+        chartVram: "#f59e0b",
+        chartNet: "#fbbf24",
+        timelineBg: "#31363d",
+        timelineRecBar: "#2dd4bf",
+        timelineMotionBar: "#f59e0b",
+        timelinePlayhead: "#f87171"
+    },
+
+    badges: {
+        viewBg: "#484f59",
+        viewBgHover: "#5c6572",
+        viewBgPressed: "#2a2f35",
+        viewBgActive: "#2dd4bf",
+        viewBorder: "#69727e",
+        viewBorderHover: "#a6b0bd",
+        viewBorderActive: "#2dd4bf",
+        viewSearchBorder: "#2dd4bf",
+        viewText: "#d6dde6",
+        viewTextHover: "#f8fafc",
+        viewTextActive: "#111827",
+        viewTextCustom: "#eef2f6",
+        groupPillBg: "#3f454d",
+        groupPillBgHover: "#525963",
+        groupPillBgActive: "#25484c",
+        groupPillBgActiveHover: "#2c575c",
+        groupPillBorder: "#7d8794",
+        groupPillBorderHover: "#fbbf24",
+        groupPillBorderActive: "#2dd4bf",
+        groupTitleText: "#eef2f6",
+        groupTitleTextHover: "#ffffff",
+        groupTitleTextActive: "#2dd4bf",
+        groupSubtitleText: "#99f6e4",
+        groupChevron: "#cbd5e1",
+        groupChevronHover: "#2dd4bf",
+        groupFrameBorder: "#7d8794",
+        groupFrameBorderHover: "#a6b0bd",
+        groupFrameBorderActive: "#2dd4bf",
+        chipBg: "#525963",
+        chipBorder: "#69727e",
+        chipText: "#eef2f6",
+        chipAccentBg: "#25484c",
+        chipAccentBorder: "#2dd4bf",
+        chipAccentText: "#5eead4",
+        chipOkBg: "#254233",
+        chipOkBorder: "#4ade80",
+        chipOkText: "#86efac",
+        chipWarnBg: "#4a3e22",
+        chipWarnBorder: "#fbbf24",
+        chipWarnText: "#fde68a",
+        chipDangerBg: "#522b2e",
+        chipDangerBorder: "#f87171",
+        chipDangerText: "#fecaca"
+    },
+
+    icons: {
+        defaultColor: "#eef2f6",
+        muted: "#cbd5e1",
+        hover: "#ffffff",
+        active: "#2dd4bf",
+        onAccent: "#111827",
+        onDanger: "#ffffff",
+        accent: "#2dd4bf",
+        primary: "#f59e0b",
+        ok: "#4ade80",
+        warn: "#fbbf24",
+        danger: "#f87171",
+        info: "#38bdf8",
+        quit: "#ffffff",
+        pin: "#cbd5e1",
+        pinHover: "#ffffff",
+        pinActive: "#2dd4bf",
+        fullscreen: "#4ade80",
+        fullscreenActive: "#86efac",
+        fullscreenHover: "#86efac",
+        minimize: "#38bdf8",
+        minimizeHover: "#7dd3fc",
+        options: "#f59e0b",
+        optionsHover: "#fbbf24",
+        optionsUpdate: "#4ade80",
+        optionsUpdateHover: "#86efac",
+        newWindow: "#c084fc",
+        newWindowHover: "#d8b4fe",
+        archive: "#2dd4bf",
+        archiveHover: "#5eead4",
+        instructions: "#fbbf24",
+        instructionsHover: "#fde047",
+        stats: "#cbd5e1",
+        statsActive: "#4ade80",
+        statsHover: "#ffffff",
+        nvrStatus: "#111827",
+        nvrView: "#cbd5e1",
+        nvrViewCustom: "#eef2f6",
+        nvrViewHover: "#ffffff",
+        nvrViewLed: "#2dd4bf",
+        group: "#cbd5e1",
+        groupActive: "#2dd4bf",
+        groupHover: "#ffffff",
+        groupAccent: "#f59e0b",
+        search: "#cbd5e1",
+        searchActive: "#2dd4bf",
+        searchHover: "#2dd4bf",
+        gridToggle: "#cbd5e1",
+        gridToggleActive: "#111827",
+        gridToggleHover: "#ffffff",
+        moreTools: "#cbd5e1",
+        moreToolsHover: "#ffffff",
+        sidebar: "#cbd5e1",
+        sidebarHover: "#ffffff",
+        sidebarActive: "#2dd4bf"
+    },
+
+    topBar: {
+        bgColor: "#2e333a",
+        borderColor: "#5c6570",
+        dividerColor: "#5c6570",
+        buttonBg: "#484f59",
+        buttonBgHover: "#5c6572",
+        buttonBgPressed: "#2a2f35",
+        buttonBorder: "#69727e"
+    },
+
+    metrics: {
+        gridCellEmptyBorder: "#4e5661",
+        gridCellSelectedBorder: "#2dd4bf",
+        gridCellHoverBorder: "#f59e0b"
+    }
 };
 
-var THEME_ORDER = ["default"];
+var KVISION_LIGHT_THEME = {
+    id: "kvision-light",
+    name: "KVision Light",
+    isDark: false,
+
+    palette: {
+        // Bright white/light surfaces
+        bgWindow: "#f3f5f8",
+        bgPanel: "#ffffff",
+        bgSurface: "#e8edf3",
+        bgSurfaceAlt: "#f8fafc",
+        bgInput: "#ffffff",
+        bgSidebar: "#e9eef4",
+        bgPopup: "#ffffff",
+        bgDialog: "#ffffff",
+        bgDialogHeader: "#f1f5f9",
+        bgHover: "#dce4ee",
+        bgHoverSubtle: "#eef2f6",
+        bgPressed: "#cbd5e1",
+        bgSelected: "#ccfbf1",
+        bgCanvas: "#000000",
+        bgEmptyCanvas: "#f3f5f8",
+
+        // Crisp cool-gray borders
+        border: "#cbd5e1",
+        borderSubtle: "#e2e8f0",
+        borderStrong: "#94a3b8",
+        borderHover: "#64748b",
+        borderFocus: "#c2410c",
+        borderAccent: "#0f766e",
+        borderCard: "#cbd5e1",
+        borderDivider: "#cbd5e1",
+
+        // High-contrast dark ink text
+        textPrimary: "#0f172a",
+        textBright: "#1e293b",
+        textSecondary: "#334155",
+        textMuted: "#475569",
+        textSubtle: "#64748b",
+        textDisabled: "#94a3b8",
+        textOnAccent: "#ffffff",
+        textOnPrimary: "#ffffff",
+        textOnDanger: "#ffffff",
+
+        // Deepened high-contrast accents & semantic status
+        accent: "#0f766e",
+        accentHover: "#115e59",
+        accentPressed: "#134e4a",
+        accentMuted: "#0d9488",
+        accentTint: "#ccfbf1",
+        accentBorder: "#0f766e",
+        primary: "#c2410c",
+        primaryHover: "#ea580c",
+        primaryPressed: "#9a3412",
+        primaryHighlight: "#ea580c",
+        primaryTextSoft: "#9a3412",
+        primaryTint: "#ffedd5",
+
+        // Semantic status
+        ok: "#15803d",
+        okBright: "#16a34a",
+        okHover: "#166534",
+        okDark: "#15803d",
+        okPressed: "#14532d",
+        okTint: "#dcfce7",
+        okBorder: "#16a34a",
+        warn: "#b45309",
+        warnBright: "#a16207",
+        warnHover: "#92400e",
+        warnTint: "#fef3c7",
+        warnBorder: "#d97706",
+        danger: "#dc2626",
+        dangerBase: "#dc2626",
+        dangerHover: "#b91c1c",
+        dangerPressed: "#991b1b",
+        dangerDark: "#b91c1c",
+        dangerDeep: "#7f1d1d",
+        dangerBright: "#dc2626",
+        dangerTint: "#fee2e2",
+        dangerBorder: "#dc2626",
+        info: "#0369a1",
+        infoBright: "#0284c7",
+        infoHover: "#075985",
+        infoTint: "#e0f2fe",
+        purple: "#7c3aed",
+        purpleHover: "#6d28d9",
+
+        // CheckBox / Slider / ScrollBar
+        checkBg: "#ffffff",
+        checkBgHover: "#eef2f6",
+        checkBgChecked: "#ccfbf1",
+        checkBgDown: "#dce4ee",
+        checkBorder: "#94a3b8",
+        checkBorderHover: "#475569",
+        checkBorderChecked: "#0f766e",
+        checkMark: "#0f766e",
+        sliderTrack: "#dce4ee",
+        sliderFill: "#0f766e",
+        sliderHandle: "#c2410c",
+        sliderHandleHover: "#ea580c",
+        sliderHandlePressed: "#9a3412",
+        sliderHandleBorder: "#ffffff",
+        scrollTrack: "#e9eef4",
+        scrollBorder: "#cbd5e1",
+        scrollThumb: "#94a3b8",
+        scrollThumbHover: "#0f766e",
+        scrollThumbPressed: "#115e59",
+
+        // Charts / Stats / Timeline
+        chartCpu: "#0f766e",
+        chartCpuTotal: "#0369a1",
+        chartGpu: "#15803d",
+        chartGpuTotal: "#7c3aed",
+        chartVram: "#c2410c",
+        chartNet: "#b45309",
+        timelineBg: "#e9eef4",
+        timelineRecBar: "#0f766e",
+        timelineMotionBar: "#c2410c",
+        timelinePlayhead: "#dc2626"
+    },
+
+    badges: {
+        viewBg: "#f1f5f9",
+        viewBgHover: "#e2e8f0",
+        viewBgPressed: "#cbd5e1",
+        viewBgActive: "#0f766e",
+        viewBorder: "#cbd5e1",
+        viewBorderHover: "#64748b",
+        viewBorderActive: "#0f766e",
+        viewSearchBorder: "#0f766e",
+        viewText: "#334155",
+        viewTextHover: "#0f172a",
+        viewTextActive: "#ffffff",
+        viewTextCustom: "#0f172a",
+        groupPillBg: "#f1f5f9",
+        groupPillBgHover: "#e2e8f0",
+        groupPillBgActive: "#ccfbf1",
+        groupPillBgActiveHover: "#99f6e4",
+        groupPillBorder: "#94a3b8",
+        groupPillBorderHover: "#c2410c",
+        groupPillBorderActive: "#0f766e",
+        groupTitleText: "#1e293b",
+        groupTitleTextHover: "#0f172a",
+        groupTitleTextActive: "#0f766e",
+        groupSubtitleText: "#115e59",
+        groupChevron: "#475569",
+        groupChevronHover: "#0f766e",
+        groupFrameBorder: "#94a3b8",
+        groupFrameBorderHover: "#475569",
+        groupFrameBorderActive: "#0f766e",
+        chipBg: "#eef2f6",
+        chipBorder: "#cbd5e1",
+        chipText: "#1e293b",
+        chipAccentBg: "#ccfbf1",
+        chipAccentBorder: "#0f766e",
+        chipAccentText: "#115e59",
+        chipOkBg: "#dcfce7",
+        chipOkBorder: "#16a34a",
+        chipOkText: "#166534",
+        chipWarnBg: "#fef3c7",
+        chipWarnBorder: "#d97706",
+        chipWarnText: "#92400e",
+        chipDangerBg: "#fee2e2",
+        chipDangerBorder: "#dc2626",
+        chipDangerText: "#991b1b"
+    },
+
+    icons: {
+        defaultColor: "#334155",
+        muted: "#475569",
+        hover: "#0f172a",
+        active: "#0f766e",
+        onAccent: "#ffffff",
+        onDanger: "#ffffff",
+        accent: "#0f766e",
+        primary: "#c2410c",
+        ok: "#15803d",
+        warn: "#b45309",
+        danger: "#dc2626",
+        info: "#0369a1",
+        quit: "#ffffff",
+        pin: "#475569",
+        pinHover: "#0f172a",
+        pinActive: "#0f766e",
+        fullscreen: "#15803d",
+        fullscreenActive: "#166534",
+        fullscreenHover: "#166534",
+        minimize: "#0369a1",
+        minimizeHover: "#075985",
+        options: "#c2410c",
+        optionsHover: "#9a3412",
+        optionsUpdate: "#15803d",
+        optionsUpdateHover: "#166534",
+        newWindow: "#7c3aed",
+        newWindowHover: "#6d28d9",
+        archive: "#0f766e",
+        archiveHover: "#115e59",
+        instructions: "#b45309",
+        instructionsHover: "#92400e",
+        stats: "#475569",
+        statsActive: "#15803d",
+        statsHover: "#0f172a",
+        nvrStatus: "#ffffff",
+        nvrView: "#475569",
+        nvrViewCustom: "#1e293b",
+        nvrViewHover: "#0f172a",
+        nvrViewLed: "#0f766e",
+        group: "#475569",
+        groupActive: "#0f766e",
+        groupHover: "#0f172a",
+        groupAccent: "#c2410c",
+        search: "#475569",
+        searchActive: "#0f766e",
+        searchHover: "#0f766e",
+        gridToggle: "#475569",
+        gridToggleActive: "#ffffff",
+        gridToggleHover: "#0f172a",
+        moreTools: "#475569",
+        moreToolsHover: "#0f172a",
+        sidebar: "#475569",
+        sidebarHover: "#0f172a",
+        sidebarActive: "#0f766e"
+    },
+
+    topBar: {
+        bgColor: "#ffffff",
+        borderColor: "#cbd5e1",
+        dividerColor: "#cbd5e1",
+        hasBottomBorder: true,
+        buttonBg: "#f1f5f9",
+        buttonBgHover: "#e2e8f0",
+        buttonBgPressed: "#cbd5e1",
+        buttonBorder: "#cbd5e1"
+    },
+
+    metrics: {
+        gridCellEmptyBorder: "#cbd5e1",
+        gridCellSelectedBorder: "#0f766e",
+        gridCellHoverBorder: "#c2410c"
+    }
+};
+
+var THEMES = {
+    "default": DEFAULT_THEME,
+    "kvision-grey": KVISION_GREY_THEME,
+    "kvision-light": KVISION_LIGHT_THEME
+};
+
+var THEME_ORDER = ["default", "kvision-grey", "kvision-light"];
 
 function isPlainObject(val) {
     return val !== null && typeof val === "object" && !Array.isArray(val);
@@ -429,6 +914,14 @@ function normalizeThemeId(themeId) {
     return "default";
 }
 
+function normalizeWebUiThemeId(themeId) {
+    var key = String(themeId || "follow");
+    if (key === "follow" || Object.prototype.hasOwnProperty.call(THEMES, key)) {
+        return key;
+    }
+    return "follow";
+}
+
 function resolveTheme(themeId) {
     var key = normalizeThemeId(themeId);
     if (key === "default") {
@@ -451,4 +944,72 @@ function listThemes() {
         }
     }
     return list;
+}
+
+// Converts a theme spec into a flat dictionary of CSS custom properties for src/remote.html
+function toWebUiTokens(themeId) {
+    var spec = resolveTheme(themeId);
+    var p = spec.palette;
+    var b = spec.badges;
+    var m = spec.metrics;
+    var dark = spec.isDark !== false;
+    return {
+        id: spec.id,
+        name: spec.name,
+        isDark: dark,
+        bg: p.bgWindow,
+        sidebar: p.bgSidebar,
+        card: p.bgPanel,
+        ctrl: p.bgSurface,
+        ctrlAlt: p.bgSurfaceAlt,
+        ctrlHover: p.bgHover,
+        inputBg: p.bgInput,
+        border: p.border,
+        borderSubtle: p.borderSubtle,
+        borderStrong: p.borderStrong,
+        borderHover: p.borderHover,
+        text: p.textBright,
+        textPrimary: p.textPrimary,
+        textSecondary: p.textSecondary,
+        muted: p.textMuted,
+        subtle: p.textSubtle,
+        onAccent: p.textOnAccent,
+        accent: p.accent,
+        accentHover: p.accentHover,
+        accentBg: p.accentTint,
+        warn: p.primary,
+        warnHover: p.primaryHover,
+        warnBg: p.primaryTint,
+        warnText: p.primaryTextSoft,
+        ok: p.ok,
+        okBright: p.okBright,
+        okHover: p.okHover,
+        okBg: p.okTint,
+        err: p.danger,
+        errBg: p.dangerTint,
+        info: p.info,
+        infoBg: p.infoTint,
+        purple: p.purple,
+        badgeBg: b.chipBg,
+        badgeBorder: b.chipBorder,
+        badgeText: b.chipText,
+        chartBg: p.bgInput,
+        chartGrid: p.borderSubtle,
+        chartTotal: p.chartVram,
+        chartApp: p.chartGpu,
+        chartNet: p.chartCpu,
+        backdrop: dark ? "rgba(0,0,0,0.68)" : "rgba(15,23,42,0.45)",
+        shadow: dark ? "0 18px 48px rgba(0,0,0,0.55)" : "0 18px 48px rgba(15,23,42,0.18)",
+        radiusCard: m.cardRadius + "px",
+        radiusCtrl: m.radiusMd + "px"
+    };
+}
+
+function allWebUiTokens() {
+    var map = {};
+    for (var i = 0; i < THEME_ORDER.length; ++i) {
+        var id = THEME_ORDER[i];
+        map[id] = toWebUiTokens(id);
+    }
+    return map;
 }

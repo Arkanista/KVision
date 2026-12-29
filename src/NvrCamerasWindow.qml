@@ -433,7 +433,7 @@ ThemedWindow {
 
                 Text {
                     text: recorder.name ? recorder.name : (recorder.ip ? recorder.ip : "")
-                    color: "white"
+                    color: Theme.textPrimary
                     font.bold: true
                     font.pixelSize: 13
                 }
@@ -674,7 +674,7 @@ ThemedWindow {
 
                                     Text {
                                         text: qsTr(modelData.label)
-                                        color: bulkModeOptionBtn.hovered ? "white" : Theme.textSecondary
+                                        color: bulkModeOptionBtn.hovered ? Theme.textPrimary : Theme.textSecondary
                                         font.pixelSize: 11
                                         font.bold: bulkModeOptionBtn.hovered
                                         Layout.fillWidth: true
@@ -746,9 +746,9 @@ ThemedWindow {
                 opacity: enabled ? 1.0 : 0.4
 
                 background: Rectangle {
-                    color: addAllChannelsBtn.pressed ? Theme.accentMuted : (addAllChannelsBtn.hovered ? "#33ffd2" : Theme.accent)
+                    color: addAllChannelsBtn.pressed ? Theme.accentMuted : (addAllChannelsBtn.hovered ? Theme.accentHover : Theme.accent)
                     radius: 6
-                    border.color: addAllChannelsBtn.hovered ? "white" : Theme.accentMuted
+                    border.color: addAllChannelsBtn.hovered ? Theme.accentHover : Theme.accentMuted
                     border.width: 1
 
                     Behavior on color { ColorAnimation { duration: 150 } }
@@ -785,9 +785,9 @@ ThemedWindow {
                 opacity: enabled ? 1.0 : 0.4
 
                 background: Rectangle {
-                    color: addSelectedChannelsBtn.pressed ? Theme.accentMuted : (addSelectedChannelsBtn.hovered ? "#33ffd2" : Theme.accent)
+                    color: addSelectedChannelsBtn.pressed ? Theme.accentMuted : (addSelectedChannelsBtn.hovered ? Theme.accentHover : Theme.accent)
                     radius: 6
-                    border.color: addSelectedChannelsBtn.hovered ? "white" : Theme.accentMuted
+                    border.color: addSelectedChannelsBtn.hovered ? Theme.accentHover : Theme.accentMuted
                     border.width: 1
 
                     Behavior on color { ColorAnimation { duration: 150 } }
@@ -823,9 +823,9 @@ ThemedWindow {
                 verticalPadding: 0
 
                 background: Rectangle {
-                    color: generateThumbnailsBtn.pressed ? Theme.accentMuted : (generateThumbnailsBtn.hovered ? "#33ffd2" : Theme.accent)
+                    color: generateThumbnailsBtn.pressed ? Theme.accentMuted : (generateThumbnailsBtn.hovered ? Theme.accentHover : Theme.accent)
                     radius: 6
-                    border.color: generateThumbnailsBtn.hovered ? "white" : Theme.accentMuted
+                    border.color: generateThumbnailsBtn.hovered ? Theme.accentHover : Theme.accentMuted
                     border.width: 1
 
                     Behavior on color { ColorAnimation { duration: 150 } }
@@ -986,7 +986,7 @@ ThemedWindow {
                                         Rectangle {
                                             anchors.fill: parent
                                             visible: thumbnailImage.status === Image.Error || thumbnailImage.status === Image.Null
-                                            color: "#151c24"
+                                            color: Theme.bgSurfaceAlt
 
                                             Rectangle {
                                                 anchors.centerIn: parent
@@ -1064,7 +1064,7 @@ ThemedWindow {
 
                                             Text {
                                                 text: tileWrapper.cameraName || qsTr("LNG_00070").arg(modelData.channelId)
-                                                color: "white"
+                                                color: Theme.textPrimary
                                                 font.bold: true
                                                 font.pixelSize: 10
                                                 elide: Text.ElideRight
@@ -1120,7 +1120,7 @@ ThemedWindow {
                                     z: 9
                                     radius: 4
                                     color: "#d9141c24"
-                                    border.color: "#4a5a6a"
+                                    border.color: Theme.borderStrong
                                     border.width: 1
                                     width: disabledBadgeText.implicitWidth + 14
                                     height: disabledBadgeText.implicitHeight + 6
@@ -1145,7 +1145,7 @@ ThemedWindow {
                                     radius: 4
                                     z: 12
                                     color: tileWrapper.isSelected ? Theme.accent : (selectCheckMouse.containsMouse ? Theme.bgHover : Theme.rgba(Theme.bgSurface, 0.84))
-                                    border.color: tileWrapper.isSelected ? Theme.accent : (selectCheckMouse.containsMouse ? Theme.accent : "#4a5a6a")
+                                    border.color: tileWrapper.isSelected ? Theme.accent : (selectCheckMouse.containsMouse ? Theme.accent : Theme.borderStrong)
                                     border.width: 1.5
 
                                     Image {
@@ -1790,7 +1790,7 @@ ThemedWindow {
                 placeholderText: qsTr("LNG_00061")
                 selectByMouse: true
                 Layout.fillWidth: true
-                color: "white"
+                color: Theme.textPrimary
                 background: Rectangle {
                     color: Theme.bgWindow
                     radius: 4
@@ -1829,7 +1829,7 @@ ThemedWindow {
                     contentItem: Text {
                         text: resetBtn.text
                         font.bold: true
-                        color: resetBtn.pressed ? Theme.textMuted : "white"
+                        color: resetBtn.pressed ? Theme.textMuted : Theme.textPrimary
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                     }
@@ -1856,7 +1856,7 @@ ThemedWindow {
                      contentItem: Text {
                          text: cancelBtn.text
                          font.bold: true
-                         color: cancelBtn.pressed ? Theme.textMuted : "white"
+                         color: cancelBtn.pressed ? Theme.textMuted : Theme.textPrimary
                          horizontalAlignment: Text.AlignHCenter
                          verticalAlignment: Text.AlignVCenter
                      }
@@ -1877,7 +1877,7 @@ ThemedWindow {
                      contentItem: Text {
                          text: saveBtn.text
                          font.bold: true
-                         color: "white"
+                         color: Theme.textPrimary
                          horizontalAlignment: Text.AlignHCenter
                          verticalAlignment: Text.AlignVCenter
                      }

@@ -157,7 +157,7 @@ Dialog {
             Layout.preferredHeight: 36
             placeholderText: qsTr("LNG_00061")
             placeholderTextColor: "#5a6b7c"
-            color: "white"
+            color: Theme.textPrimary
             font.pixelSize: 13
             selectByMouse: true
             background: Rectangle {
@@ -232,7 +232,7 @@ Dialog {
                 contentItem: Text {
                     text: cancelBtn.text
                     font.bold: true
-                    color: cancelBtn.pressed ? Theme.textMuted : "white"
+                    color: cancelBtn.pressed ? Theme.textMuted : Theme.textPrimary
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                 }

@@ -107,7 +107,7 @@ Dialog {
                         id: primaryUrlField
                         selectByMouse: true
                         Layout.fillWidth: true
-                        color: "white"
+                        color: Theme.textPrimary
                         font.pixelSize: 12
                         placeholderText: "rtsp://..."
                         onTextChanged: {
@@ -134,7 +134,7 @@ Dialog {
                         id: secondaryUrlField
                         selectByMouse: true
                         Layout.fillWidth: true
-                        color: "white"
+                        color: Theme.textPrimary
                         font.pixelSize: 12
                         placeholderText: "rtsp://..."
                         background: Rectangle {
@@ -184,7 +184,7 @@ Dialog {
                         selectByMouse: true
                         enabled: !viewportSettingsDialog.isRemoteRecorderViewport
                         Layout.fillWidth: true
-                        color: enabled ? "white" : "#7c8b99"
+                        color: enabled ? Theme.textPrimary : Theme.textDisabled
                         font.pixelSize: 12
                         background: Rectangle {
                             color: channelAVFormatOptions.enabled ? Theme.bgWindow : "#12171d"
@@ -260,7 +260,7 @@ Dialog {
                                     radius: 5
                                     implicitHeight: 30
                                     color: vpFillModeBtn.down ? Theme.bgPressed : (vpFillModeBtn.highlighted ? Theme.bgSelected : (vpFillModeBtn.hovered ? Theme.border : Theme.bgWindow))
-                                    border.color: vpFillModeBtn.highlighted ? Theme.accent : (vpFillModeBtn.hovered ? "#4f6272" : Theme.border)
+                                    border.color: vpFillModeBtn.highlighted ? Theme.accent : (vpFillModeBtn.hovered ? Theme.borderStrong : Theme.border)
                                     border.width: vpFillModeBtn.highlighted ? 1.5 : 1
                                 }
                                 onClicked: viewportSettingsDialog.selectedVideoFillMode = modelData.mode
@@ -307,7 +307,7 @@ Dialog {
                 contentItem: Text {
                     text: cancelBtn.text
                     font.bold: true
-                    color: cancelBtn.pressed ? Theme.textMuted : "white"
+                    color: cancelBtn.pressed ? Theme.textMuted : Theme.textPrimary
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                 }

@@ -33,8 +33,50 @@ ThemedWindow {
 
     property bool sidebarVisible: true
     property bool topBarAutoCollapse: (typeof rootWindow !== "undefined" && rootWindow) ? !rootWindow.viewSettings.showTopBarByDefault : false
+    property bool pointerInTopBar: false
     property bool hideTimelineOption: false
     readonly property bool isBottomPanelFloating: (fullScreenPlayerIndex !== -1) || (playbackWindow.visibility === Window.FullScreen)
+
+    function triggerTopBarHideDelay() {
+        var persistenceMs = (typeof rootWindow !== "undefined" && rootWindow && rootWindow.viewSettings) ? rootWindow.viewSettings.topBarPersistenceMs : 500;
+        if (persistenceMs > 0) {
+            keepVisibleTimer.start();
+        } else {
+            keepVisibleTimer.stop();
+        }
+    }
+
+    EventFilter {
+        id: playbackTopBarPointerFilter
+        target: playbackWindow
+        eventTypes: ["MouseMove", "Leave"]
+        onEventFiltered: {
+            if (properties.type === "Leave") {
+                if (playbackWindow.pointerInTopBar) {
+                    playbackWindow.pointerInTopBar = false;
+                    if (playbackWindow.topBarAutoCollapse && !hoverArea.containsMouse && !topToolBarMouseArea.containsMouse) {
+                        playbackWindow.triggerTopBarHideDelay();
+                    }
+                }
+                return;
+            }
+            var mx = properties.x;
+            var my = properties.y;
+            var triggerH = (typeof rootWindow !== "undefined" && rootWindow && rootWindow.viewSettings) ? rootWindow.viewSettings.topBarTriggerHeight : 12;
+            var activeTop = (hoverArea.containsMouse || playbackWindow.pointerInTopBar || topToolBarMouseArea.containsMouse || keepVisibleTimer.running) ? -topToolBar.topInset : topToolBar.y;
+            var insideTopTrigger = (my >= 0 && my <= triggerH);
+            var insideBar = (mx >= topToolBar.x && mx <= topToolBar.x + topToolBar.width && my >= activeTop && my <= activeTop + topToolBar.height);
+            var nowInside = insideTopTrigger || insideBar;
+            if (nowInside !== playbackWindow.pointerInTopBar) {
+                playbackWindow.pointerInTopBar = nowInside;
+                if (nowInside) {
+                    keepVisibleTimer.stop();
+                } else if (playbackWindow.topBarAutoCollapse && !hoverArea.containsMouse && !topToolBarMouseArea.containsMouse) {
+                    playbackWindow.triggerTopBarHideDelay();
+                }
+            }
+        }
+    }
 
     Timer {
         id: keepVisibleTimer
@@ -2095,7 +2137,7 @@ ThemedWindow {
 
                             Text {
                                 text: modelData.cam.cameraName || ("CH " + modelData.cam.channelId)
-                                color: "#dbe5ee"
+                                color: Theme.textSecondary
                                 font.pixelSize: 11
                                 font.bold: true
                                 elide: Text.ElideRight
@@ -2134,7 +2176,7 @@ ThemedWindow {
                     
                     Text {
                         text: playbackWindow.monthNames[calendarPopup.leftMonth] + " " + calendarPopup.leftYear
-                        color: "white"
+                        color: Theme.textPrimary
                         font.bold: true
                         font.pixelSize: 16
                         Layout.fillWidth: true
@@ -2195,7 +2237,7 @@ ThemedWindow {
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     anchors.top: parent.top
                                     anchors.topMargin: 5
-                                    color: leftDayCell.availableColors.length > 0 ? "white" : Theme.textMuted
+                                    color: leftDayCell.availableColors.length > 0 ? Theme.textPrimary : Theme.textMuted
                                     font.bold: leftDayCell.availableColors.length > 0
                                 }
 
@@ -2250,7 +2292,7 @@ ThemedWindow {
                     
                     Text {
                         text: playbackWindow.monthNames[calendarPopup.rightMonth] + " " + calendarPopup.rightYear
-                        color: "white"
+                        color: Theme.textPrimary
                         font.bold: true
                         font.pixelSize: 16
                         Layout.fillWidth: true
@@ -2311,7 +2353,7 @@ ThemedWindow {
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     anchors.top: parent.top
                                     anchors.topMargin: 5
-                                    color: rightDayCell.availableColors.length > 0 ? "white" : Theme.textMuted
+                                    color: rightDayCell.availableColors.length > 0 ? Theme.textPrimary : Theme.textMuted
                                     font.bold: rightDayCell.availableColors.length > 0
                                 }
 
@@ -2381,7 +2423,7 @@ ThemedWindow {
 
     RowLayout {
         anchors.fill: parent
-        anchors.topMargin: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.effectiveTopBarOverlapMode === "push") ? Math.max(0, topToolBar.y + topToolBar.height) : 0
+        anchors.topMargin: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.effectiveTopBarOverlapMode === "push") ? topToolBar.visiblePushHeight : 0
         spacing: 0
 
         // Left Sidebar: Camera List
@@ -2403,12 +2445,12 @@ ThemedWindow {
             ColumnLayout {
                 anchors.fill: parent
                 anchors.margins: 10
-                anchors.topMargin: 44
+                anchors.topMargin: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.effectiveTopBarOverlapMode === "push") ? 10 : (topToolBar.isShown ? Theme.topBarHeight : 10)
                 spacing: 8
                 
                 Text {
                     text: qsTr("LNG_00164")
-                    color: "white"
+                    color: Theme.textPrimary
                     font.bold: true
                     font.pixelSize: 13
                     Layout.fillWidth: true
@@ -2427,7 +2469,7 @@ ThemedWindow {
                         Layout.preferredHeight: 30
                         placeholderText: qsTr("LNG_00163")
                         selectByMouse: true
-                        color: "white"
+                        color: Theme.textPrimary
                         font.pixelSize: 11
                         
                         background: Rectangle {
@@ -2730,7 +2772,7 @@ ThemedWindow {
                                                 spacing: 2
                                                                                    Text {
                                                      text: modelData.customName || modelData.name || ("Kamera " + modelData.channelId)
-                                                     color: isCameraInGrid(parentRecorder.ip, modelData.channelId) ? Theme.accent : "white"
+                                                     color: isCameraInGrid(parentRecorder.ip, modelData.channelId) ? Theme.accent : Theme.textPrimary
                                                      font.pixelSize: 11
                                                      font.bold: isCameraInGrid(parentRecorder.ip, modelData.channelId)
                                                      wrapMode: Text.Wrap
@@ -3437,7 +3479,7 @@ ThemedWindow {
                                                             anchors.fill: parent
                                                             anchors.margins: 1
                                                             radius: 4
-                                                            color: muteMouseArea.pressed ? "#55ef4444" : (muteMouseArea.containsMouse ? "#38ef4444" : "transparent")
+                                                            color: muteMouseArea.pressed ? Theme.rgba(Theme.danger, 0.33) : (muteMouseArea.containsMouse ? "#38ef4444" : "transparent")
                                                             Behavior on color { ColorAnimation { duration: 110 } }
                                                         }
                                                     }
@@ -3537,7 +3579,7 @@ ThemedWindow {
                                                             anchors.fill: parent
                                                             anchors.margins: 1
                                                             radius: 4
-                                                            color: maxVolMouseArea.pressed ? Theme.rgba(Theme.accent, 0.33) : (maxVolMouseArea.containsMouse ? "#3800f5d4" : "transparent")
+                                                            color: maxVolMouseArea.pressed ? Theme.rgba(Theme.accent, 0.33) : (maxVolMouseArea.containsMouse ? Theme.rgba(Theme.accent, 0.22) : "transparent")
                                                             Behavior on color { ColorAnimation { duration: 110 } }
                                                         }
                                                     }
@@ -3602,7 +3644,7 @@ ThemedWindow {
                                                             anchors.fill: parent
                                                             anchors.margins: 1
                                                             radius: 4
-                                                            color: (snapshotBadge.isSavingSnapshot || snapshotMouseAreaBtn.pressed) ? "#55ff7a00" :
+                                                            color: (snapshotBadge.isSavingSnapshot || snapshotMouseAreaBtn.pressed) ? Theme.rgba(Theme.primary, 0.33) :
                                                                 (snapshotMouseAreaBtn.containsMouse ? "#38ff7a00" : "transparent")
                                                             Behavior on color { ColorAnimation { duration: 110 } }
                                                         }
@@ -3759,10 +3801,10 @@ ThemedWindow {
                                                             anchors.margins: 1
                                                             radius: 4
                                                             color: tileContainer.isZoomed ?
-                                                                (zoomMouseAreaBtn.pressed ? "#70ef4444" : (zoomMouseAreaBtn.containsMouse ? "#55ef4444" : "#38ef4444")) :
+                                                                (zoomMouseAreaBtn.pressed ? "#70ef4444" : (zoomMouseAreaBtn.containsMouse ? Theme.rgba(Theme.danger, 0.33) : "#38ef4444")) :
                                                                 (tileContainer.isZoomSelectionMode ?
                                                                     ((zoomMouseAreaBtn.pressed || zoomMouseAreaBtn.containsMouse) ? Theme.rgba(Theme.accent, 0.33) : "#4000f5d4") :
-                                                                    (zoomMouseAreaBtn.pressed ? Theme.rgba(Theme.accent, 0.33) : (zoomMouseAreaBtn.containsMouse ? "#3800f5d4" : "transparent"))
+                                                                    (zoomMouseAreaBtn.pressed ? Theme.rgba(Theme.accent, 0.33) : (zoomMouseAreaBtn.containsMouse ? Theme.rgba(Theme.accent, 0.22) : "transparent"))
                                                                 )
                                                             Behavior on color { ColorAnimation { duration: 110 } }
                                                         }
@@ -3836,7 +3878,7 @@ ThemedWindow {
                                                             radius: 4
                                                             color: tileContainer.fullScreen ?
                                                                 ((fullScreenMouseAreaBtn.pressed || fullScreenMouseAreaBtn.containsMouse) ? Theme.rgba(Theme.accent, 0.33) : "#4000f5d4") :
-                                                                (fullScreenMouseAreaBtn.pressed ? Theme.rgba(Theme.accent, 0.33) : (fullScreenMouseAreaBtn.containsMouse ? "#3800f5d4" : "transparent"))
+                                                                (fullScreenMouseAreaBtn.pressed ? Theme.rgba(Theme.accent, 0.33) : (fullScreenMouseAreaBtn.containsMouse ? Theme.rgba(Theme.accent, 0.22) : "transparent"))
                                                             Behavior on color { ColorAnimation { duration: 110 } }
                                                         }
                                                         Rectangle {
@@ -3903,7 +3945,7 @@ ThemedWindow {
                                                             anchors.fill: parent
                                                             anchors.margins: 1
                                                             radius: 4
-                                                            color: closeViewportMouseAreaBtn.pressed ? "#66ef4444" : (closeViewportMouseAreaBtn.containsMouse ? "#44ef4444" : "transparent")
+                                                            color: closeViewportMouseAreaBtn.pressed ? Theme.rgba(Theme.danger, 0.40) : (closeViewportMouseAreaBtn.containsMouse ? "#44ef4444" : "transparent")
                                                             Behavior on color { ColorAnimation { duration: 110 } }
                                                         }
                                                     }
@@ -3963,13 +4005,13 @@ ThemedWindow {
                                             height: 36
                                             radius: 18
                                             color: "transparent"
-                                            border.color: isSelected ? Theme.accent : "#556b7c"
+                                            border.color: isSelected ? Theme.accent : Theme.textDisabled
                                             border.width: 1
                                             Layout.alignment: Qt.AlignHCenter
                                             
                                             Text {
                                                 text: "+"
-                                                color: isSelected ? Theme.accent : "#556b7c"
+                                                color: isSelected ? Theme.accent : Theme.textDisabled
                                                 font.pixelSize: 20
                                                 font.bold: true
                                                 anchors.centerIn: parent
@@ -3995,7 +4037,7 @@ ThemedWindow {
                                         
                                         Text {
                                             text: qsTr("LNG_00146")
-                                            color: "#556b7c"
+                                            color: Theme.textDisabled
                                             font.pixelSize: 10
                                             Layout.alignment: Qt.AlignHCenter
                                             horizontalAlignment: Text.AlignHCenter
@@ -4015,7 +4057,7 @@ ThemedWindow {
                                     z: 15
                                     visible: slotData !== null
                                     
-                                    color: "#66121214"
+                                    color: Theme.rgba(Theme.bgSidebar, 0.40)
                                     border {
                                         color: (index === selectedPlayerIndex) ? Theme.accent : Theme.primary
                                         width: 1
@@ -4077,7 +4119,7 @@ ThemedWindow {
                                     z: 15
                                     visible: slotData !== null
                                     
-                                    color: "#aa121214"
+                                    color: Theme.rgba(Theme.bgSidebar, 0.67)
                                     border {
                                         color: (index === selectedPlayerIndex) ? Theme.okBright : "#8800dd00"
                                         width: 1
@@ -4107,7 +4149,7 @@ ThemedWindow {
                                     anchors.fill: parent
                                     z: 95
                                     visible: archiveDrag.active && archiveDrag.mode === "viewport" && archiveDrag.sourceIndex === index
-                                    color: "#550a0f14"
+                                    color: Theme.rgba(Theme.bgSidebar, 0.33)
                                     border.color: Theme.primary
                                     border.width: 2
                                 }
@@ -4119,7 +4161,7 @@ ThemedWindow {
                                     readonly property bool isDropTarget: archiveDrag.active
                                                                          && archiveDrag.targetIndex === index
                                                                          && !(archiveDrag.mode === "viewport" && archiveDrag.sourceIndex === index)
-                                    color: isDropTarget ? "#3000f5d4" : "transparent"
+                                    color: isDropTarget ? Theme.rgba(Theme.accent, 0.19) : "transparent"
                                     border.color: isDropTarget ? Theme.accent : "transparent"
                                     border.width: 2
 
@@ -4381,7 +4423,7 @@ ThemedWindow {
                                 placeholderText: "HH:mm"
                                 validator: RegExpValidator { regExp: /^\d{0,2}:?\d{0,2}$/ }
                                 selectByMouse: true
-                                color: "white"
+                                color: Theme.textPrimary
                                 font.bold: true
                                 font.pixelSize: 11
                                 horizontalAlignment: TextInput.AlignHCenter
@@ -4432,7 +4474,7 @@ ThemedWindow {
                         RowLayout {
                             spacing: 3
                             Layout.fillWidth: false
-                            Text { text: qsTr("LNG_00135"); color: "white"; font.bold: true; font.pixelSize: 10 }
+                            Text { text: qsTr("LNG_00135"); color: Theme.textPrimary; font.bold: true; font.pixelSize: 10 }
                             
                             Repeater {
                                 model: [1, 2, 4]
@@ -5135,9 +5177,12 @@ ThemedWindow {
         z: 9999
         radius: isFullWidthBar ? 0 : Theme.topBarRadius
 
+        readonly property bool isShown: !playbackWindow.topBarAutoCollapse || hoverArea.containsMouse || playbackWindow.pointerInTopBar || topToolBarMouseArea.containsMouse || keepVisibleTimer.running
+        readonly property real visiblePushHeight: Math.max(0, y + height)
+
         // In dock mode slides down to y: -topInset so top rounded corners stay off-screen;
         // in fullwidth mode slides cleanly to y: 0.
-        y: (!playbackWindow.topBarAutoCollapse || hoverArea.containsMouse || topToolBarMouseArea.containsMouse || keepVisibleTimer.running) ? -topInset : -height
+        y: isShown ? -topInset : -height
 
         Behavior on y {
             NumberAnimation {
@@ -5164,13 +5209,8 @@ ThemedWindow {
             onContainsMouseChanged: {
                 if (containsMouse) {
                     keepVisibleTimer.stop();
-                } else if (!hoverArea.containsMouse) {
-                    var persistenceMs = (typeof rootWindow !== "undefined" && rootWindow && rootWindow.viewSettings) ? rootWindow.viewSettings.topBarPersistenceMs : 500;
-                    if (persistenceMs > 0) {
-                        keepVisibleTimer.start();
-                    } else {
-                        keepVisibleTimer.stop();
-                    }
+                } else if (!hoverArea.containsMouse && !playbackWindow.pointerInTopBar) {
+                    playbackWindow.triggerTopBarHideDelay();
                 }
             }
 
@@ -5194,7 +5234,7 @@ ThemedWindow {
                         text: "✕"
                         font.bold: true
                         font.pixelSize: 14
-                        color: "white"
+                        color: Theme.textOnDanger
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                     }
@@ -5334,7 +5374,7 @@ ThemedWindow {
                         color: sidebarToggleBtn.pressed ? Theme.bgPressed : (sidebarToggleBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                         radius: 15
                         border.color: playbackWindow.sidebarVisible
-                            ? (sidebarToggleBtn.hovered ? Theme.accent : "#00b4d8")
+                            ? (sidebarToggleBtn.hovered ? Theme.accent : Theme.infoBright)
                             : (sidebarToggleBtn.hovered ? Theme.textMuted : Theme.border)
                         border.width: 1
                     }
@@ -5558,17 +5598,13 @@ ThemedWindow {
         anchors.left: parent.left
         anchors.right: parent.right
         hoverEnabled: true
+        acceptedButtons: Qt.NoButton
         z: 9998
         onContainsMouseChanged: {
             if (containsMouse) {
                 keepVisibleTimer.stop();
-            } else if (!topToolBarMouseArea.containsMouse) {
-                var persistenceMs = (typeof rootWindow !== "undefined" && rootWindow && rootWindow.viewSettings) ? rootWindow.viewSettings.topBarPersistenceMs : 500;
-                if (persistenceMs > 0) {
-                    keepVisibleTimer.start();
-                } else {
-                    keepVisibleTimer.stop();
-                }
+            } else if (!topToolBarMouseArea.containsMouse && !playbackWindow.pointerInTopBar) {
+                playbackWindow.triggerTopBarHideDelay();
             }
         }
     }

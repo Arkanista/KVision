@@ -1333,7 +1333,7 @@ FocusScope {
                         anchors.fill: parent
                         z: 95
                         visible: d.dragActive && d.dragSourceIndex === model.index
-                        color: "#550a0f14"
+                        color: Theme.rgba(Theme.bgSidebar, 0.33)
                         border.color: Theme.primary
                         border.width: 2
                     }
@@ -2814,7 +2814,7 @@ FocusScope {
                         Rectangle {
                             anchors.fill: parent
                             readonly property bool isDragTarget: dropArea.containsDrag || (d.dragActive && d.dragTargetIndex === model.index && d.dragSourceIndex !== model.index)
-                            color: isDragTarget ? "#3000f5d4" : "transparent"
+                            color: isDragTarget ? Theme.rgba(Theme.accent, 0.19) : "transparent"
                             border.color: isDragTarget ? Theme.accent : "transparent"
                             border.width: 2
                             z: 100

@@ -176,7 +176,7 @@ Item {
             placeholderText: root.placeholderText
             selectByMouse: true
             Layout.fillWidth: true
-            color: "white"
+            color: Theme.textPrimary
             background: Rectangle {
                 color: Theme.bgWindow
                 radius: 4
@@ -454,15 +454,15 @@ Item {
             }
             background: Rectangle {
                 color: hwDecodeBtn.mode === "gpu"
-                    ? (hwDecodeBtn.hovered ? "#173d25" : Theme.okTint)
+                    ? (hwDecodeBtn.hovered ? Theme.okTint : Theme.okTint)
                     : (hwDecodeBtn.mode === "cpu"
                         ? (hwDecodeBtn.hovered ? "#242d37" : "#1a2027")
-                        : (hwDecodeBtn.hovered ? "#173245" : "#0f2230"))
+                        : (hwDecodeBtn.hovered ? "#173245" : Theme.infoTint))
                 radius: 6
                 border.color: hwDecodeBtn.mode === "gpu"
                     ? Theme.ok
                     : (hwDecodeBtn.mode === "cpu"
-                        ? (hwDecodeBtn.hovered ? "#64748b" : "#475569")
+                        ? (hwDecodeBtn.hovered ? Theme.textSubtle : Theme.textSubtle)
                         : (hwDecodeBtn.hovered ? Theme.info : "#2b6b8f"))
                 border.width: hwDecodeBtn.mode === "" ? 1 : 1.2
             }
@@ -536,7 +536,7 @@ Item {
             background: Rectangle {
                 color: !activateBtn.enabled ? Theme.bgPanel : (activateBtn.pressed ? Theme.bgPressed : (activateBtn.highlighted ? Theme.primary : (activateBtn.hovered ? Theme.bgHover : Theme.bgSurface)))
                 radius: 6
-                border.color: !activateBtn.enabled ? "#202a33" : (activateBtn.highlighted ? Theme.primaryHighlight : (activateBtn.hovered ? Theme.textMuted : Theme.border))
+                border.color: !activateBtn.enabled ? Theme.bgSurface : (activateBtn.highlighted ? Theme.primaryHighlight : (activateBtn.hovered ? Theme.textMuted : Theme.border))
                 border.width: 1
             }
             ToolTip.delay: Compact.toolTipDelay

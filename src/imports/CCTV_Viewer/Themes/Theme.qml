@@ -8,6 +8,7 @@ QtObject {
     id: theme
 
     property string currentThemeId: ThemePresets.normalizeThemeId(String(Context.readSetting("View", "theme", "default")))
+    property string webUiThemeId: ThemePresets.normalizeWebUiThemeId(String(Context.readSetting("View", "webUiTheme", "follow")))
     readonly property var spec: ThemePresets.resolveTheme(currentThemeId)
     readonly property var availableThemes: ThemePresets.listThemes()
 
@@ -380,10 +381,37 @@ QtObject {
         Context.writeSetting("View", "theme", normalized);
     }
 
+    function setWebUiTheme(themeId) {
+        var normalized = ThemePresets.normalizeWebUiThemeId(themeId);
+        if (webUiThemeId !== normalized) {
+            webUiThemeId = normalized;
+        }
+        Context.writeSetting("View", "webUiTheme", normalized);
+    }
+
+    function effectiveWebUiThemeId() {
+        if (webUiThemeId === "follow" || webUiThemeId === "") {
+            return currentThemeId;
+        }
+        return ThemePresets.normalizeThemeId(webUiThemeId);
+    }
+
+    function webUiTokensFor(themeId) {
+        return ThemePresets.toWebUiTokens(themeId);
+    }
+
+    function allWebUiThemeSpecs() {
+        return ThemePresets.allWebUiTokens();
+    }
+
     function reloadFromConfig() {
         var normalized = ThemePresets.normalizeThemeId(String(Context.readSetting("View", "theme", "default")));
         if (currentThemeId !== normalized) {
             currentThemeId = normalized;
+        }
+        var normalizedWeb = ThemePresets.normalizeWebUiThemeId(String(Context.readSetting("View", "webUiTheme", "follow")));
+        if (webUiThemeId !== normalizedWeb) {
+            webUiThemeId = normalizedWeb;
         }
     }
 

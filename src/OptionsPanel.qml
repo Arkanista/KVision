@@ -1013,14 +1013,14 @@ FocusScope {
                                 ColorOverlay {
                                     anchors.fill: imgViewport
                                     source: imgViewport
-                                    color: tabsColumn.activeIndex === 0 ? Theme.accent : (btnViewport.hovered ? "white" : Theme.textMuted)
+                                    color: tabsColumn.activeIndex === 0 ? Theme.accent : (btnViewport.hovered ? Theme.iconSidebarHover : Theme.textMuted)
                                     cached: true
                                 }
                             }
 
                             Text {
                                 text: qsTr("LNG_00316").arg(rootOptionsPanel.currentViewportIndex >= 0 ? qsTr("LNG_00315").arg(rootOptionsPanel.currentViewportIndex + 1) : "")
-                                color: tabsColumn.activeIndex === 0 ? Theme.accent : (btnViewport.hovered ? "white" : Theme.textMuted)
+                                color: tabsColumn.activeIndex === 0 ? Theme.accent : (btnViewport.hovered ? Theme.textPrimary : Theme.textMuted)
                                 font {
                                     pixelSize: 12
                                     bold: tabsColumn.activeIndex === 0
@@ -1073,14 +1073,14 @@ FocusScope {
                                 ColorOverlay {
                                     anchors.fill: imgTools
                                     source: imgTools
-                                    color: tabsColumn.activeIndex === 1 ? Theme.accent : (btnTools.hovered ? "white" : Theme.textMuted)
+                                    color: tabsColumn.activeIndex === 1 ? Theme.accent : (btnTools.hovered ? Theme.iconSidebarHover : Theme.textMuted)
                                     cached: true
                                 }
                             }
 
                             Text {
                                 text: qsTr("LNG_00314")
-                                color: tabsColumn.activeIndex === 1 ? Theme.accent : (btnTools.hovered ? "white" : Theme.textMuted)
+                                color: tabsColumn.activeIndex === 1 ? Theme.accent : (btnTools.hovered ? Theme.textPrimary : Theme.textMuted)
                                 font {
                                     pixelSize: 12
                                     bold: tabsColumn.activeIndex === 1
@@ -1132,14 +1132,14 @@ FocusScope {
                                 ColorOverlay {
                                     anchors.fill: imgRecorders
                                     source: imgRecorders
-                                    color: tabsColumn.activeIndex === 2 ? Theme.accent : (btnRecorders.hovered ? "white" : Theme.textMuted)
+                                    color: tabsColumn.activeIndex === 2 ? Theme.accent : (btnRecorders.hovered ? Theme.iconSidebarHover : Theme.textMuted)
                                     cached: true
                                 }
                             }
 
                             Text {
                                 text: qsTr("LNG_00313")
-                                color: tabsColumn.activeIndex === 2 ? Theme.accent : (btnRecorders.hovered ? "white" : Theme.textMuted)
+                                color: tabsColumn.activeIndex === 2 ? Theme.accent : (btnRecorders.hovered ? Theme.textPrimary : Theme.textMuted)
                                 font {
                                     pixelSize: 12
                                     bold: tabsColumn.activeIndex === 2
@@ -1191,14 +1191,14 @@ FocusScope {
                                 ColorOverlay {
                                     anchors.fill: imgPresets
                                     source: imgPresets
-                                    color: tabsColumn.activeIndex === 3 ? Theme.accent : (btnPresets.hovered ? "white" : Theme.textMuted)
+                                    color: tabsColumn.activeIndex === 3 ? Theme.accent : (btnPresets.hovered ? Theme.iconSidebarHover : Theme.textMuted)
                                     cached: true
                                 }
                             }
 
                             Text {
                                 text: qsTr("LNG_00312")
-                                color: tabsColumn.activeIndex === 3 ? Theme.accent : (btnPresets.hovered ? "white" : Theme.textMuted)
+                                color: tabsColumn.activeIndex === 3 ? Theme.accent : (btnPresets.hovered ? Theme.textPrimary : Theme.textMuted)
                                 font {
                                     pixelSize: 12
                                     bold: tabsColumn.activeIndex === 3
@@ -1251,14 +1251,14 @@ FocusScope {
                                 ColorOverlay {
                                     anchors.fill: imgViewGroups
                                     source: imgViewGroups
-                                    color: tabsColumn.activeIndex === 4 ? Theme.accent : (btnViewGroups.hovered ? "white" : Theme.textMuted)
+                                    color: tabsColumn.activeIndex === 4 ? Theme.accent : (btnViewGroups.hovered ? Theme.iconSidebarHover : Theme.textMuted)
                                     cached: true
                                 }
                             }
 
                             Text {
                                 text: qsTr("LNG_00600")
-                                color: tabsColumn.activeIndex === 4 ? Theme.accent : (btnViewGroups.hovered ? "white" : Theme.textMuted)
+                                color: tabsColumn.activeIndex === 4 ? Theme.accent : (btnViewGroups.hovered ? Theme.textPrimary : Theme.textMuted)
                                 font {
                                     pixelSize: 11
                                     bold: tabsColumn.activeIndex === 4
@@ -1311,14 +1311,14 @@ FocusScope {
                                 ColorOverlay {
                                     anchors.fill: imgSettings
                                     source: imgSettings
-                                    color: tabsColumn.activeIndex === 5 ? Theme.accent : (btnSettings.hovered ? "white" : Theme.textMuted)
+                                    color: tabsColumn.activeIndex === 5 ? Theme.accent : (btnSettings.hovered ? Theme.iconSidebarHover : Theme.textMuted)
                                     cached: true
                                 }
                             }
 
                             Text {
                                 text: qsTr("LNG_00311")
-                                color: tabsColumn.activeIndex === 5 ? Theme.accent : (btnSettings.hovered ? "white" : Theme.textMuted)
+                                color: tabsColumn.activeIndex === 5 ? Theme.accent : (btnSettings.hovered ? Theme.textPrimary : Theme.textMuted)
                                 font {
                                     pixelSize: 12
                                     bold: tabsColumn.activeIndex === 5
@@ -1371,14 +1371,14 @@ FocusScope {
                                 ColorOverlay {
                                     anchors.fill: imgUiSettings
                                     source: imgUiSettings
-                                    color: tabsColumn.activeIndex === 6 ? Theme.accent : (btnUiSettings.hovered ? "white" : Theme.textMuted)
+                                    color: tabsColumn.activeIndex === 6 ? Theme.accent : (btnUiSettings.hovered ? Theme.iconSidebarHover : Theme.textMuted)
                                     cached: true
                                 }
                             }
 
                             Text {
                                 text: qsTr("LNG_00653")
-                                color: tabsColumn.activeIndex === 6 ? Theme.accent : (btnUiSettings.hovered ? "white" : Theme.textMuted)
+                                color: tabsColumn.activeIndex === 6 ? Theme.accent : (btnUiSettings.hovered ? Theme.textPrimary : Theme.textMuted)
                                 font {
                                     pixelSize: 11
                                     bold: tabsColumn.activeIndex === 6
@@ -1389,6 +1389,66 @@ FocusScope {
                         }
 
                         onClicked: tabsColumn.selectTab(6)
+                    }
+
+                    // Color Themes Sub-tab Button (nested under User Interface)
+                    Button {
+                        id: btnColorThemes
+                        Layout.fillWidth: true
+                        Layout.leftMargin: 28
+                        Layout.topMargin: -3
+                        height: 30
+                        hoverEnabled: true
+
+                        background: Rectangle {
+                            color: tabsColumn.activeIndex === 12 ? Theme.bgSurface : (btnColorThemes.hovered ? Theme.bgPanel : "transparent")
+                            radius: Theme.radiusMd
+
+                            Rectangle {
+                                anchors.left: parent.left
+                                width: Theme.settingsNavIndicatorWidth
+                                height: parent.height
+                                color: Theme.accent
+                                visible: tabsColumn.activeIndex === 12
+                            }
+                        }
+
+                        contentItem: RowLayout {
+                            anchors.fill: parent
+                            anchors.leftMargin: 10
+                            spacing: 8
+
+                            Image {
+                                Layout.preferredWidth: 12
+                                Layout.preferredHeight: 12
+                                sourceSize.width: 24
+                                sourceSize.height: 24
+                                fillMode: Image.PreserveAspectFit
+                                source: {
+                                    var c = Theme.svg(tabsColumn.activeIndex === 12 ? Theme.iconAccent : (btnColorThemes.hovered ? Theme.iconSidebarHover : Theme.iconSidebar));
+                                    return "data:image/svg+xml;utf8," +
+                                           "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
+                                           "<circle cx='13.5' cy='6.5' r='1.5' fill='" + c + "'/>" +
+                                           "<circle cx='17.5' cy='10.5' r='1.5' fill='" + c + "'/>" +
+                                           "<circle cx='8.5' cy='7.5' r='1.5' fill='" + c + "'/>" +
+                                           "<circle cx='6.5' cy='12.5' r='1.5' fill='" + c + "'/>" +
+                                           "<path d='M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z'/></svg>";
+                                }
+                            }
+
+                            Text {
+                                text: qsTr("LNG_01109")
+                                color: tabsColumn.activeIndex === 12 ? Theme.accent : (btnColorThemes.hovered ? Theme.textPrimary : Theme.textMuted)
+                                font {
+                                    pixelSize: 11
+                                    bold: tabsColumn.activeIndex === 12
+                                }
+                                Layout.fillWidth: true
+                                elide: Text.ElideRight
+                            }
+                        }
+
+                        onClicked: tabsColumn.selectTab(12)
                     }
 
                     // Decoding & Quality Sub-tab Button (under Settings)
@@ -1436,7 +1496,7 @@ FocusScope {
 
                             Text {
                                 text: qsTr("LNG_00889")
-                                color: tabsColumn.activeIndex === 9 ? Theme.accent : (btnDecodingSettings.hovered ? "white" : Theme.textMuted)
+                                color: tabsColumn.activeIndex === 9 ? Theme.accent : (btnDecodingSettings.hovered ? Theme.textPrimary : Theme.textMuted)
                                 font {
                                     pixelSize: 11
                                     bold: tabsColumn.activeIndex === 9
@@ -1494,7 +1554,7 @@ FocusScope {
 
                             Text {
                                 text: qsTr("LNG_00890")
-                                color: tabsColumn.activeIndex === 10 ? Theme.accent : (btnRemoteControl.hovered ? "white" : Theme.textMuted)
+                                color: tabsColumn.activeIndex === 10 ? Theme.accent : (btnRemoteControl.hovered ? Theme.textPrimary : Theme.textMuted)
                                 font {
                                     pixelSize: 11
                                     bold: tabsColumn.activeIndex === 10
@@ -1555,14 +1615,14 @@ FocusScope {
                                 ColorOverlay {
                                     anchors.fill: imgImportExport
                                     source: imgImportExport
-                                    color: tabsColumn.activeIndex === 7 ? Theme.accent : (btnImportExport.hovered ? "white" : Theme.textMuted)
+                                    color: tabsColumn.activeIndex === 7 ? Theme.accent : (btnImportExport.hovered ? Theme.iconSidebarHover : Theme.textMuted)
                                     cached: true
                                 }
                             }
 
                             Text {
                                 text: qsTr("LNG_00551")
-                                color: tabsColumn.activeIndex === 7 ? Theme.accent : (btnImportExport.hovered ? "white" : Theme.textMuted)
+                                color: tabsColumn.activeIndex === 7 ? Theme.accent : (btnImportExport.hovered ? Theme.textPrimary : Theme.textMuted)
                                 font {
                                     pixelSize: 12
                                     bold: tabsColumn.activeIndex === 7
@@ -1614,14 +1674,14 @@ FocusScope {
                                 ColorOverlay {
                                     anchors.fill: imgChangelog
                                     source: imgChangelog
-                                    color: tabsColumn.activeIndex === 8 ? Theme.accent : (btnChangelog.hovered ? "white" : Theme.textMuted)
+                                    color: tabsColumn.activeIndex === 8 ? Theme.accent : (btnChangelog.hovered ? Theme.iconSidebarHover : Theme.textMuted)
                                     cached: true
                                 }
                             }
 
                             Text {
                                 text: qsTr("LNG_00310")
-                                color: tabsColumn.activeIndex === 8 ? Theme.accent : (btnChangelog.hovered ? "white" : Theme.textMuted)
+                                color: tabsColumn.activeIndex === 8 ? Theme.accent : (btnChangelog.hovered ? Theme.textPrimary : Theme.textMuted)
                                 font {
                                     pixelSize: 12
                                     bold: tabsColumn.activeIndex === 8
@@ -1676,7 +1736,7 @@ FocusScope {
 
                             Text {
                                 text: qsTr("LNG_01079")
-                                color: tabsColumn.activeIndex === 11 ? Theme.accent : (btnAbout.hovered ? "white" : Theme.textMuted)
+                                color: tabsColumn.activeIndex === 11 ? Theme.accent : (btnAbout.hovered ? Theme.textPrimary : Theme.textMuted)
                                 font {
                                     pixelSize: 12
                                     bold: tabsColumn.activeIndex === 11
@@ -1762,7 +1822,7 @@ FocusScope {
 
                         Text {
                             text: qsTr("LNG_00309").arg(rootOptionsPanel.newVersionString)
-                            color: updateArea.containsMouse ? "#55efc4" : Theme.ok
+                            color: updateArea.containsMouse ? Theme.okHover : Theme.ok
                             font.pixelSize: 11
                             font.bold: true
                             horizontalAlignment: Text.AlignHCenter
@@ -1944,7 +2004,7 @@ FocusScope {
 
                                     Text {
                                         text: qsTr("LNG_00300")
-                                        color: "white"
+                                        color: Theme.textPrimary
                                         font.pixelSize: 11
                                     }
 
@@ -2427,7 +2487,7 @@ FocusScope {
                         width: Math.min(260, presetsContentWrapper.width - 24)
                         height: 30
                         radius: 6
-                        color: "#1c2a33"
+                        color: Theme.bgSelected
                         border.color: Theme.accent
                         border.width: 1
                         opacity: 0.94
@@ -2491,7 +2551,7 @@ FocusScope {
                                     implicitWidth: recBadgeTxt.implicitWidth + 12
                                     implicitHeight: 18
                                     radius: 4
-                                    color: "#2e2214"
+                                    color: Theme.warnTint
                                     border.color: Theme.primary
                                     border.width: 1
 
@@ -2546,9 +2606,9 @@ FocusScope {
                                     stackLayout.currentIndex = layoutsCollectionModel.count - 1;
                                 }
                                 background: Rectangle {
-                                    color: addNvrPresetBtn.pressed ? Theme.bgPressed : (addNvrPresetBtn.hovered ? "#059669" : "#10b981")
+                                    color: addNvrPresetBtn.pressed ? Theme.bgPressed : (addNvrPresetBtn.hovered ? Theme.okDark : Theme.ok)
                                     radius: 6
-                                    border.color: addNvrPresetBtn.hovered ? "#34d399" : "#059669"
+                                    border.color: addNvrPresetBtn.hovered ? Theme.ok : Theme.okDark
                                     border.width: 1
                                 }
                                 contentItem: Text {
@@ -2625,9 +2685,9 @@ FocusScope {
                                     l.size = Qt.size(3, 3);
                                 }
                                 background: Rectangle {
-                                    color: addPresetBtn.pressed ? Theme.bgPressed : (addPresetBtn.hovered ? "#059669" : "#10b981")
+                                    color: addPresetBtn.pressed ? Theme.bgPressed : (addPresetBtn.hovered ? Theme.okDark : Theme.ok)
                                     radius: 6
-                                    border.color: addPresetBtn.hovered ? "#34d399" : "#059669"
+                                    border.color: addPresetBtn.hovered ? Theme.ok : Theme.okDark
                                     border.width: 1
                                 }
                                 contentItem: Text {
@@ -2836,7 +2896,7 @@ FocusScope {
 
                                 Text {
                                     text: qsTr("LNG_00250")
-                                    color: "white"
+                                    color: Theme.textPrimary
                                     font.pixelSize: 13
                                 }
 
@@ -2847,7 +2907,7 @@ FocusScope {
                                     horizontalAlignment: TextInput.AlignHCenter
                                     selectByMouse: true
                                     text: generalSettings.auxiliaryLimit.toString()
-                                    color: "white"
+                                    color: Theme.textPrimary
                                     font.pixelSize: 12
                                     maximumLength: 1
                                     validator: IntValidator { bottom: 0; top: 3 }
@@ -2938,14 +2998,14 @@ FocusScope {
 
                                     contentItem: Text {
                                         text: resetWindowPositionsButton.text
-                                        color: "white"
+                                        color: Theme.textPrimary
                                         font.pixelSize: 12
                                         horizontalAlignment: Text.AlignHCenter
                                         verticalAlignment: Text.AlignVCenter
                                     }
 
                                     background: Rectangle {
-                                        color: resetWindowPositionsButton.pressed ? "#384754" : (resetWindowPositionsButton.hovered ? "#25313c" : Theme.bgSurface)
+                                        color: resetWindowPositionsButton.pressed ? Theme.bgHover : (resetWindowPositionsButton.hovered ? Theme.bgHoverSubtle : Theme.bgSurface)
                                         border.color: resetWindowPositionsButton.hovered ? Theme.accent : Theme.border
                                         radius: 4
                                     }
@@ -3017,7 +3077,7 @@ FocusScope {
 
                                     contentItem: Text {
                                         text: manualUpdateCheckButton.text
-                                        color: manualUpdateCheckButton.enabled ? "white" : Theme.textMuted
+                                        color: manualUpdateCheckButton.enabled ? Theme.textPrimary : Theme.textMuted
                                         font.pixelSize: 12
                                         font.bold: true
                                         horizontalAlignment: Text.AlignHCenter
@@ -3064,7 +3124,7 @@ FocusScope {
                             Rectangle {
                                 Layout.fillWidth: true
                                 height: 1
-                                color: "#22303c"
+                                color: Theme.borderSubtle
                                 Layout.topMargin: 2
                                 Layout.bottomMargin: 2
                             }
@@ -3102,10 +3162,10 @@ FocusScope {
                                         text: generalSettings.updateChannel
                                         placeholderText: qsTr("LNG_00923")
                                         selectByMouse: true
-                                        color: enabled ? "white" : Theme.textSubtle
+                                        color: enabled ? Theme.textPrimary : Theme.textSubtle
                                         font.pixelSize: 12
                                         background: Rectangle {
-                                            color: updateChannelField.enabled ? Theme.bgWindow : "#11161d"
+                                            color: updateChannelField.enabled ? Theme.bgWindow : Theme.bgPanel
                                             radius: 4
                                             border.color: updateChannelField.activeFocus ? Theme.primary : Theme.border
                                         }
@@ -3120,16 +3180,16 @@ FocusScope {
                                         rightPadding: 12
                                         contentItem: Text {
                                             text: saveUpdateChannelBtn.text
-                                            color: saveUpdateChannelBtn.enabled ? Theme.accent : "#55606d"
+                                            color: saveUpdateChannelBtn.enabled ? Theme.accent : Theme.textDisabled
                                             font.pixelSize: 12
                                             font.bold: true
                                             horizontalAlignment: Text.AlignHCenter
                                             verticalAlignment: Text.AlignVCenter
                                         }
                                         background: Rectangle {
-                                            color: !saveUpdateChannelBtn.enabled ? Theme.bgPanel : (saveUpdateChannelBtn.hovered ? "#183a3e" : Theme.bgSelected)
+                                            color: !saveUpdateChannelBtn.enabled ? Theme.bgPanel : (saveUpdateChannelBtn.hovered ? Theme.accentTint : Theme.bgSelected)
                                             radius: 6
-                                            border.color: saveUpdateChannelBtn.enabled ? Theme.accent : "#202a33"
+                                            border.color: saveUpdateChannelBtn.enabled ? Theme.accent : Theme.bgSurface
                                             border.width: 1
                                         }
                                         onClicked: {
@@ -3153,7 +3213,7 @@ FocusScope {
                                         rightPadding: 12
                                         contentItem: Text {
                                             text: resetUpdateChannelBtn.text
-                                            color: resetUpdateChannelBtn.enabled ? Theme.textBright : "#55606d"
+                                            color: resetUpdateChannelBtn.enabled ? Theme.textBright : Theme.textDisabled
                                             font.pixelSize: 12
                                             font.bold: true
                                             horizontalAlignment: Text.AlignHCenter
@@ -3162,7 +3222,7 @@ FocusScope {
                                         background: Rectangle {
                                             color: !resetUpdateChannelBtn.enabled ? Theme.bgPanel : (resetUpdateChannelBtn.hovered ? Theme.border : Theme.bgSurface)
                                             radius: 6
-                                            border.color: resetUpdateChannelBtn.enabled ? Theme.border : "#202a33"
+                                            border.color: resetUpdateChannelBtn.enabled ? Theme.border : Theme.bgSurface
                                             border.width: 1
                                         }
                                         onClicked: {
@@ -3396,7 +3456,7 @@ FocusScope {
 
                                 Label {
                                     text: qsTr("LNG_00241")
-                                    color: "white"
+                                    color: Theme.textPrimary
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
@@ -3411,7 +3471,7 @@ FocusScope {
                                         Layout.preferredHeight: 30
                                         selectByMouse: true
                                         text: generalSettings.playbackOffsetSeconds.toString()
-                                        color: "white"
+                                        color: Theme.textPrimary
                                         font.pixelSize: 12
                                         maximumLength: 7
                                         validator: IntValidator { bottom: 0; top: 9999999 }
@@ -3449,7 +3509,7 @@ FocusScope {
 
                                 Label {
                                     text: qsTr("LNG_00240")
-                                    color: "white"
+                                    color: Theme.textPrimary
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
@@ -3464,7 +3524,7 @@ FocusScope {
                                         Layout.preferredHeight: 30
                                         selectByMouse: true
                                         text: generalSettings.playbackTimelineHours.toString()
-                                        color: "white"
+                                        color: Theme.textPrimary
                                         font.pixelSize: 12
                                         maximumLength: 2
                                         validator: IntValidator { bottom: 1; top: 24 }
@@ -3515,7 +3575,7 @@ FocusScope {
 
                                 Label {
                                     text: qsTr("LNG_00753")
-                                    color: "white"
+                                    color: Theme.textPrimary
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
@@ -3530,7 +3590,7 @@ FocusScope {
                                         Layout.preferredHeight: 30
                                         selectByMouse: true
                                         text: generalSettings.pauseLargeGridsThreshold.toString()
-                                        color: "white"
+                                        color: Theme.textPrimary
                                         font.pixelSize: 12
                                         maximumLength: 2
                                         validator: IntValidator { bottom: 1; top: 64 }
@@ -3616,7 +3676,7 @@ FocusScope {
 
                                     Label {
                                         text: qsTr("LNG_00238")
-                                        color: "white"
+                                        color: Theme.textPrimary
                                     }
 
                                     RowLayout {
@@ -3628,7 +3688,7 @@ FocusScope {
                                             Layout.fillWidth: true
                                             selectByMouse: true
                                             text: generalSettings.snapshotPath
-                                            color: "white"
+                                            color: Theme.textPrimary
                                             font.pixelSize: 12
                                             background: Rectangle {
                                                 color: Theme.bgWindow
@@ -3649,7 +3709,7 @@ FocusScope {
                                             contentItem: Text {
                                                 text: btnBrowseSnapshot.text
                                                 font.bold: true
-                                                color: "white"
+                                                color: Theme.textPrimary
                                                 horizontalAlignment: Text.AlignHCenter
                                                 verticalAlignment: Text.AlignVCenter
                                             }
@@ -3679,7 +3739,7 @@ FocusScope {
 
                                     Label {
                                         text: qsTr("LNG_00236")
-                                        color: "white"
+                                        color: Theme.textPrimary
                                     }
 
                                     RowLayout {
@@ -3691,7 +3751,7 @@ FocusScope {
                                             Layout.fillWidth: true
                                             selectByMouse: true
                                             text: generalSettings.videoPath
-                                            color: "white"
+                                            color: Theme.textPrimary
                                             font.pixelSize: 12
                                             background: Rectangle {
                                                 color: Theme.bgWindow
@@ -3712,7 +3772,7 @@ FocusScope {
                                             contentItem: Text {
                                                 text: btnBrowseVideo.text
                                                 font.bold: true
-                                                color: "white"
+                                                color: Theme.textPrimary
                                                 horizontalAlignment: Text.AlignHCenter
                                                 verticalAlignment: Text.AlignVCenter
                                             }
@@ -3739,7 +3799,7 @@ FocusScope {
                                 Rectangle {
                                     Layout.fillWidth: true
                                     height: 1
-                                    color: "#22303c"
+                                    color: Theme.borderSubtle
                                     Layout.topMargin: 4
                                     Layout.bottomMargin: 4
                                 }
@@ -3750,7 +3810,7 @@ FocusScope {
 
                                     Label {
                                         text: qsTr("LNG_00808")
-                                        color: "white"
+                                        color: Theme.textPrimary
                                     }
 
                                     RowLayout {
@@ -3783,7 +3843,7 @@ FocusScope {
                                                     radius: 6
                                                     implicitHeight: 32
                                                     color: tempModeBtn.down ? Theme.bgPressed : (tempModeBtn.highlighted ? Theme.bgSelected : (tempModeBtn.hovered ? Theme.border : Theme.bgSurface))
-                                                    border.color: tempModeBtn.highlighted ? Theme.accent : (tempModeBtn.hovered ? "#4f6272" : Theme.border)
+                                                    border.color: tempModeBtn.highlighted ? Theme.accent : (tempModeBtn.hovered ? Theme.borderStrong : Theme.border)
                                                     border.width: tempModeBtn.highlighted ? 1.5 : 1
                                                 }
                                                 onClicked: setPersistedSetting(generalSettings, "", "downloadTempMode", modelData.mode)
@@ -3802,7 +3862,7 @@ FocusScope {
                                             selectByMouse: true
                                             text: generalSettings.downloadTempPath
                                             placeholderText: qsTr("LNG_00811")
-                                            color: "white"
+                                            color: Theme.textPrimary
                                             font.pixelSize: 12
                                             background: Rectangle {
                                                 color: Theme.bgWindow
@@ -3825,7 +3885,7 @@ FocusScope {
                                             contentItem: Text {
                                                 text: btnBrowseDownloadTemp.text
                                                 font.bold: true
-                                                color: "white"
+                                                color: Theme.textPrimary
                                                 horizontalAlignment: Text.AlignHCenter
                                                 verticalAlignment: Text.AlignVCenter
                                             }
@@ -3927,14 +3987,14 @@ FocusScope {
 
                                     Label {
                                         text: qsTr("LNG_00230")
-                                        color: "white"
+                                        color: Theme.textPrimary
                                     }
 
                                     TextField {
                                         id: defaultAVFormatOptionsField
                                         selectByMouse: true
                                         Layout.fillWidth: true
-                                        color: "white"
+                                        color: Theme.textPrimary
                                         font.pixelSize: 12
                                         background: Rectangle {
                                             color: Theme.bgWindow
@@ -4122,23 +4182,24 @@ FocusScope {
                                 popup: Popup {
                                     y: optionsLanguageCombo.height + 2
                                     width: optionsLanguageCombo.width
-                                    implicitHeight: Math.min(320, optionsLanguageCombo.popup.visible ? contentItem.implicitHeight : 0)
                                     padding: 4
+                                    implicitHeight: Math.min(340, optionsLanguageCombo.popup.visible ? (contentItem.implicitHeight + topPadding + bottomPadding + 2) : 0)
 
                                     contentItem: ListView {
                                         clip: true
                                         implicitHeight: contentHeight
+                                        spacing: 2
                                         model: optionsLanguageCombo.popup.visible ? optionsLanguageCombo.delegateModel : null
                                         currentIndex: optionsLanguageCombo.highlightedIndex
 
-                                        ScrollIndicator.vertical: ScrollIndicator { }
+                                        ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
                                     }
 
                                     background: Rectangle {
                                         color: Theme.bgSurfaceAlt
                                         border.color: Theme.primary
                                         border.width: 1
-                                        radius: 6
+                                        radius: Theme.radiusMd
                                     }
                                 }
                                 
@@ -4169,284 +4230,6 @@ FocusScope {
                                             }
                                         }
                                     }
-                                }
-                            }
-                        }
-                    }
-
-                    GroupBox {
-                        title: qsTr("LNG_01101")
-                        Layout.fillWidth: true
-
-                        background: Rectangle {
-                            color: Theme.bgPanel
-                            border.color: Theme.borderCard
-                            border.width: 1
-                            radius: Theme.cardRadius
-                        }
-                        label: Text {
-                            text: parent.title
-                            color: Theme.accent
-                            font.bold: true
-                            font.pixelSize: Theme.fontSizeBase
-                        }
-
-                        ColumnLayout {
-                            anchors.fill: parent
-                            spacing: Theme.spacingMd
-
-                            ColumnLayout {
-                                Layout.fillWidth: true
-                                spacing: Theme.spacingXs
-
-                                Label {
-                                    text: qsTr("LNG_01102")
-                                    color: Theme.textPrimary
-                                    wrapMode: Text.WordWrap
-                                    Layout.fillWidth: true
-                                }
-
-                                ComboBox {
-                                    id: optionsThemeCombo
-                                    Layout.fillWidth: true
-                                    model: Theme.availableThemes
-                                    textRole: "name"
-
-                                    background: Rectangle {
-                                        implicitHeight: Theme.controlHeight
-                                        color: Theme.bgSurfaceAlt
-                                        border.color: optionsThemeCombo.activeFocus ? Theme.borderFocus : Theme.borderStrong
-                                        border.width: 1
-                                        radius: Theme.radiusMd
-                                    }
-
-                                    contentItem: Text {
-                                        text: optionsThemeCombo.displayText
-                                        color: Theme.textBright
-                                        font.pixelSize: 11
-                                        font.bold: true
-                                        verticalAlignment: Text.AlignVCenter
-                                        leftPadding: 10
-                                        rightPadding: 28
-                                    }
-
-                                    indicator: Image {
-                                        x: optionsThemeCombo.width - width - 10
-                                        y: optionsThemeCombo.topPadding + (optionsThemeCombo.availableHeight - height) / 2
-                                        width: 12
-                                        height: 14
-                                        sourceSize.width: 12
-                                        sourceSize.height: 14
-                                        source: {
-                                            var c = Theme.svg((optionsThemeCombo.hovered || optionsThemeCombo.popup.visible) ? Theme.accent : Theme.textSecondary);
-                                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='7 9 12 4 17 9'/><polyline points='7 15 12 20 17 15'/></svg>";
-                                        }
-                                    }
-
-                                    delegate: ItemDelegate {
-                                        width: optionsThemeCombo.width
-                                        height: Theme.controlHeight
-                                        contentItem: Text {
-                                            text: modelData.name
-                                            color: hovered ? Theme.accent : Theme.textBright
-                                            font.pixelSize: 11
-                                            font.bold: true
-                                            verticalAlignment: Text.AlignVCenter
-                                            leftPadding: 10
-                                        }
-                                        background: Rectangle {
-                                            color: hovered ? Theme.border : "transparent"
-                                            border.color: hovered ? Theme.accent : "transparent"
-                                            border.width: 1
-                                            radius: Theme.radiusSm
-                                        }
-                                    }
-
-                                    popup: Popup {
-                                        y: optionsThemeCombo.height + 2
-                                        width: optionsThemeCombo.width
-                                        implicitHeight: Math.min(260, optionsThemeCombo.popup.visible ? contentItem.implicitHeight : 0)
-                                        padding: 4
-                                        contentItem: ListView {
-                                            clip: true
-                                            implicitHeight: contentHeight
-                                            model: optionsThemeCombo.popup.visible ? optionsThemeCombo.delegateModel : null
-                                            currentIndex: optionsThemeCombo.highlightedIndex
-                                            ScrollIndicator.vertical: ScrollIndicator { }
-                                        }
-                                        background: Rectangle {
-                                            color: Theme.bgSurfaceAlt
-                                            border.color: Theme.borderFocus
-                                            border.width: 1
-                                            radius: Theme.radiusMd
-                                        }
-                                    }
-
-                                    function syncThemeSelection() {
-                                        for (var i = 0; i < model.length; ++i) {
-                                            if (model[i].id === Theme.currentThemeId) {
-                                                currentIndex = i;
-                                                return;
-                                            }
-                                        }
-                                        currentIndex = 0;
-                                    }
-
-                                    Component.onCompleted: syncThemeSelection()
-                                    onActivated: {
-                                        var selectedThemeId = model[currentIndex].id;
-                                        optionsThemeCombo.popup.close();
-                                        Qt.callLater(function() { Theme.setTheme(selectedThemeId); });
-                                    }
-
-                                    Connections {
-                                        target: Theme
-                                        function onCurrentThemeIdChanged() {
-                                            optionsThemeCombo.syncThemeSelection();
-                                        }
-                                    }
-                                }
-
-                                Text {
-                                    text: qsTr("LNG_01103")
-                                    color: Theme.textMuted
-                                    font.pixelSize: Theme.fontSizeSm
-                                    wrapMode: Text.WordWrap
-                                    Layout.fillWidth: true
-                                }
-                            }
-
-                            ColumnLayout {
-                                Layout.fillWidth: true
-                                spacing: Theme.spacingXs
-
-                                Label {
-                                    text: qsTr("LNG_01104")
-                                    color: Theme.textPrimary
-                                    wrapMode: Text.WordWrap
-                                    Layout.fillWidth: true
-                                }
-
-                                ComboBox {
-                                    id: topBarOverlapModeCombo
-                                    Layout.fillWidth: true
-                                    model: [
-                                        { value: "theme", key: "LNG_01105" },
-                                        { value: "overlay", key: "LNG_01106" },
-                                        { value: "push", key: "LNG_01107" }
-                                    ]
-                                    textRole: "value"
-
-                                    function labelForItem(item) {
-                                        if (!item) return "";
-                                        if (item.value === "overlay") return qsTr("LNG_01106");
-                                        if (item.value === "push") return qsTr("LNG_01107");
-                                        return qsTr("LNG_01105");
-                                    }
-
-                                    background: Rectangle {
-                                        implicitHeight: Theme.controlHeight
-                                        color: Theme.bgSurfaceAlt
-                                        border.color: topBarOverlapModeCombo.activeFocus ? Theme.borderFocus : Theme.borderStrong
-                                        border.width: 1
-                                        radius: Theme.radiusMd
-                                    }
-
-                                    contentItem: Text {
-                                        text: topBarOverlapModeCombo.labelForItem(topBarOverlapModeCombo.model[topBarOverlapModeCombo.currentIndex])
-                                        color: Theme.textBright
-                                        font.pixelSize: 11
-                                        font.bold: true
-                                        verticalAlignment: Text.AlignVCenter
-                                        leftPadding: 10
-                                        rightPadding: 28
-                                        elide: Text.ElideRight
-                                    }
-
-                                    indicator: Image {
-                                        x: topBarOverlapModeCombo.width - width - 10
-                                        y: topBarOverlapModeCombo.topPadding + (topBarOverlapModeCombo.availableHeight - height) / 2
-                                        width: 12
-                                        height: 14
-                                        sourceSize.width: 12
-                                        sourceSize.height: 14
-                                        source: {
-                                            var c = Theme.svg((topBarOverlapModeCombo.hovered || topBarOverlapModeCombo.popup.visible) ? Theme.accent : Theme.textSecondary);
-                                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='7 9 12 4 17 9'/><polyline points='7 15 12 20 17 15'/></svg>";
-                                        }
-                                    }
-
-                                    delegate: ItemDelegate {
-                                        width: topBarOverlapModeCombo.width
-                                        height: Theme.controlHeight
-                                        contentItem: Text {
-                                            text: topBarOverlapModeCombo.labelForItem(modelData)
-                                            color: hovered ? Theme.accent : Theme.textBright
-                                            font.pixelSize: 11
-                                            font.bold: true
-                                            verticalAlignment: Text.AlignVCenter
-                                            leftPadding: 10
-                                        }
-                                        background: Rectangle {
-                                            color: hovered ? Theme.border : "transparent"
-                                            border.color: hovered ? Theme.accent : "transparent"
-                                            border.width: 1
-                                            radius: Theme.radiusSm
-                                        }
-                                    }
-
-                                    popup: Popup {
-                                        y: topBarOverlapModeCombo.height + 2
-                                        width: topBarOverlapModeCombo.width
-                                        implicitHeight: Math.min(200, topBarOverlapModeCombo.popup.visible ? contentItem.implicitHeight : 0)
-                                        padding: 4
-                                        contentItem: ListView {
-                                            clip: true
-                                            implicitHeight: contentHeight
-                                            model: topBarOverlapModeCombo.popup.visible ? topBarOverlapModeCombo.delegateModel : null
-                                            currentIndex: topBarOverlapModeCombo.highlightedIndex
-                                            ScrollIndicator.vertical: ScrollIndicator { }
-                                        }
-                                        background: Rectangle {
-                                            color: Theme.bgSurfaceAlt
-                                            border.color: Theme.borderFocus
-                                            border.width: 1
-                                            radius: Theme.radiusMd
-                                        }
-                                    }
-
-                                    function syncOverlapSelection() {
-                                        var mode = viewSettings.topBarOverlapMode || "theme";
-                                        for (var i = 0; i < model.length; ++i) {
-                                            if (model[i].value === mode) {
-                                                currentIndex = i;
-                                                return;
-                                            }
-                                        }
-                                        currentIndex = 0;
-                                    }
-
-                                    Component.onCompleted: syncOverlapSelection()
-                                    onActivated: {
-                                        var selectedMode = model[currentIndex].value;
-                                        topBarOverlapModeCombo.popup.close();
-                                        setPersistedSetting(viewSettings, "View", "topBarOverlapMode", selectedMode);
-                                    }
-
-                                    Connections {
-                                        target: viewSettings
-                                        function onTopBarOverlapModeChanged() {
-                                            topBarOverlapModeCombo.syncOverlapSelection();
-                                        }
-                                    }
-                                }
-
-                                Text {
-                                    text: qsTr("LNG_01108")
-                                    color: Theme.textMuted
-                                    font.pixelSize: Theme.fontSizeSm
-                                    wrapMode: Text.WordWrap
-                                    Layout.fillWidth: true
                                 }
                             }
                         }
@@ -4636,7 +4419,7 @@ FocusScope {
                                                 radius: 6
                                                 implicitHeight: 34
                                                 color: fillModeBtn.down ? Theme.bgPressed : (fillModeBtn.highlighted ? Theme.bgSelected : (fillModeBtn.hovered ? Theme.border : Theme.bgSurface))
-                                                border.color: fillModeBtn.highlighted ? Theme.accent : (fillModeBtn.hovered ? "#4f6272" : Theme.border)
+                                                border.color: fillModeBtn.highlighted ? Theme.accent : (fillModeBtn.hovered ? Theme.borderStrong : Theme.border)
                                                 border.width: fillModeBtn.highlighted ? 1.5 : 1
                                             }
                                             onClicked: setPersistedSetting(generalSettings, "", "videoFillMode", modelData.mode)
@@ -4685,7 +4468,7 @@ FocusScope {
                                                 }
                                                 Text {
                                                     text: resetViewportFillBtn.text
-                                                    color: resetViewportFillBtn.hovered && resetViewportFillBtn.enabled ? Theme.textPrimary : "#ffb74d"
+                                                    color: resetViewportFillBtn.hovered && resetViewportFillBtn.enabled ? Theme.textPrimary : Theme.primaryHighlight
                                                     font.pixelSize: 11
                                                     font.bold: true
                                                     horizontalAlignment: Text.AlignHCenter
@@ -4695,8 +4478,8 @@ FocusScope {
                                             background: Rectangle {
                                                 radius: 6
                                                 implicitHeight: 30
-                                                color: resetViewportFillBtn.pressed ? "#3d2614" : (resetViewportFillBtn.hovered && resetViewportFillBtn.enabled ? "#4d2f18" : "#261b12")
-                                                border.color: resetViewportFillBtn.hovered && resetViewportFillBtn.enabled ? "#ff9e2c" : "#6b471e"
+                                                color: resetViewportFillBtn.pressed ? Theme.primaryTint : (resetViewportFillBtn.hovered && resetViewportFillBtn.enabled ? Theme.primaryTint : Theme.primaryTint)
+                                                border.color: resetViewportFillBtn.hovered && resetViewportFillBtn.enabled ? Theme.primaryHighlight : Theme.warnBorder
                                                 border.width: 1
                                             }
                                             onClicked: {
@@ -4727,7 +4510,7 @@ FocusScope {
                             Rectangle {
                                 Layout.fillWidth: true
                                 height: 1
-                                color: "#22303c"
+                                color: Theme.borderSubtle
                             }
 
                             CheckBox {
@@ -4787,7 +4570,7 @@ FocusScope {
 
                                 Label {
                                     text: qsTr("LNG_00654")
-                                    color: "white"
+                                    color: Theme.textPrimary
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
@@ -4829,9 +4612,9 @@ FocusScope {
                                         contentItem: TextInput {
                                             text: viewportBadgeFontSizeSpin.textFromValue(viewportBadgeFontSizeSpin.value, viewportBadgeFontSizeSpin.locale)
                                             font.pixelSize: 12
-                                            color: "white"
+                                            color: Theme.textPrimary
                                             selectionColor: Theme.primary
-                                            selectedTextColor: "white"
+                                            selectedTextColor: Theme.textPrimary
                                             horizontalAlignment: Qt.AlignHCenter
                                             verticalAlignment: Qt.AlignVCenter
                                             readOnly: !viewportBadgeFontSizeSpin.editable
@@ -4918,7 +4701,7 @@ FocusScope {
 
                                     Label {
                                         text: qsTr("LNG_00955")
-                                        color: "white"
+                                        color: Theme.textPrimary
                                         wrapMode: Text.WordWrap
                                         Layout.fillWidth: true
                                     }
@@ -5043,7 +4826,7 @@ FocusScope {
 
                                 Label {
                                     text: qsTr("LNG_00587")
-                                    color: "white"
+                                    color: Theme.textPrimary
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
@@ -5058,7 +4841,7 @@ FocusScope {
                                         Layout.preferredHeight: 30
                                         selectByMouse: true
                                         text: viewSettings.topBarTriggerHeight.toString()
-                                        color: "white"
+                                        color: Theme.textPrimary
                                         font.pixelSize: 12
                                         maximumLength: 3
                                         validator: IntValidator { bottom: 1; top: 200 }
@@ -5119,7 +4902,7 @@ FocusScope {
 
                                 Label {
                                     text: qsTr("LNG_00590")
-                                    color: "white"
+                                    color: Theme.textPrimary
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
@@ -5134,7 +4917,7 @@ FocusScope {
                                         Layout.preferredHeight: 30
                                         selectByMouse: true
                                         text: viewSettings.topBarPersistenceMs.toString()
-                                        color: "white"
+                                        color: Theme.textPrimary
                                         font.pixelSize: 12
                                         maximumLength: 5
                                         validator: IntValidator { bottom: 0; top: 10000 }
@@ -5199,7 +4982,7 @@ FocusScope {
 
                                     Label {
                                         text: qsTr("LNG_00621")
-                                        color: "white"
+                                        color: Theme.textPrimary
                                         wrapMode: Text.WordWrap
                                         Layout.fillWidth: true
                                     }
@@ -5383,7 +5166,7 @@ FocusScope {
                         Layout.fillWidth: true
                         implicitHeight: statusBannerRow.implicitHeight + 20
                         radius: 8
-                        color: pageImportExportScrollView.statusSuccess ? "#0d2924" : "#2d1215"
+                        color: pageImportExportScrollView.statusSuccess ? Theme.okTint : Theme.dangerTint
                         border.color: pageImportExportScrollView.statusSuccess ? Theme.accent : Theme.dangerHover
                         border.width: 1
 
@@ -5434,7 +5217,7 @@ FocusScope {
 
                             Text {
                                 text: qsTr("LNG_00554")
-                                color: "#cccccc"
+                                color: Theme.textSecondary
                                 font.pixelSize: 12
                                 wrapMode: Text.WordWrap
                                 Layout.fillWidth: true
@@ -5486,7 +5269,7 @@ FocusScope {
 
                             Text {
                                 text: qsTr("LNG_00557")
-                                color: "#cccccc"
+                                color: Theme.textSecondary
                                 font.pixelSize: 12
                                 wrapMode: Text.WordWrap
                                 Layout.fillWidth: true
@@ -5827,7 +5610,7 @@ FocusScope {
                                             enabled: generalSettings.maxGpuSlots > 1
                                             contentItem: Text {
                                                 text: "\u2212"
-                                                color: maxGpuSlotsMinus.enabled ? (maxGpuSlotsMinus.hovered ? Theme.accent : Theme.textSecondary) : "#475569"
+                                                color: maxGpuSlotsMinus.enabled ? (maxGpuSlotsMinus.hovered ? Theme.accent : Theme.textSecondary) : Theme.textSubtle
                                                 font.pixelSize: 13
                                                 font.bold: true
                                                 horizontalAlignment: Text.AlignHCenter
@@ -5854,7 +5637,7 @@ FocusScope {
                                             horizontalAlignment: TextInput.AlignHCenter
                                             selectByMouse: true
                                             text: String(generalSettings.maxGpuSlots)
-                                            color: "white"
+                                            color: Theme.textPrimary
                                             font.pixelSize: 12
                                             maximumLength: 2
                                             validator: IntValidator { bottom: 1; top: 64 }
@@ -5888,7 +5671,7 @@ FocusScope {
                                             enabled: generalSettings.maxGpuSlots < 64
                                             contentItem: Text {
                                                 text: "+"
-                                                color: maxGpuSlotsPlus.enabled ? (maxGpuSlotsPlus.hovered ? Theme.accent : Theme.textSecondary) : "#475569"
+                                                color: maxGpuSlotsPlus.enabled ? (maxGpuSlotsPlus.hovered ? Theme.accent : Theme.textSecondary) : Theme.textSubtle
                                                 font.pixelSize: 13
                                                 font.bold: true
                                                 horizontalAlignment: Text.AlignHCenter
@@ -5922,7 +5705,7 @@ FocusScope {
                             Rectangle {
                                 Layout.fillWidth: true
                                 height: 1
-                                color: "#22303c"
+                                color: Theme.borderSubtle
                             }
 
                             RowLayout {
@@ -5947,7 +5730,7 @@ FocusScope {
                                         enabled: generalSettings.maxGpuStreams > 1
                                         contentItem: Text {
                                             text: "\u2212"
-                                            color: maxGpuStreamsMinus.enabled ? (maxGpuStreamsMinus.hovered ? Theme.accent : Theme.textSecondary) : "#475569"
+                                            color: maxGpuStreamsMinus.enabled ? (maxGpuStreamsMinus.hovered ? Theme.accent : Theme.textSecondary) : Theme.textSubtle
                                             font.pixelSize: 13
                                             font.bold: true
                                             horizontalAlignment: Text.AlignHCenter
@@ -5973,7 +5756,7 @@ FocusScope {
                                         horizontalAlignment: TextInput.AlignHCenter
                                         selectByMouse: true
                                         text: String(generalSettings.maxGpuStreams)
-                                        color: "white"
+                                        color: Theme.textPrimary
                                         font.pixelSize: 12
                                         maximumLength: 2
                                         validator: IntValidator { bottom: 1; top: 64 }
@@ -6006,7 +5789,7 @@ FocusScope {
                                         enabled: generalSettings.maxGpuStreams < 64
                                         contentItem: Text {
                                             text: "+"
-                                            color: maxGpuStreamsPlus.enabled ? (maxGpuStreamsPlus.hovered ? Theme.accent : Theme.textSecondary) : "#475569"
+                                            color: maxGpuStreamsPlus.enabled ? (maxGpuStreamsPlus.hovered ? Theme.accent : Theme.textSecondary) : Theme.textSubtle
                                             font.pixelSize: 13
                                             font.bold: true
                                             horizontalAlignment: Text.AlignHCenter
@@ -6052,7 +5835,7 @@ FocusScope {
                             Rectangle {
                                 Layout.fillWidth: true
                                 height: 1
-                                color: "#22303c"
+                                color: Theme.borderSubtle
                             }
 
                             Text {
@@ -6091,8 +5874,8 @@ FocusScope {
 
                             Rectangle {
                                 Layout.fillWidth: true
-                                color: "#261b12"
-                                border.color: "#6b471e"
+                                color: Theme.primaryTint
+                                border.color: Theme.warnBorder
                                 border.width: 1
                                 radius: 6
                                 implicitHeight: gpuWarnText.implicitHeight + 12
@@ -6102,7 +5885,7 @@ FocusScope {
                                     anchors.fill: parent
                                     anchors.margins: 6
                                     text: qsTr("LNG_00853")
-                                    color: "#f5b971"
+                                    color: Theme.warn
                                     font.pixelSize: 11
                                     wrapMode: Text.WordWrap
                                 }
@@ -6160,7 +5943,7 @@ FocusScope {
                                             radius: 6
                                             color: perfBtn.down ? Theme.bgPressed
                                                 : (perfBtn.highlighted
-                                                    ? (modelData === "eco" ? Theme.okTint : (modelData === "ultra_eco" ? "#261b12" : Theme.bgSelected))
+                                                    ? (modelData === "eco" ? Theme.okTint : (modelData === "ultra_eco" ? Theme.primaryTint : Theme.bgSelected))
                                                     : (perfBtn.hovered ? Theme.border : Theme.bgSurface))
                                             border.color: perfBtn.highlighted
                                                 ? (modelData === "eco" ? Theme.ok : (modelData === "ultra_eco" ? Theme.primary : Theme.accent))
@@ -6227,7 +6010,7 @@ FocusScope {
                             Rectangle {
                                 Layout.fillWidth: true
                                 height: 1
-                                color: "#22303c"
+                                color: Theme.borderSubtle
                             }
 
                             CheckBox {
@@ -6399,7 +6182,7 @@ FocusScope {
                         case "login_locked":
                         case "ip_blocked": return Theme.dangerTint;
                         case "server_start":
-                        case "server_stop": return "#2b1d12";
+                        case "server_stop": return Theme.warnTint;
                         default: return "#10262a";
                         }
                     }
@@ -6629,7 +6412,7 @@ FocusScope {
                                         implicitHeight: 34
                                         contentItem: Text {
                                             text: protoBtn.text
-                                            color: !protoBtn.enabled && !protoBtn.highlighted ? "#55606d"
+                                            color: !protoBtn.enabled && !protoBtn.highlighted ? Theme.textDisabled
                                                    : (protoBtn.highlighted ? (modelData ? Theme.ok : Theme.warn) : Theme.textSecondary)
                                             font.bold: protoBtn.highlighted
                                             font.pixelSize: 12
@@ -6639,7 +6422,7 @@ FocusScope {
                                         }
                                         background: Rectangle {
                                             radius: 6
-                                            color: protoBtn.highlighted ? (modelData ? Theme.okTint : "#261b12")
+                                            color: protoBtn.highlighted ? (modelData ? Theme.okTint : Theme.primaryTint)
                                                    : (protoBtn.hovered && protoBtn.enabled ? Theme.border : Theme.bgSurface)
                                             border.color: protoBtn.highlighted ? (modelData ? Theme.ok : Theme.warn) : Theme.border
                                             border.width: protoBtn.highlighted ? 1.5 : 1
@@ -6689,7 +6472,7 @@ FocusScope {
                                         rightPadding: 14
                                         contentItem: Text {
                                             text: regenCertBtn.text
-                                            color: regenCertBtn.enabled ? Theme.textBright : "#55606d"
+                                            color: regenCertBtn.enabled ? Theme.textBright : Theme.textDisabled
                                             font.pixelSize: 12
                                             font.bold: true
                                             horizontalAlignment: Text.AlignHCenter
@@ -6735,11 +6518,11 @@ FocusScope {
                                         Layout.fillWidth: true
                                         readOnly: RemoteControl.running
                                         selectByMouse: true
-                                        color: RemoteControl.running ? Theme.textSecondary : "white"
+                                        color: RemoteControl.running ? Theme.textSecondary : Theme.textPrimary
                                         font.pixelSize: 12
                                         onTextEdited: remotePageCol.persistDraft()
                                         background: Rectangle {
-                                            color: RemoteControl.running ? "#0b1015" : Theme.bgWindow
+                                            color: RemoteControl.running ? Theme.bgSidebar : Theme.bgWindow
                                             radius: 4
                                             border.color: rcCertPathField.activeFocus ? Theme.primary : Theme.border
                                         }
@@ -6751,11 +6534,11 @@ FocusScope {
                                         Layout.fillWidth: true
                                         readOnly: RemoteControl.running
                                         selectByMouse: true
-                                        color: RemoteControl.running ? Theme.textSecondary : "white"
+                                        color: RemoteControl.running ? Theme.textSecondary : Theme.textPrimary
                                         font.pixelSize: 12
                                         onTextEdited: remotePageCol.persistDraft()
                                         background: Rectangle {
-                                            color: RemoteControl.running ? "#0b1015" : Theme.bgWindow
+                                            color: RemoteControl.running ? Theme.bgSidebar : Theme.bgWindow
                                             radius: 4
                                             border.color: rcKeyPathField.activeFocus ? Theme.primary : Theme.border
                                         }
@@ -6816,7 +6599,7 @@ FocusScope {
                                     Layout.fillWidth: true
                                     maximumLength: 80
                                     selectByMouse: true
-                                    color: "white"
+                                    color: Theme.textPrimary
                                     placeholderText: RemoteControl.defaultStationName
                                     onTextEdited: {
                                         if (!remotePageCol.isSyncingForm) {
@@ -6846,11 +6629,11 @@ FocusScope {
                                     readOnly: RemoteControl.running
                                     maximumLength: 64
                                     selectByMouse: true
-                                    color: RemoteControl.running ? Theme.textSecondary : "white"
+                                    color: RemoteControl.running ? Theme.textSecondary : Theme.textPrimary
                                     validator: RegExpValidator { regExp: /[A-Za-z0-9._-]+/ }
                                     onTextEdited: remotePageCol.persistDraft()
                                     background: Rectangle {
-                                        color: RemoteControl.running ? "#0b1015" : Theme.bgWindow
+                                        color: RemoteControl.running ? Theme.bgSidebar : Theme.bgWindow
                                         radius: 4
                                         border.color: rcUserField.activeFocus ? Theme.primary : Theme.border
                                     }
@@ -6868,13 +6651,13 @@ FocusScope {
                                         echoMode: remotePageCol.showPassword ? TextInput.Normal : TextInput.Password
                                         maximumLength: 128
                                         selectByMouse: true
-                                        color: RemoteControl.running ? Theme.textSecondary : "white"
+                                        color: RemoteControl.running ? Theme.textSecondary : Theme.textPrimary
                                         placeholderText: remotePageCol.hasStoredPassword
                                             ? qsTr("LNG_00870")
                                             : qsTr("LNG_00871").arg(remotePageCol.minimumPasswordLength)
                                         onTextEdited: remotePageCol.persistDraft()
                                         background: Rectangle {
-                                            color: RemoteControl.running ? "#0b1015" : Theme.bgWindow
+                                            color: RemoteControl.running ? Theme.bgSidebar : Theme.bgWindow
                                             radius: 4
                                             border.color: rcPassField.activeFocus ? Theme.primary : Theme.border
                                         }
@@ -6921,11 +6704,11 @@ FocusScope {
                                     text: "8787"
                                     placeholderText: "8787"
                                     selectByMouse: true
-                                    color: RemoteControl.running ? Theme.textSecondary : "white"
+                                    color: RemoteControl.running ? Theme.textSecondary : Theme.textPrimary
                                     validator: IntValidator { bottom: 1024; top: 65535 }
                                     onTextEdited: remotePageCol.persistDraft()
                                     background: Rectangle {
-                                        color: RemoteControl.running ? "#0b1015" : Theme.bgWindow
+                                        color: RemoteControl.running ? Theme.bgSidebar : Theme.bgWindow
                                         radius: 4
                                         border.color: rcPortField.activeFocus ? Theme.primary : Theme.border
                                     }
@@ -6993,7 +6776,7 @@ FocusScope {
 
                                         Text {
                                             text: qsTr("LNG_00876").arg("").trim()
-                                            color: "#86efac"
+                                            color: Theme.okHover
                                             font.pixelSize: 10
                                             opacity: 0.85
                                             visible: text !== ""
@@ -7003,7 +6786,7 @@ FocusScope {
                                             model: RemoteControl.addresses
                                             delegate: Text {
                                                 text: modelData
-                                                color: linkMa.containsMouse ? Theme.textPrimary : "#86efac"
+                                                color: linkMa.containsMouse ? Theme.textPrimary : Theme.okHover
                                                 font.pixelSize: 12
                                                 font.bold: true
                                                 font.underline: true
@@ -7037,7 +6820,7 @@ FocusScope {
                                         }
                                         background: Rectangle {
                                             radius: 5
-                                            color: copyUrlBtn.hovered ? "#173d25" : "#0f1f16"
+                                            color: copyUrlBtn.hovered ? Theme.okTint : Theme.okTint
                                             border.color: Theme.ok
                                             border.width: 1
                                         }
@@ -7125,7 +6908,7 @@ FocusScope {
 
                                     TextArea {
                                         id: rcAllowIpsArea
-                                        color: "white"
+                                        color: Theme.textPrimary
                                         font.family: "monospace"
                                         font.pixelSize: 11
                                         selectByMouse: true
@@ -7158,7 +6941,7 @@ FocusScope {
                                 visible: remotePageCol.allowValidation.hasPublicOrWildcard
                                 Layout.fillWidth: true
                                 radius: 6
-                                color: "#2b1d12"
+                                color: Theme.warnTint
                                 border.color: Theme.warn
                                 border.width: 1
                                 implicitHeight: pubWarnTxt.implicitHeight + 12
@@ -7168,7 +6951,7 @@ FocusScope {
                                     anchors.fill: parent
                                     anchors.margins: 6
                                     text: qsTr("LNG_00975")
-                                    color: "#fcd34d"
+                                    color: Theme.warn
                                     font.pixelSize: 10
                                     wrapMode: Text.WordWrap
                                 }
@@ -7190,7 +6973,7 @@ FocusScope {
 
                                     TextArea {
                                         id: rcBlockIpsArea
-                                        color: "white"
+                                        color: Theme.textPrimary
                                         font.family: "monospace"
                                         font.pixelSize: 11
                                         selectByMouse: true
@@ -7246,7 +7029,7 @@ FocusScope {
                                 }
                             }
 
-                            Rectangle { Layout.fillWidth: true; height: 1; color: "#22303c" }
+                            Rectangle { Layout.fillWidth: true; height: 1; color: Theme.borderSubtle }
 
                             // Live IP rule tester
                             RowLayout {
@@ -7259,7 +7042,7 @@ FocusScope {
                                     Layout.preferredWidth: 170
                                     placeholderText: "10.192.1.5"
                                     selectByMouse: true
-                                    color: "white"
+                                    color: Theme.textPrimary
                                     font.family: "monospace"
                                     font.pixelSize: 11
                                     onTextChanged: remotePageCol.refreshIpTest()
@@ -7282,7 +7065,7 @@ FocusScope {
                                         anchors.centerIn: parent
                                         font.pixelSize: 10
                                         font.bold: true
-                                        color: !remotePageCol.testIpResult.valid ? "#ff8080" : (remotePageCol.testIpResult.allowed ? Theme.okHover : "#ff8080")
+                                        color: !remotePageCol.testIpResult.valid ? Theme.dangerHover : (remotePageCol.testIpResult.allowed ? Theme.okHover : Theme.dangerHover)
                                         text: !remotePageCol.testIpResult.valid
                                             ? "Invalid IP"
                                             : (remotePageCol.testIpResult.allowed
@@ -7335,8 +7118,8 @@ FocusScope {
                                         Layout.fillWidth: true
                                         implicitHeight: 28
                                         radius: 5
-                                        color: "#1b1416"
-                                        border.color: "#4a252a"
+                                        color: Theme.dangerTint
+                                        border.color: Theme.dangerBorder
 
                                         RowLayout {
                                             anchors.fill: parent
@@ -7345,7 +7128,7 @@ FocusScope {
                                             spacing: 8
                                             Text {
                                                 text: modelData.ip
-                                                color: "#ff8080"
+                                                color: Theme.dangerHover
                                                 font.family: "monospace"
                                                 font.pixelSize: 11
                                                 font.bold: true
@@ -7467,7 +7250,7 @@ FocusScope {
                                     Layout.minimumWidth: 120
                                     placeholderText: qsTr("LNG_00996")
                                     selectByMouse: true
-                                    color: "white"
+                                    color: Theme.textPrimary
                                     font.pixelSize: 11
                                     onTextChanged: remotePageCol.refreshAuditLogs()
                                     background: Rectangle {
@@ -7529,7 +7312,7 @@ FocusScope {
                                         width: auditLogListView.width - 10
                                         implicitHeight: auditRowLayout.implicitHeight + 8
                                         radius: 4
-                                        color: index % 2 === 0 ? "#121920" : Theme.bgWindow
+                                        color: index % 2 === 0 ? Theme.bgSurfaceAlt : Theme.bgWindow
 
                                         RowLayout {
                                             id: auditRowLayout
@@ -7599,7 +7382,7 @@ FocusScope {
                                     anchors.centerIn: parent
                                     visible: remotePageCol.auditLogRows.length === 0
                                     text: qsTr("LNG_00998")
-                                    color: "#64748b"
+                                    color: Theme.textSubtle
                                     font.pixelSize: 12
                                 }
                             }
@@ -7717,7 +7500,7 @@ FocusScope {
                                 visible: rootOptionsPanel.hasNewVersion
                                 Layout.alignment: Qt.AlignLeft
                                 radius: 12
-                                color: aboutUpdateMouse.containsMouse ? "#219150" : "#1a3b2a"
+                                color: aboutUpdateMouse.containsMouse ? Theme.okDark : Theme.okTint
                                 border.color: Theme.ok
                                 border.width: 1
                                 implicitWidth: aboutUpdateText.implicitWidth + 20
@@ -7727,7 +7510,7 @@ FocusScope {
                                     id: aboutUpdateText
                                     anchors.centerIn: parent
                                     text: qsTr("LNG_00309").arg(rootOptionsPanel.newVersionString)
-                                    color: aboutUpdateMouse.containsMouse ? Theme.textPrimary : "#55efc4"
+                                    color: aboutUpdateMouse.containsMouse ? Theme.textPrimary : Theme.okHover
                                     font.pixelSize: 11
                                     font.bold: true
                                 }
@@ -7866,7 +7649,7 @@ FocusScope {
                                     hoverEnabled: true
 
                                     background: Rectangle {
-                                        color: aboutGithubBtn.pressed ? Theme.bgWindow : (aboutGithubBtn.hovered ? "#24303c" : Theme.bgSurface)
+                                        color: aboutGithubBtn.pressed ? Theme.bgWindow : (aboutGithubBtn.hovered ? Theme.bgHoverSubtle : Theme.bgSurface)
                                         radius: 6
                                         border.color: aboutGithubBtn.hovered ? Theme.accent : Theme.border
                                         border.width: 1
@@ -8060,7 +7843,7 @@ FocusScope {
                                                 hoverEnabled: true
 
                                                 background: Rectangle {
-                                                    color: pageAboutLayout.copiedKvisionCtl ? "#1a3b2a" : (copyKvisionCtlBtn.hovered ? Theme.border : Theme.bgSurface)
+                                                    color: pageAboutLayout.copiedKvisionCtl ? Theme.okTint : (copyKvisionCtlBtn.hovered ? Theme.border : Theme.bgSurface)
                                                     border.color: pageAboutLayout.copiedKvisionCtl ? Theme.ok : (copyKvisionCtlBtn.hovered ? Theme.accent : Theme.border)
                                                     border.width: 1
                                                     radius: 4
@@ -8068,7 +7851,7 @@ FocusScope {
 
                                                 contentItem: Text {
                                                     text: pageAboutLayout.copiedKvisionCtl ? qsTr("LNG_01096") : qsTr("LNG_01095")
-                                                    color: pageAboutLayout.copiedKvisionCtl ? "#55efc4" : Theme.textSecondary
+                                                    color: pageAboutLayout.copiedKvisionCtl ? Theme.okHover : Theme.textSecondary
                                                     font.pixelSize: 10
                                                     font.bold: true
                                                     horizontalAlignment: Text.AlignHCenter
@@ -8203,6 +7986,534 @@ FocusScope {
                                 }
                             }
                         }
+                    }
+                }
+            }
+
+            // PAGE 12: Color Themes & Top Bar Behavior
+            ScrollView {
+                id: pageColorThemesScrollView
+                clip: true
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+
+                ScrollBar.vertical: StyledScrollBar {
+                    id: pageColorThemesScrollBar
+                    scrollView: pageColorThemesScrollView
+                }
+
+                ColumnLayout {
+                    id: pageColorThemesLayout
+                    x: 24
+                    width: pageColorThemesScrollView.width - 48
+                    spacing: 20
+
+                    Text {
+                        text: qsTr("LNG_01109")
+                        color: Theme.accent
+                        font {
+                            pixelSize: Theme.fontSizeLg
+                            bold: true
+                        }
+                    }
+
+                    GroupBox {
+                        title: qsTr("LNG_01101")
+                        Layout.fillWidth: true
+
+                        background: Rectangle {
+                            color: Theme.bgPanel
+                            border.color: Theme.borderCard
+                            border.width: 1
+                            radius: Theme.cardRadius
+                        }
+                        label: Text {
+                            text: parent.title
+                            color: Theme.accent
+                            font.bold: true
+                            font.pixelSize: Theme.fontSizeBase
+                        }
+
+                        ColumnLayout {
+                            anchors.fill: parent
+                            spacing: Theme.spacingLg
+
+                            // Desktop UI Theme selector
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: Theme.spacingXs
+
+                                Label {
+                                    text: qsTr("LNG_01102")
+                                    color: Theme.textPrimary
+                                    font.bold: true
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+
+                                ComboBox {
+                                    id: optionsThemeCombo
+                                    Layout.fillWidth: true
+                                    model: Theme.availableThemes
+                                    textRole: "name"
+
+                                    background: Rectangle {
+                                        implicitHeight: Math.max(34, Theme.controlHeight)
+                                        color: Theme.bgSurfaceAlt
+                                        border.color: optionsThemeCombo.activeFocus ? Theme.borderFocus : Theme.borderStrong
+                                        border.width: 1
+                                        radius: Theme.radiusMd
+                                    }
+
+                                    contentItem: Text {
+                                        text: optionsThemeCombo.displayText
+                                        color: Theme.textBright
+                                        font.pixelSize: Theme.fontSizeBase
+                                        font.bold: true
+                                        verticalAlignment: Text.AlignVCenter
+                                        leftPadding: 12
+                                        rightPadding: 30
+                                        elide: Text.ElideRight
+                                    }
+
+                                    indicator: Image {
+                                        x: optionsThemeCombo.width - width - 10
+                                        y: optionsThemeCombo.topPadding + (optionsThemeCombo.availableHeight - height) / 2
+                                        width: 12
+                                        height: 14
+                                        sourceSize.width: 24
+                                        sourceSize.height: 28
+                                        source: {
+                                            var c = Theme.svg((optionsThemeCombo.hovered || optionsThemeCombo.popup.visible) ? Theme.accent : Theme.textSecondary);
+                                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='7 9 12 4 17 9'/><polyline points='7 15 12 20 17 15'/></svg>";
+                                        }
+                                    }
+
+                                    delegate: ItemDelegate {
+                                        width: optionsThemeCombo.popup.width - optionsThemeCombo.popup.leftPadding - optionsThemeCombo.popup.rightPadding
+                                        implicitHeight: Math.max(36, themeDelText.implicitHeight + 14)
+                                        padding: 0
+                                        readonly property bool isCurrent: modelData.id === Theme.currentThemeId
+                                        contentItem: Text {
+                                            id: themeDelText
+                                            x: 10
+                                            width: parent.width - 20
+                                            text: modelData.name
+                                            color: hovered || parent.isCurrent ? Theme.accent : Theme.textBright
+                                            font.pixelSize: Theme.fontSizeBase
+                                            font.bold: true
+                                            wrapMode: Text.WordWrap
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
+                                        background: Rectangle {
+                                            color: hovered ? Theme.bgHover : (parent.isCurrent ? Theme.bgSelected : "transparent")
+                                            border.color: hovered ? Theme.accent : (parent.isCurrent ? Theme.borderAccent : "transparent")
+                                            border.width: 1
+                                            radius: Theme.radiusSm
+                                        }
+                                    }
+
+                                    popup: Popup {
+                                        y: optionsThemeCombo.height + 2
+                                        width: optionsThemeCombo.width
+                                        padding: 4
+                                        implicitHeight: Math.min(340, optionsThemeCombo.popup.visible ? (contentItem.implicitHeight + topPadding + bottomPadding + 2) : 0)
+                                        contentItem: ListView {
+                                            clip: true
+                                            implicitHeight: contentHeight
+                                            spacing: 2
+                                            model: optionsThemeCombo.popup.visible ? optionsThemeCombo.delegateModel : null
+                                            currentIndex: optionsThemeCombo.highlightedIndex
+                                            ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+                                        }
+                                        background: Rectangle {
+                                            color: Theme.bgPopup
+                                            border.color: Theme.borderFocus
+                                            border.width: 1
+                                            radius: Theme.radiusMd
+                                        }
+                                    }
+
+                                    function syncThemeSelection() {
+                                        for (var i = 0; i < model.length; ++i) {
+                                            if (model[i].id === Theme.currentThemeId) {
+                                                currentIndex = i;
+                                                return;
+                                            }
+                                        }
+                                        currentIndex = 0;
+                                    }
+
+                                    Component.onCompleted: syncThemeSelection()
+                                    onActivated: {
+                                        var selectedThemeId = model[currentIndex].id;
+                                        optionsThemeCombo.popup.close();
+                                        Qt.callLater(function() { Theme.setTheme(selectedThemeId); });
+                                    }
+
+                                    Connections {
+                                        target: Theme
+                                        function onCurrentThemeIdChanged() {
+                                            optionsThemeCombo.syncThemeSelection();
+                                        }
+                                    }
+                                }
+
+                                Text {
+                                    text: qsTr("LNG_01103")
+                                    color: Theme.textMuted
+                                    font.pixelSize: Theme.fontSizeSm
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+                            }
+
+                            // WebUI Theme selector
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: Theme.spacingXs
+
+                                Label {
+                                    text: qsTr("LNG_01110")
+                                    color: Theme.textPrimary
+                                    font.bold: true
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+
+                                ComboBox {
+                                    id: optionsWebUiThemeCombo
+                                    Layout.fillWidth: true
+                                    readonly property var webUiModel: {
+                                        var items = [{ id: "follow", name: qsTr("LNG_01111") }];
+                                        var list = Theme.availableThemes;
+                                        for (var i = 0; i < list.length; ++i) {
+                                            items.push({ id: list[i].id, name: list[i].name });
+                                        }
+                                        return items;
+                                    }
+                                    model: webUiModel
+                                    textRole: "name"
+
+                                    background: Rectangle {
+                                        implicitHeight: Math.max(34, Theme.controlHeight)
+                                        color: Theme.bgSurfaceAlt
+                                        border.color: optionsWebUiThemeCombo.activeFocus ? Theme.borderFocus : Theme.borderStrong
+                                        border.width: 1
+                                        radius: Theme.radiusMd
+                                    }
+
+                                    contentItem: Text {
+                                        text: optionsWebUiThemeCombo.displayText
+                                        color: Theme.textBright
+                                        font.pixelSize: Theme.fontSizeBase
+                                        font.bold: true
+                                        verticalAlignment: Text.AlignVCenter
+                                        leftPadding: 12
+                                        rightPadding: 30
+                                        elide: Text.ElideRight
+                                    }
+
+                                    indicator: Image {
+                                        x: optionsWebUiThemeCombo.width - width - 10
+                                        y: optionsWebUiThemeCombo.topPadding + (optionsWebUiThemeCombo.availableHeight - height) / 2
+                                        width: 12
+                                        height: 14
+                                        sourceSize.width: 24
+                                        sourceSize.height: 28
+                                        source: {
+                                            var c = Theme.svg((optionsWebUiThemeCombo.hovered || optionsWebUiThemeCombo.popup.visible) ? Theme.accent : Theme.textSecondary);
+                                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='7 9 12 4 17 9'/><polyline points='7 15 12 20 17 15'/></svg>";
+                                        }
+                                    }
+
+                                    delegate: ItemDelegate {
+                                        width: optionsWebUiThemeCombo.popup.width - optionsWebUiThemeCombo.popup.leftPadding - optionsWebUiThemeCombo.popup.rightPadding
+                                        implicitHeight: Math.max(36, webUiDelText.implicitHeight + 14)
+                                        padding: 0
+                                        readonly property bool isCurrent: modelData.id === Theme.webUiThemeId
+                                        contentItem: Text {
+                                            id: webUiDelText
+                                            x: 10
+                                            width: parent.width - 20
+                                            text: modelData.name
+                                            color: hovered || parent.isCurrent ? Theme.accent : Theme.textBright
+                                            font.pixelSize: Theme.fontSizeBase
+                                            font.bold: true
+                                            wrapMode: Text.WordWrap
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
+                                        background: Rectangle {
+                                            color: hovered ? Theme.bgHover : (parent.isCurrent ? Theme.bgSelected : "transparent")
+                                            border.color: hovered ? Theme.accent : (parent.isCurrent ? Theme.borderAccent : "transparent")
+                                            border.width: 1
+                                            radius: Theme.radiusSm
+                                        }
+                                    }
+
+                                    popup: Popup {
+                                        y: optionsWebUiThemeCombo.height + 2
+                                        width: optionsWebUiThemeCombo.width
+                                        padding: 4
+                                        implicitHeight: Math.min(340, optionsWebUiThemeCombo.popup.visible ? (contentItem.implicitHeight + topPadding + bottomPadding + 2) : 0)
+                                        contentItem: ListView {
+                                            clip: true
+                                            implicitHeight: contentHeight
+                                            spacing: 2
+                                            model: optionsWebUiThemeCombo.popup.visible ? optionsWebUiThemeCombo.delegateModel : null
+                                            currentIndex: optionsWebUiThemeCombo.highlightedIndex
+                                            ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+                                        }
+                                        background: Rectangle {
+                                            color: Theme.bgPopup
+                                            border.color: Theme.borderFocus
+                                            border.width: 1
+                                            radius: Theme.radiusMd
+                                        }
+                                    }
+
+                                    function syncWebUiThemeSelection() {
+                                        for (var i = 0; i < model.length; ++i) {
+                                            if (model[i].id === Theme.webUiThemeId) {
+                                                currentIndex = i;
+                                                return;
+                                            }
+                                        }
+                                        currentIndex = 0;
+                                    }
+
+                                    Component.onCompleted: syncWebUiThemeSelection()
+                                    onActivated: {
+                                        var selectedId = model[currentIndex].id;
+                                        optionsWebUiThemeCombo.popup.close();
+                                        Qt.callLater(function() { Theme.setWebUiTheme(selectedId); });
+                                    }
+
+                                    Connections {
+                                        target: Theme
+                                        function onWebUiThemeIdChanged() {
+                                            optionsWebUiThemeCombo.syncWebUiThemeSelection();
+                                        }
+                                    }
+                                }
+
+                                Text {
+                                    text: qsTr("LNG_01112")
+                                    color: Theme.textMuted
+                                    font.pixelSize: Theme.fontSizeSm
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+                            }
+
+                            // Live palette preview strip
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: Theme.spacingXs
+
+                                Label {
+                                    text: qsTr("LNG_01113")
+                                    color: Theme.textSecondary
+                                    font.pixelSize: Theme.fontSizeSm
+                                }
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 8
+
+                                    Repeater {
+                                        model: [
+                                            { label: "BG", col: Theme.bgWindow },
+                                            { label: "Panel", col: Theme.bgPanel },
+                                            { label: "Surface", col: Theme.bgSurface },
+                                            { label: "Accent", col: Theme.accent },
+                                            { label: "Primary", col: Theme.primary },
+                                            { label: "Badge", col: Theme.badgeViewBorder },
+                                            { label: "Text", col: Theme.textPrimary }
+                                        ]
+                                        delegate: Rectangle {
+                                            Layout.fillWidth: true
+                                            Layout.preferredHeight: 34
+                                            radius: Theme.radiusSm
+                                            color: modelData.col
+                                            border.color: Theme.borderStrong
+                                            border.width: 1
+
+                                            Text {
+                                                anchors.centerIn: parent
+                                                text: modelData.label
+                                                font.pixelSize: Theme.fontSizeXs
+                                                font.bold: true
+                                                color: Theme.isLightColor(modelData.col) ? "#0f172a" : "#f8fafc"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    GroupBox {
+                        title: qsTr("LNG_01114")
+                        Layout.fillWidth: true
+
+                        background: Rectangle {
+                            color: Theme.bgPanel
+                            border.color: Theme.borderCard
+                            border.width: 1
+                            radius: Theme.cardRadius
+                        }
+                        label: Text {
+                            text: parent.title
+                            color: Theme.accent
+                            font.bold: true
+                            font.pixelSize: Theme.fontSizeBase
+                        }
+
+                        ColumnLayout {
+                            anchors.fill: parent
+                            spacing: Theme.spacingXs
+
+                            Label {
+                                text: qsTr("LNG_01104")
+                                color: Theme.textPrimary
+                                font.bold: true
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
+                            ComboBox {
+                                id: topBarOverlapModeCombo
+                                Layout.fillWidth: true
+                                model: [
+                                    { value: "theme" },
+                                    { value: "overlay" },
+                                    { value: "push" }
+                                ]
+                                textRole: "value"
+
+                                function labelForItem(item) {
+                                    if (!item) return "";
+                                    if (item.value === "overlay") return qsTr("LNG_01106");
+                                    if (item.value === "push") return qsTr("LNG_01107");
+                                    return qsTr("LNG_01105");
+                                }
+
+                                background: Rectangle {
+                                    implicitHeight: Math.max(34, Theme.controlHeight)
+                                    color: Theme.bgSurfaceAlt
+                                    border.color: topBarOverlapModeCombo.activeFocus ? Theme.borderFocus : Theme.borderStrong
+                                    border.width: 1
+                                    radius: Theme.radiusMd
+                                }
+
+                                contentItem: Text {
+                                    text: topBarOverlapModeCombo.labelForItem(topBarOverlapModeCombo.model[topBarOverlapModeCombo.currentIndex])
+                                    color: Theme.textBright
+                                    font.pixelSize: Theme.fontSizeBase
+                                    font.bold: true
+                                    verticalAlignment: Text.AlignVCenter
+                                    leftPadding: 12
+                                    rightPadding: 30
+                                    elide: Text.ElideRight
+                                }
+
+                                indicator: Image {
+                                    x: topBarOverlapModeCombo.width - width - 10
+                                    y: topBarOverlapModeCombo.topPadding + (topBarOverlapModeCombo.availableHeight - height) / 2
+                                    width: 12
+                                    height: 14
+                                    sourceSize.width: 24
+                                    sourceSize.height: 28
+                                    source: {
+                                        var c = Theme.svg((topBarOverlapModeCombo.hovered || topBarOverlapModeCombo.popup.visible) ? Theme.accent : Theme.textSecondary);
+                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='7 9 12 4 17 9'/><polyline points='7 15 12 20 17 15'/></svg>";
+                                    }
+                                }
+
+                                delegate: ItemDelegate {
+                                    width: topBarOverlapModeCombo.popup.width - topBarOverlapModeCombo.popup.leftPadding - topBarOverlapModeCombo.popup.rightPadding
+                                    implicitHeight: Math.max(36, overlapDelText.implicitHeight + 14)
+                                    padding: 0
+                                    readonly property bool isCurrent: modelData.value === (viewSettings.topBarOverlapMode || "theme")
+                                    contentItem: Text {
+                                        id: overlapDelText
+                                        x: 10
+                                        width: parent.width - 20
+                                        text: topBarOverlapModeCombo.labelForItem(modelData)
+                                        color: hovered || parent.isCurrent ? Theme.accent : Theme.textBright
+                                        font.pixelSize: Theme.fontSizeBase
+                                        font.bold: true
+                                        wrapMode: Text.WordWrap
+                                        verticalAlignment: Text.AlignVCenter
+                                    }
+                                    background: Rectangle {
+                                        color: hovered ? Theme.bgHover : (parent.isCurrent ? Theme.bgSelected : "transparent")
+                                        border.color: hovered ? Theme.accent : (parent.isCurrent ? Theme.borderAccent : "transparent")
+                                        border.width: 1
+                                        radius: Theme.radiusSm
+                                    }
+                                }
+
+                                popup: Popup {
+                                    y: topBarOverlapModeCombo.height + 2
+                                    width: topBarOverlapModeCombo.width
+                                    padding: 4
+                                    implicitHeight: Math.min(340, topBarOverlapModeCombo.popup.visible ? (contentItem.implicitHeight + topPadding + bottomPadding + 2) : 0)
+                                    contentItem: ListView {
+                                        clip: true
+                                        implicitHeight: contentHeight
+                                        spacing: 2
+                                        model: topBarOverlapModeCombo.popup.visible ? topBarOverlapModeCombo.delegateModel : null
+                                        currentIndex: topBarOverlapModeCombo.highlightedIndex
+                                        ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+                                    }
+                                    background: Rectangle {
+                                        color: Theme.bgPopup
+                                        border.color: Theme.borderFocus
+                                        border.width: 1
+                                        radius: Theme.radiusMd
+                                    }
+                                }
+
+                                function syncOverlapSelection() {
+                                    var mode = viewSettings.topBarOverlapMode || "theme";
+                                    for (var i = 0; i < model.length; ++i) {
+                                        if (model[i].value === mode) {
+                                            currentIndex = i;
+                                            return;
+                                        }
+                                    }
+                                    currentIndex = 0;
+                                }
+
+                                Component.onCompleted: syncOverlapSelection()
+                                onActivated: {
+                                    var selectedMode = model[currentIndex].value;
+                                    topBarOverlapModeCombo.popup.close();
+                                    setPersistedSetting(viewSettings, "View", "topBarOverlapMode", selectedMode);
+                                }
+
+                                Connections {
+                                    target: viewSettings
+                                    function onTopBarOverlapModeChanged() {
+                                        topBarOverlapModeCombo.syncOverlapSelection();
+                                    }
+                                }
+                            }
+
+                            Text {
+                                text: qsTr("LNG_01108") + " " + qsTr("LNG_01115")
+                                color: Theme.textMuted
+                                font.pixelSize: Theme.fontSizeSm
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+                        }
+                    }
+
+                    Item {
+                        Layout.preferredHeight: 16
                     }
                 }
             }
@@ -8389,7 +8700,7 @@ FocusScope {
 
             Text {
                 text: qsTr("LNG_00702")
-                color: "#cccccc"
+                color: Theme.textSecondary
                 font.pixelSize: 12
                 wrapMode: Text.WordWrap
                 Layout.fillWidth: true
@@ -8401,7 +8712,7 @@ FocusScope {
 
                 Label {
                     text: qsTr("LNG_00703")
-                    color: "white"
+                    color: Theme.textPrimary
                     font.pixelSize: 12
                     font.bold: true
                 }
@@ -8437,7 +8748,7 @@ FocusScope {
                             text: importBrowseSnapshotBtn.text
                             font.pixelSize: 11
                             font.bold: true
-                            color: "white"
+                            color: Theme.textPrimary
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
                         }
@@ -8479,7 +8790,7 @@ FocusScope {
 
                 Label {
                     text: qsTr("LNG_00704")
-                    color: "white"
+                    color: Theme.textPrimary
                     font.pixelSize: 12
                     font.bold: true
                 }
@@ -8515,7 +8826,7 @@ FocusScope {
                             text: importBrowseVideoBtn.text
                             font.pixelSize: 11
                             font.bold: true
-                            color: "white"
+                            color: Theme.textPrimary
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
                         }
@@ -8639,7 +8950,7 @@ FocusScope {
                         text: importCancelBtn.text
                         font.bold: true
                         font.pixelSize: 12
-                        color: importCancelBtn.pressed ? Theme.textMuted : "white"
+                        color: importCancelBtn.pressed ? Theme.textMuted : Theme.textPrimary
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                     }

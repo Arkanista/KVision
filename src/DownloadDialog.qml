@@ -463,7 +463,7 @@ Dialog {
             
             Text {
                 text: calendarPopup.monthNames[calendarPopup.viewMonth] + " " + calendarPopup.viewYear
-                color: "white"
+                color: Theme.textPrimary
                 font.bold: true
                 font.pixelSize: 18
                 Layout.fillWidth: true
@@ -505,7 +505,7 @@ Dialog {
                         Text {
                             text: modelData > 0 ? modelData : ""
                             anchors.centerIn: parent
-                            color: "white"
+                            color: Theme.textPrimary
                         }
                         
                         MouseArea {
@@ -699,7 +699,7 @@ Dialog {
 
             Text {
                 text: qsTr("LNG_00039")
-                color: "white"
+                color: Theme.textPrimary
                 font.bold: true
                 font.pixelSize: 16
                 Layout.fillWidth: true
@@ -745,7 +745,7 @@ Dialog {
                                 contentItem: Rectangle {
                                     implicitWidth: 8
                                     radius: 4
-                                    color: hourScrollBar.pressed ? Theme.accent : (hourScrollBar.hovered ? "#8800f5d4" : "#4d5e6d")
+                                    color: hourScrollBar.pressed ? Theme.accent : (hourScrollBar.hovered ? Theme.rgba(Theme.accent, 0.53) : "#4d5e6d")
                                     Behavior on color {
                                         ColorAnimation { duration: 150 }
                                     }
@@ -758,7 +758,7 @@ Dialog {
                             delegate: Rectangle {
                                 width: parent.width
                                 height: 30
-                                color: timePickerPopup.selectedHour === index ? "#1400f5d4" : "transparent"
+                                color: timePickerPopup.selectedHour === index ? Theme.rgba(Theme.accent, 0.08) : "transparent"
                                 border.color: timePickerPopup.selectedHour === index ? Theme.rgba(Theme.accent, 0.27) : "transparent"
                                 border.width: 1
                                 radius: Compact.radius
@@ -816,7 +816,7 @@ Dialog {
                                 contentItem: Rectangle {
                                     implicitWidth: 8
                                     radius: 4
-                                    color: minuteScrollBar.pressed ? Theme.accent : (minuteScrollBar.hovered ? "#8800f5d4" : "#4d5e6d")
+                                    color: minuteScrollBar.pressed ? Theme.accent : (minuteScrollBar.hovered ? Theme.rgba(Theme.accent, 0.53) : "#4d5e6d")
                                     Behavior on color {
                                         ColorAnimation { duration: 150 }
                                     }
@@ -829,7 +829,7 @@ Dialog {
                             delegate: Rectangle {
                                 width: parent.width
                                 height: 30
-                                color: timePickerPopup.selectedMinute === index ? "#1400f5d4" : "transparent"
+                                color: timePickerPopup.selectedMinute === index ? Theme.rgba(Theme.accent, 0.08) : "transparent"
                                 border.color: timePickerPopup.selectedMinute === index ? Theme.rgba(Theme.accent, 0.27) : "transparent"
                                 border.width: 1
                                 radius: Compact.radius
@@ -887,7 +887,7 @@ Dialog {
                                 contentItem: Rectangle {
                                     implicitWidth: 8
                                     radius: 4
-                                    color: secondScrollBar.pressed ? Theme.accent : (secondScrollBar.hovered ? "#8800f5d4" : "#4d5e6d")
+                                    color: secondScrollBar.pressed ? Theme.accent : (secondScrollBar.hovered ? Theme.rgba(Theme.accent, 0.53) : "#4d5e6d")
                                     Behavior on color {
                                         ColorAnimation { duration: 150 }
                                     }
@@ -900,7 +900,7 @@ Dialog {
                             delegate: Rectangle {
                                 width: parent.width
                                 height: 30
-                                color: timePickerPopup.selectedSecond === index ? "#1400f5d4" : "transparent"
+                                color: timePickerPopup.selectedSecond === index ? Theme.rgba(Theme.accent, 0.08) : "transparent"
                                 border.color: timePickerPopup.selectedSecond === index ? Theme.rgba(Theme.accent, 0.27) : "transparent"
                                 border.width: 1
                                 radius: Compact.radius
@@ -1070,7 +1070,7 @@ Dialog {
                                     }
                                     Text {
                                         text: qsTr("LNG_00033")
-                                        color: "#c9d6e2"
+                                        color: Theme.textSecondary
                                         font.pixelSize: 11
                                         font.bold: true
                                     }
@@ -1115,9 +1115,9 @@ Dialog {
                                             }
 
                                             background: Rectangle {
-                                                color: "#0b1016"
+                                                color: Theme.bgSidebar
                                                 radius: Compact.radius
-                                                border.color: startDateField.hasError ? Theme.dangerBright : (startDateField.activeFocus ? Theme.accent : "#2a3744")
+                                                border.color: startDateField.hasError ? Theme.dangerBright : (startDateField.activeFocus ? Theme.accent : Theme.border)
                                                 border.width: startDateField.activeFocus || startDateField.hasError ? 2 : 1
                                             }
 
@@ -1128,13 +1128,13 @@ Dialog {
                                                 delay: 0
                                                 timeout: 5000
                                                 background: Rectangle {
-                                                    color: "#3a1c1e"
+                                                    color: Theme.dangerTint
                                                     border.color: Theme.dangerBright
                                                     radius: Compact.radius
                                                 }
                                                 contentItem: Text {
                                                     text: startDateFieldTip.text
-                                                    color: "white"
+                                                    color: Theme.textPrimary
                                                     font.bold: true
                                                     font.pixelSize: 11
                                                     wrapMode: Text.Wrap
@@ -1198,9 +1198,9 @@ Dialog {
                                             }
 
                                             background: Rectangle {
-                                                color: "#0b1016"
+                                                color: Theme.bgSidebar
                                                 radius: Compact.radius
-                                                border.color: startTimeField.hasError ? Theme.dangerBright : (startTimeField.activeFocus ? Theme.accent : "#2a3744")
+                                                border.color: startTimeField.hasError ? Theme.dangerBright : (startTimeField.activeFocus ? Theme.accent : Theme.border)
                                                 border.width: startTimeField.activeFocus || startTimeField.hasError ? 2 : 1
                                             }
 
@@ -1211,13 +1211,13 @@ Dialog {
                                                 delay: 0
                                                 timeout: 5000
                                                 background: Rectangle {
-                                                    color: "#3a1c1e"
+                                                    color: Theme.dangerTint
                                                     border.color: Theme.dangerBright
                                                     radius: Compact.radius
                                                 }
                                                 contentItem: Text {
                                                     text: startTimeFieldTip.text
-                                                    color: "white"
+                                                    color: Theme.textPrimary
                                                     font.bold: true
                                                     font.pixelSize: 11
                                                     wrapMode: Text.Wrap
@@ -1290,7 +1290,7 @@ Dialog {
                                     }
                                     Text {
                                         text: qsTr("LNG_00032")
-                                        color: "#c9d6e2"
+                                        color: Theme.textSecondary
                                         font.pixelSize: 11
                                         font.bold: true
                                     }
@@ -1335,9 +1335,9 @@ Dialog {
                                             }
 
                                             background: Rectangle {
-                                                color: "#0b1016"
+                                                color: Theme.bgSidebar
                                                 radius: Compact.radius
-                                                border.color: endDateField.hasError ? Theme.dangerBright : (endDateField.activeFocus ? Theme.accent : "#2a3744")
+                                                border.color: endDateField.hasError ? Theme.dangerBright : (endDateField.activeFocus ? Theme.accent : Theme.border)
                                                 border.width: endDateField.activeFocus || endDateField.hasError ? 2 : 1
                                             }
 
@@ -1348,13 +1348,13 @@ Dialog {
                                                 delay: 0
                                                 timeout: 5000
                                                 background: Rectangle {
-                                                    color: "#3a1c1e"
+                                                    color: Theme.dangerTint
                                                     border.color: Theme.dangerBright
                                                     radius: Compact.radius
                                                 }
                                                 contentItem: Text {
                                                     text: endDateFieldTip.text
-                                                    color: "white"
+                                                    color: Theme.textPrimary
                                                     font.bold: true
                                                     font.pixelSize: 11
                                                     wrapMode: Text.Wrap
@@ -1418,9 +1418,9 @@ Dialog {
                                             }
 
                                             background: Rectangle {
-                                                color: "#0b1016"
+                                                color: Theme.bgSidebar
                                                 radius: Compact.radius
-                                                border.color: endTimeField.hasError ? Theme.dangerBright : (endTimeField.activeFocus ? Theme.accent : "#2a3744")
+                                                border.color: endTimeField.hasError ? Theme.dangerBright : (endTimeField.activeFocus ? Theme.accent : Theme.border)
                                                 border.width: endTimeField.activeFocus || endTimeField.hasError ? 2 : 1
                                             }
 
@@ -1431,13 +1431,13 @@ Dialog {
                                                 delay: 0
                                                 timeout: 5000
                                                 background: Rectangle {
-                                                    color: "#3a1c1e"
+                                                    color: Theme.dangerTint
                                                     border.color: Theme.dangerBright
                                                     radius: Compact.radius
                                                 }
                                                 contentItem: Text {
                                                     text: endTimeFieldTip.text
-                                                    color: "white"
+                                                    color: Theme.textPrimary
                                                     font.bold: true
                                                     font.pixelSize: 11
                                                     wrapMode: Text.Wrap
@@ -1699,7 +1699,7 @@ Dialog {
                                                 Layout.fillWidth: true
                                                 Layout.minimumWidth: 180
                                                 implicitHeight: 30
-                                                color: "#dbe5ee"
+                                                color: Theme.textSecondary
                                                 font.pixelSize: 11
                                                 enabled: model.downloadEnabled && !downloadDialog.isAnyDownloading()
                                                 selectByMouse: true
@@ -1715,9 +1715,9 @@ Dialog {
                                                 }
 
                                                 background: Rectangle {
-                                                    color: "#0b1016"
+                                                    color: Theme.bgSidebar
                                                     radius: Compact.radius
-                                                    border.color: savePathInput.activeFocus ? Theme.accent : "#2a3744"
+                                                    border.color: savePathInput.activeFocus ? Theme.accent : Theme.border
                                                     border.width: savePathInput.activeFocus ? 1.5 : 1
                                                 }
                                             }
@@ -1760,7 +1760,7 @@ Dialog {
                                                 Layout.fillWidth: true
                                                 Text {
                                                     text: model.statusText
-                                                    color: "#c9d6e2"
+                                                    color: Theme.textSecondary
                                                     font.pixelSize: 11
                                                     elide: Text.ElideRight
                                                     Layout.fillWidth: true
@@ -1784,7 +1784,7 @@ Dialog {
                                                 background: Rectangle {
                                                     implicitWidth: 200
                                                     implicitHeight: 7
-                                                    color: "#0b1016"
+                                                    color: Theme.bgSidebar
                                                     radius: 3.5
                                                 }
                                                 contentItem: Item {
@@ -1820,7 +1820,7 @@ Dialog {
                                                     id: statusPillLabel
                                                     anchors.centerIn: parent
                                                     text: model.downloadSuccess ? "OK" : "!"
-                                                    color: model.downloadSuccess ? Theme.ok : "#ff6b6b"
+                                                    color: model.downloadSuccess ? Theme.ok : Theme.dangerHover
                                                     font.pixelSize: 10
                                                     font.bold: true
                                                 }
@@ -1828,7 +1828,7 @@ Dialog {
 
                                             Text {
                                                 text: model.statusText
-                                                color: model.downloadSuccess ? Theme.ok : (model.downloadFailed ? "#ff6b6b" : "#9fb2c3")
+                                                color: model.downloadSuccess ? Theme.ok : (model.downloadFailed ? Theme.dangerHover : "#9fb2c3")
                                                 font.pixelSize: 11
                                                 font.bold: !!model.downloadSuccess || !!model.downloadFailed
                                                 elide: Text.ElideRight

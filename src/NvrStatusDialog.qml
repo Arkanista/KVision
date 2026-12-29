@@ -147,7 +147,7 @@ Dialog {
 
                                 Text {
                                     text: modelData.name + " (" + modelData.ip + ")"
-                                    color: "white"
+                                    color: Theme.textPrimary
                                     font.bold: true
                                     font.pixelSize: 11
                                     Layout.fillWidth: true
@@ -250,7 +250,7 @@ Dialog {
             Text {
                 Layout.alignment: Qt.AlignHCenter
                 text: qsTr("LNG_00103")
-                color: "white"
+                color: Theme.textPrimary
                 font.pixelSize: 12
                 font.bold: true
             }
@@ -298,12 +298,12 @@ Dialog {
                 contentItem: Text {
                     text: checkNowBtn.text
                     font.bold: true
-                    color: checkNowBtn.enabled ? "white" : Theme.textMuted
+                    color: checkNowBtn.enabled ? Theme.textPrimary : Theme.textMuted
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    color: checkNowBtn.pressed ? "#1a2530" : (checkNowBtn.hovered ? "#2d3a4a" : Theme.bgSurface)
+                    color: checkNowBtn.pressed ? Theme.bgSurface : (checkNowBtn.hovered ? "#2d3a4a" : Theme.bgSurface)
                     radius: 4
                     border.color: Theme.primary
                     border.width: 1
@@ -326,7 +326,7 @@ Dialog {
                 contentItem: Text {
                     text: closeBtn.text
                     font.bold: true
-                    color: "white"
+                    color: Theme.textPrimary
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                 }

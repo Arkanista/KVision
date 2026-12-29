@@ -6,6 +6,24 @@ This guide documents KVision's centralized Theme & Layout Engine introduced on `
 
 ## 1. Architecture Overview
 
+### Built-in Themes
+- **`"default"` — KVision Dark**: Original deep navy-slate palette with cyan/orange accents and centered stepped dock bar (`overlay`).
+- **`"kvision-grey"` — KVision Grey**: Balanced intermediate neutral mid-gray palette with softened borders and teal/amber accents.
+- **`"kvision-light"` — KVision Light**: Bright white/light-slate palette with darkened high-contrast inks, borders, icons, and accents. Video overlays (`osd`) remain light-on-dark so captions over camera feeds stay legible.
+
+### Settings UI
+All theme controls live under **Settings → User Interface → Color Themes** (nested sub-tab `btnColorThemes`, `pagesStack` index `12`):
+- **Desktop UI Theme** (`[View]/theme`)
+- **WebUI Theme** (`[View]/webUiTheme`, `"follow"` or any registered theme ID)
+- **Live Palette Preview** swatch row
+- **Top Bar Display Mode** (`[View]/topBarOverlapMode`: `"theme"` | `"overlay"` | `"push"`, applying consistently across `RootWindow`, `AuxiliaryWindow`, and `PlaybackWindow`).
+
+### WebUI Theme Propagation (`src/remote.html`)
+`ThemePresets.js` is the single source of truth for both desktop QML and the LAN WebUI:
+- `toWebUiTokens(themeId)` converts any resolved theme into flat CSS-variable tokens (`--bg`, `--card`, `--ctrl`, `--input-bg`, `--border`, `--text`, `--muted`, `--accent`, `--warn`, `--ok`, `--err`, `--info`, `--chart-*`, `--backdrop`, `--shadow`, radii).
+- `RootWindow.qml` includes `theme`, `webUiTheme`, `effectiveWebUiTheme`, `availableThemes`, `webUiThemeTokens`, and `allWebUiThemeTokens` in `RemoteControl.setStatus(...)`, and handles `set-theme`, `set-webui-theme`, and `top-bar-overlap-mode` commands.
+- `src/remote.html` applies tokens immediately via `applyWebUiTheme()`, caches them in `localStorage` (`kvision_webui_theme_tokens`) to avoid a flash of the wrong theme on reload, sets `data-theme-mode="light"|"dark"`, and reads live CSS variables inside `renderStatsCharts()` / `drawChartGrid()`.
+
 ```text
 src/imports/CCTV_Viewer/Themes/
 ├── qmldir              # Registers Compact, Theme, ThemeIcon, ThemedWindow

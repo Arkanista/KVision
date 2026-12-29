@@ -513,7 +513,7 @@ ColumnLayout {
 
     Text {
         text: qsTr("LNG_00098")
-        color: "white"
+        color: Theme.textPrimary
         font {
             pixelSize: 13
             bold: true
@@ -550,7 +550,7 @@ ColumnLayout {
                     placeholderText: qsTr("LNG_00097")
                     selectByMouse: true
                     Layout.fillWidth: true
-                    color: "white"
+                    color: Theme.textPrimary
                     background: Rectangle {
                         color: Theme.bgWindow
                         radius: 4
@@ -575,7 +575,7 @@ ColumnLayout {
                     placeholderText: "192.168.1.100"
                     selectByMouse: true
                     Layout.fillWidth: true
-                    color: "white"
+                    color: Theme.textPrimary
                     background: Rectangle {
                         color: Theme.bgWindow
                         radius: 4
@@ -608,7 +608,7 @@ ColumnLayout {
                         text: "8000"
                         selectByMouse: true
                         Layout.fillWidth: true
-                        color: "white"
+                        color: Theme.textPrimary
                         background: Rectangle {
                             color: Theme.bgWindow
                             radius: 4
@@ -641,7 +641,7 @@ ColumnLayout {
                         text: "80"
                         selectByMouse: true
                         Layout.fillWidth: true
-                        color: "white"
+                        color: Theme.textPrimary
                         background: Rectangle {
                             color: Theme.bgWindow
                             radius: 4
@@ -674,7 +674,7 @@ ColumnLayout {
                         text: "554"
                         selectByMouse: true
                         Layout.fillWidth: true
-                        color: "white"
+                        color: Theme.textPrimary
                         background: Rectangle {
                             color: Theme.bgWindow
                             radius: 4
@@ -712,7 +712,7 @@ ColumnLayout {
                         text: "admin"
                         selectByMouse: true
                         Layout.fillWidth: true
-                        color: "white"
+                        color: Theme.textPrimary
                         background: Rectangle {
                             color: Theme.bgWindow
                             radius: 4
@@ -738,7 +738,7 @@ ColumnLayout {
                         echoMode: TextInput.Password
                         selectByMouse: true
                         Layout.fillWidth: true
-                        color: "white"
+                        color: Theme.textPrimary
                         background: Rectangle {
                             color: Theme.bgWindow
                             radius: 4
@@ -768,8 +768,8 @@ ColumnLayout {
                         implicitWidth: streamKeyBetaRow.implicitWidth + 10
                         height: 16
                         radius: 4
-                        color: streamKeyBetaHover.containsMouse ? "#3d2614" : Theme.primaryTint
-                        border.color: "#ff9e2c"
+                        color: streamKeyBetaHover.containsMouse ? Theme.primaryTint : Theme.primaryTint
+                        border.color: Theme.primaryHighlight
                         border.width: 1
 
                         Row {
@@ -789,7 +789,7 @@ ColumnLayout {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: "BETA"
-                                color: "#ffb74d"
+                                color: Theme.primaryHighlight
                                 font.pixelSize: 9
                                 font.bold: true
                             }
@@ -821,7 +821,7 @@ ColumnLayout {
                         echoMode: rootPanel.revealStreamKey ? TextInput.Normal : TextInput.Password
                         selectByMouse: true
                         Layout.fillWidth: true
-                        color: "white"
+                        color: Theme.textPrimary
                         background: Rectangle {
                             color: Theme.bgWindow
                             radius: 4
@@ -890,8 +890,8 @@ ColumnLayout {
                     Layout.topMargin: 4
                     implicitHeight: streamKeyWarnRow.implicitHeight + 12
                     radius: 6
-                    color: streamKeyField.text.length > 0 ? "#281e12" : "#1c1813"
-                    border.color: streamKeyField.text.length > 0 ? Theme.primary : "#5c4520"
+                    color: streamKeyField.text.length > 0 ? Theme.warnTint : Theme.bgSurfaceAlt
+                    border.color: streamKeyField.text.length > 0 ? Theme.primary : Theme.warnBorder
                     border.width: 1
 
                     RowLayout {
@@ -917,7 +917,7 @@ ColumnLayout {
 
                         Text {
                             text: qsTr("LNG_00807")
-                            color: streamKeyField.text.length > 0 ? "#ffd29d" : "#d8b482"
+                            color: streamKeyField.text.length > 0 ? Theme.primaryTextSoft : Theme.textMuted
                             font.pixelSize: 10
                             wrapMode: Text.WordWrap
                             Layout.fillWidth: true
@@ -955,7 +955,7 @@ ColumnLayout {
 
                         contentItem: Text {
                             text: rtspTransportField.displayText
-                            color: "white"
+                            color: Theme.textPrimary
                             font.pixelSize: 11
                             verticalAlignment: Text.AlignVCenter
                             leftPadding: 10
@@ -980,7 +980,7 @@ ColumnLayout {
                             height: 32
                             contentItem: Text {
                                 text: modelData
-                                color: hovered ? Theme.primary : "white"
+                                color: hovered ? Theme.primary : Theme.textPrimary
                                 font.pixelSize: 11
                                 verticalAlignment: Text.AlignVCenter
                                 leftPadding: 10
@@ -1058,7 +1058,7 @@ ColumnLayout {
                         text: testPortsBtn.text
                         font.bold: true
                         font.pixelSize: 11
-                        color: testPortsBtn.hovered ? Theme.accent : "#d0dce5"
+                        color: testPortsBtn.hovered ? Theme.accent : Theme.textSecondary
                         Layout.fillWidth: true
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
@@ -1067,7 +1067,7 @@ ColumnLayout {
 
                 background: Rectangle {
                     implicitHeight: 30
-                    color: testPortsBtn.pressed ? "#0c141b" : (testPortsBtn.hovered ? "#22303c" : "#15202b")
+                    color: testPortsBtn.pressed ? Theme.bgPressed : (testPortsBtn.hovered ? Theme.borderSubtle : Theme.bgSurfaceAlt)
                     border.color: testPortsBtn.hovered ? Theme.accent : Theme.border
                     border.width: 1
                     radius: 6
@@ -1122,7 +1122,7 @@ ColumnLayout {
                             Layout.fillWidth: true
                             wrapMode: Text.Wrap
                             font.pixelSize: 10
-                            color: rootPanel.testedSdkOpen ? "#d8f8e5" : "#ff8080"
+                            color: rootPanel.testedSdkOpen ? Theme.okHover : Theme.dangerHover
                             text: "SDK (" + rootPanel.testedSdkPort + "): " + (rootPanel.testedSdkOpen ? qsTr("LNG_00574").arg(rootPanel.testedSdkMs) : qsTr("LNG_00575"))
                         }
                     }
@@ -1141,7 +1141,7 @@ ColumnLayout {
                             wrapMode: Text.Wrap
                             font.pixelSize: 10
                             font.bold: !rootPanel.testedRtspOpen
-                            color: rootPanel.testedRtspOpen ? "#d8f8e5" : "#ff6666"
+                            color: rootPanel.testedRtspOpen ? Theme.okHover : Theme.danger
                             text: "RTSP (" + rootPanel.testedRtspPort + "): " + (rootPanel.testedRtspOpen ? qsTr("LNG_00576").arg(rootPanel.testedRtspMs) : qsTr("LNG_00577"))
                         }
                     }
@@ -1159,7 +1159,7 @@ ColumnLayout {
                             Layout.fillWidth: true
                             wrapMode: Text.Wrap
                             font.pixelSize: 10
-                            color: rootPanel.testedHttpOpen ? "#d8f8e5" : (rootPanel.testedSdkOpen ? "#ffd27f" : "#ff8080")
+                            color: rootPanel.testedHttpOpen ? Theme.okHover : (rootPanel.testedSdkOpen ? Theme.warn : Theme.dangerHover)
                             text: "HTTP (" + rootPanel.testedHttpPort + "): " + (rootPanel.testedHttpOpen ? qsTr("LNG_00578").arg(rootPanel.testedHttpMs) : qsTr("LNG_00579"))
                         }
                     }
@@ -1208,7 +1208,7 @@ ColumnLayout {
                         Text {
                             text: addBtn.text
                             font.bold: true
-                            color: "white"
+                            color: Theme.textPrimary
                             Layout.fillWidth: true
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
@@ -1259,7 +1259,7 @@ ColumnLayout {
                     }
 
                     background: Rectangle {
-                        color: saveChangesBtn.pressed ? "#00c4a7" : (saveChangesBtn.hovered ? "#2effe1" : Theme.accent)
+                        color: saveChangesBtn.pressed ? Theme.accentPressed : (saveChangesBtn.hovered ? Theme.accentHover : Theme.accent)
                         radius: 6
                     }
 
@@ -1276,13 +1276,13 @@ ColumnLayout {
                     contentItem: Text {
                         text: cancelBtn.text
                         font.bold: true
-                        color: "white"
+                        color: Theme.textPrimary
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                     }
 
                     background: Rectangle {
-                        color: cancelBtn.pressed ? "#404040" : (cancelBtn.hovered ? "#505050" : "#303030")
+                        color: cancelBtn.pressed ? Theme.bgHoverSubtle : (cancelBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                         radius: 6
                     }
 
@@ -1294,7 +1294,7 @@ ColumnLayout {
 
     Text {
         text: qsTr("LNG_00087")
-        color: "white"
+        color: Theme.textPrimary
         font {
             pixelSize: 13
             bold: true
@@ -1374,7 +1374,7 @@ ColumnLayout {
 
                         Text {
                             text: recorderDragState.previewName
-                            color: "white"
+                            color: Theme.textPrimary
                             font.bold: true
                             font.pixelSize: 12
                             elide: Text.ElideRight
@@ -1446,7 +1446,7 @@ ColumnLayout {
                     implicitHeight: Math.max(58, cardRow.implicitHeight + 16)
                     Layout.preferredHeight: implicitHeight
                     height: implicitHeight
-                    color: isBeingDragged ? "#101820" : (isDropTarget ? "#172530" : Theme.bgSurface)
+                    color: isBeingDragged ? Theme.bgSelected : (isDropTarget ? Theme.accentTint : Theme.bgSurface)
                     radius: 8
                     border.color: isBeingDragged ? Theme.accent : (isDropTarget ? Theme.accent : Theme.border)
                     border.width: isBeingDragged ? 1.5 : 1
@@ -1564,7 +1564,7 @@ ColumnLayout {
 
                                 Text {
                                     text: modelData.name ? modelData.name + " (" + modelData.ip + ")" : modelData.ip
-                                    color: "white"
+                                    color: Theme.textPrimary
                                     font.bold: true
                                     font.pixelSize: 12
                                     elide: Text.ElideRight
@@ -1589,8 +1589,8 @@ ColumnLayout {
                                     implicitWidth: sdkStatusRow.implicitWidth + 14
                                     height: 22
                                     radius: 6
-                                    color: loggedIn ? "#0e291d" : "#2c1418"
-                                    border.color: loggedIn ? "#00cc55" : "#cc3344"
+                                    color: loggedIn ? Theme.okTint : Theme.dangerTint
+                                    border.color: loggedIn ? Theme.okBorder : Theme.dangerBorder
                                     border.width: 1
 
                                     Row {
@@ -1604,7 +1604,7 @@ ColumnLayout {
                                             radius: 3.5
                                             antialiasing: true
                                             anchors.verticalCenter: parent.verticalCenter
-                                            color: sdkStatusBadge.loggedIn ? Theme.okBright : "#ff4d5e"
+                                            color: sdkStatusBadge.loggedIn ? Theme.okBright : Theme.danger
                                         }
 
                                         Text {
@@ -1656,8 +1656,8 @@ ColumnLayout {
                                     implicitWidth: streamKeyCardBetaRow.implicitWidth + 14
                                     height: 22
                                     radius: 6
-                                    color: streamKeyCardBetaHover.containsMouse ? "#3d2614" : Theme.primaryTint
-                                    border.color: "#ff9e2c"
+                                    color: streamKeyCardBetaHover.containsMouse ? Theme.primaryTint : Theme.primaryTint
+                                    border.color: Theme.primaryHighlight
                                     border.width: 1
 
                                     Row {
@@ -1677,7 +1677,7 @@ ColumnLayout {
                                         Text {
                                             anchors.verticalCenter: parent.verticalCenter
                                             text: "BETA"
-                                            color: "#ffb74d"
+                                            color: Theme.primaryHighlight
                                             font.pixelSize: 10
                                             font.bold: true
                                         }
@@ -1778,7 +1778,7 @@ ColumnLayout {
                                             anchors.fill: parent
                                             anchors.margins: 1
                                             radius: 4
-                                            color: webBtn.pressed ? "#5538bdf8" : (webBtn.hovered ? "#3838bdf8" : "transparent")
+                                            color: webBtn.pressed ? Theme.rgba(Theme.info, 0.33) : (webBtn.hovered ? "#3838bdf8" : "transparent")
                                             Behavior on color { ColorAnimation { duration: 110 } }
                                         }
                                     }
@@ -1853,7 +1853,7 @@ ColumnLayout {
                                                 color: layoutBtn.layoutExists
                                                     ? "#282dd4bf"
                                                     : (layoutBtn.canRestore
-                                                        ? (layoutBtn.pressed ? "#55ff7a00" : (layoutBtn.hovered ? "#38ff7a00" : "transparent"))
+                                                        ? (layoutBtn.pressed ? Theme.rgba(Theme.primary, 0.33) : (layoutBtn.hovered ? "#38ff7a00" : "transparent"))
                                                         : "transparent")
                                                 Behavior on color { ColorAnimation { duration: 110 } }
                                             }
@@ -1990,7 +1990,7 @@ ColumnLayout {
                                             anchors.margins: 1
                                             radius: 4
                                             color: ptzToggleBtn.ptzDisabled
-                                                ? ((ptzToggleBtn.pressed || ptzToggleBtn.hovered) ? "#55ef4444" : "#38ef4444")
+                                                ? ((ptzToggleBtn.pressed || ptzToggleBtn.hovered) ? Theme.rgba(Theme.danger, 0.33) : "#38ef4444")
                                                 : (ptzToggleBtn.pressed ? "#5522c55e" : (ptzToggleBtn.hovered ? "#3822c55e" : "transparent"))
                                             Behavior on color { ColorAnimation { duration: 110 } }
                                         }
@@ -2054,8 +2054,8 @@ ColumnLayout {
                                             anchors.margins: 1
                                             radius: 4
                                             color: editBtn.isEditingThis
-                                                ? ((editBtn.pressed || editBtn.hovered) ? "#55ff7a00" : "#40ff7a00")
-                                                : (editBtn.pressed ? "#55ff7a00" : (editBtn.hovered ? "#38ff7a00" : "transparent"))
+                                                ? ((editBtn.pressed || editBtn.hovered) ? Theme.rgba(Theme.primary, 0.33) : "#40ff7a00")
+                                                : (editBtn.pressed ? Theme.rgba(Theme.primary, 0.33) : (editBtn.hovered ? "#38ff7a00" : "transparent"))
                                             Behavior on color { ColorAnimation { duration: 110 } }
                                         }
                                         Rectangle {
@@ -2138,7 +2138,7 @@ ColumnLayout {
                                             anchors.fill: parent
                                             anchors.margins: 1
                                             radius: 4
-                                            color: delBtn.pressed ? "#66ef4444" : (delBtn.hovered ? "#44ef4444" : "transparent")
+                                            color: delBtn.pressed ? Theme.rgba(Theme.danger, 0.40) : (delBtn.hovered ? "#44ef4444" : "transparent")
                                             Behavior on color { ColorAnimation { duration: 110 } }
                                         }
                                     }
