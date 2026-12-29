@@ -631,7 +631,8 @@ ColumnLayout {
         Item {
             id: recordersDragWrapper
             visible: rootPanel.recorders.length > 0
-            implicitHeight: Math.max(recordersListCol.implicitHeight, recordersListCol.childrenRect.height)
+            implicitHeight: recordersListCol.implicitHeight
+            height: implicitHeight
             Layout.row: (rootPanel.formVisible && !rootPanel.sideBySide) ? 1 : 0
             Layout.column: 0
             Layout.fillWidth: true
@@ -642,19 +643,48 @@ ColumnLayout {
             QtObject {
                 id: recorderDragState
                 property int sourceIdx: -1
-                property int targetIdx: -1
+                property int insertSlot: -1
                 property string previewName: ""
                 property string previewIp: ""
                 property string previewCamCountLabel: "0"
                 property real draggedHeight: 64
+                readonly property int resolvedTargetIdx: {
+                    if (sourceIdx === -1 || insertSlot === -1 || insertSlot === sourceIdx || insertSlot === sourceIdx + 1) {
+                        return sourceIdx;
+                    }
+                    return insertSlot < sourceIdx ? insertSlot : insertSlot - 1;
+                }
+                readonly property bool hasValidDrop: sourceIdx !== -1 && resolvedTargetIdx !== sourceIdx
                 function reset() {
                     sourceIdx = -1;
-                    targetIdx = -1;
+                    insertSlot = -1;
                     previewName = "";
                     previewIp = "";
                     previewCamCountLabel = "0";
                     draggedHeight = 64;
                     rootPanel.isDraggingRecorder = false;
+                }
+            }
+
+            // Crisp gap-based horizontal drop indicator between cards
+            Rectangle {
+                id: recorderDropLine
+                visible: recorderDragState.hasValidDrop
+                enabled: false
+                z: 9998
+                x: 0
+                width: recordersDragWrapper.width
+                height: 4
+                radius: 2
+                color: Theme.accent
+                y: {
+                    var slot = recorderDragState.insertSlot;
+                    var count = recordersRepeater.count;
+                    if (slot <= 0 || count === 0) return -2;
+                    if (slot >= count) return recordersListCol.height - 2;
+                    var ch = recordersRepeater.itemAt(slot);
+                    if (!ch) return -2;
+                    return ch.y - Theme.settingsRecorderCardSpacing * 0.5 - 2;
                 }
             }
 
@@ -707,39 +737,28 @@ ColumnLayout {
                 }
             }
 
-            ColumnLayout {
+            Column {
                 id: recordersListCol
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.top: parent.top
+                width: parent.width
                 spacing: Theme.settingsRecorderCardSpacing
 
                 function updateRecorderDropTarget(pointerYInWrapper) {
-                    var bestIdx = recorderDragState.sourceIdx;
-                    var bestDist = 1e9;
+                    var slot = 0;
                     for (var i = 0; i < recordersRepeater.count; ++i) {
                         var ch = recordersRepeater.itemAt(i);
                         if (!ch || !ch.visible) continue;
-                        var topY = ch.mapToItem(recordersDragWrapper, 0, 0).y - (ch.pushOffsetY || 0);
-                        var bottomY = topY + ch.height;
-                        if (pointerYInWrapper >= topY - 4 && pointerYInWrapper <= bottomY + 4) {
-                            bestIdx = i;
-                            break;
-                        }
-                        var dist = Math.abs(pointerYInWrapper - (topY + bottomY) * 0.5);
-                        if (dist < bestDist) {
-                            bestDist = dist;
-                            bestIdx = i;
+                        if (ch.y + ch.height * 0.5 < pointerYInWrapper) {
+                            slot = i + 1;
                         }
                     }
-                    recorderDragState.targetIdx = bestIdx;
+                    recorderDragState.insertSlot = slot;
                 }
 
                 Repeater {
                     id: recordersRepeater
                     model: rootPanel.recorders
                     delegate: RecorderCard {
-                        Layout.fillWidth: true
+                        width: recordersListCol.width
                         recorder: modelData
                         position: index
                         count: rootPanel.recorders.length
@@ -752,26 +771,12 @@ ColumnLayout {
                         }
                         dragWrapper: recordersDragWrapper
                         isBeingDragged: recorderDragState.sourceIdx === index
-                        isDropTarget: recorderDragState.targetIdx === index && recorderDragState.sourceIdx !== index && recorderDragState.sourceIdx !== -1
-                        dropAbove: isDropTarget && recorderDragState.sourceIdx > index
-                        dropBelow: isDropTarget && recorderDragState.sourceIdx < index
-                        pushOffsetY: {
-                            if (recorderDragState.sourceIdx === -1 || recorderDragState.targetIdx === -1 || recorderDragState.sourceIdx === recorderDragState.targetIdx)
-                                return 0;
-                            if (recorderDragState.sourceIdx === index)
-                                return 0;
-                            if (recorderDragState.sourceIdx < index && index <= recorderDragState.targetIdx)
-                                return -12;
-                            if (recorderDragState.targetIdx <= index && index < recorderDragState.sourceIdx)
-                                return 12;
-                            return 0;
-                        }
                         onDragStarted: function(cardTopY, pointerY) {
                             var maxY = Math.max(0, recordersDragWrapper.height - recorderDragProxy.height);
                             recorderDragProxy.x = 0;
                             recorderDragProxy.y = Math.max(0, Math.min(maxY, cardTopY));
                             recorderDragState.sourceIdx = index;
-                            recorderDragState.targetIdx = index;
+                            recorderDragState.insertSlot = index;
                             recorderDragState.previewName = (modelData.name && String(modelData.name).trim() !== "")
                                 ? (modelData.name + " (" + modelData.ip + ")")
                                 : (modelData.ip || "");
@@ -788,7 +793,7 @@ ColumnLayout {
                         }
                         onDragFinished: {
                             var fromI = recorderDragState.sourceIdx;
-                            var toI = recorderDragState.targetIdx;
+                            var toI = recorderDragState.resolvedTargetIdx;
                             recorderDragState.reset();
                             if (fromI !== -1 && toI !== -1 && fromI !== toI) {
                                 rootPanel.moveRecorderOrder(fromI, toI);

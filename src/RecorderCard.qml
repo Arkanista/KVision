@@ -16,10 +16,6 @@ Item {
     property bool canCreateView: false
     property Item dragWrapper: null
     property bool isBeingDragged: false
-    property bool isDropTarget: false
-    property bool dropAbove: false
-    property bool dropBelow: false
-    property real pushOffsetY: 0
 
     signal openView()
     signal openCameraList()
@@ -51,43 +47,17 @@ Item {
     readonly property int shownTiles: cameras.length <= tileColumns * 2 ? cameras.length : tileColumns * 2 - 1
 
     implicitHeight: body.implicitHeight + Theme.settingsRecorderCardPadY * 2 + (Theme.settingsRecorderCardFramed ? 0 : 4)
+    height: implicitHeight
     opacity: isBeingDragged ? 0.35 : 1.0
     z: isBeingDragged ? 1 : 2
-
-    transform: Translate {
-        y: root.pushOffsetY
-        Behavior on y {
-            NumberAnimation { duration: 135; easing.type: Easing.OutCubic }
-        }
-    }
 
     Rectangle {
         anchors.fill: parent
         visible: Theme.settingsRecorderCardFramed
         color: Theme.bgPanel
-        border.color: root.isBeingDragged ? Theme.accent : (root.isDropTarget ? Theme.accent : Theme.borderCard)
-        border.width: (root.isBeingDragged || root.isDropTarget) ? 1.5 : 1
+        border.color: root.isBeingDragged ? Theme.accent : Theme.borderCard
+        border.width: root.isBeingDragged ? 1.5 : 1
         radius: Theme.settingsCardRadius
-    }
-
-    Rectangle {
-        anchors.fill: parent
-        visible: root.isDropTarget
-        color: Theme.accentTint
-        opacity: 0.45
-        radius: Theme.settingsCardRadius
-    }
-
-    Rectangle {
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.top: root.dropAbove ? parent.top : undefined
-        anchors.bottom: root.dropBelow ? parent.bottom : undefined
-        height: 3
-        radius: 1.5
-        color: Theme.accent
-        visible: root.isDropTarget
-        z: 5
     }
 
     Rectangle {
@@ -544,22 +514,26 @@ Item {
             }
         }
 
-        // Camera thumbnails grid (up to 2 rows)
-        GridLayout {
+        // Camera thumbnails grid (up to 2 rows) — plain Grid avoids stale nested Layout geometry
+        Grid {
+            id: thumbGrid
             visible: root.cameras.length > 0
             Layout.fillWidth: true
+            Layout.preferredHeight: visible ? implicitHeight : 0
             columns: root.tileColumns
             columnSpacing: 4
             rowSpacing: 4
+
+            readonly property real tileW: Math.floor(Math.max(80, (root.innerWidth - 4 * (root.tileColumns - 1)) / root.tileColumns))
+            readonly property real tileH: Math.round(tileW * 9 / 16)
 
             Repeater {
                 model: root.shownTiles
                 delegate: Rectangle {
                     readonly property var camera: root.cameras[index]
-                    readonly property real tileW: Math.max(80, (root.innerWidth - 4 * (root.tileColumns - 1)) / root.tileColumns)
 
-                    Layout.preferredWidth: tileW
-                    Layout.preferredHeight: tileW * 9 / 16
+                    width: thumbGrid.tileW
+                    height: thumbGrid.tileH
                     radius: 4
                     color: Theme.bgSidebar
                     border.color: Theme.borderSubtle
@@ -597,9 +571,8 @@ Item {
             Button {
                 id: allCamsBtn
                 visible: root.cameras.length > root.shownTiles
-                readonly property real tileW: Math.max(80, (root.innerWidth - 4 * (root.tileColumns - 1)) / root.tileColumns)
-                Layout.preferredWidth: tileW
-                Layout.preferredHeight: tileW * 9 / 16
+                width: thumbGrid.tileW
+                height: thumbGrid.tileH
                 padding: 6
                 hoverEnabled: true
 
