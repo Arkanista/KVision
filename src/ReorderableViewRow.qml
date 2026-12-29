@@ -38,7 +38,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 6
-        color: root.isDropTarget ? "#14242c" : "transparent"
+        color: root.isDropTarget ? Theme.bgSelected : "transparent"
     }
 
     // Drop indicator line (top or bottom edge)
@@ -204,7 +204,7 @@ Item {
             implicitWidth: Math.min(180, rowGroupTxt.implicitWidth + 12)
             implicitHeight: 20
             radius: 6
-            color: "#1c2d3b"
+            color: Theme.primaryTint
             border.color: Theme.primary
             border.width: 1
             Text {
@@ -456,14 +456,14 @@ Item {
                 color: hwDecodeBtn.mode === "gpu"
                     ? (hwDecodeBtn.hovered ? Theme.okTint : Theme.okTint)
                     : (hwDecodeBtn.mode === "cpu"
-                        ? (hwDecodeBtn.hovered ? "#242d37" : "#1a2027")
-                        : (hwDecodeBtn.hovered ? "#173245" : Theme.infoTint))
+                        ? (hwDecodeBtn.hovered ? Theme.bgHover : Theme.bgSurface)
+                        : (hwDecodeBtn.hovered ? Theme.bgSelected : Theme.infoTint))
                 radius: 6
                 border.color: hwDecodeBtn.mode === "gpu"
                     ? Theme.ok
                     : (hwDecodeBtn.mode === "cpu"
-                        ? (hwDecodeBtn.hovered ? Theme.textSubtle : Theme.textSubtle)
-                        : (hwDecodeBtn.hovered ? Theme.info : "#2b6b8f"))
+                        ? (hwDecodeBtn.hovered ? Theme.borderHover : Theme.textSubtle)
+                        : (hwDecodeBtn.hovered ? Theme.infoHover : Theme.info))
                 border.width: hwDecodeBtn.mode === "" ? 1 : 1.2
             }
             onClicked: {
@@ -529,7 +529,7 @@ Item {
                 width: 14
                 height: 14
                 source: {
-                    var colorStr = !activateBtn.enabled ? Theme.svg(Theme.textDisabled) : (activateBtn.pressed ? Theme.svg(Theme.iconHover) : (activateBtn.highlighted ? Theme.svg(Theme.iconHover) : (activateBtn.hovered ? Theme.svg(Theme.iconHover) : Theme.svg(Theme.iconMuted))));
+                    var colorStr = !activateBtn.enabled ? Theme.svg(Theme.textDisabled) : (activateBtn.pressed ? Theme.svg(Theme.textOnPrimary) : (activateBtn.highlighted ? Theme.svg(Theme.textOnPrimary) : (activateBtn.hovered ? Theme.svg(Theme.iconHover) : Theme.svg(Theme.iconMuted))));
                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polygon points='6 3 20 12 6 21 6 3'></polygon></svg>";
                 }
             }

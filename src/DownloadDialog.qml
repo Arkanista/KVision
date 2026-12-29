@@ -228,7 +228,7 @@ Dialog {
             }
             var defaultSavePath = moviesPath + "/" + filename;
             
-            var slotColors = [Theme.accent, "#e0aaff", "#70e000", "#ff5c8a"];
+            var slotColors = Theme.isDark ? [Theme.accent, "#e0aaff", "#70e000", "#ff5c8a"] : [Theme.accent, "#7c3aed", "#15803d", "#db2777"];
             var camColor = cam.slotColor ? cam.slotColor : slotColors[i % slotColors.length];
 
             downloadModel.append({
@@ -1558,7 +1558,7 @@ Dialog {
                                     id: camCard
                                     Layout.fillWidth: true
                                     implicitHeight: cardInnerCol.implicitHeight + 20
-                                    color: model.downloadEnabled ? Theme.bgSurface : "#161d24"
+                                    color: model.downloadEnabled ? Theme.bgSurface : Theme.bgSurfaceAlt
                                     opacity: model.downloadEnabled ? 1.0 : 0.55
                                     border.color: Theme.border
                                     border.width: 1
@@ -1686,7 +1686,7 @@ Dialog {
                                                     }
                                                     Text {
                                                         text: (model.recorderName ? (model.recorderName + " · ") : "") + "CH " + model.channelId
-                                                        color: "#7d8fa0"
+                                                        color: Theme.textMuted
                                                         font.pixelSize: 10
                                                         elide: Text.ElideRight
                                                         Layout.fillWidth: true
@@ -1746,7 +1746,7 @@ Dialog {
                                         Rectangle {
                                             Layout.fillWidth: true
                                             height: 1
-                                            color: "#22303d"
+                                            color: Theme.borderSubtle
                                             visible: model.isDownloading || model.statusText !== ""
                                         }
 
@@ -1828,7 +1828,7 @@ Dialog {
 
                                             Text {
                                                 text: model.statusText
-                                                color: model.downloadSuccess ? Theme.ok : (model.downloadFailed ? Theme.dangerHover : "#9fb2c3")
+                                                color: model.downloadSuccess ? Theme.ok : (model.downloadFailed ? Theme.dangerHover : Theme.textSecondary)
                                                 font.pixelSize: 11
                                                 font.bold: !!model.downloadSuccess || !!model.downloadFailed
                                                 elide: Text.ElideRight
@@ -1940,16 +1940,34 @@ Dialog {
                 text: downloadDialog.isAnyDownloading() ? qsTr("LNG_00022") : qsTr("LNG_00021")
                 isPrimary: !downloadDialog.isAnyDownloading()
                 iconSource: downloadDialog.isAnyDownloading()
-                    ? "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconHover) + "' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><rect x='6' y='6' width='12' height='12' rx='1'></rect></svg>"
-                    : "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconHover) + "' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'></path><polyline points='7 10 12 15 17 10'></polyline><line x1='12' y1='15' x2='12' y2='3'></line></svg>"
+                    ? "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconOnDanger) + "' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><rect x='6' y='6' width='12' height='12' rx='1'></rect></svg>"
+                    : "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.textOnPrimary) + "' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'></path><polyline points='7 10 12 15 17 10'></polyline><line x1='12' y1='15' x2='12' y2='3'></line></svg>"
                 enabled: downloadDialog.isAnyDownloading() || downloadDialog.isAnyEnabled()
+                contentItem: Row {
+                    anchors.centerIn: parent
+                    spacing: 4
+                    Image {
+                        source: primaryActionBtn.iconSource
+                        width: Theme.iconSizeMd
+                        height: Theme.iconSizeMd
+                        sourceSize: Qt.size(width, height)
+                        anchors.verticalCenter: parent.verticalCenter
+                    }
+                    Text {
+                        text: primaryActionBtn.text
+                        font.bold: true
+                        font.pixelSize: Theme.fontSizeMd
+                        color: downloadDialog.isAnyDownloading() ? Theme.textOnDanger : Theme.textOnPrimary
+                        verticalAlignment: Text.AlignVCenter
+                    }
+                }
                 background: Rectangle {
                     color: downloadDialog.isAnyDownloading()
-                        ? (primaryActionBtn.pressed ? "#a71d1d" : (primaryActionBtn.hovered ? "#e03131" : "#c92a2a"))
+                        ? (primaryActionBtn.pressed ? Theme.dangerDeep : (primaryActionBtn.hovered ? Theme.dangerHover : Theme.dangerBase))
                         : (primaryActionBtn.pressed ? Theme.primaryPressed : (primaryActionBtn.hovered ? Theme.primaryHover : Theme.primary))
                     radius: primaryActionBtn.cornerRadius >= 0 ? primaryActionBtn.cornerRadius : height / 2
                     border.color: downloadDialog.isAnyDownloading()
-                        ? (primaryActionBtn.hovered ? "#ff8787" : "#ff5c5c")
+                        ? (primaryActionBtn.hovered ? Theme.dangerHover : Theme.dangerBorder)
                         : (primaryActionBtn.hovered ? Theme.primaryHighlight : Theme.primary)
                     border.width: 1
                     opacity: primaryActionBtn.enabled ? 1.0 : 0.45

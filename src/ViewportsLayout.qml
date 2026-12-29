@@ -475,8 +475,8 @@ FocusScope {
                            && /\/Streaming\/Channels\/\d+02$/.test(errorSource)
                            && !player.rtspPortUnreachable
                            && !player.subStreamEverPresented
-                           && player.consecutiveSubStreamFailures >= 2) {
-                    console.log("[ViewportsLayout] Sub-stream failed twice while RTSP port is reachable; falling back to Main Stream for viewport " + index);
+                           && player.consecutiveSubStreamFailures >= 3) {
+                    console.log("[ViewportsLayout] Sub-stream failed 3 times while RTSP port is reachable; falling back to Main Stream for viewport " + index);
                     viewportItem.d2SecondaryUrlFailed = true;
                 }
             };
@@ -1180,6 +1180,7 @@ FocusScope {
                         property int streamMode: model.streamMode
                         property string videoFillMode: model.videoFillMode || ""
 
+                        onUrlChanged: secondaryUrlFailed = false
                         onSecondaryUrlChanged: secondaryUrlFailed = false
 
                         property int topIndex: spanningIndex(viewport.column + viewport.cursorColumnOffset,
@@ -2006,6 +2007,7 @@ FocusScope {
                                 onClicked: {
                                     if (!reloadMenuItem.itemEnabled) return;
                                     contextMenu.close();
+                                    viewport.d2SecondaryUrlFailed = false;
                                     var player = playerPool.activePlayersMap[model.index];
                                     if (player) {
                                         player.reload();
@@ -2354,6 +2356,12 @@ FocusScope {
                             }
                             
                             onTriggered: {
+                                viewport.d2SecondaryUrlFailed = false;
+                                var p = playerPool.activePlayersMap[model.index];
+                                if (p) {
+                                    p.consecutiveSubStreamFailures = 0;
+                                    p.subStreamEverPresented = false;
+                                }
                                 var item = root.model.get(model.index);
                                 if (item) {
                                     item.streamMode = 0;
@@ -2454,6 +2462,12 @@ FocusScope {
                             }
                             
                             onTriggered: {
+                                viewport.d2SecondaryUrlFailed = false;
+                                var p = playerPool.activePlayersMap[model.index];
+                                if (p) {
+                                    p.consecutiveSubStreamFailures = 0;
+                                    p.subStreamEverPresented = false;
+                                }
                                 var item = root.model.get(model.index);
                                 if (item) {
                                     item.streamMode = 2;

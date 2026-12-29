@@ -175,6 +175,7 @@ FocusScope {
     readonly property string liveQuality: root.isQuickPlayback ? "MAIN" : (root.activeIsSubStream ? "SUB" : "MAIN")
     readonly property string liveProtocol: {
         if (root.isDemoViewport) return "Demo";
+        if (root.useSdkLive) return "HikSDK";
         if (root.isHikvision && typeof hikPlayerSettings !== "undefined" && !hikPlayerSettings.useRealStreams) return "HikSDK";
         if (!root.isHikvision && root.source.toString().indexOf("http") === 0) return "HTTP";
         return "RTSP";
@@ -239,7 +240,7 @@ FocusScope {
     
     readonly property var playbackState: activePlayerIndex === 1 ? qmlAvPlayer1.playbackState : qmlAvPlayer2.playbackState
     readonly property var status: activePlayerIndex === 1 ? qmlAvPlayer1.status : qmlAvPlayer2.status
-    readonly property bool activeIsSubStream: isDemoViewport ? isSubStream : (activePlayerIndex === 1 ? qmlAvPlayer1.isSubStreamOfPlayer : qmlAvPlayer2.isSubStreamOfPlayer)
+    readonly property bool activeIsSubStream: (isDemoViewport || useSdkLive) ? isSubStream : (activePlayerIndex === 1 ? qmlAvPlayer1.isSubStreamOfPlayer : qmlAvPlayer2.isSubStreamOfPlayer)
     property string source: ""
     
     readonly property bool isHikvision: String(source).indexOf("hikvision://") !== -1
@@ -258,6 +259,7 @@ FocusScope {
     property int reconnectAttempts: 0
     property int consecutiveSubStreamFailures: 0
     property bool subStreamEverPresented: false
+    property bool relaxedProbeActive: false
     property string username: ""
     property string password: ""
     property int channelId: 1
@@ -476,6 +478,7 @@ FocusScope {
             }
             
             console.log("[Player] Seamless switch timer triggered: Switching activePlayerIndex from " + activePlayerIndex + " to " + targetPlayerIndex);
+            seamlessSwitchTimeoutTimer.stop();
             
             oldPlayer.muted = true;
             player.muted = root.muted;
@@ -490,6 +493,45 @@ FocusScope {
                 }
             });
         }
+    }
+
+    Timer {
+        id: seamlessSwitchTimeoutTimer
+        interval: 8000
+        repeat: false
+        onTriggered: {
+            if (!root.visible || root.isQuickPlayback || root.pausedForArchive || root.activeStreamUrl === "") {
+                return;
+            }
+            console.log("[Player] Seamless switch timed out waiting for first frame; releasing old stream and retrying target URL.");
+            seamlessSwitchTimer.stop();
+            qmlAvPlayer1.source = "";
+            qmlAvPlayer1.isSubStreamOfPlayer = false;
+            qmlAvPlayer2.source = "";
+            qmlAvPlayer2.isSubStreamOfPlayer = false;
+            activePlayerIndex = 1;
+            if (!root.isRemoteRecorder && !root.rtspPortUnreachable) {
+                root.relaxedProbeActive = true;
+            }
+            qmlAvPlayer1.hwAccelPriority = root.isFullScreen;
+            qmlAvPlayer1.isSubStreamOfPlayer = root.isSubStream;
+            qmlAvPlayer1.source = root.activeStreamUrl;
+            qmlAvPlayer1.play();
+        }
+    }
+
+    function scheduleAutoReconnect(overrideDelayMs) {
+        if (activeStreamUrl === "" || root.isQuickPlayback || root.pausedForArchive || autoReconnectTimer.running) {
+            return;
+        }
+        var backoffMs = (overrideDelayMs !== undefined && overrideDelayMs >= 0)
+                      ? overrideDelayMs
+                      : (root.isRemoteRecorder
+                          ? Math.min(3000 * Math.pow(2, root.reconnectAttempts), 15000)
+                          : 5000);
+        autoReconnectTimer.interval = backoffMs;
+        console.log("[Player] Stream lost connection. Starting auto-reconnect timer (" + backoffMs + " ms).");
+        autoReconnectTimer.start();
     }
 
     Timer {
@@ -518,13 +560,20 @@ FocusScope {
         onTriggered: {
             if (activeStreamUrl !== "" && !root.isQuickPlayback && !root.pausedForArchive) {
                 var activePlayer = activePlayerIndex === 1 ? qmlAvPlayer1 : qmlAvPlayer2;
-                if (activePlayer.status === MediaPlayer.LoadingMedia || activePlayer.status === MediaPlayer.LoadedMedia || activePlayer.status === MediaPlayer.Buffered) {
+                if (activePlayer.status === MediaPlayer.Loading || activePlayer.status === MediaPlayer.Loaded || activePlayer.status === MediaPlayer.Buffering || activePlayer.status === MediaPlayer.Buffered) {
                     console.log("[Player] Stream is already loading/loaded, skipping reconnect.");
                     return;
                 }
+                var inactivePlayer = activePlayerIndex === 1 ? qmlAvPlayer2 : qmlAvPlayer1;
+                inactivePlayer.source = "";
+                inactivePlayer.isSubStreamOfPlayer = false;
                 root.reconnectAttempts = Math.min(root.reconnectAttempts + 1, 4);
                 console.log("[Player] Auto-reconnecting stream: " + activeCameraId + " (attempt " + root.reconnectAttempts + ")");
                 activePlayer.source = "";
+                if (!root.isRemoteRecorder && !root.rtspPortUnreachable) {
+                    root.relaxedProbeActive = true;
+                }
+                activePlayer.isSubStreamOfPlayer = root.isSubStream;
                 activePlayer.source = activeStreamUrl;
                 activePlayer.play();
             } else {
@@ -856,6 +905,7 @@ FocusScope {
             staggerStartTimer.pendingUrl = "";
             autoReconnectTimer.stop();
             seamlessSwitchTimer.stop();
+            seamlessSwitchTimeoutTimer.stop();
             qmlAvPlayer1.source = "";
             qmlAvPlayer1.isSubStreamOfPlayer = false;
             qmlAvPlayer2.source = "";
@@ -875,6 +925,7 @@ FocusScope {
             staggerStartTimer.pendingUrl = "";
             autoReconnectTimer.stop();
             seamlessSwitchTimer.stop();
+            seamlessSwitchTimeoutTimer.stop();
             qmlAvPlayer1.source = "";
             qmlAvPlayer1.isSubStreamOfPlayer = false;
             qmlAvPlayer2.source = "";
@@ -891,6 +942,7 @@ FocusScope {
             staggerStartTimer.pendingUrl = "";
             autoReconnectTimer.stop();
             seamlessSwitchTimer.stop();
+            seamlessSwitchTimeoutTimer.stop();
             qmlAvPlayer1.source = "";
             qmlAvPlayer1.isSubStreamOfPlayer = false;
             qmlAvPlayer2.source = "";
@@ -930,6 +982,7 @@ FocusScope {
             activeStreamUrl = "";
             activeCameraId = "";
             seamlessSwitchTimer.stop();
+            seamlessSwitchTimeoutTimer.stop();
             return;
         }
 
@@ -954,6 +1007,7 @@ FocusScope {
             if (String(activePlayer.source) === newUrl && activePlayer.playbackState === MediaPlayer.PlayingState) {
                 console.log("[Player] Active player already playing target URL: " + newUrl + ". Cancelling pending quality switch.");
                 seamlessSwitchTimer.stop();
+                seamlessSwitchTimeoutTimer.stop();
                 inactivePlayer.source = "";
                 inactivePlayer.isSubStreamOfPlayer = false;
                 activeStreamUrl = newUrl;
@@ -966,15 +1020,18 @@ FocusScope {
             inactivePlayer.source = newUrl;
             inactivePlayer.play();
             activeStreamUrl = newUrl;
+            seamlessSwitchTimeoutTimer.restart();
         } else {
             console.log("[Player] Different camera: switching immediately to URL: " + newUrl);
             seamlessSwitchTimer.stop();
+            seamlessSwitchTimeoutTimer.stop();
             staggerStartTimer.stop();
             autoReconnectTimer.stop();
             if (newCameraId !== activeCameraId) {
                 root.reconnectAttempts = 0;
                 root.consecutiveSubStreamFailures = 0;
                 root.subStreamEverPresented = false;
+                root.relaxedProbeActive = false;
                 root.rtspPortUnreachable = false;
             }
             activePlayerIndex = 1;
@@ -1023,6 +1080,17 @@ FocusScope {
         }
     }
 
+    function handleFramePresented(playerIndex) {
+        root.reconnectAttempts = 0;
+        root.rtspPortUnreachable = false;
+        var curSub = playerIndex === 1 ? qmlAvPlayer1.isSubStreamOfPlayer : qmlAvPlayer2.isSubStreamOfPlayer;
+        if (curSub) {
+            root.subStreamEverPresented = true;
+            root.consecutiveSubStreamFailures = 0;
+        }
+        checkSeamlessSwitch(playerIndex);
+    }
+
     function handlePlayerStatus(playerIndex, status) {
         if (status === MediaPlayer.InvalidMedia || status === MediaPlayer.EndOfMedia) {
             if (status === MediaPlayer.InvalidMedia && root.isHikvision && root.recorderIp !== "") {
@@ -1036,32 +1104,16 @@ FocusScope {
                     }
                 }
             }
-            if (playerIndex === activePlayerIndex && activeStreamUrl !== "" && !root.isQuickPlayback && !root.pausedForArchive) {
-                if (!autoReconnectTimer.running) {
-                    var backoffMs = root.isRemoteRecorder
-                                  ? Math.min(3000 * Math.pow(2, root.reconnectAttempts), 15000)
-                                  : 5000;
-                    autoReconnectTimer.interval = backoffMs;
-                    console.log("[Player] Stream lost connection. Starting auto-reconnect timer (" + backoffMs + " ms).");
-                    autoReconnectTimer.start();
-                }
+            if (playerIndex === activePlayerIndex) {
+                scheduleAutoReconnect();
             }
-        } else if (status === MediaPlayer.LoadedMedia || status === MediaPlayer.Buffered || status === MediaPlayer.PlayingState) {
+        } else if (status === MediaPlayer.Loaded || status === MediaPlayer.Buffered) {
             if (playerIndex === activePlayerIndex) {
                 autoReconnectTimer.stop();
             }
+            root.rtspPortUnreachable = false;
 
-            if (status === MediaPlayer.Buffered) {
-                root.reconnectAttempts = 0;
-                root.rtspPortUnreachable = false;
-                var curSub = playerIndex === 1 ? qmlAvPlayer1.isSubStreamOfPlayer : qmlAvPlayer2.isSubStreamOfPlayer;
-                if (curSub) {
-                    root.subStreamEverPresented = true;
-                    root.consecutiveSubStreamFailures = 0;
-                }
-            }
-
-            if (status === MediaPlayer.LoadedMedia && root.isHikvision && typeof HikvisionManager !== "undefined") {
+            if (status === MediaPlayer.Loaded && root.isHikvision && typeof HikvisionManager !== "undefined" && HikvisionManager.isLogged(root.recorderIp)) {
                 var isSub = playerIndex === 1 ? qmlAvPlayer1.isSubStreamOfPlayer : qmlAvPlayer2.isSubStreamOfPlayer;
                 console.log("[Player] Stream Loaded. Requesting I-Frame on camera: " + root.channelId + " (sub=" + isSub + ")");
                 HikvisionManager.forceIFrame(root.recorderIp, root.sdkPort || root.recorderPort || 8000, root.username, root.password, root.channelId, isSub);
@@ -1075,22 +1127,24 @@ FocusScope {
         if (playerIndex === activePlayerIndex) {
             return;
         }
+
+        var targetPlayer = playerIndex === 1 ? qmlAvPlayer1 : qmlAvPlayer2;
+        if (String(targetPlayer.source) !== activeStreamUrl) {
+            return;
+        }
         
         if (status === MediaPlayer.Buffered) {
             checkSeamlessSwitch(playerIndex);
         }
-        else if (status === MediaPlayer.InvalidMedia) {
-            console.log("[Player] Seamless switch failed: Inactive player " + playerIndex + " failed to load. Switching to show error.");
+        else if (status === MediaPlayer.InvalidMedia || status === MediaPlayer.EndOfMedia) {
+            console.log("[Player] Seamless switch failed: Inactive player " + playerIndex + " failed to load. Releasing old stream and scheduling retry.");
+            seamlessSwitchTimer.stop();
+            seamlessSwitchTimeoutTimer.stop();
+            var oldPlayer = playerIndex === 1 ? qmlAvPlayer2 : qmlAvPlayer1;
+            oldPlayer.source = "";
+            oldPlayer.isSubStreamOfPlayer = false;
             activePlayerIndex = playerIndex;
-            
-            var targetIndex = playerIndex;
-            Qt.callLater(function() {
-                if (activePlayerIndex === targetIndex) {
-                    var oldPlayer = targetIndex === 1 ? qmlAvPlayer2 : qmlAvPlayer1;
-                    oldPlayer.source = "";
-                    oldPlayer.isSubStreamOfPlayer = false;
-                }
-            });
+            scheduleAutoReconnect(root.reconnectAttempts === 0 ? 1500 : undefined);
         }
     }
 
@@ -1174,6 +1228,8 @@ FocusScope {
         } else {
             timer.stop();
             hwSwitchTimer.stop();
+            seamlessSwitchTimer.stop();
+            seamlessSwitchTimeoutTimer.stop();
             staggerStartTimer.stop();
             staggerStartTimer.pendingUrl = "";
             autoReconnectTimer.stop();
@@ -1328,6 +1384,8 @@ FocusScope {
         }
         timer.stop();
         hwSwitchTimer.stop();
+        seamlessSwitchTimer.stop();
+        seamlessSwitchTimeoutTimer.stop();
         staggerStartTimer.stop();
         staggerStartTimer.pendingUrl = "";
         autoReconnectTimer.stop();
@@ -1730,6 +1788,12 @@ FocusScope {
                     avOpts["demuxer_timeout"] = 20000000;
                     avOpts["rtsp_transport"] = "tcp";
                     delete avOpts["fflags"];
+                } else if (root.relaxedProbeActive) {
+                    var curAnalyze = Number(avOpts["analyzeduration"]) || 0;
+                    var curProbe = Number(avOpts["probesize"]) || 0;
+                    avOpts["analyzeduration"] = Math.max(curAnalyze, 2000000);
+                    avOpts["probesize"] = Math.max(curProbe, 1500000);
+                    delete avOpts["fflags"];
                 }
                 if (typeof generalSettings !== "undefined" && generalSettings.disableAudio) {
                     avOpts["allowed_media_types"] = "video";
@@ -1758,7 +1822,7 @@ FocusScope {
 
             onFramePresentedChanged: {
                 if (framePresented) {
-                    checkSeamlessSwitch(1);
+                    handleFramePresented(1);
                 }
             }
 
@@ -1800,6 +1864,12 @@ FocusScope {
                     avOpts2["demuxer_timeout"] = 20000000;
                     avOpts2["rtsp_transport"] = "tcp";
                     delete avOpts2["fflags"];
+                } else if (root.relaxedProbeActive) {
+                    var curAnalyze2 = Number(avOpts2["analyzeduration"]) || 0;
+                    var curProbe2 = Number(avOpts2["probesize"]) || 0;
+                    avOpts2["analyzeduration"] = Math.max(curAnalyze2, 2000000);
+                    avOpts2["probesize"] = Math.max(curProbe2, 1500000);
+                    delete avOpts2["fflags"];
                 }
                 if (typeof generalSettings !== "undefined" && generalSettings.disableAudio) {
                     avOpts2["allowed_media_types"] = "video";
@@ -1828,7 +1898,7 @@ FocusScope {
 
             onFramePresentedChanged: {
                 if (framePresented) {
-                    checkSeamlessSwitch(2);
+                    handleFramePresented(2);
                 }
             }
 
@@ -1903,7 +1973,7 @@ FocusScope {
                     text: {
                         var quality = root.isQuickPlayback ? "MAIN" : (root.activeIsSubStream ? "SUB" : "MAIN");
                         var protocol = "RTSP";
-                        if (root.isHikvision && typeof hikPlayerSettings !== "undefined" && !hikPlayerSettings.useRealStreams) {
+                        if (root.useSdkLive || (root.isHikvision && typeof hikPlayerSettings !== "undefined" && !hikPlayerSettings.useRealStreams)) {
                             protocol = "HikSDK";
                         } else if (!root.isHikvision && root.source.toString().indexOf("http") === 0) {
                             protocol = "HTTP";
@@ -1974,7 +2044,7 @@ FocusScope {
                     height: Math.max(7, (typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8) - 1)
                     color: root.activeIsSubStream && !root.isQuickPlayback ? "#44ff7a00" : Theme.rgba(Theme.accent, 0.27)
                     anchors.verticalCenter: parent.verticalCenter
-                    visible: root.isQuickPlayback ? false : (!root.isHikvision || hikPlayerSettings.useRealStreams)
+                    visible: (root.isQuickPlayback || root.useSdkLive) ? false : (!root.isHikvision || hikPlayerSettings.useRealStreams)
                 }
                 
                 Text {
@@ -1983,7 +2053,7 @@ FocusScope {
                     font {
                         pixelSize: typeof viewSettings !== "undefined" ? viewSettings.viewportBadgeFontSize : 8
                     }
-                    visible: root.isQuickPlayback ? false : (!root.isHikvision || hikPlayerSettings.useRealStreams)
+                    visible: (root.isQuickPlayback || root.useSdkLive) ? false : (!root.isHikvision || hikPlayerSettings.useRealStreams)
                 }
 
                 Rectangle {
@@ -3204,8 +3274,17 @@ FocusScope {
                 bottom: parent.bottom
             }
             height: 46
-            color: root.isFullScreen ? "#801c242c" : "#661c242c"
+            color: Theme.rgba(Theme.osdActionBarBgBase, root.isFullScreen ? 0.84 : 0.78)
             visible: root.isQuickPlayback
+
+            Rectangle {
+                anchors.top: parent.top
+                anchors.left: parent.left
+                anchors.right: parent.right
+                height: 1
+                color: Theme.osdBorder
+                z: 2
+            }
 
             MouseArea {
                 anchors.fill: parent
@@ -3266,7 +3345,7 @@ FocusScope {
 
                 background: Rectangle {
                     anchors.fill: parent
-                    color: "#330a0a0c"
+                    color: Theme.rgba(Theme.osdBgStrong, 0.85)
 
                     Canvas {
                         id: qpTimelineCanvas
@@ -3278,7 +3357,7 @@ FocusScope {
                             var clockOffsetMs = root.getQuickPlaybackClockOffsetMs();
 
                             // 1. Availability segments
-                            ctx.fillStyle = root.isFullScreen ? "rgba(0, 245, 212, 0.55)" : "rgba(0, 245, 212, 0.45)";
+                            ctx.fillStyle = Theme.rgba(Theme.osdAccent, root.isFullScreen ? 0.55 : 0.45);
                             for (var k = 0; k < root.quickPlaybackSegments.length; k++) {
                                 var seg = root.quickPlaybackSegments[k];
                                 if (!seg) continue;
@@ -3293,11 +3372,11 @@ FocusScope {
                                 }
                             }
 
-                            // 1b. Classic Motion detection markers (thin top line in vivid yellow)
+                            // 1b. Classic Motion detection markers (thin top line in vivid amber)
                             if (root.quickPlaybackActivationTime && root.quickPlaybackMotionSegments.length > 0) {
                                 var mWindowStartMs = root.quickPlaybackActivationTime.getTime() - 1800000;
                                 var mWindowEndMs = root.quickPlaybackActivationTime.getTime();
-                                ctx.fillStyle = "#ffe600";
+                                ctx.fillStyle = Theme.svgHex(Theme.osdWarn);
                                 for (var mk = 0; mk < root.quickPlaybackMotionSegments.length; mk++) {
                                     var mSeg = root.quickPlaybackMotionSegments[mk];
                                     if (!mSeg) continue;
@@ -3345,6 +3424,11 @@ FocusScope {
                         }
 
                         Connections {
+                            target: Theme
+                            function onCurrentThemeIdChanged() { qpTimelineCanvas.requestPaint(); }
+                        }
+
+                        Connections {
                             target: root
                             function onQuickPlaybackSegmentsChanged() { qpTimelineCanvas.requestPaint(); }
                             function onQuickPlaybackMotionSegmentsChanged() { qpTimelineCanvas.requestPaint(); }
@@ -3374,7 +3458,7 @@ FocusScope {
                     y: qpSlider.topPadding
                     implicitWidth: 2
                     implicitHeight: 18
-                    color: "red"
+                    color: Theme.osdDanger
                 }
             }
 
@@ -3397,12 +3481,18 @@ FocusScope {
                     isMini: true
                     isTransparent: true
                     iconSource: {
-                        var colorStr = Theme.svg(Theme.iconHover);
+                        var colorStr = Theme.svg(qpPlayPauseBtn.hovered ? Theme.osdAccent : Theme.osdText);
                         if (root.isQuickPlaybackPaused) {
                             return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + colorStr + "' stroke='none'><polygon points='8 5 19 12 8 19 8 5'></polygon></svg>";
                         } else {
                             return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + colorStr + "' stroke='none'><rect x='6' y='4' width='4' height='16' rx='1'></rect><rect x='14' y='4' width='4' height='16' rx='1'></rect></svg>";
                         }
+                    }
+                    background: Rectangle {
+                        color: qpPlayPauseBtn.pressed ? Theme.rgba(Theme.osdText, 0.22) : (qpPlayPauseBtn.hovered ? Theme.rgba(Theme.osdText, 0.14) : "transparent")
+                        radius: height / 2
+                        border.color: qpPlayPauseBtn.hovered ? Theme.osdAccent : Theme.rgba(Theme.osdText, 0.22)
+                        border.width: 1
                     }
                     onClicked: {
                         root.isQuickPlaybackPaused = !root.isQuickPlaybackPaused;
@@ -3444,6 +3534,20 @@ FocusScope {
                     text: root.quickPlaybackSpeed + "x"
                     isMini: true
                     isTransparent: true
+                    contentItem: Text {
+                        text: qpSpeedBtn.text
+                        color: qpSpeedBtn.hovered ? Theme.osdAccent : Theme.osdText
+                        font.bold: true
+                        font.pixelSize: Theme.fontSizeXs
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+                    }
+                    background: Rectangle {
+                        color: qpSpeedBtn.pressed ? Theme.rgba(Theme.osdText, 0.22) : (qpSpeedBtn.hovered ? Theme.rgba(Theme.osdText, 0.14) : "transparent")
+                        radius: height / 2
+                        border.color: qpSpeedBtn.hovered ? Theme.osdAccent : Theme.rgba(Theme.osdText, 0.22)
+                        border.width: 1
+                    }
                     onClicked: {
                         if (root.quickPlaybackSpeed === 1) root.quickPlaybackSpeed = 2;
                         else if (root.quickPlaybackSpeed === 2) root.quickPlaybackSpeed = 4;
@@ -3463,7 +3567,7 @@ FocusScope {
                     focusPolicy: Qt.NoFocus
                     isMini: true
                     isTransparent: false
-                    iconSource: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconHover) + "' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='6' x2='6' y2='18'></line><line x1='6' y1='6' x2='18' y2='18'></line></svg>"
+                    iconSource: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconOnDanger) + "' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='6' x2='6' y2='18'></line><line x1='6' y1='6' x2='18' y2='18'></line></svg>"
                     background: Rectangle {
                         color: qpCloseBtn.pressed
                             ? "rgba(185, 28, 28, 0.95)"
@@ -3512,12 +3616,18 @@ FocusScope {
         if (activeStreamUrl !== "" && !root.isQuickPlayback && !root.pausedForArchive) {
             console.log("[Player] Manual reload triggered for: " + activeCameraId);
             seamlessSwitchTimer.stop();
+            seamlessSwitchTimeoutTimer.stop();
+            autoReconnectTimer.stop();
+            root.consecutiveSubStreamFailures = 0;
+            root.subStreamEverPresented = false;
+            root.reconnectAttempts = 0;
             var inactivePlayer = activePlayerIndex === 1 ? qmlAvPlayer2 : qmlAvPlayer1;
             inactivePlayer.source = "";
             inactivePlayer.isSubStreamOfPlayer = false;
             var activePlayer = activePlayerIndex === 1 ? qmlAvPlayer1 : qmlAvPlayer2;
             activePlayer.hwAccelPriority = root.isFullScreen;
             activePlayer.source = "";
+            activePlayer.isSubStreamOfPlayer = root.isSubStream;
             activePlayer.source = activeStreamUrl;
             activePlayer.play();
         }
@@ -3529,13 +3639,14 @@ FocusScope {
         staggerStartTimer.stop();
         staggerStartTimer.pendingUrl = "";
         autoReconnectTimer.stop();
+        seamlessSwitchTimer.stop();
+        seamlessSwitchTimeoutTimer.stop();
         qmlAvPlayer1.source = "";
         qmlAvPlayer1.isSubStreamOfPlayer = false;
         qmlAvPlayer2.source = "";
         qmlAvPlayer2.isSubStreamOfPlayer = false;
         activeStreamUrl = "";
         activeCameraId = "";
-        seamlessSwitchTimer.stop();
     }
 
     function parseUri(uri) {

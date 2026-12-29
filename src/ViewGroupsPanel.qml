@@ -43,16 +43,16 @@ ColumnLayout {
         return "data:image/svg+xml;utf8," +
                "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'>" +
                "<rect x='5.5' y='2' width='13' height='6.5' rx='1.5' stroke='" + c + "' stroke-width='2'/>" +
-               "<circle cx='8.5' cy='5.25' r='1.1' fill=Theme.svg(Theme.iconPrimary)/>" +
+               "<circle cx='8.5' cy='5.25' r='1.1' fill='" + Theme.svg(Theme.iconPrimary) + "'/>" +
                "<line x1='11.5' y1='5.25' x2='15.5' y2='5.25' stroke='" + c + "' stroke-width='1.6' stroke-linecap='round'/>" +
                "<line x1='12' y1='8.5' x2='12' y2='12' stroke='" + c + "' stroke-width='1.8'/>" +
                "<line x1='6' y1='12' x2='18' y2='12' stroke='" + c + "' stroke-width='1.8' stroke-linecap='round'/>" +
                "<line x1='6' y1='12' x2='6' y2='15' stroke='" + c + "' stroke-width='1.8'/>" +
                "<line x1='18' y1='12' x2='18' y2='15' stroke='" + c + "' stroke-width='1.8'/>" +
                "<rect x='1.5' y='15' width='9' height='6.5' rx='1.5' stroke='" + c + "' stroke-width='2'/>" +
-               "<circle cx='4.5' cy='18.25' r='1.1' fill=Theme.svg(Theme.iconPrimary)/>" +
+               "<circle cx='4.5' cy='18.25' r='1.1' fill='" + Theme.svg(Theme.iconPrimary) + "'/>" +
                "<rect x='13.5' y='15' width='9' height='6.5' rx='1.5' stroke='" + c + "' stroke-width='2'/>" +
-               "<circle cx='16.5' cy='18.25' r='1.1' fill=Theme.svg(Theme.iconPrimary)/>" +
+               "<circle cx='16.5' cy='18.25' r='1.1' fill='" + Theme.svg(Theme.iconPrimary) + "'/>" +
                "</svg>";
     }
 
@@ -687,7 +687,7 @@ ColumnLayout {
                     }
                     background: Rectangle {
                         radius: 5
-                        color: addSeparatorBtn.hovered ? "#1d2c36" : Theme.bgSurface
+                        color: addSeparatorBtn.hovered ? Theme.bgHover : Theme.bgSurface
                         border.color: addSeparatorBtn.hovered ? Theme.accent : Theme.border
                         border.width: 1
                     }
@@ -731,7 +731,7 @@ ColumnLayout {
                     height: 28
                     width: Math.min(200, topDragTxt.implicitWidth + 24)
                     radius: 6
-                    color: "#1c2e38"
+                    color: Theme.bgPopup
                     border.color: Theme.accent
                     border.width: 1
                     opacity: 0.94
@@ -774,8 +774,8 @@ ColumnLayout {
                             implicitWidth: isSep ? (sepRow.implicitWidth + 10) : (chipRow.implicitWidth + 16)
                             radius: isSep ? 4 : 6
                             opacity: isDragged ? 0.35 : 1.0
-                            color: isSep ? Theme.bgSurfaceAlt : (isGroup ? (isSelected ? Theme.warnTint : "#1f1d1b") : Theme.bgSurfaceAlt)
-                            border.color: isDropTarget ? Theme.textPrimary : (isSep ? "#3a4d5c" : (isGroup ? (isSelected ? Theme.primary : "#6c4c2a") : badgeHex))
+                            color: isSep ? Theme.bgSurfaceAlt : (isGroup ? (isSelected ? Theme.primaryTint : Theme.badgeGroupPillBg) : Theme.badgeChipBg)
+                            border.color: isDropTarget ? Theme.textPrimary : (isSep ? Theme.borderStrong : (isGroup ? (isSelected ? Theme.primary : Theme.badgeGroupPillBorder) : badgeHex))
                             border.width: isSelected || isDropTarget ? 1.5 : 1
 
                             // Click or drag to reorder
@@ -863,7 +863,7 @@ ColumnLayout {
                                     width: 2
                                     height: 14
                                     radius: 1
-                                    color: "#6c8ea8"
+                                    color: Theme.borderStrong
                                     anchors.verticalCenter: parent.verticalCenter
                                 }
                                 Button {
@@ -919,7 +919,7 @@ ColumnLayout {
                                     implicitWidth: grpCntTxt.implicitWidth + 8
                                     implicitHeight: 16
                                     radius: 8
-                                    color: "#33ff7a00"
+                                    color: Theme.rgba(Theme.primary, Theme.isDark ? 0.22 : 0.16)
                                     anchors.verticalCenter: parent.verticalCenter
                                     Text {
                                         id: grpCntTxt
@@ -1000,7 +1000,7 @@ ColumnLayout {
                             text: "+"
                             font.bold: true
                             font.pixelSize: 15
-                            color: createGroupBtn.enabled ? Theme.bgWindow : Theme.textSubtle
+                            color: createGroupBtn.enabled ? Theme.textOnAccent : Theme.textSubtle
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
                         }
@@ -1197,7 +1197,7 @@ ColumnLayout {
                             implicitHeight: 30
                             contentItem: Text {
                                 text: "✓"
-                                color: saveRenameBtn.enabled ? Theme.bgWindow : Theme.textSubtle
+                                color: saveRenameBtn.enabled ? Theme.textOnAccent : Theme.textSubtle
                                 font.bold: true
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
@@ -1222,7 +1222,7 @@ ColumnLayout {
                             }
                             background: Rectangle {
                                 radius: 5
-                                color: delGroupBtn.hovered ? "#2a181c" : "transparent"
+                                color: delGroupBtn.hovered ? Theme.dangerTint : "transparent"
                                 border.color: delGroupBtn.hovered ? Theme.dangerHover : Theme.border
                             }
                             onClicked: {
@@ -1288,7 +1288,7 @@ ColumnLayout {
                                     height: 24
                                     implicitWidth: mChipRow.implicitWidth + 12
                                     radius: 5
-                                    color: "#1b2834"
+                                    color: Theme.badgeChipBg
                                     border.color: modelData.badgeColor ? modelData.badgeColor : Theme.accent
                                     Row {
                                         id: mChipRow
@@ -1351,7 +1351,7 @@ ColumnLayout {
                                 Layout.fillWidth: true
                                 implicitHeight: 34
                                 radius: 6
-                                color: inActiveGroup ? "#16242c" : Theme.bgWindow
+                                color: inActiveGroup ? Theme.bgSelected : Theme.bgWindow
                                 border.color: inActiveGroup ? Theme.accent : Theme.borderSubtle
 
                                 RowLayout {
@@ -1370,7 +1370,7 @@ ColumnLayout {
                                         implicitWidth: chkKindTxt.implicitWidth + 8
                                         implicitHeight: 16
                                         radius: 4
-                                        color: lKind === "nvr" ? Theme.warnTint : (lKind === "preset" ? "#112b2a" : Theme.bgSurface)
+                                        color: lKind === "nvr" ? Theme.primaryTint : (lKind === "preset" ? Theme.accentTint : Theme.badgeChipBg)
                                         border.color: lKind === "nvr" ? Theme.primary : (lKind === "preset" ? Theme.accent : Theme.borderHover)
                                         Text {
                                             id: chkKindTxt
@@ -1437,7 +1437,7 @@ ColumnLayout {
                             implicitHeight: cardCol.implicitHeight + 14
                             radius: 6
                             color: Theme.bgWindow
-                            border.color: "#253340"
+                            border.color: Theme.border
 
                             ColumnLayout {
                                 id: cardCol
@@ -1455,7 +1455,7 @@ ColumnLayout {
                                         implicitWidth: rowK.implicitWidth + 8
                                         implicitHeight: 16
                                         radius: 4
-                                        color: lKind === "nvr" ? Theme.warnTint : (lKind === "preset" ? "#112b2a" : Theme.bgSurface)
+                                        color: lKind === "nvr" ? Theme.primaryTint : (lKind === "preset" ? Theme.accentTint : Theme.badgeChipBg)
                                         border.color: lKind === "nvr" ? Theme.primary : (lKind === "preset" ? Theme.accent : Theme.borderHover)
                                         Text {
                                             id: rowK
@@ -1505,7 +1505,7 @@ ColumnLayout {
                                                 }
                                                 background: Rectangle {
                                                     radius: 4
-                                                    color: visSegBtn.isActive ? modelData.activeBg : (visSegBtn.hovered && visSegBtn.enabled ? "#222e3a" : Theme.bgSurfaceAlt)
+                                                    color: visSegBtn.isActive ? modelData.activeBg : (visSegBtn.hovered && visSegBtn.enabled ? Theme.bgHover : Theme.bgSurfaceAlt)
                                                     border.color: visSegBtn.isActive ? modelData.activeBorder : Theme.border
                                                     border.width: 1
                                                 }
@@ -1533,13 +1533,13 @@ ColumnLayout {
                                                 text: (grpPillBtn.inGrp ? "✓ " : "+ ") + modelData
                                                 font.pixelSize: 9
                                                 font.bold: grpPillBtn.inGrp
-                                                color: grpPillBtn.inGrp ? Theme.bgWindow : Theme.textMuted
+                                                color: grpPillBtn.inGrp ? Theme.textOnPrimary : Theme.textMuted
                                                 horizontalAlignment: Text.AlignHCenter
                                                 verticalAlignment: Text.AlignVCenter
                                             }
                                             background: Rectangle {
                                                 radius: 4
-                                                color: grpPillBtn.inGrp ? Theme.warn : (grpPillBtn.hovered ? "#222e3a" : Theme.bgSurfaceAlt)
+                                                color: grpPillBtn.inGrp ? Theme.primary : (grpPillBtn.hovered ? Theme.bgHover : Theme.bgSurfaceAlt)
                                                 border.color: grpPillBtn.inGrp ? Theme.primary : Theme.border
                                             }
                                         }

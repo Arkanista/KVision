@@ -101,7 +101,7 @@ ThemedWindow {
                     implicitHeight: activeLayoutRow.implicitHeight + 10
                     radius: 6
                     color: Theme.bgPanel
-                    border.color: toolsWindow.activeModel ? "#1f4e52" : Theme.border
+                    border.color: toolsWindow.activeModel ? Theme.accent : Theme.border
                     border.width: 1
 
                     RowLayout {
@@ -571,7 +571,7 @@ ThemedWindow {
                                     }
                                     contentItem: Text {
                                         text: gridCellBtn.text
-                                        color: gridCellBtn.enabled ? (gridCellBtn.highlighted ? Theme.textPrimary : (gridCellBtn.hovered ? Theme.textPrimary : Theme.textMuted)) : "#555555"
+                                        color: gridCellBtn.enabled ? (gridCellBtn.highlighted ? Theme.textOnPrimary : (gridCellBtn.hovered ? Theme.textPrimary : Theme.textSecondary)) : Theme.textDisabled
                                         font.bold: gridCellBtn.highlighted
                                         font.pixelSize: 11
                                         horizontalAlignment: Text.AlignHCenter
@@ -667,15 +667,15 @@ ThemedWindow {
                             implicitHeight: 34
                             onClicked: if (toolsWindow.activeLayout) toolsWindow.activeLayout.mergeCells()
                             background: Rectangle {
-                                color: !btnMergeCells.enabled ? Theme.rgba(Theme.bgSurface, 0.80) : (btnMergeCells.pressed ? Theme.bgPressed : (btnMergeCells.hovered ? Theme.okDark : Theme.ok))
+                                color: !btnMergeCells.enabled ? Theme.bgSurfaceAlt : (btnMergeCells.pressed ? Theme.btnOkPressed : (btnMergeCells.hovered ? Theme.btnOkHover : Theme.btnOkBg))
                                 radius: 6
-                                border.color: !btnMergeCells.enabled ? Theme.border : (btnMergeCells.hovered ? Theme.ok : Theme.okDark)
+                                border.color: !btnMergeCells.enabled ? Theme.border : (btnMergeCells.hovered ? Theme.okBright : Theme.btnOkHover)
                                 border.width: 1
                                 opacity: btnMergeCells.enabled ? 1.0 : 0.45
                             }
                             contentItem: Text {
                                 text: btnMergeCells.text
-                                color: btnMergeCells.enabled ? Theme.textPrimary : Theme.textSubtle
+                                color: btnMergeCells.enabled ? Theme.textOnOk : Theme.textDisabled
                                 font.bold: btnMergeCells.enabled
                                 font.pixelSize: 11
                                 elide: Text.ElideRight
@@ -698,15 +698,15 @@ ThemedWindow {
                                 }
                             }
                             background: Rectangle {
-                                color: !btnSplitCell.enabled ? Theme.rgba(Theme.bgSurface, 0.80) : (btnSplitCell.pressed ? Theme.bgPressed : (btnSplitCell.hovered ? Theme.info : "#0369a1"))
+                                color: !btnSplitCell.enabled ? Theme.bgSurfaceAlt : (btnSplitCell.pressed ? Theme.infoHover : (btnSplitCell.hovered ? Theme.infoBright : Theme.info))
                                 radius: 6
-                                border.color: !btnSplitCell.enabled ? Theme.border : (btnSplitCell.hovered ? Theme.info : Theme.info)
+                                border.color: !btnSplitCell.enabled ? Theme.border : (btnSplitCell.hovered ? Theme.infoHover : Theme.info)
                                 border.width: 1
                                 opacity: btnSplitCell.enabled ? 1.0 : 0.45
                             }
                             contentItem: Text {
                                 text: btnSplitCell.text
-                                color: btnSplitCell.enabled ? Theme.textPrimary : Theme.textSubtle
+                                color: btnSplitCell.enabled ? (Theme.isDark ? Theme.textOnAccent : "#ffffff") : Theme.textDisabled
                                 font.bold: btnSplitCell.enabled
                                 font.pixelSize: 11
                                 elide: Text.ElideRight
@@ -776,7 +776,7 @@ ThemedWindow {
                             }
                             contentItem: Text {
                                 text: btn16_9.text
-                                color: btn16_9.highlighted ? Theme.textPrimary : (btn16_9.hovered ? Theme.textPrimary : Theme.textMuted)
+                                color: btn16_9.highlighted ? (Theme.isDark ? Theme.textOnAccent : "#ffffff") : (btn16_9.hovered ? Theme.textPrimary : Theme.textMuted)
                                 font.bold: btn16_9.highlighted
                                 font.pixelSize: 11
                                 elide: Text.ElideRight
@@ -807,7 +807,7 @@ ThemedWindow {
                             }
                             contentItem: Text {
                                 text: btn4_3.text
-                                color: btn4_3.highlighted ? Theme.textPrimary : (btn4_3.hovered ? Theme.textPrimary : Theme.textMuted)
+                                color: btn4_3.highlighted ? (Theme.isDark ? Theme.textOnAccent : "#ffffff") : (btn4_3.hovered ? Theme.textPrimary : Theme.textMuted)
                                 font.bold: btn4_3.highlighted
                                 font.pixelSize: 11
                                 elide: Text.ElideRight
@@ -839,7 +839,7 @@ ThemedWindow {
                         }
                         contentItem: Text {
                             text: btnFullScreen.text
-                            color: btnFullScreen.highlighted ? Theme.textPrimary : (btnFullScreen.hovered ? Theme.textPrimary : Theme.textMuted)
+                            color: btnFullScreen.highlighted ? (Theme.isDark ? Theme.textOnAccent : "#ffffff") : (btnFullScreen.hovered ? Theme.textPrimary : Theme.textMuted)
                             font.bold: btnFullScreen.highlighted
                             font.pixelSize: 11
                             horizontalAlignment: Text.AlignHCenter

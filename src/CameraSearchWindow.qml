@@ -244,7 +244,7 @@ ThemedWindow {
             Layout.fillWidth: true
             Layout.preferredHeight: 40
             placeholderText: qsTr("LNG_00657")
-            placeholderTextColor: "#6c7a89"
+            placeholderTextColor: Theme.textDisabled
             color: Theme.textPrimary
             font.pixelSize: 13
             selectByMouse: true
@@ -332,7 +332,7 @@ ThemedWindow {
                 width: resultsListView.width - (resultsListView.ScrollBar.vertical.visible ? 18 : 0)
                 height: searchWin.rowHeight
                 radius: 6
-                color: rowHover.containsMouse || addBtn.hovered ? "#1a232c" : Theme.bgPanel
+                color: rowHover.containsMouse || addBtn.hovered ? Theme.bgHoverSubtle : Theme.bgPanel
                 border.color: rowHover.containsMouse || addBtn.hovered ? Theme.accent : Theme.border
                 border.width: 1
 
@@ -464,7 +464,7 @@ ThemedWindow {
                                 text: modelData.hasViews
                                       ? (searchWin.escapeHtml(qsTr("LNG_00663")) + " " + modelData.viewsRichText)
                                       : qsTr("LNG_00659")
-                                color: modelData.hasViews ? Theme.textMuted : "#6c7a89"
+                                color: modelData.hasViews ? Theme.textMuted : Theme.textDisabled
                                 font.pixelSize: 11
                                 elide: Text.ElideRight
                             }

@@ -52,6 +52,7 @@ QtObject {
     readonly property color textOnAccent: spec.palette.textOnAccent
     readonly property color textOnPrimary: spec.palette.textOnPrimary
     readonly property color textOnDanger: spec.palette.textOnDanger
+    readonly property color textOnOk: spec.palette.textOnOk
 
     // ---- Palette: Brand & Actions ----
     readonly property color accent: spec.palette.accent
@@ -66,6 +67,9 @@ QtObject {
     readonly property color primaryHighlight: spec.palette.primaryHighlight
     readonly property color primaryTextSoft: spec.palette.primaryTextSoft
     readonly property color primaryTint: spec.palette.primaryTint
+    readonly property color btnOkBg: spec.palette.btnOkBg
+    readonly property color btnOkHover: spec.palette.btnOkHover
+    readonly property color btnOkPressed: spec.palette.btnOkPressed
 
     // ---- Palette: Semantic Status ----
     readonly property color ok: spec.palette.ok

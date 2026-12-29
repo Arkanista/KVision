@@ -3649,7 +3649,7 @@ ApplicationWindow {
 
                 background: Rectangle {
                     color: rootWindow.showUpdateGlow
-                        ? (optionsButton.pressed ? "#0c2e1c" : (optionsButton.hovered ? "#154a2e" : "#0f3622"))
+                        ? (optionsButton.pressed ? Theme.okTint : (optionsButton.hovered ? Theme.rgba(Theme.ok, 0.30) : Theme.okTint))
                         : (optionsButton.pressed ? Theme.bgPressed : (optionsButton.hovered ? Theme.bgHover : Theme.bgSurface))
                     radius: 15
                     border.color: rootWindow.showUpdateGlow
@@ -4932,8 +4932,8 @@ ApplicationWindow {
         height: 410
         x: 20
         y: 60
-        color: Theme.rgba(Theme.topBarBgColor, 0.35) // 35% opacity dark background for better readability
-        border.color: Theme.okBright
+        color: Theme.rgba(Theme.osdActionBarBgBase, 0.35) // 35% opacity dark background for better readability
+        border.color: Theme.osdOk
         border.width: 1
         radius: 8
         z: 99999
@@ -5061,7 +5061,7 @@ ApplicationWindow {
                 
                 Text {
                     text: qsTr("LNG_00208")
-                    color: Theme.okBright
+                    color: Theme.osdOk
                     font.bold: true
                     font.pixelSize: 13
                     Layout.fillWidth: true
@@ -5075,7 +5075,7 @@ ApplicationWindow {
                     sourceSize.height: 24
                     fillMode: Image.PreserveAspectFit
                     source: {
-                        var colorStr = dragArea.pressed ? Theme.svg(Theme.iconHover) : (dragArea.containsMouse ? Theme.svg(Theme.accentHover) : Theme.svg(Theme.iconFullscreenActive));
+                        var colorStr = dragArea.pressed ? Theme.svg(Theme.osdText) : (dragArea.containsMouse ? Theme.svg(Theme.osdAccent) : Theme.svg(Theme.osdOk));
                         return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><circle cx='9' cy='5' r='1.5'></circle><circle cx='9' cy='12' r='1.5'></circle><circle cx='9' cy='19' r='1.5'></circle><circle cx='15' cy='5' r='1.5'></circle><circle cx='15' cy='12' r='1.5'></circle><circle cx='15' cy='19' r='1.5'></circle></svg>";
                     }
 
@@ -5111,14 +5111,14 @@ ApplicationWindow {
 
                 Text {
                     text: qsTr("LNG_00206") + SystemStats.ramUsage.toFixed(1) + " MB"
-                    color: Theme.okBright
+                    color: Theme.osdOk
                     font.pixelSize: 11
                     font.bold: true
                 }
 
                 Text {
                     text: qsTr("LNG_00205") + SystemStats.vramUsage.toFixed(1) + " MB"
-                    color: Theme.okBright
+                    color: Theme.osdOk
                     font.pixelSize: 11
                     font.bold: true
                 }
@@ -5128,7 +5128,7 @@ ApplicationWindow {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 text: qsTr("LNG_01068") + ": " + statsPanel.formatUptime(SystemStats.systemUptimeSeconds)
-                color: Theme.okBright
+                color: Theme.osdOk
                 font.pixelSize: 11
                 font.bold: true
             }
@@ -5139,7 +5139,7 @@ ApplicationWindow {
 
                 Text {
                     text: qsTr("LNG_00204")
-                    color: Theme.okBright
+                    color: Theme.osdOk
                     font.pixelSize: 11
                     font.bold: true
                 }
@@ -5150,12 +5150,12 @@ ApplicationWindow {
                     width: 7
                     height: 7
                     radius: 3.5
-                    color: Theme.warn
+                    color: Theme.osdWarn
                 }
 
                 Text {
                     text: qsTr("LNG_00925") + ": " + SystemStats.totalCpuUsage.toFixed(1) + "%"
-                    color: Theme.warn
+                    color: Theme.osdWarn
                     font.pixelSize: 10
                     font.bold: true
                 }
@@ -5164,13 +5164,13 @@ ApplicationWindow {
                     width: 7
                     height: 7
                     radius: 3.5
-                    color: Theme.okBright
+                    color: Theme.osdOk
                     Layout.leftMargin: 6
                 }
 
                 Text {
                     text: "KVision: " + SystemStats.cpuUsage.toFixed(1) + "%"
-                    color: Theme.okBright
+                    color: Theme.osdOk
                     font.pixelSize: 10
                     font.bold: true
                 }
@@ -5248,8 +5248,8 @@ ApplicationWindow {
                     }
 
                     // Global system CPU (orange) behind KVision CPU (green)
-                    drawCpuSeries(statsPanel.cpuTotalHistory, Theme.warn, "rgba(255, 159, 28, 0.22)", "rgba(255, 159, 28, 0.02)");
-                    drawCpuSeries(statsPanel.cpuHistory, Theme.okBright, "rgba(0, 255, 102, 0.35)", "rgba(0, 255, 102, 0.03)");
+                    drawCpuSeries(statsPanel.cpuTotalHistory, Theme.osdWarn, "rgba(255, 159, 28, 0.22)", "rgba(255, 159, 28, 0.02)");
+                    drawCpuSeries(statsPanel.cpuHistory, Theme.osdOk, "rgba(0, 255, 102, 0.35)", "rgba(0, 255, 102, 0.03)");
                 }
             }
 
@@ -5259,7 +5259,7 @@ ApplicationWindow {
 
                 Text {
                     text: qsTr("LNG_00203")
-                    color: Theme.okBright
+                    color: Theme.osdOk
                     font.pixelSize: 11
                     font.bold: true
                 }
@@ -5270,12 +5270,12 @@ ApplicationWindow {
                     width: 7
                     height: 7
                     radius: 3.5
-                    color: Theme.warn
+                    color: Theme.osdWarn
                 }
 
                 Text {
                     text: qsTr("LNG_00925") + ": " + SystemStats.totalGpuUsage.toFixed(1) + "%"
-                    color: Theme.warn
+                    color: Theme.osdWarn
                     font.pixelSize: 10
                     font.bold: true
                 }
@@ -5284,13 +5284,13 @@ ApplicationWindow {
                     width: 7
                     height: 7
                     radius: 3.5
-                    color: Theme.okBright
+                    color: Theme.osdOk
                     Layout.leftMargin: 6
                 }
 
                 Text {
                     text: "KVision: " + SystemStats.gpuUsage.toFixed(1) + "%"
-                    color: Theme.okBright
+                    color: Theme.osdOk
                     font.pixelSize: 10
                     font.bold: true
                 }
@@ -5368,8 +5368,8 @@ ApplicationWindow {
                     }
 
                     // Global system GPU (orange) behind KVision GPU (green)
-                    drawGpuSeries(statsPanel.gpuTotalHistory, Theme.warn, "rgba(255, 159, 28, 0.22)", "rgba(255, 159, 28, 0.02)");
-                    drawGpuSeries(statsPanel.gpuHistory, Theme.okBright, "rgba(0, 255, 102, 0.35)", "rgba(0, 255, 102, 0.03)");
+                    drawGpuSeries(statsPanel.gpuTotalHistory, Theme.osdWarn, "rgba(255, 159, 28, 0.22)", "rgba(255, 159, 28, 0.02)");
+                    drawGpuSeries(statsPanel.gpuHistory, Theme.osdOk, "rgba(0, 255, 102, 0.35)", "rgba(0, 255, 102, 0.03)");
                 }
             }
 
@@ -5379,7 +5379,7 @@ ApplicationWindow {
 
                 Text {
                     text: qsTr("LNG_00205")
-                    color: Theme.okBright
+                    color: Theme.osdOk
                     font.pixelSize: 11
                     font.bold: true
                 }
@@ -5390,13 +5390,13 @@ ApplicationWindow {
                     width: 7
                     height: 7
                     radius: 3.5
-                    color: Theme.warn
+                    color: Theme.osdWarn
                 }
 
                 Text {
                     text: qsTr("LNG_00925") + ": " + statsPanel.formatVram(SystemStats.totalVramUsage) +
                           (SystemStats.vramCapacity > 0 ? " / " + statsPanel.formatVram(SystemStats.vramCapacity) : "")
-                    color: Theme.warn
+                    color: Theme.osdWarn
                     font.pixelSize: 10
                     font.bold: true
                 }
@@ -5405,13 +5405,13 @@ ApplicationWindow {
                     width: 7
                     height: 7
                     radius: 3.5
-                    color: Theme.okBright
+                    color: Theme.osdOk
                     Layout.leftMargin: 6
                 }
 
                 Text {
                     text: "KVision: " + statsPanel.formatVram(SystemStats.vramUsage)
-                    color: Theme.okBright
+                    color: Theme.osdOk
                     font.pixelSize: 10
                     font.bold: true
                 }
@@ -5505,9 +5505,9 @@ ApplicationWindow {
                     }
 
                     // 1. Total GPU VRAM (orange) drawn first
-                    drawSeries(statsPanel.vramTotalHistory, Theme.warn, "rgba(255, 159, 28, 0.22)", "rgba(255, 159, 28, 0.02)");
+                    drawSeries(statsPanel.vramTotalHistory, Theme.osdWarn, "rgba(255, 159, 28, 0.22)", "rgba(255, 159, 28, 0.02)");
                     // 2. KVision VRAM (green) drawn on top
-                    drawSeries(statsPanel.vramAppHistory, Theme.okBright, "rgba(0, 255, 102, 0.30)", "rgba(0, 255, 102, 0.03)");
+                    drawSeries(statsPanel.vramAppHistory, Theme.osdOk, "rgba(0, 255, 102, 0.30)", "rgba(0, 255, 102, 0.03)");
 
                     // Subtle top-right scale label
                     ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
@@ -5520,7 +5520,7 @@ ApplicationWindow {
 
             Text {
                 text: qsTr("LNG_00202") + (SystemStats.netUsage >= 1.0 ? SystemStats.netUsage.toFixed(1) + " Mbps" : (SystemStats.netUsage * 1000.0).toFixed(0) + " kbps")
-                color: Theme.okBright
+                color: Theme.osdOk
                 font.pixelSize: 11
                 font.bold: true
             }
@@ -5596,7 +5596,7 @@ ApplicationWindow {
 
                         // 2. Stroke graph line on top
                         ctx.beginPath();
-                        ctx.strokeStyle = Theme.svgHex(Theme.okBright);
+                        ctx.strokeStyle = Theme.svgHex(Theme.osdOk);
                         ctx.lineWidth = 1.8; // thicker line for visibility
                         ctx.moveTo(startX, height - (statsPanel.netHistory[0] / maxVal) * height);
                         for (var i = 1; i < statsPanel.netHistory.length; i++) {

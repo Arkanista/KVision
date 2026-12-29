@@ -189,7 +189,7 @@ ThemedWindow {
     property int fetchedYear: -1
     property int fetchedMonth: -1
 
-    color: "#0a0f14"
+    color: Theme.bgWindow
 
     property var monthNames: [qsTr("LNG_00185"), qsTr("LNG_00184"), qsTr("LNG_00183"), qsTr("LNG_00182"), qsTr("LNG_00181"), qsTr("LNG_00180"), qsTr("LNG_00179"), qsTr("LNG_00178"), qsTr("LNG_00177"), qsTr("LNG_00176"), qsTr("LNG_00175"), qsTr("LNG_00174")]
 
@@ -243,7 +243,7 @@ ThemedWindow {
         prefetchActiveCameras();
     }
     property int selectedPlayerIndex: 0
-    readonly property var channelColors: [Theme.accent, "#e0aaff", "#70e000", "#ff5c8a"]
+    readonly property var channelColors: Theme.isDark ? [Theme.accent, "#e0aaff", "#70e000", "#ff5c8a"] : [Theme.accent, "#7c3aed", "#15803d", "#db2777"]
     property var recordersList: []
     property var pendingInitialSeek: ({})
     property var activeFastSearches: ({})
@@ -2105,7 +2105,7 @@ ThemedWindow {
                 visible: calendarPopup.loadedCamEntries.length > 0
                 implicitHeight: retentionCol.implicitHeight + 12
                 color: Theme.bgWindow
-                border.color: "#24313e"
+                border.color: Theme.border
                 border.width: 1
                 radius: 6
 
@@ -2283,7 +2283,7 @@ ThemedWindow {
                 Rectangle {
                     width: 1
                     Layout.fillHeight: true
-                    color: "#445566"
+                    color: Theme.borderStrong
                 }
                 
                 ColumnLayout {
@@ -2609,8 +2609,8 @@ ThemedWindow {
                                             implicitWidth: retRow.implicitWidth + 10
                                             implicitHeight: 18
                                             radius: 4
-                                            color: "#1b2836"
-                                            border.color: "#2a3d4e"
+                                            color: Theme.badgeChipAccentBg
+                                            border.color: Theme.badgeChipAccentBorder
                                             border.width: 1
                                             Layout.alignment: Qt.AlignVCenter
 
@@ -2797,8 +2797,8 @@ ThemedWindow {
                                                          implicitWidth: 16
                                                          implicitHeight: 14
                                                          radius: 3
-                                                         color: "#26ffe600"
-                                                         border.color: "#80ffe600"
+                                                         color: Theme.warnTint
+                                                         border.color: Theme.warnBorder
                                                          border.width: 1
                                                          Layout.alignment: Qt.AlignVCenter
 
@@ -3984,13 +3984,13 @@ ThemedWindow {
                                     anchors.fill: parent
                                     anchors.margins: 1
                                     visible: slotData === null
-                                    color: isSelected ? "#11171e" : "#0d131a"
+                                    color: isSelected ? Theme.bgHoverSubtle : Theme.bgEmptyCanvas
                                     
                                     Rectangle {
                                         anchors.fill: parent
                                         anchors.margins: 8
                                         color: "transparent"
-                                        border.color: isSelected ? Theme.accent : "#24313c"
+                                        border.color: isSelected ? Theme.accent : Theme.gridCellEmptyBorder
                                         border.width: 1
                                         radius: 6
                                     }
@@ -4005,13 +4005,13 @@ ThemedWindow {
                                             height: 36
                                             radius: 18
                                             color: "transparent"
-                                            border.color: isSelected ? Theme.accent : Theme.textDisabled
+                                            border.color: isSelected ? Theme.accent : Theme.borderStrong
                                             border.width: 1
                                             Layout.alignment: Qt.AlignHCenter
                                             
                                             Text {
                                                 text: "+"
-                                                color: isSelected ? Theme.accent : Theme.textDisabled
+                                                color: isSelected ? Theme.accent : Theme.textMuted
                                                 font.pixelSize: 20
                                                 font.bold: true
                                                 anchors.centerIn: parent
@@ -4029,7 +4029,7 @@ ThemedWindow {
                                         
                                         Text {
                                             text: qsTr("LNG_00147")
-                                            color: isSelected ? Theme.accent : Theme.textMuted
+                                            color: isSelected ? Theme.accent : Theme.textSecondary
                                             font.bold: true
                                             font.pixelSize: 12
                                             Layout.alignment: Qt.AlignHCenter
@@ -4037,7 +4037,7 @@ ThemedWindow {
                                         
                                         Text {
                                             text: qsTr("LNG_00146")
-                                            color: Theme.textDisabled
+                                            color: Theme.textMuted
                                             font.pixelSize: 10
                                             Layout.alignment: Qt.AlignHCenter
                                             horizontalAlignment: Text.AlignHCenter
@@ -4057,9 +4057,9 @@ ThemedWindow {
                                     z: 15
                                     visible: slotData !== null
                                     
-                                    color: Theme.rgba(Theme.bgSidebar, 0.40)
+                                    color: Theme.osdBgStrong
                                     border {
-                                        color: (index === selectedPlayerIndex) ? Theme.accent : Theme.primary
+                                        color: (index === selectedPlayerIndex) ? Theme.osdAccent : Theme.primary
                                         width: 1
                                     }
                                     radius: 4
@@ -4076,12 +4076,12 @@ ThemedWindow {
                                             width: 6
                                             height: 6
                                             radius: 3
-                                            color: (index === selectedPlayerIndex) ? Theme.accent : Theme.textMuted
+                                            color: (index === selectedPlayerIndex) ? Theme.osdAccent : Theme.osdTextMuted
                                         }
                                         
                                         Text {
                                             text: slotData ? (slotData.cameraName + " (" + slotData.recorderName + " CH " + (slotData.channelId < 10 ? "0" + slotData.channelId : slotData.channelId) + ")") : ""
-                                            color: (index === selectedPlayerIndex) ? Theme.accent : Theme.textBright
+                                            color: (index === selectedPlayerIndex) ? Theme.osdAccent : Theme.osdText
                                             font {
                                                 pixelSize: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.viewSettings) ? rootWindow.viewSettings.viewportBadgeFontSize : 8
                                                 bold: true
@@ -4091,13 +4091,13 @@ ThemedWindow {
                                         Rectangle {
                                             width: 1
                                             height: Math.max(7, ((typeof rootWindow !== "undefined" && rootWindow && rootWindow.viewSettings) ? rootWindow.viewSettings.viewportBadgeFontSize : 8) - 1)
-                                            color: (index === selectedPlayerIndex) ? Theme.rgba(Theme.accent, 0.27) : "#448898a6"
+                                            color: (index === selectedPlayerIndex) ? Theme.rgba(Theme.osdAccent, 0.35) : Theme.rgba(Theme.osdTextMuted, 0.30)
                                             Layout.alignment: Qt.AlignVCenter
                                         }
                                         
                                         Text {
                                             text: (playerItem ? playerItem.fps : 0) + " FPS | HikSDK"
-                                            color: Theme.textBright
+                                            color: Theme.osdText
                                             font {
                                                 pixelSize: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.viewSettings) ? rootWindow.viewSettings.viewportBadgeFontSize : 8
                                                 bold: true
@@ -4180,9 +4180,18 @@ ThemedWindow {
                 anchors.right: parent.right
                 y: isBottomPanelShowed ? (parent.height - height) : parent.height
                 height: showMotionOverlay ? (74 + Math.max(0, (getLoadedCameras().length - 1) * 11)) : (70 + Math.max(0, (getLoadedCameras().length - 1) * 8))
-                color: (playbackWindow.visibility === Window.FullScreen) ? "#441c242c" : "#991c242c"
+                color: (playbackWindow.visibility === Window.FullScreen) ? Theme.rgba(Theme.bgPanel, 0.90) : Theme.bgPanel
                 visible: true
                 z: 200
+
+                Rectangle {
+                    anchors.top: parent.top
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    height: 1
+                    color: Theme.border
+                    z: 2
+                }
 
                 Behavior on y {
                     NumberAnimation {
@@ -4483,7 +4492,7 @@ ThemedWindow {
                                     text: ""
                                     isSmall: true
                                     iconSource: {
-                                        var colorStr = speedBtn.hovered ? Theme.svg(Theme.iconAccent) : (playbackWindow.playbackSpeed === modelData ? Theme.svg(Theme.iconHover) : Theme.svg(Theme.iconMuted))
+                                        var colorStr = playbackWindow.playbackSpeed === modelData ? Theme.svg(Theme.textOnPrimary) : (speedBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted))
                                         return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text x='12' y='16' font-family='sans-serif' font-size='10.5' font-weight='bold' fill='" + colorStr + "' stroke='none' text-anchor='middle'>" + modelData + "x</text></svg>"
                                     }
                                     isPrimary: playbackWindow.playbackSpeed === modelData
@@ -4584,7 +4593,7 @@ ThemedWindow {
                                 isSmall: true
                                 isPrimary: true
                                 iconSource: {
-                                    var colorStr = Theme.svg(Theme.iconHover)
+                                    var colorStr = Theme.svg(Theme.textOnPrimary)
                                     if (isPlaying) {
                                         return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + colorStr + "' stroke='none'><rect x='6' y='4' width='4' height='16' rx='1'></rect><rect x='14' y='4' width='4' height='16' rx='1'></rect></svg>"
                                     } else {
@@ -4664,8 +4673,8 @@ ThemedWindow {
 
                                 source: {
                                     var colorStr = bottomPinButton.isPinned
-                                        ? (bottomPinButton.hovered ? "%23ffb703" : Theme.svg(Theme.iconPrimary))
-                                        : (bottomPinButton.hovered ? "%23ffcc66" : "%23e0a96d");
+                                        ? (bottomPinButton.hovered ? Theme.svg(Theme.primaryHover) : Theme.svg(Theme.iconPrimary))
+                                        : (bottomPinButton.hovered ? Theme.svg(Theme.iconHover) : Theme.svg(Theme.iconMuted));
                                     if (bottomPinButton.isPinned) {
                                         return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + colorStr + "' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' x2='12' y1='17' y2='22'></line><path d='M5 17h14v-1.76a2 2 0 0 0-.44-1.24l-2.78-3.56A2 2 0 0 1 15 9.2V5a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4.2a2 2 0 0 1-.78 1.24L5.44 14a2 2 0 0 0-.44 1.24Z'></path></svg>";
                                     } else {
@@ -4678,8 +4687,8 @@ ThemedWindow {
                                 color: bottomPinButton.pressed ? Theme.bgPressed : (bottomPinButton.hovered ? Theme.bgHover : Theme.bgSurface)
                                 radius: 15
                                 border.color: bottomPinButton.isPinned
-                                    ? (bottomPinButton.hovered ? "#ffb703" : Theme.primary)
-                                    : (bottomPinButton.hovered ? "#e0a96d" : Theme.border)
+                                    ? (bottomPinButton.hovered ? Theme.primaryHover : Theme.primary)
+                                    : (bottomPinButton.hovered ? Theme.borderHover : Theme.border)
                                 border.width: 1
                             }
 
@@ -4704,6 +4713,11 @@ ThemedWindow {
                         
                         onWidthChanged: requestPaint()
                         onHeightChanged: requestPaint()
+
+                        Connections {
+                            target: Theme
+                            function onCurrentThemeIdChanged() { timeline.requestPaint(); }
+                        }
                         
                         property var segments: []
                         
@@ -4711,14 +4725,14 @@ ThemedWindow {
                             var ctx = getContext("2d")
                             ctx.clearRect(0, 0, width, height)
                             
-                            ctx.fillStyle = (playbackWindow.visibility === Window.FullScreen) ? "transparent" : "#660a0f14"
+                            ctx.fillStyle = Theme.svgHex(Theme.timelineBg)
                             ctx.fillRect(0, 0, width, height)
                             
                             var viewDurationMs = zoomHours * 3600000
                             var msPerPixel = viewDurationMs / width
                             var sodTime = currentDate.getTime()
                              if (playbackWindow.recorderInfo) {
-                                 ctx.fillStyle = "rgba(0, 245, 212, 0.08)"
+                                 ctx.fillStyle = Theme.rgba(Theme.accent, Theme.isDark ? 0.09 : 0.14)
                                  var bgStartDate = new Date(sodTime + panOffsetMs)
                                  bgStartDate.setHours(0, 0, 0, 0)
                                  var bgEndDate = new Date(sodTime + panOffsetMs + viewDurationMs)
@@ -4824,7 +4838,7 @@ ThemedWindow {
                                     if (playbackWindow.showMotionOverlay) {
                                         var camMotion = rootWindow.playbackMotionCache[cacheKey]
                                         if (camMotion && camMotion.length > 0) {
-                                            ctx.fillStyle = "#ffe600"
+                                            ctx.fillStyle = Theme.svgHex(Theme.timelineMotionBar)
                                             for (var mk = 0; mk < camMotion.length; mk++) {
                                                 var mSeg = camMotion[mk]
                                                 var mSegStartMs = mSeg.startTime + camClockOffsetMs
@@ -4848,18 +4862,18 @@ ThemedWindow {
                                     }
                                 }
                                 
-                                // Draw dark backing tag and text label on the left
+                                // Draw themed backing tag and text label on the left
                                 var labelText = cam.cameraName || ("CH " + cam.channelId)
                                 ctx.font = "9px sans-serif"
                                 var textW = ctx.measureText(labelText).width
-                                ctx.fillStyle = "rgba(10, 15, 20, 0.85)"
+                                ctx.fillStyle = Theme.rgba(Theme.bgPanel, 0.90)
                                 ctx.fillRect(4, barY, textW + 8, 7)
                                 ctx.fillStyle = Theme.svgHex(Theme.textPrimary)
                                 ctx.fillText(labelText, 8, barY + 6)
                             }
                             
                             // Draw day boundaries
-                            ctx.strokeStyle = "#445566"
+                            ctx.strokeStyle = Theme.svgHex(Theme.borderStrong)
                             ctx.lineWidth = 2
                             ctx.beginPath()
                             for (var dayOffset = -5; dayOffset <= 5; dayOffset++) {
@@ -4868,7 +4882,7 @@ ThemedWindow {
                                 if (dx >= 0 && dx <= width) {
                                     ctx.moveTo(dx, 0)
                                     ctx.lineTo(dx, height)
-                                    ctx.fillStyle = Theme.svgHex(Theme.sliderHandleHover)
+                                    ctx.fillStyle = Theme.svgHex(Theme.primary)
                                     ctx.font = "12px sans-serif"
                                     var d = new Date(currentDate.getTime() + dayMs)
                                     ctx.fillText(Qt.formatDate(d, "yyyy-MM-dd"), dx + 5, 15)
@@ -4877,7 +4891,7 @@ ThemedWindow {
                             ctx.stroke()
                             
                             // Draw hour markers (shifted up by barsTotalHeight)
-                            ctx.fillStyle = Theme.svgHex(Theme.textMuted)
+                            ctx.fillStyle = Theme.svgHex(Theme.textSecondary)
                             ctx.font = "10px sans-serif"
                             var startHour = Math.floor(panOffsetMs / 3600000)
                             var endHour = Math.ceil((panOffsetMs + viewDurationMs) / 3600000)
@@ -4910,7 +4924,7 @@ ThemedWindow {
                             }
 
                             if (minuteInterval > 0) {
-                                ctx.fillStyle = "#556677"
+                                ctx.fillStyle = Theme.svgHex(Theme.borderStrong)
                                 var startMin = Math.floor(panOffsetMs / 60000);
                                 var endMin = Math.ceil((panOffsetMs + viewDurationMs) / 60000);
                                 for (var m = startMin; m <= endMin; m++) {
@@ -4923,7 +4937,7 @@ ThemedWindow {
                                         ctx.fillRect(mx, height - barsTotalHeight - 8, 1, 8);
                                         if (labelInterval > 0 && m % labelInterval === 0) {
                                             ctx.save();
-                                            ctx.fillStyle = "#667788";
+                                            ctx.fillStyle = Theme.svgHex(Theme.textMuted);
                                             ctx.font = "8px sans-serif";
                                             var displayM = ((m % 60) + 60) % 60;
                                             var mStr = (displayM < 10 ? "0" : "") + displayM;
@@ -4943,14 +4957,19 @@ ThemedWindow {
                             if (activePlayheadMs !== undefined) {
                                 var px = (activePlayheadMs - panOffsetMs) / msPerPixel
                                 if (px >= 0 && px <= width) {
-                                    ctx.fillStyle = "red"
+                                    ctx.fillStyle = Theme.svgHex(Theme.timelinePlayhead)
                                     ctx.fillRect(px, 0, 2, height)
                                     
                                     if (mouseArea.isDraggingPlayhead) {
-                                        ctx.fillStyle = "white"
                                         ctx.font = "bold 12px sans-serif"
                                         var pt = new Date(currentDate.getTime() + activePlayheadMs)
-                                        ctx.fillText(Qt.formatTime(pt, "hh:mm:ss"), px + 5, Math.max(12, height - barsTotalHeight - 5))
+                                        var ptText = Qt.formatTime(pt, "hh:mm:ss")
+                                        var ptW = ctx.measureText(ptText).width
+                                        var ptY = Math.max(14, height - barsTotalHeight - 5)
+                                        ctx.fillStyle = Theme.rgba(Theme.bgPopup, 0.92)
+                                        ctx.fillRect(px + 3, ptY - 12, ptW + 8, 15)
+                                        ctx.fillStyle = Theme.svgHex(Theme.textPrimary)
+                                        ctx.fillText(ptText, px + 7, ptY)
                                     }
                                 }
                             }
@@ -4964,9 +4983,9 @@ ThemedWindow {
                                 var boxY = isCompact ? (height - boxH) / 2 : 20;
                                 var r = isCompact ? 6 : 12;
                                 
-                                // Elegant glassmorphic background pill
-                                ctx.fillStyle = "rgba(10, 15, 20, 0.85)"
-                                ctx.strokeStyle = "rgba(0, 245, 212, 0.6)"
+                                // Elegant themed background pill
+                                ctx.fillStyle = Theme.rgba(Theme.bgPopup, 0.92)
+                                ctx.strokeStyle = Theme.svgHex(Theme.accent)
                                 ctx.lineWidth = 1
                                 ctx.beginPath()
                                 if (typeof ctx.roundRect === "function") {
@@ -5275,8 +5294,8 @@ ThemedWindow {
 
                         source: {
                             var colorStr = pinButton.isPinned
-                                ? (pinButton.hovered ? "%23ffb703" : Theme.svg(Theme.iconPrimary))
-                                : (pinButton.hovered ? "%23ffcc66" : "%23e0a96d");
+                                ? (pinButton.hovered ? Theme.svg(Theme.primaryHover) : Theme.svg(Theme.iconPrimary))
+                                : (pinButton.hovered ? Theme.svg(Theme.iconHover) : Theme.svg(Theme.iconMuted));
                             if (pinButton.isPinned) {
                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + colorStr + "' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' x2='12' y1='17' y2='22'></line><path d='M5 17h14v-1.76a2 2 0 0 0-.44-1.24l-2.78-3.56A2 2 0 0 1 15 9.2V5a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4.2a2 2 0 0 1-.78 1.24L5.44 14a2 2 0 0 0-.44 1.24Z'></path></svg>";
                             } else {
@@ -5289,8 +5308,8 @@ ThemedWindow {
                         color: pinButton.pressed ? Theme.bgPressed : (pinButton.hovered ? Theme.bgHover : Theme.bgSurface)
                         radius: 15
                         border.color: pinButton.isPinned
-                            ? (pinButton.hovered ? "#ffb703" : Theme.primary)
-                            : (pinButton.hovered ? "#e0a96d" : Theme.border)
+                            ? (pinButton.hovered ? Theme.primaryHover : Theme.primary)
+                            : (pinButton.hovered ? Theme.borderHover : Theme.border)
                         border.width: 1
                     }
 
@@ -5554,7 +5573,7 @@ ThemedWindow {
                             text: gridBtn.text
                             font.bold: true
                             font.pixelSize: 10
-                            color: gridBtn.isActive ? Theme.topBarBgColor : (gridBtn.hovered ? Theme.textPrimary : Theme.textMuted)
+                            color: gridBtn.isActive ? Theme.textOnAccent : (gridBtn.hovered ? Theme.textPrimary : Theme.textMuted)
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
                         }
@@ -5618,7 +5637,7 @@ ThemedWindow {
         width: archiveDragGhostRow.implicitWidth + 16
         height: archiveDragGhostRow.implicitHeight + 10
         radius: 6
-        color: "#eb151d24"
+        color: Theme.rgba(Theme.bgPopup, 0.94)
         border.width: 1
         border.color: (archiveDrag.targetIndex >= 0 && !(archiveDrag.mode === "viewport" && archiveDrag.targetIndex === archiveDrag.sourceIndex))
                       ? Theme.accent

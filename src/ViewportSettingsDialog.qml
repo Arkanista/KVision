@@ -187,7 +187,7 @@ Dialog {
                         color: enabled ? Theme.textPrimary : Theme.textDisabled
                         font.pixelSize: 12
                         background: Rectangle {
-                            color: channelAVFormatOptions.enabled ? Theme.bgWindow : "#12171d"
+                            color: channelAVFormatOptions.enabled ? Theme.bgWindow : Theme.bgSurfaceAlt
                             radius: 4
                             border.color: channelAVFormatOptions.activeFocus ? Theme.primary : Theme.border
                         }

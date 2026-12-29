@@ -1979,13 +1979,21 @@ FocusScope {
                                     enabled: configUnlockSwitch.checked && (rootOptionsPanel.currentViewportIndex >= 0 && Utils.currentLayout() ? Utils.currentLayout().get(rootOptionsPanel.currentViewportIndex).hasAudio : false)
                                     highlighted: !(rootOptionsPanel.currentViewportIndex >= 0 && Utils.currentModel() && Utils.currentModel().get(rootOptionsPanel.currentViewportIndex).volume > 0 || !viewportSettings.noUnmuteWhenFullScreen && Utils.currentLayout() && Utils.currentLayout().fullScreenIndex >= 0)
                                     Layout.fillWidth: true
+                                    contentItem: Text {
+                                        text: muteViewportBtn.text
+                                        color: !muteViewportBtn.enabled ? Theme.textDisabled : (muteViewportBtn.highlighted ? Theme.accent : Theme.textPrimary)
+                                        font.bold: muteViewportBtn.highlighted
+                                        font.pixelSize: 12
+                                        horizontalAlignment: Text.AlignHCenter
+                                        verticalAlignment: Text.AlignVCenter
+                                    }
                                     background: Rectangle {
                                         radius: 6
                                         implicitWidth: 100
                                         implicitHeight: 40
-                                        color: muteViewportBtn.down ? muteViewportBtn.palette.mid : (muteViewportBtn.checked || muteViewportBtn.highlighted ? muteViewportBtn.palette.dark : muteViewportBtn.palette.button)
-                                        border.color: muteViewportBtn.palette.highlight
-                                        border.width: muteViewportBtn.visualFocus ? 2 : 0
+                                        color: muteViewportBtn.down ? Theme.bgPressed : (muteViewportBtn.checked || muteViewportBtn.highlighted ? Theme.bgSelected : (muteViewportBtn.hovered ? Theme.bgHover : Theme.bgSurface))
+                                        border.color: muteViewportBtn.highlighted ? Theme.accent : (muteViewportBtn.hovered ? Theme.borderHover : Theme.border)
+                                        border.width: muteViewportBtn.highlighted || muteViewportBtn.visualFocus ? 1.5 : 1
                                     }
                                     onClicked: {
                                         if (rootOptionsPanel.currentViewportIndex >= 0) {
@@ -2214,13 +2222,21 @@ FocusScope {
                                         highlighted: Utils.currentModel() && Utils.currentModel().size === str2size(size)
                                         enabled: !generalSettings.lockGridSize
                                         anchors.fill: parent
+                                        contentItem: Text {
+                                            text: divisionGridBtn.text
+                                            color: !divisionGridBtn.enabled ? Theme.textDisabled : (divisionGridBtn.highlighted ? Theme.textOnPrimary : Theme.textPrimary)
+                                            font.bold: divisionGridBtn.highlighted
+                                            font.pixelSize: 12
+                                            horizontalAlignment: Text.AlignHCenter
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
                                         background: Rectangle {
                                             radius: 6
                                             implicitWidth: 100
                                             implicitHeight: 40
-                                            color: divisionGridBtn.down ? divisionGridBtn.palette.mid : (divisionGridBtn.checked || divisionGridBtn.highlighted ? divisionGridBtn.palette.dark : divisionGridBtn.palette.button)
-                                            border.color: divisionGridBtn.palette.highlight
-                                            border.width: divisionGridBtn.visualFocus ? 2 : 0
+                                            color: divisionGridBtn.down ? Theme.bgPressed : (divisionGridBtn.checked || divisionGridBtn.highlighted ? Theme.primary : (divisionGridBtn.hovered ? Theme.bgHover : Theme.bgSurface))
+                                            border.color: divisionGridBtn.highlighted ? Theme.primaryHighlight : (divisionGridBtn.hovered ? Theme.borderHover : Theme.border)
+                                            border.width: divisionGridBtn.highlighted || divisionGridBtn.visualFocus ? 1.5 : 1
                                         }
                                         onClicked: {
                                             if (Utils.currentModel()) {
@@ -2304,13 +2320,21 @@ FocusScope {
                                     text: "16:9 Aspect Ratio"
                                     highlighted: Utils.currentModel() && Utils.currentModel().aspectRatio === Qt.size(16, 9)
                                     Layout.fillWidth: true
+                                    contentItem: Text {
+                                        text: aspectRatio169Btn.text
+                                        color: aspectRatio169Btn.highlighted ? Theme.textOnAccent : Theme.textPrimary
+                                        font.bold: aspectRatio169Btn.highlighted
+                                        font.pixelSize: 12
+                                        horizontalAlignment: Text.AlignHCenter
+                                        verticalAlignment: Text.AlignVCenter
+                                    }
                                     background: Rectangle {
                                         radius: 6
                                         implicitWidth: 100
                                         implicitHeight: 40
-                                        color: aspectRatio169Btn.down ? aspectRatio169Btn.palette.mid : (aspectRatio169Btn.checked || aspectRatio169Btn.highlighted ? aspectRatio169Btn.palette.dark : aspectRatio169Btn.palette.button)
-                                        border.color: aspectRatio169Btn.palette.highlight
-                                        border.width: aspectRatio169Btn.visualFocus ? 2 : 0
+                                        color: aspectRatio169Btn.down ? Theme.bgPressed : (aspectRatio169Btn.checked || aspectRatio169Btn.highlighted ? Theme.accent : (aspectRatio169Btn.hovered ? Theme.bgHover : Theme.bgSurface))
+                                        border.color: aspectRatio169Btn.highlighted ? Theme.accentHover : (aspectRatio169Btn.hovered ? Theme.borderHover : Theme.border)
+                                        border.width: aspectRatio169Btn.highlighted || aspectRatio169Btn.visualFocus ? 1.5 : 1
                                     }
                                     onClicked: {
                                         if (Utils.currentModel()) {
@@ -2324,13 +2348,21 @@ FocusScope {
                                     text: "4:3 Aspect Ratio"
                                     highlighted: Utils.currentModel() && Utils.currentModel().aspectRatio === Qt.size(4, 3)
                                     Layout.fillWidth: true
+                                    contentItem: Text {
+                                        text: aspectRatio43Btn.text
+                                        color: aspectRatio43Btn.highlighted ? Theme.textOnAccent : Theme.textPrimary
+                                        font.bold: aspectRatio43Btn.highlighted
+                                        font.pixelSize: 12
+                                        horizontalAlignment: Text.AlignHCenter
+                                        verticalAlignment: Text.AlignVCenter
+                                    }
                                     background: Rectangle {
                                         radius: 6
                                         implicitWidth: 100
                                         implicitHeight: 40
-                                        color: aspectRatio43Btn.down ? aspectRatio43Btn.palette.mid : (aspectRatio43Btn.checked || aspectRatio43Btn.highlighted ? aspectRatio43Btn.palette.dark : aspectRatio43Btn.palette.button)
-                                        border.color: aspectRatio43Btn.palette.highlight
-                                        border.width: aspectRatio43Btn.visualFocus ? 2 : 0
+                                        color: aspectRatio43Btn.down ? Theme.bgPressed : (aspectRatio43Btn.checked || aspectRatio43Btn.highlighted ? Theme.accent : (aspectRatio43Btn.hovered ? Theme.bgHover : Theme.bgSurface))
+                                        border.color: aspectRatio43Btn.highlighted ? Theme.accentHover : (aspectRatio43Btn.hovered ? Theme.borderHover : Theme.border)
+                                        border.width: aspectRatio43Btn.highlighted || aspectRatio43Btn.visualFocus ? 1.5 : 1
                                     }
                                     onClicked: {
                                         if (Utils.currentModel()) {
@@ -2346,13 +2378,21 @@ FocusScope {
                                 text: qsTr("LNG_00011")
                                 highlighted: Context.config.fullScreen
                                 Layout.fillWidth: true
+                                contentItem: Text {
+                                    text: fullscreenModeBtn.text
+                                    color: fullscreenModeBtn.highlighted ? Theme.textOnAccent : Theme.textPrimary
+                                    font.bold: fullscreenModeBtn.highlighted
+                                    font.pixelSize: 12
+                                    horizontalAlignment: Text.AlignHCenter
+                                    verticalAlignment: Text.AlignVCenter
+                                }
                                 background: Rectangle {
                                     radius: 6
                                     implicitWidth: 100
                                     implicitHeight: 40
-                                    color: fullscreenModeBtn.down ? fullscreenModeBtn.palette.mid : (fullscreenModeBtn.checked || fullscreenModeBtn.highlighted ? fullscreenModeBtn.palette.dark : fullscreenModeBtn.palette.button)
-                                    border.color: fullscreenModeBtn.palette.highlight
-                                    border.width: fullscreenModeBtn.visualFocus ? 2 : 0
+                                    color: fullscreenModeBtn.down ? Theme.bgPressed : (fullscreenModeBtn.checked || fullscreenModeBtn.highlighted ? Theme.accent : (fullscreenModeBtn.hovered ? Theme.bgHover : Theme.bgSurface))
+                                    border.color: fullscreenModeBtn.highlighted ? Theme.accentHover : (fullscreenModeBtn.hovered ? Theme.borderHover : Theme.border)
+                                    border.width: fullscreenModeBtn.highlighted || fullscreenModeBtn.visualFocus ? 1.5 : 1
                                 }
                                 onClicked: Context.config.fullScreen = !Context.config.fullScreen
                             }
@@ -2386,13 +2426,21 @@ FocusScope {
                                 text: qsTr("LNG_00292")
                                 enabled: Utils.currentLayout() ? Utils.currentLayout().mergeCells(true) : false
                                 Layout.fillWidth: true
+                                contentItem: Text {
+                                    text: mergeCellsBtn.text
+                                    color: mergeCellsBtn.enabled ? Theme.textOnOk : Theme.textDisabled
+                                    font.bold: mergeCellsBtn.enabled
+                                    font.pixelSize: 12
+                                    horizontalAlignment: Text.AlignHCenter
+                                    verticalAlignment: Text.AlignVCenter
+                                }
                                 background: Rectangle {
                                     radius: 6
                                     implicitWidth: 100
                                     implicitHeight: 40
-                                    color: mergeCellsBtn.down ? mergeCellsBtn.palette.mid : (mergeCellsBtn.checked || mergeCellsBtn.highlighted ? mergeCellsBtn.palette.dark : mergeCellsBtn.palette.button)
-                                    border.color: mergeCellsBtn.palette.highlight
-                                    border.width: mergeCellsBtn.visualFocus ? 2 : 0
+                                    color: !mergeCellsBtn.enabled ? Theme.bgSurfaceAlt : (mergeCellsBtn.down ? Theme.btnOkPressed : (mergeCellsBtn.hovered ? Theme.btnOkHover : Theme.btnOkBg))
+                                    border.color: !mergeCellsBtn.enabled ? Theme.border : (mergeCellsBtn.hovered ? Theme.okBright : Theme.btnOkHover)
+                                    border.width: 1
                                 }
                                 onClicked: if (Utils.currentLayout()) Utils.currentLayout().mergeCells()
                             }
@@ -2606,14 +2654,14 @@ FocusScope {
                                     stackLayout.currentIndex = layoutsCollectionModel.count - 1;
                                 }
                                 background: Rectangle {
-                                    color: addNvrPresetBtn.pressed ? Theme.bgPressed : (addNvrPresetBtn.hovered ? Theme.okDark : Theme.ok)
+                                    color: addNvrPresetBtn.pressed ? Theme.btnOkPressed : (addNvrPresetBtn.hovered ? Theme.btnOkHover : Theme.btnOkBg)
                                     radius: 6
-                                    border.color: addNvrPresetBtn.hovered ? Theme.ok : Theme.okDark
+                                    border.color: addNvrPresetBtn.hovered ? Theme.okBright : Theme.btnOkHover
                                     border.width: 1
                                 }
                                 contentItem: Text {
                                     text: addNvrPresetBtn.text
-                                    color: Theme.textPrimary
+                                    color: Theme.textOnOk
                                     font.bold: true
                                     font.pixelSize: 11
                                     horizontalAlignment: Text.AlignHCenter
@@ -2685,14 +2733,14 @@ FocusScope {
                                     l.size = Qt.size(3, 3);
                                 }
                                 background: Rectangle {
-                                    color: addPresetBtn.pressed ? Theme.bgPressed : (addPresetBtn.hovered ? Theme.okDark : Theme.ok)
+                                    color: addPresetBtn.pressed ? Theme.btnOkPressed : (addPresetBtn.hovered ? Theme.btnOkHover : Theme.btnOkBg)
                                     radius: 6
-                                    border.color: addPresetBtn.hovered ? Theme.ok : Theme.okDark
+                                    border.color: addPresetBtn.hovered ? Theme.okBright : Theme.btnOkHover
                                     border.width: 1
                                 }
                                 contentItem: Text {
                                     text: addPresetBtn.text
-                                    color: Theme.textPrimary
+                                    color: Theme.textOnOk
                                     font.bold: true
                                     font.pixelSize: 11
                                     horizontalAlignment: Text.AlignHCenter
@@ -3085,7 +3133,7 @@ FocusScope {
                                     }
 
                                     background: Rectangle {
-                                        color: !manualUpdateCheckButton.enabled ? Theme.bgPanel : (manualUpdateCheckButton.pressed ? Theme.topBarBgColor : (manualUpdateCheckButton.hovered ? Theme.bgHover : Theme.bgSurface))
+                                        color: !manualUpdateCheckButton.enabled ? Theme.bgPanel : (manualUpdateCheckButton.pressed ? Theme.bgPressed : (manualUpdateCheckButton.hovered ? Theme.bgHover : Theme.bgSurface))
                                         radius: 6
                                         border.color: manualUpdateCheckButton.hovered && manualUpdateCheckButton.enabled ? Theme.accent : Theme.border
                                         border.width: 1
@@ -7148,13 +7196,13 @@ FocusScope {
                                                 rightPadding: 8
                                                 contentItem: Text {
                                                     text: quickAllowBtn.text
-                                                    color: quickAllowBtn.hovered ? Theme.bgWindow : Theme.okHover
+                                                    color: quickAllowBtn.hovered ? Theme.textOnOk : Theme.ok
                                                     font.pixelSize: 10
                                                     font.bold: true
                                                 }
                                                 background: Rectangle {
                                                     radius: 4
-                                                    color: quickAllowBtn.hovered ? Theme.ok : Theme.okTint
+                                                    color: quickAllowBtn.hovered ? Theme.btnOkBg : Theme.okTint
                                                     border.color: Theme.ok
                                                 }
                                                 onClicked: {
@@ -7665,7 +7713,7 @@ FocusScope {
                                             sourceSize.height: 16
                                             fillMode: Image.PreserveAspectFit
                                             source: "data:image/svg+xml;utf8," +
-                                                    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill=Theme.svg(Theme.iconHover)>" +
+                                                    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + Theme.svg(Theme.iconHover) + "'>" +
                                                     "<path d='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12'/></svg>"
                                         }
 

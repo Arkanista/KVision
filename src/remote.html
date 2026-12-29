@@ -26,6 +26,13 @@
     --muted: #8898a6;
     --subtle: #788896;
     --on-accent: #121214;
+    --on-primary: #ffffff;
+    --on-ok: #ffffff;
+    --btn-ok-bg: #15803d;
+    --btn-ok-hover: #166534;
+    --table-stripe: #151d24;
+    --table-hover: #1f2b37;
+    --grid-border: #182026;
     --accent: #00f5d4;
     --accent-hover: #33f7dd;
     --accent-bg: #122b2e;
@@ -55,6 +62,8 @@
     --radius-card: 8px;
     --radius-ctrl: 6px;
   }
+  :root[data-theme-mode="dark"] { color-scheme: dark; }
+  :root[data-theme-mode="light"] { color-scheme: light; }
   select.theme-select {
     min-height: 34px;
     padding: 4px 10px;
@@ -178,6 +187,7 @@
   .pill.http { color: var(--warn); border-color: var(--warn); background: var(--warn-bg); }
   .pill.update { color: var(--ok); border-color: var(--ok); background: var(--ok-bg); }
   .pill.offline { color: var(--err); border-color: var(--err); background: var(--err-bg); }
+  .pill.station { color: var(--accent); border-color: var(--accent); background: var(--accent-bg); font-size: 11px; }
 
   fieldset {
     background: var(--card);
@@ -212,9 +222,9 @@
   button.primary {
     background: var(--accent-bg); border-color: var(--accent); color: var(--accent);
   }
-  button.primary:hover:not(:disabled) { background: var(--accent-bg); }
+  button.primary:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
   button.warn { border-color: var(--warn); color: var(--warn-text); background: var(--warn-bg); }
-  button.warn:hover:not(:disabled) { border-color: var(--warn); color: var(--text-primary); }
+  button.warn:hover:not(:disabled) { border-color: var(--warn); background: var(--warn); color: var(--on-primary); }
   button:disabled { opacity: 0.45; cursor: not-allowed; }
   .dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; background: var(--accent); }
 
@@ -223,7 +233,50 @@
     display: flex; align-items: center; gap: 8px;
     font-size: 12px; color: var(--text); cursor: pointer; margin-bottom: 8px;
   }
-  .unlock-row input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; }
+  .unlock-row input[type="checkbox"],
+  .chk-row input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    margin: 0;
+    border-radius: 4px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--input-bg);
+    display: inline-grid;
+    place-content: center;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .unlock-row input[type="checkbox"]::before,
+  .chk-row input[type="checkbox"]::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    transform: scale(0);
+    transition: transform 0.1s ease-in-out;
+    background: var(--on-accent);
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  }
+  .unlock-row input[type="checkbox"]:hover:not(:disabled),
+  .chk-row input[type="checkbox"]:hover:not(:disabled) {
+    border-color: var(--accent);
+  }
+  .unlock-row input[type="checkbox"]:checked,
+  .chk-row input[type="checkbox"]:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .unlock-row input[type="checkbox"]:checked::before,
+  .chk-row input[type="checkbox"]:checked::before {
+    transform: scale(1);
+  }
+  .unlock-row input[type="checkbox"]:focus-visible,
+  .chk-row input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--warn);
+    outline-offset: 2px;
+  }
   input[type="text"] {
     flex: 1 1 240px; min-height: 34px; padding: 6px 10px;
     font: inherit; font-size: 12px; color: var(--text);
@@ -239,7 +292,7 @@
   /* Modal: Live Grid Simulation */
   .modal-backdrop {
     position: fixed; inset: 0; z-index: 1000;
-    background: rgba(5, 8, 12, 0.86);
+    background: var(--backdrop);
     display: none; align-items: center; justify-content: center;
     padding: 16px;
   }
@@ -252,7 +305,7 @@
     border-radius: 10px;
     display: flex; flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+    box-shadow: var(--shadow);
   }
   .modal-header {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
@@ -287,6 +340,16 @@
     min-height: 28px;
     padding: 3px 10px;
     font-size: 11px;
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+  #gridModal .modal-header button.primary {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  #gridModal .modal-header button.primary:hover:not(:disabled) {
+    background: var(--accent);
+    color: var(--on-accent);
   }
   .info-tip {
     width: 22px;
@@ -294,7 +357,8 @@
     padding: 0;
     justify-content: center;
     cursor: help;
-    color: var(--muted);
+    color: var(--text-secondary);
+    border-color: var(--border-strong);
   }
   .grid-stage {
     flex: 1 1 auto;
@@ -331,34 +395,34 @@
     position: relative;
     min-height: 0;
     min-width: 0;
-    background: linear-gradient(145deg, var(--ctrl-alt) 0%, var(--sidebar) 100%);
-    border: 1px solid var(--ctrl-hover);
+    background: var(--card);
+    border: 1px solid var(--grid-border);
     border-radius: 5px;
     padding: 6px;
     display: flex; flex-direction: column; justify-content: space-between;
     overflow: hidden;
   }
-  .tile.flowing { border-color: var(--ok-bg); }
+  .tile.flowing { border-color: var(--ok); }
   .tile.connecting { border-color: var(--warn); }
   .tile.error { border-color: var(--err); }
-  .tile.empty { border-style: dashed; background: var(--sidebar); opacity: 0.6; }
+  .tile.empty { border-style: dashed; border-color: var(--grid-border); background: var(--bg); opacity: 0.92; }
   .badges-top { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; z-index: 1; }
   .badge {
     display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px;
     padding: 2px 5px; border-radius: 4px;
     font-size: 9px; font-weight: 700; line-height: 1.25;
-    background: rgba(18, 18, 20, 0.78);
-    border: 1px solid var(--accent);
-    color: var(--text);
+    background: rgba(15, 18, 22, 0.86);
+    border: 1px solid #00f5d4;
+    color: #f8fafc;
   }
-  .badge.sub { border-color: var(--warn); }
-  .badge.gpu { border-color: var(--ok); color: var(--ok-hover); }
-  .badge.cpu { border-color: var(--subtle); color: var(--text-secondary); }
-  .badge .q-main { color: var(--accent); }
-  .badge .q-sub { color: var(--warn); }
-  .badge .t-gpu { color: var(--ok); }
-  .badge .t-cpu { color: var(--muted); }
-  .badge .sep { color: var(--border-strong); }
+  .badge.sub { border-color: #ff9f1c; }
+  .badge.gpu { border-color: #22c55e; color: #4ade80; }
+  .badge.cpu { border-color: #94a3b8; color: #e2e8f0; }
+  .badge .q-main { color: #00f5d4; }
+  .badge .q-sub { color: #ff9f1c; }
+  .badge .t-gpu { color: #4ade80; }
+  .badge .t-cpu { color: #cbd5e1; }
+  .badge .sep { color: #64748b; }
   .flow-center {
     text-align: center;
     padding: 4px 2px;
@@ -369,7 +433,7 @@
   .flow-center .state-label { display: inline-flex; align-items: center; gap: 5px; }
   .flow-bar {
     position: relative; height: 2px; margin: 5px auto 0; max-width: 75%;
-    border-radius: 2px; background: var(--ctrl); overflow: hidden;
+    border-radius: 2px; background: var(--border); overflow: hidden;
   }
   .tile.flowing .flow-bar::after {
     content: ""; position: absolute; inset: 0;
@@ -377,10 +441,10 @@
     animation: slide 1.8s linear infinite;
   }
   @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
-  .tile.flowing .state-label { color: var(--ok-hover); }
-  .tile.connecting .state-label { color: var(--warn-text); }
+  .tile.flowing .state-label { color: var(--ok); }
+  .tile.connecting .state-label { color: var(--warn); }
   .tile.error .state-label { color: var(--err); }
-  .tile.paused .state-label, .tile.empty .state-label { color: var(--subtle); }
+  .tile.paused .state-label, .tile.empty .state-label { color: var(--muted); }
   .cam-badge {
     position: relative; z-index: 1;
     align-self: flex-start;
@@ -388,9 +452,9 @@
     padding: 2px 6px;
     border-radius: 4px;
     font-size: 9px; font-weight: 700;
-    background: rgba(18, 18, 20, 0.8);
-    border: 1px solid var(--warn);
-    color: var(--text);
+    background: rgba(15, 18, 22, 0.86);
+    border: 1px solid #ff9f1c;
+    color: #f8fafc;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .tile.has-frame { background: var(--bg); }
@@ -513,7 +577,7 @@
   }
   .file-name.selected {
     color: var(--accent);
-    border-color: var(--accent-bg);
+    border-color: var(--accent);
   }
   .status-line a { color: var(--accent); text-decoration: underline; }
   .status-line.checking { color: var(--accent); }
@@ -535,7 +599,7 @@
   }
   .stat-card {
     background: var(--ctrl-alt);
-    border: 1px solid var(--ok-bg);
+    border: 1px solid var(--border-strong);
     border-radius: 8px;
     padding: 10px 12px;
     display: flex;
@@ -625,12 +689,12 @@
     border-radius: 10px;
     font-size: 10px;
     font-weight: 700;
-    color: var(--sidebar);
+    color: var(--on-accent);
     background: var(--accent);
     letter-spacing: 0.02em;
   }
   .aux-fieldset {
-    border-color: var(--accent-bg);
+    border-color: var(--accent);
   }
   .section-head {
     display: flex;
@@ -698,7 +762,7 @@
   }
   .dec-item-all {
     background: var(--info-bg);
-    border-color: var(--accent-bg);
+    border-color: var(--info);
     margin-bottom: 10px;
   }
   .dec-label {
@@ -775,14 +839,6 @@
   .chk-row.disabled {
     opacity: 0.45;
     cursor: not-allowed;
-  }
-  .chk-row input[type="checkbox"] {
-    accent-color: var(--accent);
-    width: 16px;
-    height: 16px;
-    flex: 0 0 16px;
-    margin: 0;
-    cursor: pointer;
   }
   .chk-row.disabled input[type="checkbox"] {
     cursor: not-allowed;
@@ -870,17 +926,29 @@
   .audit-table th, .audit-table td {
     text-align: left;
     padding: 6px 8px;
-    border-bottom: 1px solid var(--ctrl);
+    border-bottom: 1px solid var(--border-subtle);
     vertical-align: top;
   }
-  .audit-table th { color: var(--muted); font-weight: 700; position: sticky; top: 0; background: var(--sidebar); white-space: nowrap; }
+  .audit-table thead th {
+    color: var(--text-secondary);
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--card);
+    border-bottom: 2px solid var(--border-strong);
+    white-space: nowrap;
+  }
+  .audit-table tbody tr:nth-child(odd) { background: var(--card); }
+  .audit-table tbody tr:nth-child(even) { background: var(--table-stripe); }
+  .audit-table tbody tr:hover { background: var(--table-hover); }
   .audit-table td.nowrap { white-space: nowrap; word-break: normal; }
   .audit-table td.detail-col { word-break: break-word; overflow-wrap: anywhere; }
   .pill.err { color: var(--err); border-color: var(--err); background: var(--err-bg); }
   .pill.ok { color: var(--ok); border-color: var(--ok); background: var(--ok-bg); }
   .pill.warn { color: var(--warn); border-color: var(--warn); background: var(--warn-bg); }
   button.danger { border-color: var(--err); color: var(--err); background: var(--err-bg); }
-  button.danger:hover:not(:disabled) { border-color: var(--err); background: var(--err-bg); color: var(--text-primary); }
+  button.danger:hover:not(:disabled) { border-color: var(--err); background: var(--err); color: #ffffff; }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
 </style>
 </head>
@@ -893,7 +961,7 @@
         <div>
           <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
             <h1 id="title" style="margin:0;">KVision VMS</h1>
-            <span class="pill" id="stationPill" style="display:none; color:#00f5d4; border-color:#214f52; background:#10232b; font-size:11px;"></span>
+            <span class="pill station" id="stationPill" style="display:none;"></span>
           </div>
           <div class="meta">
             <span id="versionText">&hellip;</span>
@@ -1352,7 +1420,10 @@ function applyWebUiTheme(tokens) {
     ctrlHover: "--ctrl-hover", inputBg: "--input-bg", border: "--border", borderSubtle: "--border-subtle",
     borderStrong: "--border-strong", borderHover: "--border-hover", text: "--text",
     textPrimary: "--text-primary", textSecondary: "--text-secondary", muted: "--muted",
-    subtle: "--subtle", onAccent: "--on-accent", accent: "--accent", accentHover: "--accent-hover",
+    subtle: "--subtle", onAccent: "--on-accent", onPrimary: "--on-primary", onOk: "--on-ok",
+    btnOkBg: "--btn-ok-bg", btnOkHover: "--btn-ok-hover",
+    tableStripe: "--table-stripe", tableHover: "--table-hover", gridBorder: "--grid-border",
+    accent: "--accent", accentHover: "--accent-hover",
     accentBg: "--accent-bg", warn: "--warn", warnHover: "--warn-hover", warnBg: "--warn-bg",
     warnText: "--warn-text", ok: "--ok", okBright: "--ok-bright", okHover: "--ok-hover",
     okBg: "--ok-bg", err: "--err", errBg: "--err-bg", info: "--info", infoBg: "--info-bg",
@@ -1803,8 +1874,9 @@ function render(s) {
   slotsPill.textContent = (s.gpuSlotsUsed || 0) + "/" + currentMaxSlots
     + (s.hwDecoder ? " \u2022 " + s.hwDecoder : "")
     + (s.vramGuardActive ? " \u2022 VRAM limit" : "");
-  slotsPill.style.color = s.vramGuardActive ? "#ff9f1c" : "";
-  slotsPill.style.borderColor = s.vramGuardActive ? "rgba(255,159,28,0.55)" : "";
+  slotsPill.style.color = s.vramGuardActive ? cssVar("--warn", "#ff9f1c") : "";
+  slotsPill.style.borderColor = s.vramGuardActive ? cssVar("--warn", "#ff9f1c") : "";
+  slotsPill.style.background = s.vramGuardActive ? cssVar("--warn-bg", "") : "";
   el("allowGpuAuxChk").checked = !!s.allowGpuInAuxiliary;
 
   if (!el("unlockChannel").checked && document.activeElement !== el("channelInput")) {
@@ -1899,8 +1971,8 @@ function render(s) {
 
   const curLayoutObj = layoutMap[s.currentLayout];
   const curName = curLayoutObj ? curLayoutObj.name : (s.currentLayoutName || "");
-  const curColor = (curLayoutObj && curLayoutObj.badgeColor) ? curLayoutObj.badgeColor : (s.currentLayoutBadgeColor || "#475569");
-  el("mainDot").style.background = curName ? curColor : "#475569";
+  const curColor = (curLayoutObj && curLayoutObj.badgeColor) ? curLayoutObj.badgeColor : (s.currentLayoutBadgeColor || cssVar("--subtle", "#475569"));
+  el("mainDot").style.background = curName ? curColor : cssVar("--subtle", "#475569");
   if (curName) {
     el("mainActiveName").textContent = curName;
     el("mainActiveName").className = "active-name";
@@ -1921,7 +1993,7 @@ function render(s) {
   mainFsBtn.onclick = () => send("fullscreen", s.fullScreen ? "off" : "on");
 
   el("layouts").replaceChildren(...(s.layouts || []).map(l =>
-    mkBtn(l.name, l.index === s.currentLayout, () => send("layout", l.index), "aux-layout-btn", l.badgeColor || "#00f5d4")
+    mkBtn(l.name, l.index === s.currentLayout, () => send("layout", l.index), "aux-layout-btn", l.badgeColor || cssVar("--accent", "#00f5d4"))
   ));
 
   const gDecSeg = el("globalDecodingSeg");
@@ -2007,7 +2079,7 @@ function render(s) {
     lbl.className = "dec-label";
     const dot = document.createElement("span");
     dot.className = "dot";
-    dot.style.background = l.badgeColor || "#00f5d4";
+    dot.style.background = l.badgeColor || cssVar("--accent", "#00f5d4");
     lbl.appendChild(dot);
     const nameSpan = document.createElement("span");
     nameSpan.className = "dec-name";
@@ -2064,7 +2136,7 @@ function render(s) {
     const dot = document.createElement("span");
     dot.className = "dot";
     const matched = layoutMap[w.layoutIndex];
-    dot.style.background = (w.layoutIndex >= 0 && matched && matched.badgeColor) ? matched.badgeColor : "#475569";
+    dot.style.background = (w.layoutIndex >= 0 && matched && matched.badgeColor) ? matched.badgeColor : cssVar("--subtle", "#475569");
     status.appendChild(dot);
 
     const nameEl = document.createElement("span");
@@ -2106,7 +2178,7 @@ function render(s) {
     const row = document.createElement("div");
     row.className = "row aux-layouts";
     row.replaceChildren(...(s.layouts || []).map(l =>
-      mkBtn(l.name, l.index === w.layoutIndex, () => send("aux-layout", w.auxId + ":" + l.index), "aux-layout-btn", l.badgeColor || "#00f5d4")
+      mkBtn(l.name, l.index === w.layoutIndex, () => send("aux-layout", w.auxId + ":" + l.index), "aux-layout-btn", l.badgeColor || cssVar("--accent", "#00f5d4"))
     ));
     body.appendChild(row);
     fs.appendChild(body);
@@ -2395,8 +2467,9 @@ async function refreshStats() {
     statsSlots.textContent = "GPU: " + (s.gpuSlotsUsed || 0) + "/" + (s.gpuSlotsMax || 0)
       + (s.hwDecoder ? " (" + s.hwDecoder + ")" : "")
       + (s.vramGuardActive ? " \u2022 VRAM limit" : "");
-    statsSlots.style.color = s.vramGuardActive ? "#ff9f1c" : "";
-    statsSlots.style.borderColor = s.vramGuardActive ? "rgba(255,159,28,0.55)" : "";
+    statsSlots.style.color = s.vramGuardActive ? cssVar("--warn", "#ff9f1c") : "";
+    statsSlots.style.borderColor = s.vramGuardActive ? cssVar("--warn", "#ff9f1c") : "";
+    statsSlots.style.background = s.vramGuardActive ? cssVar("--warn-bg", "") : "";
     const gpuNamePill = el("statsGpuNamePill");
     if (s.gpus && s.gpus.length > 0) {
       gpuNamePill.textContent = s.gpus[0];

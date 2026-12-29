@@ -303,7 +303,7 @@ Dialog {
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    color: checkNowBtn.pressed ? Theme.bgSurface : (checkNowBtn.hovered ? "#2d3a4a" : Theme.bgSurface)
+                    color: checkNowBtn.pressed ? Theme.bgPressed : (checkNowBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                     radius: 4
                     border.color: Theme.primary
                     border.width: 1

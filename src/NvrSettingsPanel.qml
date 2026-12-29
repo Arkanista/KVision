@@ -867,8 +867,8 @@ ColumnLayout {
                             color: streamKeyRevealBtn.pressed
                                 ? Theme.bgPressed
                                 : (rootPanel.revealStreamKey
-                                    ? (streamKeyRevealBtn.hovered ? "#1b3d42" : Theme.bgSelected)
-                                    : (streamKeyRevealBtn.hovered ? Theme.border : Theme.bgSurfaceAlt))
+                                    ? (streamKeyRevealBtn.hovered ? Theme.bgHover : Theme.bgSelected)
+                                    : (streamKeyRevealBtn.hovered ? Theme.bgHover : Theme.bgSurfaceAlt))
                             radius: 6
                             border.color: rootPanel.revealStreamKey
                                 ? Theme.accent
@@ -1191,7 +1191,7 @@ ColumnLayout {
                     contentItem: RowLayout {
                         spacing: 8
                         Image {
-                            source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'><path d='M12 2a10 10 0 1 0 10 10'></path></svg>"
+                            source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.textOnPrimary) + "' stroke-width='3' stroke-linecap='round'><path d='M12 2a10 10 0 1 0 10 10'></path></svg>"
                             Layout.preferredWidth: 16
                             Layout.preferredHeight: 16
                             visible: rootPanel.isDiscovering
@@ -1208,7 +1208,7 @@ ColumnLayout {
                         Text {
                             text: addBtn.text
                             font.bold: true
-                            color: Theme.textPrimary
+                            color: Theme.textOnPrimary
                             Layout.fillWidth: true
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
@@ -1253,7 +1253,7 @@ ColumnLayout {
                         id: saveChangesText
                         text: saveChangesBtn.text
                         font.bold: true
-                        color: Theme.bgWindow
+                        color: Theme.textOnAccent
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                     }
@@ -1284,6 +1284,8 @@ ColumnLayout {
                     background: Rectangle {
                         color: cancelBtn.pressed ? Theme.bgHoverSubtle : (cancelBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                         radius: 6
+                        border.color: cancelBtn.hovered ? Theme.borderHover : Theme.border
+                        border.width: 1
                     }
 
                     onClicked: rootPanel.resetFormFields()
@@ -1610,7 +1612,7 @@ ColumnLayout {
                                         Text {
                                             anchors.verticalCenter: parent.verticalCenter
                                             text: sdkStatusBadge.loggedIn ? qsTr("LNG_00085") : qsTr("LNG_00084")
-                                            color: sdkStatusBadge.loggedIn ? "#6effb0" : "#ff8a95"
+                                            color: sdkStatusBadge.loggedIn ? Theme.badgeChipOkText : Theme.badgeChipDangerText
                                             font.pixelSize: 10
                                             font.bold: true
                                         }
@@ -1704,7 +1706,7 @@ ColumnLayout {
                                     implicitWidth: thumbProgressRow.implicitWidth + 14
                                     height: 22
                                     radius: 6
-                                    color: "#132733"
+                                    color: Theme.infoTint
                                     border.color: Theme.infoBright
                                     border.width: 1
 
@@ -1723,7 +1725,7 @@ ColumnLayout {
                                         Text {
                                             anchors.verticalCenter: parent.verticalCenter
                                             text: thumbProgressBadge.prog ? qsTr("LNG_00646").arg(thumbProgressBadge.prog.completed).arg(thumbProgressBadge.prog.total).arg(thumbProgressBadge.prog.percent) : ""
-                                            color: "#60d0ff"
+                                            color: Theme.info
                                             font.pixelSize: 10
                                             font.bold: true
                                         }
@@ -1973,7 +1975,7 @@ ColumnLayout {
                                                     ? Theme.svg(Theme.danger)
                                                     : (ptzToggleBtn.hovered ? Theme.svg(Theme.okHover) : Theme.svg(Theme.ok));
                                                 var slash = ptzToggleBtn.ptzDisabled
-                                                    ? "<line x1='3' y1='3' x2='21' y2='21' stroke=Theme.svg(Theme.iconDanger) stroke-width='2.5'></line>"
+                                                    ? "<line x1='3' y1='3' x2='21' y2='21' stroke='" + Theme.svg(Theme.iconDanger) + "' stroke-width='2.5'></line>"
                                                     : "";
                                                 return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
                                                        "<polyline points='5 9 2 12 5 15'></polyline><polyline points='9 5 12 2 15 5'></polyline>" +

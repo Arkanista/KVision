@@ -417,7 +417,7 @@ ThemedWindow {
                         "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'>" +
                         "<rect x='2' y='6' width='20' height='11' rx='2' stroke='" + Theme.svg(Theme.iconDefault) + "' stroke-width='2'/>" +
                         "<line x1='2' y1='12.5' x2='22' y2='12.5' stroke='" + Theme.svg(Theme.iconDefault) + "' stroke-width='1.3'/>" +
-                        "<circle cx='5.5' cy='9.2' r='1.2' fill=Theme.svg(Theme.iconAccent)/>" +
+                        "<circle cx='5.5' cy='9.2' r='1.2' fill='" + Theme.svg(Theme.iconAccent) + "'/>" +
                         "<circle cx='8.5' cy='9.2' r='1.0' fill='" + Theme.svg(Theme.iconDefault) + "'/>" +
                         "<line x1='12' y1='9.2' x2='19' y2='9.2' stroke='" + Theme.svg(Theme.iconDefault) + "' stroke-width='1.7' stroke-linecap='round'/>" +
                         "<line x1='5' y1='14.8' x2='9' y2='14.8' stroke='" + Theme.svg(Theme.iconDefault) + "' stroke-width='1.4' stroke-linecap='round'/>" +
@@ -463,7 +463,7 @@ ThemedWindow {
                 verticalPadding: 0
 
                 background: Rectangle {
-                    color: selectAllBtn.pressed ? Theme.border : (selectAllBtn.hovered ? "#25313d" : Theme.bgSurface)
+                    color: selectAllBtn.pressed ? Theme.bgPressed : (selectAllBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                     radius: 6
                     border.color: selectAllBtn.hovered ? Theme.accent : Theme.border
                     border.width: 1
@@ -502,7 +502,7 @@ ThemedWindow {
                 opacity: enabled ? 1.0 : 0.4
 
                 background: Rectangle {
-                    color: disableSelectedBtn.pressed ? "#3a2214" : (disableSelectedBtn.hovered ? "#2d1d14" : Theme.bgSurface)
+                    color: disableSelectedBtn.pressed ? Theme.primaryTint : (disableSelectedBtn.hovered ? Theme.warnTint : Theme.bgSurface)
                     radius: 6
                     border.color: disableSelectedBtn.hovered ? Theme.primary : Theme.border
                     border.width: 1
@@ -542,7 +542,7 @@ ThemedWindow {
                 opacity: enabled ? 1.0 : 0.4
 
                 background: Rectangle {
-                    color: enableSelectedBtn.pressed ? "#103528" : (enableSelectedBtn.hovered ? "#153d30" : Theme.bgSurface)
+                    color: enableSelectedBtn.pressed ? Theme.okTint : (enableSelectedBtn.hovered ? Theme.accentTint : Theme.bgSurface)
                     radius: 6
                     border.color: enableSelectedBtn.hovered ? Theme.accent : Theme.border
                     border.width: 1
@@ -584,7 +584,7 @@ ThemedWindow {
                 background: Rectangle {
                     color: bulkFillModePopup.opened
                            ? Theme.bgSelected
-                           : (bulkFillModeBtn.pressed ? "#1b3d42" : (bulkFillModeBtn.hovered ? "#243442" : Theme.bgSurface))
+                           : (bulkFillModeBtn.pressed ? Theme.bgPressed : (bulkFillModeBtn.hovered ? Theme.bgHover : Theme.bgSurface))
                     radius: 6
                     border.color: (bulkFillModePopup.opened || bulkFillModeBtn.hovered) ? Theme.accent : Theme.border
                     border.width: 1
@@ -639,8 +639,8 @@ ThemedWindow {
                             model: [
                                 { mode: "", label: QT_TR_NOOP("LNG_00806"), color: Theme.textMuted, svgColor: Theme.svg(Theme.iconMuted) },
                                 { mode: "fill", label: QT_TR_NOOP("LNG_00786"), color: Theme.accent, svgColor: Theme.svg(Theme.iconAccent) },
-                                { mode: "fit", label: QT_TR_NOOP("LNG_00787"), color: "#56b4f5", svgColor: Theme.svg(Theme.iconInfo) },
-                                { mode: "stretch", label: QT_TR_NOOP("LNG_00788"), color: "#f59e42", svgColor: Theme.svg(Theme.iconPrimary) }
+                                { mode: "fit", label: QT_TR_NOOP("LNG_00787"), color: Theme.info, svgColor: Theme.svg(Theme.iconInfo) },
+                                { mode: "stretch", label: QT_TR_NOOP("LNG_00788"), color: Theme.primary, svgColor: Theme.svg(Theme.iconPrimary) }
                             ]
                             delegate: Button {
                                 id: bulkModeOptionBtn
@@ -654,7 +654,7 @@ ThemedWindow {
 
                                 background: Rectangle {
                                     radius: 5
-                                    color: bulkModeOptionBtn.pressed ? Theme.bgWindow : (bulkModeOptionBtn.hovered ? "#243442" : "transparent")
+                                    color: bulkModeOptionBtn.pressed ? Theme.bgPressed : (bulkModeOptionBtn.hovered ? Theme.bgHover : "transparent")
                                     border.color: bulkModeOptionBtn.hovered ? modelData.color : "transparent"
                                     border.width: 1
                                 }
@@ -704,8 +704,8 @@ ThemedWindow {
 
                 background: Rectangle {
                     color: camerasWin.showDisabledChannels
-                           ? (toggleShowDisabledBtn.hovered ? "#243442" : "#1c2833")
-                           : (toggleShowDisabledBtn.hovered ? "#25313d" : Theme.bgSurface)
+                           ? (toggleShowDisabledBtn.hovered ? Theme.bgHover : Theme.bgSelected)
+                           : (toggleShowDisabledBtn.hovered ? Theme.bgHover : Theme.bgSurface)
                     radius: 6
                     border.color: camerasWin.showDisabledChannels ? Theme.accent : (toggleShowDisabledBtn.hovered ? Theme.textMuted : Theme.border)
                     border.width: 1
@@ -944,13 +944,13 @@ ThemedWindow {
                                 color: tileWrapper.isSelected
                                        ? Theme.rgba(Theme.accent, 0.13)
                                        : (tileWrapper.isDisabled
-                                          ? "#14191f"
-                                          : (tile.isTileHovered ? "#1500f5d4" : Theme.bgSurface))
+                                          ? Theme.bgSurfaceAlt
+                                          : (tile.isTileHovered ? Theme.rgba(Theme.accent, 0.10) : Theme.bgSurface))
                                 radius: 8
                                 border.color: tileWrapper.isSelected
                                               ? Theme.accent
                                               : (tileWrapper.isDisabled
-                                                 ? "#232d37"
+                                                 ? Theme.borderSubtle
                                                  : (tile.isTileHovered ? Theme.accent : Theme.border))
                                 border.width: tileWrapper.isSelected ? 2 : 1
                                 clip: true
@@ -1196,7 +1196,7 @@ ThemedWindow {
                                                 "<polyline points='5 9 2 12 5 15'></polyline><polyline points='9 5 12 2 15 5'></polyline>" +
                                                 "<polyline points='15 19 12 22 9 19'></polyline><polyline points='19 9 22 12 19 15'></polyline>" +
                                                 "<line x1='2' y1='12' x2='22' y2='12'></line><line x1='12' y1='2' x2='12' y2='22'></line>" +
-                                                "<line x1='3' y1='3' x2='21' y2='21' stroke=Theme.svg(Theme.iconDanger) stroke-width='2.5'></line></svg>"
+                                                "<line x1='3' y1='3' x2='21' y2='21' stroke='" + Theme.svg(Theme.iconDanger) + "' stroke-width='2.5'></line></svg>"
                                     }
                                 }
 
@@ -1390,14 +1390,14 @@ ThemedWindow {
                                             readonly property string m: cycleFillModeBtn.mode
                                             color: cycleFillModeBtn.pressed
                                                    ? Theme.bgPressed
-                                                   : (m === "fill" ? (cycleFillModeBtn.hovered ? "#1b3d42" : "#d5122b2e")
-                                                   : (m === "fit" ? (cycleFillModeBtn.hovered ? "#1d3448" : "#d5142330")
-                                                   : (m === "stretch" ? (cycleFillModeBtn.hovered ? "#3b2a19" : "#d5261d14")
+                                                   : (m === "fill" ? (cycleFillModeBtn.hovered ? Theme.accentTint : Theme.rgba(Theme.bgSelected, 0.90))
+                                                   : (m === "fit" ? (cycleFillModeBtn.hovered ? Theme.infoTint : Theme.rgba(Theme.infoTint, 0.90))
+                                                   : (m === "stretch" ? (cycleFillModeBtn.hovered ? Theme.primaryTint : Theme.rgba(Theme.primaryTint, 0.90))
                                                    : (cycleFillModeBtn.hovered ? Theme.bgHover : Theme.rgba(Theme.bgSurface, 0.84)))))
                                             radius: 6
                                             border.color: m === "fill" ? Theme.accent
-                                                        : (m === "fit" ? "#56b4f5"
-                                                        : (m === "stretch" ? "#f59e42"
+                                                        : (m === "fit" ? Theme.info
+                                                        : (m === "stretch" ? Theme.primary
                                                         : (cycleFillModeBtn.hovered ? Theme.accent : Theme.border)))
                                             border.width: 1
                                         }
@@ -1442,7 +1442,7 @@ ThemedWindow {
                                                         ? Theme.svg(Theme.iconMuted)
                                                         : (togglePtzBtn.hovered ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.iconMuted));
                                                     var slash = togglePtzBtn.ptzOff
-                                                        ? "<line x1='3' y1='3' x2='21' y2='21' stroke=Theme.svg(Theme.iconDanger) stroke-width='2.5'></line>"
+                                                        ? "<line x1='3' y1='3' x2='21' y2='21' stroke='" + Theme.svg(Theme.iconDanger) + "' stroke-width='2.5'></line>"
                                                         : "";
                                                     return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
                                                            "<polyline points='5 9 2 12 5 15'></polyline><polyline points='9 5 12 2 15 5'></polyline>" +
@@ -1457,7 +1457,7 @@ ThemedWindow {
                                             color: togglePtzBtn.pressed
                                                    ? Theme.bgPressed
                                                    : (togglePtzBtn.ptzOff
-                                                      ? (togglePtzBtn.hovered ? "#3d1e22" : "#d52a1518")
+                                                      ? (togglePtzBtn.hovered ? Theme.dangerTint : Theme.rgba(Theme.dangerTint, 0.90))
                                                       : (togglePtzBtn.hovered ? Theme.bgHover : Theme.rgba(Theme.bgSurface, 0.84)))
                                             radius: 6
                                             border.color: togglePtzBtn.ptzOff
@@ -1507,7 +1507,7 @@ ThemedWindow {
                                             color: toggleDisabledBtn.pressed
                                                    ? Theme.bgPressed
                                                    : (tileWrapper.isDisabled
-                                                      ? (toggleDisabledBtn.hovered ? "#153d30" : "#d5142824")
+                                                      ? (toggleDisabledBtn.hovered ? Theme.okTint : Theme.rgba(Theme.okTint, 0.90))
                                                       : (toggleDisabledBtn.hovered ? Theme.bgHover : Theme.rgba(Theme.bgSurface, 0.84)))
                                             radius: 6
                                             border.color: tileWrapper.isDisabled
@@ -1877,7 +1877,7 @@ ThemedWindow {
                      contentItem: Text {
                          text: saveBtn.text
                          font.bold: true
-                         color: Theme.textPrimary
+                         color: Theme.textOnAccent
                          horizontalAlignment: Text.AlignHCenter
                          verticalAlignment: Text.AlignVCenter
                      }
