@@ -43,6 +43,10 @@ if [ -f "README.md" ]; then
     sed -i "s/${OLD_VER//./\\.}/${NEW_VER}/g" README.md
 fi
 
+if [ -f "docs/INSTALL.md" ]; then
+    sed -i "s/${OLD_VER//./\\.}/${NEW_VER}/g" docs/INSTALL.md
+fi
+
 if [ -f "kvision.rc" ]; then
     sed -i "s/FILEVERSION     [0-9]*,[0-9]*,[0-9]*,[0-9]*/FILEVERSION     ${MAJ},${MIN},${PAT},0/" kvision.rc
     sed -i "s/PRODUCTVERSION  [0-9]*,[0-9]*,[0-9]*,[0-9]*/PRODUCTVERSION  ${MAJ},${MIN},${PAT},0/" kvision.rc
@@ -54,5 +58,5 @@ if [ -f "packaging/windows/kvision.iss" ]; then
     sed -i "s/#define MyAppVersion \"[^\"]*\"/#define MyAppVersion \"${NEW_VER}\"/" packaging/windows/kvision.iss
 fi
 
-echo "[+] Updated CMakeLists.txt, PKGBUILD, kvision.spec, README.md, kvision.rc, and kvision.iss to ${NEW_VER}."
+echo "[+] Updated CMakeLists.txt, PKGBUILD, kvision.spec, README.md, docs/INSTALL.md, kvision.rc, and kvision.iss to ${NEW_VER}."
 echo "[*] Remember to add release notes to CHANGELOG.md, debian/changelog, packaging/arch/changelog, and src/OptionsPanel.qml."
