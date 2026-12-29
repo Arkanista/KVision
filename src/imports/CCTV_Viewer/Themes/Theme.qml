@@ -291,6 +291,8 @@ QtObject {
     readonly property color topBarButtonBg: spec.topBar.buttonBg
     readonly property color topBarButtonBgHover: spec.topBar.buttonBgHover
     readonly property color topBarButtonBgPressed: spec.topBar.buttonBgPressed
+    readonly property color topBarButtonText: spec.topBar.buttonText
+    readonly property color topBarButtonTextHover: spec.topBar.buttonTextHover
     readonly property color topBarButtonBorder: spec.topBar.buttonBorder
     readonly property real topBarButtonBorderWidth: spec.topBar.buttonBorderWidth
     readonly property int topBarButtonIconSize: spec.topBar.buttonIconSize

@@ -241,7 +241,7 @@ Item {
                     id: moreMenu
                     x: moreButton.width - width
                     y: moreButton.height + 6
-                    width: 256
+                    width: Math.min(360, Math.max(276, moreMenuCol.implicitWidth + leftPadding + rightPadding))
                     padding: 12
                     closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
 
@@ -253,14 +253,15 @@ Item {
                     }
 
                     contentItem: ColumnLayout {
+                        id: moreMenuCol
                         spacing: 4
 
                         Button {
                             id: menuNewWinBtn
                             Layout.fillWidth: true
                             Layout.preferredHeight: 36
-                            leftPadding: 8
-                            rightPadding: 8
+                            leftPadding: 10
+                            rightPadding: 10
                             hoverEnabled: true
                             contentItem: RowLayout {
                                 spacing: 10
@@ -288,8 +289,8 @@ Item {
                             id: menuToolsBtn
                             Layout.fillWidth: true
                             Layout.preferredHeight: 36
-                            leftPadding: 8
-                            rightPadding: 8
+                            leftPadding: 10
+                            rightPadding: 10
                             hoverEnabled: true
                             contentItem: RowLayout {
                                 spacing: 10
@@ -317,8 +318,8 @@ Item {
                             id: menuManualBtn
                             Layout.fillWidth: true
                             Layout.preferredHeight: 36
-                            leftPadding: 8
-                            rightPadding: 8
+                            leftPadding: 10
+                            rightPadding: 10
                             hoverEnabled: true
                             contentItem: RowLayout {
                                 spacing: 10
@@ -336,7 +337,7 @@ Item {
                                         source: TopBarIcons.svgUri("instructions", Theme.svg(Theme.textPrimary), "minimal", false)
                                     }
                                 }
-                                Text { text: qsTranslate("RootWindow", "LNG_00013"); color: Theme.textPrimary; font.pixelSize: Theme.fontSizeMd; elide: Text.ElideRight; Layout.fillWidth: true }
+                                Text { text: qsTr("LNG_01163"); color: Theme.textPrimary; font.pixelSize: Theme.fontSizeMd; elide: Text.ElideRight; Layout.fillWidth: true }
                             }
                             background: Rectangle { radius: Theme.radiusMd; color: menuManualBtn.pressed ? Theme.bgPressed : (menuManualBtn.hovered ? Theme.bgHover : "transparent") }
                             onClicked: { moreMenu.close(); root.openInstructions(); }

@@ -1,3 +1,13 @@
+kvision (3.4.1-1) unstable; urgency=medium
+
+  * Add smooth push-aside animated drag-and-drop reordering for the Recorders list and both Layout Groups strips (top-bar preview and layouts inside each group), including wrapped multi-row layouts and mixed card heights
+  * Add global and per-recorder buttons to smoothly collapse or expand camera thumbnails on the Recorders page, expanded by default and automatically remembered across restarts
+  * Widen menus, dialogs, and buttons so Polish and other longer translations display without clipping (Recorders menu, Cloud More menu with concise User manual label, standalone Layout Tools window, and Viewport Settings dialog with 2x2 Video Fit grids)
+  * Match Viewport Settings and Recorder Status dialogs, Audit Log badges, Layout Tools switches, KVision Light grid-size buttons, and Cloud maximize/restore icons to every color theme
+  * Flatten KVision Settings sidebar indentation with uniform font/icon/row sizing, rename Settings to General settings, boost active tab contrast in KVision Light and Grey, add cloudit24 credit in About, and document Linux system cursor integration
+
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Tue, 29 Dec 2026 13:26:00 +0100
+
 kvision (3.4.0-1) unstable; urgency=medium
 
   * Add five built-in color themes (KVision Dark, KVision Grey, KVision Light, Cloud Dark, Cloud Light) with a dedicated Color Themes settings tab, live palette preview, and matching Web Remote Control theming

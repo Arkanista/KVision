@@ -9,7 +9,7 @@ Dialog {
     title: qsTr("LNG_00463")
     modal: true
     anchors.centerIn: parent
-    width: 420
+    width: Math.min(parent ? Math.max(360, parent.width - 32) : 560, 560)
 
     leftPadding: 16
     rightPadding: 16
@@ -26,24 +26,24 @@ Dialog {
     }
 
     background: Rectangle {
-        color: Theme.bgSurface
+        color: Theme.bgDialog
         border.color: Theme.border
         border.width: 1
-        radius: 8
+        radius: Theme.dialogRadius
     }
 
     header: Rectangle {
-        color: Theme.bgWindow
-        height: 42
-        implicitHeight: 42
-        radius: 8
+        color: Theme.bgDialogHeader
+        height: Theme.dialogHeaderHeight
+        implicitHeight: Theme.dialogHeaderHeight
+        radius: Theme.dialogRadius
 
         // Prevent bottom corners from rounding in the header
         Rectangle {
             anchors.bottom: parent.bottom
             width: parent.width
             height: 4
-            color: Theme.bgWindow
+            color: Theme.bgDialogHeader
         }
 
         Rectangle {
@@ -57,9 +57,9 @@ Dialog {
             anchors.fill: parent
             anchors.leftMargin: 16
             text: viewportSettingsDialog.title + (index >= 0 ? " #" + (index + 1) : "")
-            color: Theme.accent
-            font.bold: true
-            font.pixelSize: 13
+            color: Theme.settingsSectionTitleColor
+            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
+            font.pixelSize: Theme.settingsSectionTitleSize
             verticalAlignment: Text.AlignVCenter
         }
     }
@@ -74,22 +74,9 @@ Dialog {
         spacing: 16
 
         // Camera Streams Configuration
-        GroupBox {
+        SettingsCard {
             title: qsTr("LNG_00305")
             Layout.fillWidth: true
-
-            background: Rectangle {
-                color: Theme.bgPanel
-                border.color: Theme.border
-                border.width: 1
-                radius: 8
-            }
-            label: Text {
-                text: parent.title
-                color: Theme.accent
-                font.bold: true
-                font.pixelSize: 12
-            }
 
             ColumnLayout {
                 anchors.fill: parent
@@ -100,24 +87,21 @@ Dialog {
                     Layout.fillWidth: true
                     Label {
                         text: qsTr("LNG_00304")
-                        color: Theme.textMuted
-                        font.pixelSize: 11
+                        color: Theme.textPrimary
+                        font.pixelSize: Theme.settingsBodyFontSize
+                        wrapMode: Text.WordWrap
+                        Layout.fillWidth: true
                     }
                     TextField {
                         id: primaryUrlField
                         selectByMouse: true
                         Layout.fillWidth: true
-                        color: Theme.textPrimary
-                        font.pixelSize: 12
+                        implicitHeight: Math.max(32, Theme.inputHeight)
+                        font.pixelSize: Theme.settingsBodyFontSize
                         placeholderText: "rtsp://..."
                         onTextChanged: {
                             var rec = viewportSettingsDialog.findRecorderForUrl(text);
                             viewportSettingsDialog.isRemoteRecorderViewport = !!(rec && rec.remoteRecorder);
-                        }
-                        background: Rectangle {
-                            color: Theme.bgWindow
-                            radius: 4
-                            border.color: primaryUrlField.activeFocus ? Theme.primary : Theme.border
                         }
                     }
                 }
@@ -127,43 +111,27 @@ Dialog {
                     Layout.fillWidth: true
                     Label {
                         text: qsTr("LNG_00303")
-                        color: Theme.textMuted
-                        font.pixelSize: 11
+                        color: Theme.textPrimary
+                        font.pixelSize: Theme.settingsBodyFontSize
+                        wrapMode: Text.WordWrap
+                        Layout.fillWidth: true
                     }
                     TextField {
                         id: secondaryUrlField
                         selectByMouse: true
                         Layout.fillWidth: true
-                        color: Theme.textPrimary
-                        font.pixelSize: 12
+                        implicitHeight: Math.max(32, Theme.inputHeight)
+                        font.pixelSize: Theme.settingsBodyFontSize
                         placeholderText: "rtsp://..."
-                        background: Rectangle {
-                            color: Theme.bgWindow
-                            radius: 4
-                            border.color: secondaryUrlField.activeFocus ? Theme.primary : Theme.border
-                        }
                     }
                 }
             }
         }
 
         // Channel Viewport Settings
-        GroupBox {
+        SettingsCard {
             title: qsTr("LNG_00462")
             Layout.fillWidth: true
-
-            background: Rectangle {
-                color: Theme.bgPanel
-                border.color: Theme.border
-                border.width: 1
-                radius: 8
-            }
-            label: Text {
-                text: parent.title
-                color: Theme.accent
-                font.bold: true
-                font.pixelSize: 12
-            }
 
             ColumnLayout {
                 anchors.fill: parent
@@ -175,8 +143,10 @@ Dialog {
 
                     Label {
                         text: qsTr("LNG_00461")
-                        color: Theme.textMuted
-                        font.pixelSize: 11
+                        color: Theme.textPrimary
+                        font.pixelSize: Theme.settingsBodyFontSize
+                        wrapMode: Text.WordWrap
+                        Layout.fillWidth: true
                     }
 
                     TextField {
@@ -184,20 +154,15 @@ Dialog {
                         selectByMouse: true
                         enabled: !viewportSettingsDialog.isRemoteRecorderViewport
                         Layout.fillWidth: true
-                        color: enabled ? Theme.textPrimary : Theme.textDisabled
-                        font.pixelSize: 12
-                        background: Rectangle {
-                            color: channelAVFormatOptions.enabled ? Theme.bgWindow : Theme.bgSurfaceAlt
-                            radius: 4
-                            border.color: channelAVFormatOptions.activeFocus ? Theme.primary : Theme.border
-                        }
+                        implicitHeight: Math.max(32, Theme.inputHeight)
+                        font.pixelSize: Theme.settingsBodyFontSize
                     }
 
                     Text {
                         visible: viewportSettingsDialog.isRemoteRecorderViewport
                         text: qsTr("LNG_00584")
                         color: Theme.accent
-                        font.pixelSize: 10
+                        font.pixelSize: Theme.settingsHintFontSize
                         wrapMode: Text.Wrap
                         Layout.fillWidth: true
                     }
@@ -208,10 +173,13 @@ Dialog {
                         enabled: !viewportSettingsDialog.isRemoteRecorderViewport
                         checked: false
                         opacity: enabled ? 1.0 : 0.45
+                        font.pixelSize: Theme.settingsBodyFontSize
+                        Layout.fillWidth: true
                         contentItem: Text {
                             text: channelIgnoreGlobalAVFormatOptions.text
-                            font.pixelSize: 12
-                            color: Theme.textMuted
+                            font.pixelSize: Theme.settingsBodyFontSize
+                            color: Theme.textPrimary
+                            wrapMode: Text.WordWrap
                             verticalAlignment: Text.AlignVCenter
                             leftPadding: channelIgnoreGlobalAVFormatOptions.indicator.width + channelIgnoreGlobalAVFormatOptions.spacing
                         }
@@ -224,13 +192,17 @@ Dialog {
 
                     Label {
                         text: qsTr("LNG_00785")
-                        color: Theme.textMuted
-                        font.pixelSize: 11
+                        color: Theme.textPrimary
+                        font.pixelSize: Theme.settingsBodyFontSize
+                        wrapMode: Text.WordWrap
+                        Layout.fillWidth: true
                     }
 
-                    RowLayout {
+                    GridLayout {
+                        columns: 2
                         Layout.fillWidth: true
-                        spacing: 6
+                        rowSpacing: 6
+                        columnSpacing: 6
 
                         Repeater {
                             model: [
@@ -239,30 +211,15 @@ Dialog {
                                 { mode: "fit", label: QT_TR_NOOP("LNG_00787") },
                                 { mode: "stretch", label: QT_TR_NOOP("LNG_00788") }
                             ]
-                            delegate: Button {
+                            delegate: SettingsButton {
                                 id: vpFillModeBtn
+                                variant: "toggle"
+                                size: "md"
                                 text: qsTr(modelData.label)
                                 highlighted: viewportSettingsDialog.selectedVideoFillMode === modelData.mode
                                 Layout.fillWidth: true
                                 Layout.preferredWidth: 1
                                 Layout.minimumWidth: 0
-                                implicitHeight: 30
-                                contentItem: Text {
-                                    text: vpFillModeBtn.text
-                                    color: vpFillModeBtn.highlighted ? Theme.accent : Theme.textSecondary
-                                    font.bold: vpFillModeBtn.highlighted
-                                    font.pixelSize: 11
-                                    elide: Text.ElideRight
-                                    horizontalAlignment: Text.AlignHCenter
-                                    verticalAlignment: Text.AlignVCenter
-                                }
-                                background: Rectangle {
-                                    radius: 5
-                                    implicitHeight: 30
-                                    color: vpFillModeBtn.down ? Theme.bgPressed : (vpFillModeBtn.highlighted ? Theme.bgSelected : (vpFillModeBtn.hovered ? Theme.bgHover : Theme.bgWindow))
-                                    border.color: vpFillModeBtn.highlighted ? Theme.accent : (vpFillModeBtn.hovered ? Theme.borderStrong : Theme.border)
-                                    border.width: vpFillModeBtn.highlighted ? 1.5 : 1
-                                }
                                 onClicked: viewportSettingsDialog.selectedVideoFillMode = modelData.mode
                             }
                         }
@@ -273,11 +230,11 @@ Dialog {
     }
 
     footer: Rectangle {
-        implicitHeight: 48
-        color: Theme.bgWindow
+        implicitHeight: Theme.dialogFooterHeight
+        color: Theme.bgDialogHeader
         border.color: Theme.border
         border.width: 1
-        radius: 8
+        radius: Theme.dialogRadius
 
         // Round only bottom corners
         Rectangle {
@@ -286,7 +243,7 @@ Dialog {
             anchors.right: parent.right
             anchors.margins: 1
             height: 4
-            color: Theme.bgWindow
+            color: Theme.bgDialogHeader
         }
 
         RowLayout {
@@ -296,48 +253,21 @@ Dialog {
 
             Item { Layout.fillWidth: true }
 
-            Button {
+            SettingsButton {
                 id: cancelBtn
+                variant: "secondary"
+                size: "md"
                 text: qsTr("LNG_00059")
-                leftPadding: 14
-                rightPadding: 14
-                Layout.minimumWidth: 84
-                Layout.preferredHeight: 30
-
-                contentItem: Text {
-                    text: cancelBtn.text
-                    font.bold: true
-                    color: cancelBtn.pressed ? Theme.textMuted : Theme.textPrimary
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                }
-                background: Rectangle {
-                    color: cancelBtn.pressed ? Theme.bgPressed : (cancelBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                    radius: 4
-                    border.color: Theme.border
-                }
+                Layout.minimumWidth: 92
                 onClicked: viewportSettingsDialog.reject()
             }
 
-            Button {
+            SettingsButton {
                 id: confirmBtn
+                variant: "primary"
+                size: "md"
                 text: qsTr("LNG_00058")
-                leftPadding: 14
-                rightPadding: 14
-                Layout.minimumWidth: 84
-                Layout.preferredHeight: 30
-
-                contentItem: Text {
-                    text: confirmBtn.text
-                    font.bold: true
-                    color: Theme.topBarBgColor
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                }
-                background: Rectangle {
-                    color: confirmBtn.pressed ? Theme.accentMuted : (confirmBtn.hovered ? Theme.accentHover : Theme.accent)
-                    radius: 4
-                }
+                Layout.minimumWidth: 92
                 onClicked: {
                     saveSettings();
                     viewportSettingsDialog.accept();

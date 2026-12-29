@@ -297,6 +297,8 @@ var DEFAULT_THEME = {
         buttonBg: "#1c242c",
         buttonBgHover: "#3a4550",
         buttonBgPressed: "#cc121214",
+        buttonText: "#e2e8f0",
+        buttonTextHover: "#ffffff",
         buttonBorder: "#2a3540",
         buttonBorderWidth: 1,
         buttonIconSize: 16,
@@ -408,19 +410,19 @@ var DEFAULT_THEME = {
         sidebarPadding: 16,
         navSpacing: 8,
         navItemHeight: 40,
-        navSubItemHeight: 34,
-        navNestedItemHeight: 30,
-        navSubIndent: 14,
-        navNestedIndent: 28,
-        navNestedTopMargin: -3,
+        navSubItemHeight: 40,
+        navNestedItemHeight: 40,
+        navSubIndent: 0,
+        navNestedIndent: 0,
+        navNestedTopMargin: 0,
         navLeftPad: 12,
-        navSubLeftPad: 10,
+        navSubLeftPad: 12,
         navSpacingInner: 12,
-        navSubSpacingInner: 10,
-        navNestedSpacingInner: 8,
+        navSubSpacingInner: 12,
+        navNestedSpacingInner: 12,
         navIconSize: 14,
-        navSubIconSize: 13,
-        navNestedIconSize: 12,
+        navSubIconSize: 14,
+        navNestedIconSize: 14,
         navShowLeftStripe: true,
         navActiveBgRole: "bgSurface",
         navHoverBgRole: "bgPanel",
@@ -432,7 +434,7 @@ var DEFAULT_THEME = {
         buttonFontSize: 13,
         toggleActiveTextRole: "accent",
         navFontSize: 12,
-        navSubFontSize: 11,
+        navSubFontSize: 12,
         pageTitleSize: 16,
         pageTitleUseAccent: true,
         sectionTitleSize: 12,
@@ -473,7 +475,7 @@ var KVISION_GREY_THEME = {
         bgHover: "#666666",
         bgHoverSubtle: "#525252",
         bgPressed: "#262626",
-        bgSelected: "#364b49",
+        bgSelected: "#2d5451",
         bgCanvas: "#000000",
         bgEmptyCanvas: "#3e3e3e",
 
@@ -628,6 +630,8 @@ var KVISION_GREY_THEME = {
         buttonBg: "#424242",
         buttonBgHover: "#565656",
         buttonBgPressed: "#333333",
+        buttonText: "#f1f5f9",
+        buttonTextHover: "#ffffff",
         buttonBorder: "#5e5e5e"
     },
 
@@ -635,6 +639,11 @@ var KVISION_GREY_THEME = {
         gridCellEmptyBorder: "#5c5c5c",
         gridCellSelectedBorder: "#2dd4bf",
         gridCellHoverBorder: "#f59e0b"
+    },
+
+    settings: {
+        navActiveBgRole: "bgSelected",
+        navHoverBgRole: "bgPanel"
     }
 };
 
@@ -657,7 +666,7 @@ var KVISION_LIGHT_THEME = {
         bgHover: "#dce4ee",
         bgHoverSubtle: "#eef2f6",
         bgPressed: "#cbd5e1",
-        bgSelected: "#ccfbf1",
+        bgSelected: "#b5f2e6",
         bgCanvas: "#000000",
         bgEmptyCanvas: "#f3f5f8",
 
@@ -855,6 +864,8 @@ var KVISION_LIGHT_THEME = {
         buttonBg: "#475569",
         buttonBgHover: "#334155",
         buttonBgPressed: "#1e293b",
+        buttonText: "#f1f5f9",
+        buttonTextHover: "#ffffff",
         buttonBorder: "#64748b"
     },
 
@@ -862,6 +873,11 @@ var KVISION_LIGHT_THEME = {
         gridCellEmptyBorder: "#7b8794",
         gridCellSelectedBorder: "#0f766e",
         gridCellHoverBorder: "#c2410c"
+    },
+
+    settings: {
+        navActiveBgRole: "bgSelected",
+        navHoverBgRole: "bgHover"
     }
 };
 
@@ -1139,6 +1155,8 @@ var CLOUD_DARK_THEME = {
         buttonBg: "transparent",
         buttonBgHover: "#383838",
         buttonBgPressed: "#454545",
+        buttonText: "#e5e5e5",
+        buttonTextHover: "#ffffff",
         buttonBorder: "transparent",
         buttonBorderWidth: 0
     },
@@ -1199,8 +1217,8 @@ var CLOUD_DARK_THEME = {
         sidebarPadding: 12,
         navSpacing: 2,
         navItemHeight: 36,
-        navSubItemHeight: 34,
-        navNestedItemHeight: 32,
+        navSubItemHeight: 36,
+        navNestedItemHeight: 36,
         navSubIndent: 0,
         navNestedIndent: 0,
         navNestedTopMargin: 0,
@@ -1519,6 +1537,8 @@ var CLOUD_LIGHT_THEME = {
         buttonBg: "transparent",
         buttonBgHover: "#e4e4e4",
         buttonBgPressed: "#d4d4d4",
+        buttonText: "#1f2937",
+        buttonTextHover: "#0f172a",
         buttonBorder: "transparent",
         buttonBorderWidth: 0
     },
@@ -1580,8 +1600,8 @@ var CLOUD_LIGHT_THEME = {
         sidebarPadding: 12,
         navSpacing: 2,
         navItemHeight: 36,
-        navSubItemHeight: 34,
-        navNestedItemHeight: 32,
+        navSubItemHeight: 36,
+        navNestedItemHeight: 36,
         navSubIndent: 0,
         navNestedIndent: 0,
         navNestedTopMargin: 0,

@@ -9,7 +9,7 @@ Dialog {
     id: nvrStatusDialog
     modal: true
     anchors.centerIn: parent
-    width: 520
+    width: Math.min(parent ? Math.max(400, parent.width - 32) : 580, 580)
     height: Math.min(Math.max(implicitHeight, 380), Screen.height * 0.85)
 
     leftPadding: 16
@@ -25,23 +25,23 @@ Dialog {
     }
 
     background: Rectangle {
-        color: Theme.bgSurface
+        color: Theme.bgDialog
         border.color: Theme.border
         border.width: 1
-        radius: 8
+        radius: Theme.dialogRadius
     }
 
     header: Rectangle {
-        color: Theme.bgWindow
-        height: 42
-        implicitHeight: 42
-        radius: 8
+        color: Theme.bgDialogHeader
+        height: Theme.dialogHeaderHeight
+        implicitHeight: Theme.dialogHeaderHeight
+        radius: Theme.dialogRadius
 
         Rectangle {
             anchors.bottom: parent.bottom
             width: parent.width
             height: 4
-            color: Theme.bgWindow
+            color: Theme.bgDialogHeader
         }
 
         Rectangle {
@@ -56,9 +56,9 @@ Dialog {
             anchors.leftMargin: 16
             anchors.verticalCenter: parent.verticalCenter
             text: qsTr("LNG_00110")
-            color: Theme.accent
-            font.bold: true
-            font.pixelSize: 13
+            color: Theme.settingsSectionTitleColor
+            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
+            font.pixelSize: Theme.settingsSectionTitleSize
         }
     }
 
@@ -82,7 +82,7 @@ Dialog {
             Text {
                 text: qsTr("LNG_00109")
                 color: Theme.textMuted
-                font.pixelSize: 11
+                font.pixelSize: Theme.settingsHintFontSize
             }
         }
 
@@ -94,9 +94,9 @@ Dialog {
             implicitHeight: recorderListView.contentHeight + topPadding + bottomPadding
             background: Rectangle {
                 color: Theme.bgWindow
-                border.color: Theme.border
+                border.color: Theme.borderSubtle
                 border.width: 1
-                radius: 6
+                radius: Theme.settingsCardRadius
             }
             padding: 6
 
@@ -114,10 +114,10 @@ Dialog {
                 delegate: Rectangle {
                     width: recorderListView.width - (recorderScrollBar.visible ? 16 : 0)
                     implicitHeight: recorderColumn.implicitHeight + 20
-                    color: Theme.bgSurface
-                    border.color: modelData.hasError ? Theme.dangerHover : Theme.border
+                    color: Theme.bgPanel
+                    border.color: modelData.hasError ? Theme.danger : Theme.borderCard
                     border.width: 1
-                    radius: 6
+                    radius: Theme.settingsCardRadius
 
                     ColumnLayout {
                         id: recorderColumn
@@ -136,7 +136,7 @@ Dialog {
                                 width: 8
                                 height: 8
                                 radius: 4
-                                color: modelData.hasError ? Theme.dangerHover : Theme.ok
+                                color: modelData.hasError ? Theme.danger : Theme.ok
                                 Layout.alignment: Qt.AlignVCenter
                             }
 
@@ -149,20 +149,23 @@ Dialog {
                                     text: modelData.name + " (" + modelData.ip + ")"
                                     color: Theme.textPrimary
                                     font.bold: true
-                                    font.pixelSize: 11
+                                    font.pixelSize: Theme.settingsBodyFontSize
+                                    elide: Text.ElideRight
                                     Layout.fillWidth: true
                                 }
 
                                 Text {
                                     text: qsTr("LNG_00108") + (modelData.lastCheck ? modelData.lastCheck : qsTr("LNG_00107"))
                                     color: Theme.textMuted
-                                    font.pixelSize: 10
+                                    font.pixelSize: Theme.settingsHintFontSize
+                                    elide: Text.ElideRight
                                     Layout.fillWidth: true
                                 }
                             }
 
                             CheckBox {
                                 text: qsTr("LNG_00106")
+                                font.pixelSize: Theme.settingsHintFontSize
                                 checked: modelData.muted
                                 onClicked: {
                                     NvrStatusManager.setRecorderMuted(modelData.name, checked)
@@ -172,20 +175,21 @@ Dialog {
 
                             // OK / BŁĄD Badge
                             Rectangle {
-                                width: 54
-                                height: 20
-                                radius: 4
-                                color: modelData.hasError ? "#33ff4d4d" : "#3322c55e"
-                                border.color: modelData.hasError ? Theme.dangerHover : Theme.ok
-                                border.width: 1
+                                implicitWidth: Math.max(54, statusBadgeText.implicitWidth + 16)
+                                implicitHeight: 22
+                                radius: Theme.badgeChipRadius
+                                color: modelData.hasError ? Theme.badgeChipDangerBg : Theme.badgeChipOkBg
+                                border.color: modelData.hasError ? Theme.badgeChipDangerBorder : Theme.badgeChipOkBorder
+                                border.width: Theme.badgeChipBorderWidth
                                 Layout.alignment: Qt.AlignVCenter
 
                                 Text {
+                                    id: statusBadgeText
                                     anchors.centerIn: parent
                                     text: modelData.hasError ? qsTr("LNG_00105") : qsTr("LNG_00104")
-                                    color: modelData.hasError ? Theme.dangerHover : Theme.ok
+                                    color: modelData.hasError ? Theme.badgeChipDangerText : Theme.badgeChipOkText
                                     font.bold: true
-                                    font.pixelSize: 10
+                                    font.pixelSize: Theme.fontSizeSm
                                 }
                             }
                         }
@@ -200,15 +204,15 @@ Dialog {
 
                                 Text {
                                     text: "•"
-                                    color: Theme.dangerHover
+                                    color: Theme.danger
                                     font.bold: true
-                                    font.pixelSize: 11
+                                    font.pixelSize: Theme.settingsHintFontSize
                                 }
 
                                 Text {
                                     text: modelData.target ? (modelData.target + ": " + modelData.details) : modelData.details
-                                    color: Theme.dangerHover
-                                    font.pixelSize: 11
+                                    color: Theme.danger
+                                    font.pixelSize: Theme.settingsHintFontSize
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
@@ -249,28 +253,33 @@ Dialog {
 
             Text {
                 Layout.alignment: Qt.AlignHCenter
+                Layout.fillWidth: true
                 text: qsTr("LNG_00103")
                 color: Theme.textPrimary
-                font.pixelSize: 12
+                font.pixelSize: Theme.settingsBodyFontSize
                 font.bold: true
+                wrapMode: Text.WordWrap
+                horizontalAlignment: Text.AlignHCenter
             }
 
             Text {
                 Layout.alignment: Qt.AlignHCenter
+                Layout.fillWidth: true
                 text: qsTr("LNG_00102")
                 color: Theme.textMuted
-                font.pixelSize: 11
+                font.pixelSize: Theme.settingsHintFontSize
+                wrapMode: Text.WordWrap
                 horizontalAlignment: Text.AlignHCenter
             }
         }
     }
 
     footer: Rectangle {
-        implicitHeight: 48
-        color: Theme.bgWindow
+        implicitHeight: Theme.dialogFooterHeight
+        color: Theme.bgDialogHeader
         border.color: Theme.border
         border.width: 1
-        radius: 8
+        radius: Theme.dialogRadius
 
         Rectangle {
             anchors.top: parent.top
@@ -278,7 +287,7 @@ Dialog {
             anchors.right: parent.right
             anchors.margins: 1
             height: 4
-            color: Theme.bgWindow
+            color: Theme.bgDialogHeader
         }
 
         RowLayout {
@@ -286,56 +295,23 @@ Dialog {
             anchors.margins: 8
             spacing: 8
 
-            Button {
+            SettingsButton {
                 id: checkNowBtn
+                variant: "primary"
+                size: "md"
                 text: qsTr("LNG_00101")
-                leftPadding: 14
-                rightPadding: 14
-                Layout.minimumWidth: 120
-                Layout.preferredHeight: 30
                 enabled: !NvrStatusManager.isChecking
-
-                contentItem: Text {
-                    text: checkNowBtn.text
-                    font.bold: true
-                    color: checkNowBtn.enabled ? Theme.textPrimary : Theme.textMuted
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                }
-                background: Rectangle {
-                    color: checkNowBtn.pressed ? Theme.bgPressed : (checkNowBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                    radius: 4
-                    border.color: Theme.primary
-                    border.width: 1
-                }
-                onClicked: {
-                    NvrStatusManager.checkNow();
-                }
+                onClicked: NvrStatusManager.checkNow()
             }
 
             Item { Layout.fillWidth: true }
 
-            Button {
+            SettingsButton {
                 id: closeBtn
+                variant: "secondary"
+                size: "md"
                 text: qsTr("LNG_00100")
-                leftPadding: 14
-                rightPadding: 14
-                Layout.minimumWidth: 84
-                Layout.preferredHeight: 30
-
-                contentItem: Text {
-                    text: closeBtn.text
-                    font.bold: true
-                    color: Theme.textPrimary
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                }
-                background: Rectangle {
-                    color: closeBtn.pressed ? Theme.bgPressed : (closeBtn.hovered ? Theme.bgHover : Theme.bgSurface)
-                    radius: 4
-                    border.color: Theme.border
-                    border.width: 1
-                }
+                Layout.minimumWidth: 88
                 onClicked: nvrStatusDialog.close()
             }
         }

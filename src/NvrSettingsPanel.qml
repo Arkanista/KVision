@@ -2,6 +2,7 @@ import QtQuick 2.12
 import QtQuick.Layouts 1.12
 import QtQuick.Controls 2.12
 import Qt.labs.settings 1.0
+import CCTV_Viewer.Core 1.0
 import CCTV_Viewer.Hikvision 1.0
 import CCTV_Viewer.Utils 1.0
 import CCTV_Viewer.Themes 1.0
@@ -27,6 +28,32 @@ ColumnLayout {
     property bool revealStreamKey: false
 
     property bool isDraggingRecorder: false
+    property bool thumbnailsCollapsedDefault: false
+    property var collapsedThumbnailsMap: ({})
+    readonly property bool hasAnyRecorderWithCameras: {
+        var recs = rootPanel.recorders || [];
+        for (var i = 0; i < recs.length; ++i) {
+            if (recs[i] && rootPanel.countActiveCameras(recs[i].cameras) > 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+    readonly property bool allThumbnailsCollapsed: {
+        var recs = rootPanel.recorders || [];
+        var defCollapsed = rootPanel.thumbnailsCollapsedDefault;
+        var map = rootPanel.collapsedThumbnailsMap || {};
+        var anyWithCams = false;
+        for (var i = 0; i < recs.length; ++i) {
+            var r = recs[i];
+            if (!r || rootPanel.countActiveCameras(r.cameras) === 0) continue;
+            anyWithCams = true;
+            var ip = r.ip || "";
+            var isCollapsed = Object.prototype.hasOwnProperty.call(map, ip) ? !!map[ip] : defCollapsed;
+            if (!isCollapsed) return false;
+        }
+        return anyWithCams;
+    }
     property bool formOpen: false
     readonly property bool formVisible: formOpen || editingIndex !== -1 || recorders.length === 0
     readonly property bool sideBySide: width >= 820
@@ -82,6 +109,7 @@ ColumnLayout {
         };
         recorders = arr;
         saveRecorders();
+        migrateCollapsedThumbnailIp(oldRec.ip, newIp);
 
         var trimmedName = nameField.text.trim();
         var nvrIdx = (typeof rootWindow !== "undefined" && rootWindow && rootWindow.findNvrLayoutIndex)
@@ -153,6 +181,7 @@ ColumnLayout {
 
     Component.onCompleted: {
         loadRecorders();
+        loadThumbnailCollapseState();
     }
 
     onVisibleChanged: {
@@ -338,6 +367,7 @@ ColumnLayout {
                 arr2[rootPanel.editingIndex] = newRecorder;
                 rootPanel.recorders = arr2;
                 saveRecorders();
+                migrateCollapsedThumbnailIp(oldIp, newRecorder.ip);
 
                 // Update corresponding NVR view layout and any custom layouts
                 if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.upsertRecorderLayout) {
@@ -430,9 +460,86 @@ ColumnLayout {
         }
     }
 
+    function loadThumbnailCollapseState() {
+        try {
+            var rawDef = Context.readSetting("View", "recordersThumbnailsCollapsedDefault", false);
+            rootPanel.thumbnailsCollapsedDefault = (rawDef === true || rawDef === "true" || rawDef === 1 || rawDef === "1");
+            var rawJson = Context.readSetting("View", "recordersCollapsedThumbnailsJson", "{}");
+            var parsed = (rawJson && String(rawJson).trim() !== "") ? JSON.parse(rawJson) : {};
+            if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+                rootPanel.collapsedThumbnailsMap = parsed;
+            } else {
+                rootPanel.collapsedThumbnailsMap = ({});
+            }
+        } catch(e) {
+            rootPanel.thumbnailsCollapsedDefault = false;
+            rootPanel.collapsedThumbnailsMap = ({});
+        }
+    }
+
+    function saveThumbnailCollapseState() {
+        try {
+            Context.writeSetting("View", "recordersThumbnailsCollapsedDefault", rootPanel.thumbnailsCollapsedDefault);
+            Context.writeSetting("View", "recordersCollapsedThumbnailsJson", JSON.stringify(rootPanel.collapsedThumbnailsMap || {}));
+            if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.flushSettingsToDisk) {
+                rootWindow.flushSettingsToDisk();
+            }
+        } catch(e) {
+            console.log("[Hikvision QML Error] Failed to save thumbnail collapse state:", e);
+        }
+    }
+
+    function isRecorderThumbnailsCollapsed(ip) {
+        var map = rootPanel.collapsedThumbnailsMap || {};
+        if (ip && Object.prototype.hasOwnProperty.call(map, ip)) {
+            return !!map[ip];
+        }
+        return rootPanel.thumbnailsCollapsedDefault;
+    }
+
+    function toggleRecorderThumbnailsCollapsed(ip) {
+        if (!ip || rootPanel.isDraggingRecorder) return;
+        var next = Object.assign({}, rootPanel.collapsedThumbnailsMap || {});
+        next[ip] = !rootPanel.isRecorderThumbnailsCollapsed(ip);
+        rootPanel.collapsedThumbnailsMap = next;
+        saveThumbnailCollapseState();
+    }
+
+    function toggleAllThumbnailsCollapsed() {
+        if (rootPanel.isDraggingRecorder) return;
+        var collapseAll = !rootPanel.allThumbnailsCollapsed;
+        rootPanel.thumbnailsCollapsedDefault = collapseAll;
+        rootPanel.collapsedThumbnailsMap = ({});
+        saveThumbnailCollapseState();
+    }
+
+    function migrateCollapsedThumbnailIp(oldIp, newIp) {
+        if (!oldIp || !newIp || oldIp === newIp) return;
+        var map = rootPanel.collapsedThumbnailsMap || {};
+        if (Object.prototype.hasOwnProperty.call(map, oldIp)) {
+            var next = Object.assign({}, map);
+            next[newIp] = next[oldIp];
+            delete next[oldIp];
+            rootPanel.collapsedThumbnailsMap = next;
+            saveThumbnailCollapseState();
+        }
+    }
+
+    function removeCollapsedThumbnailIp(ip) {
+        if (!ip) return;
+        var map = rootPanel.collapsedThumbnailsMap || {};
+        if (Object.prototype.hasOwnProperty.call(map, ip)) {
+            var next = Object.assign({}, map);
+            delete next[ip];
+            rootPanel.collapsedThumbnailsMap = next;
+            saveThumbnailCollapseState();
+        }
+    }
+
     function refreshRecorders() {
         if (rootPanel.isDraggingRecorder) return;
         loadRecorders();
+        loadThumbnailCollapseState();
     }
 
     function saveRecorders() {
@@ -607,6 +714,27 @@ ColumnLayout {
         }
 
         SettingsButton {
+            id: toggleAllThumbnailsBtn
+            variant: "secondary"
+            size: "md"
+            visible: rootPanel.recorders.length > 0 && rootPanel.hasAnyRecorderWithCameras
+            text: rootPanel.allThumbnailsCollapsed ? qsTr("LNG_01160") : qsTr("LNG_01159")
+            iconSize: 15
+            iconSource: {
+                var c = Theme.svg(Theme.textPrimary);
+                var paths = rootPanel.allThumbnailsCollapsed
+                    ? "<polyline points='7 13 12 18 17 13'/><polyline points='7 6 12 11 17 6'/>"
+                    : "<polyline points='17 11 12 6 7 11'/><polyline points='17 18 12 13 7 18'/>";
+                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'>" + paths + "</svg>";
+            }
+            ToolTip.delay: Compact.toolTipDelay
+            ToolTip.timeout: Compact.toolTipTimeout
+            ToolTip.visible: toggleAllThumbnailsBtn.hovered
+            ToolTip.text: rootPanel.allThumbnailsCollapsed ? qsTr("LNG_01162") : qsTr("LNG_01161")
+            onClicked: rootPanel.toggleAllThumbnailsCollapsed()
+        }
+
+        SettingsButton {
             id: addRecorderHeaderBtn
             variant: "primary"
             size: "md"
@@ -643,116 +771,113 @@ ColumnLayout {
             QtObject {
                 id: recorderDragState
                 property int sourceIdx: -1
-                property int insertSlot: -1
-                property string previewName: ""
-                property string previewIp: ""
-                property string previewCamCountLabel: "0"
+                property int targetIdx: -1
+                property real grabOffsetY: 0
+                property real sourceOrigY: 0
                 property real draggedHeight: 64
-                readonly property int resolvedTargetIdx: {
-                    if (sourceIdx === -1 || insertSlot === -1 || insertSlot === sourceIdx || insertSlot === sourceIdx + 1) {
-                        return sourceIdx;
+                property real draggedCurrentTopY: 0
+                property var otherHeights: []
+                property real targetSlotY: 0
+                readonly property bool active: sourceIdx !== -1
+                readonly property real stepHeight: draggedHeight + Theme.settingsRecorderCardSpacing
+
+                function computeSlotTop(tIdx) {
+                    var sp = Theme.settingsRecorderCardSpacing;
+                    var acc = 0;
+                    for (var k = 0; k < tIdx && k < otherHeights.length; ++k) {
+                        acc += otherHeights[k] + sp;
                     }
-                    return insertSlot < sourceIdx ? insertSlot : insertSlot - 1;
+                    return acc;
                 }
-                readonly property bool hasValidDrop: sourceIdx !== -1 && resolvedTargetIdx !== sourceIdx
+
+                function computeTargetIndex(desiredTopY) {
+                    var sp = Theme.settingsRecorderCardSpacing;
+                    var accY = 0;
+                    var t = 0;
+                    for (var k = 0; k < otherHeights.length; ++k) {
+                        var h = otherHeights[k];
+                        if (desiredTopY > accY + (h + sp) * 0.5) {
+                            t = k + 1;
+                            accY += h + sp;
+                        } else {
+                            break;
+                        }
+                    }
+                    return t;
+                }
+
+                function begin(idx, cardTopY, pointerY, cardHeight) {
+                    var heights = [];
+                    for (var i = 0; i < recordersRepeater.count; ++i) {
+                        if (i === idx) continue;
+                        var ch = recordersRepeater.itemAt(i);
+                        heights.push(ch ? ch.height : 64);
+                    }
+                    otherHeights = heights;
+                    sourceOrigY = cardTopY;
+                    draggedHeight = cardHeight;
+                    grabOffsetY = pointerY - cardTopY;
+                    draggedCurrentTopY = cardTopY;
+                    targetIdx = idx;
+                    targetSlotY = cardTopY;
+                    // Set sourceIdx LAST so Behavior on y never animates on drag start
+                    sourceIdx = idx;
+                    rootPanel.isDraggingRecorder = true;
+                }
+
+                function updatePointer(pointerY) {
+                    if (sourceIdx === -1) return;
+                    var maxY = Math.max(0, recordersListCol.height - draggedHeight);
+                    var desiredTop = Math.max(0, Math.min(maxY, pointerY - grabOffsetY));
+                    draggedCurrentTopY = desiredTop;
+                    var newTarget = computeTargetIndex(desiredTop);
+                    if (newTarget !== targetIdx) {
+                        targetIdx = newTarget;
+                        targetSlotY = computeSlotTop(newTarget);
+                    }
+                }
+
                 function reset() {
+                    // Set sourceIdx FIRST so Behavior on y disables before coordinates reset
                     sourceIdx = -1;
-                    insertSlot = -1;
-                    previewName = "";
-                    previewIp = "";
-                    previewCamCountLabel = "0";
+                    targetIdx = -1;
+                    grabOffsetY = 0;
+                    sourceOrigY = 0;
                     draggedHeight = 64;
+                    draggedCurrentTopY = 0;
+                    otherHeights = [];
+                    targetSlotY = 0;
                     rootPanel.isDraggingRecorder = false;
                 }
             }
 
-            // Crisp gap-based horizontal drop indicator between cards
+            // Subtle placeholder showing the destination slot while neighbor cards shift aside
             Rectangle {
-                id: recorderDropLine
-                visible: recorderDragState.hasValidDrop
+                id: recorderDropPlaceholder
+                visible: recorderDragState.active
                 enabled: false
-                z: 9998
+                z: 1
                 x: 0
                 width: recordersDragWrapper.width
-                height: 4
-                radius: 2
-                color: Theme.accent
-                y: {
-                    var slot = recorderDragState.insertSlot;
-                    var count = recordersRepeater.count;
-                    if (slot <= 0 || count === 0) return -2;
-                    if (slot >= count) return recordersListCol.height - 2;
-                    var ch = recordersRepeater.itemAt(slot);
-                    if (!ch) return -2;
-                    return ch.y - Theme.settingsRecorderCardSpacing * 0.5 - 2;
-                }
-            }
-
-            Rectangle {
-                id: recorderDragProxy
-                visible: recorderDragState.sourceIdx !== -1
-                enabled: false
-                z: 9999
-                width: recordersDragWrapper.width
-                height: Math.min(72, Math.max(58, recorderDragState.draggedHeight))
+                y: recorderDragState.targetSlotY
+                height: recorderDragState.draggedHeight
                 radius: Theme.settingsCardRadius
-                color: Theme.bgSurface
+                color: Theme.bgHoverSubtle
                 border.color: Theme.accent
-                border.width: 1.5
-                opacity: 0.95
+                border.width: 1
+                opacity: 0.65
 
-                RowLayout {
-                    anchors.fill: parent
-                    anchors.margins: 12
-                    spacing: 10
-
-                    Image {
-                        width: 14
-                        height: 14
-                        sourceSize: Qt.size(28, 28)
-                        smooth: true
-                        mipmap: true
-                        fillMode: Image.PreserveAspectFit
-                        Layout.alignment: Qt.AlignVCenter
-                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + Theme.svg(Theme.iconAccent) + "'>" +
-                                "<circle cx='9' cy='5' r='1.8'/><circle cx='15' cy='5' r='1.8'/>" +
-                                "<circle cx='9' cy='12' r='1.8'/><circle cx='15' cy='12' r='1.8'/>" +
-                                "<circle cx='9' cy='19' r='1.8'/><circle cx='15' cy='19' r='1.8'/></svg>"
-                    }
-
-                    Text {
-                        text: recorderDragState.previewName
-                        color: Theme.textPrimary
-                        font.bold: true
-                        font.pixelSize: Theme.settingsBodyFontSize
-                        elide: Text.ElideRight
-                        Layout.fillWidth: true
-                    }
-
-                    Text {
-                        text: qsTr("LNG_00086").arg(recorderDragState.previewCamCountLabel)
-                        color: Theme.textMuted
-                        font.pixelSize: Theme.settingsHintFontSize
-                    }
+                Behavior on y {
+                    enabled: recorderDragState.active
+                    NumberAnimation { duration: 180; easing.type: Easing.OutCubic }
                 }
             }
 
             Column {
                 id: recordersListCol
+                z: 2
                 width: parent.width
                 spacing: Theme.settingsRecorderCardSpacing
-
-                function updateRecorderDropTarget(pointerYInWrapper) {
-                    var slot = 0;
-                    for (var i = 0; i < recordersRepeater.count; ++i) {
-                        var ch = recordersRepeater.itemAt(i);
-                        if (!ch || !ch.visible) continue;
-                        if (ch.y + ch.height * 0.5 < pointerYInWrapper) {
-                            slot = i + 1;
-                        }
-                    }
-                    recorderDragState.insertSlot = slot;
-                }
 
                 Repeater {
                     id: recordersRepeater
@@ -765,41 +890,43 @@ ColumnLayout {
                         signedIn: !!rootPanel.activeSessionIps[modelData.ip]
                         status: rootPanel.statusOf(modelData)
                         thumbnailProgress: rootPanel.thumbnailProgressMap[modelData.ip] || null
+                        thumbnailsCollapsed: {
+                            var _def = rootPanel.thumbnailsCollapsedDefault;
+                            var _map = rootPanel.collapsedThumbnailsMap;
+                            return rootPanel.isRecorderThumbnailsCollapsed(modelData.ip);
+                        }
                         canCreateView: {
                             var _rev = rootPanel.layoutRevision;
                             return !rootPanel.getRecorderLayoutState(modelData.ip).exists && rootPanel.countActiveCameras(modelData.cameras) > 0;
                         }
                         dragWrapper: recordersDragWrapper
                         isBeingDragged: recorderDragState.sourceIdx === index
+                        dragOffsetY: {
+                            var s = recorderDragState.sourceIdx;
+                            if (s === -1) return 0;
+                            if (index === s) return recorderDragState.draggedCurrentTopY - recorderDragState.sourceOrigY;
+                            var t = recorderDragState.targetIdx;
+                            if (s < t && index > s && index <= t) return -recorderDragState.stepHeight;
+                            if (s > t && index >= t && index < s) return recorderDragState.stepHeight;
+                            return 0;
+                        }
+                        animateDragOffset: recorderDragState.active && recorderDragState.sourceIdx !== index
                         onDragStarted: function(cardTopY, pointerY) {
-                            var maxY = Math.max(0, recordersDragWrapper.height - recorderDragProxy.height);
-                            recorderDragProxy.x = 0;
-                            recorderDragProxy.y = Math.max(0, Math.min(maxY, cardTopY));
-                            recorderDragState.sourceIdx = index;
-                            recorderDragState.insertSlot = index;
-                            recorderDragState.previewName = (modelData.name && String(modelData.name).trim() !== "")
-                                ? (modelData.name + " (" + modelData.ip + ")")
-                                : (modelData.ip || "");
-                            recorderDragState.previewIp = modelData.ip || "";
-                            recorderDragState.previewCamCountLabel = rootPanel.formatCameraCountLabel(modelData.cameras);
-                            recorderDragState.draggedHeight = height;
-                            rootPanel.isDraggingRecorder = true;
+                            recorderDragState.begin(index, cardTopY, pointerY, height);
                         }
                         onDragMoved: function(pointerY) {
-                            if (recorderDragState.sourceIdx === -1) return;
-                            var maxY = Math.max(0, recordersDragWrapper.height - recorderDragProxy.height);
-                            recorderDragProxy.y = Math.max(0, Math.min(maxY, pointerY - recorderDragProxy.height * 0.5));
-                            recordersListCol.updateRecorderDropTarget(pointerY);
+                            recorderDragState.updatePointer(pointerY);
                         }
                         onDragFinished: {
                             var fromI = recorderDragState.sourceIdx;
-                            var toI = recorderDragState.resolvedTargetIdx;
+                            var toI = recorderDragState.targetIdx;
                             recorderDragState.reset();
                             if (fromI !== -1 && toI !== -1 && fromI !== toI) {
                                 rootPanel.moveRecorderOrder(fromI, toI);
                             }
                         }
                         onDragCanceled: recorderDragState.reset()
+                        onToggleThumbnails: rootPanel.toggleRecorderThumbnailsCollapsed(modelData.ip)
                         onOpenView: {
                             if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.showRecorderView) {
                                 if (!rootWindow.showRecorderView(modelData.ip)) {
@@ -1379,6 +1506,7 @@ ColumnLayout {
                 arr.splice(delIdx, 1);
                 rootPanel.recorders = arr;
                 rootPanel.saveRecorders();
+                rootPanel.removeCollapsedThumbnailIp(deletedIp);
 
                 // 5. Automatically remove corresponding NVR view layout(s)
                 for (var j = layoutsCollectionModel.count - 1; j >= 0; --j) {

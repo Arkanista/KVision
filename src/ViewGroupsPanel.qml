@@ -681,7 +681,7 @@ ColumnLayout {
             Rectangle {
                 id: previewBarContainer
                 Layout.fillWidth: true
-                implicitHeight: previewFlow.implicitHeight + 16
+                implicitHeight: Math.max(previewFlow.implicitHeight, topDragState.active ? topDragState.simulatedHeight : 0) + 16
                 radius: Theme.settingsCardRadius
                 color: Theme.bgSidebar
                 border.color: Theme.borderSubtle
@@ -691,11 +691,148 @@ ColumnLayout {
                     id: topDragState
                     property int sourceIdx: -1
                     property int targetIdx: -1
-                    property string label: ""
+                    property real sourceOrigX: 0
+                    property real sourceOrigY: 0
+                    property real draggedW: 40
+                    property real draggedH: 28
+                    property real grabOffsetX: 0
+                    property real grabOffsetY: 0
+                    property real draggedCurrentX: 0
+                    property real draggedCurrentY: 0
+                    property real targetSlotX: 0
+                    property real targetSlotY: 0
+                    property real simulatedHeight: 28
+                    property var origRects: []
+                    property var slotRects: []
+                    property var simOffsets: ({})
+                    readonly property bool active: sourceIdx !== -1
+
+                    function buildOrder(count, fromI, toI) {
+                        var ord = [];
+                        for (var i = 0; i < count; ++i) ord.push(i);
+                        if (fromI >= 0 && fromI < count && toI >= 0 && toI < count && fromI !== toI) {
+                            var moved = ord.splice(fromI, 1)[0];
+                            ord.splice(toI, 0, moved);
+                        }
+                        return ord;
+                    }
+
+                    function simulateOrder(orderIndices, rects, flowW, sp) {
+                        var pos = {};
+                        var curX = 0;
+                        var curY = 0;
+                        var rowH = 0;
+                        for (var k = 0; k < orderIndices.length; ++k) {
+                            var idx = orderIndices[k];
+                            var r = rects[idx];
+                            if (!r) continue;
+                            if (curX > 0 && curX + r.w > flowW + 0.5) {
+                                curX = 0;
+                                curY += rowH + sp;
+                                rowH = 0;
+                            }
+                            pos[idx] = { x: curX, y: curY };
+                            curX += r.w + sp;
+                            if (r.h > rowH) rowH = r.h;
+                        }
+                        return { pos: pos, totalHeight: curY + rowH };
+                    }
+
+                    function begin(idx, origX, origY, w, h, pressFlowX, pressFlowY) {
+                        var count = previewRepeater.count;
+                        var rects = [];
+                        for (var i = 0; i < count; ++i) {
+                            var ch = previewRepeater.itemAt(i);
+                            rects.push(ch ? { x: ch.x, y: ch.y, w: ch.width, h: ch.height } : { x: 0, y: 0, w: 40, h: 28 });
+                        }
+                        var flowW = previewFlow.width;
+                        var sp = previewFlow.spacing;
+                        var slots = [];
+                        for (var t = 0; t < count; ++t) {
+                            var sim = simulateOrder(buildOrder(count, idx, t), rects, flowW, sp);
+                            var p = sim.pos[idx] || { x: origX, y: origY };
+                            slots.push({ x: p.x, y: p.y, w: w, h: h, cx: p.x + w * 0.5, cy: p.y + h * 0.5 });
+                        }
+                        origRects = rects;
+                        slotRects = slots;
+                        sourceOrigX = origX;
+                        sourceOrigY = origY;
+                        draggedW = w;
+                        draggedH = h;
+                        grabOffsetX = pressFlowX - origX;
+                        grabOffsetY = pressFlowY - origY;
+                        draggedCurrentX = origX;
+                        draggedCurrentY = origY;
+                        targetIdx = idx;
+                        targetSlotX = origX;
+                        targetSlotY = origY;
+                        simulatedHeight = previewFlow.height;
+                        simOffsets = ({});
+                        // Set sourceIdx LAST so Behavior on x/y never animates on drag start
+                        sourceIdx = idx;
+                    }
+
+                    function updatePointer(pfX, pfY) {
+                        if (sourceIdx === -1) return;
+                        var maxX = Math.max(0, previewFlow.width - draggedW);
+                        var maxY = Math.max(0, Math.max(previewFlow.height, simulatedHeight) - draggedH);
+                        var desiredX = Math.max(-4, Math.min(maxX + 4, pfX - grabOffsetX));
+                        var desiredY = Math.max(-4, Math.min(maxY + 4, pfY - grabOffsetY));
+                        draggedCurrentX = desiredX;
+                        draggedCurrentY = desiredY;
+
+                        var cx = desiredX + draggedW * 0.5;
+                        var cy = desiredY + draggedH * 0.5;
+                        var bestIdx = targetIdx;
+                        var bestScore = 1e9;
+                        for (var t = 0; t < slotRects.length; ++t) {
+                            var sr = slotRects[t];
+                            var dy = Math.abs(cy - sr.cy);
+                            var dx = Math.abs(cx - sr.cx);
+                            var score = (dy <= sr.h * 0.65 ? 0 : dy * 6.0) + dx;
+                            if (score < bestScore) {
+                                bestScore = score;
+                                bestIdx = t;
+                            }
+                        }
+
+                        if (bestIdx !== targetIdx) {
+                            targetIdx = bestIdx;
+                            var sim = simulateOrder(buildOrder(origRects.length, sourceIdx, bestIdx), origRects, previewFlow.width, previewFlow.spacing);
+                            var slotPos = sim.pos[sourceIdx] || { x: sourceOrigX, y: sourceOrigY };
+                            targetSlotX = slotPos.x;
+                            targetSlotY = slotPos.y;
+                            simulatedHeight = sim.totalHeight;
+                            var nextOffsets = {};
+                            for (var i = 0; i < origRects.length; ++i) {
+                                if (i === sourceIdx) continue;
+                                var np = sim.pos[i];
+                                if (np) {
+                                    nextOffsets[i] = { dx: np.x - origRects[i].x, dy: np.y - origRects[i].y };
+                                }
+                            }
+                            simOffsets = nextOffsets;
+                        }
+                    }
+
                     function reset() {
+                        // Set sourceIdx FIRST so Behavior on x/y disables before coordinates reset
                         sourceIdx = -1;
                         targetIdx = -1;
-                        label = "";
+                        sourceOrigX = 0;
+                        sourceOrigY = 0;
+                        draggedW = 40;
+                        draggedH = 28;
+                        grabOffsetX = 0;
+                        grabOffsetY = 0;
+                        draggedCurrentX = 0;
+                        draggedCurrentY = 0;
+                        targetSlotX = 0;
+                        targetSlotY = 0;
+                        simulatedHeight = 28;
+                        origRects = [];
+                        slotRects = [];
+                        simOffsets = ({});
                     }
                 }
 
@@ -709,31 +846,33 @@ ColumnLayout {
                 }
 
                 Rectangle {
-                    id: topDragProxy
-                    visible: topDragState.sourceIdx !== -1
-                    z: 999
-                    height: 28
-                    width: Math.min(200, topDragTxt.implicitWidth + 24)
+                    id: topDropPlaceholder
+                    visible: topDragState.active
+                    enabled: false
+                    z: 1
+                    x: previewFlow.x + topDragState.targetSlotX
+                    y: previewFlow.y + topDragState.targetSlotY
+                    width: topDragState.draggedW
+                    height: topDragState.draggedH
                     radius: 6
-                    color: Theme.bgPopup
+                    color: Theme.bgHoverSubtle
                     border.color: Theme.accent
                     border.width: 1
-                    opacity: 0.94
+                    opacity: 0.7
 
-                    Text {
-                        id: topDragTxt
-                        anchors.centerIn: parent
-                        text: topDragState.label
-                        color: Theme.accent
-                        font.pixelSize: 11
-                        font.bold: true
-                        elide: Text.ElideRight
-                        width: Math.min(implicitWidth, 176)
+                    Behavior on x {
+                        enabled: topDragState.active
+                        NumberAnimation { duration: 160; easing.type: Easing.OutCubic }
+                    }
+                    Behavior on y {
+                        enabled: topDragState.active
+                        NumberAnimation { duration: 160; easing.type: Easing.OutCubic }
                     }
                 }
 
                 Flow {
                     id: previewFlow
+                    z: 2
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.top: parent.top
@@ -741,6 +880,7 @@ ColumnLayout {
                     spacing: 6
 
                     Repeater {
+                        id: previewRepeater
                         model: rootPanel.topLevelEntries
                         delegate: Rectangle {
                             id: previewChip
@@ -751,16 +891,44 @@ ColumnLayout {
                             readonly property bool isSep: itemType === "separator"
                             readonly property bool isSelected: isGroup && rootPanel.selectedViewKey === ("group:" + modelData.key)
                             readonly property bool isDragged: topDragState.sourceIdx === itemIdx
-                            readonly property bool isDropTarget: topDragState.targetIdx === itemIdx && topDragState.sourceIdx !== itemIdx && topDragState.sourceIdx !== -1
                             readonly property string badgeHex: modelData.badgeColor ? String(modelData.badgeColor) : Theme.accent
+                            readonly property real dragOffsetX: {
+                                var s = topDragState.sourceIdx;
+                                if (s === -1) return 0;
+                                if (itemIdx === s) return topDragState.draggedCurrentX - topDragState.sourceOrigX;
+                                var off = topDragState.simOffsets[itemIdx];
+                                return off ? off.dx : 0;
+                            }
+                            readonly property real dragOffsetY: {
+                                var s = topDragState.sourceIdx;
+                                if (s === -1) return 0;
+                                if (itemIdx === s) return topDragState.draggedCurrentY - topDragState.sourceOrigY;
+                                var off = topDragState.simOffsets[itemIdx];
+                                return off ? off.dy : 0;
+                            }
+                            readonly property bool animateDragOffset: topDragState.active && !isDragged
 
                             height: 28
                             implicitWidth: isSep ? (sepRow.implicitWidth + 10) : (chipRow.implicitWidth + 16)
                             radius: isSep ? 4 : 6
-                            opacity: isDragged ? 0.35 : 1.0
+                            z: isDragged ? 100 : 1
+                            opacity: isDragged ? 0.96 : 1.0
                             color: isSep ? Theme.bgSurfaceAlt : (isGroup ? (isSelected ? Theme.primaryTint : Theme.badgeGroupPillBg) : Theme.badgeChipBg)
-                            border.color: isDropTarget ? Theme.textPrimary : (isSep ? Theme.borderStrong : (isGroup ? (isSelected ? Theme.primary : Theme.badgeGroupPillBorder) : badgeHex))
-                            border.width: isSelected || isDropTarget ? 1.5 : 1
+                            border.color: isDragged ? Theme.accent : (isSep ? Theme.borderStrong : (isGroup ? (isSelected ? Theme.primary : Theme.badgeGroupPillBorder) : badgeHex))
+                            border.width: (isSelected || isDragged) ? 1.5 : 1
+
+                            transform: Translate {
+                                x: previewChip.dragOffsetX
+                                y: previewChip.dragOffsetY
+                                Behavior on x {
+                                    enabled: previewChip.animateDragOffset
+                                    NumberAnimation { duration: 160; easing.type: Easing.OutCubic }
+                                }
+                                Behavior on y {
+                                    enabled: previewChip.animateDragOffset
+                                    NumberAnimation { duration: 160; easing.type: Easing.OutCubic }
+                                }
+                            }
 
                             // Click or drag to reorder
                             MouseArea {
@@ -772,47 +940,35 @@ ColumnLayout {
                                 cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
                                 property real pressX: 0
                                 property real pressY: 0
+                                property real pressFlowX: 0
+                                property real pressFlowY: 0
                                 property bool moved: false
-
-                                function updateDropTarget(px, py) {
-                                    var chs = previewFlow.children;
-                                    var bestIdx = topDragState.sourceIdx;
-                                    var bestScore = 1e9;
-                                    for (var i = 0; i < chs.length; ++i) {
-                                        var ch = chs[i];
-                                        if (!ch || !ch.visible || typeof ch.itemIdx !== "number") continue;
-                                        var cx = ch.x + ch.width * 0.5;
-                                        var cy = ch.y + ch.height * 0.5;
-                                        var dy = Math.abs(py - cy);
-                                        var dx = Math.abs(px - cx);
-                                        var score = (dy <= ch.height * 0.7) ? dx : (dy * 4.0 + dx);
-                                        if (score < bestScore) {
-                                            bestScore = score;
-                                            bestIdx = ch.itemIdx;
-                                        }
-                                    }
-                                    topDragState.targetIdx = bestIdx;
-                                }
 
                                 onPressed: {
                                     pressX = mouse.x;
                                     pressY = mouse.y;
+                                    var pf = chipMa.mapToItem(previewFlow, mouse.x, mouse.y);
+                                    pressFlowX = pf.x;
+                                    pressFlowY = pf.y;
                                     moved = false;
                                 }
                                 onPositionChanged: {
                                     if (!pressed) return;
                                     if (!moved && (Math.abs(mouse.x - pressX) > 4 || Math.abs(mouse.y - pressY) > 4)) {
                                         moved = true;
-                                        topDragState.sourceIdx = previewChip.itemIdx;
-                                        topDragState.targetIdx = previewChip.itemIdx;
-                                        topDragState.label = previewChip.isSep ? "│" : modelData.label;
+                                        topDragState.begin(
+                                            previewChip.itemIdx,
+                                            previewChip.x,
+                                            previewChip.y,
+                                            previewChip.width,
+                                            previewChip.height,
+                                            pressFlowX,
+                                            pressFlowY
+                                        );
                                     }
                                     if (moved) {
-                                        var p = chipMa.mapToItem(previewBarContainer, mouse.x, mouse.y);
-                                        topDragProxy.x = Math.max(0, Math.min(previewBarContainer.width - topDragProxy.width, p.x - topDragProxy.width * 0.5));
-                                        topDragProxy.y = Math.max(0, Math.min(previewBarContainer.height - topDragProxy.height, p.y - topDragProxy.height * 0.5));
                                         var pf = chipMa.mapToItem(previewFlow, mouse.x, mouse.y);
-                                        updateDropTarget(pf.x, pf.y);
+                                        topDragState.updatePointer(pf.x, pf.y);
                                     }
                                 }
                                 onReleased: {
@@ -1225,13 +1381,163 @@ ColumnLayout {
                     }
 
                     Rectangle {
+                        id: memberBarContainer
                         Layout.fillWidth: true
-                        implicitHeight: memberFlow.implicitHeight + 14
+                        implicitHeight: Math.max(memberFlow.implicitHeight, memberDragState.active ? memberDragState.simulatedHeight : 0) + 14
                         radius: 6
                         color: Theme.bgSidebar
                         border.color: Theme.borderSubtle
 
                         readonly property var activeMembers: rootPanel.isGroupSelected ? rootPanel.groupMembersFor(rootPanel.activeGroupName) : []
+
+                        QtObject {
+                            id: memberDragState
+                            property int sourceIdx: -1
+                            property int targetIdx: -1
+                            property real sourceOrigX: 0
+                            property real sourceOrigY: 0
+                            property real draggedW: 40
+                            property real draggedH: 24
+                            property real grabOffsetX: 0
+                            property real grabOffsetY: 0
+                            property real draggedCurrentX: 0
+                            property real draggedCurrentY: 0
+                            property real targetSlotX: 0
+                            property real targetSlotY: 0
+                            property real simulatedHeight: 24
+                            property var origRects: []
+                            property var slotRects: []
+                            property var simOffsets: ({})
+                            readonly property bool active: sourceIdx !== -1
+
+                            function buildOrder(count, fromI, toI) {
+                                var ord = [];
+                                for (var i = 0; i < count; ++i) ord.push(i);
+                                if (fromI >= 0 && fromI < count && toI >= 0 && toI < count && fromI !== toI) {
+                                    var moved = ord.splice(fromI, 1)[0];
+                                    ord.splice(toI, 0, moved);
+                                }
+                                return ord;
+                            }
+
+                            function simulateOrder(orderIndices, rects, flowW, sp) {
+                                var pos = {};
+                                var curX = 0;
+                                var curY = 0;
+                                var rowH = 0;
+                                for (var k = 0; k < orderIndices.length; ++k) {
+                                    var idx = orderIndices[k];
+                                    var r = rects[idx];
+                                    if (!r) continue;
+                                    if (curX > 0 && curX + r.w > flowW + 0.5) {
+                                        curX = 0;
+                                        curY += rowH + sp;
+                                        rowH = 0;
+                                    }
+                                    pos[idx] = { x: curX, y: curY };
+                                    curX += r.w + sp;
+                                    if (r.h > rowH) rowH = r.h;
+                                }
+                                return { pos: pos, totalHeight: curY + rowH };
+                            }
+
+                            function begin(idx, origX, origY, w, h, pressFlowX, pressFlowY) {
+                                var count = memberRepeater.count;
+                                var rects = [];
+                                for (var i = 0; i < count; ++i) {
+                                    var ch = memberRepeater.itemAt(i);
+                                    rects.push(ch ? { x: ch.x, y: ch.y, w: ch.width, h: ch.height } : { x: 0, y: 0, w: 40, h: 24 });
+                                }
+                                var flowW = memberFlow.width;
+                                var sp = memberFlow.spacing;
+                                var slots = [];
+                                for (var t = 0; t < count; ++t) {
+                                    var sim = simulateOrder(buildOrder(count, idx, t), rects, flowW, sp);
+                                    var p = sim.pos[idx] || { x: origX, y: origY };
+                                    slots.push({ x: p.x, y: p.y, w: w, h: h, cx: p.x + w * 0.5, cy: p.y + h * 0.5 });
+                                }
+                                origRects = rects;
+                                slotRects = slots;
+                                sourceOrigX = origX;
+                                sourceOrigY = origY;
+                                draggedW = w;
+                                draggedH = h;
+                                grabOffsetX = pressFlowX - origX;
+                                grabOffsetY = pressFlowY - origY;
+                                draggedCurrentX = origX;
+                                draggedCurrentY = origY;
+                                targetIdx = idx;
+                                targetSlotX = origX;
+                                targetSlotY = origY;
+                                simulatedHeight = memberFlow.height;
+                                simOffsets = ({});
+                                // Set sourceIdx LAST so Behavior on x/y never animates on drag start
+                                sourceIdx = idx;
+                            }
+
+                            function updatePointer(pfX, pfY) {
+                                if (sourceIdx === -1) return;
+                                var maxX = Math.max(0, memberFlow.width - draggedW);
+                                var maxY = Math.max(0, Math.max(memberFlow.height, simulatedHeight) - draggedH);
+                                var desiredX = Math.max(-4, Math.min(maxX + 4, pfX - grabOffsetX));
+                                var desiredY = Math.max(-4, Math.min(maxY + 4, pfY - grabOffsetY));
+                                draggedCurrentX = desiredX;
+                                draggedCurrentY = desiredY;
+
+                                var cx = desiredX + draggedW * 0.5;
+                                var cy = desiredY + draggedH * 0.5;
+                                var bestIdx = targetIdx;
+                                var bestScore = 1e9;
+                                for (var t = 0; t < slotRects.length; ++t) {
+                                    var sr = slotRects[t];
+                                    var dy = Math.abs(cy - sr.cy);
+                                    var dx = Math.abs(cx - sr.cx);
+                                    var score = (dy <= sr.h * 0.65 ? 0 : dy * 6.0) + dx;
+                                    if (score < bestScore) {
+                                        bestScore = score;
+                                        bestIdx = t;
+                                    }
+                                }
+
+                                if (bestIdx !== targetIdx) {
+                                    targetIdx = bestIdx;
+                                    var sim = simulateOrder(buildOrder(origRects.length, sourceIdx, bestIdx), origRects, memberFlow.width, memberFlow.spacing);
+                                    var slotPos = sim.pos[sourceIdx] || { x: sourceOrigX, y: sourceOrigY };
+                                    targetSlotX = slotPos.x;
+                                    targetSlotY = slotPos.y;
+                                    simulatedHeight = sim.totalHeight;
+                                    var nextOffsets = {};
+                                    for (var i = 0; i < origRects.length; ++i) {
+                                        if (i === sourceIdx) continue;
+                                        var np = sim.pos[i];
+                                        if (np) {
+                                            nextOffsets[i] = { dx: np.x - origRects[i].x, dy: np.y - origRects[i].y };
+                                        }
+                                    }
+                                    simOffsets = nextOffsets;
+                                }
+                            }
+
+                            function reset() {
+                                // Set sourceIdx FIRST so Behavior on x/y disables before coordinates reset
+                                sourceIdx = -1;
+                                targetIdx = -1;
+                                sourceOrigX = 0;
+                                sourceOrigY = 0;
+                                draggedW = 40;
+                                draggedH = 24;
+                                grabOffsetX = 0;
+                                grabOffsetY = 0;
+                                draggedCurrentX = 0;
+                                draggedCurrentY = 0;
+                                targetSlotX = 0;
+                                targetSlotY = 0;
+                                simulatedHeight = 24;
+                                origRects = [];
+                                slotRects = [];
+                                simOffsets = ({});
+                            }
+                        }
 
                         Text {
                             visible: parent.activeMembers.length === 0
@@ -1242,8 +1548,34 @@ ColumnLayout {
                             font.italic: true
                         }
 
+                        Rectangle {
+                            id: memberDropPlaceholder
+                            visible: memberDragState.active
+                            enabled: false
+                            z: 1
+                            x: memberFlow.x + memberDragState.targetSlotX
+                            y: memberFlow.y + memberDragState.targetSlotY
+                            width: memberDragState.draggedW
+                            height: memberDragState.draggedH
+                            radius: 5
+                            color: Theme.bgHoverSubtle
+                            border.color: Theme.accent
+                            border.width: 1
+                            opacity: 0.7
+
+                            Behavior on x {
+                                enabled: memberDragState.active
+                                NumberAnimation { duration: 160; easing.type: Easing.OutCubic }
+                            }
+                            Behavior on y {
+                                enabled: memberDragState.active
+                                NumberAnimation { duration: 160; easing.type: Easing.OutCubic }
+                            }
+                        }
+
                         Flow {
                             id: memberFlow
+                            z: 2
                             anchors.left: parent.left
                             anchors.right: parent.right
                             anchors.top: parent.top
@@ -1251,13 +1583,110 @@ ColumnLayout {
                             spacing: 6
 
                             Repeater {
-                                model: parent.parent.activeMembers
+                                id: memberRepeater
+                                model: memberBarContainer.activeMembers
                                 delegate: Rectangle {
+                                    id: memberChip
+                                    readonly property int itemIdx: index
+                                    readonly property bool isDragged: memberDragState.sourceIdx === itemIdx
+                                    readonly property real dragOffsetX: {
+                                        var s = memberDragState.sourceIdx;
+                                        if (s === -1) return 0;
+                                        if (itemIdx === s) return memberDragState.draggedCurrentX - memberDragState.sourceOrigX;
+                                        var off = memberDragState.simOffsets[itemIdx];
+                                        return off ? off.dx : 0;
+                                    }
+                                    readonly property real dragOffsetY: {
+                                        var s = memberDragState.sourceIdx;
+                                        if (s === -1) return 0;
+                                        if (itemIdx === s) return memberDragState.draggedCurrentY - memberDragState.sourceOrigY;
+                                        var off = memberDragState.simOffsets[itemIdx];
+                                        return off ? off.dy : 0;
+                                    }
+                                    readonly property bool animateDragOffset: memberDragState.active && !isDragged
+
                                     height: 24
                                     implicitWidth: mChipRow.implicitWidth + 12
                                     radius: 5
+                                    z: isDragged ? 100 : 1
+                                    opacity: isDragged ? 0.96 : 1.0
                                     color: Theme.badgeChipBg
-                                    border.color: modelData.badgeColor ? modelData.badgeColor : Theme.accent
+                                    border.color: isDragged ? Theme.accent : (modelData.badgeColor ? modelData.badgeColor : Theme.accent)
+                                    border.width: isDragged ? 1.5 : 1
+
+                                    transform: Translate {
+                                        x: memberChip.dragOffsetX
+                                        y: memberChip.dragOffsetY
+                                        Behavior on x {
+                                            enabled: memberChip.animateDragOffset
+                                            NumberAnimation { duration: 160; easing.type: Easing.OutCubic }
+                                        }
+                                        Behavior on y {
+                                            enabled: memberChip.animateDragOffset
+                                            NumberAnimation { duration: 160; easing.type: Easing.OutCubic }
+                                        }
+                                    }
+
+                                    MouseArea {
+                                        id: memberChipMa
+                                        anchors.fill: parent
+                                        anchors.rightMargin: 20
+                                        hoverEnabled: true
+                                        preventStealing: true
+                                        cursorShape: memberBarContainer.activeMembers.length > 1 ? (pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor) : Qt.ArrowCursor
+                                        property real pressX: 0
+                                        property real pressY: 0
+                                        property real pressFlowX: 0
+                                        property real pressFlowY: 0
+                                        property bool moved: false
+
+                                        onPressed: {
+                                            pressX = mouse.x;
+                                            pressY = mouse.y;
+                                            var pf = memberChipMa.mapToItem(memberFlow, mouse.x, mouse.y);
+                                            pressFlowX = pf.x;
+                                            pressFlowY = pf.y;
+                                            moved = false;
+                                        }
+                                        onPositionChanged: {
+                                            if (!pressed || memberBarContainer.activeMembers.length <= 1) return;
+                                            if (!moved && (Math.abs(mouse.x - pressX) > 4 || Math.abs(mouse.y - pressY) > 4)) {
+                                                moved = true;
+                                                memberDragState.begin(
+                                                    memberChip.itemIdx,
+                                                    memberChip.x,
+                                                    memberChip.y,
+                                                    memberChip.width,
+                                                    memberChip.height,
+                                                    pressFlowX,
+                                                    pressFlowY
+                                                );
+                                            }
+                                            if (moved) {
+                                                var pf = memberChipMa.mapToItem(memberFlow, mouse.x, mouse.y);
+                                                memberDragState.updatePointer(pf.x, pf.y);
+                                            }
+                                        }
+                                        onReleased: {
+                                            if (moved) {
+                                                var from = memberDragState.sourceIdx;
+                                                var to = memberDragState.targetIdx;
+                                                var members = memberBarContainer.activeMembers;
+                                                var fromLayoutIdx = (from >= 0 && from < members.length) ? members[from].layoutIndex : -1;
+                                                var toLayoutIdx = (to >= 0 && to < members.length) ? members[to].layoutIndex : -1;
+                                                memberDragState.reset();
+                                                if (from !== -1 && to !== -1 && from !== to && fromLayoutIdx !== -1 && toLayoutIdx !== -1) {
+                                                    rootPanel.moveGlobalLayout(fromLayoutIdx, toLayoutIdx);
+                                                }
+                                            }
+                                            moved = false;
+                                        }
+                                        onCanceled: {
+                                            memberDragState.reset();
+                                            moved = false;
+                                        }
+                                    }
+
                                     Row {
                                         id: mChipRow
                                         anchors.centerIn: parent

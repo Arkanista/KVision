@@ -10,9 +10,9 @@ import CCTV_Viewer.Utils 1.0
 ThemedWindow {
     id: toolsWindow
     title: qsTr("LNG_00299")
-    width: 460
+    width: 560
     height: Math.min((Screen.desktopAvailableHeight > 0 ? Screen.desktopAvailableHeight - 80 : 860), 820)
-    minimumWidth: 420
+    minimumWidth: 500
     minimumHeight: 520
     color: Theme.bgWindow
     x: rootWindow.x + (rootWindow.width - width) / 2
@@ -187,7 +187,7 @@ ThemedWindow {
                                     text: qsTr(modelData.label)
                                     highlighted: generalSettings.videoFillMode === modelData.mode
                                     Layout.fillWidth: true
-                                    Layout.preferredWidth: 1
+                                    Layout.preferredWidth: implicitWidth
                                     Layout.minimumWidth: 0
                                     onClicked: {
                                         generalSettings.videoFillMode = modelData.mode;
@@ -220,9 +220,11 @@ ThemedWindow {
                             wrapMode: Text.WordWrap
                         }
 
-                        RowLayout {
+                        GridLayout {
+                            columns: 2
                             Layout.fillWidth: true
-                            spacing: 6
+                            rowSpacing: 6
+                            columnSpacing: 6
 
                             Repeater {
                                 model: [
@@ -234,7 +236,7 @@ ThemedWindow {
                                 delegate: SettingsButton {
                                     id: vpFillBtn
                                     variant: "toggle"
-                                    size: "sm"
+                                    size: "md"
                                     text: qsTr(modelData.label)
                                     enabled: toolsWindow.activeItem !== null
                                     highlighted: toolsWindow.activeItem !== null && (String(toolsWindow.activeItem.videoFillMode || "") === modelData.mode)
@@ -301,13 +303,13 @@ ThemedWindow {
                                 delegate: SettingsButton {
                                     id: layoutHwBtn
                                     variant: "toggle"
-                                    size: "sm"
+                                    size: "md"
                                     activeTone: modelData.mode === "gpu" ? "ok" : "accent"
                                     text: qsTr(modelData.label)
                                     enabled: toolsWindow.activeModel !== null
                                     highlighted: toolsWindow.activeModel !== null && (String(toolsWindow.activeModel.videoDecodingMode || "") === modelData.mode)
                                     Layout.fillWidth: true
-                                    Layout.preferredWidth: 1
+                                    Layout.preferredWidth: implicitWidth
                                     Layout.minimumWidth: 0
                                     onClicked: {
                                         if (toolsWindow.activeModel) {
@@ -330,39 +332,6 @@ ThemedWindow {
                 text: qsTr("LNG_00298")
                 checked: false
                 Layout.fillWidth: true
-
-                indicator: Rectangle {
-                    implicitWidth: 40
-                    implicitHeight: 20
-                    x: toolsUnlockSwitch.leftPadding
-                    y: parent.height / 2 - height / 2
-                    radius: 10
-                    color: toolsUnlockSwitch.checked ? Theme.primary : Theme.bgSurface
-                    border.color: toolsUnlockSwitch.checked ? Theme.primaryHighlight : Theme.border
-                    border.width: 1
-
-                    Rectangle {
-                        x: toolsUnlockSwitch.checked ? parent.width - width - 2 : 2
-                        y: 2
-                        width: 16
-                        height: 16
-                        radius: 8
-                        color: Theme.textPrimary
-
-                        Behavior on x {
-                            NumberAnimation { duration: 150 }
-                        }
-                    }
-                }
-
-                contentItem: Text {
-                    text: toolsUnlockSwitch.text
-                    font.pixelSize: 12
-                    font.bold: true
-                    color: toolsUnlockSwitch.checked ? Theme.primary : Theme.textMuted
-                    verticalAlignment: Text.AlignVCenter
-                    leftPadding: toolsUnlockSwitch.indicator.width + toolsUnlockSwitch.spacing
-                }
             }
 
             // Section 2: Window Division
@@ -392,6 +361,7 @@ ThemedWindow {
                             color: unlockGridCheck.checked ? Theme.accent : Theme.textMuted
                             font.pixelSize: 11
                             font.bold: unlockGridCheck.checked
+                            wrapMode: Text.WordWrap
                             verticalAlignment: Text.AlignVCenter
                             leftPadding: unlockGridCheck.indicator.width + unlockGridCheck.spacing
                         }
@@ -557,7 +527,7 @@ ThemedWindow {
                             text: qsTr("LNG_00292")
                             enabled: toolsWindow.activeLayout ? toolsWindow.activeLayout.mergeCells(true) : false
                             Layout.fillWidth: true
-                            Layout.preferredWidth: 1
+                            Layout.preferredWidth: implicitWidth
                             Layout.minimumWidth: 0
                             onClicked: if (toolsWindow.activeLayout) toolsWindow.activeLayout.mergeCells()
                         }
@@ -569,7 +539,7 @@ ThemedWindow {
                             text: qsTr("LNG_00824")
                             enabled: toolsWindow.activeItem !== null && (toolsWindow.activeItem.columnSpan > 1 || toolsWindow.activeItem.rowSpan > 1)
                             Layout.fillWidth: true
-                            Layout.preferredWidth: 1
+                            Layout.preferredWidth: implicitWidth
                             Layout.minimumWidth: 0
                             onClicked: {
                                 if (toolsWindow.activeLayout && toolsWindow.activeVpIdx >= 0) {

@@ -127,6 +127,17 @@ FocusScope {
 
     property var changelogData: [
         {
+            version: "v3.4.1",
+            date: "29.12.2026",
+            changes: [
+                QT_TR_NOOP("LNG_01164"),
+                QT_TR_NOOP("LNG_01165"),
+                QT_TR_NOOP("LNG_01166"),
+                QT_TR_NOOP("LNG_01167"),
+                QT_TR_NOOP("LNG_01168")
+            ]
+        },
+        {
             version: "v3.4.0",
             date: "29.12.2026",
             changes: [
@@ -1313,7 +1324,6 @@ FocusScope {
                             id: configUnlockSwitch
                             text: qsTr("LNG_00306")
                             checked: false
-                            palette.highlight: Theme.accent
                             Layout.fillWidth: true
                         }
 
@@ -1503,7 +1513,6 @@ FocusScope {
                         id: toolsUnlockSwitch
                         text: qsTr("LNG_00298")
                         checked: false
-                        palette.highlight: Theme.accent
                         Layout.fillWidth: true
                     }
 
@@ -5018,25 +5027,37 @@ FocusScope {
 
                     function auditBadgeColor(entryType) {
                         switch (String(entryType || "")) {
-                        case "login_ok": return Theme.ok;
+                        case "login_ok": return Theme.badgeChipOkText;
                         case "login_fail":
                         case "login_locked":
-                        case "ip_blocked": return Theme.danger;
+                        case "ip_blocked": return Theme.badgeChipDangerText;
                         case "server_start":
-                        case "server_stop": return Theme.warn;
-                        default: return Theme.accent;
+                        case "server_stop": return Theme.badgeChipWarnText;
+                        default: return Theme.badgeChipAccentText;
+                        }
+                    }
+
+                    function auditBadgeBorder(entryType) {
+                        switch (String(entryType || "")) {
+                        case "login_ok": return Theme.badgeChipOkBorder;
+                        case "login_fail":
+                        case "login_locked":
+                        case "ip_blocked": return Theme.badgeChipDangerBorder;
+                        case "server_start":
+                        case "server_stop": return Theme.badgeChipWarnBorder;
+                        default: return Theme.badgeChipAccentBorder;
                         }
                     }
 
                     function auditBadgeBg(entryType) {
                         switch (String(entryType || "")) {
-                        case "login_ok": return Theme.okTint;
+                        case "login_ok": return Theme.badgeChipOkBg;
                         case "login_fail":
                         case "login_locked":
-                        case "ip_blocked": return Theme.dangerTint;
+                        case "ip_blocked": return Theme.badgeChipDangerBg;
                         case "server_start":
-                        case "server_stop": return Theme.warnTint;
-                        default: return "#10262a";
+                        case "server_stop": return Theme.badgeChipWarnBg;
+                        default: return Theme.badgeChipAccentBg;
                         }
                     }
 
@@ -6034,7 +6055,7 @@ FocusScope {
                                             Rectangle {
                                                 radius: 4
                                                 color: remotePageCol.auditBadgeBg(modelData.type)
-                                                border.color: remotePageCol.auditBadgeColor(modelData.type)
+                                                border.color: remotePageCol.auditBadgeBorder(modelData.type)
                                                 border.width: 1
                                                 implicitWidth: 78
                                                 implicitHeight: 18
@@ -6289,6 +6310,36 @@ FocusScope {
 
                             Text {
                                 text: "<a href=\"https://github.com/iEvgeny/cctv-viewer\" style=\"color: " + Theme.svgHex(Theme.accent) + "; text-decoration: none;\">https://github.com/iEvgeny/cctv-viewer</a>"
+                                textFormat: Text.RichText
+                                font.pixelSize: 11
+                                Layout.fillWidth: true
+                                onLinkActivated: Qt.openUrlExternally(link)
+
+                                MouseArea {
+                                    anchors.fill: parent
+                                    acceptedButtons: Qt.NoButton
+                                    cursorShape: parent.hoveredLink !== "" ? Qt.PointingHandCursor : Qt.ArrowCursor
+                                }
+                            }
+
+                            Rectangle {
+                                Layout.fillWidth: true
+                                Layout.topMargin: 2
+                                Layout.bottomMargin: 2
+                                height: 1
+                                color: Theme.borderSubtle
+                            }
+
+                            Text {
+                                text: qsTr("LNG_01158")
+                                color: Theme.textMuted
+                                font.pixelSize: Theme.settingsHintFontSize
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+
+                            Text {
+                                text: "<a href=\"https://github.com/cloudit24/KVision\" style=\"color: " + Theme.svgHex(Theme.accent) + "; text-decoration: none;\">https://github.com/cloudit24/KVision</a>"
                                 textFormat: Text.RichText
                                 font.pixelSize: 11
                                 Layout.fillWidth: true

@@ -16,6 +16,10 @@ Item {
     property bool canCreateView: false
     property Item dragWrapper: null
     property bool isBeingDragged: false
+    property real dragOffsetY: 0
+    property bool animateDragOffset: false
+    property bool thumbnailsCollapsed: false
+    property bool collapseAnimReady: false
 
     signal openView()
     signal openCameraList()
@@ -23,12 +27,15 @@ Item {
     signal edit()
     signal createView()
     signal togglePtz()
+    signal toggleThumbnails()
     signal move(int offset)
     signal removeRequested()
     signal dragStarted(real cardTopY, real pointerY)
     signal dragMoved(real pointerY)
     signal dragFinished()
     signal dragCanceled()
+
+    Component.onCompleted: Qt.callLater(function() { root.collapseAnimReady = true; })
 
     readonly property var cameras: {
         var list = (recorder && recorder.cameras) ? recorder.cameras : [];
@@ -48,20 +55,28 @@ Item {
 
     implicitHeight: body.implicitHeight + Theme.settingsRecorderCardPadY * 2 + (Theme.settingsRecorderCardFramed ? 0 : 4)
     height: implicitHeight
-    opacity: isBeingDragged ? 0.35 : 1.0
-    z: isBeingDragged ? 1 : 2
+    opacity: isBeingDragged ? 0.96 : 1.0
+    z: isBeingDragged ? 100 : 1
+
+    transform: Translate {
+        y: root.dragOffsetY
+        Behavior on y {
+            enabled: root.animateDragOffset
+            NumberAnimation { duration: 180; easing.type: Easing.OutCubic }
+        }
+    }
 
     Rectangle {
         anchors.fill: parent
-        visible: Theme.settingsRecorderCardFramed
-        color: Theme.bgPanel
+        visible: Theme.settingsRecorderCardFramed || root.isBeingDragged
+        color: root.isBeingDragged ? Theme.bgSurface : Theme.bgPanel
         border.color: root.isBeingDragged ? Theme.accent : Theme.borderCard
         border.width: root.isBeingDragged ? 1.5 : 1
         radius: Theme.settingsCardRadius
     }
 
     Rectangle {
-        visible: !Theme.settingsRecorderCardFramed
+        visible: !Theme.settingsRecorderCardFramed && !root.isBeingDragged
         width: parent.width
         height: 1
         color: Theme.borderDivider
@@ -72,7 +87,7 @@ Item {
         x: Theme.settingsRecorderCardPadX
         y: Theme.settingsRecorderCardPadY
         width: Math.max(0, parent.width - Theme.settingsRecorderCardPadX * 2)
-        spacing: 12
+        spacing: 0
 
         // Header: drag grip + recorder name + IP on left, [View] [Edit] [•••] on right
         RowLayout {
@@ -112,9 +127,8 @@ Item {
 
                     onPressed: {
                         if (!root.dragWrapper) return;
-                        var cardPt = root.mapToItem(root.dragWrapper, 0, 0);
                         var ptrPt = dragGripMouse.mapToItem(root.dragWrapper, mouse.x, mouse.y);
-                        root.dragStarted(cardPt.y, ptrPt.y);
+                        root.dragStarted(root.y, ptrPt.y);
                     }
                     onPositionChanged: {
                         if (!pressed || !root.dragWrapper) return;
@@ -175,6 +189,49 @@ Item {
             }
 
             Button {
+                id: toggleThumbsBtn
+                visible: root.cameras.length > 0
+                padding: 0
+                implicitWidth: Math.max(30, Theme.controlHeight - 2)
+                implicitHeight: Math.max(30, Theme.controlHeight - 2)
+                Layout.alignment: Qt.AlignTop
+                hoverEnabled: true
+
+                contentItem: Item {
+                    Image {
+                        anchors.centerIn: parent
+                        width: 16
+                        height: 16
+                        sourceSize: Qt.size(32, 32)
+                        smooth: true
+                        mipmap: true
+                        fillMode: Image.PreserveAspectFit
+                        rotation: root.thumbnailsCollapsed ? 0 : 180
+                        Behavior on rotation {
+                            enabled: root.collapseAnimReady
+                            NumberAnimation { duration: 160; easing.type: Easing.OutCubic }
+                        }
+                        source: {
+                            var c = Theme.svg(toggleThumbsBtn.hovered ? Theme.textPrimary : Theme.textMuted);
+                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + c + "' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>";
+                        }
+                    }
+                }
+                background: Rectangle {
+                    radius: Theme.radiusMd
+                    color: toggleThumbsBtn.pressed ? Theme.bgPressed : (toggleThumbsBtn.hovered ? Theme.bgHover : (Theme.settingsRecorderMoreBtnFramed ? Theme.bgSurface : "transparent"))
+                    border.color: toggleThumbsBtn.hovered ? Theme.borderHover : (Theme.settingsRecorderMoreBtnFramed ? Theme.border : "transparent")
+                    border.width: Theme.settingsRecorderMoreBtnFramed ? 1 : 0
+                }
+                onClicked: root.toggleThumbnails()
+
+                ToolTip.delay: Compact.toolTipDelay
+                ToolTip.timeout: Compact.toolTipTimeout
+                ToolTip.visible: toggleThumbsBtn.hovered
+                ToolTip.text: root.thumbnailsCollapsed ? qsTr("LNG_01160") : qsTr("LNG_01159")
+            }
+
+            Button {
                 id: moreBtn
                 padding: 0
                 implicitWidth: Math.max(30, Theme.controlHeight - 2)
@@ -214,7 +271,7 @@ Item {
                     id: moreMenu
                     x: moreBtn.width - width
                     y: moreBtn.height + 4
-                    width: 248
+                    width: Math.min(540, Math.max(280, Math.ceil(moreMenuCol.implicitWidth) + leftPadding + rightPadding))
                     padding: 6
                     closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
 
@@ -226,6 +283,7 @@ Item {
                     }
 
                     contentItem: ColumnLayout {
+                        id: moreMenuCol
                         spacing: 2
 
                         Repeater {
@@ -284,17 +342,21 @@ Item {
                                 id: menuActionBtn
                                 visible: modelData.visibleItem
                                 Layout.fillWidth: true
+                                implicitWidth: Math.max(240, Math.ceil(actionLabel.implicitWidth) + 52)
                                 implicitHeight: 34
                                 padding: 0
-                                leftPadding: 10
-                                rightPadding: 10
+                                leftPadding: 0
+                                rightPadding: 0
                                 hoverEnabled: true
 
                                 contentItem: Item {
+                                    implicitHeight: 34
+
                                     RowLayout {
+                                        id: actionRow
                                         anchors.fill: parent
-                                        anchors.leftMargin: 10
-                                        anchors.rightMargin: 10
+                                        anchors.leftMargin: 12
+                                        anchors.rightMargin: 12
                                         spacing: 10
 
                                         Image {
@@ -311,6 +373,7 @@ Item {
                                             }
                                         }
                                         Text {
+                                            id: actionLabel
                                             text: modelData.label
                                             color: modelData.danger ? Theme.danger : Theme.textPrimary
                                             font.pixelSize: Theme.settingsBodyFontSize
@@ -346,6 +409,7 @@ Item {
         // Facts row: status, camera count, stream key encryption, thumbnail generation progress
         Flow {
             Layout.fillWidth: true
+            Layout.topMargin: 12
             spacing: Theme.settingsRecorderFactsAsChips ? 8 : 18
 
             Rectangle {
@@ -511,18 +575,34 @@ Item {
                 font.pixelSize: Theme.settingsHintFontSize
                 wrapMode: Text.WordWrap
                 Layout.fillWidth: true
+                Layout.topMargin: 8
             }
         }
 
         // Camera thumbnails grid (up to 2 rows) — plain Grid avoids stale nested Layout geometry
-        Grid {
-            id: thumbGrid
+        Item {
+            id: thumbContainer
             visible: root.cameras.length > 0
+            clip: true
             Layout.fillWidth: true
-            Layout.preferredHeight: visible ? implicitHeight : 0
-            columns: root.tileColumns
-            columnSpacing: 4
-            rowSpacing: 4
+            readonly property real expandedHeight: root.cameras.length > 0 ? (thumbGrid.implicitHeight + 12) : 0
+            Layout.preferredHeight: root.thumbnailsCollapsed ? 0 : expandedHeight
+            implicitHeight: Layout.preferredHeight
+
+            Behavior on Layout.preferredHeight {
+                enabled: root.collapseAnimReady && !root.isBeingDragged
+                NumberAnimation { duration: 180; easing.type: Easing.OutCubic }
+            }
+
+            Grid {
+                id: thumbGrid
+                x: 0
+                y: 12
+                width: parent.width
+                visible: thumbContainer.height > 1
+                columns: root.tileColumns
+                columnSpacing: 4
+                rowSpacing: 4
 
             readonly property real tileW: Math.floor(Math.max(80, (root.innerWidth - 4 * (root.tileColumns - 1)) / root.tileColumns))
             readonly property real tileH: Math.round(tileW * 9 / 16)
@@ -591,6 +671,7 @@ Item {
                     border.width: 1
                 }
                 onClicked: root.openCameraList()
+            }
             }
         }
     }

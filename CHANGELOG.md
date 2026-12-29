@@ -2,6 +2,38 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.4.1] - 2026-12-29
+
+KVision VMS **3.4.1** refines everyday comfort and visual consistency across every color theme. It introduces smooth, push-aside drag-and-drop animations for organizing recorders and layout groups, collapsible camera thumbnails that remember your preference, roomier menus and dialogs designed to fit Polish and other longer languages without clipping, and consistent styling across dialogs, settings navigation, and toolbar buttons.
+
+### Animated Push-Aside Drag-and-Drop Reordering
+
+* **Smooth reordering on the Recorders list**: Dragging a recorder card now gently pushes neighboring cards aside in real time to open up the exact landing spot, making it clear where the recorder will end up — even when some recorders have their thumbnails collapsed and others are expanded.
+* **Animated reordering in Layout Groups**: Both the top-bar preview strip and the layout order strip inside each group now smoothly shift neighboring badges out of the way as you drag, including across wrapped multi-row layouts, so arranging tabs and groups feels natural and predictable.
+
+### Collapsible Recorder Camera Thumbnails
+
+* **Collapse or expand individually or all at once**: Each recorder card with cameras now includes a dedicated toggle button to smoothly fold away or reveal its thumbnail previews, and a new button in the Recorders header lets you collapse or expand thumbnails for every recorder in a single click.
+* **Expanded by default and remembered automatically**: All camera thumbnails start expanded as before, and both your overall preference and any per-recorder overrides are saved automatically across restarts (and preserved if you edit a recorder's address).
+
+### Roomier Menus, Buttons & Multi-Language Readability
+
+* **No more cut-off menu labels**: The three-dots menu on recorder cards now automatically adapts its width to fit the longest option cleanly across all languages — including Polish — eliminating clipped text and tight side margins.
+* **Roomier Cloud top-bar "More" menu**: The overflow menu in Cloud themes now sizes itself to fit its contents comfortably, and the manual shortcut uses a concise **"User manual"** label so it never overflows or gets truncated.
+* **Larger Layout & Grid Tools window**: The standalone Layout & Grid Tools window is now wider, arranges the selected viewport's Video Fit options in a spacious 2×2 grid, gives button rows room proportional to their text, and wraps longer checkbox labels cleanly.
+* **More comfortable Viewport Settings dialog**: Widened the Viewport Settings dialog, enlarged and wrapped field labels and the global FFmpeg checkbox text, and organized the Video Fit selector into a clean 2×2 button grid with clear contrast in every theme.
+
+### Unified Theme Polish Across Modals, Controls & Settings
+
+* **Consistent dialogs in Cloud and KVision themes**: Both the **Viewport Settings** and **Recorder Status** dialogs now match the active theme's window surfaces, headers, footers, section cards, borders, text fields, badges, and buttons across Cloud Dark, Cloud Light, KVision Dark, KVision Grey, and KVision Light.
+* **Cleaner, uniform Settings sidebar**: Removed indentation before sub-pages in KVision themes, equalized font sizes, icon sizes, and row heights across every navigation item, and renamed **Settings** to **General settings** for clearer organization.
+* **Stronger contrast where it mattered most**: Boosted active tab background contrast in **KVision Light** and **KVision Grey**, fixed inactive `1×1`–`9×9` grid-size button labels in **KVision Light** so they remain crisp against dark round buttons, adapted Audit Log badges and Layout Tools switches to every theme, and updated Cloud maximize/restore icons for a cleaner match.
+
+### Acknowledgements & Documentation
+
+* **Community credit in About**: Added a dedicated acknowledgement and clickable link for **cloudit24** in **Settings → About** for parallel fork development and inspiration behind several KVision features.
+* **System cursor guidance**: Added documentation explaining which desktop integration packages keep your system cursor theme consistent on Linux/KDE desktops.
+
 ## [3.4.0] - 2026-12-29
 
 KVision VMS **3.4.0** brings a complete visual overhaul with **five built-in color themes** for both the desktop app and the built-in Web Remote Control panel, a flexible **top bar display mode** that can slide down without covering your cameras, a **redesigned Recorders page** with live thumbnails and smooth drag-and-drop reordering, plus stronger live stream reliability and broad everyday polish.

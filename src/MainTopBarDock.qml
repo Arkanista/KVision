@@ -415,7 +415,7 @@ Item {
                             text: gridBtn.text
                             font.bold: true
                             font.pixelSize: 10
-                            color: gridBtn.isActive ? Theme.textOnPrimary : (gridBtn.hovered ? Theme.badgeViewTextHover : Theme.badgeViewText)
+                            color: gridBtn.isActive ? Theme.textOnPrimary : (gridBtn.hovered ? Theme.topBarButtonTextHover : Theme.topBarButtonText)
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
                         }

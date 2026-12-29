@@ -77,6 +77,8 @@ Configuration uses **`QSettings::IniFormat`** on all platforms:
 | `[View]` | `viewportBadgeFontSize` | `int` | `8` | Font size (pt/px) for viewport overlay badges. |
 | `[View]` | `actionBarBgTransparency` | `int` | `20` | Background transparency percentage (`0–100`) for unified viewport action & volume bars in live and archive viewports. |
 | `[View]` | `showDecodingDetails` | `bool` | `false` | Show decoding driver and estimated VRAM badge in top-left corner of viewports. |
+| `[View]` | `recordersThumbnailsCollapsedDefault` | `bool` | `false` | Default collapsed state for camera thumbnails on the Settings → Recorders page (`false` = expanded by default; toggled by the global Collapse/Expand thumbnails button). |
+| `[View]` | `recordersCollapsedThumbnailsJson` | `string` | `"{}"` | JSON map of per-recorder thumbnail collapsed overrides keyed by recorder IP (e.g. `{"192.168.1.100": true}`); missing entries inherit `recordersThumbnailsCollapsedDefault`. |
 | `[Viewport]` | `noUnmuteWhenFullScreen` | `bool` | `false` | Do not automatically unmute audio when entering fullscreen. |
 
 ---

@@ -136,6 +136,9 @@ This document indexes C++ classes, QML singletons/components, properties, method
 
 ## 3. QML Component Tree
 
+> [!TIP]
+> For the complete 50-file QML/JS catalog, "Where Is X?" lookup table, and internal line-range landmarks for large files (`OptionsPanel.qml`, `RootWindow.qml`, `PlaybackWindow.qml`, `Player.qml`, `ViewportsLayout.qml`, `NvrSettingsPanel.qml`, `RecorderCard.qml`), see [**QML_MAP.md**](./QML_MAP.md).
+
 ```text
 RootWindow.qml (Primary Window) / AuxiliaryWindow.qml (Multi-Monitor Auxiliary Window)
 ├── Top Bar Loader (`Theme.topBarMainComponent`):

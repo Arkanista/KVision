@@ -497,6 +497,12 @@ ThemedWindow {
                                 mipmap: true
                                 source: {
                                     var colorStr = Theme.svg(fullScreenBtn.isActive ? Theme.textOnPrimary : (fullScreenBtn.hovered ? Theme.iconHover : Theme.iconMuted));
+                                    if (Theme.topBarIconPack === "minimal") {
+                                        if (fullScreenBtn.isActive) {
+                                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5'/></svg>";
+                                        }
+                                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'/></svg>";
+                                    }
                                     if (fullScreenBtn.isActive) {
                                         return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M4 10h6V4m10 6h-6V4M4 14h6v6m10-6h-6v6'></path></svg>";
                                     } else {
@@ -654,7 +660,7 @@ ThemedWindow {
                                         text: gridBtn.text
                                         font.bold: true
                                         font.pixelSize: 10
-                                        color: gridBtn.enabled ? (gridBtn.isActive ? Theme.textOnPrimary : (gridBtn.hovered ? Theme.badgeViewTextHover : Theme.badgeViewText)) : Theme.textDisabled
+                                        color: gridBtn.enabled ? (gridBtn.isActive ? Theme.textOnPrimary : (gridBtn.hovered ? Theme.topBarButtonTextHover : Theme.topBarButtonText)) : Theme.textDisabled
                                         horizontalAlignment: Text.AlignHCenter
                                         verticalAlignment: Text.AlignVCenter
                                     }
