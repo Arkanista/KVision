@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## [3.4.3] - 2026-12-30
 
-KVision VMS **3.4.3** fixes the bottom-clipped recorder actions dropdown menu reported in #20, adds real Hikvision SDK login verification to **Test Ports**, and improves reliability when editing recorders or checking NVR health status.
+KVision VMS **3.4.3** fixes the bottom-clipped recorder actions dropdown menu reported in #20, adds real Hikvision SDK login verification to **Test Ports**, fixes Windows portable launches from SMB/UNC network shares, and improves reliability when editing recorders or checking NVR health status.
 
 ### Recorder Menu & Diagnostics
 
@@ -13,6 +13,7 @@ KVision VMS **3.4.3** fixes the bottom-clipped recorder actions dropdown menu re
 
 ### Recorder Save & Status Fixes
 
+* **Windows portable launches from SMB/UNC shares (#20)**: Explicitly configures HCNetSDK's module directory (`NET_SDK_INIT_CFG_SDK_PATH`) and OpenSSL DLL paths directly from `HCNetSDK.dll`'s own folder before `NET_DVR_Init()` so launching from network shares or shortcuts with a different working directory still locates `HCNetSDKCom\` and OpenSSL DLLs cleanly, and logs `NET_DVR_GetLastError()` if SDK initialization fails.
 * **Cleaner edits via Save changes**: Saving changes without re-discovery now logs out stale SDK sessions when the address, port, or credentials change, normalizes host keys for status matching, and updates `hikvision://` viewport URLs across NVR and custom layouts when the recorder address changes.
 * **Accurate SDK port in NVR health monitoring**: Background NVR status checks now prefer the configured `sdkPort` (including numeric strings) before falling back to the legacy `port` field or default `8000`.
 

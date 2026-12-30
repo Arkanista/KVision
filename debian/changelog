@@ -4,6 +4,7 @@ kvision (3.4.3-1) unstable; urgency=medium
   * Add single-shot Hikvision SDK login verification to Test Ports (HikvisionManager::testPortsAsync / sdkLoginTestFinished and NvrSettingsPanel.qml), reusing matching active sessions and reporting exact SDK error codes
   * Harden Save changes recorder editing in NvrSettingsPanel.qml to log out stale SDK sessions on host/port/credential changes, normalize host keys for status matching, and update hikvision:// viewport URLs across NVR and custom layouts when the address changes
   * Fix NvrStatusWorker::run() in src/nvrstatusmanager.cpp to prefer sdkPort (supporting both JSON numbers and numeric strings) before falling back to legacy port or default 8000
+  * Configure Windows HCNetSDK module and OpenSSL DLL paths explicitly from HCNetSDK.dll's directory before NET_DVR_Init() for SMB/UNC and shortcut launches, and log NET_DVR_GetLastError() on init failure
 
  -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Wed, 30 Dec 2026 12:10:00 +0100
 
