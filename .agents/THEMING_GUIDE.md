@@ -282,7 +282,7 @@ Every SVG icon color is controlled via dedicated tokens so a theme can either ke
 ### 3.5 `osd` — Video Overlay Isolation (Light-Theme Safe)
 
 When creating a **light theme**, window/dialog chrome becomes bright while video streams remain dark. All live camera overlays in `Player.qml` read from `Theme.osd*` instead of `Theme.bgWindow`/`Theme.textPrimary`, keeping captions, status pills, PTZ controls, and action bars crisp and legible on video:
-`osdBg`, `osdBgStrong`, `osdBadgeBg`, `osdBadgePadX`, `osdBadgeMainText`, `osdBadgeSubText`, `osdBadgeDividerMain`, `osdBadgeDividerSub`, `osdBorder`, `osdBorderAccent`, `osdBorderWidth`, `osdRadius`, `osdText`, `osdTextMuted`, `osdAccent`, `osdOk`, `osdWarn`, `osdDanger`, `osdActionBarBgBase`, `osdActionBarBorderBase`, `osdPtzBg`, `osdPtzBorder`.
+`osdBg`, `osdBgStrong`, `osdBadgeBg`, `osdBadgePadX`, `osdBadgeMainText`, `osdBadgeSubText`, `osdBadgeDividerMain`, `osdBadgeDividerSub`, `osdBorder`, `osdBorderAccent`, `osdBorderWidth`, `osdRadius`, `osdText`, `osdTextMuted`, `osdAccent`, `osdOk`, `osdWarn`, `osdDanger`, `osdActionIcon`, `osdActionBarBgBase`, `osdActionBarBorderBase`, `osdPtzBg`, `osdPtzBorder`.
 
 ---
 

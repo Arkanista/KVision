@@ -2628,7 +2628,7 @@ FocusScope {
                                 fillMode: Image.PreserveAspectFit
                                 source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
                                     ((snapshotBadge.isSavingSnapshot || snapshotMouseAreaBtn.pressed) ? Theme.svg(Theme.iconPrimary) :
-                                     (snapshotMouseAreaBtn.containsMouse ? Theme.svg(Theme.iconWarn) : Theme.svg(Theme.osdTextMuted))) +
+                                     (snapshotMouseAreaBtn.containsMouse ? Theme.svg(Theme.iconWarn) : Theme.svg(Theme.osdActionIcon))) +
                                     "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'></path><circle cx='12' cy='13' r='4'></circle></svg>"
                             }
 
@@ -2681,7 +2681,7 @@ FocusScope {
                                 sourceSize: Qt.size(32, 32)
                                 fillMode: Image.PreserveAspectFit
                                 source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
-                                    (playbackMouseAreaBtn.pressed ? Theme.svg(Theme.infoHover) : (playbackMouseAreaBtn.containsMouse ? Theme.svg(Theme.iconInfo) : Theme.svg(Theme.osdTextMuted))) +
+                                    (playbackMouseAreaBtn.pressed ? Theme.svg(Theme.infoHover) : (playbackMouseAreaBtn.containsMouse ? Theme.svg(Theme.iconInfo) : Theme.svg(Theme.osdActionIcon))) +
                                     "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='5 3 19 12 5 21 5 3'></polygon></svg>"
                             }
 
@@ -2759,7 +2759,7 @@ FocusScope {
                                 sourceSize: Qt.size(32, 32)
                                 fillMode: Image.PreserveAspectFit
                                 source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
-                                    ((root.isQuickPlayback || quickPlaybackToggleMouseArea.containsMouse || quickPlaybackToggleMouseArea.pressed) ? Theme.svg(Theme.iconOptionsUpdate) : Theme.svg(Theme.osdTextMuted)) +
+                                    ((root.isQuickPlayback || quickPlaybackToggleMouseArea.containsMouse || quickPlaybackToggleMouseArea.pressed) ? Theme.svg(Theme.iconOptionsUpdate) : Theme.svg(Theme.osdActionIcon)) +
                                     "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 2v6h6'></path><path d='M3 13a9 9 0 1 0 3-7.7L3 8'></path></svg>"
                             }
 
@@ -2826,7 +2826,7 @@ FocusScope {
                                 fillMode: Image.PreserveAspectFit
                                 source: (root.isOneToOne || oneToOneMouseAreaBtn.containsMouse || oneToOneMouseAreaBtn.pressed) ?
                                     "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconNewWindowHover) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='" + Theme.svg(Theme.iconNewWindowHover) + "' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='" + Theme.svg(Theme.iconNewWindowHover) + "' stroke='none'></circle></svg>" :
-                                    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdTextMuted) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='" + Theme.svg(Theme.osdTextMuted) + "' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='" + Theme.svg(Theme.osdTextMuted) + "' stroke='none'></circle></svg>"
+                                    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdActionIcon) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 8.5L8 7v10M16 8.5L18 7v10'></path><circle cx='12' cy='10' r='1' fill='" + Theme.svg(Theme.osdActionIcon) + "' stroke='none'></circle><circle cx='12' cy='14' r='1' fill='" + Theme.svg(Theme.osdActionIcon) + "' stroke='none'></circle></svg>"
                             }
 
                             MouseArea {
@@ -2892,7 +2892,7 @@ FocusScope {
                                 sourceSize: Qt.size(32, 32)
                                 fillMode: Image.PreserveAspectFit
                                 source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" +
-                                        ((root.ptzMode || ptzMouseAreaBtn.containsMouse || ptzMouseAreaBtn.pressed) ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.osdTextMuted)) +
+                                        ((root.ptzMode || ptzMouseAreaBtn.containsMouse || ptzMouseAreaBtn.pressed) ? Theme.svg(Theme.iconAccent) : Theme.svg(Theme.osdActionIcon)) +
                                         "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='5 9 2 12 5 15'></polyline><polyline points='9 5 12 2 15 5'></polyline><polyline points='15 19 12 22 9 19'></polyline><polyline points='19 9 22 12 19 15'></polyline><line x1='2' y1='12' x2='22' y2='12'></line><line x1='12' y1='2' x2='12' y2='22'></line></svg>"
                             }
 
@@ -2966,7 +2966,7 @@ FocusScope {
                                     "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconDanger) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
                                     ((root.isZoomSelectionMode || zoomMouseAreaBtn.containsMouse || zoomMouseAreaBtn.pressed) ?
                                         "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconAccent) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>" :
-                                        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdTextMuted) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>"
+                                        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.osdActionIcon) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'></circle><line x1='21' y1='21' x2='16.65' y2='16.65'></line><line x1='11' y1='8' x2='11' y2='14'></line><line x1='8' y1='11' x2='14' y2='11'></line></svg>"
                                     )
                             }
 

@@ -313,6 +313,7 @@ QtObject {
     readonly property color osdOk: spec.osd.ok
     readonly property color osdWarn: spec.osd.warn
     readonly property color osdDanger: spec.osd.danger
+    readonly property color osdActionIcon: spec.osd.actionIcon
     readonly property color osdActionBarBgBase: spec.osd.actionBarBgBase
     readonly property color osdActionBarBorderBase: spec.osd.actionBarBorderBase
     readonly property color osdPtzBg: spec.osd.ptzBg
