@@ -47,7 +47,7 @@ HikvisionManager::HikvisionManager(QObject *parent)
                 PlayM4_FreePort(warmPort);
             }
         } else {
-            qWarning() << "[Hikvision] Failed to initialize HCNetSDK.";
+            qWarning() << "[Hikvision] Failed to initialize HCNetSDK. Error:" << NET_DVR_GetLastError();
         }
         {
             std::lock_guard<std::mutex> lock(m_initMutex);
