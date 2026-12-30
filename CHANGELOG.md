@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.4.4-beta.1] - 2026-12-30
+
+KVision VMS **3.4.4-beta.1** (pre-release) hardens Hikvision SDK session lifetime and NVR/DVR status diagnostics following #20.
+
+### NVR/DVR Status & SDK Session Reliability
+
+* **Exact SDK error codes on status read failures (#20)**: `NvrStatusWorker` now logs and displays `NET_DVR_GetLastError()` whenever `NET_DVR_GetDVRWorkState_V30` fails (instead of a generic message with no code), making permission, unsupported-command, timeout, and session errors directly diagnosable.
+* **Ref-counted shared-session safety**: Added `HikvisionManager::acquireSession()` / `releaseSession()` and switched NVR status checks, PTZ/keyframe workers, and discovery warm-up to use them so reusing a shared session holds a reference and cannot be logged out underneath an active SDK call. Legacy `getSession()` no longer returns un-refcounted shared handles.
+* **Automatic stale-session eviction & single retry**: Added `HikvisionManager::invalidateSession()` and `SdkLoginGuard::isStaleSessionError()` (`7, 8, 9, 10, 12, 73, 102, 154`) so dead or dropped SDK sessions are evicted (or safely retired for shared sessions) and retried once on NVR status checks instead of staying cached indefinitely.
+* **SDK login lockout/auth-failure backoff (`SdkLoginGuard`)**: Automatic background login retries now back off after Hikvision authentication or lockout errors (`1, 47, 153`) to avoid exhausting the recorder's failed-login threshold or extending an existing lockout.
+
 ## [3.4.3] - 2026-12-30
 
 KVision VMS **3.4.3** fixes the bottom-clipped recorder actions dropdown menu reported in #20, adds real Hikvision SDK login verification to **Test Ports**, fixes Windows portable launches from SMB/UNC network shares, and improves reliability when editing recorders or checking NVR health status.

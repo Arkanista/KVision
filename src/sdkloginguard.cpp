@@ -13,6 +13,18 @@ bool SdkLoginGuard::isAuthOrLockoutError(int errorCode)
         || errorCode == kErrorUserLocked;
 }
 
+bool SdkLoginGuard::isStaleSessionError(int errorCode)
+{
+    return errorCode == kErrorNetworkFailConnect
+        || errorCode == kErrorNetworkSendError
+        || errorCode == kErrorNetworkRecvError
+        || errorCode == kErrorNetworkRecvTimeout
+        || errorCode == kErrorOrderError
+        || errorCode == kErrorSocketCloseError
+        || errorCode == kErrorUserNotSuccLogin
+        || errorCode == kErrorInvalidUserId;
+}
+
 QString SdkLoginGuard::normalizeHost(const QString &ip)
 {
     return ip.trimmed().toLower();

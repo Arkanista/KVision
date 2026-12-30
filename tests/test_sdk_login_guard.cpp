@@ -104,6 +104,16 @@ static void passwordWhitespaceIsPreserved()
     CHECK(guard.check(QStringLiteral("192.168.1.20"), 8000, QStringLiteral("admin"), QStringLiteral("pass"), 2000).allowed);
 }
 
+static void staleSessionErrorsClassified()
+{
+    for (int err : {7, 8, 9, 10, 12, 73, 102, 154}) {
+        CHECK(SdkLoginGuard::isStaleSessionError(err));
+    }
+    for (int err : {0, 1, 2, 17, 23, 47, 52, 153}) {
+        CHECK(!SdkLoginGuard::isStaleSessionError(err));
+    }
+}
+
 int main()
 {
     initiallyAllowsLogin();
@@ -112,6 +122,7 @@ int main()
     lockedAccountBlocksSameUserRegardlessOfPassword();
     clearForHostRemovesAllPortsCaseInsensitively();
     passwordWhitespaceIsPreserved();
+    staleSessionErrorsClassified();
 
     if (s_failed > 0) {
         std::printf("%d check(s) FAILED\n", s_failed);

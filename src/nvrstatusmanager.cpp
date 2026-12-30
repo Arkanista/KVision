@@ -643,9 +643,22 @@ void NvrStatusWorker::run()
         rec["hasError"] = false;
         QVariantList recErrors;
 
-        // Try to fetch existing connection session, or open a new cached session
-        LONG lUserID = HikvisionManager::instance()->getSession(ip, port, username, password);
-        if (lUserID < 0) {
+        // Acquire a safe session (ref-counted when reusing a shared session) so concurrent logoutShared() cannot invalidate it mid-call.
+        HikvisionManager *mgr = HikvisionManager::instance();
+        HikvisionManager::SessionHandle session = mgr->acquireSession(ip, port, username, password);
+        struct SessionReleaser {
+            HikvisionManager *manager;
+            QString host;
+            HikvisionManager::SessionHandle *handle;
+            ~SessionReleaser() {
+                if (handle->userId >= 0) {
+                    manager->releaseSession(host, *handle);
+                    *handle = {};
+                }
+            }
+        } releaser{mgr, ip, &session};
+
+        if (session.userId < 0) {
             if (checkOffline) {
                 QVariantMap err;
                 err["recorderName"] = name;
@@ -666,10 +679,53 @@ void NvrStatusWorker::run()
             continue;
         }
 
-        // Query status
+        // Query status (with one automatic reconnect retry if the cached session went stale)
         NET_DVR_WORKSTATE_V30 workState;
         std::memset(&workState, 0, sizeof(NET_DVR_WORKSTATE_V30));
-        BOOL ret = NET_DVR_GetDVRWorkState_V30(lUserID, &workState);
+        BOOL ret = NET_DVR_GetDVRWorkState_V30(session.userId, &workState);
+        DWORD workStateErr = 0;
+        if (!ret) {
+            workStateErr = NET_DVR_GetLastError();
+            qWarning() << "[NvrStatus] NET_DVR_GetDVRWorkState_V30 failed for" << name
+                       << "(" << ip << ":" << port << ") userId:" << session.userId
+                       << "Error:" << workStateErr;
+
+            if (SdkLoginGuard::isStaleSessionError(static_cast<int>(workStateErr))) {
+                const LONG staleId = session.userId;
+                mgr->invalidateSession(ip, staleId);
+                mgr->releaseSession(ip, session);
+                session = mgr->acquireSession(ip, port, username, password);
+                if (session.userId < 0) {
+                    if (checkOffline) {
+                        QVariantMap err;
+                        err["recorderName"] = name;
+                        err["recorderIp"] = ip;
+                        err["type"] = "offline";
+                        err["target"] = "";
+                        err["details"] = tr("LNG_00512");
+                        errors.append(err);
+
+                        QVariantMap localErr;
+                        localErr["target"] = "";
+                        localErr["details"] = err["details"];
+                        recErrors.append(localErr);
+                    }
+                    rec["hasError"] = !recErrors.isEmpty();
+                    rec["errors"] = recErrors;
+                    checkedRecorders.append(rec);
+                    continue;
+                }
+
+                std::memset(&workState, 0, sizeof(NET_DVR_WORKSTATE_V30));
+                ret = NET_DVR_GetDVRWorkState_V30(session.userId, &workState);
+                if (!ret) {
+                    workStateErr = NET_DVR_GetLastError();
+                    qWarning() << "[NvrStatus] Retry NET_DVR_GetDVRWorkState_V30 failed for" << name
+                               << "(" << ip << ":" << port << ") userId:" << session.userId
+                               << "Error:" << workStateErr;
+                }
+            }
+        }
         if (!ret) {
             if (checkOffline) {
                 QVariantMap err;
@@ -677,7 +733,7 @@ void NvrStatusWorker::run()
                 err["recorderIp"] = ip;
                 err["type"] = "offline";
                 err["target"] = "";
-                err["details"] = tr("LNG_00511");
+                err["details"] = tr("LNG_01191").arg(workStateErr);
                 errors.append(err);
 
                 QVariantMap localErr;

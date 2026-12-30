@@ -493,7 +493,8 @@ QVariantList HikvisionManager::discoverCameras(const QString &ip,
             // Refresh SDK session in background if SDK port is reachable so deviceInfo & green status badge reflect current credentials
             if (probeTcpPort(cleanIp, port, remoteRecorder ? 1800 : 800) >= 0) {
                 logout(cleanIp);
-                getSession(cleanIp, port, username, password);
+                const SessionHandle warmed = acquireSession(cleanIp, port, username, password);
+                releaseSession(cleanIp, warmed);
             }
             return cameraList;
         }
@@ -995,11 +996,11 @@ private:
 };
 } // namespace
 
-LONG HikvisionManager::getSession(const QString &ip, int port, const QString &username, const QString &password)
+HikvisionManager::SessionHandle HikvisionManager::acquireSession(const QString &ip, int port, const QString &username, const QString &password)
 {
     const QString cleanIp = sanitizeHost(ip);
     if (cleanIp.isEmpty()) {
-        return -1;
+        return {};
     }
     if (port <= 0) {
         port = 8000;
@@ -1018,12 +1019,172 @@ LONG HikvisionManager::getSession(const QString &ip, int port, const QString &us
         if (m_sessions.contains(cleanIp)) {
             const auto &existing = m_sessions.value(cleanIp);
             if (existing.port == port && existing.username == username && existing.password == password) {
-                return existing.lUserID;
+                return {existing.lUserID, false};
+            }
+        } else if (m_sharedSessions.contains(cleanIp)) {
+            auto &existingShared = m_sharedSessions[cleanIp];
+            if (existingShared.port == port && existingShared.username == username && existingShared.password == password) {
+                existingShared.refCount++;
+                return {existingShared.lUserID, true};
+            }
+        }
+
+        const auto guard = m_loginGuard.check(cleanIp, port, username, password, QDateTime::currentMSecsSinceEpoch());
+        if (!guard.allowed) {
+            qDebug() << "[Hikvision] Suppressed automatic acquireSession SDK login for" << cleanIp << "port:" << port
+                     << "(cooldown after SDK error" << guard.errorCode << ","
+                     << qMax<qint64>(1, guard.remainingMs / 1000) << "s remaining)";
+            return {};
+        }
+
+        if (m_sessions.contains(cleanIp)) {
+            staleUserId = m_sessions.take(cleanIp).lUserID;
+        }
+        wasLogged = isLoggedInternal(cleanIp);
+        flightGuard = std::make_unique<LoginFlightGuard>(m_sharedSessionsMutex, m_loginCond, m_loginInFlight, cleanIp);
+    }
+
+    // 2. Not logged in (or port/credentials changed), log in outside the lock
+    ensureInitialized();
+
+    if (staleUserId >= 0) {
+        NET_DVR_Logout(staleUserId);
+    }
+
+    if (!m_initialized) {
+        qWarning() << "[Hikvision] Cannot get session: SDK not initialized.";
+        return {};
+    }
+
+    NET_DVR_USER_LOGIN_INFO loginInfo;
+    std::memset(&loginInfo, 0, sizeof(NET_DVR_USER_LOGIN_INFO));
+    std::strncpy(loginInfo.sDeviceAddress, cleanIp.toUtf8().constData(), sizeof(loginInfo.sDeviceAddress) - 1);
+    loginInfo.wPort = static_cast<WORD>(port);
+    std::strncpy(loginInfo.sUserName, username.toUtf8().constData(), sizeof(loginInfo.sUserName) - 1);
+    std::strncpy(loginInfo.sPassword, password.toUtf8().constData(), sizeof(loginInfo.sPassword) - 1);
+    loginInfo.bUseAsynLogin = FALSE;
+    loginInfo.byLoginMode = 0; // Private mode
+
+    NET_DVR_DEVICEINFO_V40 deviceInfo;
+    std::memset(&deviceInfo, 0, sizeof(NET_DVR_DEVICEINFO_V40));
+
+    LONG lUserID = NET_DVR_Login_V40(&loginInfo, &deviceInfo);
+    if (lUserID < 0) {
+        DWORD err = NET_DVR_GetLastError();
+        {
+            std::lock_guard<std::mutex> lock(m_sharedSessionsMutex);
+            m_loginGuard.recordFailure(cleanIp, port, username, password, static_cast<int>(err), QDateTime::currentMSecsSinceEpoch());
+            flightGuard->releaseNow();
+        }
+        qWarning() << "[Hikvision] acquireSession login FAILED for IP:" << cleanIp << "port:" << port << "Error:" << err;
+        return {};
+    }
+
+    {
+        std::lock_guard<std::mutex> lock(m_sharedSessionsMutex);
+        m_loginGuard.clearForHost(cleanIp);
+        m_sessions.insert(cleanIp, {lUserID, port, username, password, deviceInfo});
+        isLoggedNow = isLoggedInternal(cleanIp);
+        flightGuard->releaseNow();
+    }
+
+    qDebug() << "[Hikvision] acquireSession login SUCCESS for IP:" << cleanIp << "UserID:" << lUserID;
+    if (wasLogged != isLoggedNow) {
+        emit sessionStatusChanged(cleanIp, isLoggedNow);
+    }
+
+    return {lUserID, false};
+}
+
+void HikvisionManager::releaseSession(const QString &ip, const SessionHandle &handle)
+{
+    if (handle.isShared && handle.userId >= 0) {
+        logoutShared(ip, handle.userId);
+    }
+}
+
+bool HikvisionManager::invalidateSession(const QString &ip, LONG userId)
+{
+    const QString cleanIp = sanitizeHost(ip);
+    if (cleanIp.isEmpty()) {
+        return false;
+    }
+
+    bool removed = false;
+    bool wasLogged = false;
+    bool isLoggedNow = false;
+    LONG lUserIDToLogout = -1;
+
+    {
+        std::lock_guard<std::mutex> lock(m_sharedSessionsMutex);
+        wasLogged = isLoggedInternal(cleanIp);
+
+        if (m_sessions.contains(cleanIp)) {
+            const auto &existing = m_sessions.value(cleanIp);
+            if (userId < 0 || existing.lUserID == userId) {
+                lUserIDToLogout = m_sessions.take(cleanIp).lUserID;
+                removed = true;
             }
         } else if (m_sharedSessions.contains(cleanIp)) {
             const auto &existingShared = m_sharedSessions.value(cleanIp);
-            if (existingShared.port == port && existingShared.username == username && existingShared.password == password) {
-                return existingShared.lUserID;
+            if (userId < 0 || existingShared.lUserID == userId) {
+                const LONG sid = existingShared.lUserID;
+                const int refs = existingShared.refCount;
+                m_sharedSessions.remove(cleanIp);
+                removed = true;
+                if (refs > 0) {
+                    // Preserve refCount so current holders calling releaseSession/logoutShared
+                    // decrement cleanly without double-freeing or invalidating mid-call.
+                    m_retiredSharedSessions[sid] += refs;
+                    qDebug() << "[Hikvision] Retired stale shared session for IP:" << cleanIp
+                             << "UserID:" << sid << "Remaining refs:" << refs;
+                } else {
+                    lUserIDToLogout = sid;
+                }
+            }
+        }
+
+        isLoggedNow = isLoggedInternal(cleanIp);
+    }
+
+    if (lUserIDToLogout >= 0) {
+        ensureInitialized();
+        NET_DVR_Logout(lUserIDToLogout);
+        qDebug() << "[Hikvision] Invalidated and logged out stale session for IP:" << cleanIp
+                 << "UserID:" << lUserIDToLogout;
+    }
+
+    if (wasLogged != isLoggedNow) {
+        emit sessionStatusChanged(cleanIp, isLoggedNow);
+    }
+
+    return removed;
+}
+
+LONG HikvisionManager::getSession(const QString &ip, int port, const QString &username, const QString &password)
+{
+    const QString cleanIp = sanitizeHost(ip);
+    if (cleanIp.isEmpty()) {
+        return -1;
+    }
+    if (port <= 0) {
+        port = 8000;
+    }
+
+    bool wasLogged = false;
+    bool isLoggedNow = false;
+    LONG staleUserId = -1;
+
+    // Legacy non-refcounted lookup: never return an un-refcounted handle from m_sharedSessions.
+    std::unique_ptr<LoginFlightGuard> flightGuard;
+    {
+        std::unique_lock<std::mutex> lock(m_sharedSessionsMutex);
+        m_loginCond.wait(lock, [this, &cleanIp]() { return !m_loginInFlight.contains(cleanIp); });
+
+        if (m_sessions.contains(cleanIp)) {
+            const auto &existing = m_sessions.value(cleanIp);
+            if (existing.port == port && existing.username == username && existing.password == password) {
+                return existing.lUserID;
             }
         }
 
@@ -1042,7 +1203,6 @@ LONG HikvisionManager::getSession(const QString &ip, int port, const QString &us
         flightGuard = std::make_unique<LoginFlightGuard>(m_sharedSessionsMutex, m_loginCond, m_loginInFlight, cleanIp);
     }
 
-    // 2. Not logged in (or port/credentials changed), log in outside the lock
     ensureInitialized();
 
     if (staleUserId >= 0) {
@@ -1191,11 +1351,17 @@ void HikvisionManager::ptzWorkerLoop()
             m_ptzQueue.pop();
         }
 
-        LONG lUserID = getSession(cmd.ip, cmd.port, cmd.username, cmd.password);
-        if (lUserID < 0) {
+        SessionHandle session = acquireSession(cmd.ip, cmd.port, cmd.username, cmd.password);
+        if (session.userId < 0) {
             qWarning() << "[Hikvision Worker] Failed to get session for IP:" << cmd.ip;
             continue;
         }
+        struct SessionReleaser {
+            HikvisionManager *mgr;
+            QString ip;
+            SessionHandle handle;
+            ~SessionReleaser() { mgr->releaseSession(ip, handle); }
+        } releaser{this, cmd.ip, session};
 
         NET_DVR_DEVICEINFO_V40 deviceInfo;
         int targetChannel = cmd.channelId;
@@ -1205,10 +1371,13 @@ void HikvisionManager::ptzWorkerLoop()
 
         if (cmd.isKeyFrame) {
             BOOL ret = cmd.isSubStream
-                     ? NET_DVR_MakeKeyFrameSub(lUserID, static_cast<LONG>(targetChannel))
-                     : NET_DVR_MakeKeyFrame(lUserID, static_cast<LONG>(targetChannel));
+                     ? NET_DVR_MakeKeyFrameSub(session.userId, static_cast<LONG>(targetChannel))
+                     : NET_DVR_MakeKeyFrame(session.userId, static_cast<LONG>(targetChannel));
             if (!ret) {
                 const DWORD err = NET_DVR_GetLastError();
+                if (SdkLoginGuard::isStaleSessionError(static_cast<int>(err))) {
+                    invalidateSession(cmd.ip, session.userId);
+                }
                 qDebug() << "[Hikvision Worker] MakeKeyFrame" << (cmd.isSubStream ? "(Sub)" : "(Main)")
                          << "returned false for IP:" << cmd.ip << "Channel:" << targetChannel << "Error:" << err;
             } else {
@@ -1220,10 +1389,13 @@ void HikvisionManager::ptzWorkerLoop()
 
         DWORD dwStop = cmd.stop ? 1 : 0;
         BOOL ret = cmd.speed > 0
-                 ? NET_DVR_PTZControlWithSpeed_Other(lUserID, static_cast<LONG>(targetChannel), static_cast<DWORD>(cmd.command), dwStop, static_cast<DWORD>(cmd.speed))
-                 : NET_DVR_PTZControl_Other(lUserID, static_cast<LONG>(targetChannel), static_cast<DWORD>(cmd.command), dwStop);
+                 ? NET_DVR_PTZControlWithSpeed_Other(session.userId, static_cast<LONG>(targetChannel), static_cast<DWORD>(cmd.command), dwStop, static_cast<DWORD>(cmd.speed))
+                 : NET_DVR_PTZControl_Other(session.userId, static_cast<LONG>(targetChannel), static_cast<DWORD>(cmd.command), dwStop);
         if (!ret) {
             DWORD err = NET_DVR_GetLastError();
+            if (SdkLoginGuard::isStaleSessionError(static_cast<int>(err))) {
+                invalidateSession(cmd.ip, session.userId);
+            }
             qWarning() << "[Hikvision PTZ Worker] PTZ Control failed for IP:" << cmd.ip << "Channel:" << targetChannel
                        << "Command:" << cmd.command << "Stop:" << cmd.stop << "Speed:" << cmd.speed << "Error:" << err;
         } else {
