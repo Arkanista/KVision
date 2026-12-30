@@ -47,7 +47,7 @@ FocusScope {
         var defaultFillMode = (typeof generalSettings !== "undefined" && generalSettings && generalSettings.videoFillMode)
             ? String(generalSettings.videoFillMode) : "stretch";
         var cells = [];
-        var total = 0, active = 0, flowing = 0, connecting = 0, error = 0, gpu = 0, cpu = 0, vramMB = 0;
+        var total = 0, active = 0, flowing = 0, connecting = 0, error = 0, quickPlayback = 0, gpu = 0, cpu = 0, vramMB = 0;
         if (root.model) {
             var cnt = root.model.count;
             for (var i = 0; i < cnt; ++i) {
@@ -88,6 +88,7 @@ FocusScope {
                         cellVram = Math.round((p.activeEstimatedVramMB || 0) * 10) / 10;
                     }
                     if (state === "flowing") flowing++;
+                    else if (state === "quick_playback") quickPlayback++;
                     else if (state === "error") error++;
                     else if (state === "connecting") connecting++;
                     if (hw) gpu++; else cpu++;
@@ -141,6 +142,7 @@ FocusScope {
                 flowing: flowing,
                 connecting: connecting,
                 error: error,
+                quickPlayback: quickPlayback,
                 gpu: gpu,
                 cpu: cpu,
                 vramMB: Math.round(vramMB * 10) / 10

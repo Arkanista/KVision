@@ -1,9 +1,9 @@
 3.4.4-beta.2
   * Highlighted all WebUI Close buttons with semantic danger tokens across every theme (including Cloud Dark/Light) and added matching accent frame around the main window panel
-  * Labeled the WebUI active main view and displayed Enabled, Active, and conditional Errors camera counts
-  * Added editable HH:mm:ss time input to viewport Quick Playback with validation against the visible 30-minute timeline range (including midnight wrap)
-  * Added Quick Playback buttons to open Archive Playback (1x1) at the current playhead time and open the Download dialog pre-selected for that camera only
+  * Labeled the WebUI active main and auxiliary views, displayed Enabled/Active/Quick playback/Errors camera counts, and added built-in SVG icons to WebUI buttons
+  * Added editable HH:mm:ss time input, Archive (1x1) at playhead time, and single-camera Download shortcuts to viewport Quick Playback
   * Made the viewport Quick Playback bar floating (2 px margin, rounded corners) and vertically draggable via a centered grip handle (double-click to reset)
+  * Localized HikvisionArchivePlayer Connecting.../Loading archive... messages, fixed Quick Playback slider binding loss and early-seek races, narrowed Quick Playback search window, and normalized host/channel matching
   * Restricted Snap Store builds and publishing in release-tag.yml to stable releases (skipping pre-release/beta tags)
 
 3.4.4-beta.1

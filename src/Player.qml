@@ -183,6 +183,7 @@ FocusScope {
     readonly property string liveStreamState: {
         if (String(root.source || "").trim() === "") return "empty";
         if (root.pausedForArchive) return "paused";
+        if (root.isQuickPlayback) return "quick_playback";
         if (root.isDemoViewport) return "flowing";
         if (root.useSdkLive) {
             if (sdkLivePlayerLoader.item && sdkLivePlayerLoader.item.videoWidth > 0 && root.liveFps > 0) return "flowing";
@@ -656,6 +657,7 @@ FocusScope {
             root.qpTimeInputErrorText = parsed.error;
             return false;
         }
+        root.pendingQuickPlaybackSeek = false;
         root.qpTimeInputHasError = false;
         root.qpTimeInputErrorText = "";
         root.quickPlaybackOffset = parsed.offsetSec;
@@ -838,8 +840,10 @@ FocusScope {
                 "password": password
             };
             var knownClockOffsetMs = getQuickPlaybackClockOffsetMs();
-            var start = new Date(quickPlaybackActivationTime.getTime() - knownClockOffsetMs - 6 * 3600000);
-            var end = new Date(quickPlaybackActivationTime.getTime() - knownClockOffsetMs + 2 * 3600000);
+            var lookbackMs = quickPlaybackClockReady ? (90 * 60000) : (3 * 3600000);
+            var lookaheadMs = quickPlaybackClockReady ? (10 * 60000) : (3600000);
+            var start = new Date(quickPlaybackActivationTime.getTime() - knownClockOffsetMs - lookbackMs);
+            var end = new Date(quickPlaybackActivationTime.getTime() - knownClockOffsetMs + lookaheadMs);
             var motionStart = new Date(quickPlaybackActivationTime.getTime() - knownClockOffsetMs - 40 * 60000);
             var motionEnd = new Date(quickPlaybackActivationTime.getTime() - knownClockOffsetMs + 15 * 60000);
             quickPlaybackSearchStartMs = start.getTime();
@@ -892,7 +896,8 @@ FocusScope {
             }
         }
         function onSearchFinished(searchRecorderIp, searchChannelId, startTime, segments) {
-            if (root.isQuickPlayback && searchRecorderIp === root.recorderIp && searchChannelId === root.channelId &&
+            var sameIp = String(searchRecorderIp || "").trim().toLowerCase() === String(root.recorderIp || "").trim().toLowerCase();
+            if (root.isQuickPlayback && sameIp && Number(searchChannelId) === Number(root.channelId) &&
                 root.quickPlaybackSearchStartMs > 0 && Math.abs(new Date(startTime).getTime() - root.quickPlaybackSearchStartMs) < 2000) {
                 var adjustedSegments = [];
                 if (segments) {
@@ -924,9 +929,11 @@ FocusScope {
             }
         }
         function onSearchFailed(searchRecorderIp, searchChannelId, startTime, error) {
-            if (root.isQuickPlayback && searchRecorderIp === root.recorderIp && searchChannelId === root.channelId &&
+            var sameIp = String(searchRecorderIp || "").trim().toLowerCase() === String(root.recorderIp || "").trim().toLowerCase();
+            if (root.isQuickPlayback && sameIp && Number(searchChannelId) === Number(root.channelId) &&
                 root.quickPlaybackSearchStartMs > 0 && Math.abs(new Date(startTime).getTime() - root.quickPlaybackSearchStartMs) < 2000) {
                 root.quickPlaybackSearchDone = true;
+                qpTimelineCanvas.requestPaint();
                 root.tryAlignQuickPlaybackStart();
             }
         }
@@ -3435,7 +3442,7 @@ FocusScope {
                 height: 18
                 from: 0
                 to: 1800
-                value: root.quickPlaybackOffset
+                stepSize: 1
                 focusPolicy: Qt.NoFocus
                 padding: 0
                 leftPadding: 0
@@ -3446,36 +3453,46 @@ FocusScope {
                 rightInset: 0
                 topInset: 0
                 bottomInset: 0
+
+                Component.onCompleted: value = root.quickPlaybackOffset
+                Connections {
+                    target: root
+                    function onQuickPlaybackOffsetChanged() {
+                        if (!qpSlider.pressed) {
+                            qpSlider.value = root.quickPlaybackOffset;
+                        }
+                    }
+                    function onIsQuickPlaybackChanged() {
+                        qpSlider.value = root.quickPlaybackOffset;
+                    }
+                }
                 
                 onPressedChanged: {
                     if (pressed) {
+                        // User took manual control — do not let a late search response snap the playhead back
+                        root.pendingQuickPlaybackSeek = false;
                         if (root.quickPlaybackScrubPreview) {
-                            root.quickPlaybackOffset = value;
-                            root.scrubQuickPlaybackToOffset(value);
+                            var pressedSec = Math.round(value);
+                            root.quickPlaybackOffset = pressedSec;
+                            root.scrubQuickPlaybackToOffset(pressedSec);
                         } else if (quickPlaybackPlayerLoader.item) {
                             quickPlaybackPlayerLoader.item.pause();
                         }
                     } else {
-                        root.quickPlaybackOffset = value;
+                        root.pendingQuickPlaybackSeek = false;
+                        var releasedSec = Math.round(value);
+                        root.quickPlaybackOffset = releasedSec;
                         if (root.quickPlaybackActivationTime && quickPlaybackPlayerLoader.item) {
-                            quickPlaybackPlayerLoader.item.scrubbingGap = false;
-                            var uiSeekMs = root.quickPlaybackActivationTime.getTime() - (1800 - root.quickPlaybackOffset) * 1000;
-                            root.quickPlaybackLastPlayedUiMs = uiSeekMs;
-                            var seekTime = new Date(uiSeekMs - root.getQuickPlaybackClockOffsetMs());
-                            quickPlaybackPlayerLoader.item.playAtTime(seekTime);
-                            if (root.quickPlaybackSpeed !== 1) {
-                                quickPlaybackPlayerLoader.item.setPlaybackSpeed(root.quickPlaybackSpeed);
-                            }
-                            if (root.isQuickPlaybackPaused) {
-                                quickPlaybackPlayerLoader.item.pause();
-                            }
+                            var uiSeekMs = root.quickPlaybackActivationTime.getTime() - (1800 - releasedSec) * 1000;
+                            root.startQuickPlaybackAtUiTime(uiSeekMs);
                         }
                     }
                 }
                 onMoved: {
                     if (pressed) {
-                        root.quickPlaybackOffset = value;
-                        root.scrubQuickPlaybackToOffset(value);
+                        var movedSec = Math.round(value);
+                        root.quickPlaybackOffset = movedSec;
+                        root.scrubQuickPlaybackToOffset(movedSec);
                     }
                 }
 

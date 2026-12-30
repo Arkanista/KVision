@@ -1070,7 +1070,8 @@ ApplicationWindow {
                         active: mainSnap.summary.active || 0,
                         flowing: mainSnap.summary.flowing || 0,
                         connecting: mainSnap.summary.connecting || 0,
-                        error: mainSnap.summary.error || 0
+                        error: mainSnap.summary.error || 0,
+                        quickPlayback: mainSnap.summary.quickPlayback || 0
                     };
                 }
             }
@@ -1334,6 +1335,7 @@ ApplicationWindow {
                     activeViewLabel: qsTr("LNG_01196"),
                     camerasEnabledLabel: qsTr("LNG_01197"),
                     camerasActiveLabel: qsTr("LNG_01198"),
+                    camerasQuickPlaybackLabel: qsTr("LNG_01213"),
                     camerasErrorLabel: qsTr("LNG_01199")
                 }
             });
@@ -1349,7 +1351,7 @@ ApplicationWindow {
                     layoutName: "",
                     columns: 1,
                     rows: 1,
-                    summary: { total: 0, active: 0, flowing: 0, connecting: 0, error: 0, gpu: 0, cpu: 0, vramMB: 0 },
+                    summary: { total: 0, active: 0, flowing: 0, connecting: 0, error: 0, quickPlayback: 0, gpu: 0, cpu: 0, vramMB: 0 },
                     cells: []
                 });
             }

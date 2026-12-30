@@ -407,6 +407,7 @@
   .tile.flowing { border-color: var(--ok); }
   .tile.connecting { border-color: var(--warn); }
   .tile.error { border-color: var(--err); }
+  .tile.quick_playback { border-color: var(--warn); }
   .tile.empty { border-style: dashed; border-color: var(--grid-border); background: var(--bg); opacity: 0.92; }
   .badges-top { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; z-index: 1; }
   .badge {
@@ -446,6 +447,7 @@
   .tile.flowing .state-label { color: var(--ok); }
   .tile.connecting .state-label { color: var(--warn); }
   .tile.error .state-label { color: var(--err); }
+  .tile.quick_playback .state-label { color: var(--warn); }
   .tile.paused .state-label, .tile.empty .state-label { color: var(--muted); }
   .cam-badge {
     position: relative; z-index: 1;
@@ -740,6 +742,12 @@
     min-height: 30px;
     padding: 4px 10px;
     font-size: 11px;
+    gap: 6px;
+  }
+  .section-actions button svg {
+    width: 13px;
+    height: 13px;
+    flex: 0 0 auto;
   }
   .aux-layouts .aux-layout-btn {
     flex: 1 1 160px;
@@ -1015,12 +1023,13 @@
           <span class="active-name" id="mainActiveName">&hellip;</span>
           <span class="pill" id="mainCamsEnabledPill" style="display:none;"></span>
           <span class="pill ok" id="mainCamsActivePill" style="display:none;"></span>
+          <span class="pill warn" id="mainCamsQpPill" style="display:none;"></span>
           <span class="pill err" id="mainCamsErrorPill" style="display:none;"></span>
           <span class="aux-gpu-pill" id="mainGpuPill" style="display:none;"></span>
         </div>
         <div class="section-actions">
-          <button type="button" id="mainFsBtn" aria-pressed="false" data-l="fullScreen">Fullscreen</button>
-          <button type="button" class="primary" id="mainGridBtn" data-l="gridPreview">Live grid preview</button>
+          <button type="button" id="mainFsBtn" aria-pressed="false" data-icon="fullscreen"><span id="mainFsText" data-l="fullScreen">Fullscreen</span></button>
+          <button type="button" class="primary" id="mainGridBtn" data-icon="layoutTools"><span data-l="gridPreview">Live grid preview</span></button>
         </div>
       </div>
       <div class="row aux-layouts" id="layouts"></div>
@@ -1054,7 +1063,7 @@
         </label>
       </div>
       <div class="row" style="margin-top:10px;">
-        <button type="button" class="warn" id="resetPlacementsBtn" data-l="resetWindowPlacements">Reset window positions to default</button>
+        <button type="button" class="warn" id="resetPlacementsBtn" data-icon="refresh"><span data-l="resetWindowPlacements">Reset window positions to default</span></button>
         <span class="status-line" id="placementsMsg" style="margin-top:0;"></span>
       </div>
     </div>
@@ -1160,8 +1169,8 @@
           <span class="pill" id="nvrSummaryPill">--</span>
         </div>
         <div class="section-actions">
-          <button type="button" id="diagNvrCheckBtn" data-l="nvrCheckNow">Check now</button>
-          <button type="button" class="primary" id="diagOpenNvrBtn" data-l="nvrStatus">NVR Status</button>
+          <button type="button" id="diagNvrCheckBtn" data-icon="refresh"><span data-l="nvrCheckNow">Check now</span></button>
+          <button type="button" class="primary" id="diagOpenNvrBtn" data-icon="nvr"><span data-l="nvrStatus">NVR Status</span></button>
         </div>
       </div>
       <div class="divider"></div>
@@ -1172,12 +1181,12 @@
         </label>
         <div class="section-actions">
           <span class="pill" id="diagLogSizePill">--</span>
-          <button type="button" id="downloadDiagLogBtn" data-l="downloadDiagLog">Download diagnostic log</button>
+          <button type="button" id="downloadDiagLogBtn" data-icon="download"><span data-l="downloadDiagLog">Download diagnostic log</span></button>
         </div>
       </div>
       <div class="divider"></div>
       <div class="row">
-        <button type="button" id="diagOpenAuditBtn" data-l="auditLog">Audit log</button>
+        <button type="button" id="diagOpenAuditBtn" data-icon="audit"><span data-l="auditLog">Audit log</span></button>
       </div>
     </div>
   </fieldset>
@@ -1188,9 +1197,9 @@
       <div class="banner" data-l="backupPasswordNotice" style="margin-bottom:8px;">Security notice: Configuration backups contain stored NVR, camera, and WebUI passwords.</div>
       <div class="banner danger" id="configHttpBanner" style="display:none; margin-bottom:8px;" data-l="backupHttpsOnly">Downloads are disabled in plain HTTP mode. Enable HTTPS to download backup files.</div>
       <div class="row stack-mobile">
-        <button type="button" class="primary" id="exportConfigSanitizedBtn" data-l="downloadSanitized">Download (no passwords)</button>
-        <button type="button" class="warn" id="exportConfigFullBtn" data-l="downloadFull">Download full (with passwords)</button>
-        <button type="button" id="openBackupsBtn2" data-l="manageBackups">Manage backups</button>
+        <button type="button" class="primary" id="exportConfigSanitizedBtn" data-icon="download"><span data-l="downloadSanitized">Download (no passwords)</span></button>
+        <button type="button" class="warn" id="exportConfigFullBtn" data-icon="download"><span data-l="downloadFull">Download full (with passwords)</span></button>
+        <button type="button" id="openBackupsBtn2" data-icon="backups"><span data-l="manageBackups">Manage backups</span></button>
       </div>
       <div class="divider"></div>
       <div class="file-row">
@@ -1226,7 +1235,7 @@
       <div class="row">
         <input type="text" id="channelInput" disabled placeholder="Arkanista/KVision" spellcheck="false" autocomplete="off">
         <button type="button" class="primary" id="saveChannelBtn" disabled data-l="save">Save</button>
-        <button type="button" id="resetChannelBtn" disabled data-l="resetDefault">Default</button>
+        <button type="button" id="resetChannelBtn" disabled data-icon="refresh"><span data-l="resetDefault">Default</span></button>
       </div>
       <p class="hint" data-l="channelHint">Default: Arkanista/KVision. Accepts owner/repo or a full https:// URL to version.json.</p>
       <div class="status-line" id="channelMsg"></div>
@@ -1247,12 +1256,12 @@
         <span class="pill" id="gridVramPill"></span>
       </div>
       <div class="modal-actions">
-        <button type="button" id="toggleBadgesBtn" aria-pressed="false" data-l="hideBadges">Hide badges</button>
+        <button type="button" id="toggleBadgesBtn" aria-pressed="false" data-icon="eyeOff"><span id="toggleBadgesText" data-l="hideBadges">Hide badges</span></button>
         <span class="pill info-tip" id="gridNoticeTip" title="Live video is intentionally omitted to save CPU, GPU, and network resources.">i</span>
         <span class="pill" id="captureTimePill" style="display:none;"></span>
-        <button type="button" class="primary" id="captureFramesBtn" data-l="captureFrames">Capture frames to view</button>
-        <button type="button" id="clearFramesBtn" style="display:none;" data-l="clearFrames">Clear frames</button>
-        <button type="button" class="danger" id="closeGridBtn" data-l="close">Close</button>
+        <button type="button" class="primary" id="captureFramesBtn" data-icon="camera"><span id="captureFramesText" data-l="captureFrames">Capture frames to view</span></button>
+        <button type="button" id="clearFramesBtn" style="display:none;" data-icon="close"><span data-l="clearFrames">Clear frames</span></button>
+        <button type="button" class="danger" id="closeGridBtn" data-icon="close"><span data-l="close">Close</span></button>
       </div>
     </div>
     <div class="grid-stage" id="gridStage">
@@ -1269,8 +1278,8 @@
         <span class="pill" id="nvrModalStatePill" style="display:none;"></span>
       </div>
       <div class="modal-actions">
-        <button type="button" class="primary" id="nvrCheckNowBtn" data-l="nvrCheckNow">Check now</button>
-        <button type="button" class="danger" id="closeNvrBtn" data-l="close">Close</button>
+        <button type="button" class="primary" id="nvrCheckNowBtn" data-icon="refresh"><span data-l="nvrCheckNow">Check now</span></button>
+        <button type="button" class="danger" id="closeNvrBtn" data-icon="close"><span data-l="close">Close</span></button>
       </div>
     </div>
     <div class="dialog-body" id="nvrBody"></div>
@@ -1285,8 +1294,8 @@
         <span class="pill" id="auditRetentionPill"></span>
       </div>
       <div class="modal-actions">
-        <button type="button" id="refreshAuditBtn" data-l="refresh">Refresh</button>
-        <button type="button" class="danger" id="closeAuditBtn" data-l="close">Close</button>
+        <button type="button" id="refreshAuditBtn" data-icon="refresh"><span data-l="refresh">Refresh</span></button>
+        <button type="button" class="danger" id="closeAuditBtn" data-icon="close"><span data-l="close">Close</span></button>
       </div>
     </div>
     <div class="dialog-body">
@@ -1307,9 +1316,9 @@
         <span class="pill mono" id="backupsDirPill" style="max-width:340px; overflow:hidden; text-overflow:ellipsis;"></span>
       </div>
       <div class="modal-actions">
-        <button type="button" class="primary" id="createBackupBtn" data-l="createBackupNow">Create backup now</button>
-        <button type="button" id="refreshBackupsBtn" data-l="refresh">Refresh</button>
-        <button type="button" class="danger" id="closeBackupsBtn" data-l="close">Close</button>
+        <button type="button" class="primary" id="createBackupBtn" data-icon="plus"><span data-l="createBackupNow">Create backup now</span></button>
+        <button type="button" id="refreshBackupsBtn" data-icon="refresh"><span data-l="refresh">Refresh</span></button>
+        <button type="button" class="danger" id="closeBackupsBtn" data-icon="close"><span data-l="close">Close</span></button>
       </div>
     </div>
     <div class="dialog-body">
@@ -1325,7 +1334,7 @@
   <div class="modal dialog-modal narrow">
     <div class="modal-header">
       <div class="modal-title" data-l="restoreDialogTitle">Restore configuration backup</div>
-      <button type="button" class="danger" id="closeRestoreConfirmBtn" data-l="close">Close</button>
+      <button type="button" class="danger" id="closeRestoreConfirmBtn" data-icon="close"><span data-l="close">Close</span></button>
     </div>
     <div class="dialog-body">
       <div class="banner" id="restoreStep1Banner"></div>
@@ -1336,7 +1345,7 @@
         <span data-l="restartAfterRestore">Restart KVision automatically after restore</span>
       </label>
       <div class="row" style="justify-content:flex-end; margin-top:6px;">
-        <button type="button" id="restoreCancelBtn" data-l="cancel">Cancel</button>
+        <button type="button" id="restoreCancelBtn" data-icon="close"><span data-l="cancel">Cancel</span></button>
         <button type="button" class="warn" id="restoreStep1NextBtn" data-l="restoreContinue">Continue to final confirmation</button>
         <button type="button" class="danger" id="restoreStep2ConfirmBtn" style="display:none;" data-l="restoreFinalConfirm">Yes, restore backup now</button>
       </div>
@@ -1356,7 +1365,7 @@
         <span class="pill" id="statsSlotsPill">GPU: --</span>
         <span class="pill" id="statsGpuNamePill" style="display:none;"></span>
       </div>
-      <button type="button" class="danger" id="closeStatsBtn" data-l="close">Close</button>
+      <button type="button" class="danger" id="closeStatsBtn" data-icon="close"><span data-l="close">Close</span></button>
     </div>
     <div class="stats-body">
       <div class="stat-card">
@@ -1548,7 +1557,53 @@ function setOffline(isOff) {
   pill.textContent = labels.offline || "Offline";
 }
 
-function mkBtn(text, pressed, onclick, extraClass, dotColor) {
+const SVG_ICONS = {
+  fullscreen: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+  fullscreenExit: '<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>',
+  layoutTools: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+  refresh: '<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>',
+  close: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+  nvr: '<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>',
+  backups: '<polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/>',
+  audit: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  camera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+  eye: '<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/>',
+  eyeOff: '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>'
+};
+function mkIconSvg(name) {
+  const inner = SVG_ICONS[name];
+  if (!inner) return null;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "btn-icon");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = inner;
+  return svg;
+}
+function applyStaticButtonIcons() {
+  document.querySelectorAll("button[data-icon]").forEach(btn => {
+    if (btn.querySelector("svg.btn-icon")) return;
+    const svg = mkIconSvg(btn.dataset.icon);
+    if (svg) btn.insertBefore(svg, btn.firstChild);
+  });
+}
+function setBtnIcon(btn, iconName) {
+  if (!btn) return;
+  const existing = btn.querySelector("svg.btn-icon");
+  const next = mkIconSvg(iconName);
+  if (!next) return;
+  if (existing) btn.replaceChild(next, existing);
+  else btn.insertBefore(next, btn.firstChild);
+}
+
+function mkBtn(text, pressed, onclick, extraClass, dotColor, iconName) {
   const b = document.createElement("button");
   b.type = "button";
   if (extraClass) b.className = extraClass;
@@ -1557,6 +1612,9 @@ function mkBtn(text, pressed, onclick, extraClass, dotColor) {
     d.className = "dot";
     d.style.background = dotColor;
     b.appendChild(d);
+  } else if (iconName) {
+    const svg = mkIconSvg(iconName);
+    if (svg) b.appendChild(svg);
   }
   const s = document.createElement("span");
   s.textContent = text;
@@ -1565,6 +1623,7 @@ function mkBtn(text, pressed, onclick, extraClass, dotColor) {
   if (pressed !== null) b.setAttribute("aria-pressed", pressed);
   return b;
 }
+applyStaticButtonIcons();
 
 function updateChannelControls() {
   const unlocked = el("unlockChannel").checked;
@@ -1995,15 +2054,23 @@ function render(s) {
   const mainSum = s.mainViewSummary || null;
   const mainCamsEnabledPill = el("mainCamsEnabledPill");
   const mainCamsActivePill = el("mainCamsActivePill");
+  const mainCamsQpPill = el("mainCamsQpPill");
   const mainCamsErrorPill = el("mainCamsErrorPill");
   if (mainSum) {
     const enCount = Number(mainSum.active || 0);
     const actCount = Number(mainSum.flowing || 0);
+    const qpCount = Number(mainSum.quickPlayback || 0);
     const errCount = Number(mainSum.error || 0);
     mainCamsEnabledPill.textContent = (labels.camerasEnabledLabel || "Enabled") + ": " + enCount;
     mainCamsEnabledPill.style.display = "inline-flex";
     mainCamsActivePill.textContent = (labels.camerasActiveLabel || "Active") + ": " + actCount;
     mainCamsActivePill.style.display = "inline-flex";
+    if (qpCount > 0) {
+      mainCamsQpPill.textContent = (labels.camerasQuickPlaybackLabel || "Quick playback") + ": " + qpCount;
+      mainCamsQpPill.style.display = "inline-flex";
+    } else {
+      mainCamsQpPill.style.display = "none";
+    }
     if (errCount > 0) {
       mainCamsErrorPill.textContent = (labels.camerasErrorLabel || "Errors") + ": " + errCount;
       mainCamsErrorPill.style.display = "inline-flex";
@@ -2013,6 +2080,7 @@ function render(s) {
   } else {
     mainCamsEnabledPill.style.display = "none";
     mainCamsActivePill.style.display = "none";
+    mainCamsQpPill.style.display = "none";
     mainCamsErrorPill.style.display = "none";
   }
   const mainGpuPill = el("mainGpuPill");
@@ -2023,7 +2091,8 @@ function render(s) {
     mainGpuPill.style.display = "none";
   }
   const mainFsBtn = el("mainFsBtn");
-  mainFsBtn.textContent = labels.fullScreen || "Fullscreen";
+  el("mainFsText").textContent = labels.fullScreen || "Fullscreen";
+  setBtnIcon(mainFsBtn, s.fullScreen ? "fullscreenExit" : "fullscreen");
   mainFsBtn.setAttribute("aria-pressed", !!s.fullScreen);
   mainFsBtn.onclick = () => send("fullscreen", s.fullScreen ? "off" : "on");
 
@@ -2174,6 +2243,11 @@ function render(s) {
     dot.style.background = (w.layoutIndex >= 0 && matched && matched.badgeColor) ? matched.badgeColor : cssVar("--subtle", "#475569");
     status.appendChild(dot);
 
+    const activeLbl = document.createElement("span");
+    activeLbl.className = "active-label";
+    activeLbl.textContent = labels.activeViewLabel || "Active view:";
+    status.appendChild(activeLbl);
+
     const nameEl = document.createElement("span");
     if (w.layoutIndex >= 0 && w.layoutName) {
       nameEl.className = "active-name";
@@ -2195,17 +2269,17 @@ function render(s) {
     const actions = document.createElement("div");
     actions.className = "section-actions";
     if (w.layoutIndex >= 0) {
-      actions.appendChild(mkBtn(labels.clearLayout || "Clear", null, () => send("aux-layout", w.auxId + ":-1")));
+      actions.appendChild(mkBtn(labels.clearLayout || "Clear", null, () => send("aux-layout", w.auxId + ":-1"), null, null, "close"));
     }
     actions.appendChild(mkBtn(labels.fullScreen || "Fullscreen", !!w.fullScreen,
-      () => send("aux-fullscreen", w.auxId + ":" + (w.fullScreen ? "off" : "on"))));
-    const gridBtn = mkBtn(labels.gridPreview || "Live grid preview", null, () => openGridModal(w.auxId), "primary");
+      () => send("aux-fullscreen", w.auxId + ":" + (w.fullScreen ? "off" : "on")), null, null, w.fullScreen ? "fullscreenExit" : "fullscreen"));
+    const gridBtn = mkBtn(labels.gridPreview || "Live grid preview", null, () => openGridModal(w.auxId), "primary", null, "layoutTools");
     gridBtn.disabled = w.layoutIndex < 0;
     actions.appendChild(gridBtn);
     actions.appendChild(mkBtn(labels.closeWindow || "Close window", null, () => {
       const msg = (labels.closeAuxConfirm || "Close auxiliary window #%1?").replace("%1", String(w.auxId));
       if (confirm(msg)) send("aux-close", w.auxId);
-    }, "danger"));
+    }, "danger", null, "close"));
     head.appendChild(actions);
 
     body.appendChild(head);
@@ -2258,10 +2332,10 @@ function render(s) {
     mkBtn(labels.checkUpdates || "Check updates", null, () => {
       send("check-updates");
       startUpdatePolling();
-    }),
+    }, null, null, "refresh"),
     mkBtn(labels.restart || "Restart", null, () => {
       if (confirm(labels.restartConfirm || "Restart KVision?")) send("restart");
-    }, "warn")
+    }, "warn", null, "refresh")
   );
 }
 
@@ -2317,7 +2391,7 @@ async function captureGridFrames() {
   const reqWin = activeGridWindowId;
   const btn = el("captureFramesBtn");
   btn.disabled = true;
-  btn.textContent = labels.capturingFrames || "Capturing...";
+  el("captureFramesText").textContent = labels.capturingFrames || "Capturing...";
   try {
     const r = await fetch(location.origin + "/api/grid-snapshots?window=" + reqWin, {
       method: "POST",
@@ -2342,7 +2416,7 @@ async function captureGridFrames() {
     setOffline(true);
   } finally {
     btn.disabled = false;
-    btn.textContent = labels.captureFrames || "Capture frames to view";
+    el("captureFramesText").textContent = labels.captureFrames || "Capture frames to view";
   }
 }
 el("mainGridBtn").addEventListener("click", () => openGridModal(0));
@@ -2623,7 +2697,8 @@ function updateHideBadgesButton() {
   const btn = el("toggleBadgesBtn");
   if (!btn) return;
   btn.setAttribute("aria-pressed", hideGridBadges);
-  btn.textContent = hideGridBadges ? (labels.showBadges || "Show badges") : (labels.hideBadges || "Hide badges");
+  el("toggleBadgesText").textContent = hideGridBadges ? (labels.showBadges || "Show badges") : (labels.hideBadges || "Hide badges");
+  setBtnIcon(btn, hideGridBadges ? "eye" : "eyeOff");
   el("gridCanvas").classList.toggle("hide-badges", hideGridBadges);
 }
 el("toggleBadgesBtn").addEventListener("click", () => {
@@ -3175,6 +3250,8 @@ function renderGrid(g) {
       const t = document.createElement("span"); t.textContent = labels.stateFlowing || "Stream active & flowing"; lbl.appendChild(t);
     } else if (c.state === "connecting") {
       lbl.textContent = labels.stateConnecting || "Connecting\u2026";
+    } else if (c.state === "quick_playback") {
+      lbl.textContent = labels.camerasQuickPlaybackLabel || "Quick playback";
     } else if (c.state === "error") {
       lbl.textContent = labels.stateError || "Offline / error";
     } else if (c.state === "paused") {

@@ -10,7 +10,8 @@ KVision VMS **3.4.4-beta.2** (pre-release) improves WebUI clarity and theme cons
 
 * **Highlighted Close buttons across all themes**: All modal **Close** buttons and auxiliary **Close window** actions now use semantic danger styling (`--err`, `--err-solid`, `--err-bg`, `--on-danger`) so they stay clearly highlighted in every theme, including Cloud Dark and Cloud Light.
 * **Matching main window frame**: The main window panel now shares the same accent border frame as auxiliary window panels.
-* **Labeled active view & live camera counts**: The WebUI main window header now explicitly labels the **Active view**, displays **Enabled** and **Active** camera counts, and shows an **Errors** badge whenever any camera on the active view is in an error state.
+* **Labeled active view & live camera counts**: The WebUI main window header now explicitly labels the **Active view**, displays **Enabled** and **Active** camera counts, shows a dedicated **Quick playback** badge instead of flagging Quick Playback tiles as errors, and shows an **Errors** badge whenever any camera on the active view is in an error state. Auxiliary window panels now also include the **Active view** label.
+* **SVG icons on WebUI buttons**: Reused existing built-in vector icons across WebUI action buttons, modal controls, and dynamic Fullscreen / Hide badges toggles.
 
 ### Viewport Quick Playback
 
@@ -18,6 +19,7 @@ KVision VMS **3.4.4-beta.2** (pre-release) improves WebUI clarity and theme cons
 * **Open in Archive (`1×1`) at playhead time**: New Quick Playback button opens the Archive Playback window in `1×1` mode positioned at the exact current playhead timestamp.
 * **Single-camera Download shortcut**: New Quick Playback button opens the Download dialog pre-populated exclusively for that camera with a convenient range starting at the current playhead.
 * **Floating & vertically draggable playback bar**: The Quick Playback module now floats with a 2 px viewport margin and rounded corners, and includes a centered drag grip to move it vertically (revealing video underneath; double-click to reset to the bottom).
+* **Localized status messages & faster, safer seeking**: Localized `"Connecting..."` and `"Loading archive..."` in `HikvisionArchivePlayer`, fixed `qpSlider` binding loss and early-seek race conditions when moving the playhead before availability finishes loading, narrowed the Quick Playback search window (`-90 min..+10 min` when clock offset is known, `-3 h..+1 h` otherwise) for faster availability bars, and normalized host/channel signal matching.
 
 ## [3.4.4-beta.1] - 2026-12-30
 

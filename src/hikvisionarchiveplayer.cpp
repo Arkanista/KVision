@@ -1878,7 +1878,7 @@ void HikvisionArchivePlayer::paint(QPainter *painter)
     } else {
         QString msg = m_playerStatusMessage;
         if (msg.isEmpty()) {
-            msg = m_isLive.load() ? QStringLiteral("Connecting...") : QStringLiteral("Loading archive...");
+            msg = m_isLive.load() ? tr("LNG_01211") : tr("LNG_01212");
         }
 
         bool isError = m_playerStatusIsError || m_sdkLoginFailed || msg.contains("Brak", Qt::CaseInsensitive);

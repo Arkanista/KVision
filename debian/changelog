@@ -1,10 +1,10 @@
 kvision (3.4.4-1) unstable; urgency=medium
 
   * Highlight all WebUI Close buttons with semantic danger tokens across every theme (including Cloud Dark/Light) and add matching accent frame around the main window panel
-  * Label the WebUI active main view and display Enabled, Active, and conditional Errors camera counts from getGridSnapshot()
-  * Add editable HH:mm:ss time input to viewport Quick Playback with validation against the visible 30-minute timeline range (including midnight wrap)
-  * Add Quick Playback buttons to open Archive Playback (1x1) at the current playhead time and open the Download dialog pre-selected for that camera only
+  * Label the WebUI active main and auxiliary views, display Enabled/Active/Quick playback/Errors camera counts, and add built-in SVG icons to WebUI buttons
+  * Add editable HH:mm:ss time input, Archive (1x1) at playhead time, and single-camera Download shortcuts to viewport Quick Playback
   * Make the viewport Quick Playback bar floating (2 px margin, rounded corners) and vertically draggable via a centered grip handle (double-click to reset)
+  * Localize HikvisionArchivePlayer Connecting.../Loading archive... messages, fix Quick Playback slider binding loss and early-seek races, narrow Quick Playback search window, and normalize host/channel matching
   * Restrict Snap Store builds and publishing in release-tag.yml to stable releases (skipping pre-release/beta tags)
   * Include all v3.4.4-beta.1 Hikvision SDK error code, ref-counted session (acquireSession/releaseSession), stale-session retry, and SdkLoginGuard improvements
 
