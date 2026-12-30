@@ -206,6 +206,7 @@ set(PROJ_FILES
     src/viewportslayoutmodel.cpp src/viewportslayoutmodel.h
     src/viewportslayoutscollectionmodel.cpp src/viewportslayoutscollectionmodel.h
     src/hikvisionmanager.cpp src/hikvisionmanager.h
+    src/sdkloginguard.cpp src/sdkloginguard.h
     src/hikvisionplayer.cpp src/hikvisionplayer.h
     src/thumbnailprovider.cpp src/thumbnailprovider.h
     src/hikvisionisapi.cpp src/hikvisionisapi.h
@@ -354,4 +355,8 @@ if (KVISION_BUILD_TESTS)
     target_include_directories(test_scrubbing PRIVATE src)
     target_link_libraries(test_scrubbing PRIVATE Qt5::Gui)
     add_test(NAME scrubbing COMMAND test_scrubbing)
+    add_executable(test_sdk_login_guard tests/test_sdk_login_guard.cpp src/sdkloginguard.cpp)
+    target_include_directories(test_sdk_login_guard PRIVATE src)
+    target_link_libraries(test_sdk_login_guard PRIVATE Qt5::Core)
+    add_test(NAME sdk_login_guard COMMAND test_sdk_login_guard)
 endif()

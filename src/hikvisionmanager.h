@@ -14,6 +14,7 @@
 #include <condition_variable>
 #include <thread>
 #include "hcnetsdk_compat.h"
+#include "sdkloginguard.h"
 
 class HikvisionManager : public QObject
 {
@@ -95,6 +96,7 @@ private:
     QHash<QString, SharedSession> m_sharedSessions;
     QHash<LONG, int> m_retiredSharedSessions;
     QSet<QString> m_loginInFlight;
+    SdkLoginGuard m_loginGuard;
     std::mutex m_sharedSessionsMutex;
     std::condition_variable m_loginCond;
     bool m_initialized;

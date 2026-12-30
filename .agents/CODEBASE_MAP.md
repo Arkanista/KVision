@@ -85,14 +85,17 @@ This document indexes C++ classes, QML singletons/components, properties, method
 * **Signals**: `runningChanged`, `lastErrorChanged`, `certInfoChanged`, `recentBlockedIpsChanged`, `auditLogChanged`, `remoteConfigChangedByCli`, `statusRequested`, `gridRequested`, `statsRequested`, `configExportRequested`, `configImportRequested`, `gridSnapshotsRequested`, `commandReceived`.
 
 ### [`HikvisionManager`](../src/hikvisionmanager.h) (`CCTV_Viewer.Hikvision`)
-* **Responsibilities**: Shared HCNetSDK session pooling (`loginShared` / `logoutShared` / `forceLogoutShared`), async camera discovery, async TCP port probing, background PTZ/I-frame worker queue.
+* **Responsibilities**: Shared HCNetSDK session pooling (`loginShared` / `logoutShared` / `forceLogoutShared`), auth-failure / lockout backoff via [`SdkLoginGuard`](../src/sdkloginguard.h), async camera discovery, async TCP port probing + single-shot SDK login check, background PTZ/I-frame worker queue.
 * **Key `Q_INVOKABLE` methods**:
   * `discoverCameras(...)`, `discoverCamerasAsync(...)`
-  * `testPortsAsync(ip, sdkPort, httpPort, rtspPort)`, `checkRtspPortAsync(ip, rtspPort)`
+  * `testPortsAsync(ip, sdkPort, httpPort, rtspPort, username, password)`, `checkRtspPortAsync(ip, rtspPort)`
   * `logout(ip)`, `isLogged(ip)`
   * `ptzZoom(...)`, `ptzMove(ip, port, user, pass, channelId, command, stop, speed)` (speed 1–7)
   * `forceIFrame(ip, port, user, pass, channelId, isSubStream)`
-* **Signals**: `sessionStatusChanged`, `discoveryFinished`, `portsTestFinished`, `rtspPortChecked`.
+* **Signals**: `sessionStatusChanged`, `discoveryFinished`, `portsTestFinished`, `sdkLoginTestFinished`, `rtspPortChecked`.
+
+### [`SdkLoginGuard`](../src/sdkloginguard.h) (C++ helper)
+* **Responsibilities**: Pure Qt5::Core cooldown policy guarding automatic `getSession()` / `loginShared()` retries after Hikvision auth/lockout errors (`1`, `47`, `153`) to prevent exhausting the NVR's Illegal Login Lock threshold or extending lockouts. Unit-tested in [`tests/test_sdk_login_guard.cpp`](../tests/test_sdk_login_guard.cpp).
 
 ### [`HikvisionISAPI`](../src/hikvisionisapi.h) (`CCTV_Viewer.Hikvision`)
 * **Responsibilities**: Digest-authenticated HTTP REST queries with SDK fallbacks for archive search, motion events, retention, clock-drift compensation, monthly availability, and PTZ capability probing.
