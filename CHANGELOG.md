@@ -17,6 +17,7 @@ KVision VMS **3.4.4-beta.2** (pre-release) improves WebUI clarity and theme cons
 * **Editable `HH:mm:ss` time input**: Type a time directly in Quick Playback (`H:mm:ss` or `HH:mm:ss`) and press `Enter` to seek, validated against the visible 30-minute timeline range (including midnight wrap).
 * **Open in Archive (`1×1`) at playhead time**: New Quick Playback button opens the Archive Playback window in `1×1` mode positioned at the exact current playhead timestamp.
 * **Single-camera Download shortcut**: New Quick Playback button opens the Download dialog pre-populated exclusively for that camera with a convenient range starting at the current playhead.
+* **Floating & vertically draggable playback bar**: The Quick Playback module now floats with a 2 px viewport margin and rounded corners, and includes a centered drag grip to move it vertically (revealing video underneath; double-click to reset to the bottom).
 
 ## [3.4.4-beta.1] - 2026-12-30
 

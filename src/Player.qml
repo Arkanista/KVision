@@ -438,6 +438,7 @@ FocusScope {
     property double quickPlaybackLastPlayedUiMs: 0
     property int quickPlaybackSpeed: 1
     property bool isQuickPlaybackPaused: false
+    property real qpBarBottomRatio: 0
     property bool qpTimeInputHasError: false
     property string qpTimeInputErrorText: ""
     property var quickPlaybackSegments: []
@@ -864,6 +865,7 @@ FocusScope {
             quickPlaybackMotionSearchStartMs = -1;
             quickPlaybackRecorderInfo = null;
             quickPlaybackSearchEndDate = null;
+            qpBarBottomRatio = 0;
             qpTimeInputHasError = false;
             qpTimeInputErrorText = "";
             quickPlaybackTimer.stop();
@@ -3379,33 +3381,45 @@ FocusScope {
             }
         }
 
-        // --- QUICK PLAYBACK CONTROLS PANEL ---
+        // --- QUICK PLAYBACK CONTROLS PANEL (floating & vertically draggable) ---
         Rectangle {
             id: quickPlaybackControlsPanel
-            anchors {
-                left: parent.left
-                right: parent.right
-                bottom: parent.bottom
-            }
-            height: 46
-            color: Theme.rgba(Theme.osdActionBarBgBase, root.isFullScreen ? 0.84 : 0.78)
+            readonly property real edgeMargin: 2
+            readonly property real maxTravel: Math.max(0, (parent ? parent.height : 0) - height - edgeMargin * 2)
+            x: edgeMargin
+            width: Math.max(0, (parent ? parent.width : 0) - edgeMargin * 2)
+            height: 48
+            y: Math.max(edgeMargin, Math.min((parent ? parent.height : 0) - height - edgeMargin,
+                                             edgeMargin + maxTravel * (1 - root.qpBarBottomRatio)))
+            radius: 7
+            color: Theme.rgba(Theme.osdActionBarBgBase, root.isFullScreen ? 0.88 : 0.82)
+            border.color: (qpHandleDragArea.pressed || qpPanelDragArea.pressed) ? Theme.osdAccent : Theme.osdBorder
+            border.width: 1
             visible: root.isQuickPlayback
 
-            Rectangle {
-                anchors.top: parent.top
-                anchors.left: parent.left
-                anchors.right: parent.right
-                height: 1
-                color: Theme.osdBorder
-                z: 2
-            }
-
             MouseArea {
+                id: qpPanelDragArea
                 anchors.fill: parent
                 hoverEnabled: true
-                onPressed: mouse.accepted = true
+                preventStealing: true
+                property real grabOffsetY: 0
+                onPressed: {
+                    mouse.accepted = true;
+                    var p = mapToItem(quickPlaybackControlsPanel.parent, mouse.x, mouse.y);
+                    grabOffsetY = p.y - quickPlaybackControlsPanel.y;
+                }
+                onPositionChanged: {
+                    if (!pressed || quickPlaybackControlsPanel.maxTravel <= 0) return;
+                    var p = mapToItem(quickPlaybackControlsPanel.parent, mouse.x, mouse.y);
+                    var desiredY = p.y - grabOffsetY;
+                    var ratio = 1 - ((desiredY - quickPlaybackControlsPanel.edgeMargin) / quickPlaybackControlsPanel.maxTravel);
+                    root.qpBarBottomRatio = Math.max(0, Math.min(1, ratio));
+                }
                 onReleased: mouse.accepted = true
-                onDoubleClicked: mouse.accepted = true
+                onDoubleClicked: {
+                    mouse.accepted = true;
+                    root.qpBarBottomRatio = 0;
+                }
             }
 
             Slider {
@@ -3414,6 +3428,9 @@ FocusScope {
                     left: parent.left
                     right: parent.right
                     top: parent.top
+                    leftMargin: 1
+                    rightMargin: 1
+                    topMargin: 1
                 }
                 height: 18
                 from: 0
@@ -3464,7 +3481,17 @@ FocusScope {
 
                 background: Rectangle {
                     anchors.fill: parent
+                    radius: 6
                     color: Theme.rgba(Theme.osdBgStrong, 0.85)
+
+                    // Square off the lower half where the timeline meets the controls row
+                    Rectangle {
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.bottom: parent.bottom
+                        height: 6
+                        color: Theme.rgba(Theme.osdBgStrong, 0.85)
+                    }
 
                     Canvas {
                         id: qpTimelineCanvas
@@ -3589,7 +3616,7 @@ FocusScope {
                     bottom: parent.bottom
                     leftMargin: 8
                     rightMargin: 8
-                    bottomMargin: 2
+                    bottomMargin: 3
                 }
                 height: 24
                 spacing: 6
@@ -3716,6 +3743,65 @@ FocusScope {
                     font.bold: true
                     visible: parent.width > 300
                     text: root.quickPlaybackActivationTime ? ("(" + root.formatRelativeTime(root.quickPlaybackOffset) + ")") : ""
+                }
+
+                Item { Layout.fillWidth: true }
+
+                Rectangle {
+                    id: qpDragHandle
+                    Layout.preferredWidth: 44
+                    Layout.minimumWidth: 30
+                    Layout.preferredHeight: 18
+                    radius: 9
+                    color: qpHandleDragArea.pressed
+                        ? Theme.rgba(Theme.osdAccent, 0.25)
+                        : (qpHandleDragArea.containsMouse ? Theme.rgba(Theme.osdText, 0.16) : Theme.rgba(Theme.osdText, 0.08))
+                    border.color: (qpHandleDragArea.pressed || qpHandleDragArea.containsMouse)
+                        ? Theme.osdAccent
+                        : Theme.rgba(Theme.osdText, 0.20)
+                    border.width: 1
+
+                    Image {
+                        anchors.centerIn: parent
+                        width: 18
+                        height: 12
+                        sourceSize: Qt.size(36, 24)
+                        fillMode: Image.PreserveAspectFit
+                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12' fill='" +
+                                Theme.svg((qpHandleDragArea.pressed || qpHandleDragArea.containsMouse) ? Theme.osdAccent : Theme.osdText) +
+                                "'><circle cx='5' cy='3.5' r='1.5'></circle><circle cx='12' cy='3.5' r='1.5'></circle><circle cx='19' cy='3.5' r='1.5'></circle><circle cx='5' cy='8.5' r='1.5'></circle><circle cx='12' cy='8.5' r='1.5'></circle><circle cx='19' cy='8.5' r='1.5'></circle></svg>"
+                    }
+
+                    MouseArea {
+                        id: qpHandleDragArea
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        preventStealing: true
+                        cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+                        property real grabOffsetY: 0
+                        onPressed: {
+                            mouse.accepted = true;
+                            var p = mapToItem(quickPlaybackControlsPanel.parent, mouse.x, mouse.y);
+                            grabOffsetY = p.y - quickPlaybackControlsPanel.y;
+                        }
+                        onPositionChanged: {
+                            if (!pressed || quickPlaybackControlsPanel.maxTravel <= 0) return;
+                            var p = mapToItem(quickPlaybackControlsPanel.parent, mouse.x, mouse.y);
+                            var desiredY = p.y - grabOffsetY;
+                            var ratio = 1 - ((desiredY - quickPlaybackControlsPanel.edgeMargin) / quickPlaybackControlsPanel.maxTravel);
+                            root.qpBarBottomRatio = Math.max(0, Math.min(1, ratio));
+                        }
+                        onReleased: mouse.accepted = true
+                        onDoubleClicked: {
+                            mouse.accepted = true;
+                            root.qpBarBottomRatio = 0;
+                        }
+                    }
+
+                    ToolTip.delay: Compact.toolTipDelay
+                    ToolTip.timeout: Compact.toolTipTimeout
+                    ToolTip.visible: qpHandleDragArea.containsMouse && !qpHandleDragArea.pressed
+                    ToolTip.text: qsTr("LNG_01209")
                 }
 
                 Item { Layout.fillWidth: true }

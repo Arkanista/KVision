@@ -3,6 +3,8 @@
   * Labeled the WebUI active main view and displayed Enabled, Active, and conditional Errors camera counts
   * Added editable HH:mm:ss time input to viewport Quick Playback with validation against the visible 30-minute timeline range (including midnight wrap)
   * Added Quick Playback buttons to open Archive Playback (1x1) at the current playhead time and open the Download dialog pre-selected for that camera only
+  * Made the viewport Quick Playback bar floating (2 px margin, rounded corners) and vertically draggable via a centered grip handle (double-click to reset)
+  * Restricted Snap Store builds and publishing in release-tag.yml to stable releases (skipping pre-release/beta tags)
 
 3.4.4-beta.1
   * Logged and displayed the exact Hikvision SDK error code (NET_DVR_GetLastError) when NVR/DVR work-state polling fails in NvrStatusWorker (#20)

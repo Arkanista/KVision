@@ -212,9 +212,9 @@ jobs:
   publish-snap:
     name: Build & publish Snap package
     needs: [publish-release]
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') && !contains(github.ref_name, '-')
     uses: ./.github/workflows/build-snap.yml
     with:
       publish_store: true
-      release_channel: ${{ contains(github.ref_name, '-') && 'beta' || 'stable' }}
+      release_channel: stable
     secrets: inherit

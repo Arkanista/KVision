@@ -133,7 +133,8 @@ FocusScope {
                 QT_TR_NOOP("LNG_01205"),
                 QT_TR_NOOP("LNG_01206"),
                 QT_TR_NOOP("LNG_01207"),
-                QT_TR_NOOP("LNG_01208")
+                QT_TR_NOOP("LNG_01208"),
+                QT_TR_NOOP("LNG_01210")
             ]
         },
         {
