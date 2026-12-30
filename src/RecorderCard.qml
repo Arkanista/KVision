@@ -260,7 +260,14 @@ Item {
                     border.color: moreMenu.visible ? Theme.accent : (moreBtn.hovered ? Theme.borderHover : (Theme.settingsRecorderMoreBtnFramed ? Theme.border : "transparent"))
                     border.width: (moreMenu.visible || Theme.settingsRecorderMoreBtnFramed) ? 1 : 0
                 }
-                onClicked: moreMenu.visible ? moreMenu.close() : moreMenu.open()
+                onClicked: {
+                    if (moreMenu.visible) {
+                        moreMenu.close();
+                    } else if (Date.now() - moreMenu.lastClosedMs > 200) {
+                        moreMenu.updatePosition();
+                        moreMenu.open();
+                    }
+                }
 
                 ToolTip.delay: Compact.toolTipDelay
                 ToolTip.timeout: Compact.toolTipTimeout
@@ -269,11 +276,33 @@ Item {
 
                 Popup {
                     id: moreMenu
-                    x: moreBtn.width - width
-                    y: moreBtn.height + 4
+                    parent: Overlay.overlay
+                    property double lastClosedMs: 0
                     width: Math.min(540, Math.max(280, Math.ceil(moreMenuCol.implicitWidth) + leftPadding + rightPadding))
                     padding: 6
-                    closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
+                    closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+
+                    function updatePosition() {
+                        var overlay = Overlay.overlay;
+                        if (!overlay) return;
+                        var btnPos = moreBtn.mapToItem(overlay, 0, 0);
+                        var margin = 8;
+                        var gap = 4;
+                        var menuW = Math.min(540, Math.max(280, Math.ceil(moreMenuCol.implicitWidth) + leftPadding + rightPadding));
+                        var menuH = Math.ceil(moreMenuCol.implicitHeight) + topPadding + bottomPadding;
+                        var targetX = Math.max(margin, Math.min(overlay.width - menuW - margin, btnPos.x + moreBtn.width - menuW));
+                        var spaceBelow = overlay.height - (btnPos.y + moreBtn.height + gap) - margin;
+                        var spaceAbove = (btnPos.y - gap) - margin;
+                        var targetY = (spaceBelow >= menuH || spaceBelow >= spaceAbove)
+                            ? (btnPos.y + moreBtn.height + gap)
+                            : (btnPos.y - menuH - gap);
+                        targetY = Math.max(margin, Math.min(overlay.height - menuH - margin, targetY));
+                        x = Math.round(targetX);
+                        y = Math.round(targetY);
+                    }
+
+                    onAboutToShow: updatePosition()
+                    onClosed: lastClosedMs = Date.now()
 
                     background: Rectangle {
                         color: Theme.bgPopup
@@ -285,6 +314,9 @@ Item {
                     contentItem: ColumnLayout {
                         id: moreMenuCol
                         spacing: 2
+                        onImplicitHeightChanged: {
+                            if (moreMenu.visible) moreMenu.updatePosition();
+                        }
 
                         Repeater {
                             model: [

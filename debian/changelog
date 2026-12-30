@@ -1,3 +1,12 @@
+kvision (3.4.3-1) unstable; urgency=medium
+
+  * Fix bottom-clipped recorder actions dropdown menu in RecorderCard.qml by rendering in Overlay.overlay with automatic upward flip and window bounds clamping (#20)
+  * Add single-shot Hikvision SDK login verification to Test Ports (HikvisionManager::testPortsAsync / sdkLoginTestFinished and NvrSettingsPanel.qml), reusing matching active sessions and reporting exact SDK error codes
+  * Harden Save changes recorder editing in NvrSettingsPanel.qml to log out stale SDK sessions on host/port/credential changes, normalize host keys for status matching, and update hikvision:// viewport URLs across NVR and custom layouts when the address changes
+  * Fix NvrStatusWorker::run() in src/nvrstatusmanager.cpp to prefer sdkPort (supporting both JSON numbers and numeric strings) before falling back to legacy port or default 8000
+
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Wed, 30 Dec 2026 12:10:00 +0100
+
 kvision (3.4.2-1) unstable; urgency=medium
 
   * Add live timeline scrubbing and LRU JPEG preview cache to Archive Playback and 30-minute Quick Playback, with fast in-place NET_DVR_PLAYSETTIME seeks, automatic reopen fallback, gap indicators, and Settings > Playback controls (toggle, width 160-1920 px, memory 8-1024 MB/camera)

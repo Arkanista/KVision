@@ -731,14 +731,15 @@ void HikvisionManager::discoverCamerasAsync(const QString &ip,
     thread->start();
 }
 
-void HikvisionManager::testPortsAsync(const QString &ip, int sdkPort, int httpPort, int rtspPort)
+void HikvisionManager::testPortsAsync(const QString &ip, int sdkPort, int httpPort, int rtspPort, const QString &username, const QString &password)
 {
     const QString cleanIp = sanitizeHost(ip);
     const int sPort = sdkPort > 0 ? sdkPort : 8000;
     const int hPort = httpPort > 0 ? httpPort : 80;
     const int rPort = rtspPort > 0 ? rtspPort : 554;
+    const QString cleanUser = username.trimmed();
 
-    QThread *thread = QThread::create([this, cleanIp, sPort, hPort, rPort]() {
+    QThread *thread = QThread::create([this, cleanIp, sPort, hPort, rPort, cleanUser, password]() {
         int sdkMs = -1;
         int httpMs = -1;
         int rtspMs = -1;
@@ -757,6 +758,69 @@ void HikvisionManager::testPortsAsync(const QString &ip, int sdkPort, int httpPo
             m_rtspCheckCache.insert(key, qMakePair(QDateTime::currentMSecsSinceEpoch(), rtspMs >= 0));
         }
 
+        // Single-shot SDK login verification (never retried to avoid Hikvision Illegal Login Lock)
+        QString loginStatus;
+        int loginMs = -1;
+        int loginErrorCode = 0;
+        if (sdkMs < 0) {
+            loginStatus = QStringLiteral("skipped_port_closed");
+        } else if (password.isEmpty()) {
+            loginStatus = QStringLiteral("skipped_no_password");
+        } else {
+            bool hasMatchingSession = false;
+            {
+                std::lock_guard<std::mutex> lock(m_sharedSessionsMutex);
+                if (m_sessions.contains(cleanIp)) {
+                    const auto &existing = m_sessions.value(cleanIp);
+                    if (existing.port == sPort && existing.username == cleanUser && existing.password == password) {
+                        hasMatchingSession = true;
+                    }
+                }
+                if (!hasMatchingSession && m_sharedSessions.contains(cleanIp)) {
+                    const auto &existingShared = m_sharedSessions.value(cleanIp);
+                    if (existingShared.port == sPort && existingShared.username == cleanUser && existingShared.password == password) {
+                        hasMatchingSession = true;
+                    }
+                }
+            }
+
+            if (hasMatchingSession) {
+                loginStatus = QStringLiteral("active");
+            } else {
+                ensureInitialized();
+                if (!m_initialized) {
+                    loginStatus = QStringLiteral("failed");
+                    loginErrorCode = -1;
+                } else {
+                    NET_DVR_USER_LOGIN_INFO loginInfo;
+                    std::memset(&loginInfo, 0, sizeof(NET_DVR_USER_LOGIN_INFO));
+                    std::strncpy(loginInfo.sDeviceAddress, cleanIp.toUtf8().constData(), sizeof(loginInfo.sDeviceAddress) - 1);
+                    loginInfo.wPort = static_cast<WORD>(sPort);
+                    std::strncpy(loginInfo.sUserName, cleanUser.toUtf8().constData(), sizeof(loginInfo.sUserName) - 1);
+                    std::strncpy(loginInfo.sPassword, password.toUtf8().constData(), sizeof(loginInfo.sPassword) - 1);
+                    loginInfo.bUseAsynLogin = FALSE;
+                    loginInfo.byLoginMode = 0;
+
+                    NET_DVR_DEVICEINFO_V40 devInfo;
+                    std::memset(&devInfo, 0, sizeof(NET_DVR_DEVICEINFO_V40));
+
+                    QElapsedTimer loginTimer;
+                    loginTimer.start();
+                    LONG lUserID = NET_DVR_Login_V40(&loginInfo, &devInfo);
+                    if (lUserID >= 0) {
+                        loginMs = qMax(1, static_cast<int>(loginTimer.elapsed()));
+                        NET_DVR_Logout(lUserID);
+                        loginStatus = QStringLiteral("ok");
+                    } else {
+                        loginErrorCode = static_cast<int>(NET_DVR_GetLastError());
+                        loginStatus = QStringLiteral("failed");
+                        qWarning() << "[Hikvision] Test SDK login FAILED for IP:" << cleanIp << "port:" << sPort << "Error:" << loginErrorCode;
+                    }
+                }
+            }
+        }
+
+        emit sdkLoginTestFinished(cleanIp, loginStatus, loginMs, loginErrorCode);
         emit portsTestFinished(cleanIp, sdkMs >= 0, httpMs >= 0, rtspMs >= 0, sdkMs, httpMs, rtspMs);
         emit rtspPortChecked(cleanIp, rPort, rtspMs >= 0);
     });

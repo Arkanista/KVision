@@ -33,8 +33,8 @@ public:
     Q_INVOKABLE QVariantList discoverCameras(const QString &ip, int port, int httpPort, const QString &username, const QString &password, bool remoteRecorder = false);
     Q_INVOKABLE void discoverCamerasAsync(const QString &ip, int port, int httpPort, const QString &username, const QString &password, bool remoteRecorder = false);
 
-    // Asynchronous TCP port reachability diagnostics
-    Q_INVOKABLE void testPortsAsync(const QString &ip, int sdkPort, int httpPort, int rtspPort);
+    // Asynchronous TCP port reachability and optional single-shot SDK login diagnostics
+    Q_INVOKABLE void testPortsAsync(const QString &ip, int sdkPort, int httpPort, int rtspPort, const QString &username = QString(), const QString &password = QString());
     Q_INVOKABLE void checkRtspPortAsync(const QString &ip, int rtspPort);
 
     // Logout from a recorder session
@@ -76,6 +76,7 @@ signals:
     void sessionStatusChanged(const QString &ip, bool loggedIn);
     void discoveryFinished(const QString &ip, const QVariantList &cameras, bool success, const QString &errorMsg);
     void portsTestFinished(const QString &ip, bool sdkOpen, bool httpOpen, bool rtspOpen, int sdkMs, int httpMs, int rtspMs);
+    void sdkLoginTestFinished(const QString &ip, const QString &status, int elapsedMs, int errorCode);
     void rtspPortChecked(const QString &ip, int rtspPort, bool open);
 
 private:

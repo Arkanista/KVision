@@ -59,6 +59,74 @@ ColumnLayout {
     readonly property bool sideBySide: width >= 820
     signal scrollToTopRequested()
 
+    function normalizeHost(rawIp) {
+        var s = String(rawIp || "").trim();
+        var schemeIdx = s.indexOf("://");
+        if (schemeIdx >= 0) {
+            s = s.substring(schemeIdx + 3);
+        }
+        var slashIdx = s.indexOf("/");
+        if (slashIdx >= 0) {
+            s = s.substring(0, slashIdx);
+        }
+        var atIdx = s.lastIndexOf("@");
+        if (atIdx >= 0) {
+            s = s.substring(atIdx + 1);
+        }
+        if (s.length > 0 && s.charAt(0) === "[") {
+            var closeBracket = s.indexOf("]");
+            if (closeBracket > 1) {
+                return s.substring(1, closeBracket).trim();
+            }
+        } else {
+            var parts = s.split(":");
+            if (parts.length === 2) {
+                s = parts[0];
+            }
+        }
+        return s.trim();
+    }
+
+    function rewriteLayoutViewportUrls(layout, oldIp, newIp) {
+        if (!layout) return;
+        var oldNorm = normalizeHost(oldIp);
+        var newNorm = normalizeHost(newIp);
+        if (oldNorm === "" || newNorm === "") return;
+        var urlHost = newNorm.indexOf(":") !== -1 ? ("[" + newNorm + "]") : newNorm;
+        var vpCount = typeof layout.count === "function" ? layout.count() : (layout.count || 0);
+        for (var k = 0; k < vpCount; ++k) {
+            var vp = layout.get(k);
+            if (!vp || !vp.url) continue;
+            var uriStr = String(vp.url);
+            if (uriStr.indexOf("hikvision://") === -1) continue;
+            var vpIp = normalizeHost(uriStr);
+            if (vpIp === oldNorm) {
+                var idx = uriStr.indexOf("hikvision://");
+                var content = uriStr.substring(idx + 12);
+                var slashIdx = content.indexOf("/");
+                var chanId = (slashIdx !== -1 && slashIdx + 1 < content.length) ? content.substring(slashIdx + 1) : "1";
+                var newUrl = "hikvision://" + urlHost + "/" + chanId;
+                if (vp.url === newUrl) {
+                    vp.url = ""; // force refresh
+                }
+                vp.url = newUrl;
+                if (vp.secondaryUrl && String(vp.secondaryUrl).indexOf("hikvision://") !== -1) {
+                    vp.secondaryUrl = newUrl;
+                }
+            }
+        }
+    }
+
+    function rewriteCustomLayoutsRecorderIp(oldIp, newIp) {
+        if (typeof layoutsCollectionModel === "undefined" || !layoutsCollectionModel) return;
+        for (var j = 0; j < layoutsCollectionModel.count; ++j) {
+            var l = layoutsCollectionModel.get(j);
+            if (l && !l.isNvr) {
+                rewriteLayoutViewportUrls(l, oldIp, newIp);
+            }
+        }
+    }
+
     function resetFormFields() {
         rootPanel.editingIndex = -1;
         rootPanel.formOpen = false;
@@ -74,22 +142,45 @@ ColumnLayout {
         rtspTransportField.currentIndex = 0;
         remoteRecorderCheckBox.checked = false;
         rootPanel.hasPortTestResult = false;
+        rootPanel.testedSdkLoginStatus = "";
+        rootPanel.testedSdkLoginMs = -1;
+        rootPanel.testedSdkLoginError = 0;
         rootPanel.statusMessage = "";
     }
 
     function saveEditedRecorderWithoutDiscovery() {
         if (editingIndex < 0 || editingIndex >= recorders.length) return;
-        if (ipField.text.trim() === "" || passField.text === "") {
+        var newIp = normalizeHost(ipField.text);
+        if (newIp === "" || passField.text === "") {
             statusColor = Theme.dangerBright;
             statusMessage = qsTr("LNG_00089");
             return;
         }
         var oldRec = recorders[editingIndex];
-        var newIp = ipField.text.trim();
-        var sdkP = parseInt(portField.text) || 8000;
-        var httpP = parseInt(httpPortField.text) || 80;
-        var rtspP = parseInt(rtspPortField.text) || 554;
+        var oldIp = oldRec.ip || "";
+        var oldNorm = normalizeHost(oldIp);
+        var hostChanged = (oldNorm !== newIp);
+        var oldSdkP = parseInt(oldRec.sdkPort || oldRec.port, 10) || 8000;
+        var sdkP = parseInt(portField.text, 10) || 8000;
+        var httpP = parseInt(httpPortField.text, 10) || 80;
+        var rtspP = parseInt(rtspPortField.text, 10) || 554;
+        var newUser = userField.text.trim();
+        var newPass = passField.text;
         var rtspTransport = rtspTransportField.currentText === "TCP" ? "tcp" : (rtspTransportField.currentText === "UDP" ? "udp" : "");
+
+        if (hostChanged || oldSdkP !== sdkP || String(oldRec.username || "") !== newUser || String(oldRec.password || "") !== newPass) {
+            HikvisionManager.logout(oldIp);
+        }
+
+        var updatedCameras = [];
+        var srcCams = oldRec.cameras || [];
+        for (var ci = 0; ci < srcCams.length; ++ci) {
+            var camCopy = Object.assign({}, srcCams[ci]);
+            if (hostChanged) {
+                camCopy.recorderIp = newIp;
+            }
+            updatedCameras.push(camCopy);
+        }
 
         var arr = recorders.slice();
         arr[editingIndex] = {
@@ -99,36 +190,45 @@ ColumnLayout {
             sdkPort: sdkP,
             httpPort: httpP,
             rtspPort: rtspP,
-            username: userField.text.trim(),
-            password: passField.text,
+            username: newUser,
+            password: newPass,
             streamKey: streamKeyField.text,
-            cameras: oldRec.cameras || [],
+            cameras: updatedCameras,
             rtspTransport: rtspTransport,
             remoteRecorder: remoteRecorderCheckBox.checked,
             disablePtz: !!oldRec.disablePtz
         };
         recorders = arr;
         saveRecorders();
-        migrateCollapsedThumbnailIp(oldRec.ip, newIp);
+        migrateCollapsedThumbnailIp(oldIp, newIp);
 
         var trimmedName = nameField.text.trim();
         var nvrIdx = (typeof rootWindow !== "undefined" && rootWindow && rootWindow.findNvrLayoutIndex)
-            ? rootWindow.findNvrLayoutIndex(oldRec.ip)
+            ? rootWindow.findNvrLayoutIndex(oldIp)
             : -1;
         if (nvrIdx >= 0) {
             var target = layoutsCollectionModel.get(nvrIdx);
             if (target) {
                 target.nvrIp = newIp;
                 target.name = trimmedName || newIp;
+                if (hostChanged) {
+                    rewriteLayoutViewportUrls(target, oldIp, newIp);
+                }
             }
         } else {
             for (var j = 0; j < layoutsCollectionModel.count; ++j) {
                 var l = layoutsCollectionModel.get(j);
-                if (l && l.isNvr && l.nvrIp === oldRec.ip) {
+                if (l && l.isNvr && normalizeHost(l.nvrIp) === oldNorm) {
                     l.nvrIp = newIp;
                     l.name = trimmedName || newIp;
+                    if (hostChanged) {
+                        rewriteLayoutViewportUrls(l, oldIp, newIp);
+                    }
                 }
             }
+        }
+        if (hostChanged) {
+            rewriteCustomLayoutsRecorderIp(oldIp, newIp);
         }
         rootPanel.layoutRevision++;
         if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.flushSettingsToDisk) {
@@ -155,6 +255,9 @@ ColumnLayout {
     property int testedSdkMs: -1
     property int testedHttpMs: -1
     property int testedRtspMs: -1
+    property string testedSdkLoginStatus: ""
+    property int testedSdkLoginMs: -1
+    property int testedSdkLoginError: 0
     property string lastDiscoveredIp: ""
     property int lastDiscoveredRtspPort: 554
 
@@ -234,9 +337,18 @@ ColumnLayout {
     Connections {
         target: HikvisionManager
         function onSessionStatusChanged(ip, loggedIn) {
+            var key = rootPanel.normalizeHost(ip);
+            if (key === "") return;
             var states = Object.assign({}, rootPanel.activeSessionIps);
-            states[ip] = loggedIn;
+            states[key] = loggedIn;
             rootPanel.activeSessionIps = states;
+        }
+
+        function onSdkLoginTestFinished(ip, status, elapsedMs, errorCode) {
+            if (!rootPanel.isTestingPorts) return;
+            rootPanel.testedSdkLoginStatus = status;
+            rootPanel.testedSdkLoginMs = elapsedMs;
+            rootPanel.testedSdkLoginError = errorCode;
         }
 
         function onPortsTestFinished(ip, sdkOpen, httpOpen, rtspOpen, sdkMs, httpMs, rtspMs) {
@@ -380,38 +492,7 @@ ColumnLayout {
                         flush: false
                     });
                 }
-                for (var j = 0; j < layoutsCollectionModel.count; ++j) {
-                    var l = layoutsCollectionModel.get(j);
-                    if (l && !l.isNvr) {
-                        // Update any standalone viewports in custom layouts
-                        for (var k2 = 0; k2 < l.count; ++k2) {
-                            var vp = l.get(k2);
-                            if (vp && vp.url && vp.url.indexOf("hikvision://") !== -1) {
-                                var uriStr = String(vp.url);
-                                var idx = uriStr.indexOf("hikvision://");
-                                var content = uriStr.substring(idx + 12);
-                                var parts = content.split("/");
-                                var mainPart = parts[0];
-                                var addrParts = mainPart.split("@");
-                                var addrPort = (addrParts.length > 1) ? addrParts[1] : addrParts[0];
-                                var ipPort = addrPort.split(":");
-                                var vpIp = ipPort[0] || "";
-
-                                if (vpIp === oldIp) {
-                                    var chanId = parts.length > 1 ? parts[1] : "1";
-                                    var newUrl2 = "hikvision://" + newRecorder.ip + "/" + chanId;
-                                    if (vp.url === newUrl2) {
-                                        vp.url = ""; // force refresh
-                                    }
-                                    vp.url = newUrl2;
-                                    if (String(vp.secondaryUrl).indexOf("hikvision://") !== -1) {
-                                        vp.secondaryUrl = newUrl2;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                rewriteCustomLayoutsRecorderIp(oldIp, newRecorder.ip);
                 rootPanel.editingIndex = -1;
                 rootPanel.layoutRevision++;
 
@@ -431,8 +512,10 @@ ColumnLayout {
     function initializeActiveSessions() {
         var states = {};
         for (var i = 0; i < recorders.length; i++) {
-            var ip = recorders[i].ip;
-            states[ip] = HikvisionManager.isLogged(ip);
+            var key = normalizeHost(recorders[i].ip);
+            if (key !== "") {
+                states[key] = HikvisionManager.isLogged(key);
+            }
         }
         activeSessionIps = states;
     }
@@ -626,8 +709,11 @@ ColumnLayout {
     function statusOf(rec) {
         if (!rec || typeof NvrStatusManager === "undefined" || !NvrStatusManager) return null;
         var list = NvrStatusManager.checkedRecorders || [];
+        var recNorm = normalizeHost(rec.ip);
         for (var i = 0; i < list.length; ++i) {
-            if (list[i] && list[i].ip === rec.ip) return list[i];
+            if (list[i] && (list[i].ip === rec.ip || (recNorm !== "" && normalizeHost(list[i].ip) === recNorm))) {
+                return list[i];
+            }
         }
         return null;
     }
@@ -654,6 +740,9 @@ ColumnLayout {
         rtspTransportField.currentIndex = rec.rtspTransport === "tcp" ? 1 : (rec.rtspTransport === "udp" ? 2 : 0);
         remoteRecorderCheckBox.checked = !!rec.remoteRecorder;
         hasPortTestResult = false;
+        testedSdkLoginStatus = "";
+        testedSdkLoginMs = -1;
+        testedSdkLoginError = 0;
         statusMessage = "";
         editingIndex = index;
         formOpen = true;
@@ -663,6 +752,24 @@ ColumnLayout {
 
     function cancelForm() {
         resetFormFields();
+    }
+
+    function formatSdkLoginTestText() {
+        var st = rootPanel.testedSdkLoginStatus;
+        if (st === "ok") return qsTr("LNG_01180").arg(rootPanel.testedSdkLoginMs);
+        if (st === "active") return qsTr("LNG_01181");
+        if (st === "skipped_no_password") return qsTr("LNG_01182");
+        if (st === "skipped_port_closed") return qsTr("LNG_01183");
+        if (st === "failed") {
+            var err = rootPanel.testedSdkLoginError;
+            if (err === -1) return qsTr("LNG_01184");
+            if (err === 1 || err === 47) return qsTr("LNG_01185").arg(err);
+            if (err === 153) return qsTr("LNG_01186").arg(err);
+            if (err === 7 || err === 10) return qsTr("LNG_01187").arg(err);
+            if (err === 52) return qsTr("LNG_01188").arg(err);
+            return qsTr("LNG_01189").arg(err);
+        }
+        return "";
     }
 
     function testPorts() {
@@ -675,9 +782,12 @@ ColumnLayout {
         testedSdkPort = parseInt(portField.text, 10) || 8000;
         testedHttpPort = parseInt(httpPortField.text, 10) || 80;
         testedRtspPort = parseInt(rtspPortField.text, 10) || 554;
+        testedSdkLoginStatus = "";
+        testedSdkLoginMs = -1;
+        testedSdkLoginError = 0;
         statusMessage = "";
         isTestingPorts = true;
-        HikvisionManager.testPortsAsync(ip, testedSdkPort, testedHttpPort, testedRtspPort);
+        HikvisionManager.testPortsAsync(ip, testedSdkPort, testedHttpPort, testedRtspPort, userField.text.trim(), passField.text);
     }
 
     function connectRecorder() {
@@ -887,7 +997,7 @@ ColumnLayout {
                         recorder: modelData
                         position: index
                         count: rootPanel.recorders.length
-                        signedIn: !!rootPanel.activeSessionIps[modelData.ip]
+                        signedIn: !!rootPanel.activeSessionIps[rootPanel.normalizeHost(modelData.ip)]
                         status: rootPanel.statusOf(modelData)
                         thumbnailProgress: rootPanel.thumbnailProgressMap[modelData.ip] || null
                         thumbnailsCollapsed: {
@@ -1085,7 +1195,10 @@ ColumnLayout {
                             implicitHeight: Math.max(34, Theme.inputHeight)
                             font.pixelSize: Theme.settingsBodyFontSize
                             Layout.fillWidth: true
-                            onTextChanged: rootPanel.statusMessage = ""
+                            onTextChanged: {
+                                rootPanel.statusMessage = "";
+                                rootPanel.hasPortTestResult = false;
+                            }
                         }
                     }
 
@@ -1105,7 +1218,10 @@ ColumnLayout {
                             implicitHeight: Math.max(34, Theme.inputHeight)
                             font.pixelSize: Theme.settingsBodyFontSize
                             Layout.fillWidth: true
-                            onTextChanged: rootPanel.statusMessage = ""
+                            onTextChanged: {
+                                rootPanel.statusMessage = "";
+                                rootPanel.hasPortTestResult = false;
+                            }
                         }
                     }
                 }
@@ -1378,6 +1494,16 @@ ColumnLayout {
                         Text {
                             text: "HTTP (" + rootPanel.testedHttpPort + "): " + (rootPanel.testedHttpOpen ? qsTr("LNG_00578").arg(rootPanel.testedHttpMs) : qsTr("LNG_00579"))
                             color: rootPanel.testedHttpOpen ? Theme.ok : (rootPanel.testedSdkOpen ? Theme.warn : Theme.danger)
+                            font.pixelSize: Theme.settingsHintFontSize
+                            wrapMode: Text.WordWrap
+                            Layout.fillWidth: true
+                        }
+                        Text {
+                            visible: rootPanel.testedSdkLoginStatus !== ""
+                            text: rootPanel.formatSdkLoginTestText()
+                            color: (rootPanel.testedSdkLoginStatus === "ok" || rootPanel.testedSdkLoginStatus === "active")
+                                ? Theme.ok
+                                : (rootPanel.testedSdkLoginStatus === "failed" ? Theme.danger : Theme.textMuted)
                             font.pixelSize: Theme.settingsHintFontSize
                             wrapMode: Text.WordWrap
                             Layout.fillWidth: true

@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.4.3] - 2026-12-30
+
+KVision VMS **3.4.3** fixes the bottom-clipped recorder actions dropdown menu reported in #20, adds real Hikvision SDK login verification to **Test Ports**, and improves reliability when editing recorders or checking NVR health status.
+
+### Recorder Menu & Diagnostics
+
+* **Recorders `•••` dropdown menu no longer clipped at the bottom (#20)**: The actions menu on recorder cards now opens in the window overlay, automatically flips upward when near the bottom edge of the Settings window, and stays clamped inside window bounds so **Delete** and every other action remain accessible.
+* **Real Hikvision SDK login verification in Test Ports**: In addition to testing TCP reachability for the SDK, RTSP, and HTTP ports, **Test Ports** now performs a single-shot Hikvision SDK authentication check. When an active session already matches the entered address, port, and credentials it is reported immediately without an extra login attempt; otherwise a standalone login/logout probe runs and displays exact SDK error codes (wrong credentials, account lockout, connection timeout, user limit, or SDK initialization failure).
+
+### Recorder Save & Status Fixes
+
+* **Cleaner edits via Save changes**: Saving changes without re-discovery now logs out stale SDK sessions when the address, port, or credentials change, normalizes host keys for status matching, and updates `hikvision://` viewport URLs across NVR and custom layouts when the recorder address changes.
+* **Accurate SDK port in NVR health monitoring**: Background NVR status checks now prefer the configured `sdkPort` (including numeric strings) before falling back to the legacy `port` field or default `8000`.
+
 ## [3.4.2] - 2026-12-29
 
 KVision VMS **3.4.2** makes reviewing recordings feel much faster and smoother, with live picture previews while dragging the timeline in both **Archive Playback** and **30-minute Quick Playback**, natural gliding timeline navigation, smoother mouse text selection across settings and dialogs, and general polish.
