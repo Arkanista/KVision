@@ -3637,7 +3637,6 @@ FocusScope {
                     Layout.minimumWidth: 58
                     Layout.preferredHeight: 20
                     visible: parent.width > 220
-                    focusPolicy: Qt.ClickFocus
                     selectByMouse: true
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
