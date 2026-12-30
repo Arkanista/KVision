@@ -29,6 +29,8 @@ Dialog {
     property string recorderName: ""
     property string cameraName: ""
     property var targetDate: new Date()
+    property var initialStartTime: null
+    property var initialEndTime: null
     property var startDate: new Date()
     property var endDate: new Date()
     property bool isSelectingStart: true
@@ -188,17 +190,30 @@ Dialog {
 
     onOpened: {
         var baseDate = targetDate || new Date()
-        
-        startDate = new Date(baseDate)
-        startDate.setHours(0, 0, 0, 0)
-        
-        endDate = new Date(baseDate)
-        endDate.setHours(23, 59, 59, 0)
-        
-        startDateField.text = Qt.formatDateTime(startDate, "dd.MM.yyyy")
-        endDateField.text = Qt.formatDateTime(endDate, "dd.MM.yyyy")
-        startTimeField.text = "00:00:00"
-        endTimeField.text = "01:00:00"
+        var customStart = (initialStartTime instanceof Date && !isNaN(initialStartTime.getTime())) ? initialStartTime : null;
+        var customEnd = (initialEndTime instanceof Date && !isNaN(initialEndTime.getTime())) ? initialEndTime : null;
+        initialStartTime = null;
+        initialEndTime = null;
+
+        if (customStart && customEnd && customEnd.getTime() > customStart.getTime()) {
+            startDate = new Date(customStart);
+            endDate = new Date(customEnd);
+            startDateField.text = Qt.formatDateTime(startDate, "dd.MM.yyyy");
+            endDateField.text = Qt.formatDateTime(endDate, "dd.MM.yyyy");
+            startTimeField.text = Qt.formatDateTime(startDate, "HH:mm:ss");
+            endTimeField.text = Qt.formatDateTime(endDate, "HH:mm:ss");
+        } else {
+            startDate = new Date(baseDate)
+            startDate.setHours(0, 0, 0, 0)
+            
+            endDate = new Date(baseDate)
+            endDate.setHours(23, 59, 59, 0)
+            
+            startDateField.text = Qt.formatDateTime(startDate, "dd.MM.yyyy")
+            endDateField.text = Qt.formatDateTime(endDate, "dd.MM.yyyy")
+            startTimeField.text = "00:00:00"
+            endTimeField.text = "01:00:00"
+        }
 
         downloadModel.clear();
         for (var i = 0; i < activeCamerasList.length; i++) {

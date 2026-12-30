@@ -1,11 +1,12 @@
 kvision (3.4.4-1) unstable; urgency=medium
 
-  * Log and display the exact Hikvision SDK error code (NET_DVR_GetLastError) when NVR/DVR work-state polling fails in NvrStatusWorker (#20)
-  * Add ref-counted HikvisionManager::acquireSession()/releaseSession() and switch NvrStatusWorker, PTZ worker, and discovery warm-up to prevent shared-session use-after-logout races
-  * Add HikvisionManager::invalidateSession() and SdkLoginGuard::isStaleSessionError() to evict/retire dead SDK handles and retry once on dropped-connection or invalid-user errors (7, 8, 9, 10, 12, 73, 102, 154)
-  * Include SdkLoginGuard backoff protection for automatic SDK login retries after auth/lockout errors (1, 47, 153)
+  * Highlight all WebUI Close buttons with semantic danger tokens across every theme (including Cloud Dark/Light) and add matching accent frame around the main window panel
+  * Label the WebUI active main view and display Enabled, Active, and conditional Errors camera counts from getGridSnapshot()
+  * Add editable HH:mm:ss time input to viewport Quick Playback with validation against the visible 30-minute timeline range (including midnight wrap)
+  * Add Quick Playback buttons to open Archive Playback (1x1) at the current playhead time and open the Download dialog pre-selected for that camera only
+  * Include all v3.4.4-beta.1 Hikvision SDK error code, ref-counted session (acquireSession/releaseSession), stale-session retry, and SdkLoginGuard improvements
 
- -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Wed, 30 Dec 2026 14:55:00 +0100
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Wed, 30 Dec 2026 22:00:00 +0100
 
 kvision (3.4.3-1) unstable; urgency=medium
 

@@ -250,6 +250,7 @@ ThemedWindow {
         : [Theme.svgHex(Theme.accent), "#7c3aed", "#15803d", "#db2777"]
     property var recordersList: []
     property var pendingInitialSeek: ({})
+    property double initialPlayheadTimeMs: -1
     property var activeFastSearches: ({})
     
     // User selected layout columns/rows (max 2x2, default 2x2)
@@ -1096,18 +1097,19 @@ ThemedWindow {
         }
     }
 
-    function loadSingleCamera(recInfo, chId, camName) {
+    function loadSingleCamera(recInfo, chId, camName, targetPlayheadMs) {
         if (!recInfo) return;
         stopAllPlayers();
         playbackWindow.recorderInfo = recInfo;
         playbackWindow.channelId = chId;
         playbackWindow.cameraName = camName;
 
+        var explicitMs = (targetPlayheadMs !== undefined && targetPlayheadMs > 0)
+            ? targetPlayheadMs
+            : playbackWindow.initialPlayheadTimeMs;
+        playbackWindow.initialPlayheadTimeMs = -1;
+
         var recName = recInfo.name || recInfo.ip;
-        var initialSeekKey = recInfo.ip + "_" + chId;
-        var tempSeek = {};
-        tempSeek[initialSeekKey] = true;
-        pendingInitialSeek = tempSeek;
 
         var camItem = {
             "ip": recInfo.ip,
@@ -1128,6 +1130,31 @@ ThemedWindow {
         gridLayoutRows = 1;
         activePlayersList = [camItem];
         playbackWindow.isPlaying = true;
+
+        if (explicitMs > 0) {
+            var targetDt = new Date(explicitMs);
+            var dStart = new Date(targetDt);
+            dStart.setHours(0, 0, 0, 0);
+            pendingInitialSeek = ({});
+            initialSeekTimeoutTimer.stop();
+            currentDate = dStart;
+            playheadTimeMs = explicitMs;
+            var viewDurationMs = zoomHours * 3600000;
+            panOffsetMs = (explicitMs - dStart.getTime()) - viewDurationMs / 2;
+            ensureRecorderClockOffset(camItem);
+            searchRecordingsForDate(currentDate);
+            Qt.callLater(function() {
+                if (playbackWindow.activePlayersList.length > 0) {
+                    playAtTime(dStart, explicitMs - dStart.getTime());
+                }
+            });
+            return;
+        }
+
+        var initialSeekKey = recInfo.ip + "_" + chId;
+        var tempSeek = {};
+        tempSeek[initialSeekKey] = true;
+        pendingInitialSeek = tempSeek;
 
         ensureRecorderClockOffset(camItem);
         initialSeekTimeoutTimer.restart();

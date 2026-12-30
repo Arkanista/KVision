@@ -438,6 +438,8 @@ FocusScope {
     property double quickPlaybackLastPlayedUiMs: 0
     property int quickPlaybackSpeed: 1
     property bool isQuickPlaybackPaused: false
+    property bool qpTimeInputHasError: false
+    property string qpTimeInputErrorText: ""
     property var quickPlaybackSegments: []
     property var quickPlaybackMotionSegments: []
     property double quickPlaybackSearchStartMs: -1
@@ -587,6 +589,77 @@ FocusScope {
     function getDateKey(d) {
         if (!d) return "";
         return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    }
+
+    function getQuickPlaybackPlayheadUiMs() {
+        if (!root.quickPlaybackActivationTime) return -1;
+        return root.quickPlaybackActivationTime.getTime() - (1800 - root.quickPlaybackOffset) * 1000;
+    }
+
+    function buildCurrentRecorderInfo() {
+        return {
+            "ip": root.recorderIp,
+            "port": root.sdkPort || root.recorderPort || 8000,
+            "sdkPort": root.sdkPort || root.recorderPort || 8000,
+            "httpPort": root.httpPort || 80,
+            "rtspPort": root.rtspPort || 554,
+            "remoteRecorder": root.isRemoteRecorder,
+            "username": root.username,
+            "password": root.password
+        };
+    }
+
+    function parseAndValidateQuickPlaybackTime(rawText) {
+        if (!root.quickPlaybackActivationTime) {
+            return { valid: false, error: qsTr("LNG_01202") };
+        }
+        var trimmed = String(rawText || "").trim();
+        var match = /^(\d{1,2}):([0-5]\d):([0-5]\d)$/.exec(trimmed);
+        if (!match) {
+            return { valid: false, error: qsTr("LNG_01202") };
+        }
+        var hh = parseInt(match[1], 10);
+        var mm = parseInt(match[2], 10);
+        var ss = parseInt(match[3], 10);
+        if (isNaN(hh) || hh < 0 || hh > 23) {
+            return { valid: false, error: qsTr("LNG_01202") };
+        }
+        var windowEndMs = root.quickPlaybackActivationTime.getTime();
+        var windowStartMs = windowEndMs - 1800000;
+        var dStart = new Date(windowStartMs);
+        var dEnd = new Date(windowEndMs);
+
+        var candidate = new Date(dStart.getFullYear(), dStart.getMonth(), dStart.getDate(), hh, mm, ss, 0).getTime();
+        if (candidate < windowStartMs || candidate > windowEndMs) {
+            var alt = new Date(dEnd.getFullYear(), dEnd.getMonth(), dEnd.getDate(), hh, mm, ss, 0).getTime();
+            if (alt >= windowStartMs && alt <= windowEndMs) {
+                candidate = alt;
+            } else {
+                return {
+                    valid: false,
+                    error: qsTr("LNG_01203").arg(root.formatTime(dStart)).arg(root.formatTime(dEnd))
+                };
+            }
+        }
+        return {
+            valid: true,
+            uiTimeMs: candidate,
+            offsetSec: Math.max(0, Math.min(1800, Math.round((candidate - windowStartMs) / 1000)))
+        };
+    }
+
+    function seekQuickPlaybackToTimeText(rawText) {
+        var parsed = parseAndValidateQuickPlaybackTime(rawText);
+        if (!parsed.valid) {
+            root.qpTimeInputHasError = true;
+            root.qpTimeInputErrorText = parsed.error;
+            return false;
+        }
+        root.qpTimeInputHasError = false;
+        root.qpTimeInputErrorText = "";
+        root.quickPlaybackOffset = parsed.offsetSec;
+        root.startQuickPlaybackAtUiTime(parsed.uiTimeMs);
+        return true;
     }
 
     function formatTime(date) {
@@ -791,6 +864,8 @@ FocusScope {
             quickPlaybackMotionSearchStartMs = -1;
             quickPlaybackRecorderInfo = null;
             quickPlaybackSearchEndDate = null;
+            qpTimeInputHasError = false;
+            qpTimeInputErrorText = "";
             quickPlaybackTimer.stop();
             isRestoringLiveView = true;
             restoringLiveViewTimer.restart();
@@ -3517,7 +3592,7 @@ FocusScope {
                     bottomMargin: 2
                 }
                 height: 24
-                spacing: 8
+                spacing: 6
 
                 CctvButton {
                     id: qpPlayPauseBtn
@@ -3556,21 +3631,149 @@ FocusScope {
                     ToolTip.text: root.isQuickPlaybackPaused ? qsTr("LNG_00128") : qsTr("LNG_00129")
                 }
 
-                Text {
-                    id: qpTimeDisplay
-                    Layout.minimumWidth: 100
-                    color: Theme.osdText
-                    font.pixelSize: 11
+                TextField {
+                    id: qpTimeInput
+                    Layout.preferredWidth: 66
+                    Layout.minimumWidth: 58
+                    Layout.preferredHeight: 20
+                    visible: parent.width > 220
+                    focusPolicy: Qt.ClickFocus
+                    selectByMouse: true
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                    leftPadding: 4
+                    rightPadding: 4
+                    topPadding: 0
+                    bottomPadding: 0
+                    font.pixelSize: 10
                     font.bold: true
-                    visible: parent.width > 250
-                    text: {
-                        if (!root.quickPlaybackActivationTime) return "--:--:-- (now)";
-                        var currentD = new Date(root.quickPlaybackActivationTime.getTime() - (1800 - root.quickPlaybackOffset) * 1000);
-                        return root.formatTime(currentD) + " (" + root.formatRelativeTime(root.quickPlaybackOffset) + ")";
+                    color: root.qpTimeInputHasError ? Theme.osdDanger : Theme.osdText
+                    placeholderText: "HH:mm:ss"
+                    text: "--:--:--"
+                    function syncFromPlayhead() {
+                        if (!activeFocus) {
+                            text = root.quickPlaybackActivationTime
+                                ? root.formatTime(new Date(root.quickPlaybackActivationTime.getTime() - (1800 - root.quickPlaybackOffset) * 1000))
+                                : "--:--:--";
+                        }
+                    }
+                    Component.onCompleted: syncFromPlayhead()
+                    Connections {
+                        target: root
+                        function onQuickPlaybackOffsetChanged() { qpTimeInput.syncFromPlayhead(); }
+                        function onQuickPlaybackActivationTimeChanged() { qpTimeInput.syncFromPlayhead(); }
+                    }
+                    background: Rectangle {
+                        color: qpTimeInput.activeFocus ? Theme.rgba(Theme.osdBgStrong, 0.96) : Theme.rgba(Theme.osdBgStrong, 0.65)
+                        radius: 4
+                        border.color: root.qpTimeInputHasError ? Theme.osdDanger : (qpTimeInput.activeFocus ? Theme.osdAccent : Theme.rgba(Theme.osdText, 0.28))
+                        border.width: 1
+                    }
+                    onActiveFocusChanged: {
+                        if (!activeFocus) {
+                            root.qpTimeInputHasError = false;
+                            root.qpTimeInputErrorText = "";
+                            qpTimeInput.syncFromPlayhead();
+                        }
+                    }
+                    onTextEdited: {
+                        if (root.qpTimeInputHasError) {
+                            root.qpTimeInputHasError = false;
+                            root.qpTimeInputErrorText = "";
+                        }
+                    }
+                    onAccepted: {
+                        if (root.seekQuickPlaybackToTimeText(text)) {
+                            focus = false;
+                            root.requestViewportFocus();
+                            qpTimeInput.syncFromPlayhead();
+                        }
+                    }
+                    Keys.onEscapePressed: {
+                        root.qpTimeInputHasError = false;
+                        root.qpTimeInputErrorText = "";
+                        focus = false;
+                        root.requestViewportFocus();
+                        qpTimeInput.syncFromPlayhead();
+                    }
+                    ToolTip.delay: root.qpTimeInputHasError ? 0 : Compact.toolTipDelay
+                    ToolTip.timeout: Compact.toolTipTimeout
+                    ToolTip.visible: hovered || (activeFocus && root.qpTimeInputHasError)
+                    ToolTip.text: {
+                        if (root.qpTimeInputHasError && root.qpTimeInputErrorText !== "") {
+                            return root.qpTimeInputErrorText;
+                        }
+                        if (!root.quickPlaybackActivationTime) return qsTr("LNG_01202");
+                        var wEnd = root.quickPlaybackActivationTime;
+                        var wStart = new Date(wEnd.getTime() - 1800000);
+                        return qsTr("LNG_01204").arg(root.formatTime(wStart)).arg(root.formatTime(wEnd));
                     }
                 }
 
+                Text {
+                    id: qpTimeDisplay
+                    color: Theme.osdTextMuted
+                    font.pixelSize: 10
+                    font.bold: true
+                    visible: parent.width > 300
+                    text: root.quickPlaybackActivationTime ? ("(" + root.formatRelativeTime(root.quickPlaybackOffset) + ")") : ""
+                }
+
                 Item { Layout.fillWidth: true }
+
+                CctvButton {
+                    id: qpOpenArchiveBtn
+                    focusPolicy: Qt.NoFocus
+                    isMini: true
+                    isTransparent: true
+                    visible: root.isHikvision && root.recorderIp !== ""
+                    iconSource: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(qpOpenArchiveBtn.hovered ? Theme.osdAccent : Theme.osdText) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2'></rect><polygon points='10 8 16 12 10 16 10 8'></polygon></svg>"
+                    background: Rectangle {
+                        color: qpOpenArchiveBtn.pressed ? Theme.rgba(Theme.osdText, 0.22) : (qpOpenArchiveBtn.hovered ? Theme.rgba(Theme.osdText, 0.14) : "transparent")
+                        radius: height / 2
+                        border.color: qpOpenArchiveBtn.hovered ? Theme.osdAccent : Theme.rgba(Theme.osdText, 0.22)
+                        border.width: 1
+                    }
+                    onClicked: {
+                        var recInfo = root.buildCurrentRecorderInfo();
+                        var camName = root.cameraNameInfo || ("Camera " + root.channelId);
+                        var targetMs = root.getQuickPlaybackPlayheadUiMs();
+                        rootWindow.openPlaybackWindow(recInfo, root.channelId, camName, targetMs);
+                    }
+                    ToolTip.delay: Compact.toolTipDelay
+                    ToolTip.timeout: Compact.toolTipTimeout
+                    ToolTip.visible: hovered
+                    ToolTip.text: qsTr("LNG_01200")
+                }
+
+                CctvButton {
+                    id: qpDownloadBtn
+                    focusPolicy: Qt.NoFocus
+                    isMini: true
+                    isTransparent: true
+                    visible: root.isHikvision && root.recorderIp !== ""
+                    iconSource: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(qpDownloadBtn.hovered ? Theme.osdAccent : Theme.osdText) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'></path><polyline points='7 10 12 15 17 10'></polyline><line x1='12' y1='15' x2='12' y2='3'></line></svg>"
+                    background: Rectangle {
+                        color: qpDownloadBtn.pressed ? Theme.rgba(Theme.osdText, 0.22) : (qpDownloadBtn.hovered ? Theme.rgba(Theme.osdText, 0.14) : "transparent")
+                        radius: height / 2
+                        border.color: qpDownloadBtn.hovered ? Theme.osdAccent : Theme.rgba(Theme.osdText, 0.22)
+                        border.width: 1
+                    }
+                    onClicked: {
+                        var recInfo = root.buildCurrentRecorderInfo();
+                        var camName = root.cameraNameInfo || ("Camera " + root.channelId);
+                        var playheadMs = root.getQuickPlaybackPlayheadUiMs();
+                        var nowMs = root.quickPlaybackActivationTime ? root.quickPlaybackActivationTime.getTime() : Date.now();
+                        if (playheadMs <= 0) playheadMs = nowMs - 15 * 60000;
+                        var endMs = Math.min(nowMs, playheadMs + 15 * 60000);
+                        var startMs = (endMs - playheadMs < 60000) ? Math.max(nowMs - 1800000, endMs - 15 * 60000) : playheadMs;
+                        rootWindow.openDownloadDialogForCamera(recInfo, root.channelId, camName, new Date(startMs), new Date(endMs));
+                    }
+                    ToolTip.delay: Compact.toolTipDelay
+                    ToolTip.timeout: Compact.toolTipTimeout
+                    ToolTip.visible: hovered
+                    ToolTip.text: qsTr("LNG_01201")
+                }
 
                 CctvButton {
                     id: qpSpeedBtn

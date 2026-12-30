@@ -1,3 +1,9 @@
+3.4.4-beta.2
+  * Highlighted all WebUI Close buttons with semantic danger tokens across every theme (including Cloud Dark/Light) and added matching accent frame around the main window panel
+  * Labeled the WebUI active main view and displayed Enabled, Active, and conditional Errors camera counts
+  * Added editable HH:mm:ss time input to viewport Quick Playback with validation against the visible 30-minute timeline range (including midnight wrap)
+  * Added Quick Playback buttons to open Archive Playback (1x1) at the current playhead time and open the Download dialog pre-selected for that camera only
+
 3.4.4-beta.1
   * Logged and displayed the exact Hikvision SDK error code (NET_DVR_GetLastError) when NVR/DVR work-state polling fails in NvrStatusWorker (#20)
   * Added ref-counted HikvisionManager::acquireSession()/releaseSession() and switched NvrStatusWorker, PTZ worker, and discovery warm-up to prevent shared-session use-after-logout races

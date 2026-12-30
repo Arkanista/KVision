@@ -45,7 +45,9 @@
     --ok-hover: #4ade80;
     --ok-bg: #102819;
     --err: #ef4444;
+    --err-solid: #d63333;
     --err-bg: #2a1414;
+    --on-danger: #ffffff;
     --info: #38bdf8;
     --info-bg: #0f2230;
     --purple: #a855f7;
@@ -693,8 +695,13 @@
     background: var(--accent);
     letter-spacing: 0.02em;
   }
+  .window-fieldset,
   .aux-fieldset {
     border-color: var(--accent);
+  }
+  .section-status .active-label {
+    color: var(--muted);
+    font-weight: 600;
   }
   .section-head {
     display: flex;
@@ -948,7 +955,7 @@
   .pill.ok { color: var(--ok); border-color: var(--ok); background: var(--ok-bg); }
   .pill.warn { color: var(--warn); border-color: var(--warn); background: var(--warn-bg); }
   button.danger { border-color: var(--err); color: var(--err); background: var(--err-bg); }
-  button.danger:hover:not(:disabled) { border-color: var(--err); background: var(--err); color: #ffffff; }
+  button.danger:hover:not(:disabled) { border-color: var(--err-solid); background: var(--err-solid); color: var(--on-danger); }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
 </style>
 </head>
@@ -998,13 +1005,17 @@
     </div>
   </div>
 
-  <fieldset class="collapsible" data-section="main">
+  <fieldset class="collapsible window-fieldset" data-section="main">
     <legend><span class="chev">&#9662;</span><span data-l="layouts">Layouts</span> &bull; <span data-l="mainWindowLabel">Main window</span></legend>
     <div class="fs-body">
       <div class="section-head">
         <div class="section-status">
           <span class="dot" id="mainDot"></span>
+          <span class="active-label" id="mainActiveLabel" data-l="activeViewLabel">Active view:</span>
           <span class="active-name" id="mainActiveName">&hellip;</span>
+          <span class="pill" id="mainCamsEnabledPill" style="display:none;"></span>
+          <span class="pill ok" id="mainCamsActivePill" style="display:none;"></span>
+          <span class="pill err" id="mainCamsErrorPill" style="display:none;"></span>
           <span class="aux-gpu-pill" id="mainGpuPill" style="display:none;"></span>
         </div>
         <div class="section-actions">
@@ -1241,7 +1252,7 @@
         <span class="pill" id="captureTimePill" style="display:none;"></span>
         <button type="button" class="primary" id="captureFramesBtn" data-l="captureFrames">Capture frames to view</button>
         <button type="button" id="clearFramesBtn" style="display:none;" data-l="clearFrames">Clear frames</button>
-        <button type="button" id="closeGridBtn" data-l="close">Close</button>
+        <button type="button" class="danger" id="closeGridBtn" data-l="close">Close</button>
       </div>
     </div>
     <div class="grid-stage" id="gridStage">
@@ -1259,7 +1270,7 @@
       </div>
       <div class="modal-actions">
         <button type="button" class="primary" id="nvrCheckNowBtn" data-l="nvrCheckNow">Check now</button>
-        <button type="button" id="closeNvrBtn" data-l="close">Close</button>
+        <button type="button" class="danger" id="closeNvrBtn" data-l="close">Close</button>
       </div>
     </div>
     <div class="dialog-body" id="nvrBody"></div>
@@ -1275,7 +1286,7 @@
       </div>
       <div class="modal-actions">
         <button type="button" id="refreshAuditBtn" data-l="refresh">Refresh</button>
-        <button type="button" id="closeAuditBtn" data-l="close">Close</button>
+        <button type="button" class="danger" id="closeAuditBtn" data-l="close">Close</button>
       </div>
     </div>
     <div class="dialog-body">
@@ -1298,7 +1309,7 @@
       <div class="modal-actions">
         <button type="button" class="primary" id="createBackupBtn" data-l="createBackupNow">Create backup now</button>
         <button type="button" id="refreshBackupsBtn" data-l="refresh">Refresh</button>
-        <button type="button" id="closeBackupsBtn" data-l="close">Close</button>
+        <button type="button" class="danger" id="closeBackupsBtn" data-l="close">Close</button>
       </div>
     </div>
     <div class="dialog-body">
@@ -1314,7 +1325,7 @@
   <div class="modal dialog-modal narrow">
     <div class="modal-header">
       <div class="modal-title" data-l="restoreDialogTitle">Restore configuration backup</div>
-      <button type="button" id="closeRestoreConfirmBtn" data-l="close">Close</button>
+      <button type="button" class="danger" id="closeRestoreConfirmBtn" data-l="close">Close</button>
     </div>
     <div class="dialog-body">
       <div class="banner" id="restoreStep1Banner"></div>
@@ -1345,7 +1356,7 @@
         <span class="pill" id="statsSlotsPill">GPU: --</span>
         <span class="pill" id="statsGpuNamePill" style="display:none;"></span>
       </div>
-      <button type="button" id="closeStatsBtn" data-l="close">Close</button>
+      <button type="button" class="danger" id="closeStatsBtn" data-l="close">Close</button>
     </div>
     <div class="stats-body">
       <div class="stat-card">
@@ -1426,7 +1437,7 @@ function applyWebUiTheme(tokens) {
     accent: "--accent", accentHover: "--accent-hover",
     accentBg: "--accent-bg", warn: "--warn", warnHover: "--warn-hover", warnBg: "--warn-bg",
     warnText: "--warn-text", ok: "--ok", okBright: "--ok-bright", okHover: "--ok-hover",
-    okBg: "--ok-bg", err: "--err", errBg: "--err-bg", info: "--info", infoBg: "--info-bg",
+    okBg: "--ok-bg", err: "--err", errSolid: "--err-solid", errBg: "--err-bg", onDanger: "--on-danger", info: "--info", infoBg: "--info-bg",
     purple: "--purple", badgeBg: "--badge-bg", badgeBorder: "--badge-border", badgeText: "--badge-text",
     chartBg: "--chart-bg", chartGrid: "--chart-grid", chartTotal: "--chart-total",
     chartApp: "--chart-app", chartNet: "--chart-net", backdrop: "--backdrop",
@@ -1895,6 +1906,7 @@ function render(s) {
     rwp: s.rememberWindowPlacement, ral: s.rememberAuxiliaryLayouts,
     diagOn: s.enableDiagnosticLogs, diagLog: s.diagnosticLog, nvr: s.nvr,
     mainGpu: s.mainGpuActive,
+    mainSummary: s.mainViewSummary,
     cur: s.currentLayout, stream: s.streamMode, videoDecodingMode: s.videoDecodingMode,
     performanceProfile: s.performanceProfile,
     ecoMaxFps: s.ecoMaxFps,
@@ -1979,6 +1991,29 @@ function render(s) {
   } else {
     el("mainActiveName").textContent = labels.auxNoLayout || "No layout selected";
     el("mainActiveName").className = "active-name empty";
+  }
+  const mainSum = s.mainViewSummary || null;
+  const mainCamsEnabledPill = el("mainCamsEnabledPill");
+  const mainCamsActivePill = el("mainCamsActivePill");
+  const mainCamsErrorPill = el("mainCamsErrorPill");
+  if (mainSum) {
+    const enCount = Number(mainSum.active || 0);
+    const actCount = Number(mainSum.flowing || 0);
+    const errCount = Number(mainSum.error || 0);
+    mainCamsEnabledPill.textContent = (labels.camerasEnabledLabel || "Enabled") + ": " + enCount;
+    mainCamsEnabledPill.style.display = "inline-flex";
+    mainCamsActivePill.textContent = (labels.camerasActiveLabel || "Active") + ": " + actCount;
+    mainCamsActivePill.style.display = "inline-flex";
+    if (errCount > 0) {
+      mainCamsErrorPill.textContent = (labels.camerasErrorLabel || "Errors") + ": " + errCount;
+      mainCamsErrorPill.style.display = "inline-flex";
+    } else {
+      mainCamsErrorPill.style.display = "none";
+    }
+  } else {
+    mainCamsEnabledPill.style.display = "none";
+    mainCamsActivePill.style.display = "none";
+    mainCamsErrorPill.style.display = "none";
   }
   const mainGpuPill = el("mainGpuPill");
   if ((s.mainGpuActive || 0) > 0) {
@@ -2170,7 +2205,7 @@ function render(s) {
     actions.appendChild(mkBtn(labels.closeWindow || "Close window", null, () => {
       const msg = (labels.closeAuxConfirm || "Close auxiliary window #%1?").replace("%1", String(w.auxId));
       if (confirm(msg)) send("aux-close", w.auxId);
-    }, "warn"));
+    }, "danger"));
     head.appendChild(actions);
 
     body.appendChild(head);

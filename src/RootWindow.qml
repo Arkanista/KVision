@@ -1058,6 +1058,22 @@ ApplicationWindow {
                 }
             }
             var mainGpuActive = 0;
+            var mainViewSummary = null;
+            var activeMainView = (stackLayout.currentIndex >= 0 && stackLayout.currentIndex < layoutRepeater.count)
+                ? layoutRepeater.itemAt(stackLayout.currentIndex)
+                : null;
+            if (activeMainView && typeof activeMainView.getGridSnapshot === "function") {
+                var mainSnap = activeMainView.getGridSnapshot();
+                if (mainSnap && mainSnap.summary) {
+                    mainViewSummary = {
+                        total: mainSnap.summary.total || 0,
+                        active: mainSnap.summary.active || 0,
+                        flowing: mainSnap.summary.flowing || 0,
+                        connecting: mainSnap.summary.connecting || 0,
+                        error: mainSnap.summary.error || 0
+                    };
+                }
+            }
             var auxWindows = [];
             var allWins = Context.activeWindows();
             for (var wi = 0; wi < allWins.length; ++wi) {
@@ -1112,6 +1128,7 @@ ApplicationWindow {
                     errorCount: NvrStatusManager.errors.length
                 },
                 mainGpuActive: mainGpuActive,
+                mainViewSummary: mainViewSummary,
                 currentLayout: stackLayout.currentIndex,
                 currentLayoutName: mainCurrentLayoutName,
                 currentLayoutBadgeColor: mainCurrentLayoutBadgeColor,
@@ -1313,7 +1330,11 @@ ApplicationWindow {
                     auditColIp: qsTr("LNG_01071"),
                     auditColUser: qsTr("LNG_01072"),
                     auditColAction: qsTr("LNG_01073"),
-                    auditColDetail: qsTr("LNG_01074")
+                    auditColDetail: qsTr("LNG_01074"),
+                    activeViewLabel: qsTr("LNG_01196"),
+                    camerasEnabledLabel: qsTr("LNG_01197"),
+                    camerasActiveLabel: qsTr("LNG_01198"),
+                    camerasErrorLabel: qsTr("LNG_01199")
                 }
             });
         }
@@ -2770,10 +2791,11 @@ ApplicationWindow {
         Context.startAuxiliaryProcess();
     }
 
-    function openPlaybackWindow(recInfo, channelId, cameraName) {
+    function openPlaybackWindow(recInfo, channelId, cameraName, targetPlayheadMs) {
+        var initialMs = (targetPlayheadMs !== undefined && targetPlayheadMs > 0) ? targetPlayheadMs : -1;
         if (playbackWindowLoader.active) {
             if (playbackWindowLoader.item) {
-                playbackWindowLoader.item.loadSingleCamera(recInfo, channelId, cameraName);
+                playbackWindowLoader.item.loadSingleCamera(recInfo, channelId, cameraName, initialMs);
                 playbackWindowLoader.item.show();
                 playbackWindowLoader.item.raise();
             }
@@ -2782,11 +2804,43 @@ ApplicationWindow {
                 "recorderInfo": recInfo,
                 "channelId": channelId,
                 "cameraName": cameraName,
+                "initialPlayheadTimeMs": initialMs,
                 "width": rootWindow.width * 0.9,
                 "height": rootWindow.height * 0.9
             });
             playbackWindowLoader.active = true;
         }
+    }
+
+    function openDownloadDialogForCamera(recInfo, channelId, cameraName, startDt, endDt) {
+        if (!recInfo || !recInfo.ip || String(recInfo.ip).trim() === "") return;
+        var sdkPort = parseInt(recInfo.sdkPort || recInfo.port || 8000, 10) || 8000;
+        var httpPort = parseInt(recInfo.httpPort || (recInfo.port == 8000 ? 80 : recInfo.port) || 80, 10) || 80;
+        var rtspPort = parseInt(recInfo.rtspPort || 554, 10) || 554;
+        var recIp = String(recInfo.ip).trim();
+        var recRecord = findRecorderByIp(recIp);
+        var recName = (recInfo.name && String(recInfo.name).trim() !== "")
+            ? String(recInfo.name).trim()
+            : ((recRecord && recRecord.name && String(recRecord.name).trim() !== "") ? String(recRecord.name).trim() : recIp);
+        var camEntry = {
+            ip: recIp,
+            port: sdkPort,
+            sdkPort: sdkPort,
+            httpPort: httpPort,
+            rtspPort: rtspPort,
+            remoteRecorder: !!(recInfo.remoteRecorder || (recRecord && recRecord.remoteRecorder)),
+            username: recInfo.username || (recRecord ? recRecord.username || "" : ""),
+            password: recInfo.password || (recRecord ? recRecord.password || "" : ""),
+            channelId: channelId,
+            recorderName: recName,
+            cameraName: (cameraName && String(cameraName).trim() !== "") ? String(cameraName).trim() : ("Ch " + channelId),
+            downloadEnabled: true
+        };
+        liveDownloadDialog.activeCamerasList = [camEntry];
+        liveDownloadDialog.targetDate = startDt || new Date();
+        liveDownloadDialog.initialStartTime = startDt || null;
+        liveDownloadDialog.initialEndTime = endDt || null;
+        liveDownloadDialog.open();
     }
 
     function openPlaybackWindowEmpty() {

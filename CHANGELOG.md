@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.4.4-beta.2] - 2026-12-30
+
+KVision VMS **3.4.4-beta.2** (pre-release) improves WebUI clarity and theme consistency, and adds direct time jump, Archive (`1×1`), and single-camera Download controls to viewport Quick Playback.
+
+### WebUI Improvements
+
+* **Highlighted Close buttons across all themes**: All modal **Close** buttons and auxiliary **Close window** actions now use semantic danger styling (`--err`, `--err-solid`, `--err-bg`, `--on-danger`) so they stay clearly highlighted in every theme, including Cloud Dark and Cloud Light.
+* **Matching main window frame**: The main window panel now shares the same accent border frame as auxiliary window panels.
+* **Labeled active view & live camera counts**: The WebUI main window header now explicitly labels the **Active view**, displays **Enabled** and **Active** camera counts, and shows an **Errors** badge whenever any camera on the active view is in an error state.
+
+### Viewport Quick Playback
+
+* **Editable `HH:mm:ss` time input**: Type a time directly in Quick Playback (`H:mm:ss` or `HH:mm:ss`) and press `Enter` to seek, validated against the visible 30-minute timeline range (including midnight wrap).
+* **Open in Archive (`1×1`) at playhead time**: New Quick Playback button opens the Archive Playback window in `1×1` mode positioned at the exact current playhead timestamp.
+* **Single-camera Download shortcut**: New Quick Playback button opens the Download dialog pre-populated exclusively for that camera with a convenient range starting at the current playhead.
+
 ## [3.4.4-beta.1] - 2026-12-30
 
 KVision VMS **3.4.4-beta.1** (pre-release) hardens Hikvision SDK session lifetime and NVR/DVR status diagnostics following #20.
