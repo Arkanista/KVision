@@ -708,7 +708,7 @@
   .section-head {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 8px 12px;
     margin-bottom: 10px;
@@ -717,11 +717,27 @@
   }
   .section-status {
     display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 12px;
+    min-width: 0;
+  }
+  .section-status-row {
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    font-size: 12px;
     min-width: 0;
+  }
+  .section-status-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .section-status-pills:empty {
+    display: none;
   }
   .section-status .active-name {
     font-weight: 700;
@@ -736,6 +752,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: flex-end;
+    margin-left: auto;
     gap: 6px;
   }
   .section-actions button {
@@ -1018,14 +1036,18 @@
     <div class="fs-body">
       <div class="section-head">
         <div class="section-status">
-          <span class="dot" id="mainDot"></span>
-          <span class="active-label" id="mainActiveLabel" data-l="activeViewLabel">Active view:</span>
-          <span class="active-name" id="mainActiveName">&hellip;</span>
-          <span class="pill" id="mainCamsEnabledPill" style="display:none;"></span>
-          <span class="pill ok" id="mainCamsActivePill" style="display:none;"></span>
-          <span class="pill warn" id="mainCamsQpPill" style="display:none;"></span>
-          <span class="pill err" id="mainCamsErrorPill" style="display:none;"></span>
-          <span class="aux-gpu-pill" id="mainGpuPill" style="display:none;"></span>
+          <div class="section-status-row">
+            <span class="dot" id="mainDot"></span>
+            <span class="active-label" id="mainActiveLabel" data-l="activeViewLabel">Active view:</span>
+            <span class="active-name" id="mainActiveName">&hellip;</span>
+          </div>
+          <div class="section-status-pills">
+            <span class="pill" id="mainCamsEnabledPill" style="display:none;"></span>
+            <span class="pill ok" id="mainCamsActivePill" style="display:none;"></span>
+            <span class="pill warn" id="mainCamsQpPill" style="display:none;"></span>
+            <span class="pill err" id="mainCamsErrorPill" style="display:none;"></span>
+            <span class="aux-gpu-pill" id="mainGpuPill" style="display:none;"></span>
+          </div>
         </div>
         <div class="section-actions">
           <button type="button" id="mainFsBtn" aria-pressed="false" data-icon="fullscreen"><span id="mainFsText" data-l="fullScreen">Fullscreen</span></button>
@@ -2237,16 +2259,18 @@ function render(s) {
 
     const status = document.createElement("div");
     status.className = "section-status";
+    const statusRow = document.createElement("div");
+    statusRow.className = "section-status-row";
     const dot = document.createElement("span");
     dot.className = "dot";
     const matched = layoutMap[w.layoutIndex];
     dot.style.background = (w.layoutIndex >= 0 && matched && matched.badgeColor) ? matched.badgeColor : cssVar("--subtle", "#475569");
-    status.appendChild(dot);
+    statusRow.appendChild(dot);
 
     const activeLbl = document.createElement("span");
     activeLbl.className = "active-label";
     activeLbl.textContent = labels.activeViewLabel || "Active view:";
-    status.appendChild(activeLbl);
+    statusRow.appendChild(activeLbl);
 
     const nameEl = document.createElement("span");
     if (w.layoutIndex >= 0 && w.layoutName) {
@@ -2256,13 +2280,17 @@ function render(s) {
       nameEl.className = "active-name empty";
       nameEl.textContent = labels.auxNoLayout || "No layout selected";
     }
-    status.appendChild(nameEl);
+    statusRow.appendChild(nameEl);
+    status.appendChild(statusRow);
 
     if ((w.gpuActive || 0) > 0) {
+      const pillsRow = document.createElement("div");
+      pillsRow.className = "section-status-pills";
       const gp = document.createElement("span");
       gp.className = "aux-gpu-pill";
       gp.textContent = "GPU: " + w.gpuActive;
-      status.appendChild(gp);
+      pillsRow.appendChild(gp);
+      status.appendChild(pillsRow);
     }
     head.appendChild(status);
 
