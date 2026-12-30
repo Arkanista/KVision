@@ -1,16 +1,9 @@
-3.4.4-beta.2
-  * Highlighted all WebUI Close buttons with semantic danger tokens across every theme (including Cloud Dark/Light) and added matching accent frame around the main window panel
-  * Labeled the WebUI active main and auxiliary views, displayed Enabled/Active/Quick playback/Errors camera counts, and added built-in SVG icons to WebUI buttons
-  * Added editable HH:mm:ss time input, Archive (1x1) at playhead time, and single-camera Download shortcuts to viewport Quick Playback
-  * Made the viewport Quick Playback bar floating (2 px margin, rounded corners) and vertically draggable via a centered grip handle (double-click to reset)
-  * Localized HikvisionArchivePlayer Connecting.../Loading archive... messages, fixed Quick Playback slider binding loss and early-seek races, narrowed Quick Playback search window, and normalized host/channel matching
-  * Restricted Snap Store builds and publishing in release-tag.yml to stable releases (skipping pre-release/beta tags)
-
-3.4.4-beta.1
+3.4.4
   * Logged and displayed the exact Hikvision SDK error code (NET_DVR_GetLastError) when NVR/DVR work-state polling fails in NvrStatusWorker (#20)
-  * Added ref-counted HikvisionManager::acquireSession()/releaseSession() and switched NvrStatusWorker, PTZ worker, and discovery warm-up to prevent shared-session use-after-logout races
-  * Added HikvisionManager::invalidateSession() and SdkLoginGuard::isStaleSessionError() to evict/retire dead SDK handles and retry once on dropped-connection or invalid-user errors (7, 8, 9, 10, 12, 73, 102, 154)
-  * Included SdkLoginGuard backoff protection for automatic SDK login retries after auth/lockout errors (1, 47, 153)
+  * Added ref-counted HikvisionManager::acquireSession()/releaseSession(), stale-session eviction/retry (invalidateSession, SdkLoginGuard::isStaleSessionError), and SdkLoginGuard auth/lockout backoff (errors 1, 47, 153)
+  * Made viewport Quick Playback floating and vertically draggable with an editable HH:mm:ss time input, Archive (1x1) at playhead time, single-camera Download shortcut, localized status messages, and fixed slider/early-seek handling
+  * Highlighted all WebUI Close buttons with semantic danger tokens across every theme, added matching accent frame on the main window panel, stacked status badges (Enabled/Active/Quick playback/Errors/GPU) below Active view with right-aligned actions, and added built-in SVG icons
+  * Restricted Snap Store builds and publishing in release-tag.yml to stable releases (skipping pre-release/beta tags)
 
 3.4.3
   * Fixed bottom-clipped recorder actions dropdown menu in RecorderCard.qml by rendering in Overlay.overlay with automatic upward flip and window bounds clamping (#20)

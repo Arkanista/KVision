@@ -2,28 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
-## [3.4.4-beta.2] - 2026-12-30
+## [3.4.4] - 2026-12-30
 
-KVision VMS **3.4.4-beta.2** (pre-release) improves WebUI clarity and theme consistency, and adds direct time jump, Archive (`1×1`), and single-camera Download controls to viewport Quick Playback.
-
-### WebUI Improvements
-
-* **Highlighted Close buttons across all themes**: All modal **Close** buttons and auxiliary **Close window** actions now use semantic danger styling (`--err`, `--err-solid`, `--err-bg`, `--on-danger`) so they stay clearly highlighted in every theme, including Cloud Dark and Cloud Light.
-* **Matching main window frame**: The main window panel now shares the same accent border frame as auxiliary window panels.
-* **Labeled active view & live camera counts**: The WebUI main window header now explicitly labels the **Active view**, displays **Enabled** and **Active** camera counts, shows a dedicated **Quick playback** badge instead of flagging Quick Playback tiles as errors, and shows an **Errors** badge whenever any camera on the active view is in an error state. Auxiliary window panels now also include the **Active view** label.
-* **SVG icons on WebUI buttons**: Reused existing built-in vector icons across WebUI action buttons, modal controls, and dynamic Fullscreen / Hide badges toggles.
-
-### Viewport Quick Playback
-
-* **Editable `HH:mm:ss` time input**: Type a time directly in Quick Playback (`H:mm:ss` or `HH:mm:ss`) and press `Enter` to seek, validated against the visible 30-minute timeline range (including midnight wrap).
-* **Open in Archive (`1×1`) at playhead time**: New Quick Playback button opens the Archive Playback window in `1×1` mode positioned at the exact current playhead timestamp.
-* **Single-camera Download shortcut**: New Quick Playback button opens the Download dialog pre-populated exclusively for that camera with a convenient range starting at the current playhead.
-* **Floating & vertically draggable playback bar**: The Quick Playback module now floats with a 2 px viewport margin and rounded corners, and includes a centered drag grip to move it vertically (revealing video underneath; double-click to reset to the bottom).
-* **Localized status messages & faster, safer seeking**: Localized `"Connecting..."` and `"Loading archive..."` in `HikvisionArchivePlayer`, fixed `qpSlider` binding loss and early-seek race conditions when moving the playhead before availability finishes loading, narrowed the Quick Playback search window (`-90 min..+10 min` when clock offset is known, `-3 h..+1 h` otherwise) for faster availability bars, and normalized host/channel signal matching.
-
-## [3.4.4-beta.1] - 2026-12-30
-
-KVision VMS **3.4.4-beta.1** (pre-release) hardens Hikvision SDK session lifetime and NVR/DVR status diagnostics following #20.
+KVision VMS **3.4.4** hardens Hikvision SDK session lifetime and NVR/DVR status diagnostics following #20, adds a floating draggable viewport Quick Playback bar with direct time jump, Archive (`1×1`), and single-camera Download shortcuts, improves WebUI clarity and theme consistency, and restricts Snap Store publishing to stable releases.
 
 ### NVR/DVR Status & SDK Session Reliability
 
@@ -31,6 +12,24 @@ KVision VMS **3.4.4-beta.1** (pre-release) hardens Hikvision SDK session lifetim
 * **Ref-counted shared-session safety**: Added `HikvisionManager::acquireSession()` / `releaseSession()` and switched NVR status checks, PTZ/keyframe workers, and discovery warm-up to use them so reusing a shared session holds a reference and cannot be logged out underneath an active SDK call. Legacy `getSession()` no longer returns un-refcounted shared handles.
 * **Automatic stale-session eviction & single retry**: Added `HikvisionManager::invalidateSession()` and `SdkLoginGuard::isStaleSessionError()` (`7, 8, 9, 10, 12, 73, 102, 154`) so dead or dropped SDK sessions are evicted (or safely retired for shared sessions) and retried once on NVR status checks instead of staying cached indefinitely.
 * **SDK login lockout/auth-failure backoff (`SdkLoginGuard`)**: Automatic background login retries now back off after Hikvision authentication or lockout errors (`1, 47, 153`) to avoid exhausting the recorder's failed-login threshold or extending an existing lockout.
+
+### Viewport Quick Playback
+
+* **Floating & vertically draggable playback bar**: The Quick Playback module now floats with a 2 px viewport margin and rounded corners, and includes a centered drag grip to move it vertically (revealing video underneath; double-click to reset to the bottom).
+* **Editable `HH:mm:ss` time input**: Type a time directly in Quick Playback (`H:mm:ss` or `HH:mm:ss`) and press `Enter` to seek, validated against the visible 30-minute timeline range (including midnight wrap).
+* **Open in Archive (`1×1`) at playhead time**: New Quick Playback button opens the Archive Playback window in `1×1` mode positioned at the exact current playhead timestamp.
+* **Single-camera Download shortcut**: New Quick Playback button opens the Download dialog pre-populated exclusively for that camera with a convenient range starting at the current playhead.
+* **Localized status messages & faster, safer seeking**: Localized `"Connecting..."` and `"Loading archive..."` in `HikvisionArchivePlayer`, fixed `qpSlider` binding loss and early-seek race conditions when moving the playhead before availability finishes loading, narrowed the Quick Playback search window (`-90 min..+10 min` when clock offset is known, `-3 h..+1 h` otherwise) for faster availability bars, and normalized host/channel signal matching.
+
+### WebUI Improvements
+
+* **Highlighted Close buttons across all themes**: All modal **Close** buttons and auxiliary **Close window** actions now use semantic danger styling (`--err`, `--err-solid`, `--err-bg`, `--on-danger`) so they stay clearly highlighted in every theme, including Cloud Dark and Cloud Light.
+* **Matching main window frame & cleaner header layout**: The main window panel shares the same accent border frame as auxiliary window panels. Both main and auxiliary headers explicitly label the **Active view** with status badges (**Enabled**, **Active**, **Quick playback**, **Errors**, **GPU**) stacked beneath and action buttons aligned cleanly to the right.
+* **SVG icons on WebUI buttons**: Reused existing built-in vector icons across WebUI action buttons, modal controls, and dynamic Fullscreen / Hide badges toggles.
+
+### CI & Packaging
+
+* **Snap builds restricted to stable releases**: `release-tag.yml` now skips Snap Store builds and publishing on pre-release/beta tags.
 
 ## [3.4.3] - 2026-12-30
 

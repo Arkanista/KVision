@@ -1,14 +1,12 @@
 kvision (3.4.4-1) unstable; urgency=medium
 
-  * Highlight all WebUI Close buttons with semantic danger tokens across every theme (including Cloud Dark/Light) and add matching accent frame around the main window panel
-  * Label the WebUI active main and auxiliary views, display Enabled/Active/Quick playback/Errors camera counts, and add built-in SVG icons to WebUI buttons
-  * Add editable HH:mm:ss time input, Archive (1x1) at playhead time, and single-camera Download shortcuts to viewport Quick Playback
-  * Make the viewport Quick Playback bar floating (2 px margin, rounded corners) and vertically draggable via a centered grip handle (double-click to reset)
-  * Localize HikvisionArchivePlayer Connecting.../Loading archive... messages, fix Quick Playback slider binding loss and early-seek races, narrow Quick Playback search window, and normalize host/channel matching
+  * Log and display the exact Hikvision SDK error code (NET_DVR_GetLastError) when NVR/DVR work-state polling fails in NvrStatusWorker (#20)
+  * Add ref-counted HikvisionManager::acquireSession()/releaseSession(), stale-session eviction/retry (invalidateSession, SdkLoginGuard::isStaleSessionError), and SdkLoginGuard auth/lockout backoff (errors 1, 47, 153)
+  * Make viewport Quick Playback floating and vertically draggable with an editable HH:mm:ss time input, Archive (1x1) at playhead time, single-camera Download shortcut, localized status messages, and fixed slider/early-seek handling
+  * Highlight all WebUI Close buttons with semantic danger tokens across every theme, add matching accent frame on the main window panel, stack status badges (Enabled/Active/Quick playback/Errors/GPU) below Active view with right-aligned actions, and add built-in SVG icons
   * Restrict Snap Store builds and publishing in release-tag.yml to stable releases (skipping pre-release/beta tags)
-  * Include all v3.4.4-beta.1 Hikvision SDK error code, ref-counted session (acquireSession/releaseSession), stale-session retry, and SdkLoginGuard improvements
 
- -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Wed, 30 Dec 2026 22:00:00 +0100
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Wed, 30 Dec 2026 23:05:00 +0100
 
 kvision (3.4.3-1) unstable; urgency=medium
 

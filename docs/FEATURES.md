@@ -2,7 +2,7 @@
 
 # Detailed Application Features
 
-Complete feature reference for **KVision VMS** through **v3.4.1**.
+Complete feature reference for **KVision VMS** through **v3.4.4**.
 
 **Contents**
 - [Live View Grid, Layout Tools & Multi-Monitor](#-live-view-grid-layout-tools--multi-monitor)
