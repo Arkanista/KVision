@@ -1910,6 +1910,54 @@ ApplicationWindow {
         if (viewSettings.topBarOverlapMode !== diskTopBarOverlapMode) {
             viewSettings.topBarOverlapMode = diskTopBarOverlapMode;
         }
+        var diskRememberTopBarPin = Context.readSetting("View", "rememberTopBarPin", false);
+        if (viewSettings.rememberTopBarPin !== diskRememberTopBarPin) {
+            viewSettings.rememberTopBarPin = diskRememberTopBarPin;
+        }
+        if (viewSettings.showTopBarByDefault && viewSettings.rememberTopBarPin) {
+            // "Pin top bar at start" takes precedence over the remembered state.
+            viewSettings.rememberTopBarPin = false;
+            Context.writeSetting("View", "rememberTopBarPin", false);
+        }
+        var diskTopBarAutoCollapse = Context.readSetting("View", "topBarAutoCollapse", !viewSettings.showTopBarByDefault);
+        if (viewSettings.rememberTopBarPin) {
+            topBarAutoCollapse = diskTopBarAutoCollapse;
+        } else {
+            topBarAutoCollapse = !viewSettings.showTopBarByDefault;
+        }
+    }
+
+    function applyShowTopBarByDefault(enabled) {
+        if (viewSettings.showTopBarByDefault === enabled) return;
+        if (viewSettings.rememberTopBarPin) return;
+        viewSettings.showTopBarByDefault = enabled;
+        Context.writeSetting("View", "showTopBarByDefault", enabled);
+        setTopBarAutoCollapse(!enabled);
+    }
+
+    function setRememberTopBarPin(enabled) {
+        if (viewSettings.rememberTopBarPin === enabled) return;
+        if (enabled && viewSettings.showTopBarByDefault) {
+            // Remembering the pin state replaces the forced start state.
+            viewSettings.showTopBarByDefault = false;
+            Context.writeSetting("View", "showTopBarByDefault", false);
+        }
+        viewSettings.rememberTopBarPin = enabled;
+        Context.writeSetting("View", "rememberTopBarPin", enabled);
+        if (enabled) {
+            Context.writeSetting("View", "topBarAutoCollapse", topBarAutoCollapse);
+        }
+    }
+
+    function setTopBarAutoCollapse(value) {
+        topBarAutoCollapse = value;
+        if (viewSettings.rememberTopBarPin) {
+            Context.writeSetting("View", "topBarAutoCollapse", topBarAutoCollapse);
+        }
+    }
+
+    function toggleTopBarPin() {
+        setTopBarAutoCollapse(!topBarAutoCollapse);
     }
 
     function loadViewportSettings() {
@@ -2690,6 +2738,7 @@ ApplicationWindow {
         property bool hoverControlIcons: true
         property bool showInfoOnHoverOnly: false
         property bool showTopBarByDefault: true
+        property bool rememberTopBarPin: false
         property int topBarTriggerHeight: 12
         property int topBarPersistenceMs: 500
         property int topBarBgTransparency: 40
@@ -3326,7 +3375,7 @@ ApplicationWindow {
             target: topBarLoader.item
             function onRequestQuit() { quitConfirmDialog.open(); }
             function onTogglePin() {
-                rootWindow.topBarAutoCollapse = !rootWindow.topBarAutoCollapse;
+                rootWindow.setTopBarAutoCollapse(!rootWindow.topBarAutoCollapse);
                 if (rootWindow.topBarAutoCollapse) {
                     keepVisibleTimer.restart();
                 }
@@ -4042,6 +4091,8 @@ ApplicationWindow {
         Context.writeSetting("View", "hoverControlIcons", viewSettings.hoverControlIcons);
         Context.writeSetting("View", "showInfoOnHoverOnly", viewSettings.showInfoOnHoverOnly);
         Context.writeSetting("View", "showTopBarByDefault", viewSettings.showTopBarByDefault);
+        Context.writeSetting("View", "rememberTopBarPin", viewSettings.rememberTopBarPin);
+        Context.writeSetting("View", "topBarAutoCollapse", topBarAutoCollapse);
         Context.writeSetting("View", "topBarTriggerHeight", viewSettings.topBarTriggerHeight);
         Context.writeSetting("View", "topBarPersistenceMs", viewSettings.topBarPersistenceMs);
         Context.writeSetting("View", "topBarBgTransparency", viewSettings.topBarBgTransparency);

@@ -38,7 +38,7 @@ ThemedWindow {
     property alias stackLayout: stackLayout
     property alias layoutIndex: stackLayout.currentIndex
     property var selectedLayoutModel: null
-    property bool topBarAutoCollapse: rootWindow ? !rootWindow.viewSettings.showTopBarByDefault : true
+    property bool topBarAutoCollapse: rootWindow ? rootWindow.topBarAutoCollapse : true
 
     onLayoutIndexChanged: {
         if (layoutIndex >= 0 && layoutIndex < layoutsModel.count) {

@@ -34,7 +34,7 @@ ThemedWindow {
     property bool playbackStoppedForDownload: false
 
     property bool sidebarVisible: true
-    property bool topBarAutoCollapse: (typeof rootWindow !== "undefined" && rootWindow) ? !rootWindow.viewSettings.showTopBarByDefault : false
+    property bool topBarAutoCollapse: (typeof rootWindow !== "undefined" && rootWindow) ? rootWindow.topBarAutoCollapse : true
     property bool pointerInTopBar: false
     property bool hideTimelineOption: false
     readonly property bool isBottomPanelFloating: (fullScreenPlayerIndex !== -1) || (playbackWindow.visibility === Window.FullScreen)
@@ -5336,7 +5336,16 @@ ThemedWindow {
         Connections {
             target: topBarLoader.item
             function onRequestClose() { playbackWindow.close(); }
-            function onTogglePin() { playbackWindow.topBarAutoCollapse = !playbackWindow.topBarAutoCollapse; }
+            function onTogglePin() {
+                if (typeof rootWindow !== "undefined" && rootWindow) {
+                    rootWindow.setTopBarAutoCollapse(!rootWindow.topBarAutoCollapse);
+                } else {
+                    topBarAutoCollapse = !topBarAutoCollapse;
+                }
+                if (topBarAutoCollapse) {
+                    keepVisibleTimer.restart();
+                }
+            }
             function onToggleFullScreen() { toggleWindowFullScreen(); }
             function onToggleSidebar() { playbackWindow.sidebarVisible = !playbackWindow.sidebarVisible; }
             function onToggleTimeline() { playbackWindow.hideTimelineOption = !playbackWindow.hideTimelineOption; }

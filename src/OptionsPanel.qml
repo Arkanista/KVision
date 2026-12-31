@@ -135,7 +135,9 @@ FocusScope {
                 QT_TR_NOOP("LNG_01223"),
                 QT_TR_NOOP("LNG_01224"),
                 QT_TR_NOOP("LNG_01225"),
-                QT_TR_NOOP("LNG_01226")
+                QT_TR_NOOP("LNG_01226"),
+                QT_TR_NOOP("LNG_01227"),
+                QT_TR_NOOP("LNG_01228")
             ]
         },
         {
@@ -4011,12 +4013,29 @@ FocusScope {
                             }
 
                             CheckBox {
+                                id: showTopBarByDefaultCheckbox
                                 text: qsTr("LNG_00255")
                                 checked: viewSettings.showTopBarByDefault
+                                enabled: !viewSettings.rememberTopBarPin
                                 onToggled: {
-                                    setPersistedSetting(viewSettings, "View", "showTopBarByDefault", checked);
+                                    rootWindow.applyShowTopBarByDefault(checked);
                                     checked = Qt.binding(function() { return viewSettings.showTopBarByDefault; });
                                 }
+                                Layout.fillWidth: true
+                            }
+
+                            CheckBox {
+                                id: rememberTopBarPinCheckbox
+                                text: qsTr("LNG_01227")
+                                checked: viewSettings.rememberTopBarPin
+                                onToggled: {
+                                    rootWindow.setRememberTopBarPin(checked);
+                                    checked = Qt.binding(function() { return viewSettings.rememberTopBarPin; });
+                                }
+                                ToolTip.delay: Compact.toolTipDelay
+                                ToolTip.timeout: Compact.toolTipTimeout
+                                ToolTip.visible: hovered
+                                ToolTip.text: qsTr("LNG_01228")
                                 Layout.fillWidth: true
                             }
 
