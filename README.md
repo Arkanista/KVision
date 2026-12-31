@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Arkanista/KVision/releases/tag/v3.4.4"><img src="https://img.shields.io/badge/release-v3.4.4-00c8b4.svg" alt="Release v3.4.4"></a>
+  <a href="https://github.com/Arkanista/KVision/releases/tag/v3.4.5"><img src="https://img.shields.io/badge/release-v3.4.5-00c8b4.svg" alt="Release v3.4.5"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
   <img src="https://img.shields.io/badge/platform-Linux%20x86__64%20%7C%20Windows%20x64-555.svg" alt="Platforms">
   <a href="https://snapcraft.io/kvision"><img alt="kvision" src="https://snapcraft.io/kvision/badge.svg" /></a>
@@ -97,7 +97,7 @@ See the complete **[Feature Reference](docs/FEATURES.md)** for details and layou
 
 ## Install
 
-Latest stable release: **[`v3.4.4`](https://github.com/Arkanista/KVision/releases/tag/v3.4.4)** (automated rolling builds: [`linux-latest`](https://github.com/Arkanista/KVision/releases/tag/linux-latest), [`windows-latest`](https://github.com/Arkanista/KVision/releases/tag/windows-latest)).
+Latest stable release: **[`v3.4.5`](https://github.com/Arkanista/KVision/releases/tag/v3.4.5)** (automated rolling builds: [`linux-latest`](https://github.com/Arkanista/KVision/releases/tag/linux-latest), [`windows-latest`](https://github.com/Arkanista/KVision/releases/tag/windows-latest)).
 
 | Platform / Channel | Install Command (Recommended) |
 | :--- | :--- |
@@ -106,7 +106,7 @@ Latest stable release: **[`v3.4.4`](https://github.com/Arkanista/KVision/release
 | **Fedora / RHEL / Rocky Linux (DNF)** | `curl -fsSL https://arkanista.github.io/KVision/rpm/install.sh \| sudo bash` |
 | **Arch Linux / CachyOS / Manjaro (Pacman)** | `curl -fsSL https://arkanista.github.io/KVision/arch/install.sh \| sudo bash` |
 | **NixOS / Nix Flakes (`x86_64-linux`)** | `nix run github:Arkanista/KVision` |
-| **AppImage / Flatpak / Windows x64** | Download from [v3.4.4 Release](https://github.com/Arkanista/KVision/releases/tag/v3.4.4) |
+| **AppImage / Flatpak / Windows x64** | Download from [v3.4.5 Release](https://github.com/Arkanista/KVision/releases/tag/v3.4.5) |
 
 For manual `.deb` / `.rpm` / `.pkg.tar.zst` tables, AppImage FUSE notes, Flatpak commands, `flake.nix` configuration, and Windows installer/portable details, see the **[Full Installation & Download Guide](docs/INSTALL.md)**.
 

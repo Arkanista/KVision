@@ -434,6 +434,7 @@ FocusScope {
     property var quickPlaybackActivationTime: null
     property int quickPlaybackOffset: 1740
     property bool quickPlaybackSearchDone: false
+    property bool quickPlaybackWideRetryDone: false
     property bool quickPlaybackClockReady: false
     property bool quickPlaybackInitialStarted: false
     property double quickPlaybackLastPlayedUiMs: 0
@@ -823,6 +824,7 @@ FocusScope {
             isQuickPlaybackPaused = false;
             pendingQuickPlaybackSeek = true;
             quickPlaybackSearchDone = false;
+            quickPlaybackWideRetryDone = false;
             quickPlaybackInitialStarted = false;
             quickPlaybackLastPlayedUiMs = 0;
             quickPlaybackClockReady = (typeof rootWindow !== "undefined" && rootWindow &&
@@ -840,10 +842,10 @@ FocusScope {
                 "password": password
             };
             var knownClockOffsetMs = getQuickPlaybackClockOffsetMs();
-            var lookbackMs = quickPlaybackClockReady ? (90 * 60000) : (3 * 3600000);
-            var lookaheadMs = quickPlaybackClockReady ? (10 * 60000) : (3600000);
-            var start = new Date(quickPlaybackActivationTime.getTime() - knownClockOffsetMs - lookbackMs);
-            var end = new Date(quickPlaybackActivationTime.getTime() - knownClockOffsetMs + lookaheadMs);
+            // Match v3.0.1 (-6h..+2h) so Hikvision ISAPI catches active long continuous recording chunks
+            // whose start time precedes the 30-minute Quick Playback bar (motion search stays narrow).
+            var start = new Date(quickPlaybackActivationTime.getTime() - knownClockOffsetMs - 6 * 3600000);
+            var end = new Date(quickPlaybackActivationTime.getTime() - knownClockOffsetMs + 2 * 3600000);
             var motionStart = new Date(quickPlaybackActivationTime.getTime() - knownClockOffsetMs - 40 * 60000);
             var motionEnd = new Date(quickPlaybackActivationTime.getTime() - knownClockOffsetMs + 15 * 60000);
             quickPlaybackSearchStartMs = start.getTime();
@@ -861,6 +863,7 @@ FocusScope {
         } else {
             pendingQuickPlaybackSeek = false;
             quickPlaybackSearchDone = false;
+            quickPlaybackWideRetryDone = false;
             quickPlaybackClockReady = false;
             quickPlaybackInitialStarted = false;
             quickPlaybackLastPlayedUiMs = 0;
@@ -911,6 +914,20 @@ FocusScope {
                     }
                 }
                 
+                if (adjustedSegments.length === 0 && !root.quickPlaybackWideRetryDone &&
+                    root.quickPlaybackRecorderInfo && root.quickPlaybackActivationTime) {
+                    // Fallback for very long continuous recording chunks (>6h): retry once with -24h..+2h
+                    root.quickPlaybackWideRetryDone = true;
+                    var retryClockOff = root.getQuickPlaybackClockOffsetMs();
+                    var widerStart = new Date(root.quickPlaybackActivationTime.getTime() - retryClockOff - 24 * 3600000);
+                    var widerEnd = new Date(root.quickPlaybackActivationTime.getTime() - retryClockOff + 2 * 3600000);
+                    root.quickPlaybackSearchStartMs = widerStart.getTime();
+                    console.log("[Player QML] Quick playback search returned 0 segments for ch", root.channelId,
+                                "- retrying with widened -24h..+2h window.");
+                    HikvisionISAPI.searchRecordings(root.quickPlaybackRecorderInfo, root.channelId, widerStart, widerEnd);
+                    return;
+                }
+
                 root.quickPlaybackSegments = adjustedSegments;
                 root.quickPlaybackSearchDone = true;
 
@@ -941,7 +958,8 @@ FocusScope {
             var reqMs = new Date(startTime).getTime();
             var matchesMotionStart = (root.quickPlaybackMotionSearchStartMs > 0 && Math.abs(reqMs - root.quickPlaybackMotionSearchStartMs) < 2000);
             var matchesRecStart = (root.quickPlaybackSearchStartMs > 0 && Math.abs(reqMs - root.quickPlaybackSearchStartMs) < 2000);
-            if (root.isQuickPlayback && searchRecorderIp === root.recorderIp && searchChannelId === root.channelId &&
+            var sameIp = String(searchRecorderIp || "").trim().toLowerCase() === String(root.recorderIp || "").trim().toLowerCase();
+            if (root.isQuickPlayback && sameIp && Number(searchChannelId) === Number(root.channelId) &&
                 (matchesMotionStart || matchesRecStart)) {
                 if (status === "ok" && motionSegments) {
                     var adjustedMotion = [];

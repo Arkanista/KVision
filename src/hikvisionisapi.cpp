@@ -1431,6 +1431,17 @@ void HikvisionISAPI::onReplyFinished()
     };
 
     if (matchItemsCount == 0) {
+        if (!activeSession.isMotionSearch && activeSession.accumulatedSegments.isEmpty() && activeSession.accumulatedDays.isEmpty()) {
+            const int httpStatus = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+            const QString snippet = QString::fromUtf8(response.left(400)).simplified();
+            qDebug() << "[ISAPI] Empty search result for ip:" << recorderIp
+                     << "channel:" << activeSession.channelId
+                     << "http:" << httpStatus
+                     << "status:" << responseStatusStrg
+                     << "range:" << activeSession.startTime.toLocalTime().toString(Qt::ISODate)
+                     << ".." << activeSession.endTime.toLocalTime().toString(Qt::ISODate)
+                     << "body:" << snippet;
+        }
         emitRegularOrMotionResult();
         m_sessions.remove(sessionId);
         return;

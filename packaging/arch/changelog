@@ -1,3 +1,7 @@
+3.4.5
+  * Restored the -6h..+2h Quick Playback recording availability search window (fixing missing availability bars introduced in 3.4.4 on Hikvision recorders with long continuous chunks) and added a one-time -24h..+2h fallback retry when empty
+  * Normalized IP and channel matching in Quick Playback onMotionSearchFinished and added diagnostic logging for empty ISAPI search responses
+
 3.4.4
   * Logged and displayed the exact Hikvision SDK error code (NET_DVR_GetLastError) when NVR/DVR work-state polling fails in NvrStatusWorker (#20)
   * Added ref-counted HikvisionManager::acquireSession()/releaseSession(), stale-session eviction/retry (invalidateSession, SdkLoginGuard::isStaleSessionError), and SdkLoginGuard auth/lockout backoff (errors 1, 47, 153)
