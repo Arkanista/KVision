@@ -1,3 +1,12 @@
+kvision (3.4.5~beta2-1) unstable; urgency=medium
+
+  * Persist the Quick Playback motion-bar toggle (quickPlaybackShowMotion) in QSettings
+  * Prefer Windows 8.3 short paths (GetShortPathNameW) before CP_ACP conversion when passing HCNetSDK module and OpenSSL paths
+  * Extract QuickPlaybackBar.qml from Player.qml and shared HostUtils.js from NvrSettingsPanel.qml
+  * Extract sdkportutils.h, quickplaybacktime.h (Context::parseQuickPlaybackTime), and sdksessionregistry.h with unit tests in tests/test_session_and_utils.cpp
+
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Thu, 31 Dec 2026 01:56:00 +0100
+
 kvision (3.4.5~beta1-1) unstable; urgency=medium
 
   * Add a dedicated 2 px motion-detection lane above the viewport Quick Playback timeline (matching Archive Playback height and theme color) with a toggle button and a crossed-out icon when motion detection is disabled or unavailable on the camera (click-to-retry on failure)

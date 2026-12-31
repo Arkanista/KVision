@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.4.5-beta.2] - 2026-12-31
+
+KVision VMS **3.4.5-beta.2** (pre-release) persists the Quick Playback motion-bar toggle, improves Windows non-ASCII SDK path handling via 8.3 short paths, extracts `QuickPlaybackBar.qml` and `HostUtils.js`, and adds unit tests for SDK port resolution, time validation, and concurrent session retirement.
+
+### Improvements & Refactoring
+
+* **Persisted Quick Playback motion-bar toggle**: The visibility toggle for the 2 px Quick Playback motion-detection lane (`quickPlaybackShowMotion`) is now saved in `QSettings` and remembered across reopenings and restarts.
+* **Windows non-ASCII SDK path fallback (`GetShortPathNameW`)**: `hikvisionsdkopenssl.h` now prefers the 8.3 DOS short path before `CP_ACP` conversion when configuring `HCNetSDK.dll` module and OpenSSL paths, improving compatibility when launched from directories containing characters outside the system ANSI code page (falling back to `CP_ACP` when 8.3 names are unavailable, such as on SMB/UNC shares).
+* **Modular QML & JS extraction**: Extracted the floating Quick Playback bar into `src/QuickPlaybackBar.qml` (shrinking `Player.qml` by over 500 lines) and shared host normalization / `hikvision://` URL rewriting into `src/imports/CCTV_Viewer/Utils/HostUtils.js`.
+* **Standalone C++ helpers & unit tests**: Extracted `src/sdkportutils.h`, `src/quickplaybacktime.h` (exposed via `Context::parseQuickPlaybackTime`), and `src/sdksessionregistry.h`, and added `tests/test_session_and_utils.cpp` covering port resolution, time validation (including midnight wrap), and 8-thread concurrent `acquire`/`release`/`invalidate` retirement.
+
 ## [3.4.5-beta.1] - 2026-12-31
 
 KVision VMS **3.4.5-beta.1** (pre-release) restores reliable recording availability bars in viewport Quick Playback on Hikvision recorders with long continuous recording chunks and adds a dedicated motion-detection lane with toggle and unavailable-state icon.

@@ -84,7 +84,15 @@ inline void hikvisionConfigureSdkOpenSsl()
             if (dstSize == 0) {
                 return false;
             }
-            const int written = WideCharToMultiByte(CP_ACP, 0, src.c_str(), static_cast<int>(src.size()),
+            // Prefer the 8.3 DOS short path when available so paths containing characters outside
+            // the active ANSI code page still work with HCNetSDK's char* initialization APIs.
+            std::wstring effective = src;
+            wchar_t shortBuf[4096] = {};
+            const DWORD shortLen = GetShortPathNameW(src.c_str(), shortBuf, static_cast<DWORD>(sizeof(shortBuf) / sizeof(shortBuf[0])));
+            if (shortLen > 0 && shortLen < static_cast<DWORD>(sizeof(shortBuf) / sizeof(shortBuf[0]))) {
+                effective.assign(shortBuf, shortLen);
+            }
+            const int written = WideCharToMultiByte(CP_ACP, 0, effective.c_str(), static_cast<int>(effective.size()),
                                                     dst, static_cast<int>(dstSize - 1), nullptr, nullptr);
             if (written <= 0) {
                 return false;

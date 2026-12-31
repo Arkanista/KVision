@@ -38,6 +38,7 @@ Configuration uses **`QSettings::IniFormat`** on all platforms:
 | `playbackOffsetSeconds` | `int` | `120` | Default rewind offset (seconds) for Quick Playback / Archive open. |
 | `playbackTimelineHours` | `int` | `2` | Visible time span (hours) on the archive timeline bar. |
 | `playbackScrubPreview` | `bool` | `true` | Enables live frame preview and JPEG preview caching while dragging the Archive timeline playhead. |
+| `quickPlaybackShowMotion` | `bool` | `true` | Shows the 2 px motion-detection lane above the viewport Quick Playback timeline (persisted when toggled). |
 | `playbackPreviewWidth` | `int` | `640` | Maximum stored preview frame width in pixels (`160–1920`). |
 | `playbackPreviewMemoryMb` | `int` | `64` | Maximum LRU preview cache memory per camera in MB (`8–1024`). |
 | `pauseLargeGridsOnArchive` | `bool` | `false` | Pause live view on large grids while Archive Playback window is open. |

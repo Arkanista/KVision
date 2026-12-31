@@ -64,6 +64,7 @@
         <file>src/TimelineGlide.qml</file>
         <file>src/ToolsWindow.qml</file>
         <file>src/Player.qml</file>
+        <file>src/QuickPlaybackBar.qml</file>
         <file>src/ViewportsLayout.qml</file>
         <file>src/OptionsPanel.qml</file>
         <file>src/SettingsNavButton.qml</file>
@@ -98,6 +99,7 @@
         <file>images/menu-item-collapse.svg</file>
         <file>src/imports/CCTV_Viewer/Utils/qmldir</file>
         <file>src/imports/CCTV_Viewer/Utils/utils.js</file>
+        <file>src/imports/CCTV_Viewer/Utils/HostUtils.js</file>
         <file>src/imports/CCTV_Viewer/Themes/qmldir</file>
         <file>src/imports/CCTV_Viewer/Themes/Compact.qml</file>
         <file>src/imports/CCTV_Viewer/Themes/ThemePresets.js</file>

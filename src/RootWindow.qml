@@ -567,6 +567,7 @@ ApplicationWindow {
         property int playbackOffsetSeconds: 120
         property int playbackTimelineHours: 2
         property bool playbackScrubPreview: true    // picture follows the playhead while it is dragged
+        property bool quickPlaybackShowMotion: true // show 2px motion detection lane in Quick Playback
         property int playbackPreviewWidth: 640      // px, stored preview pictures
         property int playbackPreviewMemoryMb: 64    // per camera
         property bool pauseLargeGridsOnArchive: false
@@ -1722,6 +1723,10 @@ ApplicationWindow {
         var diskPlaybackScrubPreview = Context.readSetting("", "playbackScrubPreview", true);
         if (generalSettings.playbackScrubPreview !== diskPlaybackScrubPreview) {
             generalSettings.playbackScrubPreview = diskPlaybackScrubPreview;
+        }
+        var diskQpShowMotion = Context.readSetting("", "quickPlaybackShowMotion", true);
+        if (generalSettings.quickPlaybackShowMotion !== diskQpShowMotion) {
+            generalSettings.quickPlaybackShowMotion = diskQpShowMotion;
         }
         var diskPlaybackPreviewWidth = Math.max(160, Math.min(1920, Context.readSetting("", "playbackPreviewWidth", 640)));
         if (generalSettings.playbackPreviewWidth !== diskPlaybackPreviewWidth) {
@@ -3999,6 +4004,7 @@ ApplicationWindow {
         Context.writeSetting("", "playbackOffsetSeconds", generalSettings.playbackOffsetSeconds);
         Context.writeSetting("", "playbackTimelineHours", generalSettings.playbackTimelineHours);
         Context.writeSetting("", "playbackScrubPreview", generalSettings.playbackScrubPreview);
+        Context.writeSetting("", "quickPlaybackShowMotion", generalSettings.quickPlaybackShowMotion);
         Context.writeSetting("", "playbackPreviewWidth", generalSettings.playbackPreviewWidth);
         Context.writeSetting("", "playbackPreviewMemoryMb", generalSettings.playbackPreviewMemoryMb);
         Context.writeSetting("", "pauseLargeGridsOnArchive", generalSettings.pauseLargeGridsOnArchive);

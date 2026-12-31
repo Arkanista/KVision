@@ -8,6 +8,7 @@ import CCTV_Viewer.Multimedia 1.0
 import CCTV_Viewer.Hikvision 1.0
 import CCTV_Viewer.Core 1.0
 import CCTV_Viewer.Themes 1.0
+import CCTV_Viewer.Utils 1.0
 import Qt.labs.platform 1.1 as Platform
 import QtGraphicalEffects 1.12
 
@@ -445,7 +446,17 @@ FocusScope {
     property string qpTimeInputErrorText: ""
     property var quickPlaybackSegments: []
     property var quickPlaybackMotionSegments: []
-    property bool qpShowMotionBar: true
+    property bool qpShowMotionBar: !(typeof rootWindow !== "undefined" && rootWindow && rootWindow.generalSettings &&
+                                       rootWindow.generalSettings.quickPlaybackShowMotion !== undefined)
+                                     || rootWindow.generalSettings.quickPlaybackShowMotion
+    function setQuickPlaybackShowMotion(enabled) {
+        var nextVal = !!enabled;
+        root.qpShowMotionBar = nextVal;
+        if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.generalSettings) {
+            rootWindow.generalSettings.quickPlaybackShowMotion = nextVal;
+        }
+        Context.writeSetting("", "quickPlaybackShowMotion", nextVal);
+    }
     property string quickPlaybackMotionStatus: "idle"
     readonly property bool qpMotionUnavailable: (quickPlaybackMotionStatus === "disabled" || quickPlaybackMotionStatus === "unsupported")
     readonly property bool qpMotionFailed: (quickPlaybackMotionStatus === "failed")
@@ -621,38 +632,17 @@ FocusScope {
         if (!root.quickPlaybackActivationTime) {
             return { valid: false, error: qsTr("LNG_01202") };
         }
-        var trimmed = String(rawText || "").trim();
-        var match = /^(\d{1,2}):([0-5]\d):([0-5]\d)$/.exec(trimmed);
-        if (!match) {
-            return { valid: false, error: qsTr("LNG_01202") };
-        }
-        var hh = parseInt(match[1], 10);
-        var mm = parseInt(match[2], 10);
-        var ss = parseInt(match[3], 10);
-        if (isNaN(hh) || hh < 0 || hh > 23) {
-            return { valid: false, error: qsTr("LNG_01202") };
-        }
-        var windowEndMs = root.quickPlaybackActivationTime.getTime();
-        var windowStartMs = windowEndMs - 1800000;
-        var dStart = new Date(windowStartMs);
-        var dEnd = new Date(windowEndMs);
-
-        var candidate = new Date(dStart.getFullYear(), dStart.getMonth(), dStart.getDate(), hh, mm, ss, 0).getTime();
-        if (candidate < windowStartMs || candidate > windowEndMs) {
-            var alt = new Date(dEnd.getFullYear(), dEnd.getMonth(), dEnd.getDate(), hh, mm, ss, 0).getTime();
-            if (alt >= windowStartMs && alt <= windowEndMs) {
-                candidate = alt;
-            } else {
-                return {
-                    valid: false,
-                    error: qsTr("LNG_01203").arg(root.formatTime(dStart)).arg(root.formatTime(dEnd))
-                };
-            }
+        var parsed = Context.parseQuickPlaybackTime(String(rawText || ""), root.quickPlaybackActivationTime.getTime());
+        if (!parsed.valid) {
+            var msg = (parsed.errorCode === "LNG_01203")
+                ? qsTr("LNG_01203").arg(parsed.windowStartText).arg(parsed.windowEndText)
+                : qsTr("LNG_01202");
+            return { valid: false, error: msg };
         }
         return {
             valid: true,
-            uiTimeMs: candidate,
-            offsetSec: Math.max(0, Math.min(1800, Math.round((candidate - windowStartMs) / 1000)))
+            uiTimeMs: parsed.uiTimeMs,
+            offsetSec: parsed.offsetSec
         };
     }
 
@@ -759,7 +749,7 @@ FocusScope {
             return;
         }
         var uiTimeMs = root.quickPlaybackActivationTime.getTime() - (1800 - offsetSec) * 1000;
-        var msPerPixel = (qpSlider.width > 0) ? (1800000 / qpSlider.width) : 3000;
+        var msPerPixel = (quickPlaybackControlsPanel.timelineWidth > 0) ? (1800000 / quickPlaybackControlsPanel.timelineWidth) : 3000;
         var toleranceMs = Math.max(2000, Math.round(msPerPixel * 4));
         var isGap = (quickPlaybackRecordedAt(uiTimeMs) === false);
         quickPlaybackPlayerLoader.item.scrubbingGap = isGap;
@@ -910,12 +900,12 @@ FocusScope {
                     }
                 }
                 root.quickPlaybackClockReady = true;
-                qpTimelineCanvas.requestPaint();
+                quickPlaybackControlsPanel.requestTimelinePaint();
                 root.tryAlignQuickPlaybackStart();
             }
         }
         function onSearchFinished(searchRecorderIp, searchChannelId, startTime, segments) {
-            var sameIp = String(searchRecorderIp || "").trim().toLowerCase() === String(root.recorderIp || "").trim().toLowerCase();
+            var sameIp = HostUtils.normalizeHostKey(searchRecorderIp) === HostUtils.normalizeHostKey(root.recorderIp);
             if (root.isQuickPlayback && sameIp && Number(searchChannelId) === Number(root.channelId) &&
                 root.quickPlaybackSearchStartMs > 0 && Math.abs(new Date(startTime).getTime() - root.quickPlaybackSearchStartMs) < 2000) {
                 var adjustedSegments = [];
@@ -953,16 +943,16 @@ FocusScope {
                     root.requestQuickPlaybackMotionSearch();
                 }
 
-                qpTimelineCanvas.requestPaint();
+                quickPlaybackControlsPanel.requestTimelinePaint();
                 root.tryAlignQuickPlaybackStart();
             }
         }
         function onSearchFailed(searchRecorderIp, searchChannelId, startTime, error) {
-            var sameIp = String(searchRecorderIp || "").trim().toLowerCase() === String(root.recorderIp || "").trim().toLowerCase();
+            var sameIp = HostUtils.normalizeHostKey(searchRecorderIp) === HostUtils.normalizeHostKey(root.recorderIp);
             if (root.isQuickPlayback && sameIp && Number(searchChannelId) === Number(root.channelId) &&
                 root.quickPlaybackSearchStartMs > 0 && Math.abs(new Date(startTime).getTime() - root.quickPlaybackSearchStartMs) < 2000) {
                 root.quickPlaybackSearchDone = true;
-                qpTimelineCanvas.requestPaint();
+                quickPlaybackControlsPanel.requestTimelinePaint();
                 root.tryAlignQuickPlaybackStart();
             }
         }
@@ -970,7 +960,7 @@ FocusScope {
             var reqMs = new Date(startTime).getTime();
             var matchesMotionStart = (root.quickPlaybackMotionSearchStartMs > 0 && Math.abs(reqMs - root.quickPlaybackMotionSearchStartMs) < 2000);
             var matchesRecStart = (root.quickPlaybackSearchStartMs > 0 && Math.abs(reqMs - root.quickPlaybackSearchStartMs) < 2000);
-            var sameIp = String(searchRecorderIp || "").trim().toLowerCase() === String(root.recorderIp || "").trim().toLowerCase();
+            var sameIp = HostUtils.normalizeHostKey(searchRecorderIp) === HostUtils.normalizeHostKey(root.recorderIp);
             if (root.isQuickPlayback && sameIp && Number(searchChannelId) === Number(root.channelId) &&
                 (matchesMotionStart || matchesRecStart)) {
                 var resolvedStatus = String(status || "failed");
@@ -989,7 +979,7 @@ FocusScope {
                 } else if (resolvedStatus !== "ok") {
                     root.quickPlaybackMotionSegments = [];
                 }
-                qpTimelineCanvas.requestPaint();
+                quickPlaybackControlsPanel.requestTimelinePaint();
             }
         }
     }
@@ -3423,632 +3413,98 @@ FocusScope {
             }
         }
 
-        // --- QUICK PLAYBACK CONTROLS PANEL (floating & vertically draggable) ---
-        Rectangle {
+        // --- QUICK PLAYBACK CONTROLS PANEL (extracted to QuickPlaybackBar.qml) ---
+        QuickPlaybackBar {
             id: quickPlaybackControlsPanel
-            readonly property real edgeMargin: 2
-            readonly property real maxTravel: Math.max(0, (parent ? parent.height : 0) - height - edgeMargin * 2)
-            x: edgeMargin
-            width: Math.max(0, (parent ? parent.width : 0) - edgeMargin * 2)
-            height: root.qpShowMotionLane ? 51 : 48
-            y: Math.max(edgeMargin, Math.min((parent ? parent.height : 0) - height - edgeMargin,
-                                             edgeMargin + maxTravel * (1 - root.qpBarBottomRatio)))
-            radius: 7
-            color: Theme.rgba(Theme.osdActionBarBgBase, root.isFullScreen ? 0.88 : 0.82)
-            border.color: (qpHandleDragArea.pressed || qpPanelDragArea.pressed) ? Theme.osdAccent : Theme.osdBorder
-            border.width: 1
-            visible: root.isQuickPlayback
+            isQuickPlayback: root.isQuickPlayback
+            isFullScreen: root.isFullScreen
+            isHikvision: root.isHikvision
+            recorderIp: root.recorderIp
+            activationTime: root.quickPlaybackActivationTime
+            offsetSec: root.quickPlaybackOffset
+            speed: root.quickPlaybackSpeed
+            isPaused: root.isQuickPlaybackPaused
+            barBottomRatio: root.qpBarBottomRatio
+            timeInputHasError: root.qpTimeInputHasError
+            timeInputErrorText: root.qpTimeInputErrorText
+            segments: root.quickPlaybackSegments
+            motionSegments: root.quickPlaybackMotionSegments
+            showMotionBar: root.qpShowMotionBar
+            motionStatus: root.quickPlaybackMotionStatus
+            motionUnavailable: root.qpMotionUnavailable
+            motionFailed: root.qpMotionFailed
+            showMotionLane: root.qpShowMotionLane
+            scrubPreview: root.quickPlaybackScrubPreview
+            clockOffsetMs: root.getQuickPlaybackClockOffsetMs()
 
-            MouseArea {
-                id: qpPanelDragArea
-                anchors.fill: parent
-                hoverEnabled: true
-                preventStealing: true
-                property real grabOffsetY: 0
-                onPressed: {
-                    mouse.accepted = true;
-                    var p = mapToItem(quickPlaybackControlsPanel.parent, mouse.x, mouse.y);
-                    grabOffsetY = p.y - quickPlaybackControlsPanel.y;
-                }
-                onPositionChanged: {
-                    if (!pressed || quickPlaybackControlsPanel.maxTravel <= 0) return;
-                    var p = mapToItem(quickPlaybackControlsPanel.parent, mouse.x, mouse.y);
-                    var desiredY = p.y - grabOffsetY;
-                    var ratio = 1 - ((desiredY - quickPlaybackControlsPanel.edgeMargin) / quickPlaybackControlsPanel.maxTravel);
-                    root.qpBarBottomRatio = Math.max(0, Math.min(1, ratio));
-                }
-                onReleased: mouse.accepted = true
-                onDoubleClicked: {
-                    mouse.accepted = true;
-                    root.qpBarBottomRatio = 0;
+            onTogglePauseRequested: {
+                root.isQuickPlaybackPaused = !root.isQuickPlaybackPaused;
+                if (quickPlaybackPlayerLoader.item) {
+                    if (root.isQuickPlaybackPaused) quickPlaybackPlayerLoader.item.pause();
+                    else quickPlaybackPlayerLoader.item.resume();
                 }
             }
-
-            Slider {
-                id: qpSlider
-                anchors {
-                    left: parent.left
-                    right: parent.right
-                    top: parent.top
-                    leftMargin: 1
-                    rightMargin: 1
-                    topMargin: 1
-                }
-                height: root.qpShowMotionLane ? 21 : 18
-                from: 0
-                to: 1800
-                stepSize: 1
-                focusPolicy: Qt.NoFocus
-                padding: 0
-                leftPadding: 0
-                rightPadding: 0
-                topPadding: 0
-                bottomPadding: 0
-                leftInset: 0
-                rightInset: 0
-                topInset: 0
-                bottomInset: 0
-
-                Component.onCompleted: value = root.quickPlaybackOffset
-                Connections {
-                    target: root
-                    function onQuickPlaybackOffsetChanged() {
-                        if (!qpSlider.pressed) {
-                            qpSlider.value = root.quickPlaybackOffset;
-                        }
-                    }
-                    function onIsQuickPlaybackChanged() {
-                        qpSlider.value = root.quickPlaybackOffset;
-                    }
-                }
-                
-                onPressedChanged: {
-                    if (pressed) {
-                        // User took manual control — do not let a late search response snap the playhead back
-                        root.pendingQuickPlaybackSeek = false;
-                        if (root.quickPlaybackScrubPreview) {
-                            var pressedSec = Math.round(value);
-                            root.quickPlaybackOffset = pressedSec;
-                            root.scrubQuickPlaybackToOffset(pressedSec);
-                        } else if (quickPlaybackPlayerLoader.item) {
-                            quickPlaybackPlayerLoader.item.pause();
-                        }
-                    } else {
-                        root.pendingQuickPlaybackSeek = false;
-                        var releasedSec = Math.round(value);
-                        root.quickPlaybackOffset = releasedSec;
-                        if (root.quickPlaybackActivationTime && quickPlaybackPlayerLoader.item) {
-                            var uiSeekMs = root.quickPlaybackActivationTime.getTime() - (1800 - releasedSec) * 1000;
-                            root.startQuickPlaybackAtUiTime(uiSeekMs);
-                        }
-                    }
-                }
-                onMoved: {
-                    if (pressed) {
-                        var movedSec = Math.round(value);
-                        root.quickPlaybackOffset = movedSec;
-                        root.scrubQuickPlaybackToOffset(movedSec);
-                    }
-                }
-
-                background: Rectangle {
-                    anchors.fill: parent
-                    radius: 6
-                    color: Theme.rgba(Theme.osdBgStrong, 0.85)
-
-                    // Square off the lower half where the timeline meets the controls row
-                    Rectangle {
-                        anchors.left: parent.left
-                        anchors.right: parent.right
-                        anchors.bottom: parent.bottom
-                        height: 6
-                        color: Theme.rgba(Theme.osdBgStrong, 0.85)
-                    }
-
-                    Canvas {
-                        id: qpTimelineCanvas
-                        anchors.fill: parent
-                        onPaint: {
-                            var ctx = getContext("2d");
-                            ctx.clearRect(0, 0, width, height);
-
-                            var clockOffsetMs = root.getQuickPlaybackClockOffsetMs();
-                            var showMotionLane = root.qpShowMotionLane;
-                            var motionLaneH = showMotionLane ? 2 : 0;
-                            var recTopY = showMotionLane ? 3 : 0;
-                            var recH = Math.max(1, height - recTopY);
-
-                            // 0. Dedicated motion detection lane above the recording bar (matches Archive: 2 px, Theme.timelineMotionBar)
-                            if (showMotionLane) {
-                                ctx.fillStyle = Theme.rgba(Theme.osdBgStrong, 0.94);
-                                ctx.fillRect(0, 0, width, motionLaneH);
-                                ctx.fillStyle = Theme.rgba(Theme.osdText, 0.14);
-                                ctx.fillRect(0, motionLaneH, width, 1);
-
-                                if (root.quickPlaybackActivationTime && root.quickPlaybackMotionSegments.length > 0) {
-                                    var mWindowStartMs = root.quickPlaybackActivationTime.getTime() - 1800000;
-                                    var mWindowEndMs = root.quickPlaybackActivationTime.getTime();
-                                    ctx.fillStyle = Theme.svgHex(Theme.timelineMotionBar);
-                                    for (var mk = 0; mk < root.quickPlaybackMotionSegments.length; mk++) {
-                                        var mSeg = root.quickPlaybackMotionSegments[mk];
-                                        if (!mSeg) continue;
-                                        var mSegStartMs = Math.max(mWindowStartMs, mSeg.startTime + clockOffsetMs);
-                                        var mSegEndMs = Math.min(mWindowEndMs, mSeg.endTime + clockOffsetMs);
-                                        if (mSegStartMs < mSegEndMs) {
-                                            var mx1 = ((mSegStartMs - mWindowStartMs) / 1800000) * width;
-                                            var mw = Math.max(1.5, ((mSegEndMs - mSegStartMs) / 1800000) * width);
-                                            ctx.fillRect(mx1, 0, Math.min(width - mx1, mw), motionLaneH);
-                                        }
-                                    }
-                                }
-                            }
-
-                            // 1. Availability segments
-                            ctx.fillStyle = Theme.rgba(Theme.osdAccent, root.isFullScreen ? 0.55 : 0.45);
-                            for (var k = 0; k < root.quickPlaybackSegments.length; k++) {
-                                var seg = root.quickPlaybackSegments[k];
-                                if (!seg) continue;
-                                var windowStartMs = root.quickPlaybackActivationTime ? (root.quickPlaybackActivationTime.getTime() - 1800000) : 0;
-                                var windowEndMs = root.quickPlaybackActivationTime ? root.quickPlaybackActivationTime.getTime() : 0;
-                                var segStartMs = Math.max(windowStartMs, seg.startTime + clockOffsetMs);
-                                var segEndMs = Math.min(windowEndMs, seg.endTime + clockOffsetMs);
-                                if (segStartMs < segEndMs && root.quickPlaybackActivationTime) {
-                                    var x1 = ((segStartMs - windowStartMs) / 1800000) * width;
-                                    var w = ((segEndMs - segStartMs) / 1800000) * width;
-                                    ctx.fillRect(x1, recTopY, w, recH);
-                                }
-                            }
-
-                            // 2. Timeline ticks & minute scale
-                            var windowStartMs = root.quickPlaybackActivationTime ? (root.quickPlaybackActivationTime.getTime() - 1800000) : 0;
-                            var windowEndMs = root.quickPlaybackActivationTime ? root.quickPlaybackActivationTime.getTime() : 0;
-                            var startMinMs = Math.ceil(windowStartMs / 60000) * 60000;
-                            var endMinMs = Math.floor(windowEndMs / 60000) * 60000;
-
-                            for (var mMs = startMinMs; mMs <= endMinMs; mMs += 60000) {
-                                var tx = ((mMs - windowStartMs) / 1800000) * width;
-                                var d = new Date(mMs);
-                                var isFiveMin = (d.getMinutes() % 5 === 0);
-                                
-                                ctx.fillStyle = isFiveMin ? Theme.svgHex(Theme.osdText) : "rgba(255, 255, 255, 0.5)";
-                                var tickHeight = isFiveMin ? 6 : 3;
-                                ctx.fillRect(tx, height - tickHeight, 1, tickHeight);
-                                
-                                if (isFiveMin) {
-                                    var displayH = d.getHours();
-                                    var displayM = d.getMinutes();
-                                    var timeStr = (displayH < 10 ? "0" : "") + displayH + ":" + (displayM < 10 ? "0" : "") + displayM;
-                                    
-                                    ctx.font = "bold 9px sans-serif";
-                                    
-                                    // Black shadow/outline for extreme contrast on video background
-                                    ctx.fillStyle = "#000000";
-                                    ctx.fillText(timeStr, tx - 12 + 1, height - 8 + 1);
-                                    
-                                    // White foreground text
-                                    ctx.fillStyle = Theme.svgHex(Theme.osdText);
-                                    ctx.fillText(timeStr, tx - 12, height - 8);
-                                }
-                            }
-                        }
-
-                        onWidthChanged: requestPaint()
-                        onHeightChanged: requestPaint()
-
-                        Connections {
-                            target: Theme
-                            function onCurrentThemeIdChanged() { qpTimelineCanvas.requestPaint(); }
-                        }
-
-                        Connections {
-                            target: root
-                            function onQuickPlaybackSegmentsChanged() { qpTimelineCanvas.requestPaint(); }
-                            function onQuickPlaybackMotionSegmentsChanged() { qpTimelineCanvas.requestPaint(); }
-                            function onQuickPlaybackMotionStatusChanged() { qpTimelineCanvas.requestPaint(); }
-                            function onQpShowMotionBarChanged() { qpTimelineCanvas.requestPaint(); }
-                            function onQuickPlaybackActivationTimeChanged() { qpTimelineCanvas.requestPaint(); }
-                        }
-
-                        Connections {
-                            target: (typeof rootWindow !== "undefined") ? rootWindow : null
-                            function onRecorderClockOffsetCacheChanged() {
-                                if (root.isQuickPlayback) {
-                                    qpTimelineCanvas.requestPaint();
-                                }
-                            }
-                        }
-                    }
-                    
-                    Rectangle {
-                        width: qpSlider.visualPosition * parent.width
-                        height: parent.height
-                        color: Theme.osdAccent
-                        opacity: 0.1
-                    }
-                }
-                
-                handle: Rectangle {
-                    x: qpSlider.leftPadding + qpSlider.visualPosition * qpSlider.availableWidth - width / 2
-                    y: qpSlider.topPadding
-                    implicitWidth: 2
-                    implicitHeight: qpSlider.height
-                    color: Theme.osdDanger
+            onDragStartRequested: {
+                root.pendingQuickPlaybackSeek = false;
+                if (!root.quickPlaybackScrubPreview && quickPlaybackPlayerLoader.item) {
+                    quickPlaybackPlayerLoader.item.pause();
                 }
             }
-
-            RowLayout {
-                id: qpButtonsRow
-                anchors {
-                    left: parent.left
-                    right: parent.right
-                    bottom: parent.bottom
-                    leftMargin: 8
-                    rightMargin: 8
-                    bottomMargin: 3
-                }
-                height: 24
-                spacing: 6
-
-                CctvButton {
-                    id: qpPlayPauseBtn
-                    focusPolicy: Qt.NoFocus
-                    isMini: true
-                    isTransparent: true
-                    iconSource: {
-                        var colorStr = Theme.svg(qpPlayPauseBtn.hovered ? Theme.osdAccent : Theme.osdText);
-                        if (root.isQuickPlaybackPaused) {
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + colorStr + "' stroke='none'><polygon points='8 5 19 12 8 19 8 5'></polygon></svg>";
-                        } else {
-                            return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='" + colorStr + "' stroke='none'><rect x='6' y='4' width='4' height='16' rx='1'></rect><rect x='14' y='4' width='4' height='16' rx='1'></rect></svg>";
-                        }
-                    }
-                    background: Rectangle {
-                        color: qpPlayPauseBtn.pressed ? Theme.rgba(Theme.osdText, 0.22) : (qpPlayPauseBtn.hovered ? Theme.rgba(Theme.osdText, 0.14) : "transparent")
-                        radius: height / 2
-                        border.color: qpPlayPauseBtn.hovered ? Theme.osdAccent : Theme.rgba(Theme.osdText, 0.22)
-                        border.width: 1
-                    }
-                    onClicked: {
-                        root.isQuickPlaybackPaused = !root.isQuickPlaybackPaused;
-                        if (root.isQuickPlaybackPaused) {
-                            if (quickPlaybackPlayerLoader.item) {
-                                quickPlaybackPlayerLoader.item.pause();
-                            }
-                        } else {
-                            if (quickPlaybackPlayerLoader.item) {
-                                quickPlaybackPlayerLoader.item.resume();
-                            }
-                        }
-                    }
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: hovered
-                    ToolTip.text: root.isQuickPlaybackPaused ? qsTr("LNG_00128") : qsTr("LNG_00129")
-                }
-
-                TextField {
-                    id: qpTimeInput
-                    Layout.preferredWidth: 66
-                    Layout.minimumWidth: 58
-                    Layout.preferredHeight: 20
-                    visible: parent.width > 220
-                    selectByMouse: true
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                    leftPadding: 4
-                    rightPadding: 4
-                    topPadding: 0
-                    bottomPadding: 0
-                    font.pixelSize: 10
-                    font.bold: true
-                    color: root.qpTimeInputHasError ? Theme.osdDanger : Theme.osdText
-                    placeholderText: "HH:mm:ss"
-                    text: "--:--:--"
-                    function syncFromPlayhead() {
-                        if (!activeFocus) {
-                            text = root.quickPlaybackActivationTime
-                                ? root.formatTime(new Date(root.quickPlaybackActivationTime.getTime() - (1800 - root.quickPlaybackOffset) * 1000))
-                                : "--:--:--";
-                        }
-                    }
-                    Component.onCompleted: syncFromPlayhead()
-                    Connections {
-                        target: root
-                        function onQuickPlaybackOffsetChanged() { qpTimeInput.syncFromPlayhead(); }
-                        function onQuickPlaybackActivationTimeChanged() { qpTimeInput.syncFromPlayhead(); }
-                    }
-                    background: Rectangle {
-                        color: qpTimeInput.activeFocus ? Theme.rgba(Theme.osdBgStrong, 0.96) : Theme.rgba(Theme.osdBgStrong, 0.65)
-                        radius: 4
-                        border.color: root.qpTimeInputHasError ? Theme.osdDanger : (qpTimeInput.activeFocus ? Theme.osdAccent : Theme.rgba(Theme.osdText, 0.28))
-                        border.width: 1
-                    }
-                    onActiveFocusChanged: {
-                        if (!activeFocus) {
-                            root.qpTimeInputHasError = false;
-                            root.qpTimeInputErrorText = "";
-                            qpTimeInput.syncFromPlayhead();
-                        }
-                    }
-                    onTextEdited: {
-                        if (root.qpTimeInputHasError) {
-                            root.qpTimeInputHasError = false;
-                            root.qpTimeInputErrorText = "";
-                        }
-                    }
-                    onAccepted: {
-                        if (root.seekQuickPlaybackToTimeText(text)) {
-                            focus = false;
-                            root.requestViewportFocus();
-                            qpTimeInput.syncFromPlayhead();
-                        }
-                    }
-                    Keys.onEscapePressed: {
-                        root.qpTimeInputHasError = false;
-                        root.qpTimeInputErrorText = "";
-                        focus = false;
-                        root.requestViewportFocus();
-                        qpTimeInput.syncFromPlayhead();
-                    }
-                    ToolTip.delay: root.qpTimeInputHasError ? 0 : Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: hovered || (activeFocus && root.qpTimeInputHasError)
-                    ToolTip.text: {
-                        if (root.qpTimeInputHasError && root.qpTimeInputErrorText !== "") {
-                            return root.qpTimeInputErrorText;
-                        }
-                        if (!root.quickPlaybackActivationTime) return qsTr("LNG_01202");
-                        var wEnd = root.quickPlaybackActivationTime;
-                        var wStart = new Date(wEnd.getTime() - 1800000);
-                        return qsTr("LNG_01204").arg(root.formatTime(wStart)).arg(root.formatTime(wEnd));
-                    }
-                }
-
-                Text {
-                    id: qpTimeDisplay
-                    color: Theme.osdTextMuted
-                    font.pixelSize: 10
-                    font.bold: true
-                    visible: parent.width > 300
-                    text: root.quickPlaybackActivationTime ? ("(" + root.formatRelativeTime(root.quickPlaybackOffset) + ")") : ""
-                }
-
-                Item { Layout.fillWidth: true }
-
-                Rectangle {
-                    id: qpDragHandle
-                    Layout.preferredWidth: 44
-                    Layout.minimumWidth: 30
-                    Layout.preferredHeight: 18
-                    radius: 9
-                    color: qpHandleDragArea.pressed
-                        ? Theme.rgba(Theme.osdAccent, 0.25)
-                        : (qpHandleDragArea.containsMouse ? Theme.rgba(Theme.osdText, 0.16) : Theme.rgba(Theme.osdText, 0.08))
-                    border.color: (qpHandleDragArea.pressed || qpHandleDragArea.containsMouse)
-                        ? Theme.osdAccent
-                        : Theme.rgba(Theme.osdText, 0.20)
-                    border.width: 1
-
-                    Image {
-                        anchors.centerIn: parent
-                        width: 18
-                        height: 12
-                        sourceSize: Qt.size(36, 24)
-                        fillMode: Image.PreserveAspectFit
-                        source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12' fill='" +
-                                Theme.svg((qpHandleDragArea.pressed || qpHandleDragArea.containsMouse) ? Theme.osdAccent : Theme.osdText) +
-                                "'><circle cx='5' cy='3.5' r='1.5'></circle><circle cx='12' cy='3.5' r='1.5'></circle><circle cx='19' cy='3.5' r='1.5'></circle><circle cx='5' cy='8.5' r='1.5'></circle><circle cx='12' cy='8.5' r='1.5'></circle><circle cx='19' cy='8.5' r='1.5'></circle></svg>"
-                    }
-
-                    MouseArea {
-                        id: qpHandleDragArea
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        preventStealing: true
-                        cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
-                        property real grabOffsetY: 0
-                        onPressed: {
-                            mouse.accepted = true;
-                            var p = mapToItem(quickPlaybackControlsPanel.parent, mouse.x, mouse.y);
-                            grabOffsetY = p.y - quickPlaybackControlsPanel.y;
-                        }
-                        onPositionChanged: {
-                            if (!pressed || quickPlaybackControlsPanel.maxTravel <= 0) return;
-                            var p = mapToItem(quickPlaybackControlsPanel.parent, mouse.x, mouse.y);
-                            var desiredY = p.y - grabOffsetY;
-                            var ratio = 1 - ((desiredY - quickPlaybackControlsPanel.edgeMargin) / quickPlaybackControlsPanel.maxTravel);
-                            root.qpBarBottomRatio = Math.max(0, Math.min(1, ratio));
-                        }
-                        onReleased: mouse.accepted = true
-                        onDoubleClicked: {
-                            mouse.accepted = true;
-                            root.qpBarBottomRatio = 0;
-                        }
-                    }
-
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: qpHandleDragArea.containsMouse && !qpHandleDragArea.pressed
-                    ToolTip.text: qsTr("LNG_01209")
-                }
-
-                Item { Layout.fillWidth: true }
-
-                CctvButton {
-                    id: qpMotionBtn
-                    focusPolicy: Qt.NoFocus
-                    isMini: true
-                    isTransparent: true
-                    visible: root.isHikvision && root.recorderIp !== ""
-                    opacity: root.qpMotionUnavailable ? 0.65 : (root.quickPlaybackMotionStatus === "loading" ? 0.75 : 1.0)
-                    readonly property bool showSlash: root.qpMotionUnavailable || root.qpMotionFailed || !root.qpShowMotionBar
-                    iconSource: {
-                        var isActive = !root.qpMotionUnavailable && !root.qpMotionFailed && root.qpShowMotionBar;
-                        var colorStr = root.qpMotionUnavailable
-                            ? Theme.svg(Theme.osdTextMuted)
-                            : (qpMotionBtn.hovered
-                                ? Theme.svg(Theme.osdAccent)
-                                : (isActive ? Theme.svg(Theme.timelineMotionBar) : Theme.svg(Theme.osdTextMuted)));
-                        var slashSvg = qpMotionBtn.showSlash
-                            ? "<line x1='3' y1='3' x2='21' y2='21' stroke='" + colorStr + "' stroke-width='2.2'></line>"
-                            : "";
-                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='5' r='2'></circle><path d='m9 20 2-6 3 2 2 4'></path><path d='M7 11l4-2 3 2 3-2'></path><path d='M3 7c1-1.5 2.5-1.5 3.5 0'></path><path d='M17.5 7c1-1.5 2.5-1.5 3.5 0'></path>" + slashSvg + "</svg>";
-                    }
-                    background: Rectangle {
-                        readonly property bool isActive: !root.qpMotionUnavailable && !root.qpMotionFailed && root.qpShowMotionBar
-                        color: root.qpMotionUnavailable
-                            ? "transparent"
-                            : (qpMotionBtn.pressed
-                                ? Theme.rgba(Theme.timelineMotionBar, 0.24)
-                                : (qpMotionBtn.hovered
-                                    ? Theme.rgba(Theme.osdText, 0.14)
-                                    : (isActive ? Theme.rgba(Theme.timelineMotionBar, 0.14) : "transparent")))
-                        radius: height / 2
-                        border.color: root.qpMotionUnavailable
-                            ? Theme.rgba(Theme.osdText, 0.16)
-                            : (qpMotionBtn.hovered
-                                ? Theme.osdAccent
-                                : (isActive ? Theme.rgba(Theme.timelineMotionBar, 0.55) : Theme.rgba(Theme.osdText, 0.22)))
-                        border.width: 1
-                    }
-                    onClicked: {
-                        if (root.qpMotionUnavailable) {
-                            return;
-                        }
-                        if (root.qpMotionFailed) {
-                            root.qpShowMotionBar = true;
-                            root.requestQuickPlaybackMotionSearch();
-                            return;
-                        }
-                        root.qpShowMotionBar = !root.qpShowMotionBar;
-                        if (root.qpShowMotionBar && root.quickPlaybackMotionStatus === "idle" &&
-                            root.quickPlaybackSegments.length > 0) {
-                            root.requestQuickPlaybackMotionSearch();
-                        }
-                    }
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: hovered
-                    ToolTip.text: {
-                        if (root.quickPlaybackMotionStatus === "disabled") return qsTr("LNG_01219");
-                        if (root.quickPlaybackMotionStatus === "unsupported") return qsTr("LNG_01220");
-                        if (root.quickPlaybackMotionStatus === "failed") return qsTr("LNG_01221");
-                        if (root.quickPlaybackMotionStatus === "loading") return qsTr("LNG_01222");
-                        return root.qpShowMotionBar ? qsTr("LNG_00736") : qsTr("LNG_00737");
-                    }
-                }
-
-                CctvButton {
-                    id: qpOpenArchiveBtn
-                    focusPolicy: Qt.NoFocus
-                    isMini: true
-                    isTransparent: true
-                    visible: root.isHikvision && root.recorderIp !== ""
-                    iconSource: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(qpOpenArchiveBtn.hovered ? Theme.osdAccent : Theme.osdText) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2'></rect><polygon points='10 8 16 12 10 16 10 8'></polygon></svg>"
-                    background: Rectangle {
-                        color: qpOpenArchiveBtn.pressed ? Theme.rgba(Theme.osdText, 0.22) : (qpOpenArchiveBtn.hovered ? Theme.rgba(Theme.osdText, 0.14) : "transparent")
-                        radius: height / 2
-                        border.color: qpOpenArchiveBtn.hovered ? Theme.osdAccent : Theme.rgba(Theme.osdText, 0.22)
-                        border.width: 1
-                    }
-                    onClicked: {
-                        var recInfo = root.buildCurrentRecorderInfo();
-                        var camName = root.cameraNameInfo || ("Camera " + root.channelId);
-                        var targetMs = root.getQuickPlaybackPlayheadUiMs();
-                        rootWindow.openPlaybackWindow(recInfo, root.channelId, camName, targetMs);
-                    }
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: hovered
-                    ToolTip.text: qsTr("LNG_01200")
-                }
-
-                CctvButton {
-                    id: qpDownloadBtn
-                    focusPolicy: Qt.NoFocus
-                    isMini: true
-                    isTransparent: true
-                    visible: root.isHikvision && root.recorderIp !== ""
-                    iconSource: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(qpDownloadBtn.hovered ? Theme.osdAccent : Theme.osdText) + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'></path><polyline points='7 10 12 15 17 10'></polyline><line x1='12' y1='15' x2='12' y2='3'></line></svg>"
-                    background: Rectangle {
-                        color: qpDownloadBtn.pressed ? Theme.rgba(Theme.osdText, 0.22) : (qpDownloadBtn.hovered ? Theme.rgba(Theme.osdText, 0.14) : "transparent")
-                        radius: height / 2
-                        border.color: qpDownloadBtn.hovered ? Theme.osdAccent : Theme.rgba(Theme.osdText, 0.22)
-                        border.width: 1
-                    }
-                    onClicked: {
-                        var recInfo = root.buildCurrentRecorderInfo();
-                        var camName = root.cameraNameInfo || ("Camera " + root.channelId);
-                        var playheadMs = root.getQuickPlaybackPlayheadUiMs();
-                        var nowMs = root.quickPlaybackActivationTime ? root.quickPlaybackActivationTime.getTime() : Date.now();
-                        if (playheadMs <= 0) playheadMs = nowMs - 15 * 60000;
-                        var endMs = Math.min(nowMs, playheadMs + 15 * 60000);
-                        var startMs = (endMs - playheadMs < 60000) ? Math.max(nowMs - 1800000, endMs - 15 * 60000) : playheadMs;
-                        rootWindow.openDownloadDialogForCamera(recInfo, root.channelId, camName, new Date(startMs), new Date(endMs));
-                    }
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: hovered
-                    ToolTip.text: qsTr("LNG_01201")
-                }
-
-                CctvButton {
-                    id: qpSpeedBtn
-                    focusPolicy: Qt.NoFocus
-                    text: root.quickPlaybackSpeed + "x"
-                    isMini: true
-                    isTransparent: true
-                    contentItem: Text {
-                        text: qpSpeedBtn.text
-                        color: qpSpeedBtn.hovered ? Theme.osdAccent : Theme.osdText
-                        font.bold: true
-                        font.pixelSize: Theme.fontSizeXs
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                    }
-                    background: Rectangle {
-                        color: qpSpeedBtn.pressed ? Theme.rgba(Theme.osdText, 0.22) : (qpSpeedBtn.hovered ? Theme.rgba(Theme.osdText, 0.14) : "transparent")
-                        radius: height / 2
-                        border.color: qpSpeedBtn.hovered ? Theme.osdAccent : Theme.rgba(Theme.osdText, 0.22)
-                        border.width: 1
-                    }
-                    onClicked: {
-                        if (root.quickPlaybackSpeed === 1) root.quickPlaybackSpeed = 2;
-                        else if (root.quickPlaybackSpeed === 2) root.quickPlaybackSpeed = 4;
-                        else root.quickPlaybackSpeed = 1;
-                        if (quickPlaybackPlayerLoader.item) {
-                            quickPlaybackPlayerLoader.item.setPlaybackSpeed(root.quickPlaybackSpeed);
-                        }
-                    }
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: hovered
-                    ToolTip.text: qsTr("LNG_00188")
-                }
-
-                CctvButton {
-                    id: qpCloseBtn
-                    focusPolicy: Qt.NoFocus
-                    isMini: true
-                    isTransparent: false
-                    iconSource: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconOnDanger) + "' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='6' x2='6' y2='18'></line><line x1='6' y1='6' x2='18' y2='18'></line></svg>"
-                    background: Rectangle {
-                        color: qpCloseBtn.pressed
-                            ? Theme.rgba(Theme.osdDanger, 0.96)
-                            : (qpCloseBtn.hovered ? Theme.rgba(Theme.osdDanger, 0.92) : Theme.rgba(Theme.osdDanger, 0.78))
-                        radius: height / 2
-                        border.color: qpCloseBtn.hovered ? Theme.osdText : Theme.osdDanger
-                        border.width: 1
-                    }
-                    onClicked: {
-                        root.isQuickPlayback = false;
-                    }
-                    ToolTip.delay: Compact.toolTipDelay
-                    ToolTip.timeout: Compact.toolTipTimeout
-                    ToolTip.visible: hovered
-                    ToolTip.text: qsTr("LNG_00187")
+            onScrubRequested: {
+                root.quickPlaybackOffset = offsetSec;
+                root.scrubQuickPlaybackToOffset(offsetSec);
+            }
+            onSeekRequested: {
+                root.pendingQuickPlaybackSeek = false;
+                root.quickPlaybackOffset = offsetSec;
+                if (quickPlaybackPlayerLoader.item) {
+                    root.startQuickPlaybackAtUiTime(uiTimeMs);
                 }
             }
+            onSeekTimeTextRequested: root.seekQuickPlaybackToTimeText(rawText)
+            onClearTimeErrorRequested: {
+                root.qpTimeInputHasError = false;
+                root.qpTimeInputErrorText = "";
+            }
+            onBarBottomRatioUpdated: root.qpBarBottomRatio = ratio
+            onToggleMotionRequested: {
+                if (root.qpMotionUnavailable) return;
+                if (root.qpMotionFailed) {
+                    root.setQuickPlaybackShowMotion(true);
+                    root.requestQuickPlaybackMotionSearch();
+                    return;
+                }
+                root.setQuickPlaybackShowMotion(!root.qpShowMotionBar);
+                if (root.qpShowMotionBar && root.quickPlaybackMotionStatus === "idle" &&
+                    root.quickPlaybackSegments.length > 0) {
+                    root.requestQuickPlaybackMotionSearch();
+                }
+            }
+            onOpenArchiveRequested: {
+                var recInfo = root.buildCurrentRecorderInfo();
+                var camName = root.cameraNameInfo || ("Camera " + root.channelId);
+                rootWindow.openPlaybackWindow(recInfo, root.channelId, camName, root.getQuickPlaybackPlayheadUiMs());
+            }
+            onOpenDownloadRequested: {
+                var recInfo = root.buildCurrentRecorderInfo();
+                var camName = root.cameraNameInfo || ("Camera " + root.channelId);
+                var playheadMs = root.getQuickPlaybackPlayheadUiMs();
+                var nowMs = root.quickPlaybackActivationTime ? root.quickPlaybackActivationTime.getTime() : Date.now();
+                if (playheadMs <= 0) playheadMs = nowMs - 15 * 60000;
+                var endMs = Math.min(nowMs, playheadMs + 15 * 60000);
+                var startMs = (endMs - playheadMs < 60000) ? Math.max(nowMs - 1800000, endMs - 15 * 60000) : playheadMs;
+                rootWindow.openDownloadDialogForCamera(recInfo, root.channelId, camName, new Date(startMs), new Date(endMs));
+            }
+            onCycleSpeedRequested: {
+                if (root.quickPlaybackSpeed === 1) root.quickPlaybackSpeed = 2;
+                else if (root.quickPlaybackSpeed === 2) root.quickPlaybackSpeed = 4;
+                else root.quickPlaybackSpeed = 1;
+                if (quickPlaybackPlayerLoader.item) {
+                    quickPlaybackPlayerLoader.item.setPlaybackSpeed(root.quickPlaybackSpeed);
+                }
+            }
+            onCloseRequested: root.isQuickPlayback = false
+            onViewportFocusRequested: root.requestViewportFocus()
         }
 
         Timer {
@@ -4056,7 +3512,7 @@ FocusScope {
             interval: 1000
             repeat: true
             onTriggered: {
-                if (root.isQuickPlayback && !root.isQuickPlaybackPaused && !qpSlider.pressed) {
+                if (root.isQuickPlayback && !root.isQuickPlaybackPaused && !quickPlaybackControlsPanel.isDraggingSlider) {
                     var nextOffset = root.quickPlaybackOffset + root.quickPlaybackSpeed;
                     if (nextOffset > 1800) {
                         nextOffset = 1800;

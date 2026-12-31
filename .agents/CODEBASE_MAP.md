@@ -97,6 +97,11 @@ This document indexes C++ classes, QML singletons/components, properties, method
 ### [`SdkLoginGuard`](../src/sdkloginguard.h) (C++ helper)
 * **Responsibilities**: Pure Qt5::Core cooldown and error-classification policy guarding automatic `acquireSession()` / `getSession()` / `loginShared()` retries after Hikvision auth/lockout errors (`1`, `47`, `153`) and classifying stale-session errors (`7`, `8`, `9`, `10`, `12`, `73`, `102`, `154`). Unit-tested in [`tests/test_sdk_login_guard.cpp`](../tests/test_sdk_login_guard.cpp).
 
+### Pure Utility Headers (tested by [`tests/test_session_and_utils.cpp`](../tests/test_session_and_utils.cpp))
+* [`src/sdkportutils.h`](../src/sdkportutils.h): `resolveRecorderSdkPort()` (prefers numeric/string `sdkPort`, falls back to legacy `port` or `8000`).
+* [`src/quickplaybacktime.h`](../src/quickplaybacktime.h): `parseAndValidateQuickPlaybackTime()` (validates `H:mm:ss`/`HH:mm:ss` against the 30-minute Quick Playback window including midnight wrap; exposed via `Context::parseQuickPlaybackTime`).
+* [`src/sdksessionregistry.h`](../src/sdksessionregistry.h): SDK-independent ref-counted session registry (`SdkSessionRegistry<HandleT>`) verifying acquire/release/retire/invalidate semantics under concurrency.
+
 ### [`HikvisionISAPI`](../src/hikvisionisapi.h) (`CCTV_Viewer.Hikvision`)
 * **Responsibilities**: Digest-authenticated HTTP REST queries with SDK fallbacks for archive search, motion events, retention, clock-drift compensation, monthly availability, and PTZ capability probing.
 * **Key `Q_INVOKABLE` methods**:

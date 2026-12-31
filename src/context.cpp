@@ -23,6 +23,7 @@
 #include <QMimeData>
 #include <QPixmap>
 #include <QPainter>
+#include "quickplaybacktime.h"
 #include <QColor>
 #include <QPen>
 #include <QFontMetrics>
@@ -528,6 +529,19 @@ void Context::writeSetting(const QString &category, const QString &key, const QV
     settings.sync();
 
     scheduleConfigFileChanged(path);
+}
+
+QVariantMap Context::parseQuickPlaybackTime(const QString &rawText, qint64 windowEndMs) const
+{
+    const QuickPlaybackTimeParseResult parsed = parseAndValidateQuickPlaybackTime(rawText, windowEndMs);
+    QVariantMap out;
+    out.insert(QStringLiteral("valid"), parsed.valid);
+    out.insert(QStringLiteral("uiTimeMs"), static_cast<double>(parsed.uiTimeMs));
+    out.insert(QStringLiteral("offsetSec"), parsed.offsetSec);
+    out.insert(QStringLiteral("errorCode"), parsed.errorCode);
+    out.insert(QStringLiteral("windowStartText"), parsed.windowStartText);
+    out.insert(QStringLiteral("windowEndText"), parsed.windowEndText);
+    return out;
 }
 
 QVariant Context::readSetting(const QString &category, const QString &key, const QVariant &defaultValue) const

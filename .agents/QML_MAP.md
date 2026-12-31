@@ -39,6 +39,7 @@
 | [`src/AuxiliaryWindow.qml`](../src/AuxiliaryWindow.qml) | ~747 | Multi-monitor auxiliary camera window (`--auxiliary`) |
 | [`src/PlaybackWindow.qml`](../src/PlaybackWindow.qml) | ~5,403 | Archive playback window, calendar, channel sidebar, 24h gliding timeline, live scrubbing, motion markers |
 | [`src/TimelineGlide.qml`](../src/TimelineGlide.qml) | ~104 | Pure QtQuick 2.12 inertia, smooth zoom, and edge auto-pan controller for the Archive timeline |
+| [`src/QuickPlaybackBar.qml`](../src/QuickPlaybackBar.qml) | ~490 | Floating, vertically draggable 30-minute Quick Playback bar extracted from `Player.qml` (timeline Canvas, motion lane, editable time input, Archive/Download/speed/close controls) |
 | [`src/ToolsWindow.qml`](../src/ToolsWindow.qml) | ~647 | Standalone Layout & Grid Tools window (`width: 560`, `minimumWidth: 500`) |
 | [`src/NvrCamerasWindow.qml`](../src/NvrCamerasWindow.qml) | ~1,899 | Per-recorder camera management (thumbnails, enable/disable, PTZ, video fit, rename) |
 | [`src/CameraSearchWindow.qml`](../src/CameraSearchWindow.qml) | ~648 | Global camera search & quick jump/assign window |
@@ -107,6 +108,7 @@
 | [`Compact/TextArea.qml`](../src/imports/CCTV_Viewer/Themes/Compact/TextArea.qml) | ~57 | Themed QQC2 `TextArea` (theme selection colors, I-beam cursor, `selectByMouse: true`) |
 | [`Compact/ToolTip.qml`](../src/imports/CCTV_Viewer/Themes/Compact/ToolTip.qml) | ~80 | Themed QQC2 `ToolTip` |
 | [`src/imports/CCTV_Viewer/Utils/utils.js`](../src/imports/CCTV_Viewer/Utils/utils.js) | ~128 | Shared JS helpers (`currentLayout`, `currentModel`, `parseOptions`, `stringifyOptions`, etc.) |
+| [`src/imports/CCTV_Viewer/Utils/HostUtils.js`](../src/imports/CCTV_Viewer/Utils/HostUtils.js) | ~75 | Shared `.pragma library` host normalization & `hikvision://` viewport URL rewriting helpers (`normalizeHost`, `normalizeHostKey`, `rewriteLayoutViewportUrls`, `rewriteCustomLayoutsRecorderIp`) |
 
 ---
 
