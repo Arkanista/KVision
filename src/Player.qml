@@ -446,12 +446,14 @@ FocusScope {
     property string qpTimeInputErrorText: ""
     property var quickPlaybackSegments: []
     property var quickPlaybackMotionSegments: []
-    property bool qpShowMotionBar: !(typeof rootWindow !== "undefined" && rootWindow && rootWindow.generalSettings &&
-                                       rootWindow.generalSettings.quickPlaybackShowMotion !== undefined)
-                                     || rootWindow.generalSettings.quickPlaybackShowMotion
+    property bool qpShowMotionBarLocal: true
+    readonly property bool qpShowMotionBar: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.generalSettings &&
+                                             rootWindow.generalSettings.quickPlaybackShowMotion !== undefined)
+                                            ? !!rootWindow.generalSettings.quickPlaybackShowMotion
+                                            : root.qpShowMotionBarLocal
     function setQuickPlaybackShowMotion(enabled) {
         var nextVal = !!enabled;
-        root.qpShowMotionBar = nextVal;
+        root.qpShowMotionBarLocal = nextVal;
         if (typeof rootWindow !== "undefined" && rootWindow && rootWindow.generalSettings) {
             rootWindow.generalSettings.quickPlaybackShowMotion = nextVal;
         }

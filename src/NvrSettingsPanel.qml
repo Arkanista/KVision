@@ -282,7 +282,7 @@ ColumnLayout {
     Connections {
         target: HikvisionManager
         function onSessionStatusChanged(ip, loggedIn) {
-            var key = rootPanel.normalizeHost(ip);
+            var key = HostUtils.normalizeHostKey(ip);
             if (key === "") return;
             var states = Object.assign({}, rootPanel.activeSessionIps);
             states[key] = loggedIn;
@@ -457,9 +457,10 @@ ColumnLayout {
     function initializeActiveSessions() {
         var states = {};
         for (var i = 0; i < recorders.length; i++) {
-            var key = normalizeHost(recorders[i].ip);
+            var normIp = normalizeHost(recorders[i].ip);
+            var key = HostUtils.normalizeHostKey(normIp);
             if (key !== "") {
-                states[key] = HikvisionManager.isLogged(key);
+                states[key] = HikvisionManager.isLogged(normIp);
             }
         }
         activeSessionIps = states;
@@ -654,9 +655,9 @@ ColumnLayout {
     function statusOf(rec) {
         if (!rec || typeof NvrStatusManager === "undefined" || !NvrStatusManager) return null;
         var list = NvrStatusManager.checkedRecorders || [];
-        var recNorm = normalizeHost(rec.ip);
+        var recNorm = HostUtils.normalizeHostKey(rec.ip);
         for (var i = 0; i < list.length; ++i) {
-            if (list[i] && (list[i].ip === rec.ip || (recNorm !== "" && normalizeHost(list[i].ip) === recNorm))) {
+            if (list[i] && (list[i].ip === rec.ip || (recNorm !== "" && HostUtils.normalizeHostKey(list[i].ip) === recNorm))) {
                 return list[i];
             }
         }
@@ -942,7 +943,7 @@ ColumnLayout {
                         recorder: modelData
                         position: index
                         count: rootPanel.recorders.length
-                        signedIn: !!rootPanel.activeSessionIps[rootPanel.normalizeHost(modelData.ip)]
+                        signedIn: !!rootPanel.activeSessionIps[HostUtils.normalizeHostKey(modelData.ip)]
                         status: rootPanel.statusOf(modelData)
                         thumbnailProgress: rootPanel.thumbnailProgressMap[modelData.ip] || null
                         thumbnailsCollapsed: {

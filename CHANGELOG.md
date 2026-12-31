@@ -2,28 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
-## [3.4.5-beta.2] - 2026-12-31
+## [3.4.5] - 2026-12-31
 
-KVision VMS **3.4.5-beta.2** (pre-release) persists the Quick Playback motion-bar toggle, improves Windows non-ASCII SDK path handling via 8.3 short paths, extracts `QuickPlaybackBar.qml` and `HostUtils.js`, and adds unit tests for SDK port resolution, time validation, and concurrent session retirement.
-
-### Improvements & Refactoring
-
-* **Persisted Quick Playback motion-bar toggle**: The visibility toggle for the 2 px Quick Playback motion-detection lane (`quickPlaybackShowMotion`) is now saved in `QSettings` and remembered across reopenings and restarts.
-* **Windows non-ASCII SDK path fallback (`GetShortPathNameW`)**: `hikvisionsdkopenssl.h` now prefers the 8.3 DOS short path before `CP_ACP` conversion when configuring `HCNetSDK.dll` module and OpenSSL paths, improving compatibility when launched from directories containing characters outside the system ANSI code page (falling back to `CP_ACP` when 8.3 names are unavailable, such as on SMB/UNC shares).
-* **Modular QML & JS extraction**: Extracted the floating Quick Playback bar into `src/QuickPlaybackBar.qml` (shrinking `Player.qml` by over 500 lines) and shared host normalization / `hikvision://` URL rewriting into `src/imports/CCTV_Viewer/Utils/HostUtils.js`.
-* **Standalone C++ helpers & unit tests**: Extracted `src/sdkportutils.h`, `src/quickplaybacktime.h` (exposed via `Context::parseQuickPlaybackTime`), and `src/sdksessionregistry.h` (now used directly by `HikvisionManager`, removing duplicated session-map logic), and added `tests/test_session_and_utils.cpp` covering port resolution, time validation (including midnight wrap), shared/primary retirement, and 8-thread concurrent `acquire`/`release`/`invalidate` safety.
-
-## [3.4.5-beta.1] - 2026-12-31
-
-KVision VMS **3.4.5-beta.1** (pre-release) restores reliable recording availability bars in viewport Quick Playback on Hikvision recorders with long continuous recording chunks and adds a dedicated motion-detection lane with toggle and unavailable-state icon.
+KVision VMS **3.4.5** restores reliable recording availability bars in viewport Quick Playback on Hikvision recorders with long continuous recording chunks, adds a dedicated motion-detection lane with a persisted toggle and unavailable-state icon, hardens Hikvision SDK session ref-counting via `SdkSessionRegistry`, improves Windows non-ASCII SDK path handling via 8.3 short paths, and extracts modular QML/JS/C++ components with unit tests.
 
 ### Quick Playback
 
-* **Dedicated motion-detection bar & toggle button**: Added a dedicated 2 px motion-detection lane above the 30-minute Quick Playback recording bar (with a 1 px divider, `Theme.timelineMotionBar` color matching Archive Playback, and a full-height playhead). A new motion icon button toggles the bar on/off, displays a crossed-out muted icon with an explanatory tooltip when motion detection is disabled or unavailable on the camera, and supports click-to-retry if loading fails.
-* **Quick Playback recording availability bar regression fixed**: Restored the `-6 h..+2 h` search window (matching `3.4.3`/`3.0.1`; motion-event lookup remains narrow at `-40 min..+15 min`) after the narrowed `-90 min..+10 min` window introduced in `3.4.4` caused Hikvision ISAPI to return `0` segments for active continuous recording chunks that started more than 90 minutes earlier.
+* **Recording availability bar regression fixed**: Restored the `-6 h..+2 h` search window (matching `3.4.3`/`3.0.1`; motion-event lookup remains narrow at `-40 min..+15 min`) after the narrowed `-90 min..+10 min` window introduced in `3.4.4` caused Hikvision ISAPI to return `0` segments for active continuous recording chunks that started more than 90 minutes earlier.
 * **Automatic `-24 h..+2 h` fallback retry for very long chunks**: If the initial `-6 h..+2 h` Quick Playback search returns `0` segments, KVision now retries once with a widened `-24 h..+2 h` window to catch extra-long continuous recording files (>6 hours).
-* **Consistent motion-event signal matching & ISAPI diagnostics**: Normalized IP and numeric channel matching in Quick Playback `onMotionSearchFinished` (matching `onSearchFinished` / `onSearchFailed`) and added diagnostic logging (HTTP status, `responseStatusStrg`, time range, and XML snippet) when ISAPI returns zero matches.
-* **SDK session concurrency & cleanup hardening**: Ref-counted `m_sessions` alongside `m_sharedSessions` via `m_retiredSharedSessions` so `invalidateSession()` / `logout()` never log out an active session handle mid-call, serialized `testPortsAsync()` SDK login probes with `LoginFlightGuard`, deduplicated `acquireSession()`/`getSession()` into `acquireSessionInternal()`, added a null module guard in Windows `hikvisionsdkopenssl.h`, made `NvrSettingsPanel.normalizeHost()` comparisons case-insensitive, and replaced hardcoded close-button colors in Quick Playback with semantic `Theme.osdDanger` / `Theme.osdText` tokens.
+* **Dedicated 2 px motion-detection bar & persisted toggle**: Added a dedicated 2 px motion-detection lane above the 30-minute Quick Playback recording bar (with a 1 px divider, `Theme.timelineMotionBar` color matching Archive Playback, and a full-height playhead). The new motion icon button toggles the bar on/off (remembered in `QSettings` via `quickPlaybackShowMotion` and kept in sync across open viewports), shows a crossed-out muted icon with an explanatory tooltip when motion detection is disabled or unavailable, and supports click-to-retry on failure.
+* **Consistent signal matching & ISAPI diagnostics**: Normalized IP and numeric channel matching in Quick Playback `onMotionSearchFinished` (matching `onSearchFinished` / `onSearchFailed`), added diagnostic logging (HTTP status, `responseStatusStrg`, time range, and XML snippet) when ISAPI returns zero matches, and themed the Quick Playback close button with `Theme.osdDanger` / `Theme.osdText` tokens.
+
+### Reliability, Modularization & Tests
+
+* **SDK session concurrency & registry unification**: Extracted `src/sdksessionregistry.h` (`SdkSessionRegistry<LONG, NET_DVR_DEVICEINFO_V40>`) and switched `HikvisionManager` to use it directly, unifying ref-counting and deferred logout retirement across both primary and shared sessions. Serialized `testPortsAsync()` SDK login probes with `LoginFlightGuard`, deduplicated `acquireSession()`/`getSession()`, and made recorder session/status host-key matching case-insensitive.
+* **Windows non-ASCII SDK path fallback (`GetShortPathNameW`)**: Added a null `HCNetSDK.dll` module guard and preferred the 8.3 DOS short path before `CP_ACP` conversion in `hikvisionsdkopenssl.h` when configuring SDK module and OpenSSL paths.
+* **Modular QML/JS extraction & unit tests**: Extracted `src/QuickPlaybackBar.qml` from `Player.qml`, shared `src/imports/CCTV_Viewer/Utils/HostUtils.js` from `NvrSettingsPanel.qml`, and pure C++ helpers `src/sdkportutils.h` and `src/quickplaybacktime.h` (exposed via `Context::parseQuickPlaybackTime`), covered by `tests/test_session_and_utils.cpp` (port resolution, time validation including midnight wrap, shared/primary retirement, and 8-thread concurrency).
 
 ## [3.4.4] - 2026-12-30
 

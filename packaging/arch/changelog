@@ -1,14 +1,9 @@
-3.4.5-beta.2
-  * Persisted the Quick Playback motion-bar toggle (quickPlaybackShowMotion) in QSettings
-  * Preferred Windows 8.3 short paths (GetShortPathNameW) before CP_ACP conversion when passing HCNetSDK module and OpenSSL paths
-  * Extracted QuickPlaybackBar.qml from Player.qml and shared HostUtils.js from NvrSettingsPanel.qml
-  * Extracted sdkportutils.h, quickplaybacktime.h (Context::parseQuickPlaybackTime), and sdksessionregistry.h with unit tests in tests/test_session_and_utils.cpp
-
-3.4.5-beta.1
-  * Added a dedicated 2 px motion-detection lane above the viewport Quick Playback timeline (matching Archive Playback height and theme color) with a toggle button and a crossed-out icon when motion detection is disabled or unavailable on the camera (click-to-retry on failure)
-  * Restored the -6h..+2h Quick Playback recording availability search window (fixing missing availability bars introduced in 3.4.4 on Hikvision recorders with long continuous chunks) and added a one-time -24h..+2h fallback retry when empty
-  * Normalized IP and channel matching in Quick Playback onMotionSearchFinished and added diagnostic logging for empty ISAPI search responses
-  * Ref-counted HikvisionManager::m_sessions via m_retiredSharedSessions, serialized testPortsAsync() login probes with LoginFlightGuard, deduplicated acquireSession()/getSession(), guarded null HCNetSDK.dll handle on Windows, made normalizeHost() matching case-insensitive, and themed Quick Playback close button with Theme.osdDanger/Theme.osdText
+3.4.5
+  * Restored the -6h..+2h Quick Playback recording availability search window (with one-time -24h..+2h fallback retry when empty), fixing missing availability bars on Hikvision recorders with long continuous recording chunks
+  * Added a dedicated 2 px motion-detection lane above the Quick Playback timeline (matching Archive Playback height and theme color) with a persisted toggle button (quickPlaybackShowMotion) and crossed-out unavailable/disabled icon
+  * Normalized host/channel matching in Quick Playback onMotionSearchFinished and recorder status/session lookups, added diagnostic logging for empty ISAPI responses, and themed the Quick Playback close button with Theme.osdDanger/Theme.osdText
+  * Unified HikvisionManager session ref-counting and deferred logout retirement in SdkSessionRegistry, serialized testPortsAsync() login probes with LoginFlightGuard, deduplicated acquireSession()/getSession(), guarded null HCNetSDK.dll handle, and preferred Windows 8.3 short paths (GetShortPathNameW)
+  * Extracted QuickPlaybackBar.qml, HostUtils.js, sdkportutils.h, quickplaybacktime.h (Context::parseQuickPlaybackTime), and sdksessionregistry.h with unit tests in tests/test_session_and_utils.cpp
 
 3.4.4
   * Logged and displayed the exact Hikvision SDK error code (NET_DVR_GetLastError) when NVR/DVR work-state polling fails in NvrStatusWorker (#20)
