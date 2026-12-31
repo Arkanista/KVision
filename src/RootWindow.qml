@@ -39,7 +39,7 @@ ApplicationWindow {
     property string lastSavedRecordersJson: Context.readSetting("Hikvision", "recordersJson", "[]")
     property double lastRecordersSaveTime: 0
     property bool isSyncing: false
-    property bool topBarAutoCollapse: !viewSettings.showTopBarByDefault
+    property bool topBarAutoCollapse: false
     property bool systemStatsVisible: false
     readonly property string effectiveTopBarOverlapMode: (viewSettings.topBarOverlapMode === "overlay" || viewSettings.topBarOverlapMode === "push") ? viewSettings.topBarOverlapMode : Theme.topBarDefaultOverlapMode
     readonly property bool isPlaybackWindowOpen: Boolean(playbackWindowLoader.active && playbackWindowLoader.item && playbackWindowLoader.item.visible)
@@ -1482,6 +1482,9 @@ ApplicationWindow {
                     if (allowed.indexOf(vKey) !== -1) {
                         viewSettings[vKey] = vOn;
                         Context.writeSetting("View", vKey, vOn);
+                        if (vKey === "showTopBarByDefault" && !viewSettings.rememberTopBarPin) {
+                            rootWindow.syncTopBarAutoCollapse();
+                        }
                     }
                 }
             } else if (name === "context-menu-toggle") {
@@ -1919,12 +1922,7 @@ ApplicationWindow {
             viewSettings.rememberTopBarPin = false;
             Context.writeSetting("View", "rememberTopBarPin", false);
         }
-        var diskTopBarAutoCollapse = Context.readSetting("View", "topBarAutoCollapse", !viewSettings.showTopBarByDefault);
-        if (viewSettings.rememberTopBarPin) {
-            topBarAutoCollapse = diskTopBarAutoCollapse;
-        } else {
-            topBarAutoCollapse = !viewSettings.showTopBarByDefault;
-        }
+        syncTopBarAutoCollapse();
     }
 
     function applyShowTopBarByDefault(enabled) {
@@ -1945,8 +1943,12 @@ ApplicationWindow {
         viewSettings.rememberTopBarPin = enabled;
         Context.writeSetting("View", "rememberTopBarPin", enabled);
         if (enabled) {
-            Context.writeSetting("View", "topBarAutoCollapse", topBarAutoCollapse);
+            var remembered = Context.readSetting("View", "topBarAutoCollapse", "");
+            if (remembered === "") {
+                Context.writeSetting("View", "topBarAutoCollapse", topBarAutoCollapse);
+            }
         }
+        syncTopBarAutoCollapse(false);
     }
 
     function setTopBarAutoCollapse(value) {
@@ -1958,6 +1960,14 @@ ApplicationWindow {
 
     function toggleTopBarPin() {
         setTopBarAutoCollapse(!topBarAutoCollapse);
+    }
+
+    function syncTopBarAutoCollapse(follow) {
+        if (viewSettings.rememberTopBarPin) {
+            topBarAutoCollapse = Context.readSetting("View", "topBarAutoCollapse", !viewSettings.showTopBarByDefault);
+        } else if (follow !== false) {
+            topBarAutoCollapse = !viewSettings.showTopBarByDefault;
+        }
     }
 
     function loadViewportSettings() {
@@ -4092,7 +4102,9 @@ ApplicationWindow {
         Context.writeSetting("View", "showInfoOnHoverOnly", viewSettings.showInfoOnHoverOnly);
         Context.writeSetting("View", "showTopBarByDefault", viewSettings.showTopBarByDefault);
         Context.writeSetting("View", "rememberTopBarPin", viewSettings.rememberTopBarPin);
-        Context.writeSetting("View", "topBarAutoCollapse", topBarAutoCollapse);
+        if (viewSettings.rememberTopBarPin) {
+            Context.writeSetting("View", "topBarAutoCollapse", topBarAutoCollapse);
+        }
         Context.writeSetting("View", "topBarTriggerHeight", viewSettings.topBarTriggerHeight);
         Context.writeSetting("View", "topBarPersistenceMs", viewSettings.topBarPersistenceMs);
         Context.writeSetting("View", "topBarBgTransparency", viewSettings.topBarBgTransparency);
