@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Corrigidos congelamentos/travamentos da interface de usuário da área de trabalho na mudança de idioma, conflito de instância única de reinicialização remota, leitura integrada de estatísticas de GPU /proc/&lt;pid&gt;/fdinfo, nomenclatura de layout NVR padrão no painel da web e ferramentas de layout e grade, ajuste de versão da barra lateral de configurações e persistência de tamanho de janela em transições de tela cheia/maximização.</translation>
-        </message></context>
+        </message><message><source>LNG_01219</source><translation>Detecção de movimento desativada nesta câmera</translation></message><message><source>LNG_01220</source><translation>Detecção de movimento indisponível nesta câmera</translation></message><message><source>LNG_01221</source><translation>Falha ao carregar a detecção de movimento (clique para tentar novamente)</translation></message><message><source>LNG_01222</source><translation>Carregando detecção de movimento...</translation></message><message><source>LNG_01223</source><translation>Adicionada uma barra dedicada de detecção de movimento de reprodução rápida (faixa de 4 px acima da linha do tempo) com um botão de alternância e um ícone riscado quando a detecção de movimento está desativada ou indisponível na câmera</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

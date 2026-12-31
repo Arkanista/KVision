@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Risolti i problemi di blocco/arresto anomalo dell'interfaccia utente desktop al cambio di lingua, conflitto di istanza singola di riavvio remoto, lettura integrata delle statistiche GPU /proc/&lt;pid&gt;/fdinfo, denominazione del layout NVR predefinito nel pannello Web e Strumenti di layout e griglia, avvolgimento della versione della barra laterale Impostazioni e persistenza delle dimensioni della finestra durante le transizioni a schermo intero/massimizzazione.</translation>
-        </message></context>
+        </message><message><source>LNG_01219</source><translation>Rilevamento del movimento disabilitato su questa fotocamera</translation></message><message><source>LNG_01220</source><translation>Rilevamento del movimento non disponibile su questa fotocamera</translation></message><message><source>LNG_01221</source><translation>Impossibile caricare il rilevamento del movimento (fai clic per riprovare)</translation></message><message><source>LNG_01222</source><translation>Caricamento rilevamento del movimento...</translation></message><message><source>LNG_01223</source><translation>Aggiunta una barra di rilevamento del movimento dedicata alla riproduzione rapida (corsia di 4 px sopra la timeline) con un pulsante di attivazione/disattivazione e un'icona barrata quando il rilevamento del movimento è disabilitato o non disponibile sulla fotocamera</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Korjattu työpöydän käyttöliittymä jumiutuu/kaatuu kielen vaihdon yhteydessä, etäkäynnistyksen yksittäistapausristiriita, integroitu GPU /proc/&lt;pid&gt;/fdinfo tilastojen lukeminen, oletusarvoinen NVR-asettelun nimeäminen verkkopaneelissa ja Layout &amp; Grid Tools -työkaluissa, Asetukset-sivupalkin version kääre ja ikkunan koon pysyvyys koko näytössä / maksimoi siirtymät.</translation>
-        </message></context>
+        </message><message><source>LNG_01219</source><translation>Liiketunnistus poistettu käytöstä tässä kamerassa</translation></message><message><source>LNG_01220</source><translation>Liiketunnistus ei ole käytettävissä tässä kamerassa</translation></message><message><source>LNG_01221</source><translation>Liiketunnistuksen lataaminen epäonnistui (yritä uudelleen napsauttamalla)</translation></message><message><source>LNG_01222</source><translation>Ladataan liiketunnistusta...</translation></message><message><source>LNG_01223</source><translation>Lisätty oma Quick Playback -liikkeentunnistuspalkki (4 px kaista aikajanan yläpuolelle), jossa on vaihtopainike ja yliviivattu kuvake, kun liikkeentunnistus on poistettu käytöstä tai se ei ole käytettävissä kamerassa</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Fixed desktop UI freezes/crashes on language change, remote restart single-instance conflict, integrated GPU /proc/&lt;pid&gt;/fdinfo stats reading, default NVR layout naming in the web panel and Layout &amp; Grid Tools, Settings sidebar version wrapping, and window size persistence across fullscreen/maximize transitions.</translation>
-        </message></context>
+        </message><message><source>LNG_01219</source><translation>Motion detection disabled on this camera</translation></message><message><source>LNG_01220</source><translation>Motion detection unavailable on this camera</translation></message><message><source>LNG_01221</source><translation>Motion detection failed to load (click to retry)</translation></message><message><source>LNG_01222</source><translation>Loading motion detection...</translation></message><message><source>LNG_01223</source><translation>Added a dedicated Quick Playback motion-detection bar (4 px lane above the timeline) with a toggle button and a crossed-out icon when motion detection is disabled or unavailable on the camera</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

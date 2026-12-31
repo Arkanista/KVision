@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>S-au remediat blocarea/blocarea interfeței de utilizare pentru desktop la schimbarea limbii, conflictul de repornire de la distanță cu o singură instanță, citirea statisticilor GPU integrată /proc/&lt;pid&gt;/fdinfo, denumirea implicită a aspectului NVR în panoul web și Instrumente de aspect și grilă, împachetarea versiunii din bara laterală de setări și persistența dimensiunii ferestrei pe tot ecranul/tranzițiile de maximizare.</translation>
-        </message></context>
+        </message><message><source>LNG_01219</source><translation>Detectarea mișcării este dezactivată pe această cameră</translation></message><message><source>LNG_01220</source><translation>Detectarea mișcării nu este disponibilă pe această cameră</translation></message><message><source>LNG_01221</source><translation>Detectarea mișcării nu s-a încărcat (dați clic pentru a reîncerca)</translation></message><message><source>LNG_01222</source><translation>Se încarcă detectarea mișcării...</translation></message><message><source>LNG_01223</source><translation>S-a adăugat o bară dedicată de detectare a mișcării Redare rapidă (bandă de 4 px deasupra cronologiei) cu un buton de comutare și o pictogramă tăiată când detectarea mișcării este dezactivată sau indisponibilă pe cameră</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

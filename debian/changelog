@@ -1,9 +1,10 @@
-kvision (3.4.5-1) unstable; urgency=medium
+kvision (3.4.5~beta1-1) unstable; urgency=medium
 
+  * Add a dedicated 4 px motion-detection lane above the viewport Quick Playback timeline with a toggle button and a crossed-out icon when motion detection is disabled or unavailable on the camera (click-to-retry on failure)
   * Restore the -6h..+2h Quick Playback recording availability search window (fixing missing availability bars introduced in 3.4.4 on Hikvision recorders with long continuous chunks) and add a one-time -24h..+2h fallback retry when empty
   * Normalize IP and channel matching in Quick Playback onMotionSearchFinished and add diagnostic logging for empty ISAPI search responses
 
- -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Thu, 31 Dec 2026 01:26:00 +0100
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Thu, 31 Dec 2026 01:33:00 +0100
 
 kvision (3.4.4-1) unstable; urgency=medium
 

@@ -2,12 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
-## [3.4.5] - 2026-12-31
+## [3.4.5-beta.1] - 2026-12-31
 
-KVision VMS **3.4.5** is a quickfix restoring reliable recording availability bars in viewport Quick Playback on Hikvision recorders with long continuous recording chunks.
+KVision VMS **3.4.5-beta.1** (pre-release) restores reliable recording availability bars in viewport Quick Playback on Hikvision recorders with long continuous recording chunks and adds a dedicated motion-detection lane with toggle and unavailable-state icon.
 
-### Fixes
+### Quick Playback
 
+* **Dedicated motion-detection bar & toggle button**: Added a crisp 4 px amber motion-detection lane above the 30-minute Quick Playback recording bar (with a 1 px divider and full-height playhead). A new motion icon button toggles the bar on/off, displays a crossed-out muted icon with an explanatory tooltip when motion detection is disabled or unavailable on the camera, and supports click-to-retry if loading fails.
 * **Quick Playback recording availability bar regression fixed**: Restored the `-6 h..+2 h` search window (matching `3.4.3`/`3.0.1`; motion-event lookup remains narrow at `-40 min..+15 min`) after the narrowed `-90 min..+10 min` window introduced in `3.4.4` caused Hikvision ISAPI to return `0` segments for active continuous recording chunks that started more than 90 minutes earlier.
 * **Automatic `-24 h..+2 h` fallback retry for very long chunks**: If the initial `-6 h..+2 h` Quick Playback search returns `0` segments, KVision now retries once with a widened `-24 h..+2 h` window to catch extra-long continuous recording files (>6 hours).
 * **Consistent motion-event signal matching & ISAPI diagnostics**: Normalized IP and numeric channel matching in Quick Playback `onMotionSearchFinished` (matching `onSearchFinished` / `onSearchFailed`) and added diagnostic logging (HTTP status, `responseStatusStrg`, time range, and XML snippet) when ISAPI returns zero matches.

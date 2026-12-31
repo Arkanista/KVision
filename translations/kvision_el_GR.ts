@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Διορθώθηκε το πάγωμα/κόψιμο της διεπαφής χρήστη της επιφάνειας εργασίας κατά την αλλαγή γλώσσας, η απομακρυσμένη επανεκκίνηση διένεξης μιας παρουσίας, η ενσωματωμένη ανάγνωση στατιστικών GPU /proc/&lt;pid&gt;/fdinfo, η προεπιλεγμένη ονομασία διάταξης NVR στον πίνακα ιστού και τα Εργαλεία διάταξης και πλέγματος, η αναδίπλωση της πλευρικής γραμμής ρυθμίσεων και η διατήρηση μεγέθους παραθύρου σε πλήρη οθόνη/max.</translation>
-        </message></context>
+        </message><message><source>LNG_01219</source><translation>Η ανίχνευση κίνησης είναι απενεργοποιημένη σε αυτήν την κάμερα</translation></message><message><source>LNG_01220</source><translation>Η ανίχνευση κίνησης δεν είναι διαθέσιμη σε αυτήν την κάμερα</translation></message><message><source>LNG_01221</source><translation>Η φόρτωση της ανίχνευσης κίνησης απέτυχε (κάντε κλικ για επανάληψη)</translation></message><message><source>LNG_01222</source><translation>Φόρτωση ανίχνευσης κίνησης...</translation></message><message><source>LNG_01223</source><translation>Προστέθηκε μια αποκλειστική γραμμή ανίχνευσης κίνησης Γρήγορης αναπαραγωγής (λωρίδα 4 px πάνω από τη γραμμή χρόνου) με κουμπί εναλλαγής και διαγραμμένο εικονίδιο όταν η ανίχνευση κίνησης είναι απενεργοποιημένη ή δεν είναι διαθέσιμη στην κάμερα</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

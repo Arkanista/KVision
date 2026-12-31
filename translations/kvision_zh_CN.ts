@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>修复了语言更改时桌面 UI 冻结/崩溃、远程重启单实例冲突、集成 GPU /proc/&lt;pid&gt;/fdinfo 统计信息读取、Web 面板中的默认 NVR 布局命名以及布局和网格工具、设置侧边栏版本换行以及全屏/最大化转换中的窗口大小持久性。</translation>
-        </message></context>
+        </message><message><source>LNG_01219</source><translation>该相机禁用运动检测</translation></message><message><source>LNG_01220</source><translation>该摄像机不支持运动检测</translation></message><message><source>LNG_01221</source><translation>移动检测加载失败（点击重试）</translation></message><message><source>LNG_01222</source><translation>正在加载运动检测...</translation></message><message><source>LNG_01223</source><translation>添加了专用的快速播放运动检测栏（时间线上方 4 像素通道），当运动检测在摄像机上禁用或不可用时，带有切换按钮和划线图标</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

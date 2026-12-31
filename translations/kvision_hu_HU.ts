@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Javítva az asztali felhasználói felület lefagyása/összeomlása nyelvváltoztatáskor, távoli újraindítási egypéldányos ütközés, integrált GPU /proc/&lt;pid&gt;/fdinfo statisztikaolvasás, alapértelmezett NVR elrendezés elnevezése a webpanelen és az Elrendezés és rács eszközök, a Beállítások oldalsáv verziójának burkolása, valamint az ablakméret fennmaradása a teljes képernyőn/maximális átmeneteken.</translation>
-        </message></context>
+        </message><message><source>LNG_01219</source><translation>A mozgásérzékelés le van tiltva ezen a kamerán</translation></message><message><source>LNG_01220</source><translation>A mozgásérzékelés nem érhető el ezen a kamerán</translation></message><message><source>LNG_01221</source><translation>A mozgásérzékelés betöltése nem sikerült (kattintson az újrapróbálkozáshoz)</translation></message><message><source>LNG_01222</source><translation>Mozgásérzékelés betöltése...</translation></message><message><source>LNG_01223</source><translation>Egy dedikált gyorslejátszási mozgásérzékelő sáv (4 képpontos sáv az idővonal felett) hozzáadva egy váltógombbal és egy áthúzott ikonnal, ha a mozgásérzékelés le van tiltva vagy nem érhető el a kamerán</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

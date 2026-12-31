@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Fixed desktop UI fryser/nedbrud ved sprogændring, fjerngenstart af enkeltforekomst konflikt, integreret GPU /proc/&lt;pid&gt;/fdinfo statistiklæsning, standard NVR-layoutnavngivning i webpanelet og Layout &amp; Grid Tools, Indstillingssidebjælkeversionsindpakning og vinduesstørrelse persistens på tværs af fuldskærms-/maksimeringsovergange.</translation>
-        </message></context>
+        </message><message><source>LNG_01219</source><translation>Bevægelsesdetektion deaktiveret på dette kamera</translation></message><message><source>LNG_01220</source><translation>Bevægelsesdetektion er ikke tilgængelig på dette kamera</translation></message><message><source>LNG_01221</source><translation>Bevægelsesdetektering kunne ikke indlæses (klik for at prøve igen)</translation></message><message><source>LNG_01222</source><translation>Indlæser bevægelsesdetektion...</translation></message><message><source>LNG_01223</source><translation>Tilføjet en dedikeret bevægelsesdetekteringslinje til hurtig afspilning (4 px bane over tidslinjen) med en skifteknap og et overstreget ikon, når bevægelsesdetektering er deaktiveret eller ikke tilgængelig på kameraet</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

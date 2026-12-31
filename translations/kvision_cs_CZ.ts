@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Opraveno zamrzání/selhání uživatelského rozhraní desktopu při změně jazyka, konflikt při vzdáleném restartu v jedné instanci, integrované čtení statistik GPU /proc/&lt;pid&gt;/fdinfo, výchozí pojmenování rozvržení NVR na webovém panelu a nástrojích pro rozložení a mřížku, zalamování verzí postranního panelu Nastavení a zachování velikosti okna přes přechody na celou obrazovku/maximalizace.</translation>
-        </message></context>
+        </message><message><source>LNG_01219</source><translation>Detekce pohybu je u této kamery zakázána</translation></message><message><source>LNG_01220</source><translation>Detekce pohybu není u této kamery k dispozici</translation></message><message><source>LNG_01221</source><translation>Detekce pohybu se nepodařilo načíst (kliknutím to zkuste znovu)</translation></message><message><source>LNG_01222</source><translation>Načítání detekce pohybu...</translation></message><message><source>LNG_01223</source><translation>Přidán vyhrazený panel detekce pohybu pro rychlé přehrávání (pruh 4 px nad časovou osou) s přepínacím tlačítkem a přeškrtnutou ikonou, když je detekce pohybu vypnutá nebo nedostupná na kameře</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

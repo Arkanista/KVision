@@ -445,6 +445,11 @@ FocusScope {
     property string qpTimeInputErrorText: ""
     property var quickPlaybackSegments: []
     property var quickPlaybackMotionSegments: []
+    property bool qpShowMotionBar: true
+    property string quickPlaybackMotionStatus: "idle"
+    readonly property bool qpMotionUnavailable: (quickPlaybackMotionStatus === "disabled" || quickPlaybackMotionStatus === "unsupported")
+    readonly property bool qpMotionFailed: (quickPlaybackMotionStatus === "failed")
+    readonly property bool qpShowMotionLane: qpShowMotionBar && !qpMotionUnavailable && !qpMotionFailed && (quickPlaybackMotionStatus === "ok" || quickPlaybackMotionSegments.length > 0)
     property double quickPlaybackSearchStartMs: -1
     property double quickPlaybackMotionSearchStartMs: -1
     property var quickPlaybackRecorderInfo: null
@@ -679,6 +684,17 @@ FocusScope {
         return "-" + (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
     }
 
+    function requestQuickPlaybackMotionSearch() {
+        if (!isQuickPlayback || !quickPlaybackRecorderInfo || !quickPlaybackActivationTime) return;
+        var clockOff = getQuickPlaybackClockOffsetMs();
+        var mStart = new Date(quickPlaybackActivationTime.getTime() - clockOff - 40 * 60000);
+        var mEnd = new Date(quickPlaybackActivationTime.getTime() - clockOff + 15 * 60000);
+        quickPlaybackMotionSearchStartMs = mStart.getTime();
+        quickPlaybackSearchEndDate = mEnd;
+        quickPlaybackMotionStatus = "loading";
+        HikvisionISAPI.searchMotionEvents(quickPlaybackRecorderInfo, channelId, mStart, mEnd);
+    }
+
     function updateQuickPlaybackSegments() {
         if (!isQuickPlayback || !quickPlaybackActivationTime || !rootWindow) return;
         var dateKey = getDateKey(quickPlaybackActivationTime);
@@ -850,6 +866,7 @@ FocusScope {
             var motionEnd = new Date(quickPlaybackActivationTime.getTime() - knownClockOffsetMs + 15 * 60000);
             quickPlaybackSearchStartMs = start.getTime();
             quickPlaybackMotionSegments = [];
+            quickPlaybackMotionStatus = "idle";
             quickPlaybackMotionSearchStartMs = motionStart.getTime();
             quickPlaybackRecorderInfo = recorderInfoForCam;
             quickPlaybackSearchEndDate = motionEnd;
@@ -869,6 +886,7 @@ FocusScope {
             quickPlaybackLastPlayedUiMs = 0;
             quickPlaybackSearchStartMs = -1;
             quickPlaybackMotionSegments = [];
+            quickPlaybackMotionStatus = "idle";
             quickPlaybackMotionSearchStartMs = -1;
             quickPlaybackRecorderInfo = null;
             quickPlaybackSearchEndDate = null;
@@ -932,13 +950,9 @@ FocusScope {
                 root.quickPlaybackSearchDone = true;
 
                 if (adjustedSegments.length > 0 && root.quickPlaybackMotionSegments.length === 0 &&
+                    root.quickPlaybackMotionStatus === "idle" &&
                     root.quickPlaybackRecorderInfo && root.quickPlaybackActivationTime) {
-                    var clockOff = root.getQuickPlaybackClockOffsetMs();
-                    var mStart = new Date(root.quickPlaybackActivationTime.getTime() - clockOff - 40 * 60000);
-                    var mEnd = new Date(root.quickPlaybackActivationTime.getTime() - clockOff + 15 * 60000);
-                    root.quickPlaybackMotionSearchStartMs = mStart.getTime();
-                    root.quickPlaybackSearchEndDate = mEnd;
-                    HikvisionISAPI.searchMotionEvents(root.quickPlaybackRecorderInfo, root.channelId, mStart, mEnd);
+                    root.requestQuickPlaybackMotionSearch();
                 }
 
                 qpTimelineCanvas.requestPaint();
@@ -961,7 +975,9 @@ FocusScope {
             var sameIp = String(searchRecorderIp || "").trim().toLowerCase() === String(root.recorderIp || "").trim().toLowerCase();
             if (root.isQuickPlayback && sameIp && Number(searchChannelId) === Number(root.channelId) &&
                 (matchesMotionStart || matchesRecStart)) {
-                if (status === "ok" && motionSegments) {
+                var resolvedStatus = String(status || "failed");
+                root.quickPlaybackMotionStatus = resolvedStatus;
+                if (resolvedStatus === "ok" && motionSegments) {
                     var adjustedMotion = [];
                     for (var i = 0; i < motionSegments.length; i++) {
                         var seg = motionSegments[i];
@@ -972,7 +988,10 @@ FocusScope {
                         });
                     }
                     root.quickPlaybackMotionSegments = adjustedMotion;
+                } else if (resolvedStatus !== "ok") {
+                    root.quickPlaybackMotionSegments = [];
                 }
+                qpTimelineCanvas.requestPaint();
             }
         }
     }
@@ -3413,7 +3432,7 @@ FocusScope {
             readonly property real maxTravel: Math.max(0, (parent ? parent.height : 0) - height - edgeMargin * 2)
             x: edgeMargin
             width: Math.max(0, (parent ? parent.width : 0) - edgeMargin * 2)
-            height: 48
+            height: root.qpShowMotionLane ? 53 : 48
             y: Math.max(edgeMargin, Math.min((parent ? parent.height : 0) - height - edgeMargin,
                                              edgeMargin + maxTravel * (1 - root.qpBarBottomRatio)))
             radius: 7
@@ -3457,7 +3476,7 @@ FocusScope {
                     rightMargin: 1
                     topMargin: 1
                 }
-                height: 18
+                height: root.qpShowMotionLane ? 23 : 18
                 from: 0
                 to: 1800
                 stepSize: 1
@@ -3536,6 +3555,35 @@ FocusScope {
                             ctx.clearRect(0, 0, width, height);
 
                             var clockOffsetMs = root.getQuickPlaybackClockOffsetMs();
+                            var showMotionLane = root.qpShowMotionLane;
+                            var motionLaneH = showMotionLane ? 4 : 0;
+                            var recTopY = showMotionLane ? 5 : 0;
+                            var recH = Math.max(1, height - recTopY);
+
+                            // 0. Dedicated motion detection lane above the recording bar
+                            if (showMotionLane) {
+                                ctx.fillStyle = Theme.rgba(Theme.osdBgStrong, 0.94);
+                                ctx.fillRect(0, 0, width, motionLaneH);
+                                ctx.fillStyle = Theme.rgba(Theme.osdText, 0.14);
+                                ctx.fillRect(0, motionLaneH, width, 1);
+
+                                if (root.quickPlaybackActivationTime && root.quickPlaybackMotionSegments.length > 0) {
+                                    var mWindowStartMs = root.quickPlaybackActivationTime.getTime() - 1800000;
+                                    var mWindowEndMs = root.quickPlaybackActivationTime.getTime();
+                                    ctx.fillStyle = Theme.svgHex(Theme.osdWarn);
+                                    for (var mk = 0; mk < root.quickPlaybackMotionSegments.length; mk++) {
+                                        var mSeg = root.quickPlaybackMotionSegments[mk];
+                                        if (!mSeg) continue;
+                                        var mSegStartMs = Math.max(mWindowStartMs, mSeg.startTime + clockOffsetMs);
+                                        var mSegEndMs = Math.min(mWindowEndMs, mSeg.endTime + clockOffsetMs);
+                                        if (mSegStartMs < mSegEndMs) {
+                                            var mx1 = ((mSegStartMs - mWindowStartMs) / 1800000) * width;
+                                            var mw = Math.max(2, ((mSegEndMs - mSegStartMs) / 1800000) * width);
+                                            ctx.fillRect(mx1, 0, Math.min(width - mx1, mw), motionLaneH);
+                                        }
+                                    }
+                                }
+                            }
 
                             // 1. Availability segments
                             ctx.fillStyle = Theme.rgba(Theme.osdAccent, root.isFullScreen ? 0.55 : 0.45);
@@ -3549,25 +3597,7 @@ FocusScope {
                                 if (segStartMs < segEndMs && root.quickPlaybackActivationTime) {
                                     var x1 = ((segStartMs - windowStartMs) / 1800000) * width;
                                     var w = ((segEndMs - segStartMs) / 1800000) * width;
-                                    ctx.fillRect(x1, 0, w, height);
-                                }
-                            }
-
-                            // 1b. Classic Motion detection markers (thin top line in vivid amber)
-                            if (root.quickPlaybackActivationTime && root.quickPlaybackMotionSegments.length > 0) {
-                                var mWindowStartMs = root.quickPlaybackActivationTime.getTime() - 1800000;
-                                var mWindowEndMs = root.quickPlaybackActivationTime.getTime();
-                                ctx.fillStyle = Theme.svgHex(Theme.osdWarn);
-                                for (var mk = 0; mk < root.quickPlaybackMotionSegments.length; mk++) {
-                                    var mSeg = root.quickPlaybackMotionSegments[mk];
-                                    if (!mSeg) continue;
-                                    var mSegStartMs = Math.max(mWindowStartMs, mSeg.startTime + clockOffsetMs);
-                                    var mSegEndMs = Math.min(mWindowEndMs, mSeg.endTime + clockOffsetMs);
-                                    if (mSegStartMs < mSegEndMs) {
-                                        var mx1 = ((mSegStartMs - mWindowStartMs) / 1800000) * width;
-                                        var mw = Math.max(1.5, ((mSegEndMs - mSegStartMs) / 1800000) * width);
-                                        ctx.fillRect(mx1, 0, Math.min(width - mx1, mw), 2);
-                                    }
+                                    ctx.fillRect(x1, recTopY, w, recH);
                                 }
                             }
 
@@ -3604,6 +3634,9 @@ FocusScope {
                             }
                         }
 
+                        onWidthChanged: requestPaint()
+                        onHeightChanged: requestPaint()
+
                         Connections {
                             target: Theme
                             function onCurrentThemeIdChanged() { qpTimelineCanvas.requestPaint(); }
@@ -3613,6 +3646,8 @@ FocusScope {
                             target: root
                             function onQuickPlaybackSegmentsChanged() { qpTimelineCanvas.requestPaint(); }
                             function onQuickPlaybackMotionSegmentsChanged() { qpTimelineCanvas.requestPaint(); }
+                            function onQuickPlaybackMotionStatusChanged() { qpTimelineCanvas.requestPaint(); }
+                            function onQpShowMotionBarChanged() { qpTimelineCanvas.requestPaint(); }
                             function onQuickPlaybackActivationTimeChanged() { qpTimelineCanvas.requestPaint(); }
                         }
 
@@ -3638,7 +3673,7 @@ FocusScope {
                     x: qpSlider.leftPadding + qpSlider.visualPosition * qpSlider.availableWidth - width / 2
                     y: qpSlider.topPadding
                     implicitWidth: 2
-                    implicitHeight: 18
+                    implicitHeight: qpSlider.height
                     color: Theme.osdDanger
                 }
             }
@@ -3840,6 +3875,70 @@ FocusScope {
                 }
 
                 Item { Layout.fillWidth: true }
+
+                CctvButton {
+                    id: qpMotionBtn
+                    focusPolicy: Qt.NoFocus
+                    isMini: true
+                    isTransparent: true
+                    visible: root.isHikvision && root.recorderIp !== ""
+                    opacity: root.qpMotionUnavailable ? 0.65 : (root.quickPlaybackMotionStatus === "loading" ? 0.75 : 1.0)
+                    readonly property bool showSlash: root.qpMotionUnavailable || root.qpMotionFailed || !root.qpShowMotionBar
+                    iconSource: {
+                        var isActive = !root.qpMotionUnavailable && !root.qpMotionFailed && root.qpShowMotionBar;
+                        var colorStr = root.qpMotionUnavailable
+                            ? Theme.svg(Theme.osdTextMuted)
+                            : (qpMotionBtn.hovered
+                                ? Theme.svg(Theme.osdAccent)
+                                : (isActive ? Theme.svg(Theme.osdWarn) : Theme.svg(Theme.osdTextMuted)));
+                        var slashSvg = qpMotionBtn.showSlash
+                            ? "<line x1='3' y1='3' x2='21' y2='21' stroke='" + colorStr + "' stroke-width='2.2'></line>"
+                            : "";
+                        return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='5' r='2'></circle><path d='m9 20 2-6 3 2 2 4'></path><path d='M7 11l4-2 3 2 3-2'></path><path d='M3 7c1-1.5 2.5-1.5 3.5 0'></path><path d='M17.5 7c1-1.5 2.5-1.5 3.5 0'></path>" + slashSvg + "</svg>";
+                    }
+                    background: Rectangle {
+                        readonly property bool isActive: !root.qpMotionUnavailable && !root.qpMotionFailed && root.qpShowMotionBar
+                        color: root.qpMotionUnavailable
+                            ? "transparent"
+                            : (qpMotionBtn.pressed
+                                ? Theme.rgba(Theme.osdWarn, 0.24)
+                                : (qpMotionBtn.hovered
+                                    ? Theme.rgba(Theme.osdText, 0.14)
+                                    : (isActive ? Theme.rgba(Theme.osdWarn, 0.14) : "transparent")))
+                        radius: height / 2
+                        border.color: root.qpMotionUnavailable
+                            ? Theme.rgba(Theme.osdText, 0.16)
+                            : (qpMotionBtn.hovered
+                                ? Theme.osdAccent
+                                : (isActive ? Theme.rgba(Theme.osdWarn, 0.55) : Theme.rgba(Theme.osdText, 0.22)))
+                        border.width: 1
+                    }
+                    onClicked: {
+                        if (root.qpMotionUnavailable) {
+                            return;
+                        }
+                        if (root.qpMotionFailed) {
+                            root.qpShowMotionBar = true;
+                            root.requestQuickPlaybackMotionSearch();
+                            return;
+                        }
+                        root.qpShowMotionBar = !root.qpShowMotionBar;
+                        if (root.qpShowMotionBar && root.quickPlaybackMotionStatus === "idle" &&
+                            root.quickPlaybackSegments.length > 0) {
+                            root.requestQuickPlaybackMotionSearch();
+                        }
+                    }
+                    ToolTip.delay: Compact.toolTipDelay
+                    ToolTip.timeout: Compact.toolTipTimeout
+                    ToolTip.visible: hovered
+                    ToolTip.text: {
+                        if (root.quickPlaybackMotionStatus === "disabled") return qsTr("LNG_01219");
+                        if (root.quickPlaybackMotionStatus === "unsupported") return qsTr("LNG_01220");
+                        if (root.quickPlaybackMotionStatus === "failed") return qsTr("LNG_01221");
+                        if (root.quickPlaybackMotionStatus === "loading") return qsTr("LNG_01222");
+                        return root.qpShowMotionBar ? qsTr("LNG_00736") : qsTr("LNG_00737");
+                    }
+                }
 
                 CctvButton {
                     id: qpOpenArchiveBtn

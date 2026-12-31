@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Dil değişikliği sırasında masaüstü kullanıcı arayüzünün donması/çökmesi, uzaktan yeniden başlatma tek örnek çakışması, entegre GPU /proc/&lt;pid&gt;/fdinfo istatistik okuması, web panelinde ve Düzen ve Izgara Araçları, Ayarlar kenar çubuğu sürüm sarmada varsayılan NVR düzeni adlandırması ve tam ekran/en üst düzeye çıkarma geçişlerinde pencere boyutunun kalıcılığı düzeltildi.</translation>
-        </message></context>
+        </message><message><source>LNG_01219</source><translation>Bu kamerada hareket algılama devre dışı bırakıldı</translation></message><message><source>LNG_01220</source><translation>Bu kamerada hareket algılama kullanılamıyor</translation></message><message><source>LNG_01221</source><translation>Hareket algılama yüklenemedi (yeniden denemek için tıklayın)</translation></message><message><source>LNG_01222</source><translation>Hareket algılama yükleniyor...</translation></message><message><source>LNG_01223</source><translation>Hareket algılama devre dışı bırakıldığında veya kamerada kullanılamadığında, bir geçiş düğmesi ve üstü çizili simge içeren özel bir Hızlı Oynatma hareket algılama çubuğu (zaman çizelgesinin 4 piksel yukarısında) eklendi</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

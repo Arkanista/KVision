@@ -146,7 +146,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Naprawiono zawieszanie/crash GUI przy zmianie języka, konflikt ponownego uruchomienia z panelu webowego, odczyt statystyk zintegrowanego GPU z /proc/&lt;pid&gt;/fdinfo, nazewnictwo domyślnych układów NVR w panelu webowym i Narzędziach układu i siatki, zawijanie numeru wersji w Ustawieniach oraz zapamiętywanie rozmiaru okna po pełnym ekranie i maksymalizacji.</translation>
-        </message></context>
+        </message><message><source>LNG_01219</source><translation>Detekcja ruchu wyłączona na tej kamerze</translation></message><message><source>LNG_01220</source><translation>Detekcja ruchu niedostępna na tej kamerze</translation></message><message><source>LNG_01221</source><translation>Nie udało się pobrać detekcji ruchu (kliknij, aby ponowić)</translation></message><message><source>LNG_01222</source><translation>Ładowanie detekcji ruchu...</translation></message><message><source>LNG_01223</source><translation>Dodano dedykowany pasek detekcji ruchu w szybkim odtwarzaniu (tor 4 px nad osią czasu) z przyciskiem włączania/wyłączania oraz przekreśloną ikoną, gdy detekcja ruchu jest wyłączona lub niedostępna na kamerze</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

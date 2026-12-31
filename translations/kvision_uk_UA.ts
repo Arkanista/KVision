@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Виправлено зависання/збій інтерфейсу користувача робочого столу під час зміни мови, конфлікт одиничного примірника віддаленого перезапуску, зчитування статистики /proc/&lt;pid&gt;/fdinfo вбудованого графічного процесора, іменування макета NVR за замовчуванням на веб-панелі та в інструментах макета та сітки, перенесення версій бічної панелі налаштувань і збереження розміру вікна між повноекранним переходом/розгортанням.</translation>
-        </message></context>
+        </message><message><source>LNG_01219</source><translation>Виявлення руху вимкнено на цій камері</translation></message><message><source>LNG_01220</source><translation>Виявлення руху недоступне на цій камері</translation></message><message><source>LNG_01221</source><translation>Виявлення руху не вдалося завантажити (клацніть, щоб повторити)</translation></message><message><source>LNG_01222</source><translation>Завантаження виявлення руху...</translation></message><message><source>LNG_01223</source><translation>Додано спеціальну панель виявлення руху швидкого відтворення (смуга 4 пікселя над шкалою часу) з кнопкою перемикання та перекресленим значком, коли виявлення руху вимкнено або недоступно на камері</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

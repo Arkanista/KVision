@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Probleem opgelost dat de gebruikersinterface van de desktop vastloopt/crasht bij taalverandering, conflicten bij het op afstand herstarten van één exemplaar, geïntegreerde GPU /proc/&lt;pid&gt;/fdinfo statistieken lezen, standaard NVR-indelingsnaamgeving in het webpaneel en lay-out- en rasterhulpmiddelen, versie-inloop in de zijbalk van Instellingen en persistentie van venstergrootte over overgangen op volledig scherm/maximalisatie.</translation>
-        </message></context>
+        </message><message><source>LNG_01219</source><translation>Bewegingsdetectie uitgeschakeld op deze camera</translation></message><message><source>LNG_01220</source><translation>Bewegingsdetectie niet beschikbaar op deze camera</translation></message><message><source>LNG_01221</source><translation>Bewegingsdetectie kan niet worden geladen (klik om opnieuw te proberen)</translation></message><message><source>LNG_01222</source><translation>Bewegingsdetectie laden...</translation></message><message><source>LNG_01223</source><translation>Een speciale bewegingsdetectiebalk voor snel afspelen toegevoegd (4 px-baan boven de tijdlijn) met een schakelknop en een doorgestreept pictogram wanneer bewegingsdetectie is uitgeschakeld of niet beschikbaar is op de camera</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

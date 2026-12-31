@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Correction du blocage/plantage de l'interface utilisateur du bureau lors d'un changement de langue, d'un conflit d'instance unique lors du redémarrage à distance, de la lecture des statistiques du GPU /proc/&lt;pid&gt;/fdinfo intégré, de la dénomination de la disposition NVR par défaut dans le panneau Web et des outils de mise en page et de grille, de l'habillage de la version de la barre latérale des paramètres et de la persistance de la taille de la fenêtre lors des transitions plein écran/agrandissement.</translation>
-        </message></context>
+        </message><message><source>LNG_01219</source><translation>Détection de mouvement désactivée sur cette caméra</translation></message><message><source>LNG_01220</source><translation>Détection de mouvement indisponible sur cette caméra</translation></message><message><source>LNG_01221</source><translation>La détection de mouvement n'a pas pu être chargée (cliquez pour réessayer)</translation></message><message><source>LNG_01222</source><translation>Chargement de la détection de mouvement...</translation></message><message><source>LNG_01223</source><translation>Ajout d'une barre de détection de mouvement dédiée à la lecture rapide (voie de 4 px au-dessus de la timeline) avec un bouton bascule et une icône barrée lorsque la détection de mouvement est désactivée ou indisponible sur la caméra</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

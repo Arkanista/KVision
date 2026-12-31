@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Behoben: Einfrieren/Abstürze der Desktop-Benutzeroberfläche bei Sprachwechsel, Remote-Neustart-Einzelinstanzkonflikt, integriertes GPU-/proc/&lt;pid&gt;/fdinfo-Statistiklesen, standardmäßige Benennung des NVR-Layouts im Web-Panel und in den Layout- und Raster-Tools, Seitenumbruch in der Einstellungen-Seitenleiste und Persistenz der Fenstergröße bei Vollbild-/Maximierungsübergängen.</translation>
-        </message></context>
+        </message><message><source>LNG_01219</source><translation>Die Bewegungserkennung ist bei dieser Kamera deaktiviert</translation></message><message><source>LNG_01220</source><translation>Bewegungserkennung ist bei dieser Kamera nicht verfügbar</translation></message><message><source>LNG_01221</source><translation>Die Bewegungserkennung konnte nicht geladen werden (zum erneuten Versuch klicken)</translation></message><message><source>LNG_01222</source><translation>Bewegungserkennung wird geladen...</translation></message><message><source>LNG_01223</source><translation>Es wurde eine spezielle Bewegungserkennungsleiste für die Schnellwiedergabe hinzugefügt (4-Pixel-Spur über der Timeline) mit einer Umschalttaste und einem durchgestrichenen Symbol, wenn die Bewegungserkennung auf der Kamera deaktiviert oder nicht verfügbar ist</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

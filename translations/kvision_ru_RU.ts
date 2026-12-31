@@ -130,7 +130,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Исправлены зависания/сбои пользовательского интерфейса рабочего стола при смене языка, конфликт удаленного перезапуска в одном экземпляре, встроенное чтение статистики графического процессора /proc/&lt;pid&gt;/fdinfo, именование макета NVR по умолчанию на веб-панели и в инструментах макета и сетки, перенос версий боковой панели настроек и сохранение размера окна при переходах в полноэкранный режим/максимум.</translation>
-        </message></context>
+        </message><message><source>LNG_01219</source><translation>Обнаружение движения отключено на этой камере</translation></message><message><source>LNG_01220</source><translation>Обнаружение движения недоступно на этой камере</translation></message><message><source>LNG_01221</source><translation>Не удалось загрузить функцию обнаружения движения (нажмите, чтобы повторить попытку).</translation></message><message><source>LNG_01222</source><translation>Загрузка детектора движения...</translation></message><message><source>LNG_01223</source><translation>Добавлена ​​специальная панель обнаружения движения при быстром воспроизведении (полоса 4 пикселя над временной шкалой) с кнопкой переключения и перечеркнутым значком, когда обнаружение движения отключено или недоступно на камере.</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>

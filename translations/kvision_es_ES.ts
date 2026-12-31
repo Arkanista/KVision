@@ -142,7 +142,7 @@
         <message>
             <source>LNG_00949</source>
             <translation>Se corrigió que la interfaz de usuario del escritorio se congelara/bloqueara al cambiar de idioma, reinicio remoto por conflicto de instancia única, lectura de estadísticas de GPU /proc/&lt;pid&gt;/fdinfo integrada, nomenclatura de diseño de NVR predeterminada en el panel web y herramientas de diseño y cuadrícula, ajuste de versiones de la barra lateral de configuración y persistencia del tamaño de la ventana en transiciones de pantalla completa/maximizar.</translation>
-        </message></context>
+        </message><message><source>LNG_01219</source><translation>Detección de movimiento desactivada en esta cámara</translation></message><message><source>LNG_01220</source><translation>La detección de movimiento no está disponible en esta cámara</translation></message><message><source>LNG_01221</source><translation>La detección de movimiento no se pudo cargar (haga clic para volver a intentarlo)</translation></message><message><source>LNG_01222</source><translation>Cargando detección de movimiento...</translation></message><message><source>LNG_01223</source><translation>Se agregó una barra de detección de movimiento de reproducción rápida dedicada (carril de 4 px sobre la línea de tiempo) con un botón de alternancia y un ícono tachado cuando la detección de movimiento está desactivada o no disponible en la cámara.</translation></message></context>
     <context>
         <name>AuxiliaryWindow</name>
         <message>
