@@ -23,6 +23,9 @@
 #include <cstring>
 #include <mutex>
 #include <string>
+#include <QDebug>
+#include <QString>
+#include "sdkcomponentpath.h"
 #endif
 
 inline void hikvisionConfigureSdkOpenSsl()
@@ -80,6 +83,38 @@ inline void hikvisionConfigureSdkOpenSsl()
         }
         dirW.resize(slash);
 
+        auto fileExists = [](const std::wstring &path) -> bool {
+            const DWORD attrs = GetFileAttributesW(path.c_str());
+            return attrs != INVALID_FILE_ATTRIBUTES && (attrs & FILE_ATTRIBUTE_DIRECTORY) == 0;
+        };
+
+        // NET_DVR_LOCAL_SDK_PATH::sPath is the directory that contains the SDK
+        // component DLLs (HCGeneralCfgMgr.dll, HCCoreDevCfg.dll, ...), i.e. the
+        // HCNetSDKCom folder - not the parent folder that holds HCNetSDK.dll.
+        // Pointing it at the parent is what made status checks fail with
+        // NET_DVR_LOAD_HCGENERALCFGMGR_SDK_ERROR (113) when the portable build
+        // was started from a network share/shortcut with a different working dir.
+        const std::wstring componentsDirW = dirW + L"\\HCNetSDKCom";
+        const std::wstring generalCfgInComponents = componentsDirW + L"\\HCGeneralCfgMgr.dll";
+        const std::wstring generalCfgInRoot = dirW + L"\\HCGeneralCfgMgr.dll";
+
+        const SdkComponentDir choice =
+            chooseSdkComponentDir(fileExists(generalCfgInComponents), fileExists(generalCfgInRoot));
+        const std::wstring sdkDirW = (choice == SdkComponentDir::Components) ? componentsDirW : dirW;
+
+        if (choice == SdkComponentDir::Missing) {
+            qWarning().noquote() << "[Hikvision] HCGeneralCfgMgr.dll not found next to HCNetSDK.dll or in HCNetSDKCom;"
+                                    " check that the full SDK runtime (including HCNetSDKCom) is deployed.";
+        }
+
+        // Shortcuts and "launch from" actions can start the process with a
+        // different working directory. Make the SDK folder the CWD and add it to
+        // the DLL search path before the SDK lazily loads its components.
+        SetCurrentDirectoryW(dirW.c_str());
+        SetDllDirectoryW(dirW.c_str());
+
+        auto toQString = [](const std::wstring &value) { return QString::fromStdWString(value); };
+
         auto toAnsi = [](const std::wstring &src, char *dst, size_t dstSize) -> bool {
             if (dstSize == 0) {
                 return false;
@@ -101,15 +136,31 @@ inline void hikvisionConfigureSdkOpenSsl()
             return true;
         };
 
-        auto fileExists = [](const std::wstring &path) -> bool {
-            const DWORD attrs = GetFileAttributesW(path.c_str());
-            return attrs != INVALID_FILE_ATTRIBUTES && (attrs & FILE_ATTRIBUTE_DIRECTORY) == 0;
-        };
-
         NET_DVR_LOCAL_SDK_PATH sdkPath;
         std::memset(&sdkPath, 0, sizeof(sdkPath));
-        if (toAnsi(dirW, sdkPath.sPath, sizeof(sdkPath.sPath))) {
-            NET_DVR_SetSDKInitCfg(NET_SDK_INIT_CFG_SDK_PATH, &sdkPath);
+        if (toAnsi(sdkDirW, sdkPath.sPath, sizeof(sdkPath.sPath))) {
+            if (!NET_DVR_SetSDKInitCfg(NET_SDK_INIT_CFG_SDK_PATH, &sdkPath)) {
+                qWarning() << "[Hikvision] NET_DVR_SetSDKInitCfg(SDK_PATH," << toQString(sdkDirW) << ") failed, error:"
+                           << NET_DVR_GetLastError();
+            } else {
+                qInfo().noquote() << "[Hikvision] HCNetSDK component path:" << toQString(sdkDirW);
+            }
+        }
+
+        const wchar_t *requiredComponents[] = {
+            L"HCNetSDK.dll", L"HCCore.dll", L"HCGeneralCfgMgr.dll", L"HCCoreDevCfg.dll",
+            L"StreamTransClient.dll", L"SystemTransform.dll", L"libiconv2.dll",
+        };
+        for (const wchar_t *name : requiredComponents) {
+            const std::wstring rootCandidate = dirW + name;
+            const std::wstring comCandidate = componentsDirW + L"\\" + name;
+            if (fileExists(rootCandidate)) {
+                qInfo().noquote() << "[Hikvision] SDK component:" << toQString(rootCandidate);
+            } else if (fileExists(comCandidate)) {
+                qInfo().noquote() << "[Hikvision] SDK component:" << toQString(comCandidate);
+            } else {
+                qWarning().noquote() << "[Hikvision] SDK component missing:" << toQString(name);
+            }
         }
 
         const wchar_t *cryptoCandidates[] = { L"\\libcrypto-1_1-x64.dll", L"\\libeay32.dll" };

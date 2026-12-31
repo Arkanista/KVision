@@ -84,7 +84,13 @@ HikvisionManager::HikvisionManager(QObject *parent)
                 PlayM4_FreePort(warmPort);
             }
         } else {
-            qWarning() << "[Hikvision] Failed to initialize HCNetSDK. Error:" << NET_DVR_GetLastError();
+            const DWORD initError = NET_DVR_GetLastError();
+            LONG initErrorForMessage = static_cast<LONG>(initError);
+            const char *initMessage = NET_DVR_GetErrorMsg(&initErrorForMessage);
+            qWarning() << "[Hikvision] Failed to initialize HCNetSDK. Error:" << initError
+                       << ":" << (initMessage ? initMessage : "(no message)")
+                       << "- check the SDK component path/HCNetSDKCom folder in the diagnostic log."
+                          " If KVision is running from a network share, copy it to a local drive and retry.";
         }
         {
             std::lock_guard<std::mutex> lock(m_initMutex);
