@@ -362,12 +362,14 @@ void HikvisionArchivePlayer::cleanupPlayback(bool keepPicture)
     LONG playHandle = -1;
     LONG port = -1;
     bool wasLive = false;
+    bool hadSysHead = false;
     {
         std::lock_guard<std::mutex> lock(m_stateMutex);
         playHandle = m_lPlayHandle.exchange(-1);
         port = m_nPort.exchange(-1);
         m_isPlaying.store(false);
         wasLive = m_isLive.exchange(false);
+        hadSysHead = m_sysHeadReceived.exchange(false);
     }
     if (wasLive) {
         QMetaObject::invokeMethod(this, [this]() { emit isLiveChanged(); }, Qt::QueuedConnection);
@@ -421,15 +423,17 @@ void HikvisionArchivePlayer::cleanupPlayback(bool keepPicture)
             std::lock_guard<std::mutex> lock(s_portMapMutex);
             s_portMap.erase(port);
         }
-        if (!PlayM4_Stop(port)) {
-            qWarning() << "[HikArchive] PlayM4_Stop FAILED. Error:" << PlayM4_GetLastError(port);
-        } else {
-            qDebug() << "[HikArchive] PlayM4_Stop OK";
-        }
-        if (!PlayM4_CloseStream(port)) {
-            qWarning() << "[HikArchive] PlayM4_CloseStream FAILED. Error:" << PlayM4_GetLastError(port);
-        } else {
-            qDebug() << "[HikArchive] PlayM4_CloseStream OK";
+        if (hadSysHead) {
+            if (!PlayM4_Stop(port)) {
+                qWarning() << "[HikArchive] PlayM4_Stop FAILED. Error:" << PlayM4_GetLastError(port);
+            } else {
+                qDebug() << "[HikArchive] PlayM4_Stop OK";
+            }
+            if (!PlayM4_CloseStream(port)) {
+                qWarning() << "[HikArchive] PlayM4_CloseStream FAILED. Error:" << PlayM4_GetLastError(port);
+            } else {
+                qDebug() << "[HikArchive] PlayM4_CloseStream OK";
+            }
         }
         if (!PlayM4_FreePort(port)) {
             qWarning() << "[HikArchive] PlayM4_FreePort FAILED. Error:" << PlayM4_GetLastError(port);
@@ -837,9 +841,20 @@ void HikvisionArchivePlayer::openPlayback(const PlaybackRequest &request)
         if (playHandle < 0) {
             DWORD err = NET_DVR_GetLastError();
             qWarning() << "[HikArchive] PlayBackByTime FAILED. Error:" << err << "Channel used:" << m_realSdkChannel;
-            
-            // Auto-recovery: Force a shared logout, recreate session and retry
-            qDebug() << "[HikArchive] Attempting to force shared relogin and retry playback...";
+
+            if (!SdkLoginGuard::isStaleSessionError(static_cast<int>(err))) {
+                // Non-session errors (e.g. 800 = NET_DVR_DEV_NET_OVERFLOW, permission, or parameter errors)
+                // must NOT retire or recreate the shared session used by other active viewports.
+                if (err == NET_DVR_DEV_NET_OVERFLOW) {
+                    qWarning() << "[HikArchive] Recorder reached its network/concurrent playback limit (NET_DVR_DEV_NET_OVERFLOW, 800) - keeping shared session intact.";
+                } else {
+                    qDebug() << "[HikArchive] Non-session PlayBackByTime error" << err << "- keeping shared session intact.";
+                }
+                return;
+            }
+
+            // Auto-recovery: Only for stale/broken session errors, force a shared logout, recreate session and retry once
+            qDebug() << "[HikArchive] Stale session error" << err << "- attempting to force shared relogin and retry playback...";
             m_hasDeviceInfo = false;
             LONG oldUserId = m_lUserID.exchange(-1);
             if (oldUserId >= 0) {

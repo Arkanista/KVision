@@ -4,6 +4,7 @@
   * Fixed QuickPlaybackBar.qml translation contexts (qsTranslate) so all tooltips and error prompts render in all 23 languages
   * Added safe HTTP 401/403 SDK fallback in HikvisionISAPI when a matching SDK session is already active (zero extra logins; clear access cache on stale Digest nonces)
   * Normalized host/channel matching in Quick Playback onMotionSearchFinished and recorder status/session lookups, added diagnostic logging for empty ISAPI responses, and themed the Quick Playback close button with Theme.osdDanger/Theme.osdText
+  * Restricted HikvisionArchivePlayer forced shared-session relogin strictly to stale-session errors (keeping shared sessions intact on NET_DVR_DEV_NET_OVERFLOW / error 800) and skipped PlayM4_Stop/PlayM4_CloseStream when interrupted before SYSHEAD
   * Unified HikvisionManager session ref-counting and deferred logout retirement in SdkSessionRegistry, serialized testPortsAsync() login probes with LoginFlightGuard, deduplicated acquireSession()/getSession(), guarded null HCNetSDK.dll handle, and preferred Windows 8.3 short paths (GetShortPathNameW)
   * Extracted QuickPlaybackBar.qml, HostUtils.js, sdkportutils.h, quickplaybacktime.h (Context::parseQuickPlaybackTime), and sdksessionregistry.h with unit tests in tests/test_session_and_utils.cpp
 
