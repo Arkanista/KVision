@@ -113,7 +113,7 @@ static void testSessionRegistryBasicAndRetirement()
     const QString key = QStringLiteral("192.168.1.50");
 
     CHECK(!reg.isLogged(key));
-    CHECK(reg.insertPrimary(key, {10, 8000, QStringLiteral("admin"), QStringLiteral("pw"), 1}) == -1);
+    CHECK(reg.insertPrimary(key, {10, 8000, QStringLiteral("admin"), QStringLiteral("pw"), 0, 1}) == -1);
     CHECK(reg.isLogged(key));
 
     // Second ref-counted acquire increments refCount
@@ -133,6 +133,18 @@ static void testSessionRegistryBasicAndRetirement()
 
     // Releasing final ref triggers logout exactly once
     CHECK(reg.release(key, lease2) == 10);
+    CHECK(reg.retiredCount() == 0);
+
+    // Shared session lifecycle: acquire twice, forceReleaseShared defers logout until last ref drops
+    CHECK(reg.insertShared(key, {20, 8000, QStringLiteral("admin"), QStringLiteral("pw"), 42, 1}) == -1);
+    int payload = 0;
+    int refs = 0;
+    CHECK(reg.tryAcquireShared(key, 8000, QStringLiteral("admin"), QStringLiteral("pw"), &payload, &refs) == 20);
+    CHECK(payload == 42 && refs == 2);
+    CHECK(reg.matchesAny(key, 8000, QStringLiteral("admin"), QStringLiteral("pw")));
+    CHECK(reg.forceReleaseShared(key, 20) == -1);
+    CHECK(reg.retiredCount() == 1);
+    CHECK(reg.releaseShared(key, 20) == 20);
     CHECK(reg.retiredCount() == 0);
 }
 
@@ -156,7 +168,7 @@ static void testSessionRegistryConcurrentAcquireInvalidate()
                 lease = reg.tryAcquireExisting(key, 8000, QStringLiteral("admin"), QStringLiteral("pw"), true);
                 if (lease.userId < 0) {
                     const long newId = nextId++;
-                    const long oldLogout = reg.insertPrimary(key, {newId, 8000, QStringLiteral("admin"), QStringLiteral("pw"), 1});
+                    const long oldLogout = reg.insertPrimary(key, {newId, 8000, QStringLiteral("admin"), QStringLiteral("pw"), 0, 1});
                     if (oldLogout >= 0) {
                         if (liveRefs[oldLogout] > 0) useAfterLogoutCount++;
                         if (loggedOut[oldLogout]) doubleLogoutCount++;

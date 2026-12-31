@@ -15,6 +15,7 @@
 #include <thread>
 #include "hcnetsdk_compat.h"
 #include "sdkloginguard.h"
+#include "sdksessionregistry.h"
 
 class HikvisionManager : public QObject
 {
@@ -90,22 +91,11 @@ signals:
     void rtspPortChecked(const QString &ip, int rtspPort, bool open);
 
 private:
-    struct SessionInfo {
-        LONG lUserID = -1;
-        int port = 8000;
-        QString username;
-        QString password;
-        NET_DVR_DEVICEINFO_V40 deviceInfo;
-        int refCount = 0;
-    };
-
     SessionHandle acquireSessionInternal(const QString &ip, int port, const QString &username, const QString &password, bool refCounted);
     bool isLoggedInternal(const QString &ip) const;
 
     static HikvisionManager* m_instance;
-    QHash<QString, SessionInfo> m_sessions; // Maps clean IP to SessionInfo
-    QHash<QString, SharedSession> m_sharedSessions;
-    QHash<LONG, int> m_retiredSharedSessions;
+    SdkSessionRegistry<LONG, NET_DVR_DEVICEINFO_V40> m_sessionRegistry;
     QSet<QString> m_loginInFlight;
     SdkLoginGuard m_loginGuard;
     std::mutex m_sharedSessionsMutex;

@@ -5,9 +5,9 @@
 #include <QString>
 #include <QVector>
 
-// SDK-independent ref-counted session table used by unit tests and HikvisionManager-style
-// session managers to verify acquire/release/invalidate semantics under concurrency.
-template <typename HandleT = long>
+// SDK-independent ref-counted session table used by both HikvisionManager (production)
+// and tests/test_session_and_utils.cpp (unit tests). All callers must hold their own mutex.
+template <typename HandleT = long, typename PayloadT = int>
 class SdkSessionRegistry
 {
 public:
@@ -16,6 +16,7 @@ public:
         int port = 8000;
         QString username;
         QString password;
+        PayloadT payload{};
         int refCount = 0;
     };
 
@@ -30,7 +31,7 @@ public:
     {
         if (m_sessions.contains(key)) {
             Entry &existing = m_sessions[key];
-            if (existing.port == port && existing.username == username && existing.password == password) {
+            if (matches(existing, port, username, password)) {
                 if (refCounted) {
                     existing.refCount++;
                 }
@@ -38,7 +39,7 @@ public:
             }
         } else if (refCounted && m_sharedSessions.contains(key)) {
             Entry &existingShared = m_sharedSessions[key];
-            if (existingShared.port == port && existingShared.username == username && existingShared.password == password) {
+            if (matches(existingShared, port, username, password)) {
                 existingShared.refCount++;
                 return {existingShared.userId, true};
             }
@@ -46,26 +47,85 @@ public:
         return {};
     }
 
-    // Replaces any existing primary session for key; returns handle to log out immediately if refCount == 0.
-    HandleT insertPrimary(const QString &key, const Entry &entry)
+    HandleT tryAcquireShared(const QString &key, int port, const QString &username, const QString &password,
+                             PayloadT *payloadOut = nullptr, int *newRefCountOut = nullptr)
     {
-        HandleT immediateLogout = kInvalidHandle;
-        if (m_sessions.contains(key)) {
-            immediateLogout = retireOrReturnLogout(m_sessions.take(key));
+        if (!m_sharedSessions.contains(key)) {
+            return kInvalidHandle;
         }
+        Entry &session = m_sharedSessions[key];
+        if (!matches(session, port, username, password)) {
+            return kInvalidHandle;
+        }
+        session.refCount++;
+        if (payloadOut) {
+            *payloadOut = session.payload;
+        }
+        if (newRefCountOut) {
+            *newRefCountOut = session.refCount;
+        }
+        return session.userId;
+    }
+
+    bool matchesAny(const QString &key, int port, const QString &username, const QString &password) const
+    {
+        if (m_sessions.contains(key) && matches(m_sessions.value(key), port, username, password)) {
+            return true;
+        }
+        if (m_sharedSessions.contains(key) && matches(m_sharedSessions.value(key), port, username, password)) {
+            return true;
+        }
+        return false;
+    }
+
+    bool getPayload(const QString &key, PayloadT *payloadOut) const
+    {
+        if (m_sessions.contains(key)) {
+            if (payloadOut) {
+                *payloadOut = m_sessions.value(key).payload;
+            }
+            return true;
+        }
+        if (m_sharedSessions.contains(key)) {
+            if (payloadOut) {
+                *payloadOut = m_sharedSessions.value(key).payload;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    // Replaces any existing primary session for key; returns handle to log out immediately if refCount == 0.
+    HandleT insertPrimary(const QString &key, const Entry &entry, int *retiredRefsOut = nullptr)
+    {
+        const HandleT immediateLogout = retireOrRemovePrimary(key, retiredRefsOut);
         m_sessions.insert(key, entry);
         return immediateLogout;
     }
 
-    void insertShared(const QString &key, const Entry &entry)
+    HandleT insertShared(const QString &key, const Entry &entry, int *retiredRefsOut = nullptr)
     {
-        if (m_sharedSessions.contains(key)) {
-            Entry old = m_sharedSessions.take(key);
-            if (old.refCount > 0) {
-                m_retiredRefs[old.userId] += old.refCount;
-            }
-        }
+        const HandleT immediateLogout = retireOrRemoveShared(key, retiredRefsOut);
         m_sharedSessions.insert(key, entry);
+        return immediateLogout;
+    }
+
+    HandleT retireOrRemovePrimary(const QString &key, int *retiredRefsOut = nullptr, HandleT *retiredIdOut = nullptr)
+    {
+        if (!m_sessions.contains(key)) {
+            return kInvalidHandle;
+        }
+        const Entry oldEntry = m_sessions.take(key);
+        return retireOrReturnLogout(oldEntry, retiredRefsOut, retiredIdOut);
+    }
+
+    HandleT retireOrRemoveShared(const QString &key, int *retiredRefsOut = nullptr, HandleT *retiredIdOut = nullptr)
+    {
+        if (!m_sharedSessions.contains(key)) {
+            return kInvalidHandle;
+        }
+        const Entry oldEntry = m_sharedSessions.take(key);
+        return retireOrReturnLogout(oldEntry, retiredRefsOut, retiredIdOut);
     }
 
     // Releases a lease; returns handle to log out immediately when the last ref on a retired/shared session drops.
@@ -75,26 +135,12 @@ public:
             return kInvalidHandle;
         }
         if (m_retiredRefs.contains(lease.userId)) {
-            const int remaining = --m_retiredRefs[lease.userId];
-            if (remaining <= 0) {
-                m_retiredRefs.remove(lease.userId);
-                return lease.userId;
-            }
-            return kInvalidHandle;
+            return decrementRetired(lease.userId);
         }
         if (lease.isShared) {
-            if (m_sharedSessions.contains(key)) {
-                Entry &session = m_sharedSessions[key];
-                if (session.userId == lease.userId) {
-                    session.refCount--;
-                    if (session.refCount <= 0) {
-                        const HandleT sid = session.userId;
-                        m_sharedSessions.remove(key);
-                        return sid;
-                    }
-                }
-            }
-        } else if (m_sessions.contains(key)) {
+            return releaseShared(key, lease.userId);
+        }
+        if (m_sessions.contains(key)) {
             Entry &session = m_sessions[key];
             if (session.userId == lease.userId && session.refCount > 0) {
                 session.refCount--;
@@ -103,21 +149,69 @@ public:
         return kInvalidHandle;
     }
 
+    HandleT releaseShared(const QString &key, HandleT userId, int *newRefCountOut = nullptr)
+    {
+        if (userId >= 0 && m_retiredRefs.contains(userId)) {
+            return decrementRetired(userId);
+        }
+        if (!m_sharedSessions.contains(key)) {
+            return kInvalidHandle;
+        }
+        Entry &session = m_sharedSessions[key];
+        if (userId < 0 || session.userId == userId) {
+            session.refCount--;
+            if (newRefCountOut) {
+                *newRefCountOut = session.refCount;
+            }
+            if (session.refCount <= 0) {
+                const HandleT sid = session.userId;
+                m_sharedSessions.remove(key);
+                return sid;
+            }
+        }
+        return kInvalidHandle;
+    }
+
+    HandleT forceReleaseShared(const QString &key, HandleT userId, int *retiredRefsOut = nullptr, HandleT *retiredIdOut = nullptr)
+    {
+        if (userId >= 0 && m_retiredRefs.contains(userId)) {
+            return decrementRetired(userId);
+        }
+        if (!m_sharedSessions.contains(key)) {
+            return kInvalidHandle;
+        }
+        const Entry &session = m_sharedSessions.value(key);
+        if (userId >= 0 && session.userId != userId) {
+            return kInvalidHandle;
+        }
+        const HandleT sid = session.userId;
+        const int remaining = (userId >= 0) ? (session.refCount - 1) : 0;
+        m_sharedSessions.remove(key);
+        if (remaining > 0) {
+            m_retiredRefs[sid] += remaining;
+            if (retiredRefsOut) *retiredRefsOut = remaining;
+            if (retiredIdOut) *retiredIdOut = sid;
+            return kInvalidHandle;
+        }
+        return sid;
+    }
+
     // Removes a session from active lookups; if refCount > 0, defers logout into m_retiredRefs.
-    bool invalidate(const QString &key, HandleT userId, HandleT *immediateLogoutOut = nullptr)
+    bool invalidate(const QString &key, HandleT userId, HandleT *immediateLogoutOut = nullptr,
+                    int *retiredRefsOut = nullptr, HandleT *retiredIdOut = nullptr)
     {
         HandleT immediateLogout = kInvalidHandle;
         bool removed = false;
         if (m_sessions.contains(key)) {
             const Entry &existing = m_sessions.value(key);
             if (userId < 0 || existing.userId == userId) {
-                immediateLogout = retireOrReturnLogout(m_sessions.take(key));
+                immediateLogout = retireOrReturnLogout(m_sessions.take(key), retiredRefsOut, retiredIdOut);
                 removed = true;
             }
         } else if (m_sharedSessions.contains(key)) {
             const Entry &existingShared = m_sharedSessions.value(key);
             if (userId < 0 || existingShared.userId == userId) {
-                immediateLogout = retireOrReturnLogout(m_sharedSessions.take(key));
+                immediateLogout = retireOrReturnLogout(m_sharedSessions.take(key), retiredRefsOut, retiredIdOut);
                 removed = true;
             }
         }
@@ -156,10 +250,27 @@ public:
     }
 
 private:
-    HandleT retireOrReturnLogout(const Entry &oldEntry)
+    static bool matches(const Entry &e, int port, const QString &username, const QString &password)
+    {
+        return e.port == port && e.username == username && e.password == password;
+    }
+
+    HandleT decrementRetired(HandleT userId)
+    {
+        const int remaining = --m_retiredRefs[userId];
+        if (remaining <= 0) {
+            m_retiredRefs.remove(userId);
+            return userId;
+        }
+        return kInvalidHandle;
+    }
+
+    HandleT retireOrReturnLogout(const Entry &oldEntry, int *retiredRefsOut = nullptr, HandleT *retiredIdOut = nullptr)
     {
         if (oldEntry.refCount > 0) {
             m_retiredRefs[oldEntry.userId] += oldEntry.refCount;
+            if (retiredRefsOut) *retiredRefsOut = oldEntry.refCount;
+            if (retiredIdOut) *retiredIdOut = oldEntry.userId;
             return kInvalidHandle;
         }
         return oldEntry.userId;

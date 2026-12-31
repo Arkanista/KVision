@@ -100,7 +100,7 @@ This document indexes C++ classes, QML singletons/components, properties, method
 ### Pure Utility Headers (tested by [`tests/test_session_and_utils.cpp`](../tests/test_session_and_utils.cpp))
 * [`src/sdkportutils.h`](../src/sdkportutils.h): `resolveRecorderSdkPort()` (prefers numeric/string `sdkPort`, falls back to legacy `port` or `8000`).
 * [`src/quickplaybacktime.h`](../src/quickplaybacktime.h): `parseAndValidateQuickPlaybackTime()` (validates `H:mm:ss`/`HH:mm:ss` against the 30-minute Quick Playback window including midnight wrap; exposed via `Context::parseQuickPlaybackTime`).
-* [`src/sdksessionregistry.h`](../src/sdksessionregistry.h): SDK-independent ref-counted session registry (`SdkSessionRegistry<HandleT>`) verifying acquire/release/retire/invalidate semantics under concurrency.
+* [`src/sdksessionregistry.h`](../src/sdksessionregistry.h): SDK-independent ref-counted session registry (`SdkSessionRegistry<HandleT, PayloadT>`) used directly by [`HikvisionManager`](../src/hikvisionmanager.h) and verified under concurrency.
 
 ### [`HikvisionISAPI`](../src/hikvisionisapi.h) (`CCTV_Viewer.Hikvision`)
 * **Responsibilities**: Digest-authenticated HTTP REST queries with SDK fallbacks for archive search, motion events, retention, clock-drift compensation, monthly availability, and PTZ capability probing.
