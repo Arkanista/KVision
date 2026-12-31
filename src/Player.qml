@@ -3432,7 +3432,7 @@ FocusScope {
             readonly property real maxTravel: Math.max(0, (parent ? parent.height : 0) - height - edgeMargin * 2)
             x: edgeMargin
             width: Math.max(0, (parent ? parent.width : 0) - edgeMargin * 2)
-            height: root.qpShowMotionLane ? 53 : 48
+            height: root.qpShowMotionLane ? 51 : 48
             y: Math.max(edgeMargin, Math.min((parent ? parent.height : 0) - height - edgeMargin,
                                              edgeMargin + maxTravel * (1 - root.qpBarBottomRatio)))
             radius: 7
@@ -3476,7 +3476,7 @@ FocusScope {
                     rightMargin: 1
                     topMargin: 1
                 }
-                height: root.qpShowMotionLane ? 23 : 18
+                height: root.qpShowMotionLane ? 21 : 18
                 from: 0
                 to: 1800
                 stepSize: 1
@@ -3556,11 +3556,11 @@ FocusScope {
 
                             var clockOffsetMs = root.getQuickPlaybackClockOffsetMs();
                             var showMotionLane = root.qpShowMotionLane;
-                            var motionLaneH = showMotionLane ? 4 : 0;
-                            var recTopY = showMotionLane ? 5 : 0;
+                            var motionLaneH = showMotionLane ? 2 : 0;
+                            var recTopY = showMotionLane ? 3 : 0;
                             var recH = Math.max(1, height - recTopY);
 
-                            // 0. Dedicated motion detection lane above the recording bar
+                            // 0. Dedicated motion detection lane above the recording bar (matches Archive: 2 px, Theme.timelineMotionBar)
                             if (showMotionLane) {
                                 ctx.fillStyle = Theme.rgba(Theme.osdBgStrong, 0.94);
                                 ctx.fillRect(0, 0, width, motionLaneH);
@@ -3570,7 +3570,7 @@ FocusScope {
                                 if (root.quickPlaybackActivationTime && root.quickPlaybackMotionSegments.length > 0) {
                                     var mWindowStartMs = root.quickPlaybackActivationTime.getTime() - 1800000;
                                     var mWindowEndMs = root.quickPlaybackActivationTime.getTime();
-                                    ctx.fillStyle = Theme.svgHex(Theme.osdWarn);
+                                    ctx.fillStyle = Theme.svgHex(Theme.timelineMotionBar);
                                     for (var mk = 0; mk < root.quickPlaybackMotionSegments.length; mk++) {
                                         var mSeg = root.quickPlaybackMotionSegments[mk];
                                         if (!mSeg) continue;
@@ -3578,7 +3578,7 @@ FocusScope {
                                         var mSegEndMs = Math.min(mWindowEndMs, mSeg.endTime + clockOffsetMs);
                                         if (mSegStartMs < mSegEndMs) {
                                             var mx1 = ((mSegStartMs - mWindowStartMs) / 1800000) * width;
-                                            var mw = Math.max(2, ((mSegEndMs - mSegStartMs) / 1800000) * width);
+                                            var mw = Math.max(1.5, ((mSegEndMs - mSegStartMs) / 1800000) * width);
                                             ctx.fillRect(mx1, 0, Math.min(width - mx1, mw), motionLaneH);
                                         }
                                     }
@@ -3890,7 +3890,7 @@ FocusScope {
                             ? Theme.svg(Theme.osdTextMuted)
                             : (qpMotionBtn.hovered
                                 ? Theme.svg(Theme.osdAccent)
-                                : (isActive ? Theme.svg(Theme.osdWarn) : Theme.svg(Theme.osdTextMuted)));
+                                : (isActive ? Theme.svg(Theme.timelineMotionBar) : Theme.svg(Theme.osdTextMuted)));
                         var slashSvg = qpMotionBtn.showSlash
                             ? "<line x1='3' y1='3' x2='21' y2='21' stroke='" + colorStr + "' stroke-width='2.2'></line>"
                             : "";
@@ -3901,16 +3901,16 @@ FocusScope {
                         color: root.qpMotionUnavailable
                             ? "transparent"
                             : (qpMotionBtn.pressed
-                                ? Theme.rgba(Theme.osdWarn, 0.24)
+                                ? Theme.rgba(Theme.timelineMotionBar, 0.24)
                                 : (qpMotionBtn.hovered
                                     ? Theme.rgba(Theme.osdText, 0.14)
-                                    : (isActive ? Theme.rgba(Theme.osdWarn, 0.14) : "transparent")))
+                                    : (isActive ? Theme.rgba(Theme.timelineMotionBar, 0.14) : "transparent")))
                         radius: height / 2
                         border.color: root.qpMotionUnavailable
                             ? Theme.rgba(Theme.osdText, 0.16)
                             : (qpMotionBtn.hovered
                                 ? Theme.osdAccent
-                                : (isActive ? Theme.rgba(Theme.osdWarn, 0.55) : Theme.rgba(Theme.osdText, 0.22)))
+                                : (isActive ? Theme.rgba(Theme.timelineMotionBar, 0.55) : Theme.rgba(Theme.osdText, 0.22)))
                         border.width: 1
                     }
                     onClicked: {
