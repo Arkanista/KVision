@@ -1263,7 +1263,37 @@ void HikvisionISAPI::onReplyFinished()
         }
 
         if (httpStatus == 401 || httpStatus == 403) {
-            // Do not trigger SDK login fallback on explicit HTTP authentication failure (prevents Illegal Login Lock)
+            const QString rawIp = session.recorderInfo.value(QStringLiteral("ip")).toString();
+            const QString cleanIp = HikvisionManager::sanitizeHost(rawIp);
+            int sdkPort = session.recorderInfo.value(QStringLiteral("sdkPort"),
+                          session.recorderInfo.value(QStringLiteral("port"), 8000)).toInt();
+            if (sdkPort <= 0) sdkPort = 8000;
+            const QString user = session.recorderInfo.value(QStringLiteral("username")).toString();
+            const QString pass = session.recorderInfo.value(QStringLiteral("password")).toString();
+            const QByteArray wwwAuth = reply->rawHeader("WWW-Authenticate");
+            const bool isStaleNonce = wwwAuth.toLower().contains("stale=\"true\"") || wwwAuth.toLower().contains("stale=true");
+            const bool hasSdkSession = HikvisionManager::instance() &&
+                                       HikvisionManager::instance()->hasMatchingSession(cleanIp, sdkPort, user, pass);
+
+            if (httpStatus == 401 && isStaleNonce && m_netManager) {
+                m_netManager->clearAccessCache();
+            }
+
+            qWarning() << "[ISAPI] Auth failure details for" << cleanIp
+                       << "http:" << httpStatus
+                       << "authAttempts:" << reply->property("authAttempts").toInt()
+                       << "staleNonce:" << isStaleNonce
+                       << "hasMatchingSdkSession:" << hasSdkSession
+                       << "wwwAuthScheme:" << QString::fromLatin1(wwwAuth.left(24)).simplified();
+
+            // Reuse an already-authenticated SDK session safely (zero new NET_DVR_Login_V40 attempts,
+            // so this cannot trigger or extend Hikvision Illegal Login Lock).
+            if (hasSdkSession) {
+                searchViaSdkFallback(session, QStringLiteral("HTTP %1 (reusing active SDK session)").arg(httpStatus));
+                return;
+            }
+
+            // Do not trigger a fresh SDK login on explicit HTTP authentication failure (prevents Illegal Login Lock)
             if (session.isMonthSearch) {
                 emit monthAvailabilityFinished(recorderIp, session.channelId, session.year, session.month, QVariantList(), false);
             } else {
@@ -1504,7 +1534,8 @@ void HikvisionISAPI::searchViaSdkFallback(const HikvisionSearchSession &session,
 
         NET_DVR_DEVICEINFO_V40 devInfo;
         std::memset(&devInfo, 0, sizeof(devInfo));
-        const LONG userId = mgr->loginShared(cleanIp, sdkPort, user, pass, devInfo);
+        HikvisionManager::SessionHandle sdkSession = mgr->acquireSession(cleanIp, sdkPort, user, pass);
+        const LONG userId = sdkSession.userId;
         if (userId < 0) {
             if (self && m_cancelGen.load() == expectedGen) {
                 QMetaObject::invokeMethod(self, [self, rawIp, channelId, startTime, isMonthSearch, year, month, fallbackReason]() {
@@ -1518,6 +1549,7 @@ void HikvisionISAPI::searchViaSdkFallback(const HikvisionSearchSession &session,
             }
             return;
         }
+        mgr->getDeviceInfo(cleanIp, devInfo);
 
         const int realSdkChannel = resolveSdkChannel(devInfo, channelId);
 
@@ -1660,7 +1692,7 @@ void HikvisionISAPI::searchViaSdkFallback(const HikvisionSearchSession &session,
             }
         }
 
-        mgr->logoutShared(cleanIp, userId);
+        mgr->releaseSession(cleanIp, sdkSession);
 
         if (self && m_cancelGen.load() == expectedGen) {
             QList<int> sortedDays = daysSet.values();

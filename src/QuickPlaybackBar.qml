@@ -331,7 +331,7 @@ Rectangle {
             ToolTip.delay: Compact.toolTipDelay
             ToolTip.timeout: Compact.toolTipTimeout
             ToolTip.visible: hovered
-            ToolTip.text: bar.isPaused ? qsTr("LNG_00128") : qsTr("LNG_00129")
+            ToolTip.text: bar.isPaused ? qsTranslate("Player", "LNG_00128") : qsTranslate("Player", "LNG_00129")
         }
 
         TextField {
@@ -403,10 +403,10 @@ Rectangle {
                 if (bar.timeInputHasError && bar.timeInputErrorText !== "") {
                     return bar.timeInputErrorText;
                 }
-                if (!bar.activationTime) return qsTr("LNG_01202");
+                if (!bar.activationTime) return qsTranslate("Player", "LNG_01202");
                 var wEnd = bar.activationTime;
                 var wStart = new Date(wEnd.getTime() - 1800000);
-                return qsTr("LNG_01204").arg(bar.formatTime(wStart)).arg(bar.formatTime(wEnd));
+                return qsTranslate("Player", "LNG_01204").arg(bar.formatTime(wStart)).arg(bar.formatTime(wEnd));
             }
         }
 
@@ -475,7 +475,7 @@ Rectangle {
             ToolTip.delay: Compact.toolTipDelay
             ToolTip.timeout: Compact.toolTipTimeout
             ToolTip.visible: qpHandleDragArea.containsMouse && !qpHandleDragArea.pressed
-            ToolTip.text: qsTr("LNG_01209")
+            ToolTip.text: qsTranslate("Player", "LNG_01209")
         }
 
         Item { Layout.fillWidth: true }
@@ -522,11 +522,11 @@ Rectangle {
             ToolTip.timeout: Compact.toolTipTimeout
             ToolTip.visible: hovered
             ToolTip.text: {
-                if (bar.motionStatus === "disabled") return qsTr("LNG_01219");
-                if (bar.motionStatus === "unsupported") return qsTr("LNG_01220");
-                if (bar.motionStatus === "failed") return qsTr("LNG_01221");
-                if (bar.motionStatus === "loading") return qsTr("LNG_01222");
-                return bar.showMotionBar ? qsTr("LNG_00736") : qsTr("LNG_00737");
+                if (bar.motionStatus === "disabled") return qsTranslate("AuxiliaryLimitWarning", "LNG_01219");
+                if (bar.motionStatus === "unsupported") return qsTranslate("AuxiliaryLimitWarning", "LNG_01220");
+                if (bar.motionStatus === "failed") return qsTranslate("AuxiliaryLimitWarning", "LNG_01221");
+                if (bar.motionStatus === "loading") return qsTranslate("AuxiliaryLimitWarning", "LNG_01222");
+                return bar.showMotionBar ? qsTranslate("PlaybackWindow", "LNG_00736") : qsTranslate("PlaybackWindow", "LNG_00737");
             }
         }
 
@@ -547,7 +547,7 @@ Rectangle {
             ToolTip.delay: Compact.toolTipDelay
             ToolTip.timeout: Compact.toolTipTimeout
             ToolTip.visible: hovered
-            ToolTip.text: qsTr("LNG_01200")
+            ToolTip.text: qsTranslate("Player", "LNG_01200")
         }
 
         CctvButton {
@@ -567,7 +567,7 @@ Rectangle {
             ToolTip.delay: Compact.toolTipDelay
             ToolTip.timeout: Compact.toolTipTimeout
             ToolTip.visible: hovered
-            ToolTip.text: qsTr("LNG_01201")
+            ToolTip.text: qsTranslate("Player", "LNG_01201")
         }
 
         CctvButton {
@@ -594,7 +594,7 @@ Rectangle {
             ToolTip.delay: Compact.toolTipDelay
             ToolTip.timeout: Compact.toolTipTimeout
             ToolTip.visible: hovered
-            ToolTip.text: qsTr("LNG_00188")
+            ToolTip.text: qsTranslate("Player", "LNG_00188")
         }
 
         CctvButton {
@@ -615,7 +615,7 @@ Rectangle {
             ToolTip.delay: Compact.toolTipDelay
             ToolTip.timeout: Compact.toolTipTimeout
             ToolTip.visible: hovered
-            ToolTip.text: qsTr("LNG_00187")
+            ToolTip.text: qsTranslate("Player", "LNG_00187")
         }
     }
 }

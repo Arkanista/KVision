@@ -975,6 +975,17 @@ bool HikvisionManager::getDeviceInfo(const QString &ip, NET_DVR_DEVICEINFO_V40 &
     return m_sessionRegistry.getPayload(cleanIp, &deviceInfo);
 }
 
+bool HikvisionManager::hasMatchingSession(const QString &ip, int port, const QString &username, const QString &password)
+{
+    const QString cleanIp = sanitizeHost(ip);
+    if (cleanIp.isEmpty()) {
+        return false;
+    }
+    const int effectivePort = port > 0 ? port : 8000;
+    std::lock_guard<std::mutex> lock(m_sharedSessionsMutex);
+    return m_sessionRegistry.matchesAny(cleanIp, effectivePort, username, password);
+}
+
 HikvisionManager::SessionHandle HikvisionManager::acquireSessionInternal(const QString &ip, int port, const QString &username, const QString &password, bool refCounted)
 {
     const QString cleanIp = sanitizeHost(ip);

@@ -78,6 +78,7 @@ public:
     SessionHandle acquireSession(const QString &ip, int port, const QString &username, const QString &password);
     void releaseSession(const QString &ip, const SessionHandle &handle);
     bool invalidateSession(const QString &ip, LONG userId);
+    bool hasMatchingSession(const QString &ip, int port, const QString &username, const QString &password);
 
     LONG getSession(const QString &ip, int port, const QString &username, const QString &password);
     bool getDeviceInfo(const QString &ip, NET_DVR_DEVICEINFO_V40 &deviceInfo);
