@@ -862,14 +862,12 @@ FocusScope {
             // whose start time precedes the 30-minute Quick Playback bar (motion search stays narrow).
             var start = new Date(quickPlaybackActivationTime.getTime() - knownClockOffsetMs - 6 * 3600000);
             var end = new Date(quickPlaybackActivationTime.getTime() - knownClockOffsetMs + 2 * 3600000);
-            var motionStart = new Date(quickPlaybackActivationTime.getTime() - knownClockOffsetMs - 40 * 60000);
-            var motionEnd = new Date(quickPlaybackActivationTime.getTime() - knownClockOffsetMs + 15 * 60000);
             quickPlaybackSearchStartMs = start.getTime();
             quickPlaybackMotionSegments = [];
             quickPlaybackMotionStatus = "idle";
-            quickPlaybackMotionSearchStartMs = motionStart.getTime();
+            quickPlaybackMotionSearchStartMs = -1;
             quickPlaybackRecorderInfo = recorderInfoForCam;
-            quickPlaybackSearchEndDate = motionEnd;
+            quickPlaybackSearchEndDate = null;
             
             updateQuickPlaybackSegments();
             HikvisionISAPI.queryRecorderClockOffset(recorderInfoForCam);
@@ -4036,10 +4034,10 @@ FocusScope {
                     iconSource: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconOnDanger) + "' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='6' x2='6' y2='18'></line><line x1='6' y1='6' x2='18' y2='18'></line></svg>"
                     background: Rectangle {
                         color: qpCloseBtn.pressed
-                            ? "rgba(185, 28, 28, 0.95)"
-                            : (qpCloseBtn.hovered ? "rgba(239, 68, 68, 0.95)" : "rgba(220, 38, 38, 0.78)")
+                            ? Theme.rgba(Theme.osdDanger, 0.96)
+                            : (qpCloseBtn.hovered ? Theme.rgba(Theme.osdDanger, 0.92) : Theme.rgba(Theme.osdDanger, 0.78))
                         radius: height / 2
-                        border.color: qpCloseBtn.hovered ? "#ff9494" : "#ff5c5c"
+                        border.color: qpCloseBtn.hovered ? Theme.osdText : Theme.osdDanger
                         border.width: 1
                     }
                     onClicked: {

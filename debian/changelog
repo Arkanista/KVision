@@ -3,6 +3,7 @@ kvision (3.4.5~beta1-1) unstable; urgency=medium
   * Add a dedicated 2 px motion-detection lane above the viewport Quick Playback timeline (matching Archive Playback height and theme color) with a toggle button and a crossed-out icon when motion detection is disabled or unavailable on the camera (click-to-retry on failure)
   * Restore the -6h..+2h Quick Playback recording availability search window (fixing missing availability bars introduced in 3.4.4 on Hikvision recorders with long continuous chunks) and add a one-time -24h..+2h fallback retry when empty
   * Normalize IP and channel matching in Quick Playback onMotionSearchFinished and add diagnostic logging for empty ISAPI search responses
+  * Ref-count HikvisionManager::m_sessions via m_retiredSharedSessions, serialize testPortsAsync() login probes with LoginFlightGuard, deduplicate acquireSession()/getSession(), guard null HCNetSDK.dll handle on Windows, make normalizeHost() matching case-insensitive, and theme Quick Playback close button with Theme.osdDanger/Theme.osdText
 
  -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Thu, 31 Dec 2026 01:33:00 +0100
 

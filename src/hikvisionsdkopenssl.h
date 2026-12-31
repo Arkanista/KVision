@@ -64,6 +64,9 @@ inline void hikvisionConfigureSdkOpenSsl()
         static char sslPath[4096];
 
         HMODULE hMod = GetModuleHandleW(L"HCNetSDK.dll");
+        if (!hMod) {
+            return;
+        }
         wchar_t modPathW[4096] = {};
         const DWORD len = GetModuleFileNameW(hMod, modPathW, static_cast<DWORD>(sizeof(modPathW) / sizeof(modPathW[0])));
         if (len == 0 || len >= static_cast<DWORD>(sizeof(modPathW) / sizeof(modPathW[0]))) {

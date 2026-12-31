@@ -2,6 +2,7 @@
   * Added a dedicated 2 px motion-detection lane above the viewport Quick Playback timeline (matching Archive Playback height and theme color) with a toggle button and a crossed-out icon when motion detection is disabled or unavailable on the camera (click-to-retry on failure)
   * Restored the -6h..+2h Quick Playback recording availability search window (fixing missing availability bars introduced in 3.4.4 on Hikvision recorders with long continuous chunks) and added a one-time -24h..+2h fallback retry when empty
   * Normalized IP and channel matching in Quick Playback onMotionSearchFinished and added diagnostic logging for empty ISAPI search responses
+  * Ref-counted HikvisionManager::m_sessions via m_retiredSharedSessions, serialized testPortsAsync() login probes with LoginFlightGuard, deduplicated acquireSession()/getSession(), guarded null HCNetSDK.dll handle on Windows, made normalizeHost() matching case-insensitive, and themed Quick Playback close button with Theme.osdDanger/Theme.osdText
 
 3.4.4
   * Logged and displayed the exact Hikvision SDK error code (NET_DVR_GetLastError) when NVR/DVR work-state polling fails in NvrStatusWorker (#20)

@@ -89,7 +89,7 @@ ColumnLayout {
 
     function rewriteLayoutViewportUrls(layout, oldIp, newIp) {
         if (!layout) return;
-        var oldNorm = normalizeHost(oldIp);
+        var oldNorm = normalizeHost(oldIp).toLowerCase();
         var newNorm = normalizeHost(newIp);
         if (oldNorm === "" || newNorm === "") return;
         var urlHost = newNorm.indexOf(":") !== -1 ? ("[" + newNorm + "]") : newNorm;
@@ -99,7 +99,7 @@ ColumnLayout {
             if (!vp || !vp.url) continue;
             var uriStr = String(vp.url);
             if (uriStr.indexOf("hikvision://") === -1) continue;
-            var vpIp = normalizeHost(uriStr);
+            var vpIp = normalizeHost(uriStr).toLowerCase();
             if (vpIp === oldNorm) {
                 var idx = uriStr.indexOf("hikvision://");
                 var content = uriStr.substring(idx + 12);
@@ -158,8 +158,8 @@ ColumnLayout {
         }
         var oldRec = recorders[editingIndex];
         var oldIp = oldRec.ip || "";
-        var oldNorm = normalizeHost(oldIp);
-        var hostChanged = (oldNorm !== newIp);
+        var oldNorm = normalizeHost(oldIp).toLowerCase();
+        var hostChanged = (oldNorm !== newIp.toLowerCase());
         var oldSdkP = parseInt(oldRec.sdkPort || oldRec.port, 10) || 8000;
         var sdkP = parseInt(portField.text, 10) || 8000;
         var httpP = parseInt(httpPortField.text, 10) || 80;
@@ -218,7 +218,7 @@ ColumnLayout {
         } else {
             for (var j = 0; j < layoutsCollectionModel.count; ++j) {
                 var l = layoutsCollectionModel.get(j);
-                if (l && l.isNvr && normalizeHost(l.nvrIp) === oldNorm) {
+                if (l && l.isNvr && normalizeHost(l.nvrIp).toLowerCase() === oldNorm) {
                     l.nvrIp = newIp;
                     l.name = trimmedName || newIp;
                     if (hostChanged) {

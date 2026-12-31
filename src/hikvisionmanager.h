@@ -96,8 +96,10 @@ private:
         QString username;
         QString password;
         NET_DVR_DEVICEINFO_V40 deviceInfo;
+        int refCount = 0;
     };
 
+    SessionHandle acquireSessionInternal(const QString &ip, int port, const QString &username, const QString &password, bool refCounted);
     bool isLoggedInternal(const QString &ip) const;
 
     static HikvisionManager* m_instance;
