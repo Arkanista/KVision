@@ -21,6 +21,7 @@ KVision VMS **3.4.6-beta.1** fixes the Windows `HCNetSDK` component initializati
 ### UI Consistency
 
 * **Unified modal dialog headers (`DialogHeaderBar.qml`)**: Extracted the Download dialog's themed header bar (icon badge, accent title/subtitle, close `×` button with localized Close tooltip) into a reusable `src/DialogHeaderBar.qml` component and applied it across all modal dialogs (`DownloadDialog`, `ViewportSettingsDialog`, `NvrStatusDialog`, `CameraRenameWindow`, `NvrCamerasWindow` rename dialog, `OptionsPanel` import-paths and GPU-info modals), replacing duplicated headers and matching `Theme.dialogRadius` consistently across KVision and Cloud themes.
+* **Accurate pre-release version display & comparison**: `CMakeLists.txt` now auto-detects the exact git tag (falling back to `GITHUB_REF` / `GITHUB_REF_NAME` in CI) so pre-release, beta, rc, and custom builds always display their full label (e.g. `3.4.6-beta.1`) in the About tab, window titles, logs, and `kvision version`. `RootWindow.qml`'s `parseVersion()` / `compareVersions()` now support SemVer pre-release ordering (`beta.1 < beta.2 < rc.1 < stable`).
 
 ## [3.4.5] - 2026-12-31
 

@@ -4,6 +4,7 @@
   * Updated src/sdkcomponentpath.h and tests/test_sdk_component_path.cpp for layout classification and MAX_PATH length-budget validation
   * Added global "Remember top bar pin state" option (View/rememberTopBarPin), mutually exclusive with showTopBarByDefault, with independent persisted pin states for Live (View/topBarAutoCollapse, Main + Auxiliary) and Archive (View/archiveTopBarAutoCollapse)
   * Kept Archive Playback left sidebar stationary when the auto-hiding top bar slides in or out across all themes (Cloud and KVision, overlay and push modes)
+  * Auto-detected exact git/CI pre-release tag in CMakeLists.txt (showing full labels like 3.4.6-beta.1 in About, titles, logs, and version output) and added SemVer pre-release ordering to RootWindow.qml compareVersions()
   * Extracted reusable DialogHeaderBar.qml (themed icon badge, accent title/subtitle, close button) and applied it across all modal dialogs (DownloadDialog, ViewportSettingsDialog, NvrStatusDialog, CameraRenameWindow, NvrCamerasWindow editNameDialog, OptionsPanel importPathsDialog and gpuInfoPopup) with consistent Theme.dialogRadius
   * Guarded hot-reload in RootWindow.qml so unrelated INI writes or disabling rememberTopBarPin do not reset manual pin states across main/auxiliary windows, seeded remembered states from live pin states on enable, enforced mutual exclusion in WebUI view-toggle, and translated LNG_01227/LNG_01228 across all 23 languages
 

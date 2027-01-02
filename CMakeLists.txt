@@ -33,8 +33,34 @@ if(DEFINED VER_REL AND ${VER_REL} GREATER 0)
     set(VERSION "${VERSION}-${VER_REL}")
 endif()
 
-if(DEFINED REL_STATUS)
+if(DEFINED REL_STATUS AND NOT "${REL_STATUS}" STREQUAL "")
     set(VERSION "${VERSION}-${REL_STATUS}")
+else()
+    # Auto-detect exact git tag (or CI tag ref) so pre-release/beta/rc/custom builds
+    # always display their exact label in the About tab, window titles, logs, and --version.
+    set(_KVISION_EXACT_TAG "")
+    execute_process(
+        COMMAND git -C ${CMAKE_SOURCE_DIR} describe --tags --exact-match HEAD
+        OUTPUT_VARIABLE _KVISION_EXACT_TAG
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+        ERROR_QUIET
+    )
+    if("${_KVISION_EXACT_TAG}" STREQUAL "" AND DEFINED ENV{GITHUB_REF} AND DEFINED ENV{GITHUB_REF_NAME})
+        if("$ENV{GITHUB_REF}" MATCHES "^refs/tags/")
+            set(_KVISION_EXACT_TAG "$ENV{GITHUB_REF_NAME}")
+        endif()
+    endif()
+    if(NOT "${_KVISION_EXACT_TAG}" STREQUAL "")
+        if("${_KVISION_EXACT_TAG}" MATCHES "^v?${VER_MAJ}\\.${VER_MIN}\\.${VER_PAT}$")
+            # Exact stable release tag: keep pure major.minor.patch.
+        elseif("${_KVISION_EXACT_TAG}" MATCHES "^v?${VER_MAJ}\\.${VER_MIN}\\.${VER_PAT}-(.+)$")
+            set(REL_STATUS "${CMAKE_MATCH_1}")
+            set(VERSION "${VERSION}-${REL_STATUS}")
+        else()
+            set(REL_STATUS "${_KVISION_EXACT_TAG}")
+            set(VERSION "${VERSION}-${REL_STATUS}")
+        endif()
+    endif()
 endif()
 
 ### Packager and Git commit

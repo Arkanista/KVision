@@ -347,14 +347,19 @@ ApplicationWindow {
     property string updateCheckStatus: ""
 
     function parseVersion(vStr) {
-        var clean = String(vStr || "").trim().replace(/^v/i, "");
-        var match = clean.match(/^(\d+(?:\.\d+)*)(?:-(\d+))?/);
+        var clean = String(vStr || "").trim().split(/\s+/)[0].replace(/^v/i, "");
+        var match = clean.match(/^(\d+(?:\.\d+)*)(?:-([0-9A-Za-z.-]+))?/);
         if (!match) {
-            return { base: [0], rel: 0 };
+            return { base: [0], rel: 0, pre: "" };
         }
         var baseParts = match[1].split(".").map(Number);
-        var rel = match[2] ? Number(match[2]) : 0;
-        return { base: baseParts, rel: rel };
+        var suffix = match[2] || "";
+        // Pure numeric suffix (e.g. legacy "3.0.0-1") maps to rel; anything else
+        // (e.g. "beta.1", "rc.2", "alpha.1", "test3") is a pre-release tag sorting before stable.
+        if (suffix !== "" && /^\d+$/.test(suffix)) {
+            return { base: baseParts, rel: Number(suffix), pre: "" };
+        }
+        return { base: baseParts, rel: 0, pre: suffix };
     }
 
     function compareVersions(v1, v2) {
@@ -366,6 +371,27 @@ ApplicationWindow {
             var p2 = parsed2.base[i] || 0;
             if (p1 !== p2) {
                 return p1 - p2;
+            }
+        }
+        if (parsed1.pre !== parsed2.pre) {
+            if (parsed1.pre === "") return 1;
+            if (parsed2.pre === "") return -1;
+            var a = parsed1.pre.split(".");
+            var b = parsed2.pre.split(".");
+            var plen = Math.max(a.length, b.length);
+            for (var j = 0; j < plen; ++j) {
+                if (j >= a.length) return -1;
+                if (j >= b.length) return 1;
+                var aNum = /^\d+$/.test(a[j]);
+                var bNum = /^\d+$/.test(b[j]);
+                if (aNum && bNum) {
+                    var diff = Number(a[j]) - Number(b[j]);
+                    if (diff !== 0) return diff;
+                } else if (aNum !== bNum) {
+                    return aNum ? -1 : 1;
+                } else if (a[j] !== b[j]) {
+                    return a[j] < b[j] ? -1 : 1;
+                }
             }
         }
         return parsed1.rel - parsed2.rel;
