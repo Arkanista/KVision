@@ -2480,7 +2480,6 @@ ThemedWindow {
 
     RowLayout {
         anchors.fill: parent
-        anchors.topMargin: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.effectiveTopBarOverlapMode === "push") ? topToolBar.visiblePushHeight : 0
         spacing: 0
 
         // Left Sidebar: Camera List
@@ -2502,7 +2501,13 @@ ThemedWindow {
             ColumnLayout {
                 anchors.fill: parent
                 anchors.margins: 10
-                anchors.topMargin: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.effectiveTopBarOverlapMode === "push") ? 10 : (topToolBar.isShown ? Theme.topBarHeight : 10)
+                anchors.topMargin: {
+                    if (!playbackWindow.topBarAutoCollapse) {
+                        var pushMode = (typeof rootWindow !== "undefined" && rootWindow && rootWindow.effectiveTopBarOverlapMode === "push");
+                        return pushMode ? (Theme.topBarHeight + 10) : Theme.topBarHeight;
+                    }
+                    return 10;
+                }
                 spacing: 8
                 
                 Text {
@@ -2945,6 +2950,7 @@ ThemedWindow {
             id: rightArea
             Layout.fillWidth: true
             Layout.fillHeight: true
+            Layout.topMargin: (typeof rootWindow !== "undefined" && rootWindow && rootWindow.effectiveTopBarOverlapMode === "push") ? topToolBar.visiblePushHeight : 0
 
             // Video Grid Area
             Rectangle {
