@@ -47,6 +47,7 @@ Complete feature reference for **KVision VMS** through **v3.4.4**.
 * **5 Built-in Color Themes**: Switch live — without restarting — between **KVision Dark**, **KVision Grey**, **KVision Light**, **Cloud Dark**, and **Cloud Light** under **Settings → Color Themes**, complete with a live palette preview and matching modal dialogs (`Viewport Settings`, `Recorder Status`, `Layout Tools`).
 * **Synchronized WebUI Theming**: The built-in HTTPS Web Remote Control panel can follow the desktop theme automatically or use an independent theme selection.
 * **Overlay & Push Top Bar Modes**: Choose between **Overlay** (the bar floats over the video grid), **Push** (smoothly shrinks the camera grid proportionally as the bar slides down so top-row cameras are never covered), or follow the selected theme's default. Applied consistently across Main, Auxiliary, and Archive windows.
+* **Remember Top Bar Pin State**: Optionally persist and restore the last top bar pin/unpin state across restarts and synchronized Main, Auxiliary, and Archive windows (mutually exclusive with **Show top bar by default when opening window**).
 * **Docked vs. Full-Width Cloud Top Bar**: Auto-collapsing docked bar with adjustable background transparency (`0%–100%`) in KVision themes, or an edge-to-edge full-width opaque navigation bar with an integrated 3×3 grid size selector and overflow menu in Cloud themes. Both layouts include a direct **Download** shortcut and a **Back to live view** button inside Settings.
 
 ---

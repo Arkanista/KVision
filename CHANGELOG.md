@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.4.6-beta.1] - 2027-01-02
+
+KVision VMS **3.4.6-beta.1** fixes the Windows `HCNetSDK` component initialization path and adds Unicode module preloading and Win32 error diagnostics for portable network-share launches (#20), and introduces a global **Remember top bar pin state** option with reactive cross-window sync and clean hot-reload behavior.
+
+### Windows HCNetSDK & Network-Share Diagnostics (#20)
+
+* **Fixed `NET_SDK_INIT_CFG_SDK_PATH` base directory**: Always passes the parent directory containing `HCNetSDK.dll` and `HCNetSDKCom\` instead of `HCNetSDKCom` itself (since `HCCore.dll` / `Core_GetComPath` unconditionally appends `HCNetSDKCom/`), preventing doubled-path `SDK error 113` failures.
+* **Unicode DLL preloading & exact Win32 diagnostics**: Preloads `libcrypto-1_1-x64.dll` / `libeay32.dll`, `libssl-1_1-x64.dll` / `ssleay32.dll`, `libiconv2.dll`, `HCCoreDevCfg.dll`, and `HCGeneralCfgMgr.dll` via `LoadLibraryExW(..., LOAD_WITH_ALTERED_SEARCH_PATH)` before `NET_DVR_Init()`, logging exact `GetLastError()` codes and `FormatMessageW` descriptions on failure. Also logs `NET_DVR_SetSDKInitCfg` results for `LIBEAY_PATH` and `SSLEAY_PATH`.
+* **Path safety & cleaner DLL search**: Replaced `SetCurrentDirectoryW` with `SetDllDirectoryW`, added `usedDefaultChar` checks in `WideCharToMultiByte(CP_ACP, ...)` to catch non-ANSI paths on shares without 8.3 short names, fixed the missing backslash in component-existence logging, added `libcrypto`/`libssl` to the diagnostic check list, and added `sdkcomponentpath.h` layout/length-budget helpers (`tests/test_sdk_component_path.cpp`).
+
+### Top Bar Pin Persistence
+
+* **Global *Remember top bar pin state* option**: Added `View/rememberTopBarPin` and `View/topBarAutoCollapse` (Settings → Top Bar Behavior) to persist and restore the last top bar pin/unpin state across restarts and synchronized Main, Auxiliary, and Archive windows. Mutually exclusive with **Show top bar by default when opening window**.
+* **Hot-reload, WebUI & UX fixes**: Guarded `loadViewSettings()` so unrelated INI hot-reloads no longer reset manual pin toggles when `rememberTopBarPin` is off, seeded `topBarAutoCollapse` from the live pin state when enabling the option so the bar never unexpectedly collapses, routed WebUI `showTopBarByDefault` toggles through `applyShowTopBarByDefault()` to preserve mutual exclusion, renamed `pinnedNow` to `autoCollapseNow` in `PlaybackWindow.qml`, and added full translations across all 23 languages.
+
 ## [3.4.5] - 2026-12-31
 
 KVision VMS **3.4.5** restores reliable recording availability bars in viewport Quick Playback on Hikvision recorders with long continuous recording chunks, adds a dedicated motion-detection lane with a persisted toggle and unavailable-state icon, hardens Hikvision SDK session ref-counting via `SdkSessionRegistry`, improves Windows non-ASCII SDK path handling via 8.3 short paths, and extracts modular QML/JS/C++ components with unit tests.

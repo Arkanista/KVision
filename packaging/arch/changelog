@@ -1,3 +1,10 @@
+3.4.6-beta.1
+  * Fixed Windows NET_SDK_INIT_CFG_SDK_PATH to always point at the parent folder containing HCNetSDK.dll (avoiding doubled HCNetSDKCom/ path and SDK error 113) (#20)
+  * Added Unicode LoadLibraryExW preloading for key Windows Hikvision SDK DLLs with Win32 FormatMessageW diagnostics, replaced SetCurrentDirectoryW with SetDllDirectoryW, validated CP_ACP usedDefaultChar and MAX_PATH length budgets, fixed missing backslash in component diagnostics, and logged LIBEAY_PATH/SSLEAY_PATH SetSDKInitCfg results
+  * Updated src/sdkcomponentpath.h and tests/test_sdk_component_path.cpp for layout classification and MAX_PATH length-budget validation
+  * Added global "Remember top bar pin state" option (View/rememberTopBarPin, View/topBarAutoCollapse), mutually exclusive with showTopBarByDefault, reactive across Main, Auxiliary, and Archive windows
+  * Guarded hot-reload in RootWindow.qml so unrelated INI writes do not reset manual pin state, seeded remembered state from live pin state on enable, enforced mutual exclusion in WebUI view-toggle, and translated LNG_01227/LNG_01228 across all 23 languages
+
 3.4.5
   * Restored the -6h..+2h Quick Playback recording availability search window (with one-time -24h..+2h fallback retry when empty), fixing missing availability bars on Hikvision recorders with long continuous recording chunks
   * Added a dedicated 2 px motion-detection lane above the Quick Playback timeline (matching Archive Playback height and theme color) with a persisted toggle button (quickPlaybackShowMotion) and crossed-out unavailable/disabled icon

@@ -5342,8 +5342,8 @@ ThemedWindow {
                 } else {
                     topBarAutoCollapse = !topBarAutoCollapse;
                 }
-                var pinnedNow = (typeof rootWindow !== "undefined" && rootWindow) ? rootWindow.topBarAutoCollapse : topBarAutoCollapse;
-                if (pinnedNow) {
+                var autoCollapseNow = (typeof rootWindow !== "undefined" && rootWindow) ? rootWindow.topBarAutoCollapse : topBarAutoCollapse;
+                if (autoCollapseNow) {
                     keepVisibleTimer.restart();
                 }
             }

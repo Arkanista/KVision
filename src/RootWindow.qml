@@ -40,6 +40,7 @@ ApplicationWindow {
     property double lastRecordersSaveTime: 0
     property bool isSyncing: false
     property bool topBarAutoCollapse: false
+    property bool topBarPinInitialized: false
     property bool systemStatsVisible: false
     readonly property string effectiveTopBarOverlapMode: (viewSettings.topBarOverlapMode === "overlay" || viewSettings.topBarOverlapMode === "push") ? viewSettings.topBarOverlapMode : Theme.topBarDefaultOverlapMode
     readonly property bool isPlaybackWindowOpen: Boolean(playbackWindowLoader.active && playbackWindowLoader.item && playbackWindowLoader.item.visible)
@@ -1480,10 +1481,11 @@ ApplicationWindow {
                     var allowed = ["showTopBarByDefault", "showChannelStatus", "showCameraInfo",
                                    "showDecodingDetails", "hoverControlIcons", "showInfoOnHoverOnly"];
                     if (allowed.indexOf(vKey) !== -1) {
-                        viewSettings[vKey] = vOn;
-                        Context.writeSetting("View", vKey, vOn);
-                        if (vKey === "showTopBarByDefault" && !viewSettings.rememberTopBarPin) {
-                            rootWindow.syncTopBarAutoCollapse();
+                        if (vKey === "showTopBarByDefault") {
+                            rootWindow.applyShowTopBarByDefault(vOn);
+                        } else {
+                            viewSettings[vKey] = vOn;
+                            Context.writeSetting("View", vKey, vOn);
                         }
                     }
                 }
@@ -1858,6 +1860,8 @@ ApplicationWindow {
         if (viewSettings.showInfoOnHoverOnly !== diskShowInfoOnHoverOnly) {
             viewSettings.showInfoOnHoverOnly = diskShowInfoOnHoverOnly;
         }
+        var prevShowTopBarByDefault = viewSettings.showTopBarByDefault;
+        var prevRememberTopBarPin = viewSettings.rememberTopBarPin;
         var diskShowTopBarByDefault = Context.readSetting("View", "showTopBarByDefault", true);
         if (viewSettings.showTopBarByDefault !== diskShowTopBarByDefault) {
             viewSettings.showTopBarByDefault = diskShowTopBarByDefault;
@@ -1922,7 +1926,17 @@ ApplicationWindow {
             viewSettings.rememberTopBarPin = false;
             Context.writeSetting("View", "rememberTopBarPin", false);
         }
-        syncTopBarAutoCollapse();
+        var diskTopBarAutoCollapse = Context.readSetting("View", "topBarAutoCollapse", !viewSettings.showTopBarByDefault);
+        if (!topBarPinInitialized) {
+            topBarPinInitialized = true;
+            topBarAutoCollapse = viewSettings.rememberTopBarPin
+                ? diskTopBarAutoCollapse
+                : !viewSettings.showTopBarByDefault;
+        } else if (viewSettings.rememberTopBarPin) {
+            topBarAutoCollapse = diskTopBarAutoCollapse;
+        } else if (viewSettings.showTopBarByDefault !== prevShowTopBarByDefault || prevRememberTopBarPin) {
+            topBarAutoCollapse = !viewSettings.showTopBarByDefault;
+        }
     }
 
     function applyShowTopBarByDefault(enabled) {
@@ -1943,12 +1957,10 @@ ApplicationWindow {
         viewSettings.rememberTopBarPin = enabled;
         Context.writeSetting("View", "rememberTopBarPin", enabled);
         if (enabled) {
-            var remembered = Context.readSetting("View", "topBarAutoCollapse", "");
-            if (remembered === "") {
-                Context.writeSetting("View", "topBarAutoCollapse", topBarAutoCollapse);
-            }
+            // Seed the remembered state with the current live pin state so enabling
+            // the option never unexpectedly collapses or expands the bar.
+            Context.writeSetting("View", "topBarAutoCollapse", topBarAutoCollapse);
         }
-        syncTopBarAutoCollapse(false);
     }
 
     function setTopBarAutoCollapse(value) {
@@ -1960,14 +1972,6 @@ ApplicationWindow {
 
     function toggleTopBarPin() {
         setTopBarAutoCollapse(!topBarAutoCollapse);
-    }
-
-    function syncTopBarAutoCollapse(follow) {
-        if (viewSettings.rememberTopBarPin) {
-            topBarAutoCollapse = Context.readSetting("View", "topBarAutoCollapse", !viewSettings.showTopBarByDefault);
-        } else if (follow !== false) {
-            topBarAutoCollapse = !viewSettings.showTopBarByDefault;
-        }
     }
 
     function loadViewportSettings() {

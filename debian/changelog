@@ -1,3 +1,13 @@
+kvision (3.4.6~beta1-1) unstable; urgency=medium
+
+  * Fix Windows NET_SDK_INIT_CFG_SDK_PATH to always point at the parent folder containing HCNetSDK.dll (avoiding doubled HCNetSDKCom/ path and SDK error 113) (#20)
+  * Preload key Windows Hikvision SDK DLLs via Unicode LoadLibraryExW with FormatMessageW Win32 error diagnostics, replace SetCurrentDirectoryW with SetDllDirectoryW, validate CP_ACP usedDefaultChar and MAX_PATH length budgets, fix missing backslash in component diagnostics, and log LIBEAY_PATH/SSLEAY_PATH SetSDKInitCfg results
+  * Update src/sdkcomponentpath.h and tests/test_sdk_component_path.cpp for layout classification and MAX_PATH length-budget validation
+  * Add global "Remember top bar pin state" option (View/rememberTopBarPin, View/topBarAutoCollapse), mutually exclusive with showTopBarByDefault, reactive across Main, Auxiliary, and Archive windows
+  * Guard hot-reload in RootWindow.qml so unrelated INI writes do not reset manual pin state, seed remembered state from live pin state on enable, enforce mutual exclusion in WebUI view-toggle, rename pinnedNow to autoCollapseNow in PlaybackWindow.qml, clean OptionsPanel.qml v3.4.5 changelog entries, and translate LNG_01227/LNG_01228 across all 23 languages
+
+ -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Sat, 02 Jan 2027 12:58:00 +0100
+
 kvision (3.4.5-1) unstable; urgency=medium
 
   * Restore the -6h..+2h Quick Playback recording availability search window (with one-time -24h..+2h fallback retry when empty), fixing missing availability bars on Hikvision recorders with long continuous recording chunks
