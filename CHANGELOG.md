@@ -14,8 +14,8 @@ KVision VMS **3.4.6-beta.1** fixes the Windows `HCNetSDK` component initializati
 
 ### Top Bar Pin Persistence
 
-* **Global *Remember top bar pin state* option**: Added `View/rememberTopBarPin` and `View/topBarAutoCollapse` (Settings → Top Bar Behavior) to persist and restore the last top bar pin/unpin state across restarts and synchronized Main, Auxiliary, and Archive windows. Mutually exclusive with **Show top bar by default when opening window**.
-* **Hot-reload, WebUI & UX fixes**: Guarded `loadViewSettings()` so unrelated INI hot-reloads no longer reset manual pin toggles when `rememberTopBarPin` is off, seeded `topBarAutoCollapse` from the live pin state when enabling the option so the bar never unexpectedly collapses, routed WebUI `showTopBarByDefault` toggles through `applyShowTopBarByDefault()` to preserve mutual exclusion, renamed `pinnedNow` to `autoCollapseNow` in `PlaybackWindow.qml`, and added full translations across all 23 languages.
+* **Global *Remember top bar pin state* option**: Added `View/rememberTopBarPin` with independent persisted states for Live (`View/topBarAutoCollapse`, shared across Main and Auxiliary windows) and Archive Playback (`View/archiveTopBarAutoCollapse`) under Settings → Top Bar Behavior. Mutually exclusive with **Show top bar by default when opening window**.
+* **Hot-reload, WebUI & UX fixes**: Guarded `loadViewSettings()` so unrelated INI hot-reloads or unchecking `rememberTopBarPin` no longer reset manual pin toggles (including in already-open auxiliary windows), seeded both remembered states from each window's live pin state when enabling the option so neither bar unexpectedly collapses, routed WebUI `showTopBarByDefault` toggles through `applyShowTopBarByDefault()` to preserve mutual exclusion, renamed `pinnedNow` to `autoCollapseNow` in `PlaybackWindow.qml`, and added full translations across all 23 languages.
 
 ## [3.4.5] - 2026-12-31
 

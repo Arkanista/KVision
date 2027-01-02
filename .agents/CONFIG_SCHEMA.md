@@ -72,7 +72,8 @@ Configuration uses **`QSettings::IniFormat`** on all platforms:
 | `[View]` | `showInfoOnHoverOnly` | `bool` | `false` | Hide camera info badge unless hovered. |
 | `[View]` | `showTopBarByDefault` | `bool` | `true` | Keep top navigation bar visible at startup (mutually exclusive with `rememberTopBarPin`). |
 | `[View]` | `rememberTopBarPin` | `bool` | `false` | Persist and restore the last top bar pin/unpin state across restarts and synced processes (mutually exclusive with `showTopBarByDefault`). |
-| `[View]` | `topBarAutoCollapse` | `bool` | `!showTopBarByDefault` | Last remembered top bar auto-collapse state (`true` = auto-hide/unpinned, `false` = pinned), used when `rememberTopBarPin=true`. |
+| `[View]` | `topBarAutoCollapse` | `bool` | `!showTopBarByDefault` | Last remembered Live top bar auto-collapse state (Main + Auxiliary windows; `true` = auto-hide/unpinned, `false` = pinned), used when `rememberTopBarPin=true`. |
+| `[View]` | `archiveTopBarAutoCollapse` | `bool` | `!showTopBarByDefault` | Last remembered Archive (`PlaybackWindow`) top bar auto-collapse state (`true` = auto-hide/unpinned, `false` = pinned), stored independently from Live when `rememberTopBarPin=true`. |
 | `[View]` | `topBarOverlapMode` | `string` | `"theme"` | Top bar overlap mode: `"theme"` (follow active theme default), `"overlay"` (float over camera grid), or `"push"` (shrink camera grid proportionally without covering cameras). |
 | `[View]` | `theme` | `string` | `"default"` | Active UI theme ID registered in `ThemePresets.js` (`"default"`, `"kvision-grey"`, `"kvision-light"`). Syncs live across main and auxiliary processes. |
 | `[View]` | `webUiTheme` | `string` | `"follow"` | LAN WebUI theme ID: `"follow"` (automatically matches `[View]/theme`) or any registered theme ID (`"default"`, `"kvision-grey"`, `"kvision-light"`). |

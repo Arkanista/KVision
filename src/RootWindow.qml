@@ -40,6 +40,7 @@ ApplicationWindow {
     property double lastRecordersSaveTime: 0
     property bool isSyncing: false
     property bool topBarAutoCollapse: false
+    property bool archiveTopBarAutoCollapse: false
     property bool topBarPinInitialized: false
     property bool systemStatsVisible: false
     readonly property string effectiveTopBarOverlapMode: (viewSettings.topBarOverlapMode === "overlay" || viewSettings.topBarOverlapMode === "push") ? viewSettings.topBarOverlapMode : Theme.topBarDefaultOverlapMode
@@ -1861,7 +1862,6 @@ ApplicationWindow {
             viewSettings.showInfoOnHoverOnly = diskShowInfoOnHoverOnly;
         }
         var prevShowTopBarByDefault = viewSettings.showTopBarByDefault;
-        var prevRememberTopBarPin = viewSettings.rememberTopBarPin;
         var diskShowTopBarByDefault = Context.readSetting("View", "showTopBarByDefault", true);
         if (viewSettings.showTopBarByDefault !== diskShowTopBarByDefault) {
             viewSettings.showTopBarByDefault = diskShowTopBarByDefault;
@@ -1927,15 +1927,21 @@ ApplicationWindow {
             Context.writeSetting("View", "rememberTopBarPin", false);
         }
         var diskTopBarAutoCollapse = Context.readSetting("View", "topBarAutoCollapse", !viewSettings.showTopBarByDefault);
+        var diskArchiveTopBarAutoCollapse = Context.readSetting("View", "archiveTopBarAutoCollapse", !viewSettings.showTopBarByDefault);
         if (!topBarPinInitialized) {
             topBarPinInitialized = true;
             topBarAutoCollapse = viewSettings.rememberTopBarPin
                 ? diskTopBarAutoCollapse
                 : !viewSettings.showTopBarByDefault;
+            archiveTopBarAutoCollapse = viewSettings.rememberTopBarPin
+                ? diskArchiveTopBarAutoCollapse
+                : !viewSettings.showTopBarByDefault;
         } else if (viewSettings.rememberTopBarPin) {
             topBarAutoCollapse = diskTopBarAutoCollapse;
-        } else if (viewSettings.showTopBarByDefault !== prevShowTopBarByDefault || prevRememberTopBarPin) {
+            archiveTopBarAutoCollapse = diskArchiveTopBarAutoCollapse;
+        } else if (viewSettings.showTopBarByDefault !== prevShowTopBarByDefault) {
             topBarAutoCollapse = !viewSettings.showTopBarByDefault;
+            archiveTopBarAutoCollapse = !viewSettings.showTopBarByDefault;
         }
     }
 
@@ -1945,6 +1951,7 @@ ApplicationWindow {
         viewSettings.showTopBarByDefault = enabled;
         Context.writeSetting("View", "showTopBarByDefault", enabled);
         setTopBarAutoCollapse(!enabled);
+        setArchiveTopBarAutoCollapse(!enabled);
     }
 
     function setRememberTopBarPin(enabled) {
@@ -1957,9 +1964,10 @@ ApplicationWindow {
         viewSettings.rememberTopBarPin = enabled;
         Context.writeSetting("View", "rememberTopBarPin", enabled);
         if (enabled) {
-            // Seed the remembered state with the current live pin state so enabling
-            // the option never unexpectedly collapses or expands the bar.
+            // Seed both remembered states with each window's current live pin state so enabling
+            // the option never unexpectedly collapses or expands either bar.
             Context.writeSetting("View", "topBarAutoCollapse", topBarAutoCollapse);
+            Context.writeSetting("View", "archiveTopBarAutoCollapse", archiveTopBarAutoCollapse);
         }
     }
 
@@ -1967,6 +1975,13 @@ ApplicationWindow {
         topBarAutoCollapse = value;
         if (viewSettings.rememberTopBarPin) {
             Context.writeSetting("View", "topBarAutoCollapse", topBarAutoCollapse);
+        }
+    }
+
+    function setArchiveTopBarAutoCollapse(value) {
+        archiveTopBarAutoCollapse = value;
+        if (viewSettings.rememberTopBarPin) {
+            Context.writeSetting("View", "archiveTopBarAutoCollapse", archiveTopBarAutoCollapse);
         }
     }
 
@@ -4108,6 +4123,7 @@ ApplicationWindow {
         Context.writeSetting("View", "rememberTopBarPin", viewSettings.rememberTopBarPin);
         if (viewSettings.rememberTopBarPin) {
             Context.writeSetting("View", "topBarAutoCollapse", topBarAutoCollapse);
+            Context.writeSetting("View", "archiveTopBarAutoCollapse", archiveTopBarAutoCollapse);
         }
         Context.writeSetting("View", "topBarTriggerHeight", viewSettings.topBarTriggerHeight);
         Context.writeSetting("View", "topBarPersistenceMs", viewSettings.topBarPersistenceMs);
