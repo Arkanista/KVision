@@ -84,6 +84,7 @@
 | [`src/DownloadDialog.qml`](../src/DownloadDialog.qml) | ~2,081 | Batch archive clip export modal |
 | [`src/NvrStatusDialog.qml`](../src/NvrStatusDialog.qml) | ~343 | NVR health/diagnostic report dialog |
 | [`src/ConfirmDialog.qml`](../src/ConfirmDialog.qml) | ~150 | Reusable themed confirmation dialog |
+| [`src/DialogHeaderBar.qml`](../src/DialogHeaderBar.qml) | ~105 | Reusable modal dialog header bar with icon badge, title/subtitle, and close button |
 | [`src/SnapshotSavedDialog.qml`](../src/SnapshotSavedDialog.qml) | ~154 | Snapshot saved confirmation modal |
 | [`src/SingleInstanceWarning.qml`](../src/SingleInstanceWarning.qml) | ~122 | Single-instance warning modal |
 | [`src/AuxiliaryLimitWarning.qml`](../src/AuxiliaryLimitWarning.qml) | ~122 | Auxiliary window limit warning modal |

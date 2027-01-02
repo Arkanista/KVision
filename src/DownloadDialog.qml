@@ -328,97 +328,14 @@ Dialog {
         color: Theme.bgSurface
         border.color: Theme.border
         border.width: 1
-        radius: 8
+        radius: Theme.dialogRadius
     }
 
-    header: Rectangle {
-        color: Theme.bgWindow
-        height: 48
-        implicitHeight: 48
-        radius: 8
-        border.color: Theme.border
-        border.width: 1
-
-        Rectangle {
-            anchors.bottom: parent.bottom
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.leftMargin: 1
-            anchors.rightMargin: 1
-            height: 8
-            color: Theme.bgWindow
-        }
-
-        Rectangle {
-            anchors.bottom: parent.bottom
-            width: parent.width
-            height: 1
-            color: Theme.border
-        }
-
-        RowLayout {
-            anchors.fill: parent
-            anchors.leftMargin: 16
-            anchors.rightMargin: 12
-            spacing: 10
-
-            Rectangle {
-                width: 28
-                height: 28
-                radius: 6
-                color: Theme.accentTint
-                border.color: Theme.accentBorder
-                border.width: 1
-                Layout.alignment: Qt.AlignVCenter
-
-                Image {
-                    anchors.centerIn: parent
-                    width: 14
-                    height: 14
-                    sourceSize: Qt.size(14, 14)
-                    source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + Theme.svg(Theme.iconAccent) + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'></path><polyline points='7 10 12 15 17 10'></polyline><line x1='12' y1='15' x2='12' y2='3'></line></svg>"
-                }
-            }
-
-            ColumnLayout {
-                Layout.fillWidth: true
-                spacing: 1
-                Layout.alignment: Qt.AlignVCenter
-
-                Text {
-                    text: qsTr("LNG_00034")
-                    color: Theme.accent
-                    font.pixelSize: 13
-                    font.bold: true
-                    elide: Text.ElideRight
-                    Layout.fillWidth: true
-                }
-
-                Text {
-                    text: qsTr("LNG_00727")
-                    color: Theme.textMuted
-                    font.pixelSize: 10
-                    elide: Text.ElideRight
-                    Layout.fillWidth: true
-                }
-            }
-
-            CctvButton {
-                id: headerCloseBtn
-                focusPolicy: Qt.NoFocus
-                isMini: true
-                isTransparent: true
-                iconSource: {
-                    var colorStr = hovered ? Theme.svg(Theme.dangerHover) : Theme.svg(Theme.iconMuted);
-                    return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + colorStr + "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><line x1='18' y1='6' x2='6' y2='18'></line><line x1='6' y1='6' x2='18' y2='18'></line></svg>";
-                }
-                onClicked: downloadDialog.close()
-                ToolTip.delay: Compact.toolTipDelay
-                ToolTip.timeout: Compact.toolTipTimeout
-                ToolTip.visible: hovered
-                ToolTip.text: qsTr("LNG_00023")
-            }
-        }
+    header: DialogHeaderBar {
+        title: qsTr("LNG_00034")
+        subtitle: qsTr("LNG_00727")
+        iconSvgPath: "<path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'></path><polyline points='7 10 12 15 17 10'></polyline><line x1='12' y1='15' x2='12' y2='3'></line>"
+        onCloseClicked: downloadDialog.close()
     }
 
     contentItem: Item {

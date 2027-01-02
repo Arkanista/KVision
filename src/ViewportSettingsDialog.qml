@@ -32,36 +32,10 @@ Dialog {
         radius: Theme.dialogRadius
     }
 
-    header: Rectangle {
-        color: Theme.bgDialogHeader
-        height: Theme.dialogHeaderHeight
-        implicitHeight: Theme.dialogHeaderHeight
-        radius: Theme.dialogRadius
-
-        // Prevent bottom corners from rounding in the header
-        Rectangle {
-            anchors.bottom: parent.bottom
-            width: parent.width
-            height: 4
-            color: Theme.bgDialogHeader
-        }
-
-        Rectangle {
-            anchors.bottom: parent.bottom
-            width: parent.width
-            height: 1
-            color: Theme.border
-        }
-
-        Text {
-            anchors.fill: parent
-            anchors.leftMargin: 16
-            text: viewportSettingsDialog.title + (index >= 0 ? " #" + (index + 1) : "")
-            color: Theme.settingsSectionTitleColor
-            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-            font.pixelSize: Theme.settingsSectionTitleSize
-            verticalAlignment: Text.AlignVCenter
-        }
+    header: DialogHeaderBar {
+        title: viewportSettingsDialog.title + (index >= 0 ? " #" + (index + 1) : "")
+        iconSvgPath: "<path d='M23 7l-7 5 7 5V7z'></path><rect x='1' y='5' width='15' height='14' rx='2' ry='2'></rect>"
+        onCloseClicked: viewportSettingsDialog.close()
     }
 
     onVisibleChanged: {

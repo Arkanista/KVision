@@ -31,35 +31,10 @@ Dialog {
         radius: Theme.dialogRadius
     }
 
-    header: Rectangle {
-        color: Theme.bgDialogHeader
-        height: Theme.dialogHeaderHeight
-        implicitHeight: Theme.dialogHeaderHeight
-        radius: Theme.dialogRadius
-
-        Rectangle {
-            anchors.bottom: parent.bottom
-            width: parent.width
-            height: 4
-            color: Theme.bgDialogHeader
-        }
-
-        Rectangle {
-            anchors.bottom: parent.bottom
-            width: parent.width
-            height: 1
-            color: Theme.border
-        }
-
-        Text {
-            anchors.left: parent.left
-            anchors.leftMargin: 16
-            anchors.verticalCenter: parent.verticalCenter
-            text: qsTr("LNG_00110")
-            color: Theme.settingsSectionTitleColor
-            font.weight: Theme.settingsSectionTitleInsideCard ? Font.DemiBold : Font.Bold
-            font.pixelSize: Theme.settingsSectionTitleSize
-        }
+    header: DialogHeaderBar {
+        title: qsTr("LNG_00110")
+        iconSvgPath: "<polyline points='22 12 18 12 15 21 9 3 6 12 2 12'></polyline>"
+        onCloseClicked: nvrStatusDialog.close()
     }
 
     contentItem: ColumnLayout {

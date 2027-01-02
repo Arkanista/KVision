@@ -97,38 +97,13 @@ Dialog {
         color: Theme.bgSurface
         border.color: Theme.border
         border.width: 1
-        radius: 8
+        radius: Theme.dialogRadius
     }
 
-    header: Rectangle {
-        color: Theme.bgWindow
-        height: 42
-        implicitHeight: 42
-        radius: 8
-
-        Rectangle {
-            anchors.bottom: parent.bottom
-            width: parent.width
-            height: 4
-            color: Theme.bgWindow
-        }
-
-        Rectangle {
-            anchors.bottom: parent.bottom
-            width: parent.width
-            height: 1
-            color: Theme.border
-        }
-
-        Text {
-            anchors.fill: parent
-            anchors.leftMargin: 16
-            text: renameDialog.title
-            color: Theme.accent
-            font.bold: true
-            font.pixelSize: 13
-            verticalAlignment: Text.AlignVCenter
-        }
+    header: DialogHeaderBar {
+        title: renameDialog.title
+        iconSvgPath: "<path d='M12 20h9'></path><path d='M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z'></path>"
+        onCloseClicked: renameDialog.close()
     }
 
     contentItem: ColumnLayout {

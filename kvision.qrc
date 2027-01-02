@@ -75,6 +75,7 @@
         <file>src/ArchiveTopBarDock.qml</file>
         <file>src/ArchiveTopBarFullWidth.qml</file>
         <file>src/ConfirmDialog.qml</file>
+        <file>src/DialogHeaderBar.qml</file>
         <file>src/DownloadDialog.qml</file>
         <file>src/NvrStatusDialog.qml</file>
         <file>src/StyledScrollBar.qml</file>

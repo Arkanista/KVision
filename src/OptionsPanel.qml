@@ -131,7 +131,8 @@ FocusScope {
             date: "02.01.2027",
             changes: [
                 QT_TR_NOOP("LNG_01229"),
-                QT_TR_NOOP("LNG_01230")
+                QT_TR_NOOP("LNG_01230"),
+                QT_TR_NOOP("LNG_01231")
             ]
         },
         {
@@ -7429,42 +7430,47 @@ FocusScope {
         modal: true
         focus: true
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
-        padding: 18
+        padding: 0
 
         background: Rectangle {
-            color: Theme.bgPanel
-            border.color: Theme.accent
+            color: Theme.bgDialog
+            border.color: Theme.border
             border.width: 1
-            radius: 10
+            radius: Theme.dialogRadius
         }
 
         contentItem: ColumnLayout {
-            spacing: 12
+            spacing: 0
 
-            Text {
-                text: qsTr("LNG_00854")
-                color: Theme.accent
-                font.pixelSize: 14
-                font.bold: true
+            DialogHeaderBar {
                 Layout.fillWidth: true
+                title: qsTr("LNG_00854")
+                iconSvgPath: "<rect x='4' y='4' width='16' height='16' rx='2' ry='2'></rect><rect x='9' y='9' width='6' height='6'></rect><line x1='9' y1='1' x2='9' y2='4'></line><line x1='15' y1='1' x2='15' y2='4'></line><line x1='9' y1='20' x2='9' y2='23'></line><line x1='15' y1='20' x2='15' y2='23'></line><line x1='20' y1='9' x2='23' y2='9'></line><line x1='20' y1='14' x2='23' y2='14'></line><line x1='1' y1='9' x2='4' y2='9'></line><line x1='1' y1='14' x2='4' y2='14'></line>"
+                onCloseClicked: gpuInfoPopup.close()
             }
 
-            Text {
-                text: qsTr("LNG_00855")
-                color: Theme.textSecondary
-                font.pixelSize: Theme.settingsBodyFontSize
-                lineHeight: 1.35
-                wrapMode: Text.WordWrap
+            ColumnLayout {
                 Layout.fillWidth: true
-            }
+                Layout.margins: 18
+                spacing: 12
 
-            SettingsButton {
-                variant: "secondary"
-                size: "sm"
-                text: qsTr("LNG_00886")
-                Layout.alignment: Qt.AlignRight
-                Layout.minimumWidth: 96
-                onClicked: gpuInfoPopup.close()
+                Text {
+                    text: qsTr("LNG_00855")
+                    color: Theme.textSecondary
+                    font.pixelSize: Theme.settingsBodyFontSize
+                    lineHeight: 1.35
+                    wrapMode: Text.WordWrap
+                    Layout.fillWidth: true
+                }
+
+                SettingsButton {
+                    variant: "secondary"
+                    size: "sm"
+                    text: qsTr("LNG_00886")
+                    Layout.alignment: Qt.AlignRight
+                    Layout.minimumWidth: 96
+                    onClicked: gpuInfoPopup.close()
+                }
             }
         }
     }
@@ -7546,40 +7552,13 @@ FocusScope {
             color: Theme.bgSurface
             border.color: Theme.border
             border.width: 1
-            radius: 8
+            radius: Theme.dialogRadius
         }
 
-        header: Rectangle {
-            color: Theme.bgWindow
-            height: 44
-            implicitHeight: 44
-            radius: 8
-
-            Rectangle {
-                anchors.bottom: parent.bottom
-                width: parent.width
-                height: 4
-                color: Theme.bgWindow
-            }
-
-            Rectangle {
-                anchors.bottom: parent.bottom
-                width: parent.width
-                height: 1
-                color: Theme.border
-            }
-
-            Text {
-                anchors.fill: parent
-                anchors.leftMargin: 16
-                anchors.rightMargin: 16
-                text: importPathsDialog.title
-                color: Theme.accent
-                font.bold: true
-                font.pixelSize: 13
-                verticalAlignment: Text.AlignVCenter
-                elide: Text.ElideRight
-            }
+        header: DialogHeaderBar {
+            title: importPathsDialog.title
+            iconSvgPath: "<path d='M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z'></path>"
+            onCloseClicked: importPathsDialog.close()
         }
 
         contentItem: ColumnLayout {

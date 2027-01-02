@@ -5,6 +5,7 @@ kvision (3.4.6~beta1-1) unstable; urgency=medium
   * Update src/sdkcomponentpath.h and tests/test_sdk_component_path.cpp for layout classification and MAX_PATH length-budget validation
   * Add global "Remember top bar pin state" option (View/rememberTopBarPin), mutually exclusive with showTopBarByDefault, with independent persisted pin states for Live (View/topBarAutoCollapse, Main + Auxiliary) and Archive (View/archiveTopBarAutoCollapse)
   * Keep Archive Playback left sidebar stationary when the auto-hiding top bar slides in or out across all themes (Cloud and KVision, overlay and push modes), moving push topMargin to rightArea only
+  * Extract reusable DialogHeaderBar.qml (themed icon badge, accent title/subtitle, close button) and apply it across all modal dialogs (DownloadDialog, ViewportSettingsDialog, NvrStatusDialog, CameraRenameWindow, NvrCamerasWindow editNameDialog, OptionsPanel importPathsDialog and gpuInfoPopup) with consistent Theme.dialogRadius
   * Guard hot-reload in RootWindow.qml so unrelated INI writes or disabling rememberTopBarPin do not reset manual pin states across main/auxiliary windows, seed remembered states from live pin states on enable, enforce mutual exclusion in WebUI view-toggle, rename pinnedNow to autoCollapseNow in PlaybackWindow.qml, clean OptionsPanel.qml v3.4.5 changelog entries, and translate LNG_01227/LNG_01228 across all 23 languages
 
  -- Arkanista <68946052+Arkanista@users.noreply.github.com>  Sat, 02 Jan 2027 12:58:00 +0100
