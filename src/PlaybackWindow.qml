@@ -2502,11 +2502,14 @@ ThemedWindow {
                 anchors.fill: parent
                 anchors.margins: 10
                 anchors.topMargin: {
-                    if (!playbackWindow.topBarAutoCollapse) {
-                        var pushMode = (typeof rootWindow !== "undefined" && rootWindow && rootWindow.effectiveTopBarOverlapMode === "push");
-                        return pushMode ? (Theme.topBarHeight + 10) : Theme.topBarHeight;
+                    if (playbackWindow.topBarAutoCollapse) {
+                        return 10;
                     }
-                    return 10;
+                    var pushMode = (typeof rootWindow !== "undefined" && rootWindow && rootWindow.effectiveTopBarOverlapMode === "push");
+                    if (pushMode) {
+                        return Theme.topBarHeight + 10;
+                    }
+                    return (topToolBar.barWidth > 0 && topToolBar.barX < sidebarPanel.width) ? (Theme.topBarHeight + 10) : 10;
                 }
                 spacing: 8
                 
